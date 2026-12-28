@@ -3965,3 +3965,7 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - `lesson_make.py`: `rolle()`, `story()`, новый формат (`format`); `ex_lint.py`: старый вид 3.2 и начала фраз с лото — «✗»; REGELN.md — разделы 9 и 10.
 - Проверка: `tools/test/rolle_test.py` (10 уроков, обе ветки, 1440×900; телефон 390×844), `tools/test/story_test.py` (4 урока; телефон, 1366×650) — всё прошло. Не проверено: Safari, живой звонок двух браузеров.
 - Откатить: `git revert` этого коммита.
+
+## 28.12.2026 (15:00) — 🧱 `lesson_make.py block` — одно упражнение из строк lesson.txt
+- `python3 tools/lesson_make.py block 1.9|3.2|3.6|3.7|3.8|3.9 файл.txt --tl en --l1 uk --level B1 [--who "👩 Emma, 👨 Paul"]` → `файл.html`, `.json` (реплики), `.key.md`. Для навыков, которые верстают страницу сами (Business English, Business Deutsch, English Starter): 1.9, 3.2 и свободная речь — того же вида, что в остальных курсах (REGELN, разделы 8–10).
+- Проверено на трёх упражнениях, `ex_lint` — 0. Откатить: `git revert` этого коммита.

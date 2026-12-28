@@ -11,6 +11,8 @@
       Скрипт сам ставит HTML, номера, звёзды, задания, порядок частей и место верного ответа, ключи, слои сайта; печатает ex_lint по частям.
       --only — собрать то, что есть (без него отсутствие упражнения — ошибка).
   python3 tools/lesson_make.py format   — этот текст.
+  python3 tools/lesson_make.py block 3.2 r32.txt --tl en --l1 uk [--level B1]   — одно упражнение для навыков, которые пишут HTML сами (Business, English Starter): 1.9, 3.2, 3.6–3.9 в формате ниже (без «== …»)
+      → r32.html (готовый div.ex: вставить в страницу), r32.json (реплики для audioN.json), r32.key.md (ключ).
 
 ФОРМАТ lesson.txt. «== 1.5 | scene: … | task: …» — упражнение (scene — сцена, task и title — свои вместо обычных), ниже строки пунктов.
 В строке поля — через « || »: also: другие верные / why: пояснение в ключ / k: образец / h: начала фраз / x: 🏫 😎 🤨 (до ответа, верно, неверно) / re: слово: предложение.
@@ -39,7 +41,7 @@
 Starter (--level Starter): тот же формат, короче. words — 7-е поле «как читать»;  == phrases — фраза | перевод | скажу или услышу | номера упражнений (4 строки);
   1.9 — первой строкой образец «0. 🛋️ Предложение. — Вопрос? — Ответ.»;  строки 2.0 — дословно из чата 1.5;  1.10 — всегда перевод;  3.0 — 2 фразы и звук;
   перевод под репликой 3.1, 3.3 (tr: проблема || tr: совет) и под вопросом 3.6–3.9 и пунктом 3.10, 3.11 (и после sit: у 3.11) — || tr: …"""
-import argparse, base64, glob, html, json, os, random, re, subprocess, sys
+import argparse, base64, glob, html, json, os, random, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
@@ -866,10 +868,22 @@ def make(x):
     return 0
 
 
+def block(x):
+    """одно упражнение из строк lesson.txt → HTML, записи, ключ — для навыков со своей вёрсткой (28.12)"""
+    if x.num not in ("1.9", "3.2", "3.6", "3.7", "3.8", "3.9"): print("✗ block умеет 1.9, 3.2, 3.6–3.9"); return 1
+    d = tempfile.mkdtemp(); json.dump({"theme": os.path.basename(x.file), "lesson": x.lesson, "level": x.level, "tl": x.tl, "l1": x.l1}, open(os.path.join(d, "meta.json"), "w", encoding="utf-8"))
+    head = f"== {x.num}" + (f" | who: {x.who}" if x.who else "") + "\n"; open(os.path.join(d, "lesson.txt"), "w", encoding="utf-8").write(head + open(x.file, encoding="utf-8").read())
+    s = Mk(d); part = int(x.num[0]); b = s.build(s.ex[0], part); o = re.sub(r"\.txt$", "", x.file)
+    open(o + ".html", "w", encoding="utf-8").write(b); open(o + ".key.md", "w", encoding="utf-8").write("\n".join(s.key[part])); json.dump({"lang": x.tl, "items": s.au[part]}, open(o + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for z in s.warn: print("⚠", z)
+    r_ = subprocess.run([sys.executable, "-I", os.path.join(HERE, "uebungen", "ex_lint.py"), o + ".html", "--level", x.level], capture_output=True, text=True).stdout; print("\n".join(z for z in r_.split("\n") if re.search(r"[✗⚠] " + re.escape(x.num) + ":", z)) or "ex_lint: замечаний нет")
+    print(f"{o}.html · записей {len(s.au[part])} · {o}.key.md"); return 0
+
+
 def main():
     a = argparse.ArgumentParser(); q = a.add_subparsers(dest="c", required=True)
     p = q.add_parser("pick"); p.add_argument("--theme", required=True); p.add_argument("--tl", default="de"); p.add_argument("--level", required=True); p.add_argument("--l1", default="uk"); p.add_argument("--lesson", type=int, required=True); p.add_argument("--seen", default=""); p.add_argument("--from", dest="src", default=""); p.add_argument("--out", default="reuse")
-    m = q.add_parser("make"); m.add_argument("dir"); m.add_argument("--state", default="snow"); m.add_argument("--only", action="store_true"); q.add_parser("format"); x = a.parse_args(); sys.exit(print(__doc__) if x.c == "format" else pick(x) if x.c == "pick" else make(x))
+    m = q.add_parser("make"); m.add_argument("dir"); m.add_argument("--state", default="snow"); m.add_argument("--only", action="store_true"); q.add_parser("format"); b = q.add_parser("block"); b.add_argument("num"); b.add_argument("file"); b.add_argument("--tl", default="en"); b.add_argument("--l1", default="uk"); b.add_argument("--level", default="A2"); b.add_argument("--lesson", type=int, default=1); b.add_argument("--who", default=""); x = a.parse_args(); sys.exit(print(__doc__) if x.c == "format" else pick(x) if x.c == "pick" else block(x) if x.c == "block" else make(x))
 
 
 if __name__ == "__main__": main()
