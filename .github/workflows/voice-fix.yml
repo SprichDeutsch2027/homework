@@ -20,7 +20,7 @@ jobs:
         with:
           sparse-checkout: tools/voice/fix_run.txt
           sparse-checkout-cone-mode: false
-      - run: sleep 18000      # после слов C1 и реплик жителей
+      - run: sleep 20400      # после слов C1 и реплик жителей
       - id: p
         run: echo "jobs=$(python3 -c "import json;L=[l.split() for l in open('tools/voice/fix_run.txt') if l.strip() and l[0]!='#'];J=[dict(tl=t,part=str(i),words=w) for t,n,w in L for i in range(int(n))];J.sort(key=lambda x:int(x['part']));print(json.dumps(J))")" >> "$GITHUB_OUTPUT"
   run:
