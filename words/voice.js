@@ -31,7 +31,7 @@ function voPlay(text, tl, g, rate, onend, fb) {
   let url = id ? `audio/${tl}/${g === "m" ? "m" : "f"}/${id}.mp3` : null, lex = false;
   if (!url) { if (!k || k.length > 40 || k.split(" ").length > 3 || /[0-9]/.test(k) || VO.miss.has(tl + k)) return false;
     url = `audio/${tl}/lex/${voH(k)}.mp3`; lex = true }
-  shush(); let far = VO.host && VO.hostBad < 3 ? VO.host + url + (VO.hv || "") : ""; const tok = VO.tok, loc = VO.bk + url, a = new Audio(far || loc); VO.a = a;
+  shush(); let far = VO.host && VO.hostBad < 3 ? VO.host + url + (VO.hv || "") : ""; const tok = VO.tok, loc = VO.bk + url, a = VO.el || new Audio(); a.src = far || loc; VO.a = a;      // VO.el — один плеер на весь диалог (28.12): iPhone не даёт запускать новый без нажатия
   try { a.preservesPitch = true; a.playbackRate = (rate || 1) * (VO.nv.test(url) ? 1 : VO.rate); if ((VO.v5[tl] || new Set()).has(url.slice(7 + tl.length, -4))) a.playbackRate = rate || 1 } catch (e) { }
   let done = false, started = false, sw = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
   a.onplaying = () => { started = true; if (far) VO.hostBad = 0; else if (sw) { sw = false; VO.hostBad++ } };
@@ -43,6 +43,11 @@ function voPlay(text, tl, g, rate, onend, fb) {
   /* браузер не дал играть без нажатия (бывает на iPhone) — пусть говорит его собственный голос */
   if (p && p.catch) p.catch(e => { if (f0 && (f0 !== far || e && e.name !== "NotAllowedError")) return; if (fb && e && e.name === "NotAllowedError" && !done) { done = true; if (tok === VO.tok) VO.a = null; fb() } else if (!lex) fin() });
   return true;
+}
+/* загрузить запись фразы заранее, чтобы сеть не растягивала паузу перед следующей репликой диалога (28.12) */
+function voPre(text, tl, g) {
+  const id = VO.idx[tl] && VO.idx[tl][voKey(text)]; if (!id || !VO.host || VO.hostBad >= 3) return;
+  try { fetch(`${VO.host}audio/${tl}/${g === "m" ? "m" : "f"}/${id}.mp3${VO.hv || ""}`, { mode: "no-cors" }).catch(() => { }) } catch (e) { }
 }
 /* голос браузера, когда записи нет: самый живой из установленных (Natural/Neural/Online у Edge, Enhanced/Premium у Apple, Google у Chrome),
    а не первый попавшийся — первым часто стоит «роботский» компактный голос */
