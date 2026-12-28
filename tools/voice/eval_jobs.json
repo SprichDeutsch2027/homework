@@ -1,1 +1,1 @@
-[{"name": "hs7_de", "tl": "de", "sets": "v5=52147766029:g3-hs5_de_* v6=52147766029:g3-hs6_de_* v6b=52153868414:g3-hs7_de_m", "flags": "", "models": "v5,v6,v6b", "whisper": "large-v3-turbo"}]
+[{"name": "ft_de_f", "tl": "de", "sets": "hs6=52147766029:g3-hs6_de_* calm=52126478001:g3-calm_de_* sft=52171807930:ft-de_f_sft dpo=52171807930:ft-de_f_dpo", "flags": "", "models": "hs6,calm,sft,dpo", "whisper": "large-v3-turbo"}]
