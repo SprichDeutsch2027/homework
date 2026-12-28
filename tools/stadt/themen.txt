@@ -1,0 +1,198 @@
+@ 024|de|markt|fuss|male-adult-06:Jonas|female-adult-01:Frau Keller
+? Guten Morgen! Ich gehe auf den Markt. Kommst du mit?|Доброго ранку! Я йду на ринок. Підеш зі мною?|Доброе утро! Я иду на рынок. Пойдёшь со мной?
+> Da sind wir. Das ist Frau Keller, sie hat das beste Obst.|Ми на місці. Це пані Келлер, у неї найкращі фрукти.|Мы на месте. Это госпожа Келлер, у неё лучшие фрукты.
+H Guten Morgen! Was darf's sein?|Доброго ранку! Що бажаєте?|Доброе утро! Что желаете?
++ Ich hätte gern ein Kilo Kartoffeln.|Мені, будь ласка, кілограм картоплі.|Мне, пожалуйста, килограмм картошки.
+- Ich habe gern ein Kilo Kartoffeln.|Я люблю кілограм картоплі.|Я люблю килограмм картошки.|«Ich hätte gern» — «я хотів би / хотіла б»|«Ich hätte gern» — «я хотел(а) бы»
+- Ich hätte gern ein Kilo Kartoffel.|Мені кілограм картоплина.|Мне килограмм картофелина.|Після «ein Kilo» — множина: Kartoffeln|После «ein Kilo» — множественное: Kartoffeln
+H Festkochend oder mehlig?|Щільну чи розсипчасту?|Плотную или рассыпчатую?
++ Festkochend, bitte. Für Kartoffelsalat.|Щільну, будь ласка. Для картопляного салату.|Плотную, пожалуйста. Для картофельного салата.
+- Nein, danke. Ich habe schon eine Tüte.|Ні, дякую. У мене вже є пакет.|Нет, спасибо. У меня уже есть пакет.|Питали «яку», а не «чи потрібно»|Спросили «какую», а не «нужно ли»
+- Ja, bitte. Zwei Stück.|Так, будь ласка. Дві штуки.|Да, пожалуйста. Две штуки.|«oder» — обери одне з двох|«oder» — выбери одно из двух
+H Darf's noch etwas sein?|Ще щось бажаєте?|Ещё что-нибудь желаете?
++ Ja, vier Äpfel, bitte. Sind die süß?|Так, чотири яблука, будь ласка. Вони солодкі?|Да, четыре яблока, пожалуйста. Они сладкие?
+- Ja, vier Apfel, bitte. Sind die süß?|Так, чотири яблуко, будь ласка.|Да, четыре яблоко, пожалуйста.|Одне — der Apfel, багато — die Äpfel|Одно — der Apfel, много — die Äpfel
+- Ja, danke, das ist alles.|Так, дякую, це все.|Да, спасибо, это всё.|«Це все» — це відповідь «ні»: Nein, danke …|«Это всё» — это ответ «нет»: Nein, danke …
+H Ja, ganz süß und knackig! Das macht vier Euro achtzig.|Так, дуже солодкі й хрумкі! З вас чотири євро вісімдесят.|Да, очень сладкие и хрустящие! С вас четыре евро восемьдесят.
++ Hier sind fünf Euro. Stimmt so!|Ось п’ять євро. Решти не треба!|Вот пять евро. Сдачи не надо!
+- Hier sind vier Euro. Stimmt so!|Ось чотири євро. Решти не треба!|Вот четыре евро. Сдачи не надо!|Чотири — замало: 4,80 €|Четыре — мало: 4,80 €
+- Ich bekomme fünf Euro. Danke!|Мені дають п’ять євро. Дякую!|Мне дают пять евро. Спасибо!|bekommen — отримувати, не давати|bekommen — получать, а не давать
+D der Apfel|яблуко|яблоко|.096|.585|Die Äpfel sind heute im Angebot.|Яблука сьогодні зі знижкою.|Яблоки сегодня со скидкой.
+D die Birne|груша|груша|.165|.585|Probier mal, die Birne ist reif!|Скуштуй, груша стигла!|Попробуй, груша спелая!
+D die Orange|апельсин|апельсин|.232|.578|Aus den Orangen mache ich Saft.|З апельсинів я роблю сік.|Из апельсинов я делаю сок.
+D die Karotte|морква|морковь|.268|.617|Für die Suppe brauchst du drei Karotten.|Для супу тобі потрібні три моркви.|Для супа нужны три моркови.
+D die Waage|ваги|весы|.141|.525|Legen Sie die Tüte bitte auf die Waage.|Покладіть пакет, будь ласка, на ваги.|Положите пакет, пожалуйста, на весы.
+D die Kiste|ящик|ящик|.145|.74|Stell die Kiste unter den Tisch.|Постав ящик під стіл.|Поставь ящик под стол.
+D die Kartoffel|картопля|картофель|.795|.655|Die Kartoffeln kommen aus der Region.|Картопля з нашого регіону.|Картофель из нашего региона.
+D die Tomate|помідор|помидор|.836|.595|Die Tomaten sind noch nicht reif.|Помідори ще не стиглі.|Помидоры ещё не спелые.
+D der Kohl|капуста|капуста|.92|.598|Mit Kohl kochen wir im Winter gern.|Узимку ми любимо готувати з капустою.|Зимой мы любим готовить с капустой.
+D der Salat|салат|салат|.875|.655|Wasch bitte den Salat!|Помий, будь ласка, салат!|Помой, пожалуйста, салат!
+D der Marktstand|ринковий прилавок|рыночный прилавок|.24|.4|Am Marktstand ist alles frisch.|На ринковому прилавку все свіже.|На рыночном прилавке всё свежее.
+D der Weihnachtsbaum|ялинка|ёлка|.609|.42|Der Weihnachtsbaum steht mitten auf dem Platz.|Ялинка стоїть посеред площі.|Ёлка стоит посреди площади.
+A Hilfst du mir kurz? Die Dame möchte drei Birnen.|Допоможеш мені трохи? Пані хоче три груші.|Поможешь мне немного? Дама хочет три груши.|die Birne
+A Und ein Kilo Karotten, bitte!|І кілограм моркви, будь ласка!|И килограмм моркови, пожалуйста!|die Karotte
+A Haben wir noch Tomaten? Zeig mal!|У нас ще є помідори? Покажи!|У нас ещё есть помидоры? Покажи!|die Tomate
+A Leg die Äpfel bitte auf die Waage!|Поклади яблука, будь ласка, на ваги!|Положи яблоки, пожалуйста, на весы!|die Waage
+A Der Herr macht Suppe. Er nimmt einen Kohl.|Пан варить суп. Він візьме капусту.|Господин варит суп. Он возьмёт капусту.|der Kohl
+Z Danke, du bist eine große Hilfe! Bis Samstag!|Дякую, ти дуже допомагаєш! До суботи!|Спасибо, ты очень помогаешь! До субботы!
+@ 021|de|praxis|tram|business-female-01:Sofia|medical-male-01:Dr. Weber
+? Hallo! Ich habe einen Termin beim Arzt. Fährst du mit?|Привіт! У мене запис до лікаря. Поїдеш зі мною?|Привет! У меня запись к врачу. Поедешь со мной?
+> Hier ist die Praxis. Dr. Weber ist sehr nett.|Ось кабінет. Доктор Вебер дуже приємний.|Вот кабинет. Доктор Вебер очень приятный.
+H Guten Tag! Was fehlt Ihnen?|Добрий день! Що вас турбує?|Добрый день! Что вас беспокоит?
++ Ich habe seit gestern Husten und Fieber.|У мене з учорашнього дня кашель і температура.|У меня со вчерашнего дня кашель и температура.
+- Ich habe gestern Husten und Fieber.|У мене вчора кашель і температура.|У меня вчера кашель и температура.|Триває досі → seit gestern|Длится до сих пор → seit gestern
+- Mir fehlt nichts. Ich habe alles dabei.|Мені нічого не бракує. Я все маю з собою.|Мне ничего не нужно. У меня всё с собой.|«Was fehlt Ihnen?» у лікаря = «Що болить?»|«Was fehlt Ihnen?» у врача = «Что болит?»
+H Wie hoch ist das Fieber?|Яка температура?|Какая температура?
++ Heute Morgen waren es achtunddreißig fünf.|Сьогодні вранці було тридцять вісім і п’ять.|Сегодня утром было тридцать восемь и пять.
+- Es ist zwei Meter hoch.|Два метри заввишки.|Два метра в высоту.|Температуру кажуть у градусах|Температуру называют в градусах
+- Seit drei Tagen.|Три дні.|Три дня.|Це відповідь на «Seit wann?»|Это ответ на «Seit wann?»
+H Machen Sie bitte den Oberkörper frei. Ich höre Sie ab.|Роздягніться, будь ласка, до пояса. Я вас послухаю.|Разденьтесь, пожалуйста, до пояса. Я вас послушаю.
++ Natürlich. Soll ich tief einatmen?|Звісно. Мені глибоко вдихнути?|Конечно. Мне глубоко вдохнуть?
+- Natürlich. Soll ich die Schuhe ausziehen?|Звісно. Мені зняти взуття?|Конечно. Мне снять обувь?|Oberkörper — верх тіла|Oberkörper — верх тела
+- Ich höre Sie auch gut.|Я вас теж добре чую.|Я вас тоже хорошо слышу.|abhören — послухати легені|abhören — послушать лёгкие
+H Es ist nur eine Grippe. Nehmen Sie dreimal täglich eine Tablette.|Це лише грип. Приймайте по таблетці тричі на день.|Это просто грипп. Принимайте по таблетке три раза в день.
++ Vor oder nach dem Essen?|До чи після їжі?|До или после еды?
+- Für drei Personen?|На трьох?|На троих?|dreimal täglich — тричі на день|dreimal täglich — три раза в день
+- Danke, ich habe schon gegessen.|Дякую, я вже поснідав(ла).|Спасибо, я уже ел(а).|Ідеться про ліки, а не про обід|Речь о лекарстве, а не об обеде
+D die Liege|кушетка|кушетка|.2|.6|Legen Sie sich bitte auf die Liege.|Ляжте, будь ласка, на кушетку.|Лягте, пожалуйста, на кушетку.
+D die Waage|ваги|весы|.158|.82|Stellen Sie sich kurz auf die Waage.|Станьте на хвилинку на ваги.|Встаньте на минутку на весы.
+D das Stethoskop|стетоскоп|стетоскоп|.68|.553|Mit dem Stethoskop hört der Arzt die Lunge ab.|Стетоскопом лікар слухає легені.|Стетоскопом врач слушает лёгкие.
+D das Blutdruckmessgerät|тонометр|тонометр|.757|.558|Mit dem Blutdruckmessgerät messe ich Ihren Blutdruck.|Тонометром я виміряю ваш тиск.|Тонометром я измерю ваше давление.
+D das Medikament|ліки|лекарство|.565|.32|Das Medikament hilft gegen Fieber.|Ці ліки допомагають від температури.|Это лекарство помогает от температуры.
+D der Schrank|шафа|шкаф|.57|.545|Die Tabletten liegen im Schrank.|Таблетки лежать у шафі.|Таблетки лежат в шкафу.
+D der Computer|комп’ютер|компьютер|.87|.45|Ihr Rezept ist schon im Computer.|Ваш рецепт уже в комп’ютері.|Ваш рецепт уже в компьютере.
+D das Waschbecken|умивальник|раковина|.776|.47|Am Waschbecken waschen Sie sich die Hände.|Біля умивальника ви миєте руки.|У раковины вы моете руки.
+D der Stuhl|стілець|стул|.873|.69|Nehmen Sie Platz, hier ist ein Stuhl.|Сідайте, ось стілець.|Садитесь, вот стул.
+D die Lampe|лампа|лампа|.262|.325|Ich mache die Lampe an, dann sehe ich mehr.|Я ввімкну лампу, тоді краще побачу.|Я включу лампу, тогда лучше увижу.
+D das Fenster|вікно|окно|.4|.3|Machen Sie bitte das Fenster auf!|Відчиніть, будь ласка, вікно!|Откройте, пожалуйста, окно!
+A Geben Sie mir bitte das Stethoskop.|Подайте мені, будь ласка, стетоскоп.|Подайте мне, пожалуйста, стетоскоп.|das Stethoskop
+A Wir messen jetzt den Blutdruck. Was brauche ich?|Зараз поміряємо тиск. Що мені потрібно?|Сейчас измерим давление. Что мне нужно?|das Blutdruckmessgerät
+A Wie viel wiegen Sie? Stellen Sie sich mal drauf!|Скільки ви важите? Станьте сюди!|Сколько вы весите? Встаньте сюда!|die Waage
+A Ich möchte mir die Hände waschen. Wo mache ich das?|Я хочу помити руки. Де я це роблю?|Я хочу помыть руки. Где я это делаю?|das Waschbecken
+A Legen Sie sich bitte hin.|Приляжте, будь ласка.|Прилягте, пожалуйста.|die Liege
+Z Gute Besserung! Kommen Sie in einer Woche wieder.|Одужуйте! Приходьте знову за тиждень.|Выздоравливайте! Приходите снова через неделю.
+@ 007|de|cafe|fuss|female-adult-15:Anna|business-male-04:Herr Lang
+? Hi! Mir ist kalt. Gehen wir einen Kaffee trinken?|Привіт! Мені холодно. Ходімо вип’ємо кави?|Привет! Мне холодно. Пойдём выпьем кофе?
+> Schön warm hier! Bestellst du?|Як тут тепло! Замовиш?|Как тут тепло! Закажешь?
+H Guten Tag! Was bekommen Sie?|Добрий день! Що вам подати?|Добрый день! Что вам подать?
++ Zwei Milchkaffee und ein Stück Kuchen, bitte.|Дві кави з молоком і шматочок торта, будь ласка.|Два кофе с молоком и кусочек торта, пожалуйста.
+- Zwei Milchkaffee und ein Kuchen Stück, bitte.|Дві кави з молоком і торт шматок.|Два кофе с молоком и торт кусок.|Спершу міра: ein Stück Kuchen|Сначала мера: ein Stück Kuchen
+- Ich bringe Ihnen zwei Milchkaffee.|Я принесу вам дві кави з молоком.|Я принесу вам два кофе с молоком.|Приносить офіціант, а ви замовляєте|Приносит официант, а вы заказываете
+H Zum Mitnehmen oder zum Hier-Trinken?|Із собою чи тут?|С собой или здесь?
++ Zum Hier-Trinken. Ist der Tisch am Fenster noch frei?|Тут. Столик біля вікна ще вільний?|Здесь. Столик у окна ещё свободен?
+- Zum Mitnehmen. Wir setzen uns ans Fenster.|Із собою. Ми сядемо біля вікна.|С собой. Мы сядем у окна.|Сідаєте в кафе → zum Hier-Trinken|Садитесь в кафе → zum Hier-Trinken
+- Ja, gern. Vielen Dank!|Так, залюбки. Дуже дякую!|Да, с удовольствием. Спасибо!|Питали «чи … чи …»|Спросили «или … или …»
+H Ja, bitte schön. Möchten Sie den Kaffee mit Zucker?|Так, прошу. Каву з цукром?|Да, пожалуйста. Кофе с сахаром?
++ Ohne Zucker, aber mit viel Milch, bitte.|Без цукру, але з великою кількістю молока.|Без сахара, но с большим количеством молока.
+- Kein Zucker, aber mit viel Milch bitte ich.|Ніякий цукор, але з молоком прошу я.|Никакой сахар, но с молоком прошу я.|«Без» → ohne Zucker|«Без» → ohne Zucker
+- Nein, ich trinke nur Tee.|Ні, я п’ю лише чай.|Нет, я пью только чай.|Каву ви вже замовили|Кофе вы уже заказали
+H So, bitte sehr. Zusammen oder getrennt?|Ось, прошу. Разом чи окремо?|Вот, пожалуйста. Вместе или отдельно?
++ Zusammen, bitte. Ich lade dich ein!|Разом, будь ласка. Я тебе пригощаю!|Вместе, пожалуйста. Я тебя угощаю!
+- Getrennt, bitte. Ich lade dich ein!|Окремо, будь ласка. Я тебе пригощаю!|Отдельно, пожалуйста. Я тебя угощаю!|Пригощаєш → платиш за все: zusammen|Угощаешь → платишь за всё: zusammen
+- Zusammen sind wir zwei Personen.|Разом нас двоє.|Вместе нас двое.|Ідеться про рахунок|Речь о счёте
+D die Kaffeemaschine|кавоварка|кофемашина|.075|.443|Die Kaffeemaschine ist ganz neu.|Кавоварка зовсім нова.|Кофемашина совсем новая.
+D der Kuchen|торт, пиріг|торт, пирог|.231|.49|Der Kuchen ist hausgemacht.|Торт домашній.|Торт домашний.
+D die Brezel|брецель|брецель|.237|.57|Eine Brezel mit Butter, bitte!|Брецель із маслом, будь ласка!|Брецель с маслом, пожалуйста!
+D das Croissant|круасан|круассан|.302|.536|Das Croissant ist noch warm.|Круасан ще теплий.|Круассан ещё тёплый.
+D die Theke|прилавок|стойка|.388|.53|Bestellen Sie bitte an der Theke.|Замовляйте, будь ласка, біля прилавка.|Заказывайте, пожалуйста, у стойки.
+D die Tasse|чашка|чашка|.832|.611|Die Tasse ist heiß, pass auf!|Чашка гаряча, обережно!|Чашка горячая, осторожно!
+D das Glas|склянка|стакан|.888|.635|Zum Kaffee gibt es ein Glas Wasser.|До кави подають склянку води.|К кофе подают стакан воды.
+D die Lampe|лампа|лампа|.772|.49|Die kleine Lampe macht warmes Licht.|Маленька лампа дає тепле світло.|Маленькая лампа даёт тёплый свет.
+D der Tisch|стіл|стол|.731|.556|Ist der Tisch noch frei?|Цей столик ще вільний?|Этот столик ещё свободен?
+D der Stuhl|стілець|стул|.769|.72|Kann ich den Stuhl nehmen?|Можна взяти цей стілець?|Можно взять этот стул?
+D das Fenster|вікно|окно|.616|.33|Wir sitzen gern am Fenster.|Ми любимо сидіти біля вікна.|Мы любим сидеть у окна.
+A Die Dame dort möchte ein Croissant. Zeigst du es mir?|Он та пані хоче круасан. Покажеш мені?|Вон та дама хочет круассан. Покажешь мне?|das Croissant
+A Jemand hat etwas mit Butter und Salz bestellt.|Хтось замовив щось із маслом і сіллю.|Кто-то заказал что-то с маслом и солью.|die Brezel
+A Noch zwei Espresso! Wo mache ich die?|Ще два еспресо! Де я їх роблю?|Ещё два эспрессо! Где я их делаю?|die Kaffeemaschine
+A Der Gast hat Durst. Bring ihm etwas Wasser!|Гість хоче пити. Принеси йому води!|Гость хочет пить. Принеси ему воды!|das Glas
+A Und zum Geburtstag? Natürlich etwas Süßes!|А на день народження? Звісно, щось солодке!|А на день рождения? Конечно, что-то сладкое!|der Kuchen
+Z Vielen Dank und bis zum nächsten Mal!|Дуже дякую і до наступного разу!|Большое спасибо и до следующего раза!
+@ 023|de|bahnhof|tram|male-adult-06:Jonas|female-adult-07:Frau Brandt
+? Hallo! Ich hole meine Schwester vom Bahnhof ab. Fährst du mit?|Привіт! Я зустрічаю сестру на вокзалі. Поїдеш зі мною?|Привет! Я встречаю сестру на вокзале. Поедешь со мной?
+> So, Gleis drei. Fragen wir mal die Dame dort.|Так, третя колія. Спитаймо он ту пані.|Так, третий путь. Спросим вон ту даму.
+H Kann ich Ihnen helfen?|Можу вам допомогти?|Могу вам помочь?
++ Ja, bitte. Von welchem Gleis fährt der Zug nach Köln?|Так, будь ласка. З якої колії їде потяг до Кельна?|Да, пожалуйста. С какого пути едет поезд в Кёльн?
+- Ja, bitte. Von welchem Gleis fährt der Zug in Köln?|Так. З якої колії їде потяг у Кельні?|Да. С какого пути едет поезд в Кёльне?|Куди? — nach Köln|Куда? — nach Köln
+- Nein, ich habe kein Gepäck.|Ні, у мене немає багажу.|Нет, у меня нет багажа.|Пропонують допомогу взагалі|Предлагают помощь вообще
+H Von Gleis fünf. Aber er hat zehn Minuten Verspätung.|З п’ятої колії. Але він запізнюється на десять хвилин.|С пятого пути. Но он опаздывает на десять минут.
++ Dann schaffe ich den Anschluss vielleicht nicht.|Тоді я, мабуть, не встигну на пересадку.|Тогда я, возможно, не успею на пересадку.
+- Dann fahre ich zehn Minuten früher.|Тоді я поїду на десять хвилин раніше.|Тогда я поеду на десять минут раньше.|Verspätung — пізніше, а не раніше|Verspätung — позже, а не раньше
+- Schön, dann ist er schon da.|Чудово, то він уже тут.|Отлично, значит, он уже здесь.|Потяг ще в дорозі|Поезд ещё в пути
+H Müssen Sie denn umsteigen?|А вам треба пересідати?|А вам нужно пересаживаться?
++ Ja, in Köln. Ich fahre weiter nach Bonn.|Так, у Кельні. Я їду далі до Бонна.|Да, в Кёльне. Я еду дальше в Бонн.
+- Ja, ich steige in Köln ein.|Так, я сідаю в Кельні.|Да, я сажусь в Кёльне.|ein·steigen — сідати, um·steigen — пересідати|ein·steigen — садиться, um·steigen — пересаживаться
+- Nein, ich fahre in Köln weiter.|Ні, я в Кельні їду далі.|Нет, я в Кёльне еду дальше.|Їде далі іншим потягом → Ja|Едет дальше другим поездом → Ja
+D der Zug|потяг|поезд|.09|.42|Der Zug hält hier nur zwei Minuten.|Потяг стоїть тут лише дві хвилини.|Поезд стоит здесь всего две минуты.
+D die Tür|двері|дверь|.205|.56|Bitte nicht in der Tür stehen bleiben!|Не стійте, будь ласка, у дверях!|Не стойте, пожалуйста, в дверях!
+D der Bahnsteig|платформа|платформа|.4|.76|Wir warten auf dem Bahnsteig.|Ми чекаємо на платформі.|Мы ждём на платформе.
+D die Uhr|годинник|часы|.587|.21|Schau auf die Uhr, wir sind zu spät!|Глянь на годинник, ми запізнилися!|Посмотри на часы, мы опоздали!
+D die Bank|лавка|скамейка|.597|.6|Setz dich auf die Bank, ich hole Kaffee.|Сядь на лавку, я принесу кави.|Сядь на скамейку, я принесу кофе.
+D der Fahrkartenautomat|квитковий автомат|билетный автомат|.664|.47|Am Fahrkartenautomaten kann man mit Karte zahlen.|У квитковому автоматі можна платити карткою.|В билетном автомате можно платить картой.
+D der Mülleimer|смітник|мусорный бак|.735|.69|Wirf den Becher in den Mülleimer!|Кинь стаканчик у смітник!|Брось стаканчик в мусорный бак!
+D der Gepäckwagen|візок для багажу|багажная тележка|.813|.655|Mit dem Gepäckwagen geht es leichter.|З візком для багажу легше.|С багажной тележкой легче.
+D der Kiosk|кіоск|киоск|.87|.44|Am Kiosk gibt es auch Fahrpläne.|У кіоску є й розклади.|В киоске есть и расписания.
+D die Zeitung|газета|газета|.93|.575|Ich kaufe mir eine Zeitung für die Fahrt.|Я куплю собі газету в дорогу.|Я куплю себе газету в дорогу.
+A Der Koffer ist so schwer! Was hilft uns?|Валіза така важка! Що нам допоможе?|Чемодан такой тяжёлый! Что нам поможет?|der Gepäckwagen
+A Ich habe noch keine Fahrkarte. Wo kaufe ich eine?|У мене ще немає квитка. Де його купити?|У меня ещё нет билета. Где его купить?|der Fahrkartenautomat
+A Mein Becher ist leer. Wohin damit?|Мій стаканчик порожній. Куди його?|Мой стаканчик пустой. Куда его?|der Mülleimer
+A Wie spät ist es eigentlich?|А котра вже година?|А который вообще час?|die Uhr
+A Mir tun die Füße weh. Wo kann ich mich hinsetzen?|У мене болять ноги. Де мені сісти?|У меня болят ноги. Где мне сесть?|die Bank
+Z Gute Fahrt! Und vergessen Sie Ihr Gepäck nicht!|Щасливої дороги! І не забудьте багаж!|Счастливого пути! И не забудьте багаж!
+@ 203|de|gericht|tram|female-adult-15:Anna|business-male-01:Herr Dr. Vogt
+? Guten Tag! Heute ist meine Verhandlung. Können Sie mich begleiten?|Добрий день! Сьогодні моє судове засідання. Можете піти зі мною?|Добрый день! Сегодня моё судебное заседание. Можете пойти со мной?
+> Das ist der Gerichtssaal. Mein Anwalt wartet schon.|Це судова зала. Мій адвокат уже чекає.|Это зал суда. Мой адвокат уже ждёт.
+H Haben Sie den Mietvertrag und die Fotos dabei?|У вас із собою договір оренди й фото?|У вас с собой договор аренды и фото?
++ Ja, alles liegt in der Akte. Das sind unsere Beweise.|Так, усе лежить у справі. Це наші докази.|Да, всё лежит в деле. Это наши доказательства.
+- Ja, ich habe den Vertrag schon gekündigt.|Так, я вже розірвав(ла) договір.|Да, я уже расторг(ла) договор.|Питали, чи договір із собою|Спросили, с собой ли договор
+- Nein, die Beweise liegen in der Akte.|Ні, докази лежать у справі.|Нет, доказательства лежат в деле.|Лежать у справі → отже, Ja|Лежат в деле → значит, Ja
+H Der Vermieter behauptet, Sie hätten den Schaden verursacht.|Орендодавець стверджує, що ви завдали шкоди.|Арендодатель утверждает, что вы причинили ущерб.
++ Das stimmt nicht. Der Schaden war schon vor meinem Einzug da.|Це неправда. Пошкодження було ще до мого заселення.|Это неправда. Повреждение было ещё до моего заселения.
+- Das stimmt. Der Schaden war schon vor meinem Einzug da.|Це правда. Пошкодження було ще до заселення.|Это правда. Повреждение было ещё до заселения.|Ви заперечуєте → Das stimmt nicht|Вы возражаете → Das stimmt nicht
+- Das stimmt nicht. Der Schaden wäre vor meinem Einzug da.|Це неправда. Пошкодження було б до заселення.|Это неправда. Повреждение было бы до заселения.|Факт у минулому → war|Факт в прошлом → war
+H Gut. Gibt es dafür Zeugen?|Добре. Чи є цьому свідки?|Хорошо. Есть ли этому свидетели?
++ Meine Nachbarin kann das bezeugen. Sie wird heute aussagen.|Моя сусідка може це засвідчити. Вона сьогодні дасть свідчення.|Моя соседка может это подтвердить. Она сегодня даст показания.
+- Meine Nachbarin hat mich angezeigt.|Сусідка подала на мене заяву.|Соседка подала на меня заявление.|anzeigen — заявити на когось|anzeigen — заявить на кого-то
+- Meine Nachbarin wird heute verurteilt.|Сусідку сьогодні засудять.|Соседку сегодня осудят.|aus·sagen — свідчити, verurteilen — засудити|aus·sagen — давать показания, verurteilen — осудить
+D die Richterbank|суддівський стіл|судейский стол|.44|.47|Die Vorsitzende nimmt an der Richterbank Platz.|Головуюча сідає за суддівський стіл.|Председательствующая садится за судейский стол.
+D die Akte|справа (папка)|дело (папка)|.168|.59|Der Anwalt hat Einsicht in die Akte bekommen.|Адвокат отримав доступ до справи.|Адвокат получил доступ к делу.
+D das Gesetzbuch|кодекс|кодекс|.813|.585|Im Gesetzbuch steht das ganz eindeutig.|У кодексі це написано однозначно.|В кодексе это написано однозначно.
+D das Mikrofon|мікрофон|микрофон|.74|.53|Sprechen Sie bitte direkt ins Mikrofon.|Говоріть, будь ласка, просто в мікрофон.|Говорите, пожалуйста, прямо в микрофон.
+D die Karaffe|графин|графин|.239|.543|In der Karaffe ist frisches Wasser.|У графині свіжа вода.|В графине свежая вода.
+D die Tür|двері|дверь|.325|.39|Die Öffentlichkeit wartet noch vor der Tür.|Публіка ще чекає за дверима.|Публика ещё ждёт за дверью.
+D das Fenster|вікно|окно|.866|.25|Durch die hohen Fenster fällt viel Licht.|Крізь високі вікна падає багато світла.|Через высокие окна падает много света.
+A Ich muss einen Paragrafen nachschlagen. Was brauche ich?|Мені треба знайти параграф. Що мені потрібно?|Мне нужно найти параграф. Что мне нужно?|das Gesetzbuch
+A Man versteht Sie hinten nicht. Kommen Sie näher heran!|Вас позаду не чути. Підійдіть ближче!|Вас сзади не слышно. Подойдите ближе!|das Mikrofon
+A Wo sitzt eigentlich der Vorsitzende?|А де сидить головуючий?|А где сидит председательствующий?|die Richterbank
+A Holen Sie bitte unsere Unterlagen!|Принесіть, будь ласка, наші документи!|Принесите, пожалуйста, наши документы!|die Akte
+Z Sehr überzeugend! Das Urteil wird in zwei Wochen verkündet.|Дуже переконливо! Вирок оголосять за два тижні.|Очень убедительно! Решение объявят через две недели.
+@ 024|en|markt|fuss|male-adult-06:Jonas|female-adult-01:Mrs. Keller
+? Good morning! I'm going to the market. Want to come along?|Доброго ранку! Я йду на ринок. Підеш зі мною?|Доброе утро! Я иду на рынок. Пойдёшь со мной?
+> Here we are. Mrs. Keller has the best fruit in town.|Ми на місці. У пані Келлер найкращі фрукти в місті.|Мы на месте. У госпожи Келлер лучшие фрукты в городе.
+H Good morning! What can I get you?|Доброго ранку! Що бажаєте?|Доброе утро! Что желаете?
++ I'd like two pounds of potatoes, please.|Мені, будь ласка, кілограм картоплі.|Мне, пожалуйста, килограмм картошки.
+- I like two pounds of potatoes, please.|Мені подобається кілограм картоплі.|Мне нравится килограмм картошки.|I'd like — «я хотів би / хотіла б»|I'd like — «я хотел(а) бы»
+- I'd like two pounds of potato, please.|Мені кілограм картоплина.|Мне килограмм картофелина.|two pounds of → potatoes|two pounds of → potatoes
+H Sure. Anything else?|Звісно. Ще щось?|Конечно. Ещё что-нибудь?
++ Yes, how much are the apples?|Так, скільки коштують яблука?|Да, сколько стоят яблоки?
+- Yes, how many are the apples?|Так, скільки штук яблук?|Да, сколько штук яблок?|Ціна → how much|Цена → how much
+- Yes, how much is the apples?|Так, скільки коштує яблука?|Да, сколько стоит яблоки?|apples — множина → are|apples — множественное → are
+H Three dollars a bag. They're really crisp.|Три долари за пакет. Дуже хрумкі.|Три доллара за пакет. Очень хрустящие.
++ Great, I'll take a bag.|Чудово, візьму пакет.|Отлично, возьму пакет.
+- Great, I took a bag.|Чудово, я взяв(ла) пакет.|Отлично, я взял(а) пакет.|Рішення зараз → I'll take|Решение сейчас → I'll take
+- No, thanks. I don't need a receipt.|Ні, дякую. Чек не потрібен.|Нет, спасибо. Чек не нужен.|Про чек ще не питали|О чеке ещё не спрашивали
+D an apple|яблуко|яблоко|.096|.585|These apples are on sale today.|Ці яблука сьогодні зі знижкою.|Эти яблоки сегодня со скидкой.
+D a pear|груша|груша|.165|.585|Try this pear, it's so ripe!|Скуштуй цю грушу, вона така стигла!|Попробуй эту грушу, она такая спелая!
+D an orange|апельсин|апельсин|.232|.578|I make juice out of the oranges.|З апельсинів я роблю сік.|Из апельсинов я делаю сок.
+D a carrot|морква|морковь|.268|.617|You need three carrots for the soup.|Для супу потрібні три моркви.|Для супа нужны три моркови.
+D a scale|ваги|весы|.141|.525|Put the bag on the scale, please.|Покладіть пакет на ваги, будь ласка.|Положите пакет на весы, пожалуйста.
+D a crate|ящик|ящик|.145|.74|Can you move that crate for me?|Можеш посунути той ящик?|Можешь подвинуть тот ящик?
+D a potato|картопля|картофель|.795|.655|The potatoes are grown locally.|Картоплю вирощують поблизу.|Картофель выращивают поблизости.
+D a tomato|помідор|помидор|.836|.595|The tomatoes aren't ripe yet.|Помідори ще не стиглі.|Помидоры ещё не спелые.
+D a cabbage|капуста|капуста|.92|.598|I cook with cabbage a lot in winter.|Узимку я часто готую з капустою.|Зимой я часто готовлю с капустой.
+D lettuce|салат (листя)|салат (листья)|.875|.655|Could you wash the lettuce?|Можеш помити салат?|Можешь помыть салат?
+D a stall|ринковий прилавок|рыночный прилавок|.24|.4|Everything at this stall is fresh.|На цьому прилавку все свіже.|На этом прилавке всё свежее.
+A Can you help me out? This lady wants three pears.|Допоможеш? Ця пані хоче три груші.|Поможешь? Эта дама хочет три груши.|a pear
+A And two pounds of carrots, please!|І кілограм моркви, будь ласка!|И килограмм моркови, пожалуйста!|a carrot
+A Weigh the apples, please. What do you need?|Зваж яблука, будь ласка. Що тобі потрібно?|Взвесь яблоки, пожалуйста. Что тебе нужно?|a scale
+A He's making soup. He'll take a whole cabbage.|Він варить суп. Він візьме цілу капусту.|Он варит суп. Он возьмёт целую капусту.|a cabbage
+Z Thanks, you've been a big help! See you Saturday!|Дякую, ти дуже допомагаєш! До суботи!|Спасибо, ты очень помогаешь! До субботы!

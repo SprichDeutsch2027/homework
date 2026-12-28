@@ -4049,3 +4049,12 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Задание упражнения («… Відповідай уголос.») не менялось. REGELN.md (раздел 8) и `say_test.py` поправлены.
 - Проверка: `say_test.py` — de98_U16, 1440×900 и телефон: всё прошло. Не проверено: Safari, живой звонок.
 - Откатить: `git revert` этого коммита.
+
+## 🏙 Живой город — новый 3D-мир (28.12.2026, образец; на сайте пока нет)
+Заказ преподавателя 28.12, 19:04. План — документ проекта `claude/ПЛАН_Живой_город.md`. Страница `stadt.html`, код `stadt/`:
+- `buehne.js` — сцена: фотолокация (`stadt/o/ID.webp`, `_m` для телефона) + глубина (`ID.png`: R·256+G — обратное расстояние, `ID.json`: горизонт, высота камеры, угол, свет) → рельеф; тени — тот же рельеф с ShadowMaterial; люди Rocketbox (MIT, `stadt/p/*.glb`) и движения (`stadt/b/<f|m>_<имя>.bin`); губы по буквам; сдвиг кадра `versatz`/`rahmen`, осмотр `schau` (сдвиг объектива, не поворот); окна трамвая — `tram_maske.png` + `fluss.webp`.
+- `stadt.js` — сюжет: улица → приглашение → дорога (повторение) → место (разговор, предметы, просьбы, предложения) → итог → `karte.js`. `wort.js` — память (`sd_stadt`), `stimme.js` — записи (`words/audio/<язык>/v5.json`; нет записи — тишина).
+- Темы: `tools/stadt/themen.txt` → `python3 tools/stadt/bau.py` → `stadt/t/`. Поднять `?v=` в `stadt.html` и импортах при правках.
+- Новая локация: картинка Gemini (16:9, уровень глаз, пустой пол впереди) → `hor.py картинка:innen|aussen` (горизонт, высота) → `ort.py ID картинка горизонт высота 52` → `stadt/o/`; предметы — `finde.py`, проверить глазами. Модели ONNX: onnx-community/depth-anything-v2-small, tidus2102/Real-ESRGAN (x2plus) в `/tmp/rb/ml`.
+- Люди: `leute.mjs ID` (вход — codepawl/rocketbox-avatars-glb `objects/`), движения: `conv.py` (fbx → glb, нужен bpy) и `bew.py`.
+- Проверка: `stadt.html?test=1&ab=ort&st=24`, `&tl=en`, `&ab=karte`, `&st=21` (дорога). Образец одним файлом — `tools/stadt/eine_seite.py`.
