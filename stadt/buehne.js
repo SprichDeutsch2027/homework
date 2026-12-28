@@ -14,12 +14,12 @@ export class Buehne{
     Object.assign(S.camera,{left:-4.5,right:4.5,top:4.5,bottom:-4.5,near:.5,far:24});this.s.add(this.sun,this.sun.target);
     this.fill=new T.DirectionalLight(0xffffff,.35);this.s.add(this.fill,this.fill.target);
     this.pm=new T.PMREMGenerator(r);this.cam={p:V(0,1.6,0),b:V(0,1.45,-4),z:1};this.schau=0;this.neig=0;this.atem=1;
-    this.gl=new T.GLTFLoader;this.gl.setMeshoptDecoder(T.MeshoptDecoder);this.clips={};this.gross();addEventListener('resize',()=>this.gross());
+    this.gl=new T.GLTFLoader;this.gl.setMeshoptDecoder(T.MeshoptDecoder);this.clips={};this.gross();addEventListener('resize',()=>this.gross());if(window.ResizeObserver)new ResizeObserver(()=>this.gross()).observe(this.cv);   // стили могли прийти позже движка: размер берём заново
     this.lahm=0;this.last=performance.now();
     this.loop=()=>{if(this.aus)return;requestAnimationFrame(this.loop);const n=performance.now(),d=Math.min(.05,(n-this.last)/1000);this.last=n;if(d<.05){this.mw=(this.mw||.016)*.96+d*.04;if(this.mw>.027&&++this.lahm>90){this.lahm=0;this.mw=.016;const q=this.r.getPixelRatio();if(q>1){this.r.setPixelRatio(Math.max(1,q*.78));this.gross()}else if(this.sun.shadow.mapSize.x>1024){this.sun.shadow.mapSize.set(1024,1024);this.sun.shadow.map?.dispose();this.sun.shadow.map=null}}}if(!document.hidden){for(let i=1;i<(this.schnell||1);i++)this.schritt(.05,1);this.schritt(d)}};
   }
   los(){this.last=performance.now();this.loop()}
-  gross(){const w=this.cv.clientWidth||innerWidth,h=this.cv.clientHeight||innerHeight;this.r.setSize(w,h,false);this.c.aspect=w/h;this.sicht()}
+  gross(){const w=this.cv.clientWidth||innerWidth,h=this.cv.clientHeight||innerHeight;if(w===this.gw&&h===this.gh)return;this.gw=w;this.gh=h;this.r.setSize(w,h,false);this.c.aspect=w/h;this.sicht()}
   sicht(){const o=this.ort;if(!o)return;const f=T.MathUtils.degToRad(o.d.fov),h=2*Math.tan(f/2),w=h*o.d.asp,a=this.c.aspect;   // кадр не шире фотографии
     const sv=this.versatz||0;let k=Math.min(h*.96/(1+Math.abs(sv)),w*.97/a);this.c.fov=T.MathUtils.radToDeg(2*Math.atan(k/this.cam.z/2));this.c.updateProjectionMatrix();const M=this.c.projectionMatrix,vs=(o.d.hor-.5)/o.f;M.elements[9]=M.elements[5]*vs-sv;this.c.projectionMatrixInverse.copy(M).invert();this.rand=Math.max(0,w*.49/(k*a/2/this.cam.z)-1);this.schau=cl(this.schau||0,-this.rand,this.rand)}
   // сдвиг кадра, чтобы голова стояла на нужной высоте над панелью (oben — доля полувысоты)
