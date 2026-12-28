@@ -39,6 +39,18 @@
 "s": "lesson"
 }
 ],
+"abdichten": [
+{
+"w": "abdichten",
+"t": [
+"загер",
+"уплот",
+"ущіль"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/abdichten.webp",
+"s": "lesson"
+}
+],
 "abend": [
 {
 "w": "der Abend",
@@ -108,6 +120,19 @@
 ],
 "i": "img/bank/de/abfall.webp",
 "s": "gemini"
+}
+],
+"abfluss": [
+{
+"w": "der Abfluss",
+"t": [
+"злив",
+"слив",
+"сток",
+"стік"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/abfluss.webp",
+"s": "lesson"
 }
 ],
 "abfragen": [
@@ -2047,6 +2072,20 @@
 ],
 "i": "img/T001/a_begruessung.webp",
 "s": "chalk"
+}
+],
+"beheben": [
+{
+"w": "beheben",
+"t": [
+"полом",
+"устра",
+"усуну",
+"ущерб",
+"шкоду"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/beheben.webp",
+"s": "lesson"
 }
 ],
 "bei den eltern wohnen": [
@@ -9243,6 +9282,28 @@
 "s": "chalk"
 }
 ],
+"klemmen": [
+{
+"w": "klemmen",
+"t": [
+"заеда",
+"застр",
+"заїда"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/klemmen.webp",
+"s": "lesson"
+}
+],
+"klempner": [
+{
+"w": "der Klempner",
+"t": [
+"санте"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/klempner.webp",
+"s": "lesson"
+}
+],
 "klettern": [
 {
 "w": "klettern",
@@ -9600,6 +9661,17 @@
 ],
 "i": "img/T004/a_kostenlos.webp",
 "s": "chalk"
+}
+],
+"kostenvoranschlag": [
+{
+"w": "der Kostenvoranschlag",
+"t": [
+"кошто",
+"смета"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/kostenvoranschlag.webp",
+"s": "lesson"
 }
 ],
 "krankenhaus": [
@@ -11688,6 +11760,18 @@
 ],
 "i": "img/T003/a_noch-einmal.webp",
 "s": "chalk"
+}
+],
+"notdienst": [
+{
+"w": "der Notdienst",
+"t": [
+"авари",
+"аварі",
+"служб"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/notdienst.webp",
+"s": "lesson"
 }
 ],
 "notfall": [
@@ -17208,6 +17292,18 @@
 ],
 "i": "img/bank/de/verstehen.webp",
 "s": "gemini"
+}
+],
+"verstopft": [
+{
+"w": "verstopft",
+"t": [
+"забит",
+"засмі",
+"засор"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/verstopft.webp",
+"s": "lesson"
 }
 ],
 "verständigen": [

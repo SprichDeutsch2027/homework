@@ -312,5 +312,16 @@
    "uk": "замінити",
    "ru": "заменить"
   }
- ]
+ ],
+ "read": {
+  "t": "Das Rauschen in der Wand",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Clara braucht Rat",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de95_U16_B1_2026-12-28.html"
 }
