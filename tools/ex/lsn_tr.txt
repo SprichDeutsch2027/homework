@@ -839,3 +839,13 @@ auf einen anderen Kanal umschalten | перемкнути на інший кан
 das Konto mit Freunden teilen | користуватися акаунтом разом із друзями | пользоваться аккаунтом вместе с друзьями
 das Abo online kündigen | скасувати підписку онлайн | отменить подписку онлайн
 meiner Freundin das Ende verraten | розкрити подрузі кінець | раскрыть подруге концовку
+in der Beziehung treu bleiben | залишатися вірним у стосунках | оставаться верным в отношениях
+sich in eine Kollegin verlieben | закохатися в колегу | влюбиться в коллегу
+den Freund in Rom sehr vermissen | дуже сумувати за хлопцем, який у Римі | очень скучать по парню, который в Риме
+seit drei Jahren zusammen sein | бути разом уже три роки | быть вместе уже три года
+sich mit der Freundin versöhnen | помиритися з подругою | помириться с подругой
+der Freundin im Urlaub einen Antrag machen | освідчитися дівчині у відпустці | сделать девушке предложение в отпуске
+schnell einen Kompromiss finden | швидко знайти компроміс | быстро найти компромисс
+mit Lukas per Nachricht Schluss machen | розійтися з Лукасом через повідомлення | расстаться с Лукасом через сообщение
+Übrigens sind Julia und Markus vor fünf Jahren in Wien zusammengekommen. | До речі, Юлія і Маркус почали зустрічатися п’ять років тому у Відні. | Кстати, Юлия и Маркус начали встречаться пять лет назад в Вене.
+Ich habe Schmetterlinge im Bauch. | У мене метелики в животі. | У меня бабочки в животе.
