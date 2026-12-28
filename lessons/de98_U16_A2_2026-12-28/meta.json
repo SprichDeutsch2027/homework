@@ -315,5 +315,15 @@
    "uk": "напої",
    "ru": "напитки"
   }
- ]
+ ],
+ "read": {
+  "t": "Der erste Kurstag",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Pst, ein Geheimnis!",
+  "a": 0,
+  "v": 1
+ }
 }
