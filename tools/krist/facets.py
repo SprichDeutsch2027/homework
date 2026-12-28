@@ -28,6 +28,11 @@ for l in open("tools/welt/bring.txt"):      # просьбы «Принеси» 
     if l[0] != "#" and l.strip():
         w_, *z_ = l.rstrip("\n").split("|")
         for i_ in (0, 3): S.setdefault(z_[i_], (z_[i_ + 1], z_[i_ + 2])); E.setdefault(w_.lower(), {}).setdefault(z_[i_], (0, 0, z_[i_ + 1], z_[i_ + 2], 0))
+for fn_, ix_ in (("platz", ((3, None), (6, None))), ("weg", ((1, 0), (7, 0)))):      # «Поставь на место», «Покажи дорогу»
+    for l in open(f"tools/welt/{fn_}.txt"):
+        if l[0] == "#" or not l.strip(): continue
+        z_ = [x.strip() for x in l.rstrip("\n").split("|")]; MB = dict(tisch="der Tisch", sofa="das Sofa", bett="das Bett", regal="das Regal", schrank="der Schrank", kommode="die Kommode", herd="der Herd", kuehl="der Kühlschrank", tuer="die Tür", betten="das Bett", stuehle="der Stuhl", wand="die Wand")
+        for i_, k_ in ix_: S.setdefault(z_[i_], (z_[i_ + 1], z_[i_ + 2])); E.setdefault((z_[0] if fn_ == "weg" else MB[z_[1]]).lower(), {}).setdefault(z_[i_], (0, 0, z_[i_ + 1], z_[i_ + 2], 0))
 HE = {s for s in S if heard(s)}; print("предложений", len(S), "озвучено", len(HE))
 GA = {}      # выражения сада: слово → [левая часть, глагол, правая, uk, ru, предложение, неверные]
 for x in json.load(open("words/data/garten/de.json")):
