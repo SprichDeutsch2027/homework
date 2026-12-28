@@ -318,8 +318,9 @@
  ],
  "read": {
   "t": "Der erste Kurstag",
-  "a": 0,
-  "v": 1
+  "a": 1,
+  "v": 2,
+  "n": 0
  },
  "talk": {
   "t": "Pst, ein Geheimnis!",

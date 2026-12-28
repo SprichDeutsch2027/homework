@@ -315,14 +315,15 @@
  ],
  "read": {
   "t": "Das Rauschen in der Wand",
-  "a": 1,
-  "v": 2,
-  "n": 0
+  "a": 5,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Clara braucht Rat",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de95_U16_B1_2026-12-28.html"
 }
