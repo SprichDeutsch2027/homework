@@ -3896,6 +3896,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Озвучка: запуск 52192710306 (ветка feat/voice-c1-2026-12-28): de0 — 161 пример, de1–13 — 2171 слово тем C1. Готово → выложить по обычному порядку, пересобрать станции.
 - `sprint.html`: `lvs()` — если уровень выбран учеником (`goal.set`), новые слова начинаются с него. `home.js?v=4` — карточки станций `.ub`.
 - Рисунки в git лежат вне sparse-checkout: добавлять `git add --sparse words/img/bank/de`.
+### 🔊 Записи 3D-метро и замена старых (28.12, audio v15; разрешение преподавателя 28.12, 09:59: «можно выкладывать записи для метро»)
+
+- Выложено 977: реплики ведущей, примеры бедных станций, 161 пример B2–C1, первые 510 слов тем C1, замена старых записей (где новая не хуже). Судья не принял 55 — список слов: die Karies, gären, der Smoking, der Urheber, die Medienzeit, das Gate, Black Tie, die Plombe, der Wirt, die WG, der Gruß, die Ärztin, die Hantel … (у заменяемых осталась прежняя запись); «Im Sack sind Kartoffeln.» не вышло второй раз — проще заменить предложение.
+- Станции пересобраны: C1 — 53 % слов B2 и выше. Ещё пишутся: 52166555082 de3–7 (названия станций), 52192710306 de4–13 (слова C1). Дальше: скачать готовые части → choose → jpush → jres → put → push → пересобрать `stationen.py` с новым списком.
+
 ### 🔊 Записи уроков — новым голосом (28.12, audio v14)
 
 - 2440 записей слов и предложений из уроков (запуск 52135807394, разрешение преподавателя 27.12, 18:50) — в хранилище. Независимая проверка: 2456 прослушано, 2313 дословно; 16 спорных не поставлены: «sich beschweren über», «erstatten jdm etw.», «das Top-Management», «Das Rad war ein Schnäppchen.», «festsitzen», «Ich habe eine Prepaid-Karte.», «die Schulpflicht», «Den Chef siezen alle.», «die Karenz», «Am Sonntag faulenze ich.» и 6 английских — на перезапись.
