@@ -2171,7 +2171,7 @@
     });
   }
 
-  /* --- 3.4 картинка: камера медленно ездит по сцене --- */
+  /* --- 3.4 картинка: стоит неподвижно (28.12.2026, преподаватель: «сделай её статической»). Раньше «камера» ездила по ней (scale до 1,22), замер круга видел край картинки за кругом: окна видео уходили наверх, круг мигал — не возвращать движение --- */
   /* 18.12 (просьба преподавателя): «Расскажи по картинке» в говорении — в круге сразу картинка (вместо текста пунктов), наводящие вопросы — под 💡.
      Копия картинки — .gm-picin в начале упражнения (видна только в круге); пункты .it в круге скрыты (CSS gm-picx), в куски и линзу не идут. */
   const picX = g => !!g && g.kind !== "memo" && secShort(g) === RTX.speak && !/^3\.11$/.test(g.num) && g.els.some(e => (e.matches(".pic") ? e : e.querySelector(".pic")) && (e.matches(".pic") ? e : e.querySelector(".pic")).querySelector("img,svg"))
@@ -2188,7 +2188,6 @@
     g.el.querySelectorAll(".pic img,.gm-picin img").forEach(im => {
       if (im.parentElement.classList.contains("sd-gm-kb")) return;
       const w = document.createElement("span"); w.className = "sd-gm-kb"; im.parentElement.insertBefore(w, im); w.appendChild(im);
-      w.onclick = () => w.classList.toggle("stop");
     });
   }
 
@@ -4012,16 +4011,13 @@ html.gm .sd-gm-msg .hint{display:block;font-size:13.5px}
 .sd-gm-say{position:absolute;right:6px;top:6px;border:0;background:#EEF3F9;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:13px;line-height:26px;padding:0}
 html:not(.gm) .sd-gm-say{display:none}
 html:not(.gm) .sd-gm-msg,html:not(.gm) .sd-gm-kw{display:block}
-/* 3.4 камера */
+/* 3.4 картинка */
 .sd-gm-kb{display:block;overflow:hidden;border-radius:4px}
 .gm-nw{white-space:nowrap}.gm-nw .gap{white-space:normal}
 .gm-picin{display:none}html.gm-ring .page .gm-show.gm-picx .gm-picin{display:block;margin:0 auto;text-align:center}
 html.gm-ring .page .gm-show.gm-picx .gm-picin img,html.gm-ring .page .gm-show.gm-picx .gm-picin svg{display:block;width:100%;height:auto;max-height:calc(var(--gmpx,560px) / var(--rz,1));object-fit:contain;border-radius:14px;margin:0 auto;box-shadow:0 14px 34px -18px rgba(27,42,68,.55)}
 html.gm-ring .page .gm-show.gm-picx .it{display:none!important}
 .sd-gm-picq{font-size:1.06em;line-height:1.5;margin-bottom:10px!important}.sd-gm-picq p{margin:2px 0}.sd-gm-pqs{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 2px}.sd-gm-pqo{display:inline-block;padding:4px 11px;border:1.5px solid #C3D0E3;border-radius:14px;background:#fff;color:#2C4566;font-weight:600;line-height:1.35;cursor:pointer;transition:background .15s,border-color .15s}.sd-gm-pqo:hover,.sd-gm-pqo:focus-visible{border-color:#7357F6}.sd-gm-pqo.on{background:#FFE6A8;border-color:#D99A00;color:#2F2C28}
-html.gm .gm-show .sd-gm-kb img{animation:gm-kb 26s ease-in-out infinite alternate;transform-origin:30% 40%}
-html.gm .gm-show .sd-gm-kb.stop img{animation-play-state:paused}
-@keyframes gm-kb{0%{transform:scale(1)}35%{transform:scale(1.22) translate(4%,2%)}70%{transform:scale(1.18) translate(-5%,-2%)}100%{transform:scale(1.05) translate(1%,1%)}}
 /* запись голоса */
 .sd-gm-rec{display:none}html.gm .sd-gm-rec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 0 50px;padding:10px 12px;border-radius:18px;background:#FFF8EC;border:1.5px dashed #F2CF8E}
 .sd-gm-mic{position:relative;width:72px;height:72px;border-radius:50%;border:0;background:#fff;cursor:pointer;padding:0;flex:none;box-shadow:0 6px 14px -8px rgba(60,40,0,.6)}
