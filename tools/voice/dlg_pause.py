@@ -4,10 +4,10 @@ import json, re, subprocess, sys, os
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from g3_guard import level
-def gap(a, b):      # правило из начитки преподавателя: обычно ≈ 0,65 с; переспрос — сразу; раздумье — дольше; ответ на вопрос-выбор — быстрее
+def gap(a, b):      # правило из начитки преподавателя: обычно ≈ 0,65 с; переспрос — чуть быстрее; раздумье — дольше; ответ на вопрос-выбор — быстрее
     if re.match(r"(hm+|na ja|tja|ähm|well|um)\b", b.lower()): return .9
     w = re.findall(r"\w+", b.split("?")[0].lower()) if "?" in b[:25] else []
-    if w and len(w) <= 4 and set(w) <= set(re.findall(r"\w+", a.lower())): return .2
+    if w and len(w) <= 4 and set(w) <= set(re.findall(r"\w+", a.lower())): return .5      # 28.12: было .2 — у чтеца так лишь раз из четырёх
     return .4 if a.endswith("?") and " oder " in a else .65
 def trim(x, sr):
     n = sr // 100; db = 20 * np.log10(np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)) + 1e-6); on = np.flatnonzero(db > db.max() - 38); return x[max(0, on[0] - 2) * n:(on[-1] + 4) * n]
