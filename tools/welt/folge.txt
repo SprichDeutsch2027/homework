@@ -1,0 +1,109 @@
+# 🔧 «По порядку» (B2–C1): ## линия голос имя | A инструкция (звучит не в том порядке) | 1 2 3 шаги в верном порядке: слово | uk | ru | картинка (words/img/bank/de/tat_…) | = итог {верно;неверно;неверно} | uk | ru | правило | тема «Граматики»
+## 02 f Lisa
+A | Gestrichen wird erst, wenn der Boden abgedeckt ist. Und die Möbel müssen raus, bevor wir irgendetwas abdecken. | Фарбувати починаємо лише тоді, коли підлога накрита. А меблі треба винести, перш ніж щось накривати. | Красить начинаем только тогда, когда пол накрыт. А мебель нужно вынести, прежде чем что-то накрывать.
+1 | die Möbel raustragen | винести меблі | вынести мебель | moebel
+2 | den Boden abdecken | накрити підлогу | накрыть пол | boden
+3 | die Wand streichen | пофарбувати стіну | покрасить стену | wand
+= | Erst wenn alles abgedeckt ist, {wird gestrichen;gestrichen wird;ist gestrichen}. | Лише коли все накрите, фарбують. | Только когда всё накрыто, красят. | Passiv: was wird gemacht? | passiv
+## 03 m Marco
+A | Den Teig schiebst du erst in den Ofen, nachdem er eine Stunde geruht hat. Und vorher muss er natürlich gut geknetet werden. | Тісто став у піч лише після того, як воно годину відпочине. А перед тим його, звісно, треба добре вимісити. | Тесто ставь в печь только после того, как оно час отдохнёт. А до этого его, конечно, надо хорошо вымесить.
+1 | den Teig kneten | вимісити тісто | вымесить тесто | kneten
+2 | den Teig ruhen lassen | дати тісту відпочити | дать тесту отдохнуть | ruhen
+3 | das Brot backen | спекти хліб | испечь хлеб | backen
+= | Bevor der Teig ruht, {muss er geknetet werden;muss er kneten werden;er muss geknetet werden}. | Перш ніж тісто відпочиватиме, його треба вимісити. | Прежде чем тесто будет отдыхать, его надо вымесить. | muss + Partizip II + werden | passiv2
+## 04 f Nora
+A | Das Pflaster kommt erst drauf, wenn die Wunde sauber ist. Und bevor du sie überhaupt anfasst, wäschst du dir die Hände. | Пластир клеїмо лише тоді, коли рана чиста. А перш ніж узагалі її торкатися, миємо руки. | Пластырь клеим только тогда, когда рана чистая. А прежде чем вообще её трогать, моем руки.
+1 | die Hände waschen | помити руки | помыть руки | haende
+2 | die Wunde reinigen | очистити рану | очистить рану | wunde
+3 | das Pflaster aufkleben | наклеїти пластир | наклеить пластырь | pflaster
+= | Sobald {die Wunde sauber ist;ist die Wunde sauber;die Wunde ist sauber}, kommt das Pflaster drauf. | Щойно рана чиста, клеїмо пластир. | Как только рана чистая, клеим пластырь. | sobald … → Verb am Ende | wenn_als
+## 06 m Klaus
+A | Unterschreib den Vertrag erst, nachdem du ihn in Ruhe gelesen hast. Und zum Lesen lässt du dir vorher eine Kopie geben. | Підписуй договір лише після того, як спокійно його прочитаєш. А для читання спершу попроси копію. | Подписывай договор только после того, как спокойно его прочитаешь. А для чтения сначала попроси копию.
+1 | eine Kopie verlangen | попросити копію | попросить копию | kopie
+2 | den Vertrag lesen | прочитати договір | прочитать договор | vertrag
+3 | unterschreiben | підписати | подписать | unterschrift
+= | Ich habe erst unterschrieben, nachdem ich alles {gelesen hatte;lesen hatte;hatte gelesen}. | Договір було підписано лише після того, як усе було прочитано. | Договор был подписан только после того, как всё было прочитано. | nachdem + Plusquamperfekt | plusquam
+## 07 f Mara
+A | Zur Polizei gehst du erst, wenn die Karte gesperrt ist. Den Schaden meldest du der Bank, sobald du die Anzeige in der Hand hast. | До поліції йди лише тоді, коли картку заблоковано. Про збитки повідом банк, щойно матимеш на руках заяву. | В полицию иди только тогда, когда карта заблокирована. Об ущербе сообщи банку, как только заявление будет на руках.
+1 | die Karte sperren | заблокувати картку | заблокировать карту | sperren
+2 | Anzeige erstatten | подати заяву в поліцію | подать заявление в полицию | anzeige
+3 | den Schaden melden | повідомити про збитки | сообщить об ущербе | schaden
+= | Nach {dem Sperren der Karte;das Sperren der Karte;die Karte sperren} geht man zur Polizei. | Після блокування картки йдуть до поліції. | После блокировки карты идут в полицию. | sperren → das Sperren · nach + Dativ | nominal
+## 08 f Sophie
+A | Bevor du das Referat hältst, übst du es vor dem Spiegel. Und noch bevor du übst, schreibst du dir Stichwörter auf kleine Karten. | Перш ніж виступати з доповіддю, потренуйся перед дзеркалом. А ще до тренування запиши ключові слова на картках. | Прежде чем выступать с докладом, потренируйся перед зеркалом. А ещё до тренировки запиши ключевые слова на карточках.
+1 | Stichwörter aufschreiben | записати ключові слова | записать ключевые слова | karten
+2 | vor dem Spiegel üben | тренуватися перед дзеркалом | тренироваться перед зеркалом | spiegel
+3 | das Referat halten | виступити з доповіддю | выступить с докладом | referat
+= | Durch {das Üben;dem Üben;des Übens} vor dem Spiegel wird man sicherer. | Завдяки тренуванню перед дзеркалом почуваєшся впевненіше. | Благодаря тренировке перед зеркалом чувствуешь себя увереннее. | üben → das Üben · durch + Akkusativ | nominal
+## 09 m Ben
+A | Bevor der Essig hineinkommt, füllst du Natron in den Krater. Und den Vulkan musst du natürlich vorher erst mal formen. | Перш ніж лити оцет, насип у кратер соди. А вулкан, звісно, спершу треба зліпити. | Прежде чем лить уксус, насыпь в кратер соды. А вулкан, конечно, сначала надо слепить.
+1 | den Vulkan formen | зліпити вулкан | слепить вулкан | vulkan
+2 | Natron einfüllen | насипати соди | насыпать соды | natron
+3 | Essig dazugießen | долити оцту | долить уксуса | essig
+= | Kaum {war der Essig drin;der Essig war drin;der Essig drin war}, schäumte es schon. | Щойно влили оцет, як усе запінилося. | Едва влили уксус, как всё запенилось. | kaum + Verb + Subjekt | konnektoren
+## 10 m Tarik
+A | Bevor du deine Daten sicherst, schließ bitte das Ladekabel an. Und das Update startest du erst ganz zum Schluss. | Перш ніж зберігати дані, під’єднай, будь ласка, зарядку. А оновлення запускай аж наприкінці. | Прежде чем сохранять данные, подключи, пожалуйста, зарядку. А обновление запускай в самом конце.
+1 | das Ladekabel anschließen | під’єднати зарядку | подключить зарядку | ladekabel
+2 | die Daten sichern | зберегти дані | сохранить данные | daten
+3 | das Update starten | запустити оновлення | запустить обновление | update
+= | Ohne die Daten {zu sichern;sichern;gesichert}, sollte man kein Update starten. | Не зберігши даних, оновлення краще не запускати. | Не сохранив данные, обновление лучше не запускать. | ohne … zu + Infinitiv | zu_inf
+## 11 f Rosa
+A | Gegossen wird erst, nachdem der Baum im Loch steht. Aber vorher muss noch ein tiefes Loch gegraben werden. | Поливаємо лише після того, як дерево стоїть у ямі. Але перед тим ще треба викопати глибоку яму. | Поливаем только после того, как дерево стоит в яме. Но до этого ещё надо выкопать глубокую яму.
+1 | ein Loch graben | викопати яму | выкопать яму | loch
+2 | den Baum einsetzen | посадити дерево | посадить дерево | baum
+3 | den Baum gießen | полити дерево | полить дерево | giessen
+= | Nachdem das Loch {gegraben worden war;gegraben geworden war;graben worden war}, wurde der Baum gepflanzt. | Коли яму викопали, посадили дерево. | Когда яму выкопали, посадили дерево. | Passiv: gegraben worden war | passiv2
+## 13 f Clara
+A | Zur Sicherheitskontrolle gehst du erst, wenn du den Koffer aufgegeben hast. Und das geht nur, wenn du vorher online eingecheckt hast. | На контроль безпеки йди лише тоді, коли здано валізу. А це можливо, тільки якщо перед тим зареєструватися онлайн. | На контроль безопасности иди только тогда, когда чемодан сдан. А это возможно, только если до этого зарегистрироваться онлайн.
+1 | online einchecken | зареєструватися онлайн | зарегистрироваться онлайн | einchecken
+2 | den Koffer aufgeben | здати валізу | сдать чемодан | koffer
+3 | durch die Kontrolle gehen | пройти контроль | пройти контроль | kontrolle
+= | {Hat man den Koffer aufgegeben;Man hat den Koffer aufgegeben;Den Koffer hat man aufgegeben}, geht man zur Kontrolle. | Здавши валізу, йдуть на контроль. | Сдав чемодан, идут на контроль. | Hat man … = Wenn man … hat | wenn_als
+## 14 m Bruno
+A | Losklettern darfst du erst, wenn das Seil festgebunden ist. Und bevor du das Seil festbindest, ziehst du den Gurt an. | Лізти можна лише тоді, коли мотузку прив’язано. А перш ніж прив’язувати мотузку, вдягни страхувальний пояс. | Лезть можно только тогда, когда верёвка привязана. А прежде чем привязывать верёвку, надень страховочный пояс.
+1 | den Gurt anziehen | вдягнути пояс | надеть пояс | gurt
+2 | das Seil festbinden | прив’язати мотузку | привязать верёвку | seil
+3 | losklettern | почати лізти | начать лезть | klettern
+= | {Vor dem Klettern;Vor das Klettern;Vor klettern} prüft man noch einmal das Seil. | Перед тим як лізти, мотузку перевіряють ще раз. | Перед тем как лезть, верёвку проверяют ещё раз. | klettern → das Klettern · vor + Dativ | nominal
+## 15 f Mia
+A | Hochgeladen wird die Folge erst, nachdem du sie geschnitten hast. Und vor dem Schneiden nehmen wir sie natürlich erst mal auf. | Випуск завантажуємо лише після монтажу. А перед монтажем, звісно, спершу його записуємо. | Выпуск загружаем только после монтажа. А до монтажа, конечно, сначала его записываем.
+1 | die Folge aufnehmen | записати випуск | записать выпуск | aufnehmen
+2 | die Folge schneiden | змонтувати випуск | смонтировать выпуск | schneiden
+3 | die Folge hochladen | завантажити випуск на сайт | загрузить выпуск на сайт | hochladen
+= | Erst nach dem Schneiden {lade ich die Folge hoch;ich lade die Folge hoch;ich die Folge hochlade}. | Лише після монтажу я завантажую випуск. | Только после монтажа я загружаю выпуск. | Erst nach … + Verb + Subjekt | konnektoren
+## 16 m Albrecht
+A | Den Stimmzettel wirfst du erst in die Urne, nachdem du ihn gefaltet hast. Und bevor du ihn faltest, machst du in Ruhe dein Kreuz. | Бюлетень кидай в урну лише після того, як складеш. А перш ніж складати, спокійно постав хрестик. | Бюллетень бросай в урну только после того, как сложишь. А прежде чем складывать, спокойно поставь крестик.
+1 | ein Kreuz machen | поставити хрестик | поставить крестик | kreuz
+2 | den Zettel falten | скласти бюлетень | сложить бюллетень | falten
+3 | den Zettel einwerfen | кинути бюлетень в урну | бросить бюллетень в урну | urne
+= | Der Zettel, {den;der;dem} ich gefaltet habe, liegt jetzt in der Urne. | Складений мною бюлетень тепер лежить в урні. | Сложенный мной бюллетень теперь лежит в урне. | der Zettel → Akkusativ: den | relativ
+## 17 f Lisa
+A | Fotos machst du, bevor die Autos weggefahren werden. Aber noch vor den Fotos stellst du das Warndreieck auf. | Фотографуй, перш ніж машини приберуть. Але ще до фотографій постав знак аварійної зупинки. | Фотографируй, прежде чем машины уберут. Но ещё до фотографий поставь знак аварийной остановки.
+1 | das Warndreieck aufstellen | поставити аварійний знак | поставить аварийный знак | warndreieck
+2 | Fotos machen | зробити фото | сделать фото | fotos
+3 | die Straße frei machen | звільнити дорогу | освободить дорогу | strasse
+= | Die Unfallstelle {muss gesichert werden;muss sichern werden;muss gesichert worden}, bevor man Fotos macht. | Місце аварії треба убезпечити, перш ніж фотографувати. | Место аварии надо обезопасить, прежде чем фотографировать. | muss + Partizip II + werden | passiv2
+## 20 f Emma
+A | Bemalt wird die Schale erst, nachdem sie gebrannt worden ist. Vorher musst du sie aber noch auf der Scheibe formen. | Розписуємо миску лише після випалу. Але перед тим її ще треба сформувати на гончарному крузі. | Расписываем миску только после обжига. Но до этого её ещё надо сформовать на гончарном круге.
+1 | die Schale formen | сформувати миску | сформовать миску | formen
+2 | die Schale brennen | випалити миску | обжечь миску | brennen
+3 | die Schale bemalen | розписати миску | расписать миску | bemalen
+= | Zum Schluss wird die {gebrannte;brennende;gebrannten} Schale bemalt. | Наприкінці випалену миску розписують. | В конце обожжённую миску расписывают. | die Schale, die gebrannt wurde = die gebrannte Schale | partizip
+## 23 m Leo
+A | Verziert werden die Plätzchen erst, nachdem sie gebacken worden sind. Und bevor wir sie backen, stechen wir sie aus. | Печиво прикрашаємо лише після того, як воно спечеться. А перш ніж пекти, вирізаємо його формочками. | Печенье украшаем только после того, как оно испечётся. А прежде чем печь, вырезаем его формочками.
+1 | Plätzchen ausstechen | вирізати печиво | вырезать печенье | ausstechen
+2 | Plätzchen backen | спекти печиво | испечь печенье | plaetzchen
+3 | Plätzchen verzieren | прикрасити печиво | украсить печенье | verzieren
+= | Die Plätzchen {lassen sich leicht verzieren;lassen sich leicht verziert;lassen leicht zu verzieren}, sobald sie kalt sind. | Печиво легко прикрашати, щойно воно охолоне. | Печенье легко украшать, как только оно остынет. | sich lassen + Infinitiv = kann … werden | passiversatz
+## 24 m Willi
+A | Bevor du das Gerät aufschraubst, musst du den Stecker ziehen. Und den Akku tauschst du erst, wenn das Gerät offen ist. | Перш ніж розкручувати прилад, треба витягти вилку. А акумулятор міняй лише тоді, коли прилад відкрито. | Прежде чем раскручивать прибор, надо вытащить вилку. А аккумулятор меняй только тогда, когда прибор открыт.
+1 | den Stecker ziehen | витягти вилку | вытащить вилку | stecker
+2 | das Gerät aufschrauben | розкрутити прилад | раскрутить прибор | aufschrauben
+3 | den Akku tauschen | замінити акумулятор | заменить аккумулятор | akku
+= | Nachdem ich den Stecker {gezogen hatte;ziehen hatte;hatte gezogen}, habe ich das Gerät aufgeschraubt. | Спершу було витягнуто вилку, а потім розкручено прилад. | Сначала была вытащена вилка, а потом раскручен прибор. | nachdem + Plusquamperfekt | plusquam
+## 25 f Selin
+A | Bevor das Hemd in die Maschine kommt, behandelst du den Fleck. Und lies auf jeden Fall vorher das Etikett! | Перш ніж класти сорочку в машину, оброби пляму. І обов’язково спершу прочитай етикетку! | Прежде чем класть рубашку в машину, обработай пятно. И обязательно сначала прочитай этикетку!
+1 | das Etikett lesen | прочитати етикетку | прочитать этикетку | etikett
+2 | den Fleck behandeln | обробити пляму | обработать пятно | fleck
+3 | das Hemd waschen | випрати сорочку | постирать рубашку | hemd
+= | Dieses Hemd {darf nicht heiß gewaschen werden;darf nicht heiß waschen werden;darf nicht heiß gewaschen worden}. | Цю сорочку не можна прати в гарячій воді. | Эту рубашку нельзя стирать в горячей воде. | darf + Partizip II + werden | passiv2

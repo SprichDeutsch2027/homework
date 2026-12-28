@@ -1,0 +1,65 @@
+# ✉️ «Кому это сказать?» (B2–C1): ## линия голос | адресат f (на ты) | s (на Вы) f/m имя | a (официально) — подпись uk / ru | f s a: фраза | uk | ru | a — с {верно;неверно;неверно} | правило | тема
+## 01 f | s f | Kita-Leitung | керівництво дитсадка | руководство детсада
+f | Du, ich kann heute doch nicht. Der Kleine ist krank geworden. | Слухай, сьогодні все-таки не вийде. Малий захворів. | Слушай, сегодня всё-таки не получится. Малыш заболел.
+s | Frau Kern, ich müsste heute leider früher gehen. Mein Kind ist krank. | Пані Керн, на жаль, мені сьогодні треба піти раніше. Моя дитина хвора. | Госпожа Керн, к сожалению, мне сегодня нужно уйти раньше. Мой ребёнок болен.
+a | {Aufgrund der Erkrankung;Aufgrund die Erkrankung;Weil der Erkrankung} meines Kindes bitte ich um einen neuen Termin. | Через хворобу моєї дитини прошу призначити новий термін. | В связи с болезнью моего ребёнка прошу назначить новый срок. | aufgrund + Genitiv | genitiv
+## 02 m | s m | Hausverwaltung | управитель будинку | управляющая компания
+f | Bei mir ist es eiskalt, die Heizung spinnt schon wieder! | У мене крижаний холод, опалення знову дуріє! | У меня жуткий холод, отопление опять барахлит!
+s | Herr Lang, funktioniert Ihre Heizung zurzeit auch nicht? | Пане Ланг, у вас зараз теж не працює опалення? | Господин Ланг, у вас сейчас тоже не работает отопление?
+a | Hiermit teile ich Ihnen mit, dass die Heizung seit gestern {ausgefallen ist;ist ausgefallen;ausgefallen hat}. | Цим повідомляю, що від учора опалення не працює. | Настоящим сообщаю, что со вчерашнего дня отопление не работает. | dass … → Verb am Ende | weil
+## 03 f | s m | Restaurantkritik in der Zeitung | рецензія на ресторан у газеті | рецензия на ресторан в газете
+f | Boah, ist die Suppe versalzen, die kriege ich nicht runter! | Ох, суп пересолений, я його не подужаю! | Ох, суп пересолен, я его не осилю!
+s | Entschuldigung, die Suppe ist mir leider etwas zu salzig. | Перепрошую, суп для мене, на жаль, трохи засолоний. | Извините, суп для меня, к сожалению, немного солоноват.
+a | Geschmacklich {konnte die Suppe nicht überzeugen;die Suppe konnte nicht überzeugen;die Suppe nicht überzeugen konnte}. | За смаком суп не переконав. | По вкусу суп не убедил. | Position 1 + Verb + Subjekt | konnektoren
+## 04 m | s f | Arztbericht | лікарський звіт | врачебный отчёт
+f | Mir ist total schwindlig, ich glaub, ich klapp gleich um! | У мене страшенно паморочиться в голові, здається, я зараз упаду! | У меня жутко кружится голова, кажется, я сейчас упаду!
+s | Frau Doktor, mir ist seit gestern immer wieder schwindlig. | Пані докторе, у мене від учора раз у раз паморочиться в голові. | Доктор, у меня со вчерашнего дня то и дело кружится голова.
+a | Der Patient klagt seit gestern {über Schwindel;von Schwindel;um Schwindel}. | Пацієнт від учора скаржиться на запаморочення. | Пациент со вчерашнего дня жалуется на головокружение. | klagen über + Akkusativ | verb_praep
+## 05 f | s m | Mail an alle Kunden | лист усім клієнтам | письмо всем клиентам
+f | Tut mir echt leid, dass ich gestern so ausgerastet bin. | Справді, вибач за мій учорашній вибух. | Правда, прости меня за вчерашний срыв.
+s | Herr Lang, ich möchte mich für meinen Ton von gestern entschuldigen. | Пане Ланг, я хочу вибачитися за свій учорашній тон. | Господин Ланг, я хочу извиниться за свой вчерашний тон.
+a | Wir bedauern {die entstandenen;die entstehende;den entstandenen} Unannehmlichkeiten sehr. | Нам дуже прикро через завдані незручності. | Мы очень сожалеем о причинённых неудобствах. | die Unannehmlichkeiten, die entstanden sind | partizip
+## 06 m | s f | Personalabteilung | відділ кадрів | отдел кадров
+f | Nächste Woche habe ich frei, da hauen wir ans Meer ab! | Наступного тижня в мене вихідні, гайнемо на море! | На следующей неделе у меня отпуск, рванём на море!
+s | Frau Kern, wäre es möglich, dass ich nächste Woche Urlaub nehme? | Пані Керн, чи можна мені наступного тижня взяти відпустку? | Госпожа Керн, можно ли мне на следующей неделе взять отпуск?
+a | Hiermit beantrage ich Urlaub vom vierten {bis zum achten März;bis den achten März;bis zu achte März}. | Цим прошу надати відпустку з четвертого до восьмого березня. | Настоящим прошу предоставить отпуск с четвёртого по восьмое марта. | bis zum + -en (Dativ) | zeit
+## 07 f | s f | Mahnung per Einschreiben | нагадування рекомендованим листом | напоминание заказным письмом
+f | Du, kriege ich eigentlich noch die zwanzig Euro von neulich? | Слухай, а ті двадцять євро ти мені ще віддаси? | Слушай, а те двадцать евро ты мне ещё отдашь?
+s | Frau Kern, könnten Sie mir bitte die Fahrtkosten erstatten? | Пані Керн, чи не могли б ви відшкодувати мені витрати на дорогу? | Госпожа Керн, не могли бы вы возместить мне расходы на дорогу?
+a | Ich fordere Sie auf, den offenen Betrag bis Freitag {zu überweisen;überweisen;überwiesen}. | Вимагаю переказати неоплачену суму до п’ятниці. | Требую перевести неоплаченную сумму до пятницы. | jemanden auffordern … zu + Infinitiv | zu_inf
+## 08 m | s f | Prüfungsamt | екзаменаційний відділ | экзаменационный отдел
+f | Schickst du mir deine Notizen? Ich hab total verpennt. | Скинеш мені свої нотатки? Мій будильник мене підвів. | Скинешь мне свои записи? Будильник меня подвёл.
+s | Frau Kern, könnten Sie mir bitte sagen, was ich verpasst habe? | Пані Керн, чи не могли б ви сказати, що було на уроці без мене? | Госпожа Керн, не могли бы вы сказать, что было на уроке без меня?
+a | Ich bitte {um;für;über} Zulassung zur Wiederholungsprüfung. | Прошу допустити мене до перескладання іспиту. | Прошу допустить меня к пересдаче экзамена. | bitten um + Akkusativ | verb_praep
+## 10 f | s m | Kundenservice | служба підтримки | служба поддержки
+f | Mist, ich komme nicht mehr in mein Konto rein! | От халепа, я не можу зайти у свій акаунт! | Вот засада, не могу войти в свой аккаунт!
+s | Herr Lang, könnten Sie mir bitte mit meinem Passwort helfen? | Пане Ланг, чи не могли б ви допомогти мені з паролем? | Господин Ланг, не могли бы вы помочь мне с паролем?
+a | Mein Konto {wurde ohne Begründung gesperrt;wurde ohne Begründung sperren;hat ohne Begründung gesperrt}. | Мій акаунт заблокували без пояснень. | Мой аккаунт заблокировали без объяснений. | wurde + Partizip II | passiv
+## 12 m | s m | Ordnungsamt | служба громадського порядку | служба общественного порядка
+f | Igitt, wer hat denn hier den ganzen Müll hingeschmissen? | Фу, хто ж це тут накидав стільки сміття? | Фу, кто это тут набросал столько мусора?
+s | Herr Lang, würden Sie Ihren Müll bitte in die Tonne werfen? | Пане Ланг, чи не могли б ви викидати сміття в бак? | Господин Ланг, не могли бы вы выбрасывать мусор в бак?
+a | Ich möchte {eine illegale;eine illegalen;einen illegalen} Müllentsorgung im Stadtpark melden. | Хочу повідомити про незаконне викидання сміття в міському парку. | Хочу сообщить о незаконном сбросе мусора в городском парке. | die Entsorgung → eine illegale | adj_ein
+## 13 f | s f | Bahn: Antrag | залізниця: заява | железная дорога: заявление
+f | Wartet nicht auf mich, mein Zug steht mitten in der Pampa! | Не чекайте на мене, мій потяг стоїть посеред чистого поля! | Не ждите меня, мой поезд стоит посреди чистого поля!
+s | Frau Kern, ich verspäte mich leider um eine halbe Stunde. | Пані Керн, на жаль, я запізнюся на пів години. | Госпожа Керн, к сожалению, я опоздаю на полчаса.
+a | {Wegen der Verspätung;Wegen die Verspätung;Weil der Verspätung} beantrage ich eine Entschädigung. | Через запізнення прошу про компенсацію. | В связи с опозданием прошу о компенсации. | wegen + Genitiv | genitiv
+## 17 m | s m | Kündigung per Post | письмова відмова від договору | письменное расторжение договора
+f | Ich hab die Nase voll vom Fitnessstudio, ich bin raus! | Цей спортзал мені вже в печінках, з мене досить! | Этот спортзал мне уже поперёк горла, с меня хватит!
+s | Herr Lang, ich würde meinen Vertrag gern beenden. | Пане Ланг, мені хотілося б завершити свій договір. | Господин Ланг, мне хотелось бы завершить свой договор.
+a | Hiermit kündige ich meinen Vertrag zum {einunddreißigsten;einunddreißigste;einunddreißig} März. | Цим розриваю свій договір з тридцять першого березня. | Настоящим расторгаю свой договор с тридцать первого марта. | zum + -sten (Dativ) | zeit
+## 18 f | s f | Einladung der Stadt | запрошення від міста | приглашение от города
+f | Komm doch Samstag vorbei, wir schmeißen den Grill an! | Заходь у суботу, розпалимо гриль! | Заходи в субботу, растопим гриль!
+s | Frau Kern, wir würden uns freuen, wenn Sie am Samstag kämen. | Пані Керн, ми були б раді, якби ви прийшли в суботу. | Госпожа Керн, мы были бы рады, если бы вы пришли в субботу.
+a | Zur Eröffnung {des Stadtteilfestes;dem Stadtteilfest;das Stadtteilfest} laden wir Sie herzlich ein. | Щиро запрошуємо вас на відкриття свята району. | Сердечно приглашаем вас на открытие праздника района. | die Eröffnung + Genitiv | genitiv
+## 20 m | s f | Schild im Museum | табличка в музеї | табличка в музее
+f | Steck das Handy weg, hier darf man nicht knipsen! | Сховай телефон, тут не можна клацати! | Убери телефон, тут нельзя щёлкать!
+s | Entschuldigen Sie, Fotografieren ist hier leider nicht erlaubt. | Перепрошую, фотографувати тут, на жаль, не можна. | Извините, фотографировать здесь, к сожалению, нельзя.
+a | Das Fotografieren {der Kunstwerke;die Kunstwerke;den Kunstwerken} ist untersagt. | Фотографування творів мистецтва заборонено. | Фотографирование произведений искусства запрещено. | das Fotografieren + Genitiv | nominal
+## 21 f | s m | Buchkritik in der Zeitung | рецензія на книжку в газеті | рецензия на книгу в газете
+f | Das Buch ist der Hammer, das musst du lesen! | Книжка — просто бомба, неодмінно прочитай! | Книга — просто бомба, обязательно прочитай!
+s | Herr Lang, diesen Roman kann ich Ihnen wirklich empfehlen. | Пане Ланг, цей роман я справді можу вам порадити. | Господин Ланг, этот роман я правда могу вам посоветовать.
+a | {Der Autorin gelingt;Die Autorin gelingt;Der Autorin gelingen} ein überzeugendes Porträt einer Kleinstadt. | Авторці вдається переконливий портрет маленького міста. | Автору удаётся убедительный портрет маленького города. | gelingen + Dativ: wem? | dativ
+## 22 m | s m | Dankschreiben des Vereins | лист подяки від товариства | благодарственное письмо от общества
+f | Danke dir, du hast mich echt gerettet! | Дякую тобі, це був справжній порятунок! | Спасибо тебе, это было настоящее спасение!
+s | Herr Lang, ich danke Ihnen sehr für Ihre Hilfe. | Пане Ланг, дуже дякую вам за допомогу. | Господин Ланг, большое вам спасибо за помощь.
+a | Für die Unterstützung {sprechen wir Ihnen unseren Dank aus;wir sprechen Ihnen unseren Dank aus;aussprechen wir Ihnen unseren Dank}. | За підтримку висловлюємо вам свою подяку. | За поддержку выражаем вам свою благодарность. | Position 1 + Verb … + aus | trennbar

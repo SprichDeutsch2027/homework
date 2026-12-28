@@ -1,0 +1,176 @@
+# ⚖️ «Весы» (B2–C1): ## линия голос имя | ? вопрос жителя | + за (2) | - против (2) | = вывод {верно;неверно;неверно} | uk | ru | правило на карточке | тема «Граматики»
+## 01 f Mara
+? | Wir überlegen, ob Oma zu uns ziehen soll. Was meinst du? | Ми думаємо, чи не переїхати бабусі до нас. Як гадаєш? | Мы думаем, не переехать ли бабушке к нам. Как думаешь?
++ | Sie wäre nicht mehr so viel allein. | Вона не була б так багато сама. | Она не была бы так много одна.
++ | Sie könnte uns mit den Kindern helfen. | Вона могла б допомагати нам із дітьми. | Она могла бы помогать нам с детьми.
+- | Unsere Wohnung ist eigentlich schon jetzt zu klein. | Наша квартира вже й так замала. | Наша квартира уже и так мала.
+- | Jeder hätte weniger Zeit für sich. | Кожен мав би менше часу для себе. | У каждого было бы меньше времени для себя.
+= | Zwar {hätten wir weniger Platz;wir hätten weniger Platz;wir weniger Platz hätten}, aber Oma wäre nicht mehr allein. | Місця, щоправда, було б менше, але бабуся вже не була б сама. | Места, правда, было бы меньше, зато бабушка уже не была бы одна. | zwar + Verb …, aber … | zweiteilig
+## 02 m Tarik
+? | Ich überlege, aufs Land zu ziehen. Was sagst du dazu? | Я думаю переїхати в село. Що скажеш? | Я подумываю переехать в деревню. Что скажешь?
++ | Die Mieten sind dort deutlich niedriger. | Оренда там значно нижча. | Аренда там значительно ниже.
++ | Morgens hörst du Vögel statt Autos. | Зранку чути птахів, а не машини. | По утрам слышно птиц, а не машины.
+- | Ohne Auto kommst du dort kaum weg. | Без машини звідти майже не виберешся. | Без машины оттуда почти не выберешься.
+- | Der nächste Facharzt ist eine Stunde entfernt. | До найближчого лікаря-спеціаліста година дороги. | До ближайшего врача-специалиста час езды.
+= | Obwohl {das Leben auf dem Land ruhiger ist;ist das Leben auf dem Land ruhiger;das Leben auf dem Land ist ruhiger}, braucht man dort ein Auto. | Хоча життя в селі спокійніше, там потрібна машина. | Хотя жизнь в деревне спокойнее, там нужна машина. | obwohl … → Verb am Ende | konnektoren
+## 03 f Lisa
+? | Unsere Kantine plant einen Tag ohne Fleisch. Wie findest du das? | Наша їдальня планує день без м’яса. Як тобі це? | Наша столовая планирует день без мяса. Как тебе это?
++ | Endlich gäbe es mehr Abwechslung auf dem Teller. | Нарешті на тарілці було б більше різноманітності. | Наконец на тарелке было бы больше разнообразия.
++ | Für ein Kilo Fleisch braucht man sehr viel Wasser. | На кілограм м’яса йде дуже багато води. | На килограмм мяса уходит очень много воды.
+- | Viele möchten selbst entscheiden, was sie essen. | Багато хто хоче сам вирішувати, що їсти. | Многие хотят сами решать, что есть.
+- | Wer ein Schnitzel will, isst dann eben woanders. | Хто хоче шніцель, просто поїсть деінде. | Кто хочет шницель, просто поест в другом месте.
+= | Einerseits {ist das gut für die Umwelt;das ist gut für die Umwelt;das gut für die Umwelt ist}, andererseits möchte jeder selbst wählen. | З одного боку, це добре для довкілля, з іншого — кожен хоче обирати сам. | С одной стороны, это хорошо для природы, с другой — каждый хочет выбирать сам. | einerseits + Verb …, andererseits + Verb … | zweiteilig
+## 04 m Jonas
+? | In der Mittagspause soll es bald einen Rückenkurs geben. Gute Idee? | В обідню перерву скоро має бути курс для спини. Гарна ідея? | В обеденный перерыв скоро должен быть курс для спины. Хорошая идея?
++ | Wer den ganzen Tag sitzt, braucht Bewegung. | Хто цілий день сидить, тому потрібен рух. | Кто весь день сидит, тому нужно движение.
++ | Nach dem Sport arbeitet man konzentrierter. | Після спорту працюєш зосередженіше. | После спорта работаешь сосредоточеннее.
+- | Eine halbe Stunde reicht dafür niemals aus. | Пів години на це ніколи не вистачить. | Получаса на это никогда не хватит.
+- | Nicht jeder möchte mit Kollegen schwitzen. | Не кожен хоче пітніти разом із колегами. | Не каждый хочет потеть вместе с коллегами.
+= | Je mehr man sich bewegt, {desto wacher ist man danach;desto wacher man danach ist;desto man ist danach wacher}. | Що більше рухаєшся, то бадьорішим почуваєшся потім. | Чем больше двигаешься, тем бодрее чувствуешь себя потом. | je + Komparativ … Verb, desto + Komparativ + Verb … | zweiteilig
+## 05 f Emma
+? | Das neue Bild meiner Freundin gefällt mir nicht. Soll ich es ihr sagen? | Мені не подобається нова картина подруги. Сказати їй? | Мне не нравится новая картина подруги. Сказать ей?
++ | Ehrlichkeit macht eine Freundschaft stärker. | Чесність робить дружбу міцнішою. | Честность делает дружбу крепче.
++ | Sonst wundert sie sich, warum du so still bist. | Інакше вона дивуватиметься, чому ти мовчиш. | Иначе она удивится, почему ты молчишь.
+- | Sie ist auf dieses Bild unheimlich stolz. | Вона страшенно пишається цією картиною. | Она ужасно гордится этой картиной.
+- | Kritik würde sie im Moment sehr verletzen. | Критика зараз дуже її поранила б. | Критика сейчас очень бы её ранила.
+= | Statt {zu schweigen;schweigen;man schweigt}, kann man ehrlich und trotzdem freundlich sein. | Замість мовчати, можна говорити чесно й водночас приязно. | Вместо того чтобы молчать, можно сказать честно и при этом по-доброму. | statt … zu + Infinitiv | zu_inf
+## 06 m Ben
+? | Unsere Firma will die Viertagewoche testen. Was hältst du davon? | Наша фірма хоче випробувати чотириденний робочий тиждень. Що ти про це думаєш? | Наша фирма хочет попробовать четырёхдневную рабочую неделю. Что ты об этом думаешь?
++ | Ein freier Tag mehr bringt echte Erholung. | Ще один вихідний — це справжній відпочинок. | Ещё один выходной — это настоящий отдых.
++ | Zufriedene Leute werden seltener krank. | Задоволені люди рідше хворіють. | Довольные люди реже болеют.
+- | An vier Tagen arbeitet man dann deutlich länger. | Тоді в ці чотири дні працюєш значно довше. | Тогда в эти четыре дня работаешь значительно дольше.
+- | Freitags erreichen uns die Kunden nicht mehr. | У п’ятницю клієнти до нас уже не додзвоняться. | По пятницам клиенты до нас уже не дозвонятся.
+= | Die Idee klingt gut, dennoch {müssen wir an die Kunden denken;wir müssen an die Kunden denken;wir an die Kunden denken müssen}. | Ідея звучить добре, проте ми маємо думати про клієнтів. | Идея звучит хорошо, но всё же мы должны думать о клиентах. | dennoch + Verb + Subjekt | konnektoren
+## 07 f Inge
+? | Ich möchte mir ein Auto auf Raten kaufen. Ist das klug? | Я хочу купити авто на виплат. Це розумно? | Я хочу купить машину в рассрочку. Это разумно?
++ | Du kannst sofort damit zur Arbeit fahren. | Можна одразу їздити ним на роботу. | Можно сразу ездить на ней на работу.
++ | Die Raten sind klein und jeden Monat gleich. | Платежі невеликі й щомісяця однакові. | Платежи небольшие и каждый месяц одинаковые.
+- | Am Ende zahlst du viel mehr als den Kaufpreis. | Зрештою платиш набагато більше, ніж коштує авто. | В итоге платишь намного больше, чем стоит машина.
+- | Auch wenn du krank wirst, laufen die Raten weiter. | Навіть якщо захворієш, платежі тривають. | Даже если заболеешь, платежи продолжаются.
+= | {Wegen der hohen Zinsen;Wegen die hohen Zinsen;Weil der hohen Zinsen} zahlt man am Ende mehr. | Через високі відсотки зрештою платиш більше. | Из-за высоких процентов в итоге платишь больше. | wegen + Genitiv | genitiv
+## 08 m Leo
+? | Im Deutschkurs sollen die Handys in der Tasche bleiben. Bist du dafür? | На курсі німецької телефони мають лишатися в сумці. Ти за? | На курсе немецкого телефоны должны оставаться в сумке. Ты за?
++ | Alle wären viel konzentrierter. | Усі були б набагато зосередженіші. | Все были бы намного сосредоточеннее.
++ | In der Pause würde man wieder miteinander reden. | На перерві всі знову розмовляли б одне з одним. | На перемене все снова разговаривали бы друг с другом.
+- | In meinem Handy ist doch mein Wörterbuch. | Але ж у телефоні мій словник. | Но ведь в телефоне мой словарь.
+- | Im Notfall muss mich die Kita erreichen können. | У разі чого дитсадок має мати змогу до мене додзвонитися. | В экстренном случае детский сад должен иметь возможность мне дозвониться.
+= | Das Handy lenkt nur ab, es sei denn, {man nutzt es als Wörterbuch;man es als Wörterbuch nutzt;nutzt man es als Wörterbuch}. | Телефон лише відволікає, хіба що ним користуються як словником. | Телефон только отвлекает, разве что им пользуются как словарём. | es sei denn, + Hauptsatz | konnektoren
+## 09 f Mia
+? | Im Museum soll ein Roboter durch die Ausstellung führen. Was denkst du? | У музеї екскурсії має проводити робот. Як гадаєш? | В музее экскурсии должен проводить робот. Как думаешь?
++ | Er kann zwölf Sprachen und wird nie müde. | Він знає дванадцять мов і ніколи не втомлюється. | Он знает двенадцать языков и никогда не устаёт.
++ | Kinder finden so etwas unglaublich spannend. | Дітям таке страшенно цікаво. | Детям такое ужасно интересно.
+- | Auf ungewöhnliche Fragen hat er keine Antwort. | На незвичні запитання він не має відповіді. | На необычные вопросы у него нет ответа.
+- | Eine gute Führung lebt von echten Geschichten. | Добра екскурсія тримається на справжніх історіях. | Хорошая экскурсия держится на живых историях.
+= | So klug der Roboter auch {sein mag;mag sein;zu sein mag}, einen Menschen ersetzt er nicht. | Хоч би яким розумним був робот, людину він не замінить. | Каким бы умным ни был робот, человека он не заменит. | so + Adjektiv … auch … mag | konnektoren
+## 10 m Tim
+? | Ich will mein Handy am Wochenende ganz ausschalten. Gute Idee? | Я хочу на вихідні зовсім вимикати телефон. Гарна ідея? | Я хочу на выходные совсем выключать телефон. Хорошая идея?
++ | Du hättest endlich Zeit für ein gutes Buch. | Нарешті був би час на добру книжку. | Наконец было бы время на хорошую книгу.
++ | Dein Kopf käme wirklich zur Ruhe. | Голова справді відпочила б. | Голова действительно отдохнула бы.
+- | Deine Eltern würden sich sofort Sorgen machen. | Батьки одразу почали б хвилюватися. | Родители сразу начали бы волноваться.
+- | Ohne Karte findest du unterwegs den Weg nicht. | Без карти в дорозі заблукаєш. | Без карты в дороге заблудишься.
+= | {Hätte ich kein Handy dabei;Ich hätte kein Handy dabei;Hatte ich kein Handy dabei}, würde ich mich öfter verlaufen. | Якби телефону зі мною не було, дорога частіше губилася б. | Не будь у меня с собой телефона, дорога чаще терялась бы. | Hätte ich … = Wenn ich … hätte | konj2
+## 11 f Lena
+? | Wir möchten einen Hund aus dem Tierheim holen. Was spricht dafür? | Ми хочемо взяти собаку з притулку. Що скажеш? | Мы хотим взять собаку из приюта. Что скажешь?
++ | Das Tier bekommt endlich ein Zuhause. | Тварина нарешті матиме дім. | У животного наконец будет дом.
++ | Mit Hund kommt man jeden Tag an die frische Luft. | Із собакою щодня буваєш на свіжому повітрі. | С собакой каждый день бываешь на свежем воздухе.
+- | Spontan verreisen könnt ihr dann vergessen. | Про спонтанні подорожі тоді можна забути. | О спонтанных поездках тогда можно забыть.
+- | Tierarzt und Futter kosten jeden Monat Geld. | Ветеринар і корм щомісяця коштують грошей. | Ветеринар и корм каждый месяц стоят денег.
+= | Ein Hund macht viel Freude, vorausgesetzt, {man hat genug Zeit;man genug Zeit hat;hat man genug Zeit}. | Собака дарує багато радості, якщо, звісно, є час. | Собака приносит много радости — при условии, что есть время. | vorausgesetzt, + Hauptsatz | konnektoren
+## 12 m Paul
+? | Unser Haus soll Solarzellen aufs Dach bekommen. Was meinst du? | На дах нашого будинку хочуть поставити сонячні панелі. Як гадаєш? | На крышу нашего дома хотят поставить солнечные панели. Как думаешь?
++ | Einen Teil vom Strom machen wir dann selbst. | Частину струму тоді вироблятимемо самі. | Часть электричества тогда будем вырабатывать сами.
++ | Auf lange Sicht sinken die Kosten für alle. | З часом витрати для всіх зменшаться. | Со временем расходы для всех снизятся.
+- | Am Anfang kostet so eine Anlage ein Vermögen. | Спочатку така установка коштує купу грошей. | Поначалу такая установка стоит целое состояние.
+- | Unser Dach liegt fast den ganzen Tag im Schatten. | Наш дах майже цілий день у тіні. | Наша крыша почти весь день в тени.
+= | {Trotz der hohen Kosten;Trotz die hohen Kosten;Obwohl der hohen Kosten} lohnt sich die Anlage mit der Zeit. | Попри високу вартість, установка з часом окупиться. | Несмотря на высокую стоимость, установка со временем окупится. | trotz + Genitiv | genitiv
+## 13 f Clara
+? | Ich will mit dem Nachtzug nach Wien statt zu fliegen. Lohnt sich das? | Я хочу їхати до Відня нічним потягом, а не летіти. Чи варто? | Я хочу ехать в Вену ночным поездом, а не лететь. Стоит ли?
++ | Man wacht morgens mitten in der Stadt auf. | Зранку прокидаєшся просто в центрі міста. | Утром просыпаешься прямо в центре города.
++ | Für den Koffer zahlt man nichts extra. | За валізу не треба доплачувати. | За чемодан не нужно доплачивать.
+- | Im Abteil schnarcht immer irgendjemand. | У купе завжди хтось хропе. | В купе всегда кто-нибудь храпит.
+- | Die Fahrt dauert zehnmal so lange wie der Flug. | Дорога триває вдесятеро довше, ніж політ. | Дорога занимает в десять раз больше времени, чем полёт.
+= | Während {das Flugzeug schneller ist;ist das Flugzeug schneller;das Flugzeug ist schneller}, reist man im Nachtzug gemütlicher. | Літак швидший, натомість у нічному потязі їхати затишніше. | Самолёт быстрее, зато в ночном поезде ехать уютнее. | während (Kontrast) … → Verb am Ende | gegensatz
+## 14 m Bruno
+? | Im Herbst möchte ich einen Marathon laufen. Was sagst du? | Восени я хочу пробігти марафон. Що скажеш? | Осенью я хочу пробежать марафон. Что скажешь?
++ | Mit einem Ziel trainierst du viel regelmäßiger. | З метою тренуєшся набагато регулярніше. | С целью тренируешься гораздо регулярнее.
++ | Das Gefühl im Ziel vergisst man nie. | Відчуття на фініші не забудеш ніколи. | Чувство на финише не забудешь никогда.
+- | Deine Knie machen doch schon jetzt Probleme. | Але ж коліна вже зараз турбують. | Но ведь колени уже сейчас беспокоят.
+- | Das Training frisst jedes freie Wochenende. | Тренування з’їдають усі вільні вихідні. | Тренировки съедают все свободные выходные.
+= | Ohne {vorher zu trainieren;vorher trainieren;man vorher trainiert}, sollte niemand einen Marathon laufen. | Без підготовки марафон бігти не варто нікому. | Без подготовки бежать марафон не стоит никому. | ohne … zu + Infinitiv | zu_inf
+## 15 f Nora
+? | Ich möchte meine Zeitung nur noch online lesen. Was denkst du? | Я хочу читати газету лише онлайн. Як гадаєш? | Я хочу читать газету только онлайн. Как думаешь?
++ | Das Abo kostet nur halb so viel. | Передплата коштує вдвічі менше. | Подписка стоит вдвое меньше.
++ | Die Nachrichten sind immer auf dem neuesten Stand. | Новини завжди найсвіжіші. | Новости всегда самые свежие.
+- | Nach acht Stunden am Bildschirm sind die Augen müde. | Після восьми годин перед екраном очі втомлені. | После восьми часов у экрана глаза устают.
+- | Beim Frühstück fehlt dir dann das Rascheln. | За сніданком бракуватиме шелесту сторінок. | За завтраком будет не хватать шелеста страниц.
+= | Online ist die Zeitung nicht nur billiger, {sondern auch;aber auch;und auch} aktueller. | Онлайн газета не лише дешевша, а й актуальніша. | Онлайн газета не только дешевле, но и актуальнее. | nicht nur …, sondern auch … | zweiteilig
+## 16 m Albrecht
+? | Die Innenstadt soll samstags autofrei werden. Wie siehst du das? | Центр міста по суботах має бути без машин. Як ти на це дивишся? | Центр города по субботам должен быть без машин. Как ты на это смотришь?
++ | Kinder könnten mitten auf der Straße spielen. | Діти могли б гратися просто на вулиці. | Дети могли бы играть прямо на улице.
++ | Die Luft wäre spürbar besser. | Повітря було б помітно чистішим. | Воздух был бы заметно чище.
+- | Wer schlecht läuft, käme kaum noch zum Markt. | Кому важко ходити, той ледве дістався б ринку. | Кому трудно ходить, тот едва добрался бы до рынка.
+- | Die Geschäfte fürchten, dass Kunden wegbleiben. | Крамниці бояться втратити покупців. | Магазины боятся потерять покупателей.
+= | Darüber {muss noch diskutiert werden;muss noch diskutieren werden;muss noch diskutiert worden}, bevor man entscheidet. | Це ще треба обговорити, перш ніж вирішувати. | Это ещё нужно обсудить, прежде чем решать. | muss + Partizip II + werden | passiv2
+## 17 f Vanessa
+? | Der Nachbar grillt jeden Abend. Soll ich mich beschweren? | Сусід щовечора смажить м’ясо на грилі. Поскаржитися? | Сосед каждый вечер жарит мясо на гриле. Пожаловаться?
++ | Der Rauch zieht direkt in dein Schlafzimmer. | Дим тягне просто в спальню. | Дым тянет прямо в спальню.
++ | Freundlich gefragt hast du ihn schon zweimal. | Двічі вже було сказано по-доброму. | Дважды уже было сказано по-доброму.
+- | Danach grüßt er dich vielleicht nie wieder. | Після цього він, може, й не вітатиметься більше. | После этого он, может, и здороваться перестанет.
+- | Im Sommer grillt doch jeder mal. | Улітку ж кожен часом смажить на грилі. | Летом ведь каждый иногда жарит на гриле.
+= | {Sollte er weitergrillen;Er sollte weitergrillen;Sollte er weitergrillt}, kann ich mich immer noch beschweren. | Якщо він і далі смажитиме, поскаржитися я ще встигну. | Если он и дальше будет жарить, пожаловаться я ещё успею. | Sollte er … = Falls er … | wenn_als
+## 18 m Malik
+? | Ich soll beim Stadtteilfest eine Rede halten. Soll ich zusagen? | Мене просять виступити з промовою на святі району. Погоджуватися? | Меня просят произнести речь на празднике района. Соглашаться?
++ | Die Nachbarn würden dich endlich besser kennenlernen. | Сусіди нарешті краще б тебе пізнали. | Соседи наконец лучше бы тебя узнали.
++ | Beim Üben helfe ich dir gern. | Я охоче допоможу порепетирувати. | Я охотно помогу порепетировать.
+- | Vor vielen Leuten bekommst du kein Wort heraus. | Перед натовпом ти й слова не вимовиш. | Перед толпой ты и слова не выговоришь.
+- | Bis zum Fest bleiben nur noch zwei Tage. | До свята лишилося тільки два дні. | До праздника осталось только два дня.
+= | Ich bin so nervös, dass {ich kein Wort herausbringe;ich bringe kein Wort heraus;bringe ich kein Wort heraus}. | Я так нервую, що не можу вимовити ні слова. | Я так нервничаю, что не могу выговорить ни слова. | so …, dass … → Verb am Ende | folge
+## 19 f Rosa
+? | Das alte Kino soll weg, dort sind Wohnungen geplant. Richtig so? | Старий кінотеатр хочуть знести, там планують квартири. Чи це правильно? | Старый кинотеатр хотят снести, там планируют квартиры. Правильно ли это?
++ | In der Stadt fehlen dringend bezahlbare Wohnungen. | У місті вкрай бракує доступного житла. | В городе остро не хватает доступного жилья.
++ | Das Gebäude steht seit zehn Jahren leer. | Будівля вже десять років стоїть порожня. | Здание уже десять лет стоит пустым.
+- | Hier haben sich ganze Generationen verliebt. | Тут закохувалися цілі покоління. | Здесь влюблялись целые поколения.
+- | So ein Haus aus dieser Zeit gibt es kein zweites Mal. | Другого такого будинку з тих часів немає. | Второго такого дома тех времён нет.
+= | Das Kino, {dessen Fassade;deren Fassade;das Fassade} hundert Jahre alt ist, liegt vielen am Herzen. | Кінотеатр, фасаду якого сто років, багатьом дорогий. | Кинотеатр, фасаду которого сто лет, многим дорог. | das Kino → dessen | relativ
+## 20 m Heinz
+? | Soll der Eintritt ins Museum für alle frei sein? | Чи має вхід до музею бути безкоштовним для всіх? | Должен ли вход в музей быть бесплатным для всех?
++ | Auch Familien mit wenig Geld könnten kommen. | Могли б приходити й родини, де мало грошей. | Могли бы приходить и семьи, где мало денег.
++ | Die Räume wären bestimmt öfter voll. | Зали напевно частіше були б повні. | Залы наверняка чаще были бы полны.
+- | Dann fehlt das Geld für neue Ausstellungen. | Тоді бракуватиме грошей на нові виставки. | Тогда не хватит денег на новые выставки.
+- | Was nichts kostet, schätzen manche weniger. | Що нічого не коштує, те дехто менше цінує. | Что ничего не стоит, то некоторые меньше ценят.
+= | Der Eintritt sollte günstig sein, damit {jeder kommen kann;jeder kann kommen;kann jeder kommen}. | Вхід має бути недорогим, щоб міг прийти кожен. | Вход должен быть недорогим, чтобы мог прийти каждый. | damit … → Verb am Ende | damit_um
+## 21 f Sophie
+? | Unser Buchclub will nur noch Hörbücher besprechen. Bist du dafür? | Наш книжковий клуб хоче обговорювати лише аудіокниги. Ти за? | Наш книжный клуб хочет обсуждать только аудиокниги. Ты за?
++ | Man kann beim Kochen oder Bügeln zuhören. | Слухати можна, коли готуєш чи прасуєш. | Слушать можно, когда готовишь или гладишь.
++ | Eine gute Stimme macht die Geschichte lebendig. | Гарний голос оживляє історію. | Хороший голос оживляет историю.
+- | Schöne Sätze kann man nicht unterstreichen. | Гарні речення не підкреслиш. | Красивые предложения не подчеркнёшь.
+- | Nebenbei verpasst man schnell wichtige Details. | Слухаючи між справами, легко пропустити важливі деталі. | Слушая между делом, легко упустить важные детали.
+= | {Sowohl das Buch als auch;Sowohl das Buch und auch;Sowohl das Buch oder} das Hörbuch haben ihren Reiz. | І книга, і аудіокнига мають свою принаду. | И у книги, и у аудиокниги есть своя прелесть. | sowohl … als auch … | zweiteilig
+## 22 m David
+? | Ich möchte eine Woche in einem Kloster schweigen. Verrückt? | Я хочу тиждень помовчати в монастирі. Дивна ідея? | Я хочу неделю помолчать в монастыре. Странная идея?
++ | Endlich würdest du deine eigenen Gedanken hören. | Нарешті можна почути власні думки. | Наконец можно услышать собственные мысли.
++ | Eine Woche lang will niemand etwas von dir. | Цілий тиждень ніхто нічого від тебе не хоче. | Целую неделю никто ничего от тебя не хочет.
+- | Nach zwei Tagen platzt du vor Langeweile. | За два дні луснеш від нудьги. | Через два дня лопнешь от скуки.
+- | Dafür geht dein halber Urlaub drauf. | На це піде половина відпустки. | На это уйдёт половина отпуска.
+= | Im Kloster gibt es {weder Termine noch;weder Termine oder;weder Termine und} Telefon. | У монастирі немає ні зустрічей, ні телефону. | В монастыре нет ни встреч, ни телефона. | weder … noch … | zweiteilig
+## 23 f Katja
+? | Dieses Jahr wollen wir Weihnachten ohne Geschenke feiern. Was meinst du? | Цього року ми хочемо святкувати Різдво без подарунків. Як гадаєш? | В этом году мы хотим отметить Рождество без подарков. Как думаешь?
++ | Niemand rennt gestresst durch die Geschäfte. | Ніхто не бігає в стресі по крамницях. | Никто не носится в стрессе по магазинам.
++ | Wir hätten viel mehr Zeit füreinander. | Ми мали б набагато більше часу одне для одного. | У нас было бы гораздо больше времени друг для друга.
+- | Die Kinder wären furchtbar enttäuscht. | Діти були б страшенно розчаровані. | Дети были бы ужасно разочарованы.
+- | Das Auspacken gehört für viele einfach dazu. | Для багатьох розпаковування — частина свята. | Для многих распаковывание — часть праздника.
+= | Anstelle {teurer Geschenke;teure Geschenke;teuren Geschenke} wünsche ich mir einfach Zeit mit euch. | Замість дорогих подарунків я просто хочу часу з вами. | Вместо дорогих подарков я просто хочу времени с вами. | anstelle + Genitiv | genitiv
+## 24 m Klaus
+? | Meine Waschmaschine ist kaputt. Soll ich sie noch reparieren lassen? | Моя пральна машина зламалася. Віддавати її в ремонт? | Моя стиральная машина сломалась. Отдавать её в ремонт?
++ | Eine neue würde dreimal so viel kosten. | Нова коштувала б утричі дорожче. | Новая стоила бы втрое дороже.
++ | So landet weniger Schrott auf dem Müll. | Так на смітник потрапить менше брухту. | Так на свалку попадёт меньше хлама.
+- | Das Ding ist doch schon siebzehn Jahre alt. | Цій штуці вже сімнадцять років. | Этой штуке уже семнадцать лет.
+- | Für dieses Modell gibt es kaum noch Ersatzteile. | До цієї моделі майже немає запчастин. | К этой модели почти нет запчастей.
+= | Die Maschine {lässt sich noch reparieren;lässt sich noch repariert;lässt noch reparieren}, aber Ersatzteile sind selten. | Машину ще можна відремонтувати, але запчастин мало. | Машину ещё можно починить, но запчастей мало. | sich lassen + Infinitiv = kann … werden | passiversatz
+## 25 f Selin
+? | Ich möchte Kleider lieber leihen statt kaufen. Gute Idee? | Я хочу брати сукні напрокат, а не купувати. Гарна ідея? | Я хочу брать платья напрокат, а не покупать. Хорошая идея?
++ | Dein Schrank platzt nicht mehr aus allen Nähten. | Шафа більше не тріщатиме по швах. | Шкаф больше не будет трещать по швам.
++ | Für jede Feier hast du etwas Neues. | На кожне свято є щось нове. | На каждый праздник есть что-то новое.
+- | Auf Flecken musst du ständig aufpassen. | Доведеться весь час стерегтися плям. | Придётся всё время беречься от пятен.
+- | Dein Lieblingskleid musst du wieder hergeben. | Улюблену сукню доведеться віддати. | Любимое платье придётся отдать.
+= | Leihen ist praktisch, wobei {man gut aufpassen muss;man muss gut aufpassen;muss man gut aufpassen}. | Напрокат — це зручно, хоча з речами треба поводитися обережно. | Напрокат — это удобно, хотя с вещами надо обращаться аккуратно. | wobei … → Verb am Ende | konnektoren
