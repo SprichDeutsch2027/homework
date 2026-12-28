@@ -1,0 +1,18 @@
+# Sprich-Stimme, Г4 (28.12): записи людей из открытых наборов — проверка источника (tools/voice/g3_people.py). Запуск — изменение tools/voice/people_run.txt. На сайт ничего не пишет, записи людей не выкладывает.
+name: Голос — открытые записи людей (источник)
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/people_run.txt]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: "tools/voice/g3_people.py"}
+      - run: |
+          pip install -q requests remotezip
+          python3 tools/voice/g3_people.py probe
