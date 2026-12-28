@@ -1,0 +1,40 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd6_part2_0",
+   "s": "Warum stehen deine Kisten noch im Stiegenhaus?",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd6_part2_1",
+   "s": "Die Farbe im Zimmer ist noch nass.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd6_part2_2",
+   "s": "Und wann trägst du sie hinein?",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd6_part2_3",
+   "s": "Morgen ist alles trocken.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd6_part2_4",
+   "s": "Herr Novak, was steht da im Vertrag?",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd6_part2_5",
+   "s": "Fährt der Lift schon wieder?",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd6_part2_6",
+   "s": "Und was schreibt die Hausverwaltung dazu?",
+   "src": "part2.html"
+  }
+ ]
+}

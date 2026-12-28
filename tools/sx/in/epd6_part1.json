@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd6_part1_0",
+   "s": "Jonas will endlich nach Wien ziehen, doch das ist erheblich schwieriger als gedacht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd6_part1_1",
+   "s": "Nach der Besichtigung von zwölf Wohnungen ist er weitgehend ratlos.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd6_part1_2",
+   "s": "Dann hat er eine Idee: Sein Gästezimmer steht seit Jahren leer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd6_part1_3",
+   "s": "Seit Samstag wohnt Jonas bei ihm – im Gemeindebau, eine Tür neben Mira.",
+   "src": "part1.html"
+  }
+ ]
+}
