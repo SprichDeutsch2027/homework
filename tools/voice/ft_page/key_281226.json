@@ -1,0 +1,62 @@
+{
+ "1": {
+  "id": "de_fw29m",
+  "text": "Nach der Party haben alle zusammen aufgeräumt.",
+  "A": "sft15",
+  "B": "base"
+ },
+ "2": {
+  "id": "de_fw13m",
+  "text": "Das Schild zeigt nach links.",
+  "A": "base",
+  "B": "sft15"
+ },
+ "3": {
+  "id": "de_fw04m",
+  "text": "Am Samstag habe ich noch nichts vor.",
+  "A": "sft15",
+  "B": "base"
+ },
+ "4": {
+  "id": "de_fw27m",
+  "text": "Es gibt zu jeder Aufgabe nur eine Lösung, die richtig ist.",
+  "A": "base",
+  "B": "sft15"
+ },
+ "5": {
+  "id": "de_fw59m",
+  "text": "Pass auf, sonst verletzt du dich!",
+  "A": "base",
+  "B": "sft15"
+ },
+ "6": {
+  "id": "de_fw14m",
+  "text": "Im Sommer trage ich nur T-Shirts.",
+  "A": "sft15",
+  "B": "base"
+ },
+ "7": {
+  "id": "de_fw35m",
+  "text": "Darf ich das Foto von uns posten?",
+  "A": "sft15",
+  "B": "base"
+ },
+ "8": {
+  "id": "de_fw53m",
+  "text": "Kann ich bitte die Getränkekarte haben?",
+  "A": "base",
+  "B": "sft15"
+ },
+ "9": {
+  "id": "de_fw15m",
+  "text": "Welches Shampoo ist gut gegen Schuppen?",
+  "A": "base",
+  "B": "sft15"
+ },
+ "10": {
+  "id": "de_fw36m",
+  "text": "Der Hof ist ruhig.",
+  "A": "sft15",
+  "B": "base"
+ }
+}
