@@ -293,6 +293,24 @@
    "text": "Also, das ist mein Plakat für die Schule. Ich habe unsere ganze Familie gemalt. Hier ist meine Mama, und das ist mein Bruder Ben. Die Katze wollte ich auch noch malen.",
    "instruct": "A young woman of 19 with a very light, youthful, simple voice who sounds almost like a schoolgirl; soft, even, medium pitch, no squeaking, no excitement. This is a real documentary interview recording, not a cartoon, not a voice actor: ordinary everyday speech, unforced, not reading aloud, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
    "list": "tools/voice/g3_lists/de_cast_girl2.json"
+  },
+  "efo4": {
+   "voice": "f",
+   "tl": "en",
+   "f0": 165,
+   "rng": 7.5,
+   "text": "Oh yes, that was a long time ago. We were still living in Hamburg back then, your grandpa and I. Come and sit with me, and I'll show you the old pictures.",
+   "instruct": "A woman of about 68 with a low, slightly rough, mature voice of someone who has talked a lot in her life, warm, dry humour, unhurried. This is a real documentary interview recording, not a cartoon, not a voice actor: ordinary everyday speech, unforced, not reading aloud, no exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "list": "tools/voice/g3_lists/en_role_gisela.json"
+  },
+  "efo5": {
+   "voice": "f",
+   "tl": "en",
+   "f0": 165,
+   "rng": 7.5,
+   "text": "Oh yes, that was a long time ago. We were still living in Hamburg back then, your grandpa and I. Come and sit with me, and I'll show you the old pictures.",
+   "instruct": "A woman of about 68 with a medium-low, soft, clear mature voice of someone who has talked a lot in her life, warm, dry humour, unhurried. This is a real documentary interview recording, not a cartoon, not a voice actor: ordinary everyday speech, unforced, not reading aloud, no exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "list": "tools/voice/g3_lists/en_role_gisela.json"
   }
  },
  "ref_text_en": {
@@ -303,5 +321,6 @@
  "_27_12": "fk mt fo mo (DE) / efk emt efo emo (EN) — роли диалогов: девочка, подросток, бабушка, пожилой мужчина; повод: в темах 1–6 у 60 из 125 смен говорящего голос тот же. text — свой текст образца, f0 / rng — цель выбора пробы",
  "_27_12_eve": "m7 m8 em8 em9 — спокойные мужские голоса (п. 11–12 «Критериев живого голоса»: v5 м «поёт» и глубоко роняет конец фразы); образец — утверждения, цель размаха 8 пт мерой g3_prosody (≈ 0,8 от v5: у людей Tatoeba размах в 0,8 раза меньше, чем у v5), не 10,5",
  "_27_12_eve2": "mo2 emo2 — пожилой продавец заново: у mo / emo клон ушёл вниз до 72–83 Гц (DE) или прыгал 94–167 Гц (EN); описание без «husky», цель высоты образца 125 Гц",
- "_28_12": "fk2–fk4, fo2–fo4 — девочка и бабушка заново: отзыв преподавателя «детский голос смешной, а старческий в реальности звучит иначе»; описание — «документальная запись, не мультик»; продавец mo2 на слух принят"
+ "_28_12": "fk2–fk4, fo2–fo4 — девочка и бабушка заново: отзыв преподавателя «детский голос смешной, а старческий в реальности звучит иначе»; описание — «документальная запись, не мультик»; продавец mo2 на слух принят",
+ "_28_12_eve": "efo4 efo5 — бабушка EN по описанию принятой на слух немецкой fo4"
 }
