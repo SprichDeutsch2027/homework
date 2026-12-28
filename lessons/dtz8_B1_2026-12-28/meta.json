@@ -178,7 +178,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "sec": "goethe",
  "words2": [
   {
@@ -286,5 +286,7 @@
    "uk": "завдання, обов’язок",
    "ru": "задача, обязанность"
   }
- ]
+ ],
+ "part3": true,
+ "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U8_B1_2026-12-28.html"
 }
