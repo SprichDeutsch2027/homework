@@ -1,0 +1,172 @@
+{
+ "n": 208,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "frühschicht",
+   "w": "die Frühschicht",
+   "tr": {
+    "uk": "ранкова зміна",
+    "ru": "утренняя смена"
+   },
+   "ex": "Die Frühschicht beginnt um sechs Uhr.",
+   "scene": "„die Frühschicht“ (Thema: Arbeitszeiten & Pausen; Die Frühschicht beginnt um sechs Uhr.)"
+  },
+  {
+   "tl": "de",
+   "key": "spätschicht",
+   "w": "die Spätschicht",
+   "tr": {
+    "uk": "вечірня зміна",
+    "ru": "вечерняя смена"
+   },
+   "ex": "Diese Woche habe ich Spätschicht.",
+   "scene": "„die Spätschicht“ (Thema: Arbeitszeiten & Pausen; Diese Woche habe ich Spätschicht.)"
+  },
+  {
+   "tl": "de",
+   "key": "urlaub",
+   "w": "der Urlaub",
+   "tr": {
+    "uk": "відпустка",
+    "ru": "отпуск"
+   },
+   "ex": "Wohin fahrt ihr dieses Jahr in Urlaub?",
+   "scene": "„der Urlaub“ (Thema: Arbeitszeiten & Pausen; Wohin fahrt ihr dieses Jahr in Urlaub?)"
+  },
+  {
+   "tl": "de",
+   "key": "konto",
+   "w": "das Konto",
+   "tr": {
+    "uk": "рахунок",
+    "ru": "счёт"
+   },
+   "ex": "Ich möchte ein Konto eröffnen.",
+   "scene": "„das Konto“ (Thema: Konto & Karte; Ich möchte ein Konto eröffnen.)"
+  },
+  {
+   "tl": "de",
+   "key": "bezahlen",
+   "w": "bezahlen",
+   "tr": {
+    "uk": "платити",
+    "ru": "платить"
+   },
+   "ex": "Im ersten Monat müssen Sie nichts bezahlen.",
+   "scene": "„bezahlen“ (Thema: Konto & Karte; Im ersten Monat müssen Sie nichts bezahlen.)"
+  },
+  {
+   "tl": "de",
+   "key": "ausweis",
+   "w": "der Ausweis",
+   "tr": {
+    "uk": "посвідчення особи",
+    "ru": "удостоверение личности"
+   },
+   "ex": "Hier darf man nur mit Ausweis parken.",
+   "scene": "„der Ausweis“ (Thema: Konto & Karte; Hier darf man nur mit Ausweis parken.)"
+  },
+  {
+   "tl": "de",
+   "key": "öl",
+   "w": "das Öl",
+   "tr": {
+    "uk": "олія",
+    "ru": "масло (растительное)"
+   },
+   "ex": "Ich brauche Öl.",
+   "scene": "„das Öl“ (Thema: Kochen; Ich brauche Öl.)"
+  },
+  {
+   "tl": "de",
+   "key": "salz",
+   "w": "das Salz",
+   "tr": {
+    "uk": "сіль",
+    "ru": "соль"
+   },
+   "ex": "Zum Schluss können Sie Salz hinzufügen.",
+   "scene": "„das Salz“ (Thema: Kochen; Zum Schluss können Sie Salz hinzufügen.)"
+  },
+  {
+   "tl": "de",
+   "key": "herd",
+   "w": "der Herd",
+   "tr": {
+    "uk": "плита",
+    "ru": "плита"
+   },
+   "ex": "Die Küche hat einen Herd und eine Spülmaschine.",
+   "scene": "„der Herd“ (Thema: Kochen; Die Küche hat einen Herd und eine Spülmaschine.)"
+  },
+  {
+   "tl": "de",
+   "key": "restaurant",
+   "w": "das Restaurant",
+   "tr": {
+    "uk": "ресторан",
+    "ru": "ресторан"
+   },
+   "ex": "Das Restaurant am Dom ist nur für Touristen.",
+   "scene": "„das Restaurant“ (Thema: Essen gehen; Das Restaurant am Dom ist nur für Touristen.)"
+  },
+  {
+   "tl": "de",
+   "key": "speisekarte",
+   "w": "die Speisekarte",
+   "tr": {
+    "uk": "меню",
+    "ru": "меню"
+   },
+   "ex": "Bringen Sie uns bitte die Speisekarte?",
+   "scene": "„die Speisekarte“ (Thema: Essen gehen; Bringen Sie uns bitte die Speisekarte?)"
+  },
+  {
+   "tl": "de",
+   "key": "saugen",
+   "w": "saugen",
+   "tr": {
+    "uk": "пилососити",
+    "ru": "пылесосить"
+   },
+   "ex": "Wer hat heute gesaugt?",
+   "scene": "„saugen“ (Thema: Putzen & Wäsche; Wer hat heute gesaugt?)"
+  },
+  {
+   "tl": "de",
+   "key": "lappen",
+   "w": "der Lappen",
+   "tr": {
+    "uk": "ганчірка",
+    "ru": "тряпка"
+   },
+   "ex": "Der Lappen ist schmutzig, wirf ihn weg!",
+   "scene": "„der Lappen“ (Thema: Putzen & Wäsche; Der Lappen ist schmutzig, wirf ihn weg!)"
+  },
+  {
+   "tl": "de",
+   "key": "tonne",
+   "w": "die Tonne",
+   "tr": {
+    "uk": "бак (для сміття)",
+    "ru": "бак (для мусора)"
+   },
+   "ex": "Zeitungen und Kartons kommen in die blaue Tonne.",
+   "scene": "„die Tonne“ (Thema: Müll trennen; Zeitungen und Kartons kommen in die blaue Tonne.)"
+  },
+  {
+   "tl": "de",
+   "key": "gelbe tonne",
+   "w": "die gelbe Tonne",
+   "tr": {
+    "uk": "жовтий бак (для упаковки)",
+    "ru": "жёлтый бак (для упаковки)"
+   },
+   "ex": "Das gehört in die gelbe Tonne, nicht zum Papier.",
+   "scene": "„die gelbe Tonne“ (Thema: Müll trennen; Das gehört in die gelbe Tonne, nicht zum Papier.)"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "n": 203,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "jeans",
+   "w": "die Jeans",
+   "tr": {
+    "uk": "джинси",
+    "ru": "джинсы"
+   },
+   "ex": "Die Jeans ist zu lang.",
+   "scene": "„die Jeans“ (Thema: Kleidung & Größen; Die Jeans ist zu lang.)"
+  },
+  {
+   "tl": "de",
+   "key": "größe",
+   "w": "die Größe",
+   "tr": {
+    "uk": "розмір",
+    "ru": "размер"
+   },
+   "ex": "Meine Größe ist M.",
+   "scene": "„die Größe“ (Thema: Kleidung & Größen; Meine Größe ist M.)"
+  },
+  {
+   "tl": "de",
+   "key": "kurz",
+   "w": "kurz",
+   "tr": {
+    "uk": "короткий",
+    "ru": "короткий"
+   },
+   "ex": "Ich mag kurze Haare.",
+   "scene": "„kurz“ (Thema: Kleidung & Größen; Ich mag kurze Haare.)"
+  },
+  {
+   "tl": "de",
+   "key": "schuh",
+   "w": "der Schuh",
+   "tr": {
+    "uk": "черевик, туфля",
+    "ru": "ботинок, туфля"
+   },
+   "ex": "Der Schuh ist zu klein.",
+   "scene": "„der Schuh“ (Thema: Kleidung & Größen; Der Schuh ist zu klein.)"
+  },
+  {
+   "tl": "de",
+   "key": "kopf",
+   "w": "der Kopf",
+   "tr": {
+    "uk": "голова",
+    "ru": "голова"
+   },
+   "ex": "Lisa rechnet schnell im Kopf.",
+   "scene": "„der Kopf“ (Thema: Körperteile & Beschwerden; Lisa rechnet schnell im Kopf.)"
+  },
+  {
+   "tl": "de",
+   "key": "bauch",
+   "w": "der Bauch",
+   "tr": {
+    "uk": "живіт",
+    "ru": "живот"
+   },
+   "ex": "Jetzt tut ihm der Bauch weh.",
+   "scene": "„der Bauch“ (Thema: Körperteile & Beschwerden; Jetzt tut ihm der Bauch weh.)"
+  },
+  {
+   "tl": "de",
+   "key": "arm",
+   "w": "der Arm",
+   "tr": {
+    "uk": "рука (від плеча)",
+    "ru": "рука (от плеча)"
+   },
+   "ex": "Der Arm ist rot.",
+   "scene": "„der Arm“ (Thema: Körperteile & Beschwerden; Der Arm ist rot.)"
+  },
+  {
+   "tl": "de",
+   "key": "bein",
+   "w": "das Bein",
+   "tr": {
+    "uk": "нога",
+    "ru": "нога"
+   },
+   "ex": "Die Hose ist zu weit an den Beinen.",
+   "scene": "„das Bein“ (Thema: Körperteile & Beschwerden; Die Hose ist zu weit an den Beinen.)"
+  },
+  {
+   "tl": "de",
+   "key": "hand",
+   "w": "die Hand",
+   "tr": {
+    "uk": "рука (кисть)",
+    "ru": "рука (кисть)"
+   },
+   "ex": "Meine Hand ist kalt.",
+   "scene": "„die Hand“ (Thema: Körperteile & Beschwerden; Meine Hand ist kalt.)"
+  },
+  {
+   "tl": "de",
+   "key": "fuß",
+   "w": "der Fuß",
+   "tr": {
+    "uk": "стопа, нога",
+    "ru": "ступня, нога"
+   },
+   "ex": "Endlich Feierabend! Handy aus, Füße hoch!",
+   "scene": "„der Fuß“ (Thema: Körperteile & Beschwerden; Endlich Feierabend! Handy aus, Füße hoch!)"
+  },
+  {
+   "tl": "de",
+   "key": "auge",
+   "w": "das Auge",
+   "tr": {
+    "uk": "око",
+    "ru": "глаз"
+   },
+   "ex": "Das Auge ist rot.",
+   "scene": "„das Auge“ (Thema: Körperteile & Beschwerden; Das Auge ist rot.)"
+  },
+  {
+   "tl": "de",
+   "key": "arzt",
+   "w": "der Arzt",
+   "tr": {
+    "uk": "лікар",
+    "ru": "врач"
+   },
+   "ex": "Bleiben Sie bei ihm, ich hole einen Arzt!",
+   "scene": "„der Arzt“ (Thema: Beim Hausarzt; Bleiben Sie bei ihm, ich hole einen Arzt!)"
+  },
+  {
+   "tl": "de",
+   "key": "ärztin",
+   "w": "die Ärztin",
+   "tr": {
+    "uk": "лікарка",
+    "ru": "врач (женщина)"
+   },
+   "ex": "Die Ärztin heißt Haddad.",
+   "scene": "„die Ärztin“ (Thema: Beim Hausarzt; Die Ärztin heißt Haddad.)"
+  },
+  {
+   "tl": "de",
+   "key": "praxis",
+   "w": "die Praxis",
+   "tr": {
+    "uk": "лікарська практика (кабінет)",
+    "ru": "врачебная практика (кабинет)"
+   },
+   "ex": "Wann ist die Praxis offen?",
+   "scene": "„die Praxis“ (Thema: Beim Hausarzt; Wann ist die Praxis offen?)"
+  },
+  {
+   "tl": "de",
+   "key": "fieber",
+   "w": "das Fieber",
+   "tr": {
+    "uk": "температура (жар)",
+    "ru": "температура (жар)"
+   },
+   "ex": "Die Ärztin fragt: „Fieber? Seit wann?“",
+   "scene": "„das Fieber“ (Thema: Beim Hausarzt; Die Ärztin fragt: „Fieber? Seit wann?“)"
+  }
+ ]
+}

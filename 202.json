@@ -1,0 +1,172 @@
+{
+ "n": 202,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "stellen",
+   "w": "stellen",
+   "tr": {
+    "uk": "ставити",
+    "ru": "ставить"
+   },
+   "ex": "Selin stellt den Stuhl an den Tisch.",
+   "scene": "„stellen“ (Thema: Möbel & Einrichtung; Selin stellt den Stuhl an den Tisch.)"
+  },
+  {
+   "tl": "de",
+   "key": "holen",
+   "w": "holen",
+   "tr": {
+    "uk": "приносити, сходити по",
+    "ru": "приносить, сходить за"
+   },
+   "ex": "Anna holt Mehl.",
+   "scene": "„holen“ (Thema: Im Supermarkt; Anna holt Mehl.)"
+  },
+  {
+   "tl": "de",
+   "key": "kassenbon",
+   "w": "der Kassenbon",
+   "tr": {
+    "uk": "касовий чек",
+    "ru": "кассовый чек"
+   },
+   "ex": "Den Kassenbon brauche ich nicht.",
+   "scene": "„der Kassenbon“ (Thema: Kasse, Pfand & Kassenbon; Den Kassenbon brauche ich nicht.)"
+  },
+  {
+   "tl": "de",
+   "key": "aufstehen",
+   "w": "aufstehen",
+   "tr": {
+    "uk": "вставати",
+    "ru": "вставать"
+   },
+   "ex": "Ich nehme lieber einen Gangplatz, dann kann ich leicht aufstehen.",
+   "scene": "„aufstehen“ (Thema: Morgenroutine & Tagesablauf; Ich nehme lieber einen Gangplatz, dann kann ich leicht aufstehen.)"
+  },
+  {
+   "tl": "de",
+   "key": "waschen",
+   "w": "sich waschen",
+   "tr": {
+    "uk": "умиватися",
+    "ru": "умываться"
+   },
+   "ex": "Habt ihr euch heute schon gewaschen?",
+   "scene": "„sich waschen“ (Thema: Morgenroutine & Tagesablauf; Habt ihr euch heute schon gewaschen?)"
+  },
+  {
+   "tl": "de",
+   "key": "losgehen",
+   "w": "losgehen",
+   "tr": {
+    "uk": "вирушати, виходити",
+    "ru": "выходить, отправляться"
+   },
+   "ex": "Wir müssen jetzt losgehen, der Bus wartet nicht.",
+   "scene": "„losgehen“ (Thema: Morgenroutine & Tagesablauf; Wir müssen jetzt losgehen, der Bus wartet nicht.)"
+  },
+  {
+   "tl": "de",
+   "key": "freizeit",
+   "w": "die Freizeit",
+   "tr": {
+    "uk": "вільний час",
+    "ru": "свободное время"
+   },
+   "ex": "Ich lese viel. Und was machst du in deiner Freizeit?",
+   "scene": "„die Freizeit“ (Thema: Hobbys zu Hause & draußen; Ich lese viel. Und was machst du in deiner Freizeit?)"
+  },
+  {
+   "tl": "de",
+   "key": "stadt",
+   "w": "die Stadt",
+   "tr": {
+    "uk": "місто",
+    "ru": "город"
+   },
+   "ex": "Meine Stadt ist sehr groß.",
+   "scene": "„die Stadt“ (Thema: Orte in der Stadt; Meine Stadt ist sehr groß.)"
+  },
+  {
+   "tl": "de",
+   "key": "straße",
+   "w": "die Straße",
+   "tr": {
+    "uk": "вулиця",
+    "ru": "улица"
+   },
+   "ex": "Die Straße ist lang.",
+   "scene": "„die Straße“ (Thema: Orte in der Stadt; Die Straße ist lang.)"
+  },
+  {
+   "tl": "de",
+   "key": "weg",
+   "w": "der Weg",
+   "tr": {
+    "uk": "дорога, шлях",
+    "ru": "дорога, путь"
+   },
+   "ex": "Der Weg zur Brücke ist kurz.",
+   "scene": "„der Weg“ (Thema: Nach dem Weg fragen & Richtungen; Der Weg zur Brücke ist kurz.)"
+  },
+  {
+   "tl": "de",
+   "key": "geradeaus",
+   "w": "geradeaus",
+   "tr": {
+    "uk": "прямо",
+    "ru": "прямо"
+   },
+   "ex": "Ich gehe immer geradeaus.",
+   "scene": "„geradeaus“ (Thema: Nach dem Weg fragen & Richtungen; Ich gehe immer geradeaus.)"
+  },
+  {
+   "tl": "de",
+   "key": "ecke",
+   "w": "die Ecke",
+   "tr": {
+    "uk": "кут, ріг",
+    "ru": "угол"
+   },
+   "ex": "Jedes Café braucht eine Ecke für Kinder.",
+   "scene": "„die Ecke“ (Thema: Nach dem Weg fragen & Richtungen; Jedes Café braucht eine Ecke für Kinder.)"
+  },
+  {
+   "tl": "de",
+   "key": "zurück",
+   "w": "zurück",
+   "tr": {
+    "uk": "назад",
+    "ru": "назад"
+   },
+   "ex": "David geht zurück.",
+   "scene": "„zurück“ (Thema: Nach dem Weg fragen & Richtungen; David geht zurück.)"
+  },
+  {
+   "tl": "de",
+   "key": "kleidung",
+   "w": "die Kleidung",
+   "tr": {
+    "uk": "одяг",
+    "ru": "одежда"
+   },
+   "ex": "Kaufst du Kleidung lieber im Laden oder online?",
+   "scene": "„die Kleidung“ (Thema: Kleidung & Größen; Kaufst du Kleidung lieber im Laden oder online?)"
+  },
+  {
+   "tl": "de",
+   "key": "umziehen",
+   "w": "sich umziehen",
+   "tr": {
+    "uk": "перевдягатися",
+    "ru": "переодеваться"
+   },
+   "ex": "Warte kurz, ich habe mich noch nicht umgezogen!",
+   "scene": "„sich umziehen“ (Thema: Kleidung & Größen; Warte kurz, ich habe mich noch nicht umgezogen!)"
+  }
+ ]
+}

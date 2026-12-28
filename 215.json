@@ -1,0 +1,172 @@
+{
+ "n": 215,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "stellenanzeige",
+   "w": "die Stellenanzeige",
+   "tr": {
+    "uk": "оголошення про вакансію",
+    "ru": "объявление о вакансии"
+   },
+   "ex": "Diese Stellenanzeige klingt interessant.",
+   "scene": "„die Stellenanzeige“ (Thema: Stellenanzeige & Bewerbung; Diese Stellenanzeige klingt interessant.)"
+  },
+  {
+   "tl": "de",
+   "key": "bewerbung",
+   "w": "die Bewerbung",
+   "tr": {
+    "uk": "заява про прийом на роботу",
+    "ru": "заявка на работу"
+   },
+   "ex": "Auf meine Bewerbung kam keine Antwort.",
+   "scene": "„die Bewerbung“ (Thema: Stellenanzeige & Bewerbung; Auf meine Bewerbung kam keine Antwort.)"
+  },
+  {
+   "tl": "de",
+   "key": "anschreiben",
+   "w": "das Anschreiben",
+   "tr": {
+    "uk": "супровідний лист",
+    "ru": "сопроводительное письмо"
+   },
+   "ex": "Das Anschreiben soll nur eine Seite lang sein.",
+   "scene": "„das Anschreiben“ (Thema: Stellenanzeige & Bewerbung; Das Anschreiben soll nur eine Seite lang sein.)"
+  },
+  {
+   "tl": "de",
+   "key": "zeugnis",
+   "w": "das Zeugnis",
+   "tr": {
+    "uk": "атестат, характеристика",
+    "ru": "аттестат, характеристика"
+   },
+   "ex": "Sie brauchen Ihr Zeugnis auf Deutsch.",
+   "scene": "„das Zeugnis“ (Thema: Stellenanzeige & Bewerbung; Sie brauchen Ihr Zeugnis auf Deutsch.)"
+  },
+  {
+   "tl": "de",
+   "key": "erzählen",
+   "w": "erzählen",
+   "tr": {
+    "uk": "розповідати",
+    "ru": "рассказывать"
+   },
+   "ex": "Darf ich kurz einen Witz erzählen?",
+   "scene": "„erzählen“ (Thema: Vorstellungsgespräch; Darf ich kurz einen Witz erzählen?)"
+  },
+  {
+   "tl": "de",
+   "key": "frage",
+   "w": "die Frage",
+   "tr": {
+    "uk": "запитання",
+    "ru": "вопрос"
+   },
+   "ex": "Darf ich Ihnen eine Frage stellen?",
+   "scene": "„die Frage“ (Thema: Vorstellungsgespräch; Darf ich Ihnen eine Frage stellen?)"
+  },
+  {
+   "tl": "de",
+   "key": "vorbereiten auf",
+   "w": "sich vorbereiten auf",
+   "tr": {
+    "uk": "готуватися до",
+    "ru": "готовиться к"
+   },
+   "ex": "Ich muss mich vorbereiten auf die Prüfung.",
+   "scene": "„sich vorbereiten auf“ (Thema: Vorstellungsgespräch; Ich muss mich vorbereiten auf die Prüfung.)"
+  },
+  {
+   "tl": "de",
+   "key": "erfahrung",
+   "w": "die Erfahrung",
+   "tr": {
+    "uk": "досвід",
+    "ru": "опыт"
+   },
+   "ex": "Mit deiner Erfahrung darfst du dich nicht unter Wert verkaufen.",
+   "scene": "„die Erfahrung“ (Thema: Vorstellungsgespräch; Mit deiner Erfahrung darfst du dich nicht unter Wert verkaufen.)"
+  },
+  {
+   "tl": "de",
+   "key": "bestellung",
+   "w": "die Bestellung",
+   "tr": {
+    "uk": "замовлення",
+    "ru": "заказ"
+   },
+   "ex": "Sie kennt Dennis schon so gut, dass sie seine Bestellung weiß.",
+   "scene": "„die Bestellung“ (Thema: Online bestellen & zurückschicken; Sie kennt Dennis schon so gut, dass sie seine Bestellung weiß.)"
+  },
+  {
+   "tl": "de",
+   "key": "onlineshop",
+   "w": "der Onlineshop",
+   "tr": {
+    "uk": "інтернет-магазин",
+    "ru": "интернет-магазин"
+   },
+   "ex": "Im Onlineshop sind die Schuhe billiger.",
+   "scene": "„der Onlineshop“ (Thema: Online bestellen & zurückschicken; Im Onlineshop sind die Schuhe billiger.)"
+  },
+  {
+   "tl": "de",
+   "key": "warenkorb",
+   "w": "der Warenkorb",
+   "tr": {
+    "uk": "кошик",
+    "ru": "корзина"
+   },
+   "ex": "In meinem Warenkorb liegen drei Bücher.",
+   "scene": "„der Warenkorb“ (Thema: Online bestellen & zurückschicken; In meinem Warenkorb liegen drei Bücher.)"
+  },
+  {
+   "tl": "de",
+   "key": "liefern",
+   "w": "liefern",
+   "tr": {
+    "uk": "доставляти",
+    "ru": "доставлять"
+   },
+   "ex": "Dieser Onlineshop liefert sehr schnell.",
+   "scene": "„liefern“ (Thema: Online bestellen & zurückschicken; Dieser Onlineshop liefert sehr schnell.)"
+  },
+  {
+   "tl": "de",
+   "key": "paket",
+   "w": "das Paket",
+   "tr": {
+    "uk": "посилка",
+    "ru": "посылка"
+   },
+   "ex": "Das Paket kommt in drei Werktagen.",
+   "scene": "„das Paket“ (Thema: Packstation & Paket beim Nachbarn; Das Paket kommt in drei Werktagen.)"
+  },
+  {
+   "tl": "de",
+   "key": "nachbar",
+   "w": "der Nachbar",
+   "tr": {
+    "uk": "сусід",
+    "ru": "сосед"
+   },
+   "ex": "Mein Nachbar heißt Herr Albrecht.",
+   "scene": "„der Nachbar“ (Thema: Packstation & Paket beim Nachbarn; Mein Nachbar heißt Herr Albrecht.)"
+  },
+  {
+   "tl": "de",
+   "key": "döner",
+   "w": "der Döner",
+   "tr": {
+    "uk": "донер, шаурма",
+    "ru": "донер, шаурма"
+   },
+   "ex": "Nach der Party essen wir immer einen Döner.",
+   "scene": "„der Döner“ (Thema: Imbiss & Streetfood; Nach der Party essen wir immer einen Döner.)"
+  }
+ ]
+}

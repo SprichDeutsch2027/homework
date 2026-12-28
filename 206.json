@@ -1,0 +1,172 @@
+{
+ "n": 206,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "pünktlich",
+   "w": "pünktlich",
+   "tr": {
+    "uk": "пунктуальний, вчасно",
+    "ru": "пунктуальный, вовремя"
+   },
+   "ex": "Der Zug kommt pünktlich an.",
+   "scene": "„pünktlich“ (Thema: Freunde & Verabredungen; Der Zug kommt pünktlich an.)"
+  },
+  {
+   "tl": "de",
+   "key": "ausmachen",
+   "w": "ausmachen",
+   "tr": {
+    "uk": "домовлятися (про час)",
+    "ru": "договариваться (о времени)"
+   },
+   "ex": "Lass uns einen Termin ausmachen.",
+   "scene": "„ausmachen“ (Thema: Freunde & Verabredungen; Lass uns einen Termin ausmachen.)"
+  },
+  {
+   "tl": "de",
+   "key": "anrufen",
+   "w": "anrufen",
+   "tr": {
+    "uk": "дзвонити (телефоном)",
+    "ru": "звонить (по телефону)"
+   },
+   "ex": "Rate mal, wer gestern angerufen hat!",
+   "scene": "„anrufen“ (Thema: Telefonieren & SMS; Rate mal, wer gestern angerufen hat!)"
+  },
+  {
+   "tl": "de",
+   "key": "schreiben",
+   "w": "schreiben",
+   "tr": {
+    "uk": "писати",
+    "ru": "писать"
+   },
+   "ex": "Nach dem Match schrieb er sofort.",
+   "scene": "„schreiben“ (Thema: Telefonieren & SMS; Nach dem Match schrieb er sofort.)"
+  },
+  {
+   "tl": "de",
+   "key": "besetzt",
+   "w": "besetzt",
+   "tr": {
+    "uk": "зайнятий",
+    "ru": "занят"
+   },
+   "ex": "Der Tisch ist besetzt.",
+   "scene": "„besetzt“ (Thema: Telefonieren & SMS; Der Tisch ist besetzt.)"
+  },
+  {
+   "tl": "de",
+   "key": "telefon",
+   "w": "das Telefon",
+   "tr": {
+    "uk": "телефон",
+    "ru": "телефон"
+   },
+   "ex": "Den brauchen wir doch für das Telefon.",
+   "scene": "„das Telefon“ (Thema: Telefonieren & SMS; Den brauchen wir doch für das Telefon.)"
+  },
+  {
+   "tl": "de",
+   "key": "laut",
+   "w": "laut",
+   "tr": {
+    "uk": "гучний, галасливий",
+    "ru": "громкий, шумный"
+   },
+   "ex": "Die Straße ist laut.",
+   "scene": "„laut“ (Thema: Telefonieren & SMS; Die Straße ist laut.)"
+  },
+  {
+   "tl": "de",
+   "key": "e-mail",
+   "w": "die E-Mail",
+   "tr": {
+    "uk": "електронний лист, E-Mail",
+    "ru": "электронное письмо, E-Mail"
+   },
+   "ex": "Der Professor antwortet nie auf E-Mails.",
+   "scene": "„die E-Mail“ (Thema: E-Mail & kurze Nachricht schreiben; Der Professor antwortet nie auf E-Mails.)"
+  },
+  {
+   "tl": "de",
+   "key": "schicken",
+   "w": "schicken",
+   "tr": {
+    "uk": "надсилати",
+    "ru": "отправлять"
+   },
+   "ex": "Schickst du Freunden zum Fest Grüße per Handy?",
+   "scene": "„schicken“ (Thema: E-Mail & kurze Nachricht schreiben; Schickst du Freunden zum Fest Grüße per Handy?)"
+  },
+  {
+   "tl": "de",
+   "key": "post",
+   "w": "die Post",
+   "tr": {
+    "uk": "пошта",
+    "ru": "почта"
+   },
+   "ex": "Die Bank ist neben der Post.",
+   "scene": "„die Post“ (Thema: Post; Die Bank ist neben der Post.)"
+  },
+  {
+   "tl": "de",
+   "key": "brief",
+   "w": "der Brief",
+   "tr": {
+    "uk": "лист",
+    "ru": "письмо"
+   },
+   "ex": "Danke für deinen Brief und bis bald!",
+   "scene": "„der Brief“ (Thema: Post; Danke für deinen Brief und bis bald!)"
+  },
+  {
+   "tl": "de",
+   "key": "abholen",
+   "w": "abholen",
+   "tr": {
+    "uk": "забирати",
+    "ru": "забирать"
+   },
+   "ex": "Im Korb liegt viel alter Kram, den niemand abholt.",
+   "scene": "„abholen“ (Thema: Post; Im Korb liegt viel alter Kram, den niemand abholt.)"
+  },
+  {
+   "tl": "de",
+   "key": "briefmarke",
+   "w": "die Briefmarke",
+   "tr": {
+    "uk": "поштова марка",
+    "ru": "почтовая марка"
+   },
+   "ex": "Ich sammle Briefmarken. Und was machst du gern?",
+   "scene": "„die Briefmarke“ (Thema: Post; Ich sammle Briefmarken. Und was machst du gern?)"
+  },
+  {
+   "tl": "de",
+   "key": "adresse",
+   "w": "die Adresse",
+   "tr": {
+    "uk": "адреса",
+    "ru": "адрес"
+   },
+   "ex": "Bitte eintragen: Name, Adresse, Telefon.",
+   "scene": "„die Adresse“ (Thema: Post; Bitte eintragen: Name, Adresse, Telefon.)"
+  },
+  {
+   "tl": "de",
+   "key": "absender",
+   "w": "der Absender",
+   "tr": {
+    "uk": "відправник",
+    "ru": "отправитель"
+   },
+   "ex": "Auf dem Brief steht: „Zurück an den Absender“.",
+   "scene": "„der Absender“ (Thema: Post; Auf dem Brief steht: „Zurück an den Absender“.)"
+  }
+ ]
+}

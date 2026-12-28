@@ -1,0 +1,172 @@
+{
+ "n": 213,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "app",
+   "w": "die App",
+   "tr": {
+    "uk": "застосунок",
+    "ru": "приложение"
+   },
+   "ex": "Welche App benutzt du am meisten?",
+   "scene": "„die App“ (Thema: Bank; Welche App benutzt du am meisten?)"
+  },
+  {
+   "tl": "de",
+   "key": "schein",
+   "w": "der Schein",
+   "tr": {
+    "uk": "купюра",
+    "ru": "купюра"
+   },
+   "ex": "Max hat nur einen kleinen Schein.",
+   "scene": "„der Schein“ (Thema: Bargeld, Trinkgeld & Rechnung teilen; Max hat nur einen kleinen Schein.)"
+  },
+  {
+   "tl": "de",
+   "key": "wechseln",
+   "w": "wechseln",
+   "tr": {
+    "uk": "розмінювати",
+    "ru": "разменивать"
+   },
+   "ex": "Ich muss den Schein wechseln.",
+   "scene": "„wechseln“ (Thema: Bargeld, Trinkgeld & Rechnung teilen; Ich muss den Schein wechseln.)"
+  },
+  {
+   "tl": "de",
+   "key": "antworten",
+   "w": "antworten",
+   "tr": {
+    "uk": "відповідати",
+    "ru": "отвечать"
+   },
+   "ex": "Leo antwortet nicht.",
+   "scene": "„antworten“ (Thema: WhatsApp & Gruppenchat; Leo antwortet nicht.)"
+  },
+  {
+   "tl": "de",
+   "key": "gruppe",
+   "w": "die Gruppe",
+   "tr": {
+    "uk": "група",
+    "ru": "группа"
+   },
+   "ex": "Die Gruppe schreibt einen Test.",
+   "scene": "„die Gruppe“ (Thema: WhatsApp & Gruppenchat; Die Gruppe schreibt einen Test.)"
+  },
+  {
+   "tl": "de",
+   "key": "nachricht",
+   "w": "die Nachricht",
+   "tr": {
+    "uk": "повідомлення",
+    "ru": "сообщение"
+   },
+   "ex": "Schreiben Sie ihm eine Nachricht.",
+   "scene": "„die Nachricht“ (Thema: WhatsApp & Gruppenchat; Schreiben Sie ihm eine Nachricht.)"
+  },
+  {
+   "tl": "de",
+   "key": "sprachnachricht",
+   "w": "die Sprachnachricht",
+   "tr": {
+    "uk": "голосове повідомлення",
+    "ru": "голосовое сообщение"
+   },
+   "ex": "Malik schickt eine lange Sprachnachricht.",
+   "scene": "„die Sprachnachricht“ (Thema: WhatsApp & Gruppenchat; Malik schickt eine lange Sprachnachricht.)"
+  },
+  {
+   "tl": "de",
+   "key": "sticker",
+   "w": "der Sticker",
+   "tr": {
+    "uk": "стікер",
+    "ru": "стикер"
+   },
+   "ex": "In unserem Chatverlauf gibt es mehr Sticker als Wörter.",
+   "scene": "„der Sticker“ (Thema: WhatsApp & Gruppenchat; In unserem Chatverlauf gibt es mehr Sticker als Wörter.)"
+  },
+  {
+   "tl": "de",
+   "key": "drücken",
+   "w": "drücken",
+   "tr": {
+    "uk": "натискати",
+    "ru": "нажимать"
+   },
+   "ex": "Du musst nur den grünen Knopf drücken.",
+   "scene": "„drücken“ (Thema: Telefonieren mit Firmen; Du musst nur den grünen Knopf drücken.)"
+  },
+  {
+   "tl": "de",
+   "key": "ansage",
+   "w": "die Ansage",
+   "tr": {
+    "uk": "оголошення, повідомлення",
+    "ru": "объявление, сообщение"
+   },
+   "ex": "Sie werden Ansagen und Gespräche hören.",
+   "scene": "„die Ansage“ (Thema: Telefonieren mit Firmen; Sie werden Ansagen und Gespräche hören.)"
+  },
+  {
+   "tl": "de",
+   "key": "anrufbeantworter",
+   "w": "der Anrufbeantworter",
+   "tr": {
+    "uk": "автовідповідач",
+    "ru": "автоответчик"
+   },
+   "ex": "Sprich bitte auf den Anrufbeantworter.",
+   "scene": "„der Anrufbeantworter“ (Thema: Telefonieren mit Firmen; Sprich bitte auf den Anrufbeantworter.)"
+  },
+  {
+   "tl": "de",
+   "key": "warteschleife",
+   "w": "die Warteschleife",
+   "tr": {
+    "uk": "очікування на лінії",
+    "ru": "ожидание на линии"
+   },
+   "ex": "Ich hänge seit zehn Minuten in der Warteschleife.",
+   "scene": "„die Warteschleife“ (Thema: Telefonieren mit Firmen; Ich hänge seit zehn Minuten in der Warteschleife.)"
+  },
+  {
+   "tl": "de",
+   "key": "sitzen",
+   "w": "sitzen",
+   "tr": {
+    "uk": "сидіти (про одяг)",
+    "ru": "сидеть (об одежде)"
+   },
+   "ex": "Ich sitze gern ganz allein im Café.",
+   "scene": "„sitzen“ (Thema: Kleidung kaufen; Ich sitze gern ganz allein im Café.)"
+  },
+  {
+   "tl": "de",
+   "key": "umkleidekabine",
+   "w": "die Umkleidekabine",
+   "tr": {
+    "uk": "примірочна",
+    "ru": "примерочная"
+   },
+   "ex": "In der Umkleidekabine ist kein Spiegel.",
+   "scene": "„die Umkleidekabine“ (Thema: Kleidung kaufen; In der Umkleidekabine ist kein Spiegel.)"
+  },
+  {
+   "tl": "de",
+   "key": "zurückgeben",
+   "w": "zurückgeben",
+   "tr": {
+    "uk": "повертати",
+    "ru": "возвращать"
+   },
+   "ex": "Ich muss das Buch vor Samstag zurückgeben.",
+   "scene": "„zurückgeben“ (Thema: Kleidung kaufen; Ich muss das Buch vor Samstag zurückgeben.)"
+  }
+ ]
+}

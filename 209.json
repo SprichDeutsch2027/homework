@@ -1,0 +1,172 @@
+{
+ "n": 209,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "biotonne",
+   "w": "die Biotonne",
+   "tr": {
+    "uk": "бак для органічних відходів",
+    "ru": "бак для органических отходов"
+   },
+   "ex": "Kaffee und Obst kommen in die Biotonne.",
+   "scene": "„die Biotonne“ (Thema: Müll trennen; Kaffee und Obst kommen in die Biotonne.)"
+  },
+  {
+   "tl": "de",
+   "key": "biomüll",
+   "w": "der Biomüll",
+   "tr": {
+    "uk": "органічні відходи",
+    "ru": "органические отходы"
+   },
+   "ex": "Plastik gehört nicht in den Biomüll.",
+   "scene": "„der Biomüll“ (Thema: Müll trennen; Plastik gehört nicht in den Biomüll.)"
+  },
+  {
+   "tl": "de",
+   "key": "haustür",
+   "w": "die Haustür",
+   "tr": {
+    "uk": "вхідні двері",
+    "ru": "входная дверь"
+   },
+   "ex": "Der Schlüssel für die Haustür ist weg.",
+   "scene": "„die Haustür“ (Thema: Nachbarn & Hausflur; Der Schlüssel für die Haustür ist weg.)"
+  },
+  {
+   "tl": "de",
+   "key": "grüßen",
+   "w": "grüßen",
+   "tr": {
+    "uk": "вітати",
+    "ru": "приветствовать"
+   },
+   "ex": "Ein Mann grüßt nur mit „Moin!“.",
+   "scene": "„grüßen“ (Thema: Nachbarn & Hausflur; Ein Mann grüßt nur mit „Moin!“.)"
+  },
+  {
+   "tl": "de",
+   "key": "vorstellen",
+   "w": "sich vorstellen",
+   "tr": {
+    "uk": "представлятися",
+    "ru": "представляться"
+   },
+   "ex": "Könnten Sie sich bitte kurz der Gruppe vorstellen?",
+   "scene": "„sich vorstellen“ (Thema: Nachbarn & Hausflur; Könnten Sie sich bitte kurz der Gruppe vorstellen?)"
+  },
+  {
+   "tl": "de",
+   "key": "sport",
+   "w": "der Sport",
+   "tr": {
+    "uk": "спорт",
+    "ru": "спорт"
+   },
+   "ex": "Am Donnerstag ist Ben im Sport.",
+   "scene": "„der Sport“ (Thema: Sport & Bewegung; Am Donnerstag ist Ben im Sport.)"
+  },
+  {
+   "tl": "de",
+   "key": "laufen",
+   "w": "laufen",
+   "tr": {
+    "uk": "бігати",
+    "ru": "бегать"
+   },
+   "ex": "Ich laufe immer am Ufer entlang.",
+   "scene": "„laufen“ (Thema: Sport & Bewegung; Ich laufe immer am Ufer entlang.)"
+  },
+  {
+   "tl": "de",
+   "key": "schwimmen",
+   "w": "schwimmen",
+   "tr": {
+    "uk": "плавати",
+    "ru": "плавать"
+   },
+   "ex": "Welchen Sport machst du? – Ich schwimme.",
+   "scene": "„schwimmen“ (Thema: Sport & Bewegung; Welchen Sport machst du? – Ich schwimme.)"
+  },
+  {
+   "tl": "de",
+   "key": "halle",
+   "w": "die Halle",
+   "tr": {
+    "uk": "зал",
+    "ru": "зал"
+   },
+   "ex": "Die Halle ist montags geschlossen.",
+   "scene": "„die Halle“ (Thema: Sport & Bewegung; Die Halle ist montags geschlossen.)"
+  },
+  {
+   "tl": "de",
+   "key": "fahrrad",
+   "w": "das Fahrrad",
+   "tr": {
+    "uk": "велосипед",
+    "ru": "велосипед"
+   },
+   "ex": "Ein Fahrrad kam schnell um die Ecke.",
+   "scene": "„das Fahrrad“ (Thema: Mit dem Fahrrad in der Stadt; Ein Fahrrad kam schnell um die Ecke.)"
+  },
+  {
+   "tl": "de",
+   "key": "rad",
+   "w": "das Rad",
+   "tr": {
+    "uk": "велосипед",
+    "ru": "велосипед"
+   },
+   "ex": "Deine Kollegin fährt mit dem Rad.",
+   "scene": "„das Rad“ (Thema: Mit dem Fahrrad in der Stadt; Deine Kollegin fährt mit dem Rad.)"
+  },
+  {
+   "tl": "de",
+   "key": "radweg",
+   "w": "der Radweg",
+   "tr": {
+    "uk": "велодоріжка",
+    "ru": "велодорожка"
+   },
+   "ex": "Auf dem Radweg darf man nicht zu Fuß gehen.",
+   "scene": "„der Radweg“ (Thema: Mit dem Fahrrad in der Stadt; Auf dem Radweg darf man nicht zu Fuß gehen.)"
+  },
+  {
+   "tl": "de",
+   "key": "helm",
+   "w": "der Helm",
+   "tr": {
+    "uk": "шолом",
+    "ru": "шлем"
+   },
+   "ex": "Der Helm ist dem Kind zu groß.",
+   "scene": "„der Helm“ (Thema: Mit dem Fahrrad in der Stadt; Der Helm ist dem Kind zu groß.)"
+  },
+  {
+   "tl": "de",
+   "key": "licht",
+   "w": "das Licht",
+   "tr": {
+    "uk": "світло, ліхтар",
+    "ru": "свет, фонарь"
+   },
+   "ex": "Kannst du bitte das Licht anmachen?",
+   "scene": "„das Licht“ (Thema: Mit dem Fahrrad in der Stadt; Kannst du bitte das Licht anmachen?)"
+  },
+  {
+   "tl": "de",
+   "key": "fliegen",
+   "w": "fliegen",
+   "tr": {
+    "uk": "летіти",
+    "ru": "лететь"
+   },
+   "ex": "Der Lehrer musste eingreifen, bevor die Torte flog.",
+   "scene": "„fliegen“ (Thema: Urlaub; Der Lehrer musste eingreifen, bevor die Torte flog.)"
+  }
+ ]
+}

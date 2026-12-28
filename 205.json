@@ -1,0 +1,172 @@
+{
+ "n": 205,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "apfel",
+   "w": "der Apfel",
+   "tr": {
+    "uk": "яблуко",
+    "ru": "яблоко"
+   },
+   "ex": "Der Apfel ist rot.",
+   "scene": "„der Apfel“ (Thema: Obst & Gemüse auf dem Markt; Der Apfel ist rot.)"
+  },
+  {
+   "tl": "de",
+   "key": "birne",
+   "w": "die Birne",
+   "tr": {
+    "uk": "груша",
+    "ru": "груша"
+   },
+   "ex": "Die Birne ist süß.",
+   "scene": "„die Birne“ (Thema: Obst & Gemüse auf dem Markt; Die Birne ist süß.)"
+  },
+  {
+   "tl": "de",
+   "key": "banane",
+   "w": "die Banane",
+   "tr": {
+    "uk": "банан",
+    "ru": "банан"
+   },
+   "ex": "Die Banane ist gelb.",
+   "scene": "„die Banane“ (Thema: Obst & Gemüse auf dem Markt; Die Banane ist gelb.)"
+  },
+  {
+   "tl": "de",
+   "key": "tomate",
+   "w": "die Tomate",
+   "tr": {
+    "uk": "помідор",
+    "ru": "помидор"
+   },
+   "ex": "Auf dem Balkon baue ich Tomaten an.",
+   "scene": "„die Tomate“ (Thema: Obst & Gemüse auf dem Markt; Auf dem Balkon baue ich Tomaten an.)"
+  },
+  {
+   "tl": "de",
+   "key": "gurke",
+   "w": "die Gurke",
+   "tr": {
+    "uk": "огірок",
+    "ru": "огурец"
+   },
+   "ex": "Die Gurke ist lang.",
+   "scene": "„die Gurke“ (Thema: Obst & Gemüse auf dem Markt; Die Gurke ist lang.)"
+  },
+  {
+   "tl": "de",
+   "key": "kartoffel",
+   "w": "die Kartoffel",
+   "tr": {
+    "uk": "картопля",
+    "ru": "картофель"
+   },
+   "ex": "Die Kartoffeln sind groß.",
+   "scene": "„die Kartoffel“ (Thema: Obst & Gemüse auf dem Markt; Die Kartoffeln sind groß.)"
+  },
+  {
+   "tl": "de",
+   "key": "brot",
+   "w": "das Brot",
+   "tr": {
+    "uk": "хліб",
+    "ru": "хлеб"
+   },
+   "ex": "Ich esse gern dunkles Brot.",
+   "scene": "„das Brot“ (Thema: Brot, Käse & Wurst; Ich esse gern dunkles Brot.)"
+  },
+  {
+   "tl": "de",
+   "key": "brötchen",
+   "w": "das Brötchen",
+   "tr": {
+    "uk": "булочка",
+    "ru": "булочка"
+   },
+   "ex": "Das Brötchen ist warm.",
+   "scene": "„das Brötchen“ (Thema: Brot, Käse & Wurst; Das Brötchen ist warm.)"
+  },
+  {
+   "tl": "de",
+   "key": "butter",
+   "w": "die Butter",
+   "tr": {
+    "uk": "вершкове масло",
+    "ru": "сливочное масло"
+   },
+   "ex": "Die Butter ist diese Woche im Angebot.",
+   "scene": "„die Butter“ (Thema: Brot, Käse & Wurst; Die Butter ist diese Woche im Angebot.)"
+  },
+  {
+   "tl": "de",
+   "key": "käse",
+   "w": "der Käse",
+   "tr": {
+    "uk": "сир",
+    "ru": "сыр"
+   },
+   "ex": "Wie schmeckt dir der Käse?",
+   "scene": "„der Käse“ (Thema: Brot, Käse & Wurst; Wie schmeckt dir der Käse?)"
+  },
+  {
+   "tl": "de",
+   "key": "schinken",
+   "w": "der Schinken",
+   "tr": {
+    "uk": "шинка",
+    "ru": "ветчина"
+   },
+   "ex": "Auf dem Teller liegt Schinken.",
+   "scene": "„der Schinken“ (Thema: Brot, Käse & Wurst; Auf dem Teller liegt Schinken.)"
+  },
+  {
+   "tl": "de",
+   "key": "ei",
+   "w": "das Ei",
+   "tr": {
+    "uk": "яйце",
+    "ru": "яйцо"
+   },
+   "ex": "Die Bäuerin verkauft Eier und Käse.",
+   "scene": "„das Ei“ (Thema: Brot, Käse & Wurst; Die Bäuerin verkauft Eier und Käse.)"
+  },
+  {
+   "tl": "de",
+   "key": "spielen mit",
+   "w": "spielen mit",
+   "tr": {
+    "uk": "гратися з",
+    "ru": "играть с"
+   },
+   "ex": "Lilli spielt mit der Katze.",
+   "scene": "„spielen mit“ (Thema: Haustiere; Lilli spielt mit der Katze.)"
+  },
+  {
+   "tl": "de",
+   "key": "einladung",
+   "w": "die Einladung",
+   "tr": {
+    "uk": "запрошення",
+    "ru": "приглашение"
+   },
+   "ex": "Die Einladung liegt auf dem Tisch.",
+   "scene": "„die Einladung“ (Thema: Verwandte & Familienfest; Die Einladung liegt auf dem Tisch.)"
+  },
+  {
+   "tl": "de",
+   "key": "treffen",
+   "w": "sich treffen",
+   "tr": {
+    "uk": "зустрічатися",
+    "ru": "встречаться"
+   },
+   "ex": "Wollen wir uns am Bahnhof treffen?",
+   "scene": "„sich treffen“ (Thema: Freunde & Verabredungen; Wollen wir uns am Bahnhof treffen?)"
+  }
+ ]
+}

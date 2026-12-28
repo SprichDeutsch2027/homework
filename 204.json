@@ -1,0 +1,172 @@
+{
+ "n": 204,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "medikament",
+   "w": "das Medikament",
+   "tr": {
+    "uk": "ліки",
+    "ru": "лекарство"
+   },
+   "ex": "Das Medikament hilft mir gut.",
+   "scene": "„das Medikament“ (Thema: Beim Hausarzt; Das Medikament hilft mir gut.)"
+  },
+  {
+   "tl": "de",
+   "key": "bus",
+   "w": "der Bus",
+   "tr": {
+    "uk": "автобус",
+    "ru": "автобус"
+   },
+   "ex": "Ich fahre mit dem Bus.",
+   "scene": "„der Bus“ (Thema: Bus & Straßenbahn; Ich fahre mit dem Bus.)"
+  },
+  {
+   "tl": "de",
+   "key": "straßenbahn",
+   "w": "die Straßenbahn",
+   "tr": {
+    "uk": "трамвай",
+    "ru": "трамвай"
+   },
+   "ex": "Die Straßenbahn ist voll.",
+   "scene": "„die Straßenbahn“ (Thema: Bus & Straßenbahn; Die Straßenbahn ist voll.)"
+  },
+  {
+   "tl": "de",
+   "key": "fahren",
+   "w": "fahren",
+   "tr": {
+    "uk": "їхати",
+    "ru": "ехать"
+   },
+   "ex": "Könnten Sie bitte an Zapfsäule drei fahren?",
+   "scene": "„fahren“ (Thema: Bus & Straßenbahn; Könnten Sie bitte an Zapfsäule drei fahren?)"
+  },
+  {
+   "tl": "de",
+   "key": "einsteigen",
+   "w": "einsteigen",
+   "tr": {
+    "uk": "сідати (в транспорт)",
+    "ru": "садиться (в транспорт)"
+   },
+   "ex": "Bitte schnell einsteigen, der Zug fährt gleich ab!",
+   "scene": "„einsteigen“ (Thema: Bus & Straßenbahn; Bitte schnell einsteigen, der Zug fährt gleich ab!)"
+  },
+  {
+   "tl": "de",
+   "key": "ticket",
+   "w": "das Ticket",
+   "tr": {
+    "uk": "квиток",
+    "ru": "билет"
+   },
+   "ex": "Das Ticket kostet drei Euro.",
+   "scene": "„das Ticket“ (Thema: Bus & Straßenbahn; Das Ticket kostet drei Euro.)"
+  },
+  {
+   "tl": "de",
+   "key": "automat",
+   "w": "der Automat",
+   "tr": {
+    "uk": "автомат",
+    "ru": "автомат"
+   },
+   "ex": "Ich kaufe die Fahrkarte am Automaten.",
+   "scene": "„der Automat“ (Thema: Bus & Straßenbahn; Ich kaufe die Fahrkarte am Automaten.)"
+  },
+  {
+   "tl": "de",
+   "key": "zug",
+   "w": "der Zug",
+   "tr": {
+    "uk": "поїзд",
+    "ru": "поезд"
+   },
+   "ex": "Der Zug kommt um neun.",
+   "scene": "„der Zug“ (Thema: Mit dem Zug; Der Zug kommt um neun.)"
+  },
+  {
+   "tl": "de",
+   "key": "bahnsteig",
+   "w": "der Bahnsteig",
+   "tr": {
+    "uk": "платформа",
+    "ru": "платформа"
+   },
+   "ex": "Ich warte auf dem Bahnsteig.",
+   "scene": "„der Bahnsteig“ (Thema: Mit dem Zug; Ich warte auf dem Bahnsteig.)"
+  },
+  {
+   "tl": "de",
+   "key": "abfahrt",
+   "w": "die Abfahrt",
+   "tr": {
+    "uk": "відправлення",
+    "ru": "отправление"
+   },
+   "ex": "Wann ist die Abfahrt?",
+   "scene": "„die Abfahrt“ (Thema: Mit dem Zug; Wann ist die Abfahrt?)"
+  },
+  {
+   "tl": "de",
+   "key": "ankunft",
+   "w": "die Ankunft",
+   "tr": {
+    "uk": "прибуття",
+    "ru": "прибытие"
+   },
+   "ex": "Die Ankunft ist um zwölf.",
+   "scene": "„die Ankunft“ (Thema: Mit dem Zug; Die Ankunft ist um zwölf.)"
+  },
+  {
+   "tl": "de",
+   "key": "abfahren",
+   "w": "abfahren",
+   "tr": {
+    "uk": "відправлятися",
+    "ru": "отправляться"
+   },
+   "ex": "Wann soll der Bus abfahren?",
+   "scene": "„abfahren“ (Thema: Mit dem Zug; Wann soll der Bus abfahren?)"
+  },
+  {
+   "tl": "de",
+   "key": "ankommen",
+   "w": "ankommen",
+   "tr": {
+    "uk": "прибувати",
+    "ru": "прибывать"
+   },
+   "ex": "Mein Gepäck ist nicht angekommen!",
+   "scene": "„ankommen“ (Thema: Mit dem Zug; Mein Gepäck ist nicht angekommen!)"
+  },
+  {
+   "tl": "de",
+   "key": "obst",
+   "w": "das Obst",
+   "tr": {
+    "uk": "фрукти",
+    "ru": "фрукты"
+   },
+   "ex": "Kaffee und Obst kommen in die Biotonne.",
+   "scene": "„das Obst“ (Thema: Obst & Gemüse auf dem Markt; Kaffee und Obst kommen in die Biotonne.)"
+  },
+  {
+   "tl": "de",
+   "key": "gemüse",
+   "w": "das Gemüse",
+   "tr": {
+    "uk": "овочі",
+    "ru": "овощи"
+   },
+   "ex": "Ist das Gemüse hier bio?",
+   "scene": "„das Gemüse“ (Thema: Obst & Gemüse auf dem Markt; Ist das Gemüse hier bio?)"
+  }
+ ]
+}

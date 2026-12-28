@@ -1,0 +1,172 @@
+{
+ "n": 212,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "bewerben um",
+   "w": "sich bewerben um",
+   "tr": {
+    "uk": "подавати заявку на",
+    "ru": "подавать заявку на"
+   },
+   "ex": "Sie möchte sich bewerben um eine Stelle als Köchin.",
+   "scene": "„sich bewerben um“ (Thema: Wohnungsbesichtigung & Bewerbung; Sie möchte sich bewerben um eine Stelle als Köchin.)"
+  },
+  {
+   "tl": "de",
+   "key": "stärke",
+   "w": "die Stärke",
+   "tr": {
+    "uk": "сильна сторона",
+    "ru": "сильная сторона"
+   },
+   "ex": "Im Gespräch fragt man nach den Stärken und Schwächen.",
+   "scene": "„die Stärke“ (Thema: Charakter & Eigenschaften; Im Gespräch fragt man nach den Stärken und Schwächen.)"
+  },
+  {
+   "tl": "de",
+   "key": "nett",
+   "w": "nett",
+   "tr": {
+    "uk": "милий, приємний",
+    "ru": "милый, приятный"
+   },
+   "ex": "Der neue Mitbewohner? Total nett!",
+   "scene": "„nett“ (Thema: Charakter & Eigenschaften; Der neue Mitbewohner? Total nett!)"
+  },
+  {
+   "tl": "de",
+   "key": "offen",
+   "w": "offen",
+   "tr": {
+    "uk": "відкритий",
+    "ru": "открытый"
+   },
+   "ex": "Die Bibliothek ist jetzt montags offen.",
+   "scene": "„offen“ (Thema: Charakter & Eigenschaften; Die Bibliothek ist jetzt montags offen.)"
+  },
+  {
+   "tl": "de",
+   "key": "haare",
+   "w": "die Haare",
+   "tr": {
+    "uk": "волосся",
+    "ru": "волосы"
+   },
+   "ex": "Sie hat kurze Haare und grüne Augen.",
+   "scene": "„die Haare“ (Thema: Aussehen beschreiben; Sie hat kurze Haare und grüne Augen.)"
+  },
+  {
+   "tl": "de",
+   "key": "groß",
+   "w": "groß",
+   "tr": {
+    "uk": "великий",
+    "ru": "большой"
+   },
+   "ex": "Das alles ist einfach ein großes Missverständnis.",
+   "scene": "„groß“ (Thema: Aussehen beschreiben; Das alles ist einfach ein großes Missverständnis.)"
+  },
+  {
+   "tl": "de",
+   "key": "klein",
+   "w": "klein",
+   "tr": {
+    "uk": "малий, маленький",
+    "ru": "маленький"
+   },
+   "ex": "Die Tasse ist klein.",
+   "scene": "„klein“ (Thema: Aussehen beschreiben; Die Tasse ist klein.)"
+  },
+  {
+   "tl": "de",
+   "key": "grau",
+   "w": "grau",
+   "tr": {
+    "uk": "сірий",
+    "ru": "серый"
+   },
+   "ex": "Der Hut ist grau.",
+   "scene": "„grau“ (Thema: Aussehen beschreiben; Der Hut ist grau.)"
+  },
+  {
+   "tl": "de",
+   "key": "gesicht",
+   "w": "das Gesicht",
+   "tr": {
+    "uk": "обличчя",
+    "ru": "лицо"
+   },
+   "ex": "Dein Gesicht kommt mir vertraut vor.",
+   "scene": "„das Gesicht“ (Thema: Aussehen beschreiben; Dein Gesicht kommt mir vertraut vor.)"
+  },
+  {
+   "tl": "de",
+   "key": "blond",
+   "w": "blond",
+   "tr": {
+    "uk": "світловолосий, білявий",
+    "ru": "светловолосый"
+   },
+   "ex": "Als Kind war ich ganz blond.",
+   "scene": "„blond“ (Thema: Aussehen beschreiben; Als Kind war ich ganz blond.)"
+  },
+  {
+   "tl": "de",
+   "key": "anmeldung",
+   "w": "die Anmeldung",
+   "tr": {
+    "uk": "реєстратура",
+    "ru": "регистратура"
+   },
+   "ex": "Herr Yılmaz bestätigt die Anmeldung.",
+   "scene": "„die Anmeldung“ (Thema: Arzttermin & Rezeption; Herr Yılmaz bestätigt die Anmeldung.)"
+  },
+  {
+   "tl": "de",
+   "key": "verschieben",
+   "w": "verschieben",
+   "tr": {
+    "uk": "переносити (на інший час)",
+    "ru": "переносить (на другое время)"
+   },
+   "ex": "Jana verschiebt den Termin auf Freitag.",
+   "scene": "„verschieben“ (Thema: Arzttermin & Rezeption; Jana verschiebt den Termin auf Freitag.)"
+  },
+  {
+   "tl": "de",
+   "key": "hausapotheke",
+   "w": "die Hausapotheke",
+   "tr": {
+    "uk": "домашня аптечка",
+    "ru": "домашняя аптечка"
+   },
+   "ex": "In unserer Hausapotheke fehlen Pflaster.",
+   "scene": "„die Hausapotheke“ (Thema: Apotheke & Hausapotheke; In unserer Hausapotheke fehlen Pflaster.)"
+  },
+  {
+   "tl": "de",
+   "key": "überweisen",
+   "w": "überweisen",
+   "tr": {
+    "uk": "переказувати (гроші)",
+    "ru": "переводить (деньги)"
+   },
+   "ex": "Hast du das Geld schon überwiesen?",
+   "scene": "„überweisen“ (Thema: Bank; Hast du das Geld schon überwiesen?)"
+  },
+  {
+   "tl": "de",
+   "key": "empfänger",
+   "w": "der Empfänger",
+   "tr": {
+    "uk": "одержувач",
+    "ru": "получатель"
+   },
+   "ex": "Der Empfänger muss hier unterschreiben.",
+   "scene": "„der Empfänger“ (Thema: Bank; Der Empfänger muss hier unterschreiben.)"
+  }
+ ]
+}

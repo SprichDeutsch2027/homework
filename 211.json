@@ -1,0 +1,172 @@
+{
+ "n": 211,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "freuen über",
+   "w": "sich freuen über",
+   "tr": {
+    "uk": "радіти (чомусь)",
+    "ru": "радоваться (чему-то)"
+   },
+   "ex": "Meine Eltern freuen sich über jeden Anruf.",
+   "scene": "„sich freuen über“ (Thema: Gefühle & Stimmung; Meine Eltern freuen sich über jeden Anruf.)"
+  },
+  {
+   "tl": "de",
+   "key": "glücklich",
+   "w": "glücklich",
+   "tr": {
+    "uk": "щасливий",
+    "ru": "счастливый"
+   },
+   "ex": "Du siehst heute so glücklich aus!",
+   "scene": "„glücklich“ (Thema: Gefühle & Stimmung; Du siehst heute so glücklich aus!)"
+  },
+  {
+   "tl": "de",
+   "key": "zufrieden",
+   "w": "zufrieden",
+   "tr": {
+    "uk": "задоволений",
+    "ru": "довольный"
+   },
+   "ex": "Sind Sie zufrieden mit dem Service?",
+   "scene": "„zufrieden“ (Thema: Gefühle & Stimmung; Sind Sie zufrieden mit dem Service?)"
+  },
+  {
+   "tl": "de",
+   "key": "lachen",
+   "w": "lachen",
+   "tr": {
+    "uk": "сміятися",
+    "ru": "смеяться"
+   },
+   "ex": "Über seine Frisur zu lachen war gemein.",
+   "scene": "„lachen“ (Thema: Gefühle & Stimmung; Über seine Frisur zu lachen war gemein.)"
+  },
+  {
+   "tl": "de",
+   "key": "freuen",
+   "w": "sich freuen",
+   "tr": {
+    "uk": "радіти",
+    "ru": "радоваться"
+   },
+   "ex": "Oma wird sich über den Anruf freuen.",
+   "scene": "„sich freuen“ (Thema: Gefühle & Stimmung; Oma wird sich über den Anruf freuen.)"
+  },
+  {
+   "tl": "de",
+   "key": "liebe",
+   "w": "die Liebe",
+   "tr": {
+    "uk": "кохання, любов",
+    "ru": "любовь"
+   },
+   "ex": "Liebe und Eifersucht sind Geschwister.",
+   "scene": "„die Liebe“ (Thema: Gefühle & Stimmung; Liebe und Eifersucht sind Geschwister.)"
+  },
+  {
+   "tl": "de",
+   "key": "lieben",
+   "w": "lieben",
+   "tr": {
+    "uk": "кохати, любити",
+    "ru": "любить"
+   },
+   "ex": "Jana liebt ihre Routine am Morgen.",
+   "scene": "„lieben“ (Thema: Gefühle & Stimmung; Jana liebt ihre Routine am Morgen.)"
+  },
+  {
+   "tl": "de",
+   "key": "foto",
+   "w": "das Foto",
+   "tr": {
+    "uk": "фото",
+    "ru": "фото"
+   },
+   "ex": "Wie viele Fotos machst du am Tag?",
+   "scene": "„das Foto“ (Thema: Fotos & Erinnerungen; Wie viele Fotos machst du am Tag?)"
+  },
+  {
+   "tl": "de",
+   "key": "album",
+   "w": "das Album",
+   "tr": {
+    "uk": "альбом",
+    "ru": "альбом"
+   },
+   "ex": "Kennst du das neue Album von der Band?",
+   "scene": "„das Album“ (Thema: Fotos & Erinnerungen; Kennst du das neue Album von der Band?)"
+  },
+  {
+   "tl": "de",
+   "key": "drei-zimmer-wohnung",
+   "w": "die Drei-Zimmer-Wohnung",
+   "tr": {
+    "uk": "трикімнатна квартира",
+    "ru": "трёхкомнатная квартира"
+   },
+   "ex": "Eine Drei-Zimmer-Wohnung ist hier sehr teuer.",
+   "scene": "„die Drei-Zimmer-Wohnung“ (Thema: Wohnungssuche; Eine Drei-Zimmer-Wohnung ist hier sehr teuer.)"
+  },
+  {
+   "tl": "de",
+   "key": "frei",
+   "w": "frei",
+   "tr": {
+    "uk": "вільний",
+    "ru": "свободный"
+   },
+   "ex": "Ist der Platz hier noch frei?",
+   "scene": "„frei“ (Thema: Wohnungssuche; Ist der Platz hier noch frei?)"
+  },
+  {
+   "tl": "de",
+   "key": "warmmiete",
+   "w": "die Warmmiete",
+   "tr": {
+    "uk": "оренда з комунальними",
+    "ru": "аренда с коммунальными"
+   },
+   "ex": "Wie hoch ist die Warmmiete?",
+   "scene": "„die Warmmiete“ (Thema: Wohnungssuche; Wie hoch ist die Warmmiete?)"
+  },
+  {
+   "tl": "de",
+   "key": "besichtigung",
+   "w": "die Besichtigung",
+   "tr": {
+    "uk": "огляд (квартири)",
+    "ru": "осмотр (квартиры)"
+   },
+   "ex": "Zur Besichtigung sind zwanzig Leute gekommen.",
+   "scene": "„die Besichtigung“ (Thema: Wohnungsbesichtigung & Bewerbung; Zur Besichtigung sind zwanzig Leute gekommen.)"
+  },
+  {
+   "tl": "de",
+   "key": "anschauen",
+   "w": "anschauen",
+   "tr": {
+    "uk": "дивитися, оглядати",
+    "ru": "смотреть, осматривать"
+   },
+   "ex": "Erzähl von einem Film, den du immer wieder anschaust.",
+   "scene": "„anschauen“ (Thema: Wohnungsbesichtigung & Bewerbung; Erzähl von einem Film, den du immer wieder anschaust.)"
+  },
+  {
+   "tl": "de",
+   "key": "mitbringen",
+   "w": "mitbringen",
+   "tr": {
+    "uk": "приносити з собою",
+    "ru": "приносить с собой"
+   },
+   "ex": "Sie müssen unbedingt den Ausweis mitbringen.",
+   "scene": "„mitbringen“ (Thema: Wohnungsbesichtigung & Bewerbung; Sie müssen unbedingt den Ausweis mitbringen.)"
+  }
+ ]
+}

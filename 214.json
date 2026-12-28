@@ -1,0 +1,172 @@
+{
+ "n": 214,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "gürtel",
+   "w": "der Gürtel",
+   "tr": {
+    "uk": "пасок, ремінь",
+    "ru": "ремень, пояс"
+   },
+   "ex": "Der braune Gürtel passt zu den Schuhen.",
+   "scene": "„der Gürtel“ (Thema: Schuhe & Accessoires; Der braune Gürtel passt zu den Schuhen.)"
+  },
+  {
+   "tl": "de",
+   "key": "stiefel",
+   "w": "die Stiefel",
+   "tr": {
+    "uk": "чоботи",
+    "ru": "сапоги"
+   },
+   "ex": "Ich brauche gefütterte Stiefel.",
+   "scene": "„die Stiefel“ (Thema: Schuhe & Accessoires; Ich brauche gefütterte Stiefel.)"
+  },
+  {
+   "tl": "de",
+   "key": "turnschuhe",
+   "w": "die Turnschuhe",
+   "tr": {
+    "uk": "кросівки",
+    "ru": "кроссовки"
+   },
+   "ex": "Meine Turnschuhe sind nass.",
+   "scene": "„die Turnschuhe“ (Thema: Schuhe & Accessoires; Meine Turnschuhe sind nass.)"
+  },
+  {
+   "tl": "de",
+   "key": "sandalen",
+   "w": "die Sandalen",
+   "tr": {
+    "uk": "сандалі",
+    "ru": "сандалии"
+   },
+   "ex": "Mit Sandalen kannst du nicht wandern!",
+   "scene": "„die Sandalen“ (Thema: Schuhe & Accessoires; Mit Sandalen kannst du nicht wandern!)"
+  },
+  {
+   "tl": "de",
+   "key": "absatz",
+   "w": "der Absatz",
+   "tr": {
+    "uk": "підбор",
+    "ru": "каблук"
+   },
+   "ex": "Der Absatz ist abgebrochen!",
+   "scene": "„der Absatz“ (Thema: Schuhe & Accessoires; Der Absatz ist abgebrochen!)"
+  },
+  {
+   "tl": "de",
+   "key": "trainieren",
+   "w": "trainieren",
+   "tr": {
+    "uk": "тренуватися",
+    "ru": "тренироваться"
+   },
+   "ex": "Dieses Gerät trainiert den Rücken.",
+   "scene": "„trainieren“ (Thema: Im Fitnessstudio; Dieses Gerät trainiert den Rücken.)"
+  },
+  {
+   "tl": "de",
+   "key": "training",
+   "w": "das Training",
+   "tr": {
+    "uk": "тренування",
+    "ru": "тренировка"
+   },
+   "ex": "Das Training findet heute nicht statt.",
+   "scene": "„das Training“ (Thema: Im Fitnessstudio; Das Training findet heute nicht statt.)"
+  },
+  {
+   "tl": "de",
+   "key": "probetraining",
+   "w": "das Probetraining",
+   "tr": {
+    "uk": "пробне тренування",
+    "ru": "пробная тренировка"
+   },
+   "ex": "Das Probetraining ist kostenlos.",
+   "scene": "„das Probetraining“ (Thema: Im Fitnessstudio; Das Probetraining ist kostenlos.)"
+  },
+  {
+   "tl": "de",
+   "key": "kündigen",
+   "w": "kündigen",
+   "tr": {
+    "uk": "звільнятися",
+    "ru": "увольняться"
+   },
+   "ex": "Sie hat gekündigt und will jetzt alles auf eine Karte setzen.",
+   "scene": "„kündigen“ (Thema: Im Fitnessstudio; Sie hat gekündigt und will jetzt alles auf eine Karte setzen.)"
+  },
+  {
+   "tl": "de",
+   "key": "fußball",
+   "w": "der Fußball",
+   "tr": {
+    "uk": "футбол",
+    "ru": "футбол"
+   },
+   "ex": "Wie war das Ergebnis beim Fußball?",
+   "scene": "„der Fußball“ (Thema: Fußball & Vereinsleben; Wie war das Ergebnis beim Fußball?)"
+  },
+  {
+   "tl": "de",
+   "key": "spiel",
+   "w": "das Spiel",
+   "tr": {
+    "uk": "гра, матч",
+    "ru": "игра, матч"
+   },
+   "ex": "Ich nehme das Spiel auf.",
+   "scene": "„das Spiel“ (Thema: Fußball & Vereinsleben; Ich nehme das Spiel auf.)"
+  },
+  {
+   "tl": "de",
+   "key": "verein",
+   "w": "der Verein",
+   "tr": {
+    "uk": "клуб, товариство",
+    "ru": "клуб, общество"
+   },
+   "ex": "Ich bin in einem Verein.",
+   "scene": "„der Verein“ (Thema: Fußball & Vereinsleben; Ich bin in einem Verein.)"
+  },
+  {
+   "tl": "de",
+   "key": "mannschaft",
+   "w": "die Mannschaft",
+   "tr": {
+    "uk": "команда",
+    "ru": "команда"
+   },
+   "ex": "Unsere Mannschaft braucht noch einen Torwart.",
+   "scene": "„die Mannschaft“ (Thema: Fußball & Vereinsleben; Unsere Mannschaft braucht noch einen Torwart.)"
+  },
+  {
+   "tl": "de",
+   "key": "schiedsrichter",
+   "w": "der Schiedsrichter",
+   "tr": {
+    "uk": "суддя",
+    "ru": "судья"
+   },
+   "ex": "Der Schiedsrichter pfeift: Elfmeter!",
+   "scene": "„der Schiedsrichter“ (Thema: Fußball & Vereinsleben; Der Schiedsrichter pfeift: Elfmeter!)"
+  },
+  {
+   "tl": "de",
+   "key": "anfeuern",
+   "w": "anfeuern",
+   "tr": {
+    "uk": "підбадьорювати, вболівати",
+    "ru": "подбадривать, болеть"
+   },
+   "ex": "Wir müssen unsere Mannschaft laut anfeuern!",
+   "scene": "„anfeuern“ (Thema: Fußball & Vereinsleben; Wir müssen unsere Mannschaft laut anfeuern!)"
+  }
+ ]
+}

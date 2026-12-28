@@ -1,0 +1,172 @@
+{
+ "n": 210,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "reisen",
+   "w": "reisen",
+   "tr": {
+    "uk": "подорожувати",
+    "ru": "путешествовать"
+   },
+   "ex": "Das Thema der Stunde ist „Reisen“.",
+   "scene": "„reisen“ (Thema: Urlaub; Das Thema der Stunde ist „Reisen“.)"
+  },
+  {
+   "tl": "de",
+   "key": "hotel",
+   "w": "das Hotel",
+   "tr": {
+    "uk": "готель",
+    "ru": "гостиница, отель"
+   },
+   "ex": "Im Sommer mache ich ein Praktikum im Hotel.",
+   "scene": "„das Hotel“ (Thema: Im Hotel; Im Sommer mache ich ein Praktikum im Hotel.)"
+  },
+  {
+   "tl": "de",
+   "key": "rezeption",
+   "w": "die Rezeption",
+   "tr": {
+    "uk": "рецепція",
+    "ru": "ресепшен, стойка регистрации"
+   },
+   "ex": "Das Bad ist hinter der Rezeption.",
+   "scene": "„die Rezeption“ (Thema: Im Hotel; Das Bad ist hinter der Rezeption.)"
+  },
+  {
+   "tl": "de",
+   "key": "einzelzimmer",
+   "w": "das Einzelzimmer",
+   "tr": {
+    "uk": "одномісний номер",
+    "ru": "одноместный номер"
+   },
+   "ex": "Haben Sie noch ein Einzelzimmer frei?",
+   "scene": "„das Einzelzimmer“ (Thema: Im Hotel; Haben Sie noch ein Einzelzimmer frei?)"
+  },
+  {
+   "tl": "de",
+   "key": "doppelzimmer",
+   "w": "das Doppelzimmer",
+   "tr": {
+    "uk": "двомісний номер",
+    "ru": "двухместный номер"
+   },
+   "ex": "Wir brauchen ein Doppelzimmer mit Balkon.",
+   "scene": "„das Doppelzimmer“ (Thema: Im Hotel; Wir brauchen ein Doppelzimmer mit Balkon.)"
+  },
+  {
+   "tl": "de",
+   "key": "nacht",
+   "w": "die Nacht",
+   "tr": {
+    "uk": "ніч",
+    "ru": "ночь"
+   },
+   "ex": "In der Nacht schlafe ich.",
+   "scene": "„die Nacht“ (Thema: Im Hotel; In der Nacht schlafe ich.)"
+  },
+  {
+   "tl": "de",
+   "key": "weihnachtsbaum",
+   "w": "der Weihnachtsbaum",
+   "tr": {
+    "uk": "ялинка",
+    "ru": "ёлка"
+   },
+   "ex": "Heute wollen wir den Weihnachtsbaum schmücken.",
+   "scene": "„der Weihnachtsbaum“ (Thema: Weihnachten & Silvester; Heute wollen wir den Weihnachtsbaum schmücken.)"
+  },
+  {
+   "tl": "de",
+   "key": "schmücken",
+   "w": "schmücken",
+   "tr": {
+    "uk": "прикрашати",
+    "ru": "украшать"
+   },
+   "ex": "Die Kinder haben das ganze Zimmer geschmückt.",
+   "scene": "„schmücken“ (Thema: Weihnachten & Silvester; Die Kinder haben das ganze Zimmer geschmückt.)"
+  },
+  {
+   "tl": "de",
+   "key": "weihnachtsmarkt",
+   "w": "der Weihnachtsmarkt",
+   "tr": {
+    "uk": "різдвяний ярмарок",
+    "ru": "рождественская ярмарка"
+   },
+   "ex": "Gehst du oft auf den Weihnachtsmarkt?",
+   "scene": "„der Weihnachtsmarkt“ (Thema: Weihnachten & Silvester; Gehst du oft auf den Weihnachtsmarkt?)"
+  },
+  {
+   "tl": "de",
+   "key": "glühwein",
+   "w": "der Glühwein",
+   "tr": {
+    "uk": "глінтвейн",
+    "ru": "глинтвейн"
+   },
+   "ex": "Auf dem Markt trinken wir heißen Glühwein.",
+   "scene": "„der Glühwein“ (Thema: Weihnachten & Silvester; Auf dem Markt trinken wir heißen Glühwein.)"
+  },
+  {
+   "tl": "de",
+   "key": "baum",
+   "w": "der Baum",
+   "tr": {
+    "uk": "дерево",
+    "ru": "дерево"
+   },
+   "ex": "Im Frühling blühen die Bäume.",
+   "scene": "„der Baum“ (Thema: Weihnachten & Silvester; Im Frühling blühen die Bäume.)"
+  },
+  {
+   "tl": "de",
+   "key": "rettungswagen",
+   "w": "der Rettungswagen",
+   "tr": {
+    "uk": "карета швидкої допомоги",
+    "ru": "машина скорой помощи"
+   },
+   "ex": "Der Rettungswagen war nach fünf Minuten da.",
+   "scene": "„der Rettungswagen“ (Thema: Notfall; Der Rettungswagen war nach fünf Minuten da.)"
+  },
+  {
+   "tl": "de",
+   "key": "feuer",
+   "w": "das Feuer",
+   "tr": {
+    "uk": "вогонь, пожежа",
+    "ru": "огонь, пожар"
+   },
+   "ex": "Im Haus gegenüber brennt ein Feuer!",
+   "scene": "„das Feuer“ (Thema: Notfall; Im Haus gegenüber brennt ein Feuer!)"
+  },
+  {
+   "tl": "de",
+   "key": "warten auf",
+   "w": "warten auf",
+   "tr": {
+    "uk": "чекати на",
+    "ru": "ждать"
+   },
+   "ex": "Ich warte auf den Bus.",
+   "scene": "„warten auf“ (Thema: Notfall; Ich warte auf den Bus.)"
+  },
+  {
+   "tl": "de",
+   "key": "schnell",
+   "w": "schnell",
+   "tr": {
+    "uk": "швидкий",
+    "ru": "быстрый"
+   },
+   "ex": "Nimm lieber die Autobahn, das geht schneller.",
+   "scene": "„schnell“ (Thema: Notfall; Nimm lieber die Autobahn, das geht schneller.)"
+  }
+ ]
+}

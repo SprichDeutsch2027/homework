@@ -1,0 +1,172 @@
+{
+ "n": 201,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "sprechen",
+   "w": "sprechen",
+   "tr": {
+    "uk": "говорити",
+    "ru": "говорить"
+   },
+   "ex": "Finn spricht Deutsch.",
+   "scene": "„sprechen“ (Thema: Ich heiße …; Finn spricht Deutsch.)"
+  },
+  {
+   "tl": "de",
+   "key": "sprache",
+   "w": "die Sprache",
+   "tr": {
+    "uk": "мова",
+    "ru": "язык"
+   },
+   "ex": "Aus welcher Sprache kommt Ihr Vorname?",
+   "scene": "„die Sprache“ (Thema: Ich heiße …; Aus welcher Sprache kommt Ihr Vorname?)"
+  },
+  {
+   "tl": "de",
+   "key": "wiederholen",
+   "w": "wiederholen",
+   "tr": {
+    "uk": "повторювати",
+    "ru": "повторять"
+   },
+   "ex": "Können Sie das bitte wiederholen?",
+   "scene": "„wiederholen“ (Thema: Buchstabieren & Nummern diktieren; Können Sie das bitte wiederholen?)"
+  },
+  {
+   "tl": "de",
+   "key": "langsam",
+   "w": "langsam",
+   "tr": {
+    "uk": "повільно",
+    "ru": "медленно"
+   },
+   "ex": "Könnt ihr bitte langsamer sprechen?",
+   "scene": "„langsam“ (Thema: Buchstabieren & Nummern diktieren; Könnt ihr bitte langsamer sprechen?)"
+  },
+  {
+   "tl": "de",
+   "key": "günstig",
+   "w": "günstig",
+   "tr": {
+    "uk": "вигідний, недорогий",
+    "ru": "выгодный, недорогой"
+   },
+   "ex": "Das finde ich sehr günstig.",
+   "scene": "„günstig“ (Thema: Zahlen, Alter & Preise bis 100; Das finde ich sehr günstig.)"
+  },
+  {
+   "tl": "de",
+   "key": "familie",
+   "w": "die Familie",
+   "tr": {
+    "uk": "родина, сім’я",
+    "ru": "семья"
+   },
+   "ex": "Meine Familie ist klein.",
+   "scene": "„die Familie“ (Thema: Meine Familie; Meine Familie ist klein.)"
+  },
+  {
+   "tl": "de",
+   "key": "eltern",
+   "w": "die Eltern",
+   "tr": {
+    "uk": "батьки",
+    "ru": "родители"
+   },
+   "ex": "Meine Eltern wohnen weit weg.",
+   "scene": "„die Eltern“ (Thema: Meine Familie; Meine Eltern wohnen weit weg.)"
+  },
+  {
+   "tl": "de",
+   "key": "vater",
+   "w": "der Vater",
+   "tr": {
+    "uk": "батько",
+    "ru": "отец"
+   },
+   "ex": "Ein Vater findet das Essen nicht gut.",
+   "scene": "„der Vater“ (Thema: Meine Familie; Ein Vater findet das Essen nicht gut.)"
+  },
+  {
+   "tl": "de",
+   "key": "bruder",
+   "w": "der Bruder",
+   "tr": {
+    "uk": "брат",
+    "ru": "брат"
+   },
+   "ex": "Hast du Brüder oder Schwestern?",
+   "scene": "„der Bruder“ (Thema: Meine Familie; Hast du Brüder oder Schwestern?)"
+  },
+  {
+   "tl": "de",
+   "key": "schwester",
+   "w": "die Schwester",
+   "tr": {
+    "uk": "сестра",
+    "ru": "сестра"
+   },
+   "ex": "Meine Schwester wohnt in Polen.",
+   "scene": "„die Schwester“ (Thema: Meine Familie; Meine Schwester wohnt in Polen.)"
+  },
+  {
+   "tl": "de",
+   "key": "geschwister",
+   "w": "die Geschwister",
+   "tr": {
+    "uk": "брати й сестри",
+    "ru": "братья и сёстры"
+   },
+   "ex": "Ich habe zwei Geschwister.",
+   "scene": "„die Geschwister“ (Thema: Meine Familie; Ich habe zwei Geschwister.)"
+  },
+  {
+   "tl": "de",
+   "key": "kind",
+   "w": "das Kind",
+   "tr": {
+    "uk": "дитина",
+    "ru": "ребёнок"
+   },
+   "ex": "Jedes Kind bekommt einen Apfel.",
+   "scene": "„das Kind“ (Thema: Meine Familie; Jedes Kind bekommt einen Apfel.)"
+  },
+  {
+   "tl": "de",
+   "key": "sohn",
+   "w": "der Sohn",
+   "tr": {
+    "uk": "син",
+    "ru": "сын"
+   },
+   "ex": "Mein Sohn ist zehn.",
+   "scene": "„der Sohn“ (Thema: Meine Familie; Mein Sohn ist zehn.)"
+  },
+  {
+   "tl": "de",
+   "key": "flasche",
+   "w": "die Flasche",
+   "tr": {
+    "uk": "пляшка",
+    "ru": "бутылка"
+   },
+   "ex": "Ich gebe heute die Flaschen ab.",
+   "scene": "„die Flasche“ (Thema: Farben & Dinge um mich herum; Ich gebe heute die Flaschen ab.)"
+  },
+  {
+   "tl": "de",
+   "key": "scheinen",
+   "w": "scheinen",
+   "tr": {
+    "uk": "світити",
+    "ru": "светить"
+   },
+   "ex": "Die Sonne scheint.",
+   "scene": "„scheinen“ (Thema: Das Wetter heute; Die Sonne scheint.)"
+  }
+ ]
+}

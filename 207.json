@@ -1,0 +1,172 @@
+{
+ "n": 207,
+ "date": "2026-12-28",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "kurs",
+   "w": "der Kurs",
+   "tr": {
+    "uk": "курс",
+    "ru": "курс"
+   },
+   "ex": "Wie oft gehen Sie zum Kurs?",
+   "scene": "„der Kurs“ (Thema: Im Sprachkurs; Wie oft gehen Sie zum Kurs?)"
+  },
+  {
+   "tl": "de",
+   "key": "lehrerin",
+   "w": "die Lehrerin",
+   "tr": {
+    "uk": "вчителька",
+    "ru": "учительница"
+   },
+   "ex": "Ihre Mutter ist Lehrerin und heißt Jana.",
+   "scene": "„die Lehrerin“ (Thema: Im Sprachkurs; Ihre Mutter ist Lehrerin und heißt Jana.)"
+  },
+  {
+   "tl": "de",
+   "key": "lernen",
+   "w": "lernen",
+   "tr": {
+    "uk": "вчити, вчитися",
+    "ru": "учить, учиться"
+   },
+   "ex": "Im Sprachtandem kann man gut voneinander lernen.",
+   "scene": "„lernen“ (Thema: Im Sprachkurs; Im Sprachtandem kann man gut voneinander lernen.)"
+  },
+  {
+   "tl": "de",
+   "key": "verstehen",
+   "w": "verstehen",
+   "tr": {
+    "uk": "розуміти",
+    "ru": "понимать"
+   },
+   "ex": "Entschuldigung, ich verstehe das nicht.",
+   "scene": "„verstehen“ (Thema: Im Sprachkurs; Entschuldigung, ich verstehe das nicht.)"
+  },
+  {
+   "tl": "de",
+   "key": "erklären",
+   "w": "erklären",
+   "tr": {
+    "uk": "пояснювати",
+    "ru": "объяснять"
+   },
+   "ex": "Ein Mädchen erklärt der Klasse ihre Herkunft.",
+   "scene": "„erklären“ (Thema: Im Sprachkurs; Ein Mädchen erklärt der Klasse ihre Herkunft.)"
+  },
+  {
+   "tl": "de",
+   "key": "aufgabe",
+   "w": "die Aufgabe",
+   "tr": {
+    "uk": "завдання",
+    "ru": "задание"
+   },
+   "ex": "Er braucht Hilfe bei seinen Aufgaben für die Schule.",
+   "scene": "„die Aufgabe“ (Thema: Im Sprachkurs; Er braucht Hilfe bei seinen Aufgaben für die Schule.)"
+  },
+  {
+   "tl": "de",
+   "key": "hausaufgabe",
+   "w": "die Hausaufgabe",
+   "tr": {
+    "uk": "домашнє завдання",
+    "ru": "домашнее задание"
+   },
+   "ex": "Helfen Sie Sami bei den Hausaufgaben.",
+   "scene": "„die Hausaufgabe“ (Thema: Im Sprachkurs; Helfen Sie Sami bei den Hausaufgaben.)"
+  },
+  {
+   "tl": "de",
+   "key": "beruf",
+   "w": "der Beruf",
+   "tr": {
+    "uk": "професія",
+    "ru": "профессия"
+   },
+   "ex": "Jana ist Lehrerin von Beruf.",
+   "scene": "„der Beruf“ (Thema: Berufe & Arbeitsplatz; Jana ist Lehrerin von Beruf.)"
+  },
+  {
+   "tl": "de",
+   "key": "arbeiten als",
+   "w": "arbeiten als",
+   "tr": {
+    "uk": "працювати ким",
+    "ru": "работать кем"
+   },
+   "ex": "Tom arbeitet als Ingenieur.",
+   "scene": "„arbeiten als“ (Thema: Berufe & Arbeitsplatz; Tom arbeitet als Ingenieur.)"
+  },
+  {
+   "tl": "de",
+   "key": "arbeitsplatz",
+   "w": "der Arbeitsplatz",
+   "tr": {
+    "uk": "робоче місце",
+    "ru": "рабочее место"
+   },
+   "ex": "Mein Arbeitsplatz ist im Industriegebiet, ziemlich weit draußen.",
+   "scene": "„der Arbeitsplatz“ (Thema: Berufe & Arbeitsplatz; Mein Arbeitsplatz ist im Industriegebiet, ziemlich weit draußen.)"
+  },
+  {
+   "tl": "de",
+   "key": "büro",
+   "w": "das Büro",
+   "tr": {
+    "uk": "офіс",
+    "ru": "офис"
+   },
+   "ex": "In welchen Stock müssen Sie gehen, um das Büro zu finden?",
+   "scene": "„das Büro“ (Thema: Berufe & Arbeitsplatz; In welchen Stock müssen Sie gehen, um das Büro zu finden?)"
+  },
+  {
+   "tl": "de",
+   "key": "kollege",
+   "w": "der Kollege",
+   "tr": {
+    "uk": "колега",
+    "ru": "коллега"
+   },
+   "ex": "Mein Kollege frühstückt im Büro nie in Ruhe.",
+   "scene": "„der Kollege“ (Thema: Berufe & Arbeitsplatz; Mein Kollege frühstückt im Büro nie in Ruhe.)"
+  },
+  {
+   "tl": "de",
+   "key": "kollegin",
+   "w": "die Kollegin",
+   "tr": {
+    "uk": "колега (жінка)",
+    "ru": "коллега (женщина)"
+   },
+   "ex": "Das ist das Auto von meiner Kollegin.",
+   "scene": "„die Kollegin“ (Thema: Berufe & Arbeitsplatz; Das ist das Auto von meiner Kollegin.)"
+  },
+  {
+   "tl": "de",
+   "key": "chef",
+   "w": "der Chef",
+   "tr": {
+    "uk": "начальник",
+    "ru": "начальник"
+   },
+   "ex": "Mein Chef bleibt auch bei Stress gelassen.",
+   "scene": "„der Chef“ (Thema: Berufe & Arbeitsplatz; Mein Chef bleibt auch bei Stress gelassen.)"
+  },
+  {
+   "tl": "de",
+   "key": "pause",
+   "w": "die Pause",
+   "tr": {
+    "uk": "перерва",
+    "ru": "перерыв"
+   },
+   "ex": "Wann wollen wir die Pause machen?",
+   "scene": "„die Pause“ (Thema: Arbeitszeiten & Pausen; Wann wollen wir die Pause machen?)"
+  }
+ ]
+}
