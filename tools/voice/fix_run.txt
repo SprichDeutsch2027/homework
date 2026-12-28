@@ -1,2 +1,2 @@
-# 28.12: примеры в нужном значении слова (tools/welt/sinn2.txt)
-de 1 jall
+# 28.12: задания с действием B2–C1 (tools/welt/waage|folge|ton.txt)
+de 2 jall
