@@ -200,13 +200,15 @@
  ],
  "read": {
   "t": "Wo ist die Bank?",
-  "a": 0,
-  "v": 1
+  "a": 3,
+  "v": 2,
+  "n": 1
  },
  "talk": {
   "t": "Leonie ist da!",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de17_U15_Starter_2026-12-28.html"
 }
