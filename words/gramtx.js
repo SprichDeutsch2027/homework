@@ -7,11 +7,20 @@ const GTX_T = {
   uk: { chip: "У тексті", title: "Граматика в тексті", sub: "Короткі діалоги й розповіді — впиши пропущені форми", gaps: "пропусків", check: "Перевірити",
         again: "Ще раз", more: "📐 Ще завдання до тексту", back: "← До теми", next: "Наступний текст →", score: "Правильно", of: "з", tr: "🌐 Переклад",
         start: "Знайди в тексті місця з цією граматикою й заповни пропуски.", type: "впиши", pick: "вибери", none: "Текстів із цією граматикою поки немає.",
-        ok: ["Так!", "Супер!", "Молодець!"], no: ["Майже!", "Подивись ще раз", "Нічого, розберемося"], fill: "Заповни всі пропуски 🙂", all: "Усі тексти" },
+        ok: ["Так!", "Супер!", "Молодець!"], no: ["Майже!", "Подивись ще раз", "Нічого, розберемося"], fill: "Заповни всі пропуски 🙂", all: "Усі тексти", play: "▶ Послухати весь діалог", stop: "⏹ Стоп" },
   ru: { chip: "В тексте", title: "Грамматика в тексте", sub: "Короткие диалоги и рассказы — впиши пропущенные формы", gaps: "пропусков", check: "Проверить",
         again: "Ещё раз", more: "📐 Ещё задания к тексту", back: "← К теме", next: "Следующий текст →", score: "Правильно", of: "из", tr: "🌐 Перевод",
         start: "Найди в тексте места с этой грамматикой и заполни пропуски.", type: "впиши", pick: "выбери", none: "Текстов с этой грамматикой пока нет.",
-        ok: ["Да!", "Супер!", "Молодец!"], no: ["Почти!", "Посмотри ещё раз", "Ничего, разберёмся"], fill: "Заполни все пропуски 🙂", all: "Все тексты" } };
+        ok: ["Да!", "Супер!", "Молодец!"], no: ["Почти!", "Посмотри ещё раз", "Ничего, разберёмся"], fill: "Заполни все пропуски 🙂", all: "Все тексты", play: "▶ Послушать весь диалог", stop: "⏹ Стоп" } };
+/* пауза между репликами диалога, мс (28.12, выбрал преподаватель на слух): обычно ≈ 0,65 с, переспрос и ответ на «или — или» быстрее, перед раздумьем дольше; ≈ 0,3 с уже дают тишина в самих записях и запуск следующей */
+function gtxGap(a, b, tl) {
+  const w = s => s.toLowerCase().match(/[\p{L}\d]+/gu) || [];
+  if (a.w === b.w) return 200;
+  if ((tl === "en" ? /^(h+m+|well|um|uh)(?!\p{L})/iu : /^(h+m+|na ja|tja|ähm)(?!\p{L})/iu).test(b.s)) return 600;
+  const q = b.s.slice(0, 26).includes("?") ? w(b.s.split("?")[0]) : [], p = new Set(w(a.s));
+  if (q.length && q.length <= 4 && q.every(t => p.has(t))) return 200;
+  return /\?$/.test(a.s) && /\s(oder|or)\s/.test(a.s) ? 150 : 350;
+}
 const gtxT = () => GTX_T[grL()] || GTX_T.uk;
 /* варианты для «выбери», если в текстах мало разных форм */
 const GTX_EXTRA = {
@@ -131,7 +140,7 @@ async function viewGramTx(id, tid) {
   const gx = x.gx && x.gx[id] ? x.gx[id][lg === "ru" ? 0 : 1] : "";
   app().innerHTML = grHead() + `<div class="gram txtext gtx"><div class="rdhead"><a href="#/gram/${id}/tx" class="chip">←</a><b class="rdt">${esc(x.t)}</b><span class="lvb">${esc(t.t)}</span></div>
     <div class="grstage txstage"><div class="grbubble l" id="gb">${esc(T.start)}</div><img class="grwho l" id="wa" src="${grSP(A, "talk")}" alt=""><img class="grwho r" id="wb" src="${grSP(B, "idle")}" alt=""></div>
-    <div class="row txtools"><button class="tog" id="ttr">${T.tr}</button></div>
+    <div class="row txtools"><button class="tog" id="ttr">${T.tr}</button>${dlg ? `<button class="main" id="gplay" style="display:none">${T.play}</button>` : ""}</div>
     <div class="txbody ${dlg ? "dlg" : "story"}" id="txb">${lines}</div>${gdKeys(tl)}
     <div class="row gtxgo"><button class="main big" id="gchk">${T.check}</button></div><p class="grwhy" id="gw"></p><div id="gq"></div></div>`;
   const body = $("#txb"), wa = $("#wa"), wb = $("#wb"), gb = $("#gb");
@@ -150,7 +159,20 @@ async function viewGramTx(id, tid) {
     el.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); (ins[i + 1] || $("#gchk")).focus() } } });
   $$("[data-key]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { if (!last || last.disabled) return;
     const s = last.selectionStart ?? last.value.length; last.value = last.value.slice(0, s) + b.dataset.key + last.value.slice(last.selectionEnd ?? s); last.focus(); last.selectionStart = last.selectionEnd = s + 1 } });
-  $$(".gtxsay").forEach(b => b.onclick = () => say(+b.dataset.l));
+  /* «Послушать весь диалог»: реплики подряд с живыми паузами; до проверки кнопки нет — запись выдала бы ответы */
+  let run = 0; const gplay = $("#gplay"), sexOf = ln => typeof voSex === "function" ? voSex(ln.w) : "f";
+  const stopAll = () => { if (!run) return; run = 0; if (typeof VO === "object") VO.el = null; if (typeof shush === "function") shush(); body.querySelectorAll(".txl.cur").forEach(e => e.classList.remove("cur")); if (gplay) { gplay.textContent = T.play; gplay.classList.remove("on") } };
+  const playAll = () => {
+    if (run) return stopAll();
+    const my = run = Date.now(); gplay.textContent = T.stop; gplay.classList.add("on"); if (typeof VO === "object") VO.el = new Audio();
+    const step = i => { if (run !== my) return; if (!document.body.contains(body) || i >= x.lines.length) return stopAll();
+      const ln = x.lines[i], nx = x.lines[i + 1], el = body.querySelector(`.txl[data-l="${i}"]`);
+      body.querySelectorAll(".txl.cur").forEach(e => e.classList.remove("cur")); if (el) { el.classList.add("cur"); el.scrollIntoView({ block: "nearest", behavior: "smooth" }) }
+      if (nx && typeof voPre === "function") voPre(nx.s, tl, sexOf(nx));
+      txSay(ln.s, tl, .82, 1, () => setTimeout(() => step(i + 1), nx ? gtxGap(ln, nx, tl) : 0), sexOf(ln)) };
+    step(0) };
+  if (gplay) { gplay.onclick = playAll; window.addEventListener("hashchange", stopAll, { once: true }) }
+  $$(".gtxsay").forEach(b => b.onclick = () => { stopAll(); say(+b.dataset.l) });
   const pick = a => a[Math.floor(Math.random() * a.length)];
   $("#gchk").onclick = () => {
     ins.forEach(el => { gaps[+el.dataset.g].v = el.value });
@@ -162,15 +184,15 @@ async function viewGramTx(id, tid) {
       const r = $(`.gtxopts[data-for="${gi}"]`); if (r) r.remove() });
     $$(".gtxrow").forEach(r => { if (!r.children.length) r.remove() });
     const kb = $("#gdkeys"); if (kb) kb.remove();
-    $$(".gtxsay").forEach(b => b.hidden = false);
+    $$(".gtxsay").forEach(b => b.hidden = false); if (gplay) gplay.style.display = "";
     const good = sc === gaps.length; pose(good ? 0 : 1, good ? "cheer" : "oops");
     gb.textContent = `${good ? pick(T.ok) : pick(T.no)} ${T.score}: ${sc} ${T.of} ${gaps.length}`;
     $("#gw").innerHTML = gx ? `📐 ${esc(gx)}` : "";
     const b2 = gtxBest(tl), key = x.id + "_" + id, prev = b2[key]; if (!prev || sc >= prev[0]) { b2[key] = [sc, gaps.length]; try { localStorage.setItem("gram_tx_" + tl, JSON.stringify(b2)) } catch (e) { } }
     const nx = L[k + 1];
     $(".gtxgo").innerHTML = `${x.gq && x.gq.length ? `<button class="main" id="gmore">${T.more} · ${x.gq.length}</button>` : ""}<button class="ghost" id="gagain">${T.again}</button>${nx ? `<a class="btn ghost" href="#/gram/${id}/tx/${nx.tid}">${T.next}</a>` : `<a class="btn ghost" href="#/gram/${id}/tx">${T.all}</a>`}<a class="btn ghost" href="#/gram/${id}">${T.back}</a>`;
-    $("#gagain").onclick = () => viewGramTx(id, tid);
-    if ($("#gmore")) $("#gmore").onclick = () => { $("#gmore").remove(); quiz(0, 0) };
+    $("#gagain").onclick = () => { stopAll(); viewGramTx(id, tid) };
+    if ($("#gmore")) $("#gmore").onclick = () => { stopAll(); $("#gmore").remove(); quiz(0, 0) };
   };
   /* задания текста (gq): выбор из трёх, как быстрый тест темы */
   const G = grT();
@@ -180,7 +202,7 @@ async function viewGramTx(id, tid) {
     const [s, opts, ok, wr, wu] = x.gq[q];
     box.innerHTML = `<div class="grq">${esc(s).replace("___", "<u>&nbsp;?&nbsp;</u>")}</div><div class="gropts">${opts.map((p, n) => `<button class="gro" data-n="${n}">${esc(p)}</button>`).join("")}</div><p class="grwhy" id="gqw"></p>`;
     box.scrollIntoView({ block: "nearest" });
-    $$("#gq .gro").forEach(b => b.onclick = () => { const n = +b.dataset.n, good = n === ok;
+    $$("#gq .gro").forEach(b => b.onclick = () => { stopAll(); const n = +b.dataset.n, good = n === ok;
       $$("#gq .gro").forEach(z => { z.disabled = true; if (+z.dataset.n === ok) z.classList.add("ok") }); if (!good) b.classList.add("no");
       pose(good ? 0 : 1, good ? "cheer" : "oops"); $("#gqw").textContent = lg === "ru" ? wr : wu; grSpeak(s.replace("___", opts[ok]), tl, .9, A);
       box.insertAdjacentHTML("beforeend", `<button class="main" id="gqn">${G.next} →</button>`); $("#gqn").onclick = () => quiz(q + 1, sc + (good ? 1 : 0)) });
