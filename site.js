@@ -1248,9 +1248,11 @@
   window.siteBkCore = { BASE, esc: escH, LS, lang: () => lang(), key: bkKey, trLook: (w, tl, s) => trLook(w, tl, s), morph: () => moGet(), moLoad, isT: () => mkIsT(),
     has: o => (accGet() ? saved() : jget("sd_basket")).some(x => same2(o, x)), auto: (w, s, m) => bkAutoAdd(w, s, m), say: (m, l) => bkSay(m, l),
     put: async items => { if (accGet()) return bkPut(items); const l = jget("sd_basket"); let n = 0; items.forEach(o => { if (l.length < BMAX && !l.some(x => same2(o, x))) { l.push(Object.assign({}, o, { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); jset("sd_basket", l); bkDraw(); return n },
+    drop: items => { const no = x => !items.some(o => same2(o, x)), f = l => { const k = l.filter(no); l.splice(0, l.length, ...k) }; if (accGet()) bkPush(f); const l = jget("sd_basket"), k = l.filter(no); if (k.length < l.length) { jset("sd_basket", k); bkDraw() }      // 28.12: 1.12 «Какие слова оставляем» — снятое слово
+      const b = jget("wr_inbox"), bb = b.filter(no); if (bb.length < b.length) jset("wr_inbox", bb) },
     patch: async m => { const f = l => l.forEach(x => { const u = x.q && m.get(x.q); if (typeof u === "function") u(x); else if (u) for (const k in u) if (u[k] !== undefined) x[k] = u[k] }); if (accGet()) bkPush(f); else { const l = jget("sd_basket"); f(l); jset("sd_basket", l); bkDraw() } } };
   let bkxP = null;
-  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=7"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
+  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=8"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
   /* после видеоурока: слова урока и заметки преподавателя → Корзинка (bkx.js: sweep). Во время звонка — нет; sd_vl пишет meet.js только у ученика */
   const bkSweep = () => { if (inMeetCall() || !LS("sd_vl") || LS("sd_vl") === "{}") return; bkxLoad().then(X => X && X.sweep()).catch(() => { }) };
   addEventListener("storage", e => { if (e.key === "sd_vl" && !document.hidden) setTimeout(bkSweep, 1500) });
@@ -1958,7 +1960,7 @@
     if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
     try {
       const nick = a && a.nick, hw = jget("sd_hwkeys");
-      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad", "sd_rt", "sd_naht"].forEach(k => localStorage.removeItem(k));
+      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad", "sd_rt", "sd_naht", "sd_pick", "fx1own"].forEach(k => localStorage.removeItem(k));
       hw.forEach(k => localStorage.removeItem(k));
       if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
         Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_") || k.startsWith("sd_voc_") || k.startsWith("sd_mi:") || k.startsWith("sd_mn:") || k === "sd_mn_ok" || k === "sd_mn_inbox").forEach(k => localStorage.removeItem(k));

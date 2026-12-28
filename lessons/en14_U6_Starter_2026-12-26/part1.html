@@ -119,9 +119,9 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--ac
 <p class="hl"><span class="n">3.</span><span class="hl-r"><span class="au-w"><span class="au-b" data-au="x1_7_3" role="button" tabindex="0" aria-label="🔊">🔊</span><span class="au-s" data-au="x1_7_3" role="button" tabindex="0" aria-label="🐢">🐢</span></span><span class="hl-v">👨</span><span class="hl-q" aria-hidden="true"><u></u><u></u><u></u><u></u></span><span class="hl-c">Ben</span></span><span class="hl-r"><span class="hl-x" data-a="👦" data-r1="😎" data-r2="🙈" data-r3="🤔" data-r4="🤔"></span><span class="hl-b">“The line goes fast today.”</span></span><span class="hl-r"><span class="hl-t">Is Tim right?</span></span>[✅ Тим прав / ❌ Тим ошибся / 🤷 этого не сказали]</p>
 </div>
 </div></div>
-<div class="ex wide"><h2><span class="stars">★</span><span class="num">1.12</span><span>⭐</span>Моё слово</h2><div><p class="task">Выбери одно слово урока, которое хочешь запомнить, впиши его и нажми «🧺 В Кошик». Совет: придумай подсказку по первой букве.</p>
+<div class="ex wide"><h2><span class="stars">★</span><span class="num">1.12</span><span>🧺</span>Слова в Корзинку</h2><div><p class="task">Нажми на слова, которые хочешь выучить как следует: они лягут в Корзинку и в тренажёр. Нажмёшь ещё раз — слово уйдёт. Совет: придумай подсказку по первой букве.</p>
 <div class="it">
-<p class="fx-own" data-tl="en"><span class="n">1.</span>⭐ <span class="gap"></span></p>
+<p class="fx-own" data-tl="en"><span class="n">1.</span><b class="fx-oq">Какие слова оставляем в Корзинке?</b></p>
 </div>
 </div></div>
 
@@ -693,11 +693,21 @@ document.querySelectorAll(".au-b").forEach(b=>b.title=T.play);document.querySele
 .fx-re button.ok{border:1.5px solid #2BA57A;background:linear-gradient(180deg,#F4FFF9,#DDF6EA);color:#16573F;font-weight:500}
 .fx-re .wd{display:inline-block;opacity:0;transform:translateY(-.4em);animation:fxCh .4s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--c) * 80ms)}
 .fx-re .wd.k{font-weight:700;color:#5B41DB}
-.fx-ob{display:inline-flex;margin-left:8px;padding:5px 13px;border-radius:999px;border:1.5px solid #E39A2D;background:#FFF6E2;color:#8A5200;font:inherit;font-size:.84em;font-weight:700;line-height:1.3;cursor:pointer;vertical-align:middle;transition:box-shadow .25s,background .3s}
-.fx-ob:hover,.fx-ob:focus-visible{box-shadow:0 5px 14px rgba(227,154,45,.32);outline:none}.fx-ob.ok{border-color:#2BA57A;background:#DDF6EA;color:#16795A;cursor:default}
+.page p.fx-own{width:640px;max-width:100%;box-sizing:border-box;text-align:center}.page p.fx-own>.n{display:none}
+.fx-oq{display:block;font-weight:700;line-height:1.3;margin:0 0 .55em}
+.fx-ow{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 10px;padding:4px 8px 14px}
+.fx-oc{position:relative;font:inherit;font-size:.8em;line-height:1.75;padding:0 14px;border-radius:999px;border:1.5px solid #C9D5E6;background:#fff;color:#22324C;white-space:nowrap;cursor:pointer;box-shadow:0 5px 12px -6px rgba(27,42,68,.45);transform:rotate(var(--r,0deg));transition:transform .2s,box-shadow .2s,background .25s,border-color .25s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.fx-oc:hover,.fx-oc:focus-visible{outline:none;transform:rotate(0deg) scale(1.05);box-shadow:0 9px 18px -8px rgba(27,42,68,.55),0 0 0 3px rgba(150,175,210,.35)}
+.fx-oc.on{transform:none;background:#DDF6EA;border-color:#2BA57A;color:#125F47;font-weight:600}
+.fx-oc.on::after{content:"🧺";position:absolute;right:-7px;top:-9px;font-size:.82em;line-height:1.3;animation:fxPop .35s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes fxPop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
 .page .fx-aim .ia-opt{font-size:1.02em;padding:6px 14px!important;border-radius:999px!important}
+.page .ex p.fx-three .ia-pick{display:flex!important;flex-direction:column;align-items:stretch;gap:7px;width:fit-content;max-width:100%;margin:8px 0 4px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;white-space:normal!important}
+.page .ex p.fx-three .ia-pick>i{display:none!important}
+.page .ex p.fx-three .ia-pick .ia-opt{text-align:left;white-space:normal;padding:8px 15px!important;border:1.5px solid #C9D5E5!important;border-radius:14px!important;line-height:1.35}
+.page .ex p.fx-three .ia-pick:not(.sd-pk-solved) .ia-opt:not(.on){background:#fff!important}
 @media (prefers-reduced-motion:reduce){.fx-re,.fx-re .wd,.fx-re .mic{animation:none!important;opacity:1;transform:none}}
-@media print{.fx-re,.fx-ob{display:none!important}}
+@media print{.fx-re{display:none!important}.fx-oc{box-shadow:none;transform:none}}
 .fx-bc{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1.5px solid #E7C98B;background:#fff;color:#3A3326;font:inherit;font-size:.9em;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(185,130,30,.13);opacity:0;transform:translateY(10px) scale(.92);animation:fxBcIn .5s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:var(--d,0s);transition:border-color .2s,box-shadow .25s,background .3s}
 .fx-bc:hover,.fx-bc:focus-visible{border-color:#E39A2D;box-shadow:0 6px 16px rgba(227,154,45,.28);outline:none}
 .fx-bc .be{font-size:1.15em}
@@ -975,16 +985,40 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
             if (was & (1 << j)) { q.style.animation = "none"; q.style.opacity = 1; q.style.transform = "none" } t.appendChild(q); t.appendChild(document.createTextNode(" ")) }); b.appendChild(document.createTextNode("✓ ")); b.appendChild(t) }
         box.appendChild(b) }) }) }
   var OWN = {}; try { OWN = JSON.parse(localStorage.getItem("fx1own") || "{}") || {} } catch (e) { OWN = {} }
-  function ownWord(p) { var g = p.querySelector(".gap"); return g ? (g.textContent || "").replace(/\s+/g, " ").trim() : "" }
-  function ownPut(p, w) { var id = location.pathname + "|" + w.toLowerCase(), C = window.siteBkCore; if (OWN[id] || !window.siteBkAuto) return; OWN[id] = 1;
-    Promise.resolve(C && C.isT ? C.isT() : false).then(function (t) { if (t) return;                         // у преподавателя слово не сохраняем: оно — в Кошик ученика
-      return Promise.resolve(window.siteBkAuto([{ w: w, tl: p.getAttribute("data-tl") || "de" }], document.title.split("·")[0].trim(), 2)).then(function () { try { localStorage.setItem("fx1own", JSON.stringify(OWN)) } catch (e) { } }) }).catch(function () { delete OWN[id] }) }
-  function ownAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-own"), function (p) { var w = ownWord(p), k = keyOf(p), b = p.querySelector(".fx-ob"), ok = !!FS["w" + k];
-      if (w.length < 2) { if (b) b.remove(); if (ok) { delete FS["w" + k]; save() } return }
-      if (!b) { b = el("button", "fx-ob"); b.type = "button"; p.appendChild(b) }
-      var t = ok ? (UK ? "🧺 у Кошику ✓" : "🧺 в Кошике ✓") : (UK ? "🧺 У Кошик" : "🧺 В Кошик"); if (b.textContent !== t) b.textContent = t; b.classList.toggle("ok", ok); if (ok) ownPut(p, w) }) }
-  document.addEventListener("click", function (e) { var t = e.target; if (!t.closest) return; var r = t.closest(".fx-re button"), o = t.closest(".fx-ob"), p = (r || o) && (r || o).closest("p"), k = p && keyOf(p), m = {}; if (!k) return;
-    e.preventDefault(); e.stopPropagation(); if (r) { m["r" + k] = FS["r" + k] = (FS["r" + k] || 0) ^ (1 << +r.getAttribute("data-r")) } else { if (FS["w" + k]) return; m["w" + k] = FS["w" + k] = 1 }
+  /* 1.12 «Какие слова оставляем в Корзинке?» (28.12): слова урока — кнопками; выбор — FS["o…"] = "слово|слово" */
+  var SLUG = (/\/lessons\/([^\/]+)\//.exec(location.pathname) || [])[1] || "", OW = null, OWQ = 0;
+  function ownClean(w) { return String(w || "").replace(/<[^>]*>/g, "").replace(/\s*\/[^\/]*\/|\s*\([^)]*\)/g, "").replace(/[|°]/g, " ").replace(/\s+/g, " ").trim() }
+  function ownKey(w) { return ownClean(w).toLowerCase() }
+  function ownList(M) { var L = [], by = {}, lg = M && M.lang; M = M || {};
+    var w2 = M.words2 || []; w2.concat(M.words || []).forEach(function (x, i) { var w = ownClean(x.w), k = ownKey(w), o = by[k]; if (!w || !o && w2.length && i >= w2.length) return; if (!o) {      // список — words2 (чистые слова), из words — пример и перевод
+      o = by[k] = { w: w, tr: { uk: "", ru: "" }, ex: "" }; L.push(o) }
+      o.tr.uk = o.tr.uk || x.uk || (lg === "uk" && x.tr) || ""; o.tr.ru = o.tr.ru || x.ru || (lg === "ru" && x.tr) || ""; o.ex = o.ex || String(x.ex || "").replace(/<[^>]*>/g, "") });
+    if (!L.length) { var b = document.querySelector(".box.bank,.box.ia-bank"), ch = b ? b.querySelectorAll(".ia-chip") : [];      // списка слов ещё нет (часть выложена раньше) — слова рамки 1.5
+      (ch.length ? Array.prototype.map.call(ch, function (c) { return c.textContent }) : b ? b.textContent.split("·") : []).forEach(function (w) { w = ownClean(w); if (w && !by[ownKey(w)]) { by[ownKey(w)] = 1; L.push({ w: w, tr: null, ex: "" }) } }) }
+    return L }
+  function ownLoad() { if (OWQ) return; OWQ = 1; var done = function (M) { OW = ownList(M); ownAll() };
+    try { fetch("meta.json").then(function (r) { return r.ok ? r.json() : null }).then(done, function () { done(null) }) } catch (e) { done(null) } }
+  function ownSaveIds() { try { localStorage.setItem("fx1own", JSON.stringify(OWN)) } catch (e) { } }
+  /* Корзинка ученика = выбор: новое слово — положить, снятое — убрать (только положенное отсюда: OWN = 1; было в Корзинке раньше — 2, не трогаем). У преподавателя — ничего */
+  var OWT = 0, OWB = false; function ownSync(p, on) { clearTimeout(OWT); OWT = setTimeout(function () { ownPut(p, on) }, 350) }
+  function ownPut(p, on) { var C = window.siteBkCore, tl = p.getAttribute("data-tl") || "de", pre = location.pathname + "|"; if (!window.siteBkAuto || !C) return; if (OWB) return ownSync(p, on);
+    OWB = true; Promise.resolve(C.isT ? C.isT() : false).then(function (t) { if (t) return;
+      if (SLUG) try { var P = JSON.parse(localStorage.getItem("sd_pick") || "{}") || {}; if (on.length) P[SLUG] = on; else delete P[SLUG]; localStorage.setItem("sd_pick", JSON.stringify(P)) } catch (e) { }
+      var add = [], del = []; OW.forEach(function (o) { var id = pre + ownKey(o.w), yes = on.indexOf(o.w) >= 0, it = { w: o.w, tl: tl, ex: o.ex, tr: o.tr, k: "les" };
+        if (yes && !OWN[id]) { if (C.has && C.has(it)) OWN[id] = 2; else { OWN[id] = 1; add.push(it) } } else if (!yes && OWN[id]) { if (OWN[id] === 1) del.push(it); delete OWN[id] } });
+      ownSaveIds(); if (del.length && C.drop) C.drop(del);
+      if (add.length) return window.siteBkAuto(add, document.title.split("·")[0].trim(), add.length).catch(function () { add.forEach(function (o) { delete OWN[pre + ownKey(o.w)] }); ownSaveIds() }) }).then(function () { OWB = false }, function () { OWB = false }) }
+  function ownOn(k) { var v = String(FS["o" + k] || "").split("|"); return OW.filter(function (o) { return v.indexOf(o.w) >= 0 }).map(function (o) { return o.w }) }
+  function ownAll() { var ps = document.querySelectorAll("p.fx-own"); if (!ps.length) return; if (!OW) return ownLoad();
+    Array.prototype.forEach.call(ps, function (p) { var k = keyOf(p); if (!k) return; var on = ownOn(k), box = p.querySelector(".fx-ow"), sig = on.join("|");
+      if (!box) { box = el("span", "fx-ow"); box.setAttribute("data-nobk", ""); OW.forEach(function (o, i) { var b = el("button", "fx-oc", o.w), tr = o.tr && o.tr[UK ? "uk" : "ru"]; b.type = "button"; b.lang = p.getAttribute("data-tl") || "de"; if (tr) b.title = tr;
+          b.style.setProperty("--r", [-2, 1.5, -1, 2, -1.5, 1][i % 6] + "deg"); box.appendChild(b) }); p.appendChild(box) }
+      if (box.__v === sig) return; var first = box.__v == null; box.__v = sig;
+      Array.prototype.forEach.call(box.children, function (b, i) { var y = on.indexOf(OW[i].w) >= 0; b.classList.toggle("on", y); b.setAttribute("aria-pressed", y ? "true" : "false") });
+      if (!first || on.length) ownSync(p, on) }) }
+  document.addEventListener("click", function (e) { var t = e.target; if (!t.closest) return; var r = t.closest(".fx-re button"), o = t.closest(".fx-oc"), p = (r || o) && (r || o).closest("p"), k = p && keyOf(p), m = {}; if (!k) return;
+    e.preventDefault(); e.stopPropagation(); if (r) { m["r" + k] = FS["r" + k] = (FS["r" + k] || 0) ^ (1 << +r.getAttribute("data-r")) }
+    else { var W = ownOn(k), w = o.textContent, j = W.indexOf(w); if (j < 0) W.push(w); else W.splice(j, 1); if (W.length) FS["o" + k] = W.join("|"); else delete FS["o" + k]; m["o" + k] = W.length ? FS["o" + k] : null }
     save(); send(m); reAll(); ownAll() }, true);
   /* ---------- сочетания урока и род ---------- */
   var KC = ["#7357F6", "#E0457B", "#0B8FD0", "#E39A2D", "#2BA57A", "#B04FC4", "#3F6FD8", "#D2662B"];
@@ -1042,10 +1076,10 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
     var f = t.closest(".fx-f.fx-h"); if (f) { e.preventDefault(); f.classList.add("fx-peek"); setTimeout(function () { f.classList.remove("fx-peek") }, 1500); return }
     var w = t.closest(".fx-3d"); if (w) { var k2 = keyOf(w); if (!k2) return; FS["f" + k2] = w.classList.contains("fx-flip") ? 0 : 1; save(); cardPaint(w); var o2 = {}; o2["f" + k2] = FS["f" + k2]; send(o2) }
   }, true);
-  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("p.fx-own")) { var ow = e.target.closest("p.fx-own"), ok = keyOf(ow); if (FS["w" + ok]) { delete FS["w" + ok]; save(); var om = {}; om["w" + ok] = null; send(om) } ownAll() } if (e.target.closest && e.target.closest(".fx-k[data-k]")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
+  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest(".fx-k[data-k]")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
   /* ---------- вместе (mn.js) ---------- */
   document.addEventListener("gm:recv", function (e) { var m = e.detail || {}; if (!m.fx || typeof m.fx !== "object") return;
-    Object.keys(m.fx).forEach(function (k) { if (/^[efbsrwgt][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number") || /^v[\d.]+:\d+:\d\.\d$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "string" && m.fx[k].length <= 40)) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });
+    Object.keys(m.fx).forEach(function (k) { if (/^[efbsrgt][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number") || /^v[\d.]+:\d+:\d\.\d$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "string" && m.fx[k].length <= 40) || /^o[\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "string" && m.fx[k].length <= 1500)) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });
     if (m.fx.all) { } save(); paintAll(); cardsAll(); pickAll(); reAll(); ownAll() });
   document.addEventListener("gm:link", function () { var o = {}; Object.keys(FS).forEach(function (k) { o[k] = FS[k] }); if (Object.keys(o).length) send(o) });
   /* ---------- запуск и слежение (круг сайта, слой interact.py) ---------- */

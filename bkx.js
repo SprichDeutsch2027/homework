@@ -368,8 +368,9 @@ Return ONLY JSON: {"used": true, "ok": true, "fix": "..."${g ? ', "why": "..."' 
     if (now - (+LS("sd_vl_l") || 0) < 20000) return 0; LS("sd_vl_l", String(now)); sweeping = true; let sum = 0;
     try { for (const slug of todo) { const v = V0[slug], N = lessonNotes(slug), M = await fetch(`${BASE}lessons/${encodeURIComponent(slug)}/meta.json`).then(r => r.ok ? r.json() : null).catch(() => undefined); if (M === undefined) continue;
         const tl = /^(en|be)\d|^en_/i.test(slug) || /english/i.test((M && (M.stufe || "") + M.title) || "") ? "en" : "de", U = [], title = (M && M.title) || slug;
-        if (M && !v.w && ((v.ms || 0) >= 180000 || N.length)) { const w2 = new Map((M.words2 || []).map(x => [K.key(clean(x.w)), x])), seen = new Set();
-          (M.words || []).concat(M.words2 || []).forEach(x => { const w = clean(x.w), k = K.key(w); if (!w || seen.has(k)) return; seen.add(k); const y = w2.get(k) || {}, tr = { uk: y.uk || (M.lang === "uk" ? x.tr : "") || "", ru: y.ru || (M.lang === "ru" ? x.tr : "") || "" }; U.push({ w, tl, ex: String(x.ex || "").replace(/<[^>]*>/g, ""), tr, k: "les" }) }) }
+        if (M && !v.w && ((v.ms || 0) >= 180000 || N.length)) { const w2 = new Map((M.words2 || []).map(x => [K.key(clean(x.w)), x])), seen = new Set(), pk = (jp(LS("sd_pick"), {}) || {})[slug], PK = Array.isArray(pk) && pk.length ? new Set(pk.map(w => K.key(clean(w)))) : null;      // 28.12: в 1.12 ученик выбрал слова — кладём только их; не выбирал — все слова урока, как раньше
+         
+          (M.words || []).concat(M.words2 || []).forEach(x => { const w = clean(x.w), k = K.key(w); if (!w || seen.has(k) || PK && !PK.has(k)) return; seen.add(k); const y = w2.get(k) || {}, tr = { uk: y.uk || (M.lang === "uk" ? x.tr : "") || "", ru: y.ru || (M.lang === "ru" ? x.tr : "") || "" }; U.push({ w, tl, ex: String(x.ex || "").replace(/<[^>]*>/g, ""), tr, k: "les" }) }) }
         const done = new Set(jp(LS("sd_mn_bk"), []));
         for (const it of N) { if (done.has(it.id)) continue; (await units(it, tl)).forEach(u => U.push(Object.assign(u, { k: "note" }))); done.add(it.id) }
         const n = U.length ? await K.auto(U, title, U.length) : 0; sum += n; LS("sd_mn_bk", JSON.stringify([...done].slice(-600)));
