@@ -1,0 +1,1682 @@
+# Английские сцены в тех же местах (American English). Координаты, переводы и порядок — из немецкой сцены того же номера (themen.txt).
+# @ N|провожатый|хозяин   ? > H + Z — текст[|uk|ru, если смысл другой]   - текст|почему uk|почему ru   D слово|предложение   A просьба (цель — как в немецкой)
+@ 1|Mia|Mrs. Summer
+? Hi! There's a neighborhood party today. Want to come?
+> Everybody knows everybody here. Just say hello!
+H Good evening! Nice to see you here.
++ Good evening! Thanks for inviting me.
+- Good night! Thanks for inviting me.|Good night — коли прощаєшся|Good night — когда прощаешься
+- Goodbye! Thanks for inviting me.|Goodbye — коли йдеш|Goodbye — когда уходишь
+H How are you?
++ I'm fine, thank you. And you?
+- I'm fine, thank you. And your?|And you? — «а ти/ви?»; your + предмет|And you? — «а ты/вы?»; your + предмет
+- I have fine, thank you. And you?|Стан → I am fine|Состояние → I am fine
+H Great! By the way, I'm Petra.
++ Nice to meet you, Petra! Do you live here too?
+- Nice to meet you, Petra! Are you live here too?|live — дієслово → Do you live|live — глагол → Do you live
+- See you soon, Petra! Do you live here too?|See you soon — на прощання|See you soon — на прощание
+D the jacket|You can hang your jacket here.
+D the scarf|The colorful scarf is Petra's.
+D the clock|Look at the clock: it's already evening.
+D the umbrella|Don't forget your umbrella!
+D the door|The door is open, come in!
+D the sofa|There's still room on the sofa.
+D the cup|Take a cup!
+D the coffee|The coffee is fresh.
+D the cookie|Our neighbor baked the cookies.
+D the flower|The flowers are for the guests.
+D the bulletin board|There are notes on the bulletin board.
+A Would you like something to drink? Take a cup!
+A It's going to rain. What will you take?
+A Sit down! Where is there still room?
+A I'd like something sweet.
+A Oh, what time is it?
+Z Bye, take care! See you next time!
+@ 2|Lucas|Mrs. Yilmaz
+? Hi! I'm new here. Are you signing up for the English class too?|Привіт! Я тут новенький. Ти теж записуєшся на курс англійської?|Привет! Я здесь новенький. Ты тоже записываешься на курс английского?
+> Registration is here. You go first!
+H Hello! What's your name?
++ My first name is Sasha, and my last name is Koval.
+- My first name is Koval, and my last name is Sasha.|first name — ім’я, last name — прізвище|first name — имя, last name — фамилия
+- I'm fine, thank you.|Питали ім’я, а не справи|Спросили имя, а не как дела
+H And where are you from?
++ I'm from Ukraine, from Lviv.
+- I'm to Ukraine, to Lviv.|Звідки? → from Ukraine|Откуда? → from Ukraine
+- I live in Chicago, downtown.|Where from? і Where? — різні питання|Where from? и Where? — разные вопросы
+H What languages do you speak?
++ Ukrainian, German and a little English.|Українською, німецькою і трохи англійською.|На украинском, немецком и немного на английском.
+- Ukraine, Germany and a little England.|Країна: Germany, мова: German|Страна: Germany, язык: German
+- Yes, I like speaking with you.|What languages? — назви мови|What languages? — назови языки
+D the form|Please fill out the form.
+D the name tag|Write your first name on the name tag.
+D the pen|Do you have a pen for me?
+D the computer|Your name is already in the computer.
+D the phone|Excuse me, the phone is ringing.
+D the folder|I'll put your form in the folder.
+D the world map|Show me your city on the world map!
+D the globe|Europe is very small on the globe.
+D the brochure|All the classes are in the brochure.
+D the armchair|Please wait a moment, there's an armchair over there.
+A Your address is missing here. Please write it down!
+A Nothing to write with? Take this one!
+A Where is Lviv? Show me!
+A Everyone should know your name. What do you need?
+A Which class is right for you? Take your time and read about it.
+Z Welcome to the class! See you on Monday.
+@ 3|Leah|Mr. Engel
+? Hi! I need a library card. Will you come with me?
+> Shh, it's very quiet here. Ask the man over there.
+H Hello. How do you spell your name?
++ K-O-V-A-L: K as in king, V as in Victor.|K-O-V-A-L: K як king, V як Victor.|K-O-V-A-L: K как king, V как Victor.
+- I write my name with a pen.|How do you spell it? — назви літери|How do you spell it? — назови буквы
+- My name is very long, sorry.|Треба назвати літери|Нужно назвать буквы
+H Slowly, please! With a V or with a W?
++ With a V, as in Victor. I can repeat it.
+- Without a V, as in Victor. I can repeat it.|with — з, without — без|with — с, without — без
+- Yes, please. One more time.|«or» — обери літеру|«or» — выбери букву
+H Thank you. And your phone number?
++ Five five five, two four one three.|П’ять п’ять п’ять, два чотири один три.|Пять пять пять, два четыре один три.
+- My zip code is six oh six one four.|zip code — поштовий індекс|zip code — почтовый индекс
+- I'll call you tomorrow.|Потрібні цифри номера|Нужны цифры номера
+H Is this right: five five five, four two one three?|Правильно: п’ять п’ять п’ять, чотири два один три?|Правильно: пять пять пять, четыре два один три?
++ No, two four, not four two.|Ні, два чотири, а не чотири два.|Нет, два четыре, а не четыре два.
+- Yes, that's right.|Він переплутав: two four|Он перепутал: two four
+- No, the name is wrong.|Помилка в числі|Ошибка в числе
+D the book|You can keep the book for four weeks.
+D the shelf|The dictionaries are on the shelf on the left.
+D the ladder|All the way up there? Take the ladder!
+D the newspaper|Today's newspaper is over there.
+D the computer|I'm typing your name into the computer.
+D the lamp|The green lamp is very old.
+D the desk|Please come to the desk.
+D the chair|The chair by the window is free.
+D the window|The window is a good place to read.
+A My name isn't typed in yet. Where does it go?
+A I can't reach the top book. What do I need?
+A What's new in town? Get me something to read, please!
+A It's too dark. Turn on the light, please!
+Z Here is your card. Enjoy your books!
+@ 4|Nell|Mr. Krause
+? Hi! There's a flea market here on Sundays. Are you looking for something cheap too?
+> I only have thirty dollars. Will you bargain for me?|У мене лише тридцять доларів. Поторгуєшся за мене?|У меня только тридцать долларов. Поторгуешься за меня?
+H Nice things, right? All old, but cheap!
++ How much is the radio?
+- How many is the radio?|Ціна → How much|Цена → How much
+- How much are the radio?|Одна річ → is|Одна вещь → is
+H Twenty-four dollars. It's sixty years old!|Двадцять чотири долари. Йому шістдесят років!|Двадцать четыре доллара. Ему шестьдесят лет!
++ That's too expensive. How about eighteen?
+- That's too cheap. How about eighteen?|expensive — дорого, cheap — дешево|expensive — дорого, cheap — дёшево
+- That's too expensive. How about eighty?|eighteen — 18, eighty — 80|eighteen — 18, eighty — 80
+H Twenty, and you get the teapot too.
++ Deal! Here's fifty dollars.|Домовилися! Ось п’ятдесят доларів.|Договорились! Вот пятьдесят долларов.
+- Deal! Here's fifteen dollars.|fifteen — 15, це замало|fifteen — 15, этого мало
+- Deal! I am fifty dollars.|Here's … dollars|Here's … dollars
+H And thirty back. Is that right?
++ That's right. Thank you very much!
+- No, that's thirteen altogether.|50 − 20 = 30 (thirty)|50 − 20 = 30 (thirty)
+- That's wrong, I get forty.|50 − 20 = 30|50 − 20 = 30
+D the lamp|The lamp is only twelve dollars.|Лампа коштує лише дванадцять доларів.|Лампа стоит всего двенадцать долларов.
+D the radio|The radio still works fine.
+D the plate|Six plates are nine dollars.|Шість тарілок — дев’ять доларів.|Шесть тарелок — девять долларов.
+D the teapot|The teapot is from 1950.
+D the candle|You get the candles for free.
+D the picture|He wants forty dollars for the picture.|За картину він хоче сорок доларів.|За картину он хочет сорок долларов.
+D the bike|The bike is expensive, but very good.
+D the record|A record costs one dollar.|Платівка коштує один долар.|Пластинка стоит один доллар.
+D the teddy bear|The teddy bear is older than me.
+D the camera|Does the camera still work?
+D the book|Three books for the price of two!
+D the chair|The chair is half price, it wobbles.
+D the coat|The coat is a bargain at thirty dollars.|Пальто за тридцять доларів — вигідна покупка.|Пальто за тридцать долларов — выгодная покупка.
+A The boy is three years old. What can we give him?
+A Two wheels and a chain: I want eighty dollars for it.|Два колеса й ланцюг: хочу за це вісімдесят доларів.|Два колеса и цепь: хочу за это восемьдесят долларов.
+A The lady collects old music.
+A I'm cold! How much is that warm thing on the right?
+A We need six of them, for the soup and the cake.
+Z Come again! I'll have new things next Sunday.
+@ 5|Samuel|Mr. Stern
+? Excuse me, what time is it? My watch is broken. Will you come to the watchmaker with me?
+> Wow, so many clocks! Mr. Stern is only open until six.
+H Hello! It's a quarter to six. What can I do for you?
++ My watch is slow. It says five thirty.
+- My watch is slow. It says six thirty.|Відстає → показує менше: five thirty|Отстаёт → показывает меньше: five thirty
+- My watch has slow. It says five thirty.|My watch is slow|My watch is slow
+H No problem. Can you pick it up on Thursday?
++ I work on Thursday. Is Friday OK?
+- I work at Thursday. Is Friday OK?|День → on, година → at|День → on, час → at
+- I work in Thursday. Is Friday OK?|День → on, місяць → in|День → on, месяц → in
+H Sure. What time will you come?
++ At four thirty in the afternoon.|О пів на п’яту дня.|В половине пятого дня.
+- At four thirty in the morning.|О 4:30 ранку майстерня зачинена|В 4:30 утра мастерская закрыта
+- It's four thirty, thank you.|What time will you come? → at …|What time will you come? → at …
+D the cuckoo clock|The cuckoo clock is from the Black Forest.
+D the alarm clock|The alarm clock rings every morning at six.
+D the grandfather clock|The grandfather clock chimes every hour.
+D the watch|Your watch will be ready on Friday.
+D the calendar|I'll write it on the calendar.
+D the magnifying glass|I can't see the parts without a magnifying glass.
+D the lamp|I need the bright lamp in the evening.
+D the scissors|The scissors are on the table.
+D the shop window|You can see the snow through the shop window.
+A I have to get up at five tomorrow. What do I need?
+A What day of the week is the twenty-fourth? Take a look!
+A This part is tiny. I can hardly see it.
+A At noon a little bird comes out. Which clock is that?
+A And what do you wear on your wrist?
+Z See you on Friday at four thirty sharp!
+@ 6|Anna|Aunt Karin
+? Hi! It's my grandma's birthday and the whole family is coming. Will you join us?
+> This is my aunt Karin. Grandma is still in the kitchen.
+H Hello! Do you have any brothers or sisters?
++ Yes, a brother and a sister.
+- Yes, a brothers and a sister.|Один → a brother|Один → a brother
+- Yes, my parents live in Kyiv.|parents — батьки, а питали про братів і сестер|parents — родители, а спросили о братьях и сёстрах
+H How nice! And are you married?
++ No, I'm single.
+- No, I'm married.|No і married суперечать одне одному|No и married противоречат друг другу
+- No, I don't have children.|Питали про шлюб|Спросили о браке
+H Look at this photo: that's my husband with our son.
++ Your son looks just like his father!
+- Your son looks just like her father!|son → his|son → his
+- Your son looks just like his mother!|На фото батько й син|На фото отец и сын
+D the family photo|The grandparents are in the family photo too.
+D the radio|Grandpa listens to the radio every morning.
+D the piano|My cousin plays the piano very well.
+D the vase|The vase is a present from the grandchildren.
+D the dresser|There are old letters in the dresser.
+D the sofa|My uncle always falls asleep on the sofa.
+D the pillow|My aunt made this pillow.
+D the cake|Grandma always bakes the cake.
+D the armchair|Grandpa usually sits in the armchair.
+D the lamp|The lamp is older than my mother.
+D the rug|The children play on the rug.
+A Show me your grandparents! Where are they?
+A My daughter wants to play something for us.
+A My aunt is bringing flowers. Where do they go?
+A Grandpa is tired. Where does he like to sit?
+A And now let's cut it! What do I mean?
+Z You're part of the family now. Come back soon!
+@ 7|Anna|Mr. Lang
+? Hi! I'm cold. Do you want to get some coffee?
+> It's nice and warm in here! Will you order?
+H Hello! What can I get you?
++ Two lattes and a piece of cake, please.
+- Two lattes and a cake piece, please.|Спершу міра: a piece of cake|Сначала мера: a piece of cake
+- I'll bring you two lattes.|Приносить офіціант, а ви замовляєте|Приносит официант, а вы заказываете
+H For here or to go?
++ For here. Is the table by the window free?
+- To go. We'll sit by the window.|Сідаєте в кафе → for here|Садитесь в кафе → for here
+- Yes, please. Thank you!|Питали «чи … чи …»|Спросили «или … или …»
+H Yes, it is. Would you like sugar in your coffee?
++ No sugar, but lots of milk, please.
+- No sugar, but many milk, please.|milk не рахують → lots of milk|milk не считают → lots of milk
+- No, I only drink tea.|Каву ви вже замовили|Кофе вы уже заказали
+H Here you are. Together or separate?
++ Together, please. It's my treat!
+- Separate, please. It's my treat!|Пригощаєш → платиш за все: together|Угощаешь → платишь за всё: together
+- Together we are two people.|Ідеться про рахунок|Речь о счёте
+D the coffee machine|The coffee machine is brand new.
+D the cake|The cake is homemade.
+D the pretzel|A pretzel with butter, please!
+D the croissant|The croissant is still warm.
+D the counter|Please order at the counter.
+D the cup|Careful, the cup is hot!
+D the glass|You get a glass of water with your coffee.
+D the lamp|The little lamp gives a warm light.
+D the table|Is this table free?
+D the chair|Can I take this chair?
+D the window|We like sitting by the window.
+A The lady over there would like a croissant. Can you show me one?
+A Somebody ordered something with butter and salt.
+A Two more espressos! Where do I make them?
+A The guest is thirsty. Bring him some water!
+A And for a birthday? Something sweet, of course!
+Z Thank you, and see you next time!
+@ 8|Paul|Ms. Diallo
+? Oh no, my backpack is gone! Will you come to the lost and found with me?
+> So many things! I hope mine is here.
+H Hello! What did you lose?
++ A backpack. It's red.
+- A backpack. He's red.|Річ → it|Вещь → it
+- A backpack red.|Колір перед словом: a red backpack|Цвет перед словом: a red backpack
+H What is it made of?
++ It's made of fabric, with a pocket in front.
+- It's made in Berlin, with a pocket in front.|made of — з чого, made in — де|made of — из чего, made in — где
+- It's made from the bus.|Питали про матеріал|Спросили о материале
+H And what was in it?
++ My key, a book and glasses.
+- It was on the train, by the window.|Питали, що всередині|Спросили, что внутри
+- My key, a books and glasses.|a book або books|a book или books
+D the backpack|The red backpack is mine!
+D the umbrella|The yellow umbrella was on the bus.
+D the key|There are thirty keys here without a name.
+D the bag|The brown bag is made of leather.
+D the wallet|There was no ID in the wallet.
+D the glasses|I can hardly see without my glasses.
+D the teddy bear|A child is looking for this teddy bear.
+D the scarf|The scarf is colorful: red, yellow and blue.
+D the hat|The black hat looks expensive.
+D the gloves|The gloves are gray and warm.
+D the phone|The phone has a broken screen.
+D the suitcase|The blue suitcase has been here since May.
+D the bell|Please ring the bell!
+A A man is looking for something yellow. It was raining.
+A The lady can't get into her apartment.
+A A little girl is crying. It's soft and light brown.
+A She's looking for something brown made of leather. Her money isn't in it.
+A The student can't call anyone now.
+Z Your friend is lucky, the red one is his! Have a nice day.
+@ 9|Emma|Felix
+? Hey! Felix is turning thirty today. Do you want some cake too?
+> Surprise! Go on, say happy birthday!
+H You guys are crazy! Come in!
++ Happy birthday, Felix!|З днем народження, Феліксе!|С днём рождения, Феликс!
+- Good birthday, Felix!|Вітаємо: Happy birthday!|Поздравляем: Happy birthday!
+- I wish you birthday!|I wish you a happy birthday|I wish you a happy birthday
+H Thanks! And when is your birthday?
++ On May third, so in the spring.
+- In May third, so on the spring.|Дата → on, пора року → in|Дата → on, время года → in
+- On May three, so in the spring.|Дата — порядкове число: third|Дата — порядковое число: third
+H In May? Nice and warm! I like fall best.
++ Me too! The leaves are so colorful in October.
+- Me too! You can go swimming in January.|fall — вересень, жовтень, листопад|fall — сентябрь, октябрь, ноябрь
+- I also me! The leaves are so colorful.|«Я теж» → Me too|«Я тоже» → Me too
+D the cake|Emma baked the cake herself.
+D the candle|Blow out the candles and make a wish!
+D the balloon|One balloon for every year!
+D the garland|The garland went up yesterday.
+D the juice|There's juice for the kids.
+D the fall|It's already fall outside.
+D the calendar|The day is marked red on the calendar.
+D the present|Which present is from you?
+D the flower|The flowers are from his mother.
+D the camera|Get the camera, let's take a picture!
+D the chair|We need two more chairs.
+A Turn off the light! What do I blow out?
+A I can't wait to open it!
+A What's the date today? Take a look!
+A Smile, everyone! What do we need?
+A What season is it outside?
+Z That was my best birthday ever. In May we'll celebrate yours!
+@ 10|Mia|Mr. Alpers
+? Hi! I'm going up the mountain. Do you know what the weather will be like?
+> Sun on the left, rain on the right! That man checks the temperature every day.
+H Good morning! It's pretty chilly today, isn't it?
++ Yes, I'm cold. What's the temperature?
+- Yes, I have cold. What's the temperature?|Мені холодно → I'm cold|Мне холодно → I'm cold
+- Yes, I'm cold. What time is it?|Температура → What's the temperature?|Температура → What's the temperature?
+H Only forty degrees. And it's already raining over there.|Лише сорок градусів за Фаренгейтом. А там уже йде дощ.|Всего сорок градусов по Фаренгейту. А вон там уже идёт дождь.
++ Then I'd better take my umbrella.
+- Then I'd better take off my jacket.|Холодно й дощ → put on|Холодно и дождь → put on
+- So it's sunny over there.|it's raining — іде дощ|it's raining — идёт дождь
+H And what will it be like tomorrow?
++ The forecast says it will be sunny but windy.
+- The forecast says it was sunny but windy.|Завтра → it will be|Завтра → it will be
+- The forecast says it will be sun but wind.|Який? → sunny, windy|Какой? → sunny, windy
+D the sky|The sky is blue again on the left.
+D the cloud|The clouds are moving fast.
+D the thermometer|The thermometer says forty degrees.|Термометр показує сорок градусів за Фаренгейтом.|Термометр показывает сорок градусов по Фаренгейту.
+D the weather vane|The weather vane turns in the wind.
+D the mountain|There's still snow on the mountain.
+D the lake|The lake freezes in winter.
+D the rain|The rain is getting closer.
+D the rainbow|Look, a rainbow!
+D the fog|You can hardly see the path in the fog.
+D the umbrella|An umbrella doesn't help in this wind.
+D the boots|Put on your boots, it's wet!
+D the jacket|The jacket keeps you warm and dry.
+D the hat|Put on a hat, it's cold!
+A How cold is it exactly? Take a look, please!
+A Where is the wind coming from? What shows us that?
+A It rained and now the sun is out. What can you see in the sky?
+A There's water all over the path. What will you put on?
+A My head is cold!
+Z Get down safely before the storm comes!
+@ 11|Anna|Mrs. Berger
+? Hi! I'm looking at an apartment today. Will you come with me?
+> An old building, fourth floor. Mrs. Berger has already opened the door.|Старий будинок, четвертий поверх. Пані Берґер уже відчинила.|Старый дом, четвёртый этаж. Госпожа Бергер уже открыла.
+H Welcome! This is the hallway. How do you like it?
++ I like it a lot. It's big and bright.
+- I like a lot. It's big and bright.|like + що? → I like it|like + что? → I like it
+- Thank you, it likes me too.|I like it — мені подобається|I like it — мне нравится
+H The kitchen is on the left, and the bathroom is next to it.
++ Nice! How many rooms are there?
+- Nice! How much rooms are there?|Рахуємо кімнати → How many|Считаем комнаты → How many
+- Nice! So the bathroom is on the right.|on the left — ліворуч|on the left — слева
+H Three rooms, and the balcony faces south.
++ Wonderful! And is it quiet here?
+- Too bad, it's always dark there.|south — багато сонця|south — много солнца
+- Wonderful! And is it quite here?|quiet — тихо, quite — досить|quiet — тихо, quite — довольно
+H Very quiet. Only the old lady upstairs plays her radio loud sometimes.
++ That doesn't bother me. When can I move in?
+- That doesn't bother me. When can I move out?|move in — в’їхати, move out — виїхати|move in — въехать, move out — выехать
+- That bothers me a lot. When can I move in?|Заважає — і в’їжджати? doesn't|Мешает — и въезжать? doesn't
+D the kitchen|The kitchen is small but new.
+D the bathroom|The bathroom even has a window.
+D the toilet|The toilet is in the bathroom.
+D the mirror|The mirror stays in the apartment.
+D the key|You'll get three keys.
+D the intercom|The intercom tells you who's downstairs.
+D the balcony|There's room for two chairs on the balcony.
+D the heating|Heating is included in the rent.
+D the bedroom|The bedroom faces the yard.
+D the bed|The tenants are taking the bed with them.
+D the kids' room|Two boys play in the kids' room.
+D the ceiling|The ceiling is over ten feet high.|Стеля заввишки понад три метри.|Потолок высотой больше трёх метров.
+D the floor|The floor is real wood.
+A This is where we cook. Where is it?
+A Your friend has two little children. Where will they go first?
+A I'm cold. What can we turn on?
+A Somebody's at the door! How do we talk to them?
+A You'd like to have breakfast outside. Where can you do that?
+Z Call me tomorrow and we'll sign the lease!
+@ 12|Ben|Mr. Falk
+? Hi! I finally have an apartment, but no furniture. Will you help me choose?
+> Wow, this place is huge! Let's ask the salesman.
+H Hello! Are you looking for something special?
++ Yes, a wardrobe for the bedroom.
+- Yes, a wardrobes for the bedroom.|Одна → a wardrobe|Один → a wardrobe
+- Yes, a fridge for the bedroom.|wardrobe — шафа для одягу, fridge — холодильник|wardrobe — шкаф для одежды, fridge — холодильник
+H How wide can it be?
++ Six feet at most. The room is small.|Щонайбільше шість футів. Кімната маленька.|Самое большее шесть футов. Комната маленькая.
+- At least two days, please.|How wide — ширина|How wide — ширина
+- Six feet high. The room is small.|high — висота, wide — ширина|high — высота, wide — ширина
+H This one fits. Where do you want to put it?
++ Against the wall, next to the window.
+- On the wall, next to the window.|on the wall — висить; against the wall — стоїть біля|on the wall — висит; against the wall — стоит у стены
+- Into the wall, under the window.|Ставимо до стіни → against|Ставим к стене → against
+H Would you like us to deliver it and put it together?
++ Yes, please! We live on the fifth floor and there's no elevator.
+- No thanks, we'll take the elevator.|Ідеться про доставку|Речь о доставке
+- Yes, please! We'll put it together ourselves.|Yes → нехай збирають вони|Yes → пусть собирают они
+D the sofa|The sofa looks great in the living room.
+D the armchair|The armchair is so comfortable!
+D the coffee table|Put your cup on the coffee table.
+D the floor lamp|The floor lamp is next to the sofa.
+D the rug|The rug is hanging on the wall here.
+D the mirror|We still need a mirror in the hallway.
+D the bed|The bed is almost seven feet long.|Ліжко майже два метри завдовжки.|Кровать почти два метра в длину.
+D the pillow|Two pillows are included in the price.
+D the wardrobe|There's a lot of room for shirts in the wardrobe.
+D the dresser|The socks go in the dresser.
+D the desk|I do my homework at the desk.
+D the bookcase|I'll put the bookcase next to the door.
+D the chair|The chair has wheels.
+A The customer is sleeping on the floor right now.
+A The lady has five hundred books. What do we recommend?
+A The living room is too dark in the evening.
+A Where do the shirts and pants go?
+A He's working from home starting Monday.
+Z Thank you for shopping with us! We'll deliver it on Wednesday.
+@ 13|Olena|Mr. Mensah
+? Hi! My fridge is empty. Are you going shopping too?
+> I forgot my shopping list. Can you remember everything?
+H Can I help you? Are you looking for something?
++ Yes, where can I find eggs?
+- Yes, where I can find eggs?|Питання: where can I|Вопрос: where can I
+- Yes, where can I find egg?|Багато → eggs|Много → eggs
+H In the refrigerated section, on the left, under the cheese.
++ Thanks! Is the milk there too?
+- Thanks! So on the right, above the cheese.|left — ліворуч, under — під|left — слева, under — под
+- Thanks! I don't like cheese.|Він пояснює, де яйця|Он объясняет, где яйца
+H Yes, all the way to the left. The organic milk is on sale today.
++ Great, then I'll take two cartons.
+- Great, then I'll take two carton.|two → cartons|two → cartons
+- Too bad, so it's more expensive today.|on sale = дешевше|on sale = дешевле
+D the milk|The milk is at the bottom.
+D the yogurt|The yogurt is good for two more weeks.
+D the cheese|They have sliced cheese too.
+D the egg|Ten eggs are almost three dollars.|Десять яєць коштують майже три долари.|Десять яиц стоят почти три доллара.
+D the meat|Fresh meat is at the counter.
+D the bread|Get some bread, please!
+D the water|We need six bottles of water.
+D the juice|The juice has no sugar.
+D the banana|Bananas are only a dollar today.|Банани сьогодні лише по долару.|Бананы сегодня всего по доллару.
+D the apple|The red apples are sweet.
+D the basket|A basket is enough for three things.
+D the shopping cart|You need a coin for the shopping cart.|Для візка потрібна монетка.|Для тележки нужна монетка.
+A The customer wants to make scrambled eggs. What does he need?
+A She's shopping for a big party. A basket or …?
+A A child is asking for yellow fruit.
+A Where can I get something fresh for the Bolognese?
+A He likes something white from a cup with his cereal.
+Z Do you have everything? The checkout is back there on the right.
+@ 14|Jonas|Ms. Lindner
+? Hey! I have three crates of empty bottles. Will you come to the bottle machine with me?
+> First the bottles, then we pay. Let's go!
+H Next, please! Do you have a bottle slip?
++ Yes, here. Four fifty for the bottles.
+- Yes, I need a receipt.|bottle slip — за пляшки, receipt — за покупку|bottle slip — за бутылки, receipt — за покупку
+- No, the bottles are full.|Здають порожні: empty|Сдают пустые: empty
+H OK, I'll take that off. Do you need a bag?
++ No thanks, I have a tote bag.
+- Yes please, I have a tote bag.|Торбинка є → No thanks|Сумка есть → No thanks
+- No thanks, I'll pay later.|Питали про пакет|Спросили о пакете
+H That's sixteen twenty. Cash or card?
++ Card, please. Do I enter my PIN?
+- Card, please. Here's a twenty.|Двадцятка — це cash|Двадцатка — это cash
+- Cards, please. Do I enter my PIN?|Одна картка → card|Одна карта → card
+H Yes, please. Would you like your receipt?
++ Yes, please. I might have to return something.
+- Yes, please. I don't have any change.|Чек — це не гроші|Чек — это не деньги
+- No thanks, I have to return something.|Для повернення потрібен чек|Для возврата нужен чек
+D the milk|The milk is already on the belt.
+D the bread|The bread is three ninety.
+D the apple|I still have to weigh the apples.
+D the chocolate|The chocolate is for the kids.
+D the gum|The gum is right by the register.
+D the register|There's a long line at the register today.
+D the card reader|Hold your card up to the card reader.
+D the belt|Put everything on the belt!
+D the bottle machine|The bottle machine only takes empty bottles.
+D the bottle|You get money back for every bottle.
+D the paper bag|A paper bag is twenty cents.
+D the tote bag|The tote bag lasts much longer.
+D the exit|The exit is right behind the register.
+A These bottles are empty. Where do they go?
+A The gentleman wants to pay by card.
+A She doesn't have a bag and buys a paper one.
+A How do I get out of here?
+A The child is crying and wants something sweet.
+Z Have a nice day! And don't forget your card!
+@ 15|Lena|Tim
+? Good morning! You're moving into our apartment today. Are you coming?
+> Everybody wants the bathroom at the same time in the morning. Tim will explain the schedule.
+H OK, so what time do you usually get up?
++ I get up at six thirty.
+- I gets up at six thirty.|I → get|I → get
+- I get on at six thirty.|вставати → get up|вставать → get up
+H Then you're before me. Do you shower in the morning or in the evening?
++ In the morning. After that I brush my teeth.
+- In the morning. After that I brush me teeth.|мої зуби → my teeth|мои зубы → my teeth
+- At the morning. After that I brush my teeth.|in the morning, але at night|in the morning, но at night
+H And when do you have to leave the house?
++ At a quarter past eight. Before that I have breakfast.
+- At a quarter past eight. After that I get up.|before — до, after — після|before — до, after — после
+- I come home at a quarter past eight.|Питали, коли виходиш|Спросили, когда выходишь
+D the toothbrush|My toothbrush is the blue one.
+D the toothpaste|The toothpaste is almost empty.
+D the soap|The soap smells like lemon.
+D the hairbrush|Whose hairbrush is this?
+D the hair dryer|The hair dryer is pretty loud.
+D the mirror|I shave in front of the mirror.
+D the alarm clock|Set the alarm clock for seven, please!
+D the shower|Someone's in the shower right now.
+D the bathtub|On Sundays I stay in the bathtub for a long time.
+D the towel|Hang up your towel, please!
+D the bathrobe|I drink my first coffee in my bathrobe.
+D the laundry basket|Dirty socks go in the laundry basket.
+A My hair is still wet!
+A I'm getting out of the shower. What do I dry off with?
+A We always oversleep. What's missing by the bed?
+A This T-shirt is dirty. Where does it go?
+A Before we eat, we wash our hands. With what?
+Z Perfect, the schedule works. Welcome to the apartment!
+@ 16|Samuel|Clara
+? Hey! You can try everything at the community center today. Do you have a hobby?
+> Music, painting, sports … Clara runs the center.
+H Welcome! What do you like to do in your free time?
++ I like playing the guitar and I ride my bike a lot.
+- I like play the guitar and I ride my bike a lot.|like + playing / to play|like + playing / to play
+- I like playing the guitar and I go my bike a lot.|їздити на велосипеді → ride a bike|ездить на велосипеде → ride a bike
+H Cool! Have you been playing for a long time?
++ For three years, but only for myself.
+- Since three years, but only for myself.|Скільки часу → for three years|Сколько времени → for three years
+- Three years ago, but only for myself.|Досі граєш → for three years|До сих пор играешь → for three years
+H Would you like to try painting? The class is on Mondays.
++ Sure, but I can't paint very well.
+- Sure, but I can't to paint very well.|can + дієслово без to|can + глагол без to
+- No, I'm always free on Mondays.|Вільно → можна прийти: Yes|Свободно → можно прийти: Yes
+D the guitar|You have to tune the guitar first.
+D the chess|I always lose at chess.
+D the piano|The piano is electric and very quiet.
+D the board game|A board game is more fun with four people.
+D the bike|On Sunday I'm going on a bike ride.|У неділю я поїду кататися на велосипеді.|В воскресенье я поеду кататься на велосипеде.
+D the picture|A retired lady painted this picture.
+D the brush|Please always wash the brush!
+D the sewing machine|I make bags on the sewing machine.
+D the fabric|This fabric will be a dress.
+D the tennis racket|The tennis racket is very light.
+D the soccer ball|Take the soccer ball outside, please!
+D the camera|I take pictures of birds with the camera.
+D the book|I like to read a book in the evening.
+A The group is singing. What can we play along on? It has six strings.
+A Grandma wants to make a dress.
+A It's raining and there are four of you. What do you play?
+A Eleven kids want to go out on the grass.
+A What do you paint with?
+Z It was nice to have you here! See you on Monday at painting?
+@ 17|Jonas|Mrs. Yilmaz
+? Hi! I'm showing some guests around town today. Do you want to come along?
+> This is the market square. It's Mrs. Yilmaz's first time here.
+H Excuse me, is there a pharmacy near here?
++ Yes, right there on the left, next to city hall.
+- Yes, right there on the left, next city hall.|поруч із → next to|рядом с → next to
+- Yes, there is a pharmacist here.|pharmacy — аптека, pharmacist — аптекар|pharmacy — аптека, pharmacist — аптекарь
+H Great. And where can I get some cash?
++ At the ATM, across from the church.
+- At city hall, the mayor works there.|Готівку знімають у банкоматі|Наличные снимают в банкомате
+- At the ATM, inside the church.|across from — навпроти, inside — всередині|across from — напротив, inside — внутри
+H Thank you! What do people do here in the evening?
++ They go to the movies or have a drink by the fountain.
+- They go in the movies or have a drink by the fountain.|у кіно → go to the movies|в кино → go to the movies
+- They go to the bakery in the morning.|in the evening — увечері|in the evening — вечером
+D the city hall|The city hall is over four hundred years old.
+D the pharmacy|The pharmacy is open until seven.
+D the bakery|The bakery has fresh rolls.
+D the fountain|Young people meet at the fountain.
+D the playground|The playground has a long slide.
+D the church|You can see the whole town from the church.
+D the bus|The bus goes to the swimming pool.
+D the bus stop|This bus stop is called Market Square.
+D the bench|You can take a rest on the bench.
+D the ATM|The ATM is open around the clock.
+D the movie theater|The movie theater is showing a new film today.|У кінотеатрі сьогодні новий фільм.|В кинотеатре сегодня новый фильм.
+D the streetlight|The streetlights go on at five.
+A The kids are bored. Where shall we go?
+A My husband has a headache. He needs some pills.
+A We don't have any bread for breakfast yet.
+A I'd like to speak to the mayor.
+A Where does the bus to the station leave from?
+Z You really know your way around! Thanks for the tour.
+@ 18|Leah|Mr. Winter
+? Hi! My phone is dead and I'm looking for the museum. Can you help me?
+> We've been here before! Please ask that man.
+H Well, are you lost?
++ Yes. How do we get to the museum?
+- Yes. How do we get the museum?|дістатися до → get to|добраться до → get to
+- Yes. How we get to the museum?|Питання: How do we get|Вопрос: How do we get
+H Turn left at the traffic light, then go straight.
++ Left and then straight. Is it far?
+- Right and then straight. Is it far?|left — ліворуч|left — налево
+- Left and then back. Is it far?|straight — прямо|straight — прямо
+H Ten minutes on foot. You'll see it before the bridge.
++ So we don't have to cross the bridge?
+- So we have to cross the bridge?|before the bridge — перед мостом|before the bridge — перед мостом
+- So it's a ten-hour drive?|ten minutes on foot — десять хвилин пішки|ten minutes on foot — десять минут пешком
+H That's right, stay on this side. You can't miss it!
++ Great, thanks for your help!
+- Too bad, so we won't find it.|You can't miss it = легко знайти|You can't miss it = легко найти
+- Great, thanks by your help!|дякувати за → thanks for|благодарить за → thanks for
+D the traffic light|The traffic light is green, we can go.
+D the crosswalk|Only cross at the crosswalk, please!
+D the mailbox|Turn left at the mailbox.
+D the bakery|There's a bakery on the corner.
+D the bike lane|Don't stand in the bike lane!
+D the parking lot|There's a parking lot at the end of the street.
+D the car|The car is coming from the right.
+D the roundabout|Take the second exit at the roundabout.
+D the newsstand|They sell city maps at the newsstand.
+D the bridge|The old town is behind the bridge.
+D the church|Just walk toward the church.
+D the bench|The bench is right by the river.
+A We want to cross the street. Where is it safest?
+A Where can you buy a city map here?
+A You have a postcard with you? Drop it in here!
+A Careful, there are bikes! Where are you standing?
+A How do we get to the other side of the river?
+Z Enjoy the museum! And charge your phone sometime!
+@ 19|Lena|Mrs. Roth
+? Hi! It's so cold and I need a coat. Will you help me choose?
+> Oh, the winter sale is on. Here comes the salesperson.
+H Hello! What size are you?
++ I'm a medium, sometimes a large.
+- I'm five foot seven.|size тут — розмір одягу|size здесь — размер одежды
+- I'd like size blue.|Колір — не розмір|Цвет — не размер
+H Try on this coat!
++ Sure. Where is the fitting room?
+- Sure. Where is the living room?|fitting room — примірочна|fitting room — примерочная
+- Thanks, it tastes very good.|try — куштувати, try on — приміряти|try — пробовать, try on — примерять
+H So? Does it fit?
++ It's too tight. Do you have a bigger size?
+- It's too tight. Do you have a smaller size?|too tight → bigger|too tight → bigger
+- It's too tight. Do you have a more big size?|big → bigger|big → bigger
+H Yes, here in brown. It looks great on you!
++ Thanks, I'll take it!
+- Thanks, I'll take them!|a coat → it|a coat → it
+- No, I can look myself.|looks great on you — вам личить|looks great on you — вам идёт
+D the shirt|The white shirt is cotton.
+D the pants|The pants are too long for me.
+D the dress|She's wearing this dress to the wedding.
+D the sweater|The sweater is warm and soft.
+D the coat|The coat is half price now.
+D the mirror|Take a look in the mirror!
+D the jacket|The jacket also comes in gray.
+D the skirt|The skirt goes well with the blouse.
+D the fitting room|The fitting room is free now.
+D the hat|You look elegant in a hat.
+D the scarf|You get the scarf for free.
+D the gloves|These gloves are leather.
+D the belt|You need a belt with these pants.
+D the boots|I have the boots in size eight.|Ці чоботи є у восьмому розмірі.|Эти сапоги есть в восьмом размере.
+A The customer has cold hands.
+A His pants are falling down! What does he need?
+A She wants to try something on. Where does she go?
+A There's snow outside. What does he put on his feet?
+A Her best friend is getting married. What does she wear?
+Z Stay warm! You can return it for four weeks.
+@ 20|Ben|Ms. Tran
+? Ow, my back! I'm going to physical therapy. Will you come with me?
+> Ms. Tran, there are two of us today!
+H Oh no! Where does it hurt?
++ My knee hurts, especially on the stairs.
+- My knee hurt me on the stairs.|Моє коліно болить → my knee hurts|Моё колено болит → my knee hurts
+- I hurt my knee is on the stairs.|My knee hurts|My knee hurts
+H How long have you had this pain?
++ For a week. I fell while I was jogging.
+- A week ago. I fall while I was jogging.|Скільки часу? → for a week; учора → fell|Сколько времени? → for a week; прошлое → fell
+- Until next week, then I'm on vacation.|How long? — скільки вже|How long? — сколько уже
+H Can you straighten your leg?
++ Yes, but then it hurts back here.
+- Yes, but my arm is too short.|leg — нога, arm — рука|leg — нога, arm — рука
+- No, I only have one head.|Ідеться про ногу|Речь о ноге
+H Then let's do a little exercise every day. OK?
++ OK. How often should I do it?
+- OK. How far should I do it?|Скільки разів? → How often|Сколько раз? → How often
+- OK, I never exercise.|every day — щодня|every day — каждый день
+D the head|My head hurts.
+D the chest|Take a deep breath into your chest!
+D the arm|Please lift your left arm!
+D the stomach|My stomach is full after dinner.
+D the leg|My leg fell asleep.
+D the foot|My foot doesn't fit in the shoe.
+D the shoulder|My shoulder is stiff from carrying bags.
+D the hand|Give me your hand!
+D the knee|The knee is a little swollen.
+D the table|Lie down on the table on your stomach!
+D the ball|The ball is good for your back.
+D the weight|The weight is only two pounds.|Гантель важить лише два фунти.|Гантель весит всего два фунта.
+D the towel|Put the towel under your head.
+D the tissue|Do you have a cold? Here's a tissue!
+A What do you think with? Show me on the model!
+A Did you eat too much? What hurts then?
+A It has five fingers. What is it?
+A Please sit on the big round thing!
+A Achoo! Oh, thank you …
+Z Get well soon! And don't run down the stairs!
+@ 21|Sofia|Dr. Weber
+? Hi! I have a doctor's appointment. Will you come with me?
+> Here's the doctor's office. Dr. Weber is very nice.
+H Hello! What seems to be the problem?
++ I've had a cough and a fever since yesterday.
+- I have a cough and a fever yesterday.|Триває досі → I've had … since|Длится до сих пор → I've had … since
+- No problem. I have everything with me.|У лікаря «problem» = «Що болить?»|У врача «problem» = «Что болит?»
+H How high is your fever?
++ It was a hundred and one this morning.|Сьогодні вранці було сто один за Фаренгейтом.|Сегодня утром было сто один по Фаренгейту.
+- It's six feet high.|Температуру кажуть у градусах|Температуру называют в градусах
+- For three days.|Це відповідь на «How long?»|Это ответ на «How long?»
+H Please lift up your shirt. I'll listen to your lungs.|Підніміть, будь ласка, сорочку. Я послухаю легені.|Поднимите, пожалуйста, рубашку. Я послушаю лёгкие.
++ Of course. Should I take a deep breath?
+- Of course. Should I take off my shoes?|lungs — легені|lungs — лёгкие
+- I can hear you well too.|listen to your lungs — послухати легені|listen to your lungs — послушать лёгкие
+H It's just the flu. Take one pill three times a day.
++ Before or after meals?
+- For three people?|three times a day — тричі на день|three times a day — три раза в день
+- Thanks, I've already eaten.|Ідеться про ліки, а не про обід|Речь о лекарстве, а не об обеде
+D the exam table|Please lie down on the exam table.
+D the scale|Please step on the scale.
+D the stethoscope|The doctor listens to your lungs with a stethoscope.
+D the blood pressure monitor|The blood pressure monitor is on the wall.|Тонометр висить на стіні.|Тонометр висит на стене.
+D the medicine|This medicine helps with a fever.
+D the cabinet|The pills are in the cabinet.
+D the computer|Your prescription is already in the computer.
+D the sink|You can wash your hands at the sink.
+D the chair|Have a seat, here's a chair.
+D the lamp|I'll turn on the lamp so I can see better.
+D the window|Please open the window!
+A Please hand me the stethoscope.
+A Let's check your blood pressure. What do I need?
+A How much do you weigh? Step up here!
+A I'd like to wash my hands. Where can I do that?
+A Please lie down.
+Z Get well soon! Come back in a week.
+@ 22|Lucas|Ms. Lorenz
+? Hey! I have to get to the main station and I don't know the way. Will you come to the stop with me?
+> Bus or tram? That lady waits here every day.
+H Are you looking for something?
++ Does this tram go to the main station?
+- Do this tram go to the main station?|this tram → does|this tram → does
+- Is this tram go to the main station?|go — дієслово → does … go|go — глагол → does … go
+H No, you have to take the bus, number twelve.
++ And how often does the bus run?
+- And how much does the bus run?|Як часто? → how often|Как часто? → how often
+- So I'll get on right here.|Тут трамвай, а треба автобус|Здесь трамвай, а нужен автобус
+H Every ten minutes. Do you have a ticket?
++ Not yet. Can I buy one on the bus?
+- Not yet. Can I buy it one on the bus?|a ticket → one|a ticket → one
+- Already. Can I buy one on the bus?|Ще треба купити → Not yet|Ещё нужно купить → Not yet
+H It's better at the machine. And get off at the fourth stop.
++ OK, four stops. Thank you very much!
+- OK, at four o'clock. Thank you very much!|the fourth stop — четверта зупинка|the fourth stop — четвёртая остановка
+- OK, I'll change there. Thank you very much!|get off — виходити, change — пересідати|get off — выходить, change — пересаживаться
+D the tram|The tram is on time.
+D the door|The door closes automatically.
+D the track|Stay away from the tracks!
+D the bus|The bus is five minutes late.
+D the ticket machine|The ticket machine takes coins too.
+D the schedule|The schedule says it leaves at 2:10.
+D the bus stop sign|All the lines are on the bus stop sign.
+D the bench|You can sit on the bench while you wait.
+D the trash can|The trash can is full again.
+D the bike|You can take your bike on the bus.
+D the snow|Trams are slower in the snow.
+A When is the next one? Take a look, please!
+A Here comes number twelve! What are you taking?
+A It's expensive without a ticket. Where can you get one?
+A My coffee cup is empty.
+A I can't stand for so long.
+Z Here's your bus! Have a good trip!
+@ 23|Jonas|Ms. Brandt
+? Hi! I'm picking up my sister at the station. Want to come?
+> OK, platform three. Let's ask that lady.
+H Can I help you?
++ Yes, please. What platform is the train to Boston?|Так, будь ласка. З якої колії потяг до Бостона?|Да, пожалуйста. С какого пути поезд до Бостона?
+- Yes, please. What platform is the train in Boston?|Куди? → to Boston|Куда? → to Boston
+- No, I don't have any luggage.|Пропонують допомогу взагалі|Предлагают помощь вообще
+H Platform five. But it's ten minutes late.
++ Then I might miss my connection.
+- Then I'll leave ten minutes earlier.|late — пізніше, а не раніше|late — позже, а не раньше
+- Great, so it's already here.|Потяг ще в дорозі|Поезд ещё в пути
+H Do you have to change trains?
++ Yes, in Boston. I'm going on to Portland.|Так, у Бостоні. Я їду далі до Портленда.|Да, в Бостоне. Я еду дальше в Портленд.
+- Yes, I get on in Boston.|get on — сідати, change — пересідати|get on — садиться, change — пересаживаться
+- No, I'm changing in Boston.|Є пересадка → Yes|Есть пересадка → Yes
+D the train|The train only stops here for two minutes.
+D the door|Please don't stand in the door!
+D the platform|We're waiting on the platform.
+D the clock|Look at the clock, we're late!
+D the bench|Sit on the bench, I'll get some coffee.
+D the ticket machine|You can pay by card at the ticket machine.
+D the trash can|Throw the cup in the trash can!
+D the luggage cart|It's easier with a luggage cart.
+D the newsstand|The newsstand has train schedules too.
+D the newspaper|I'm buying a newspaper for the trip.
+A This suitcase is so heavy! What can help us?
+A I don't have a ticket yet. Where can I buy one?
+A My cup is empty. Where does it go?
+A What time is it, anyway?
+A My feet hurt. Where can I sit down?
+Z Have a good trip! And don't forget your luggage!
+@ 25|Olena|Mrs. Huber
+? Good morning! The guesthouse has a great breakfast. Have you eaten yet?
+> Mmm, it smells so good! Mrs. Huber bakes the rolls herself.
+H Good morning! Coffee or tea?
++ Coffee with milk, please.
+- Coffee with the milk, please.|Просто молоко → with milk|Просто молоко → with milk
+- Yes, please. With sugar.|«or» — обери одне|«or» — выбери одно
+H How would you like your egg? Soft-boiled or hard-boiled?
++ Soft-boiled, please. Is there any whole-wheat bread?
+- Soft-boiled, please. Is any whole-wheat bread?|чи є → Is there|есть ли → Is there
+- Hard-boiled, please. I have bad teeth.|soft — м’який, hard — твердий|soft — мягкий, hard — твёрдый
+H Of course, it's in the basket. Do you eat sausage?
++ No, I don't eat meat. I'd rather have cheese.
+- No, I don't eat meat. I'd rather have ham.|ham — теж м’ясо|ham — тоже мясо
+- No, I not eat meat. I'd rather have cheese.|Заперечення: I don't eat|Отрицание: I don't eat
+H I don't make the cheese myself, but I do make the jam!
++ I have to try it! Olena, could you pass me the butter?
+- I have to try it on! Could you pass me the butter?|try — куштувати, try on — приміряти|try — пробовать, try on — примерять
+- I have to try it! Could you pass I the butter?|Кому? → pass me|Кому? → pass me
+D the roll|The rolls are still warm.
+D the bread|The dark bread is rye.
+D the pretzel|A pretzel is best with butter.
+D the egg|The egg cooks for exactly five minutes.
+D the cheese|The cheese is from the farm next door.
+D the butter|The butter is still very hard.
+D the sausage|Our butcher makes the sausage.
+D the jam|The jam is strawberry.
+D the juice|The juice is freshly squeezed.
+D the coffee pot|The coffee pot is on the table.
+D the cup|Another cup of coffee?
+D the napkin|The napkin is made of cloth.
+D the chair|Take the chair by the window!
+A The guest is thirsty and doesn't like coffee.
+A The girl wants something sweet on her roll.
+A The cups are empty! Get me some more, please!
+A What does the hen lay every morning?
+A Mr. Maier likes something hearty from the butcher in the morning.
+Z Enjoy your breakfast! And help yourself to more!
+@ 26|Emma|Felix
+? Hey! It's finally the weekend! Do you have any plans?
+> There's always something going on here: skating, ping-pong, music! And there's Felix.
+H Hi! Do you feel like skating?
++ Yes, I'd love to! But I'm not very good at it yet.
+- Yes, I'd love it to! But I'm not very good at it yet.|Залюбки → I'd love to|С удовольствием → I'd love to
+- Yes, I like ice with chocolate.|skating — катання на ковзанах|skating — катание на коньках
+H No problem, I'll help you. And what are we doing tonight?
++ Why don't we cook together? I'll invite you over.
+- Why don't we cooking together? I'll invite you over.|Why don't we + cook|Why don't we + cook
+- I went to the movies last night.|Питали про сьогоднішній вечір|Спросили о сегодняшнем вечере
+H Good idea! And I want to go hiking on Sunday. Are you coming?
++ Sorry, I can't on Sunday. I'm having guests.
+- Sorry, I can't at Sunday. I'm having guests.|День → on Sunday|День → on Sunday
+- Sure, on Sunday I don't have time.|don't have time → Sorry, I can't|don't have time → Sorry, I can't
+D the skates|You can rent skates here.
+D the hot chocolate|After skating we drink hot chocolate.
+D the ice rink|The ice rink is open until ten.
+D the string lights|The string lights go on in the evening.
+D the ping-pong table|There are always people at the ping-pong table.
+D the sled|We go down the hill on the sled.
+D the bench|We put on our skates on the bench.
+D the guitar|We make music with the guitar in the evening.
+D the microphone|If you go to the microphone, you have to sing!
+D the tree|There's still snow under the tree.
+A I want to go on the ice! What do I need on my feet?
+A I'm cold. Can you get me something warm to drink?
+A The kids want to go down the hill.
+A Who wants to play a game up to eleven?
+A It's karaoke night! Where are you going?
+Z That was a great Saturday! Again next weekend?
+@ 27|Jonas|Nell
+? Phew, work is finally over! Do you want to come over to our place?
+> Shoes off, feet up! Nell has already lit the fire.
+H Hi! You look tired. Did you have a hard day?
++ Yes, I'm exhausted. I need to get some rest.
+- Yes, I'm exhausting. I need to get some rest.|exhausted — втомлений, exhausting — виснажливий|exhausted — уставший, exhausting — утомительный
+- Yes, I slept late today.|hard day — важкий день|hard day — тяжёлый день
+H Then sit down! Would you rather read or watch a movie?
++ I'd rather watch a movie. I'm too tired to read.
+- I'd rather watch a movie. I'm enough tired to read.|надто втомлений → too tired|слишком устал → too tired
+- Yes, please, thank you.|«or» — обери одне|«or» — выбери одно
+H What's the best way for you to relax at home?
++ I take a bath and turn off my phone.
+- I take a bath and turn on my phone.|turn off — вимкнути, turn on — увімкнути|turn off — выключить, turn on — включить
+- I'm relaxing very well, thank you.|Питали «як саме»|Спросили «как именно»
+D the fireplace|The fireplace makes the room cozy.
+D the record player|Turn down the record player, please!
+D the lamp|Turn off the lamp, the fire is bright enough.
+D the sofa|I fell asleep on the sofa right away.
+D the blanket|It's nice and warm under the blanket.
+D the pillow|Put the pillow behind your back.
+D the slippers|Put on your slippers, the floor is cold.
+D the TV|The TV stays off tonight.
+D the headphones|I listen to audiobooks with my headphones.
+D the tea|The tea is still too hot.
+D the book|I always read a book before I go to sleep.
+D the candle|Light the candle, please!
+D the bathtub|I can forget everything in the bathtub.
+A My feet are freezing! What do I put on?
+A The neighbors are asleep, but I want to listen to music.
+A The crime show is on in a minute! What do we turn on?
+A Jonas is cold. Give him something to cover up with!
+A I'd like to lie in warm water tonight.
+Z A quiet evening like this is good for you. Sleep well!
+@ 28|Mia|Mr. Kofi
+? Hi! I need food for my cat. Do you like animals?
+> Oh, how cute, she's sleeping! Mr. Kofi knows every animal here.
+H Hello! Do you have a pet too?
++ Yes, a dog. He's two years old.
+- Yes, a dog. He has two years old.|Вік: he is … old|Возраст: he is … old
+- Yes, a dog. He's two year old.|two → years|two → years
+H How nice! How often do you walk him?
++ Three times a day, even in the rain.
+- At three o'clock, even in the rain.|How often? → three times|How often? → three times
+- For three years, even in the rain.|How often? → three times a day|How often? → three times a day
+H Then he needs a lot of food. What does he like to eat?
++ Anything with chicken. Can I pet the rabbit?
+- Anything with chicken. Must I pet the rabbit?|Дозвіл → Can I|Разрешение → Can I
+- Anything with chicken. Can I eat the rabbit?|Гладити — pet|Гладить — pet
+D the fish|The fish only get a little food.
+D the aquarium|You have to clean the aquarium every week.
+D the bird|The bird can say "Good morning."|Папуга вміє казати «Доброго ранку».|Попугай умеет говорить «Доброе утро».
+D the cage|The cage is big enough for the bird.
+D the turtle|A turtle lives for a very long time.
+D the rabbit|The rabbit likes carrots best.
+D the cat|The cat sleeps almost all day.
+D the hamster|The hamster doesn't wake up until night.
+D the pet food|This pet food lasts for a month.
+D the leash|The dog has to be on a leash in the city.
+D the ball|The dog brings the ball back.
+D the bowl|The bowl is empty again!
+D the hay|The rabbit likes to hide in the hay.
+A The lady is looking for a quiet animal with long ears.
+A The boy is taking his dog downtown.
+A Which animal carries its house on its back?
+A My cat is hungry and the package is empty.
+A It can fly, and it sings in the morning.
+Z Say hi to your dog for me!
+@ 29|Samuel|Aunt Karin
+? Hey! It's my grandparents' golden anniversary. Will you come as my guest?
+> Ninety relatives, and I don't even know them all! This is Aunt Karin.
+H Welcome! And how are you two related?
++ We're not. We're just friends.
+- We're not. We're just married.|friends — друзі, married — у шлюбі|friends — друзья, married — в браке
+- Fine, thank you. And how are you?|related — родичі|related — родственники
+H Well, you'll meet everyone today! Do you see the family tree?
++ Yes! Is that your father's brother?
+- Yes! Is that your father brother?|чий? → father's|чей? → father's
+- Yes! Is that your father's sister?|uncle — чоловік|uncle — мужчина
+H That's right, my uncle Hans. We haven't seen each other for five years.
++ That's a long time! You must have a lot to talk about.
+- That's a long time! You must have a lot to talk.|talk about — говорити про|talk about — говорить о
+- That's a short time! You know each other well.|Five years — це довго|Five years — это долго
+D the cake|The cake has three layers.
+D the candle|There are candles on every table.
+D the flower|My cousin chose the flowers.
+D the chair|There's still a free chair next to Grandpa.
+D the family tree|You can see four generations on the family tree.
+D the chandelier|The chandelier has been here since 1900.
+D the buffet|Everybody meets again at the buffet.
+D the balloon|The kids want to take the balloons home.
+D the present|The big present is from all the grandchildren.
+D the microphone|My uncle is about to give a speech at the microphone.
+D the piano|My nephew will play the piano later.
+D the dance floor|The grandparents are the first on the dance floor.
+A Uncle Hans would like to say a few words.
+A Who is related to whom here? Where can we see that?
+A My mother-in-law is hungry.
+A Now they're playing a waltz!
+A Grandma and Grandpa cut it together.
+Z Now you're one of us! See you at the next family reunion!
+@ 30|Leah|Moritz
+? Hi! I'm meeting Moritz at the movies at seven. Do you want to come too?
+> It's already seven fifteen … Moritz has never been on time!
+H Hey, there you are! Sorry I'm late!
++ No problem, the movie doesn't start until seven thirty.
+- No problem, the movie don't start until seven thirty.|the movie → doesn't|the movie → doesn't
+- No problem, the movie started at seven thirty.|Зараз 7:15 — ще не почався|Сейчас 7:15 — ещё не начался
+H Thank goodness! Did you call me? My battery was dead.
++ Yes, twice. Let me know next time, please!
+- Yes, twice. Let me to know next time, please!|let me + know (без to)|let me + know (без to)
+- Yes, I'll call you tomorrow.|Did you call …? — про минуле|Did you call …? — о прошлом
+H I will. Shall we meet again on Friday?
++ Friday doesn't work for me. How about Saturday?
+- Friday isn't work for me. How about Saturday?|work — дієслово → doesn't work|work — глагол → doesn't work
+- Friday doesn't work for me. See you Friday!|Запропонуй інший день|Предложи другой день
+D the popcorn|Sweet or salty popcorn?
+D the candy|I only take chocolate from the candy.
+D the box office|Moritz is paying at the box office today.
+D the clock|The clock in the lobby is five minutes fast.
+D the curtain|The theater is behind the curtain.
+D the ticket machine|We choose our seats at the ticket machine.
+D the armchair|We always meet at the red armchairs.
+D the cup|We still have time for a cup of coffee.
+D the picture|The picture shows the ocean in Portugal.
+D the lamp|The lamps will go out in a minute.
+D the carpet|You feel like a star on the red carpet.
+A We don't have any tickets yet!
+A We need a snack. Something sweet and warm, please!
+A Leah is running late. Where can we wait comfortably?
+A Is the movie starting yet? Take a look!
+Z Thanks for waiting! I'll be on time on Saturday, I promise!
+@ 31|Olena|Mr. Demir
+? Hi! My phone fell in the water. Will you come to the repair shop with me?
+> I hope my contacts are still there! Hello, Mr. Demir!
+H Hello! What happened to your phone?
++ It won't turn on and the screen stays black.
+- It won't turn off and the screen stays black.|turn on — увімкнутися, turn off — вимкнутися|turn on — включиться, turn off — выключиться
+- It won't turn on and the screen is bright.|Не працює → screen black|Не работает → screen black
+H I'll take a look at it. What number can I reach you at?
++ Please call my friend. I'll give you the number.
+- Please call to my friend. I'll give you the number.|call + кому (без to): call my friend|call + кому (без to): call my friend
+- Please call this phone. I'm taking it with me.|Телефон залишається в ремонті|Телефон остаётся в ремонте
+H Sure. If nobody answers, I'll send a text. Is that OK?
++ Yes, or just leave a voicemail.
+- Yes, or just make a voicemail.|залишити → leave a voicemail|оставить → leave a voicemail
+- Yes, or just live a voicemail.|leave — залишити, live — жити|leave — оставить, live — жить
+D the phone|My phone is on silent again.
+D the headphones|I can hear you much better with headphones.
+D the tablet|Olena watches shows on her tablet.
+D the laptop|The laptop has a good camera for video calls.
+D the screen|The screen is bigger than my window!
+D the phone case|A phone case protects your phone when you drop it.
+D the telephone|My grandma had an old telephone like that.
+D the lamp|You can see every scratch under the lamp.
+D the screwdriver|He opens the phone with a screwdriver.
+D the charger|Do you have a charger? My battery is dead.
+D the door|The door rings when somebody comes in.
+A Please help me! My battery is at one percent.
+A I keep dropping my new phone.
+A I want to make calls on the train and have my hands free.
+A Our grandparents used this to make calls.
+Z I'll call you when it's ready. Bye!
+@ 32|Sofia|Daniel
+? Hi! My coworker Daniel needs help with an email. Will you come with me?
+> He's working from home today. Daniel, we're here!
+H I'm glad you're here! I'm writing to a company. How do I start?
++ With "Dear Sir or Madam."
+- With "Hey guys, what's up?"|Фірмі — офіційно: Dear …|Фирме — официально: Dear …
+- With "Best regards."|Це завершення листа|Это конец письма
+H Of course! And what do I write if there's a file with it?
++ "Please find my invoice attached."
+- "Please find my invoice attacked."|attached — у вкладенні, attacked — атакований|attached — во вложении, attacked — атакован
+- "Please find my invoice attach."|find … attached|find … attached
+H And if I need an answer soon?
++ "Please reply by Friday."
+- "Please reply until Friday."|До п’ятниці (строк) → by|К пятнице (срок) → by
+- "Please reply since Friday."|by — до, since — відколи|by — до, since — с тех пор
+D the envelope|I only need envelopes for official letters.
+D the lamp|Turn on the lamp or your eyes will get tired.
+D the laptop|The laptop shows three new messages.
+D the printer|The printer is out of paper.
+D the keyboard|I can type without looking at the keyboard.|Я вмію друкувати, не дивлячись на клавіатуру.|Я умею печатать, не глядя на клавиатуру.
+D the mouse|Click "Send" with the mouse!
+D the notebook|All the email addresses are in the notebook.
+D the chair|A good chair is important for your back.
+D the binder|The bills are in the red binder.
+D the wastebasket|Junk mail goes straight into the wastebasket.
+D the tablet|I read my emails on my tablet in bed.
+D the armchair|Daniel calls his customers from the armchair.
+D the plant|The plant loves the light by the window.
+A I need the invoice on paper.
+A Nobody reads these ads! Get rid of them!
+A I want to type, but the letters don't work.
+A Where can I find last year's contracts?
+A What was that address again? I wrote it down.
+Z Sent! Thank you for your help!
+@ 33|Anna|Mrs. Nowak
+? Hi! I'm sending my family a package. Will you help me carry it?
+> Phew, ten pounds of chocolate! Luckily there's no line.|Ух, десять фунтів шоколаду! На щастя, немає черги.|Уф, десять фунтов шоколада! К счастью, нет очереди.
+H Hello! Where is the package going?
++ To Ukraine, please. How long does it take?
+- In Ukraine, please. How long does it take?|Куди? → to Ukraine|Куда? → to Ukraine
+- From Ukraine, please. How long does it take?|Where … going? → to Ukraine|Where … going? → to Ukraine
+H About a week. Put it on the scale, please! Is there anything fragile in it?
++ No, just chocolate and a sweater.
+- Yes, just chocolate and a sweater.|fragile — крихке: скло, посуд|fragile — хрупкое: стекло, посуда
+- No, two vases and six glasses.|Vases — це крихке → Yes|Vases — это хрупкое → Yes
+H Then please fill out this form. Do you need stamps too?
++ Yes, two for postcards to Austria.
+- Yes, two for postcards in Austria.|Куди? → to Austria|Куда? → to Austria
+- Yes, two for mailboxes to Austria.|postcard — листівка, mailbox — скринька|postcard — открытка, mailbox — ящик
+D the scale|The scale says ten pounds.|Ваги показують десять фунтів.|Весы показывают десять фунтов.
+D the postcard|Send me a postcard from Vienna!
+D the counter|You can get stamps at the counter.
+D the mailbox|They empty the mailbox at five.
+D the package|The package is for our neighbor.
+D the package locker|I can pick up packages at the package locker even at night.
+D the box|The box is too small for the shoes.
+D the tape|Close the package with tape!
+D the scissors|Can I use the scissors for a second?
+D the pen|The pen is on a chain.
+D the computer|The computer can find the tracking number.
+D the phone|The phone at the counter rings all day.
+A My box keeps opening!
+A How heavy is my letter?
+A I want to say hello from my vacation, just a few words.
+A The letter is ready and has a stamp. Where do I put it?
+A This string is too long.
+Z All set, your package is on its way. Have a nice day!
+@ 34|Lucas|Mrs. Peters
+? Hi! My English class starts today. Are you coming?|Привіт! Сьогодні починається мій курс англійської. Ідеш зі мною?|Привет! Сегодня начинается мой курс английского. Идёшь со мной?
+> Room twelve, this is it. That's our teacher, Mrs. Peters.
+H Good morning! How long have you been learning English?|Доброго ранку! Як довго ви вчите англійську?|Доброе утро! Как давно вы учите английский?
++ For six months, a little every evening.
+- Six months ago, a little every evening.|How long? → for six months|How long? → for six months
+- Since six months, a little every evening.|Проміжок часу → for|Отрезок времени → for
+H Very good! What do you say if you don't understand something?
++ Could you say that again, please?
+- Could you says that again, please?|could + say|could + say
+- Could you pick that up again, please?|say again — повторити, pick up — підняти|say again — повторить, pick up — поднять
+H Exactly. And what's the plural of "child"?|Саме так. А як буде множина від «child»?|Именно. А какое множественное число у «child»?
++ One child, two children.|Одна дитина, двоє дітей.|Один ребёнок, двое детей.
+- One child, two childs.|Особлива множина: children|Особое множественное: children
+- One child, two childrens.|children — вже множина|children — уже множественное
+H Great! Please open your book to page ten!
++ Just a moment, I'm looking for my glasses.
+- No thanks, ten books are too many.|page ten — десята сторінка|page ten — десятая страница
+- OK, I'm closing the book.|open — розгорнути|open — открыть
+D the board|Please come up to the board!
+D the chair|Put the chairs in a circle, please!
+D the backpack|My lunch is in my backpack.
+D the notebook|Write the sentences in your notebook.
+D the plant|Who waters the plant during vacation?
+D the laptop|She plays us a dialogue on the laptop.
+D the pen|Do you have a pen for me?
+D the globe|Show me your home country on the globe!
+D the map|Europe looks small on the map.
+D the book|The book belongs to the whole class.
+D the jacket|Please hang your jackets on the hook!
+D the scarf|Whose scarf is this?
+D the pencil case|There's no eraser in the pencil case.
+A Write the new word so that everybody can see it.
+A Where is Austria? Show us on the wall!
+A Where do you write your homework?
+A Lucas doesn't have anything to write with. Lend him something!
+A It's freezing outside. Don't forget to put something on!
+Z That's all for today. See you tomorrow, and keep practicing!
+@ 35|Mr. Lang|Mr. Baumann
+? Hello! I'm showing people around our company today. Would you like to come along?
+> This is our workshop. Mr. Baumann has worked here for twenty years.
+H Hi! What do you do for a living?
++ I work in sales and I'm looking for something new.
+- I work in salesman and I'm looking for something new.|in sales — у продажу, as a salesman — продавцем|in sales — в продажах, as a salesman — продавцом
+- I'm doing fine, thank you.|What do you do? — професія|What do you do? — профессия
+H Have you ever worked with wood?
++ Yes, I built a bookcase at home.
+- Yes, I builded a bookcase at home.|build → built|build → built
+- Yes, I bought a bookcase at home.|built — змайструвати, bought — купити|built — смастерить, bought — купить
+H Not bad! We start at six o'clock here. Is that a problem?
++ Not at all, I always get up early.
+- Not at all, I get up always early.|always стоїть перед дієсловом|always стоит перед глаголом
+- Not at all, I always sleep until nine.|О шостій ви вже на роботі|В шесть вы уже на работе
+D the hammer|Hand me the hammer!
+D the drill|The drill is loud but useful.
+D the saw|Only use the saw with gloves on.
+D the screwdriver|The screwdriver goes on the wall.
+D the wood|We make tables out of this wood.
+D the workbench|The boss likes to stand at the workbench.
+D the gate|The truck comes in through the gate.
+D the car|The car needs a new engine.
+D the tire|We change the tires in October.
+D the ladder|Please hold the ladder!
+D the hard hat|Nobody goes into the hall without a hard hat.
+D the computer|The computer controls the machines.
+A The nail has to go into the wall.
+A The lamp is twelve feet up. How do we get there?|Лампа висить на висоті дванадцяти футів. Як її дістати?|Лампа висит на высоте двенадцати футов. Как её достать?
+A On a construction site: safety first!
+A I need a small hole right here.|Мені потрібен маленький отвір ось тут.|Мне нужно маленькое отверстие вот здесь.
+A This board is too long. We have to cut off four inches.|Ця дошка задовга. Треба відрізати чотири дюйми.|Эта доска слишком длинная. Нужно отрезать четыре дюйма.
+Z Send us your application! We're always looking for good people.
+@ 36|Julia|Stefan
+? Hey, it's twelve thirty! Shall we have lunch together?
+> Finally, a chair! Stefan started at six this morning.
+H Hi there! What are your working hours?
++ From nine to five, with a one-hour break.
+- From nine at five, with a one-hour break.|from … to …|from … to …
+- At nine in the evening, with a one-hour break.|hours — від якої до якої|hours — со скольки до скольки
+H Lucky you! I've already worked six hours of overtime this week.
++ Then take Friday off!
+- Then take Friday on!|взяти вихідний → take … off|взять выходной → take … off
+- Then work longer on Friday!|Він утомлений → take a day off|Он устал → take a day off
+H Good idea! But who's going to take my late shift?
++ I can do it if you switch with me next week.
+- I can do it if you will switch with me next week.|Після if — без will|После if — без will
+- I can do it, but I don't have time.|Одне суперечить іншому|Одно противоречит другому
+D the coffee machine|The coffee machine is our most important coworker.
+D the mug|I take my mug to my desk.
+D the microwave|There's a line at the microwave at noon.
+D the fridge|Who took my yogurt out of the fridge?
+D the fruit|The company pays for the fruit.
+D the sink|Don't just leave your cup in the sink!
+D the clock|At ten past one everybody looks at the clock.
+D the work schedule|The new work schedule has been up since yesterday.
+D the water cooler|You hear all the news at the water cooler.
+D the sofa|Stefan closes his eyes on the sofa for ten minutes.
+D the salad|The salad is fresh and costs three dollars.|Салат свіжий і коштує три долари.|Салат свежий и стоит три доллара.
+D the bread|You get a piece of bread with your salad.
+D the chair|Is this chair free?
+A Who's working this weekend? Take a look!
+A My soup is cold!
+A Is the break over already?
+A After the early shift I need something strong.
+A I'm thirsty, but no more coffee, please!
+Z OK, break's over. Have a nice evening later!
+@ 37|Samuel|Mr. Albrecht
+? Hi! The machine swallowed my card! Will you come to the bank with me?
+> Stay calm … There's the advisor, Mr. Albrecht.
+H Hello! What can I do for you?
++ I'd like to open an account.
+- I'd like to withdraw an account.|withdraw money, але open an account|withdraw money, но open an account
+- I'd like to open a bill.|bill — рахунок до сплати, account — у банку|bill — счёт к оплате, account — в банке
+H Sure. Do you have your ID and proof of address?
++ I have my passport. I'll bring the proof of address tomorrow.
+- I have my passport. I brought the proof of address tomorrow.|tomorrow → I'll bring|tomorrow → I'll bring
+- I have my passport. I'll bring the proof of address yesterday.|I'll … → tomorrow|I'll … → tomorrow
+H No problem. The card comes in the mail. And your PIN?
++ I won't tell anybody, not even my friends.
+- I'll write it on the back of the card.|Так можна втратити гроші!|Так можно потерять деньги!
+- I won't tell nobody, not even my friends.|Одне заперечення: won't … anybody|Одно отрицание: won't … anybody
+D the ATM|The ATM only gives out fifties.
+D the terminal|You can also transfer money at the terminal.
+D the plant|There's another exit behind the plant.
+D the computer|The computer shows your balance.
+D the pen|Please sign with this pen.
+D the contract|Take your time and read the contract at home.
+D the calculator|The calculator says four percent interest.
+D the safe|Only two people can open the safe.
+D the bill|Can you change this bill for me?
+D the coin|I need a coin for the shopping cart.
+D the armchair|Have a seat in the armchair!
+D the sofa|A customer is waiting for his appointment on the sofa.
+A I'd like to withdraw a hundred dollars.|Я хочу зняти сто доларів.|Я хочу снять сто долларов.
+A Your signature is missing here. What do you write with?
+A Where is money safest?
+A A machine that only takes change … Do you have something?
+A What should you read carefully before you say yes?
+Z Welcome to our bank! See you tomorrow!
+@ 38|Mia|Teresa
+? Hi! We're making potato soup together today. Do you want to help?
+> Mmm, it smells good already! Teresa is using her mother's recipe.
+H Hi! You're just in time. Can you cut the onions?
++ Sure! Into cubes or rings?
+- Sure! Into cups or ounces?|cut → into cubes, into rings|cut → into cubes, into rings
+- Sure! I'll boil them into cubes first.|cut — різати, boil — варити|cut — резать, boil — варить
+H Into small cubes. And what goes into the pot after that?
++ First the oil, then the onions, and the potatoes last.
+- First the potatoes, then the oil, and the onions last.|Спершу олія, цибуля, наприкінці картопля|Сначала масло, лук, в конце картофель
+- One the oil, two the onions, and the potatoes last.|Порядок: first, then|Порядок: first, then
+H Perfect. Now it has to cook for twenty minutes. Try it!
++ Delicious! But it needs a little salt.
+- Delicious! But it needs a few salt.|salt не рахують → a little|salt не считают → a little
+- Delicious! It's way too salty.|too salty — це не delicious|too salty — это не delicious
+D the stove|Turn down the stove, the soup is boiling over!
+D the kettle|The kettle is faster than the pot.
+D the oven|The cake needs ten more minutes in the oven.
+D the cutting board|Cut the vegetables on the cutting board.
+D the fruit|We'll make dessert with the fruit.
+D the bread|Can you slice the bread, please?
+D the fridge|The cream is at the bottom of the fridge.
+D the plate|Take the deep plates for the soup.
+D the glass|A glass of milk goes into the dough too.
+D the table|The table is set, sit down!
+D the clock|Look at the clock: five more minutes!
+D the window|Open the window, there's so much steam in here!
+A The dough is ready. Bake it at 350 degrees!|Тісто готове. Печемо за 350 градусів за Фаренгейтом!|Тесто готово. Печём при 350 градусах по Фаренгейту!
+A Where do you put the pot to make the soup hot?
+A The butter is getting soft! Put it away, quick!
+A We washed the tomatoes. What do we cut them on?
+A We need hot water for the tea.
+Z Enjoy your meal! I'll send you the recipe later.
+@ 39|Karim|Mr. Berger
+? Good evening! I have a table for two, but my friend is sick. Will you join me?
+> It smells like schnitzel in here! Here comes the waiter.
+H Good evening! Do you have a reservation?
++ Yes, a table for two under the name Karim.
+- Yes, a table for two under the name of Karim's.|under the name Karim|under the name Karim
+- Yes, a table for two o'clock under the name Karim.|for two — на двох|for two — на двоих
+H Here you are, by the window. Are you ready to order?
++ I'd like the schnitzel, please, but no salad.
+- I like the schnitzel, please, but no salad.|I'd like — я хочу замовити, I like — мені подобається|I'd like — я хочу заказать, I like — мне нравится
+- I'd like the schnitzel, please, but not salad.|без салату → no salad|без салата → no salad
+H And to drink?
++ Just water, please, and then the check.
+- Just water, please, and then the checkers.|рахунок → the check|счёт → the check
+- No thanks, I've already eaten.|Питали про напій|Спросили о напитке
+H How was everything? Together or separate?
++ It was delicious! Together, please. Keep the change.
+- It was delicious! Together, please. Change the keep.|Решти не треба → Keep the change|Сдачи не надо → Keep the change
+- They was delicious! Together, please.|everything → it was|everything → it was
+D the bar|You can have a quick drink at the bar.
+D the bottle|A bottle of water for the table, please!
+D the coffee machine|Sorry, the coffee machine is broken.
+D the bar stool|You can wait for a table on a bar stool.
+D the stove|The green stove makes the place cozy.
+D the menu|Can we have the menu, please?
+D the schnitzel|The schnitzel is bigger than the plate.
+D the salad|The salad comes as a side.
+D the soup|I'll have the soup to start.
+D the glass|This glass is for the wine.
+D the candle|The waiter is lighting the candle.
+D the coat rack|There are three coats on the coat rack.
+D the napkin|Put the napkin on your lap.
+D the tablecloth|Oh no, red wine on the white tablecloth!
+A What do you recommend today? I'd like to read first.
+A I'm warm. Where can I put my coat?
+A Something warm before the main course, please!
+A I have sauce on my fingers!
+A Meat, thin and golden brown — typical for Vienna!
+Z Thank you, and please come again soon!
+@ 40|Daniel|Mrs. Hoffmann
+? Hi! It's my first time doing laundry down here. Can you show me how it works?
+> Which button is it? Oh, here comes Mrs. Hoffmann from the fourth floor!|Яка кнопка? О, а ось і пані Гофман із четвертого поверху!|Какая кнопка? О, а вот и госпожа Хоффман с четвёртого этажа!
+H Hi! Stop, don't put the red T-shirt in with the white towels!
++ Oh, thanks! Or everything will turn pink.
+- Oh, thanks! Or everything will be clean.|or — інакше буде погано|or — иначе будет плохо
+- Oh, thanks! Or everything turn pink.|will turn|will turn
+H Exactly! What temperature do you use for the sweater?
++ Only cold water. It's wool.|Лише холодна вода. Він вовняний.|Только холодная вода. Он шерстяной.
+- Only very hot water. It's wool.|Вовна сяде в гарячій воді|Шерсть сядет в горячей воде
+- Only cold water. It's from wool.|матеріал → it's wool|материал → it's wool
+H Very good. And who spilled all this detergent?
++ Sorry, that was me. I'll wipe it up right away.
+- Sorry, that was me. I'll wipe it up yesterday.|right away — зараз|right away — сейчас
+- Sorry, that was I'm. I'll wipe it up right away.|Це я → that was me|Это я → that was me
+D the washing machine|The washing machine needs forty more minutes.
+D the dryer|My sweater got smaller in the dryer!
+D the laundry basket|The laundry basket is full again.
+D the faucet|The faucet drips all night.
+D the iron|Careful, the iron is still hot!
+D the ironing board|You can fold the ironing board.
+D the drying rack|The wet things are on the drying rack.
+D the towel|Take a clean towel!
+D the broom|I sweep the stairs with the broom.
+D the bucket|Fill the bucket with warm water, please!
+D the vacuum cleaner|The vacuum cleaner is louder than the kids.
+D the cleaner|This cleaner is only for the bathroom.
+D the rubber gloves|I wear rubber gloves when I clean.
+A The carpet is full of cat hair!
+A I have a job interview tomorrow and my shirt is all wrinkled!
+A These socks smell! Where do they go?
+A It's raining outside. Where do we dry the dress? Not in the machine!
+A I want to mop the floor. What do I get water in?
+Z See, you can do it! Thursday is my laundry day, by the way.
+@ 41|Vera|Mr. Pohl
+? Hi! Are you taking out the trash too? I don't know how it works here yet.
+> Four bins in four colors! Mr. Pohl, can you help us?
+H Of course! Where does the pizza box go?
++ If it's clean, in the blue bin. If it's greasy, in the trash.
+- If it's clean, on the blue bin. If it's greasy, in the trash.|У бак → in the bin|В бак → in the bin
+- Always in the brown bin, that's compost.|compost — залишки їжі, не картон|compost — остатки еды, не картон
+H Right! And what do you do with the empty bottles?
++ I get money back for most of them at the store.
+- I get money back for much of them at the store.|bottles рахують → most of them|bottles считают → most of them
+- I pay for most of them again at the store.|Порожні → money back|Пустые → money back
+H And when can you throw away glass?
++ Only on weekdays until eight, or it's too loud.
+- Only on Sundays after midnight, or it's too loud.|Уночі й у неділю — тиша|Ночью и в воскресенье — тишина
+- Only on weekdays since eight, or it's too loud.|until eight — до восьмої|until eight — до восьми
+D the paper bin|Fold the box before it goes in the paper bin.
+D the compost bin|Tea bags and coffee grounds go in the compost bin.
+D the recycling bin|Yogurt cups go in the recycling bin.
+D the trash bin|Diapers go in the trash bin.
+D the bag|They pick up the yellow bag every two weeks.
+D the box|Who left this box here?
+D the newspaper|We collect old newspapers for the school.
+D the glass bin|There's trash in front of the glass bin again.
+D the bottle|The green bottles go in here.
+D the clothing bin|Clean sweaters go in the clothing bin.
+D the sofa|They're picking up the sofa on Monday.
+D the bench|The janitor takes a break on the bench.
+A Where do the banana peels go?
+A These are the ads from the mailbox.
+A The jam jar is empty.
+A This jacket doesn't fit me anymore, but it's still good.
+A And this plastic packaging?
+Z Now you're a pro! Have a nice day, neighbor!
+@ 42|Oscar|Mrs. Schulz
+? Hi! I'm the new neighbor from upstairs. Will you come in for a minute?
+> I wanted to introduce myself to everyone. There's Mrs. Schulz from the first floor.
+H Ah, you're new here! What floor do you live on?
++ On the fifth floor, right under the roof.
+- In the fifth floor, right under the roof.|На поверсі → on the floor|На этаже → on the floor
+- In the basement, right under the roof.|basement — унизу|basement — внизу
+H So that was you with the loud music yesterday?
++ I'm so sorry! From now on we'll be quiet after ten.
+- I'm so sore! From now on we'll be quiet after ten.|sorry — прикро, sore — болить|sorry — жаль, sore — болит
+- I'm so sorry! From now on we'll be quiet before ten.|Тиша — після 22:00: after ten|Тишина — после 22:00: after ten
+H That's all right. Could you take a package for me while I'm away?
++ Of course, just ring my bell.
+- Of course, just wring my bell.|ring — дзвонити, wring — викручувати|ring — звонить, wring — выжимать
+- Of course, just ring to my bell.|ring my bell — без to|ring my bell — без to
+D the mailbox|My name isn't on the mailbox yet.
+D the doorbell|The doorbell hasn't worked since yesterday.
+D the apartment door|Close the apartment door or the cat will run away!
+D the doormat|The key is under the doormat.
+D the bike|Bikes go in the basement, not in the hallway!
+D the stroller|The stroller belongs to the family on the second floor.
+D the front door|The front door is locked after ten.
+D the elevator|The elevator is a hundred years old and slow.
+D the shoes|Whose shoes are those in front of the door?
+D the package|The package has been waiting here since Monday.
+D the railing|Hold on to the railing!
+D the stairs|The Kaya family is cleaning the stairs this week.
+A I'm eighty and I live on the top floor. What do I take?
+A Is there any mail today?
+A I'd like to visit my neighbor. What do I press?
+A It's raining and the floor is clean! Where do we wipe our shoes?
+A The elevator is broken. How do we get upstairs?
+Z Here's to being good neighbors! And we clean on Saturdays.
+@ 43|Olena|Coach Marco
+? Hi! There's a free trial workout today. Do you like to exercise?
+> So much space! The coach is called Marco and he's always laughing.
+H Hey, welcome! How often do you work out?
++ I go swimming twice a week.
+- I go to swimming twice a week.|go swimming — без to|go swimming — без to
+- I go swimming for two hours.|How often? → twice a week|How often? → twice a week
+H Great! First we warm up. Five minutes of running, OK?
++ OK, but not so fast, my knee hurts.
+- OK, but not so fast, my knee hurt.|my knee → hurts|my knee → hurts
+- OK, but a little faster, my knee hurts.|Болить → slower|Болит → slower
+H Then take the bike instead. After that we play basketball. Are you in?
++ Sure! What team am I on?
+- Sure! What team I am on?|Питання: am I|Вопрос: am I
+- Sure! Who won yesterday?|Спитай про свою команду|Спроси про свою команду
+D the treadmill|I watch the news on the treadmill.
+D the towel|Please put a towel on the machine!
+D the water bottle|Don't forget your water bottle!
+D the exercise bike|You start to sweat fast on the exercise bike.
+D the weight|Take the light weights first.
+D the mat|We need a mat for stretching.
+D the sports field|We train on the sports field in the summer.
+D the basketball|The basketball needs more air.
+D the basket|Who can hit the basket from here?
+D the goal|Kick the ball into the goal!
+D the soccer ball|The soccer ball is still in front of the goal.
+D the racket|Can you lend me a racket for badminton?
+D the sneakers|You can only come in with clean sneakers.
+D the gym bag|I pack my gym bag the night before.
+A I'm thirsty! What do we drink from?
+A It's raining, but I still want to run three miles today.|Дощить, але я хочу сьогодні пробігти ще три милі.|Идёт дождь, но я хочу сегодня пробежать ещё три мили.
+A No street shoes, please! What do you put on?
+A Now let's train our arms. Five pounds is enough.|Тепер тренуємо руки. П’яти фунтів досить.|Теперь тренируем руки. Пяти фунтов достаточно.
+A At the end we lie down and take a deep breath.
+Z Well done! Your muscles will be sore tomorrow.
+@ 44|Lucas|Franzi
+? Hi! Somebody stole my bike! Will you come with me? I need a new one.
+> Wow, so many bikes! Franzi knows everything about them.
+H Hi! What kind of bike are you looking for?
++ A comfortable city bike with a basket.
+- A city bike comfortable with a basket.|Який? — перед словом: a comfortable bike|Какой? — перед словом: a comfortable bike
+- A comfortable city bike without wheels.|Прочитай уважно: without wheels|Прочитай внимательно: without wheels
+H This one is light and has eight gears. Do you ride at night too?
++ Yes, so we need good lights.
+- Yes, but we need good lights.|so — тому, but — але|so — поэтому, but — но
+- Yes, because we need good lights.|so — тому, because — бо|so — поэтому, because — потому что
+H And where do you keep it at night?
++ In the yard. A strong lock would be good.
+- In the yard. A strong look would be good.|lock — замок, look — погляд|lock — замок, look — взгляд
+- On the yard. A strong lock would be good.|У дворі → in the yard|Во дворе → in the yard
+H Remember: you can't ride on the sidewalk!
++ Right, we always use the bike lane.
+- Right, we always use the sidewalk.|sidewalk — для пішоходів|sidewalk — для пешеходов
+- Right, we always go with bike.|by bike / use the bike lane|by bike / use the bike lane
+D the bike|I'm faster by bike than by bus.
+D the helmet|The helmet has to fit well.
+D the basket|All my shopping fits in the basket.
+D the bike rack|Nobody can ride on the bike rack.
+D the light|You pay a fine if you ride without a light.|Їхати без світла — штраф.|Ехать без света — штраф.
+D the tire|I use different tires in winter.
+D the lock|The lock cost more than my old bike.
+D the pump|Can I borrow the pump for a minute?
+D the chain|The chain is rusty and squeaks.
+D the bell|Ring the bell or nobody will hear you!
+D the kids' bike|The kids' bike still has training wheels.
+D the traffic light|Cyclists wait at the traffic light too.
+A My head is important to me!
+A The tire is flat! What do we need now?
+A There are people walking in the bike lane.
+A Somebody stole my bike once. Never again!
+A It's getting dark and cars can't see me.
+Z Have a good ride! And always stop at red lights!
+@ 45|Nadia|Captain Wolf
+? Hi! My plane to the beach leaves in three hours. Will you take me to the airport?
+> Vacation at last! Look, there's even the pilot!
+H Hello! So, where are you going?
++ To Spain, to the beach.
+- In Spain, on the beach.|Куди? → to Spain|Куда? → to Spain
+- To the Spain, to beach.|to Spain, але to the beach|to Spain, но to the beach
+H How nice! Do you have a window seat?
++ No, I don't. I have an aisle seat.
+- No, I don't. I'm sitting by the window.|window seat = by the window|window seat = by the window
+- No, I haven't a seat. I have an aisle.|aisle seat — місце біля проходу|aisle seat — место у прохода
+H And what will you do there for two weeks?
++ Go swimming, go hiking and see the old town.
+- Go swimming, go hiking and look the old town.|оглянути → see the old town|осмотреть → see the old town
+- I went swimming for two weeks.|Відпустка ще попереду → will|Отпуск ещё впереди → will
+D the suitcase|The suitcase is six pounds too heavy!|Валіза на шість фунтів заважка!|Чемодан на шесть фунтов тяжелее нормы!
+D the travel bag|The travel bag is my carry-on.
+D the luggage cart|Can you get a luggage cart, please?
+D the counter|The counter opens two hours before the flight.
+D the departure board|The departure board says "Delayed"!
+D the plane|They're filling up the plane right now.
+D the backpack|I have everything for the beach in my backpack.
+D the hat|The sun is dangerous without a hat.
+D the passport|My passport is good for one more year.
+D the sunglasses|These sunglasses look great on you!
+D the sunscreen|Don't forget the sunscreen!
+D the travel guide|There's a good tip in the travel guide.
+D the plant|Let's meet by the big plant!
+A When does the flight to Malaga leave, and from which gate?
+A Your ID, please! You're leaving the country.|Ваш документ, будь ласка! Ви виїжджаєте з країни.|Ваш документ, пожалуйста! Вы выезжаете из страны.
+A Last year I got all red after an hour on the beach.
+A I can't carry three suitcases by myself!
+A Which church should we see? Where can I read about it?
+Z Have a good flight! See you on board.
+@ 46|Mr. Novak|Mrs. Summer
+? Good evening! My train was late. Do you know where the hotel is? Come with me!
+> What a staircase! Let's go to the front desk.
+H Welcome! What name is the reservation under?
++ Novak, a single room for three nights.
+- Novak, a singles room for three nights.|a single room|a single room
+- Novak, a double room for one person.|Одна людина → single room|Один человек → single room
+H Room 214. Would you like a wake-up call tomorrow?
++ Yes, at six thirty, please. Is breakfast included?
+- Yes, at six thirty, please. Is breakfast including?|включено → included|включено → included
+- Yes, three nights ago, please. Is breakfast included?|When? → at six thirty|When? → at six thirty
+H Yes, from seven to ten. Is everything all right with your room?
++ I'm afraid the heating doesn't work. Could you send someone?
+- I'm afraid the heating doesn't work. Could you sent someone?|could + send|could + send
+- I'm afraid the heating works well. Could you send someone?|I'm afraid → щось не так|I'm afraid → что-то не так
+D the key|Please return the key when you check out!
+D the bell|Please ring the bell at the front desk at night.
+D the front desk|There's somebody at the front desk around the clock.
+D the computer|The computer can't find your booking.
+D the lamp|The lamp in my room is flickering.
+D the brochure|All the tours are in the brochure.
+D the stairs|Take the stairs to the breakfast room.
+D the chandelier|The chandelier is from Venice.
+D the flowers|They change the flowers every morning.
+D the luggage cart|The luggage cart fits in the elevator.
+D the suitcase|We'll bring your suitcase to your room.
+D the elevator|Take the elevator to the third floor, then turn right.
+D the armchair|A guest is reading a newspaper in the armchair.
+D the magazine|The magazines are for all our guests.
+A My room is on the sixth floor and I have heavy luggage.
+A I can't get into my room! What do I need?
+A Nobody's here? How do I call the lady?
+A What is there to see in town?
+A My room isn't ready yet. Where can I wait?
+Z Enjoy your stay! If you need anything, dial nine.
+@ 47|Lilly|Aunt Karin
+? Merry Christmas! We still have a seat at our table. Will you celebrate with us?
+> Can you smell the cookies? Aunt Karin has been baking all day.
+H I'm so glad you're here! Do you celebrate on December 24th at home too?
++ Yes, we eat twelve dishes without meat.
+- Yes, we eat twelve dish without meat.|twelve → dishes|twelve → dishes
+- Yes, we eat twelve dishes with no without meat.|without meat|without meat
+H That sounds great! When do you open your presents?
++ Not until after dinner. The kids can hardly wait.
+- Not until after dinner. The kids can hard wait.|ледве → hardly|едва → hardly
+- Right before dinner last year.|Питають, як зазвичай|Спрашивают, как обычно
+H And what are you doing on New Year's Eve?
++ We're going to watch the fireworks at midnight.
+- We're going to watch the fireworks in midnight.|at midnight|at midnight
+- We watched the fireworks at midnight.|Питали про плани → going to|Спросили о планах → going to
+D the Christmas tree|We all decorate the Christmas tree together.
+D the ornament|Careful, the ornaments are made of glass!
+D the star|The golden star goes on top.
+D the present|There's a present for you under the tree.
+D the cookie|There's always room for one more cookie!
+D the mulled wine|Mulled wine warms you up after a walk.
+D the Advent wreath|All four candles on the Advent wreath are burning today.
+D the Advent calendar|There was chocolate in the Advent calendar every day.
+D the goose|The goose was in the oven for four hours.
+D the fireplace|Grandpa reads a story by the fireplace.
+D the fireworks|You can see the fireworks best from the window.
+D the champagne glass|Raise your champagne glasses to the new year!
+A The top of the tree is still empty!
+A At midnight we say "Happy New Year!" What do we need in our hands?
+A I haven't opened anything yet!
+A It's almost twelve! Look up at the sky!
+A Something sweet and homemade with your coffee!
+Z Merry Christmas and a happy new year!
+@ 48|Victor|Mr. Brandt
+? Quick! A cyclist fell off his bike over there! Will you come with me?
+> Luckily, help is already here. The paramedic wants to talk to us.
+H Did you call 911? What exactly happened?|Ви телефонували 911? Що саме сталося?|Вы звонили 911? Что именно случилось?
++ Yes. A car braked and the cyclist fell.
+- Yes. A car braked and the cyclist falled.|fall → fell|fall → fell
+- Yes. A car will brake and the cyclist will fall.|Уже сталося → braked, fell|Уже случилось → braked, fell
+H Was the man conscious?
++ Yes, he could speak, but his leg was bleeding.
+- Yes, he couldn't speak and he didn't react.|conscious — притомний|conscious — в сознании
+- Yes, he can spoke, but his leg was bleeding.|could + speak|could + speak
+H You did the right thing! What do you do if there's a fire?|Ви все зробили правильно! Що робити, якщо пожежа?|Вы всё сделали правильно! Что делать, если пожар?
++ I call 911 and say who, where and what.|Телефоную 911 і кажу: хто, де й що.|Звоню 911 и говорю: кто, где и что.
+- I call 911 and hang up right away.|Не клади слухавку: чекай запитань|Не клади трубку: жди вопросов
+- I call 911 and say who, there and that.|who, where, what|who, where, what
+D the fire truck|The fire truck was here in six minutes.
+D the ladder|The ladder reaches the eighth floor.
+D the hose|The hose is heavy when there's water in it.
+D the hydrant|Nobody can park in front of the hydrant.
+D the smoke|There's smoke coming out of the window!
+D the ambulance|The ambulance is rushing to the hospital.
+D the stretcher|Two paramedics are getting the stretcher.
+D the first-aid kit|Every office needs a first-aid kit.
+D the police car|The police car is blocking the street.
+D the bike|The bike is completely broken.
+D the warning triangle|Put the warning triangle far behind the accident.|Постав знак аварійної зупинки далеко позаду місця аварії.|Поставь знак аварийной остановки далеко позади места аварии.
+A There's a fire on the fourth floor and a woman is at the window!
+A The man only has a small cut. Where are the Band-Aids?
+A He can't walk. How do we get him to the ambulance?
+A The other cars have to slow down!
+A We need water, right now!
+Z Thank you for your help! You did everything right.
+@ 49|Leah|Jan
+? Hey, you look a little sad. Shall we drive out to the lake?
+> I always feel better here. Jan is already sitting by the fire.
+H Hi, you two! How are you really feeling today?
++ To be honest, I'm stressed and a little lonely.
+- To be honest, I'm stress and a little lonely.|Який стан? → stressed|Какое состояние? → stressed
+- To be honest, I have stressed and a little lonely.|I'm stressed|I'm stressed
+H I understand. What made you really happy lately?
++ A phone call from my sister.|Дзвінок від сестри.|Звонок от сестры.
+- A phone call of my sister.|від кого? → from|от кого? → from
+- A phone call from my sister next week.|made — уже було|made — уже было
+H That's nice! And what are you afraid of?
++ The test next week. I'm really nervous.
+- The test next week. I'm really nervously.|I'm + nervous|I'm + nervous
+- The test next week. I'm really relaxed.|afraid → nervous, а relaxed — спокійний|afraid → nervous, а relaxed — спокойный
+H Come and sit with us! Laughing together helps the most.
++ Thanks, this is really good for me.
+- Thanks, this is really sorry for me.|good for me — йде на користь|good for me — идёт на пользу
+- Thanks, this is really well for me.|is + good|is + good
+D the boat|I forget all my worries in the boat.
+D the lantern|The lantern makes me feel brave in the dark.
+D the bench|I fell in love for the first time on this bench.
+D the blanket|I feel safe under the blanket.
+D the guitar|Sad songs on the guitar make me happy.
+D the thermos|There's hot chocolate for bad moods in the thermos.
+D the heart|My heart is pounding with joy!
+D the fire|We tell each other everything by the fire.
+D the cloud|The dark cloud matches my mood.
+D the mountain|I was proud of myself on the mountain.
+D the lake|The lake is very calm, and so am I.
+A Leah is cold and tired. What would be good for her?
+A I'm so bored! Shall we play some music?
+A I'm curious: what's on the other side of the lake?
+A Somebody showed their love here.
+A A warm drink puts you in a good mood!
+Z It's nice to see you laugh again! Come back soon!
+@ 50|Vera|Mr. Fox
+? Hi! The gallery is showing old photos of our town. Shall we take a look?
+> Oh, this is just how I imagined it! Mr. Fox has been taking pictures for forty years.
+H Welcome! May I take a picture of you two?
++ Sure! Where should we stand?
+- Sure! Where should we to stand?|should + stand (без to)|should + stand (без to)
+- No thanks, I already have a camera.|Він хоче зробити фото вас|Он хочет сделать фото вас
+H In front of the white wall, please. And smile! What do you like to remember?
++ Summer vacations at my grandparents' house.
+- Summer vacations at my grandparents house.|чий? → grandparents'|чей? → grandparents'
+- I remember to buy some milk.|Питали про спогади|Спросили о воспоминаниях
+H How lovely! Do you still have pictures of that?
++ Yes, they're in an old album.
+- Yes, they're in a old album.|Перед голосним → an|Перед гласной → an
+- Yes, I deleted all of them.|deleted — видалено, їх немає|deleted — удалено, их нет
+D the photo|I don't recognize you in this photo!
+D the frame|The frame costs more than the picture.
+D the album|Our whole childhood is in this album.
+D the old camera|The old camera was my great-grandfather's.
+D the camera|Look at the camera and say "cheese"!
+D the tripod|The picture won't be blurry with a tripod.
+D the spotlight|The spotlight is too bright for my eyes!
+D the stool|Sit on the stool and turn your head to the left.
+D the computer|You can edit the photo on the computer.
+D the printer|The printer makes big pictures.|Принтер друкує великі фото.|Принтер печатает большие фото.
+D the box|There are letters and vacation pictures in the box.
+A Don't hold the camera in your hand, it's too dark.
+A I want to hang the picture on the wall.
+A Grandma, show us pictures from the old days!
+A The picture is too dark. We need more light!
+A I only have the picture on my phone, but I want it on paper.
+Z Your picture is ready. Now you'll never forget this day!

@@ -7,5 +7,5 @@ export const hat=(tl,t)=>!!(L[tl]&&L[tl].has('ex/'+voH(key(t))));
 let au=null,ende=null;export const laeuft=()=>!!(au&&!au.paused&&!au.ended);export const still=()=>{if(au){au.pause();au=null}if(ende){const e=ende;ende=null;e()}};
 export function entsperr(){try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');a.play().catch(()=>{})}catch(e){}}
 // → {audio, fertig}: audio — для губ, fertig — конец
-export function sprich(tl,t){still();if(!hat(tl,t))return{audio:null,fertig:new Promise(r=>{const d=700+t.length*62,i=setTimeout(()=>{ende=null;r()},window.STADT_SCHNELL?60:d);ende=()=>{clearTimeout(i);r()}}),dauer:(700+t.length*62)/1000};
+export function sprich(tl,t){still();if(tl==='en'&&!hat(tl,t)){const b=t.replace(/^(an?|the) /i,'');if(hat(tl,b))t=b}if(!hat(tl,t))return{audio:null,fertig:new Promise(r=>{const d=700+t.length*62,i=setTimeout(()=>{ende=null;r()},window.STADT_SCHNELL?60:d);ende=()=>{clearTimeout(i);r()}}),dauer:(700+t.length*62)/1000};
   const p=A+tl+'/ex/'+voH(key(t))+'.mp3',a=au=new Audio(H+p+v);a.preload='auto';return{audio:a,fertig:new Promise(r=>{ende=r;let z=0;a.onended=()=>{ende=null;r()};a.onerror=()=>{if(!z++&&B){a.src=B+p;a.play().catch(r)}else r()};a.play().catch(e=>{if(e.name!=='AbortError')r()})})}}
