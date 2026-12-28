@@ -11,7 +11,12 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U8_B1_2026-12-28.html",
-"sec": "goethe"
+"sec": "goethe",
+"talk": {
+"t": "Eine Feier für Marta",
+"a": 0,
+"v": 1
+}
 },
 {
 "slug": "msa8_MSA_2026-12-28",
