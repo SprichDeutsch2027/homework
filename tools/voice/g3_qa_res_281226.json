@@ -1,0 +1,5378 @@
+{
+ "de_qa08f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -2.998,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.727,
+    "pk": -5.58,
+    "len_s": 1.92,
+    "f": "de_qa08f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -2.875,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.44,
+    "pk": -1.32,
+    "len_s": 2.16,
+    "f": "de_qa08f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -3.406,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.565,
+    "pk": -2.31,
+    "len_s": 3.36,
+    "f": "de_qa08f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -0.929,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.357,
+    "pk": 1.67,
+    "len_s": 2.06,
+    "f": "de_qa08f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -3.329,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.565,
+    "pk": 0.89,
+    "len_s": 1.85,
+    "f": "de_qa08f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -2.712,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.652,
+    "pk": 0.0,
+    "len_s": 2.38,
+    "f": "de_qa08f__2.wav"
+   }
+  ]
+ },
+ "de_qa08m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -1.809,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.478,
+    "pk": 0.87,
+    "len_s": 2.08,
+    "f": "de_qa08m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -1.286,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.5,
+    "pk": 0.83,
+    "len_s": 2.16,
+    "f": "de_qa08m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -0.377,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.5,
+    "pk": 3.25,
+    "len_s": 2.32,
+    "f": "de_qa08m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -1.47,
+    "top": false,
+    "first_top": false,
+    "dur": 0.48,
+    "dur_rel": 1.846,
+    "pk": 2.84,
+    "len_s": 2.77,
+    "f": "de_qa08m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -0.666,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.6,
+    "pk": 0.42,
+    "len_s": 2.23,
+    "f": "de_qa08m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich trinke lieber Kaffee.",
+    "foc_found": true,
+    "z": -0.677,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.5,
+    "pk": 2.9,
+    "len_s": 1.72,
+    "f": "de_qa08m__2.wav"
+   }
+  ]
+ },
+ "de_qa09f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -2.245,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.3,
+    "pk": -0.15,
+    "len_s": 2.08,
+    "f": "de_qa09f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -3.266,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.0,
+    "pk": -3.87,
+    "len_s": 1.68,
+    "f": "de_qa09f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -2.593,
+    "top": false,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 1.273,
+    "pk": -1.21,
+    "len_s": 2.08,
+    "f": "de_qa09f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -1.915,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 1.111,
+    "pk": -1.85,
+    "len_s": 1.9,
+    "f": "de_qa09f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -1.837,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.444,
+    "pk": -0.44,
+    "len_s": 1.74,
+    "f": "de_qa09f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": 0.84,
+    "top": false,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 1.273,
+    "pk": 3.62,
+    "len_s": 1.82,
+    "f": "de_qa09f__2.wav"
+   }
+  ]
+ },
+ "de_qa09m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -2.82,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.846,
+    "pk": -4.01,
+    "len_s": 1.84,
+    "f": "de_qa09m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -2.614,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.1,
+    "pk": -0.58,
+    "len_s": 1.84,
+    "f": "de_qa09m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -3.118,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 1.0,
+    "pk": -1.14,
+    "len_s": 1.84,
+    "f": "de_qa09m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -3.027,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.222,
+    "pk": -5.53,
+    "len_s": 1.74,
+    "f": "de_qa09m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -2.721,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.846,
+    "pk": -2.61,
+    "len_s": 2.02,
+    "f": "de_qa09m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Schlüssel liegt auf dem Tisch.",
+    "foc_found": true,
+    "z": -3.382,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 1.0,
+    "pk": -1.32,
+    "len_s": 1.82,
+    "f": "de_qa09m__2.wav"
+   }
+  ]
+ },
+ "de_qa10f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -1.275,
+    "top": false,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 2.471,
+    "pk": 1.18,
+    "len_s": 2.08,
+    "f": "de_qa10f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -3.133,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 2.333,
+    "pk": -0.1,
+    "len_s": 2.08,
+    "f": "de_qa10f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -4.491,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 2.25,
+    "pk": -0.69,
+    "len_s": 2.72,
+    "f": "de_qa10f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -1.983,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.619,
+    "pk": 3.75,
+    "len_s": 1.58,
+    "f": "de_qa10f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -3.508,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 2.0,
+    "pk": -0.32,
+    "len_s": 1.86,
+    "f": "de_qa10f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -3.462,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 2.353,
+    "pk": -0.79,
+    "len_s": 1.92,
+    "f": "de_qa10f__2.wav"
+   }
+  ]
+ },
+ "de_qa10m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -1.078,
+    "top": false,
+    "first_top": false,
+    "dur": 0.4,
+    "dur_rel": 2.353,
+    "pk": 1.77,
+    "len_s": 1.76,
+    "f": "de_qa10m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -2.537,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 2.353,
+    "pk": -0.16,
+    "len_s": 2.4,
+    "f": "de_qa10m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": 0.523,
+    "top": false,
+    "first_top": false,
+    "dur": 0.44,
+    "dur_rel": 2.75,
+    "pk": 8.47,
+    "len_s": 2.16,
+    "f": "de_qa10m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -0.382,
+    "top": false,
+    "first_top": false,
+    "dur": 0.38,
+    "dur_rel": 2.375,
+    "pk": 10.97,
+    "len_s": 1.83,
+    "f": "de_qa10m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": 1.13,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 2.105,
+    "pk": 4.93,
+    "len_s": 2.08,
+    "f": "de_qa10m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, er kommt am Mittwoch.",
+    "foc_found": true,
+    "z": -2.532,
+    "top": false,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 2.8,
+    "pk": -0.2,
+    "len_s": 1.69,
+    "f": "de_qa10m__2.wav"
+   }
+  ]
+ },
+ "de_qa11f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -3.028,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.512,
+    "pk": 1.02,
+    "len_s": 2.16,
+    "f": "de_qa11f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -1.423,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.69,
+    "pk": -0.97,
+    "len_s": 1.76,
+    "f": "de_qa11f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -1.061,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.783,
+    "pk": -1.14,
+    "len_s": 1.6,
+    "f": "de_qa11f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -0.696,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.606,
+    "pk": 1.42,
+    "len_s": 2.12,
+    "f": "de_qa11f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": 0.213,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 0.75,
+    "pk": 0.98,
+    "len_s": 1.96,
+    "f": "de_qa11f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -1.153,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.606,
+    "pk": 0.58,
+    "len_s": 2.27,
+    "f": "de_qa11f__2.wav"
+   }
+  ]
+ },
+ "de_qa11m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": 0.106,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.625,
+    "pk": 2.31,
+    "len_s": 1.68,
+    "f": "de_qa11m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -0.496,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.625,
+    "pk": 0.63,
+    "len_s": 1.84,
+    "f": "de_qa11m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -0.264,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.643,
+    "pk": 2.48,
+    "len_s": 1.84,
+    "f": "de_qa11m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -1.167,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.552,
+    "pk": 0.44,
+    "len_s": 1.7,
+    "f": "de_qa11m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": -1.024,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.514,
+    "pk": 0.9,
+    "len_s": 2.37,
+    "f": "de_qa11m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Die Fahrt dauert zwei Stunden.",
+    "foc_found": true,
+    "z": 0.113,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.562,
+    "pk": 3.51,
+    "len_s": 1.76,
+    "f": "de_qa11m__2.wav"
+   }
+  ]
+ },
+ "de_qa12f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -2.022,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.7,
+    "pk": -0.15,
+    "len_s": 2.0,
+    "f": "de_qa12f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -3.577,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.455,
+    "pk": -2.94,
+    "len_s": 2.64,
+    "f": "de_qa12f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -0.33,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.6,
+    "pk": 2.72,
+    "len_s": 2.24,
+    "f": "de_qa12f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -3.019,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.167,
+    "pk": -0.25,
+    "len_s": 2.19,
+    "f": "de_qa12f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -2.934,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.667,
+    "pk": 0.44,
+    "len_s": 3.24,
+    "f": "de_qa12f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": 0.067,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": 4.37,
+    "len_s": 2.63,
+    "f": "de_qa12f__2.wav"
+   }
+  ]
+ },
+ "de_qa12m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": 1.128,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.667,
+    "pk": 4.45,
+    "len_s": 2.72,
+    "f": "de_qa12m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -1.218,
+    "top": false,
+    "first_top": false,
+    "dur": 0.34,
+    "dur_rel": 1.308,
+    "pk": 3.68,
+    "len_s": 2.56,
+    "f": "de_qa12m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -1.627,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": -0.35,
+    "len_s": 2.08,
+    "f": "de_qa12m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -0.922,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": 1.88,
+    "len_s": 2.5,
+    "f": "de_qa12m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -2.646,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": -0.7,
+    "len_s": 1.82,
+    "f": "de_qa12m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, das Zimmer ist ziemlich klein.",
+    "foc_found": true,
+    "z": -2.288,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.357,
+    "pk": 0.89,
+    "len_s": 2.92,
+    "f": "de_qa12m__2.wav"
+   }
+  ]
+ },
+ "de_qa13f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -1.921,
+    "top": false,
+    "first_top": false,
+    "dur": 0.4,
+    "dur_rel": 1.818,
+    "pk": 1.3,
+    "len_s": 2.32,
+    "f": "de_qa13f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -2.241,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": -1.48,
+    "len_s": 1.92,
+    "f": "de_qa13f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -1.384,
+    "top": false,
+    "first_top": false,
+    "dur": 0.38,
+    "dur_rel": 1.727,
+    "pk": 1.78,
+    "len_s": 2.0,
+    "f": "de_qa13f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -1.343,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.565,
+    "pk": 0.2,
+    "len_s": 2.21,
+    "f": "de_qa13f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": 0.184,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.5,
+    "pk": 2.2,
+    "len_s": 2.17,
+    "f": "de_qa13f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -0.022,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 2.0,
+    "pk": 3.3,
+    "len_s": 2.04,
+    "f": "de_qa13f__2.wav"
+   }
+  ]
+ },
+ "de_qa00f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 5.446,
+    "top": true,
+    "first_top": true,
+    "dur": 0.66,
+    "dur_rel": 3.3,
+    "pk": 8.42,
+    "len_s": 2.08,
+    "f": "de_qa00f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 3.466,
+    "top": true,
+    "first_top": true,
+    "dur": 0.56,
+    "dur_rel": 3.111,
+    "pk": 2.81,
+    "len_s": 2.16,
+    "f": "de_qa00f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 3.923,
+    "top": true,
+    "first_top": true,
+    "dur": 0.52,
+    "dur_rel": 2.0,
+    "pk": 7.41,
+    "len_s": 2.08,
+    "f": "de_qa00f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 4.522,
+    "top": true,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.818,
+    "pk": 5.77,
+    "len_s": 1.94,
+    "f": "de_qa00f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 3.625,
+    "top": true,
+    "first_top": true,
+    "dur": 0.66,
+    "dur_rel": 2.75,
+    "pk": 6.54,
+    "len_s": 2.08,
+    "f": "de_qa00f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 3.526,
+    "top": true,
+    "first_top": true,
+    "dur": 0.44,
+    "dur_rel": 2.0,
+    "pk": 6.77,
+    "len_s": 2.4,
+    "f": "de_qa00f__2.wav"
+   }
+  ]
+ },
+ "de_qa00m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 2.339,
+    "top": true,
+    "first_top": true,
+    "dur": 0.56,
+    "dur_rel": 2.8,
+    "pk": 1.91,
+    "len_s": 2.16,
+    "f": "de_qa00m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 4.271,
+    "top": true,
+    "first_top": true,
+    "dur": 0.48,
+    "dur_rel": 2.0,
+    "pk": 9.11,
+    "len_s": 2.24,
+    "f": "de_qa00m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 2.914,
+    "top": true,
+    "first_top": true,
+    "dur": 0.62,
+    "dur_rel": 2.583,
+    "pk": 8.94,
+    "len_s": 2.4,
+    "f": "de_qa00m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 3.408,
+    "top": true,
+    "first_top": true,
+    "dur": 0.68,
+    "dur_rel": 3.091,
+    "pk": 9.73,
+    "len_s": 2.04,
+    "f": "de_qa00m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft.",
+    "foc_found": true,
+    "z": 3.519,
+    "top": true,
+    "first_top": true,
+    "dur": 0.46,
+    "dur_rel": 2.556,
+    "pk": 10.82,
+    "len_s": 2.94,
+    "f": "de_qa00m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern das Auto gekauft,",
+    "foc_found": true,
+    "z": 3.316,
+    "top": true,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.545,
+    "pk": 5.21,
+    "len_s": 1.73,
+    "f": "de_qa00m__2.wav"
+   }
+  ]
+ },
+ "de_qa01f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": -1.898,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.545,
+    "pk": -0.22,
+    "len_s": 1.92,
+    "f": "de_qa01f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": -0.716,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.5,
+    "pk": 0.49,
+    "len_s": 2.56,
+    "f": "de_qa01f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft?",
+    "foc_found": true,
+    "z": -0.52,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": 1.12,
+    "len_s": 2.48,
+    "f": "de_qa01f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": -1.012,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.727,
+    "pk": 1.01,
+    "len_s": 2.25,
+    "f": "de_qa01f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": 0.434,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": 2.01,
+    "len_s": 2.12,
+    "f": "de_qa01f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": 1.587,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 1.909,
+    "pk": 3.81,
+    "len_s": 1.83,
+    "f": "de_qa01f__2.wav"
+   }
+  ]
+ },
+ "de_qa01m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": 0.068,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": 2.51,
+    "len_s": 2.24,
+    "f": "de_qa01m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": -1.614,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.727,
+    "pk": 0.0,
+    "len_s": 2.16,
+    "f": "de_qa01m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": 0.087,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.9,
+    "pk": 3.71,
+    "len_s": 1.92,
+    "f": "de_qa01m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": 0.196,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 2.333,
+    "pk": 1.35,
+    "len_s": 2.08,
+    "f": "de_qa01m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft.",
+    "foc_found": true,
+    "z": 0.091,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.8,
+    "pk": 2.08,
+    "len_s": 1.78,
+    "f": "de_qa01m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat das Auto gestern gekauft,",
+    "foc_found": true,
+    "z": 2.059,
+    "top": true,
+    "first_top": false,
+    "dur": 0.4,
+    "dur_rel": 1.818,
+    "pk": 4.98,
+    "len_s": 2.52,
+    "f": "de_qa01m__2.wav"
+   }
+  ]
+ },
+ "de_qa02f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": 1.264,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.786,
+    "pk": 2.22,
+    "len_s": 1.84,
+    "f": "de_qa02f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": -1.745,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.687,
+    "pk": 0.75,
+    "len_s": 2.0,
+    "f": "de_qa02f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": -1.176,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.647,
+    "pk": -1.14,
+    "len_s": 2.0,
+    "f": "de_qa02f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": -2.158,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 0.706,
+    "pk": -1.64,
+    "len_s": 2.33,
+    "f": "de_qa02f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": 0.899,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.846,
+    "pk": 3.34,
+    "len_s": 1.73,
+    "f": "de_qa02f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": 0.21,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 0.667,
+    "pk": 4.24,
+    "len_s": 2.85,
+    "f": "de_qa02f__2.wav"
+   }
+  ]
+ },
+ "de_qa02m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": -1.92,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.687,
+    "pk": -0.03,
+    "len_s": 2.08,
+    "f": "de_qa02m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": -2.749,
+    "top": false,
+    "first_top": true,
+    "dur": 0.18,
+    "dur_rel": 0.6,
+    "pk": -1.47,
+    "len_s": 2.08,
+    "f": "de_qa02m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": -1.743,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.688,
+    "pk": 0.54,
+    "len_s": 1.92,
+    "f": "de_qa02m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": 0.719,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.647,
+    "pk": 4.37,
+    "len_s": 1.99,
+    "f": "de_qa02m__0.wav"
+   },
+   {
+    "ok": false,
+    "said": "Anne hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": 0.514,
+    "top": false,
+    "first_top": true,
+    "dur": 0.2,
+    "dur_rel": 0.625,
+    "pk": 4.67,
+    "len_s": 2.19,
+    "f": "de_qa02m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna hat gestern ein Auto gekauft.",
+    "foc_found": true,
+    "z": -0.521,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.733,
+    "pk": 5.57,
+    "len_s": 2.38,
+    "f": "de_qa02m__2.wav"
+   }
+  ]
+ },
+ "de_qa03f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -1.569,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 3.333,
+    "pk": 1.22,
+    "len_s": 1.68,
+    "f": "de_qa03f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -1.898,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 3.0,
+    "pk": -0.15,
+    "len_s": 2.64,
+    "f": "de_qa03f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -0.859,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 3.077,
+    "pk": 2.09,
+    "len_s": 1.76,
+    "f": "de_qa03f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -0.551,
+    "top": false,
+    "first_top": true,
+    "dur": 0.44,
+    "dur_rel": 3.667,
+    "pk": 0.8,
+    "len_s": 1.66,
+    "f": "de_qa03f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -2.661,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 2.105,
+    "pk": -0.35,
+    "len_s": 2.83,
+    "f": "de_qa03f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -0.334,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 3.5,
+    "pk": 2.73,
+    "len_s": 1.66,
+    "f": "de_qa03f__2.wav"
+   }
+  ]
+ },
+ "de_qa03m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": 0.006,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 3.636,
+    "pk": 2.97,
+    "len_s": 1.68,
+    "f": "de_qa03m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": 1.896,
+    "top": true,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 3.5,
+    "pk": 7.58,
+    "len_s": 2.24,
+    "f": "de_qa03m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": 1.03,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 3.333,
+    "pk": 6.12,
+    "len_s": 1.84,
+    "f": "de_qa03m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -0.296,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 3.5,
+    "pk": 1.69,
+    "len_s": 2.37,
+    "f": "de_qa03m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -3.355,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 3.636,
+    "pk": -1.3,
+    "len_s": 1.43,
+    "f": "de_qa03m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, sie hat es gekauft.",
+    "foc_found": true,
+    "z": -2.409,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 3.0,
+    "pk": 0.32,
+    "len_s": 1.29,
+    "f": "de_qa03m__2.wav"
+   }
+  ]
+ },
+ "de_qa04f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": -2.261,
+    "top": false,
+    "first_top": true,
+    "dur": 0.44,
+    "dur_rel": 3.667,
+    "pk": -1.31,
+    "len_s": 2.48,
+    "f": "de_qa04f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": -1.874,
+    "top": false,
+    "first_top": true,
+    "dur": 0.44,
+    "dur_rel": 3.143,
+    "pk": -0.88,
+    "len_s": 2.64,
+    "f": "de_qa04f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": -0.574,
+    "top": false,
+    "first_top": false,
+    "dur": 0.32,
+    "dur_rel": 2.667,
+    "pk": 0.57,
+    "len_s": 1.68,
+    "f": "de_qa04f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": -2.551,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 3.167,
+    "pk": -0.9,
+    "len_s": 1.72,
+    "f": "de_qa04f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": -1.156,
+    "top": false,
+    "first_top": true,
+    "dur": 0.48,
+    "dur_rel": 4.0,
+    "pk": -1.29,
+    "len_s": 2.58,
+    "f": "de_qa04f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": -2.101,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 2.714,
+    "pk": -1.05,
+    "len_s": 1.64,
+    "f": "de_qa04f__2.wav"
+   }
+  ]
+ },
+ "de_qa04m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": -2.078,
+    "top": false,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 3.5,
+    "pk": 1.73,
+    "len_s": 2.72,
+    "f": "de_qa04m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": 1.131,
+    "top": false,
+    "first_top": false,
+    "dur": 0.5,
+    "dur_rel": 4.167,
+    "pk": 2.3,
+    "len_s": 2.32,
+    "f": "de_qa04m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": 0.187,
+    "top": false,
+    "first_top": true,
+    "dur": 0.48,
+    "dur_rel": 4.0,
+    "pk": 3.61,
+    "len_s": 2.4,
+    "f": "de_qa04m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": 2.284,
+    "top": false,
+    "first_top": true,
+    "dur": 0.5,
+    "dur_rel": 4.167,
+    "pk": 4.86,
+    "len_s": 2.06,
+    "f": "de_qa04m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": 0.183,
+    "top": false,
+    "first_top": true,
+    "dur": 0.44,
+    "dur_rel": 3.667,
+    "pk": 1.74,
+    "len_s": 2.35,
+    "f": "de_qa04m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich fahre mit dem Fahrrad.",
+    "foc_found": true,
+    "z": 0.661,
+    "top": false,
+    "first_top": true,
+    "dur": 0.44,
+    "dur_rel": 2.75,
+    "pk": 2.2,
+    "len_s": 1.94,
+    "f": "de_qa04m__2.wav"
+   }
+  ]
+ },
+ "de_qa05f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": 1.2,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.789,
+    "pk": 4.37,
+    "len_s": 2.56,
+    "f": "de_qa05f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": -1.268,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.455,
+    "pk": 0.31,
+    "len_s": 1.76,
+    "f": "de_qa05f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": 0.202,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.667,
+    "pk": 1.38,
+    "len_s": 2.88,
+    "f": "de_qa05f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": 1.081,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 2.0,
+    "pk": 3.32,
+    "len_s": 1.82,
+    "f": "de_qa05f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": -3.645,
+    "top": false,
+    "first_top": true,
+    "dur": 0.26,
+    "dur_rel": 1.3,
+    "pk": -1.42,
+    "len_s": 1.95,
+    "f": "de_qa05f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": 0.589,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.75,
+    "pk": 1.28,
+    "len_s": 1.9,
+    "f": "de_qa05f__2.wav"
+   }
+  ]
+ },
+ "de_qa05m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": -1.578,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 2.0,
+    "pk": -2.29,
+    "len_s": 2.24,
+    "f": "de_qa05m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": -2.573,
+    "top": false,
+    "first_top": false,
+    "dur": 0.34,
+    "dur_rel": 1.789,
+    "pk": 0.04,
+    "len_s": 2.08,
+    "f": "de_qa05m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": -2.005,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.882,
+    "pk": -2.66,
+    "len_s": 1.92,
+    "f": "de_qa05m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": 1.64,
+    "top": true,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 2.0,
+    "pk": 8.46,
+    "len_s": 1.68,
+    "f": "de_qa05m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": -0.556,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.765,
+    "pk": 0.92,
+    "len_s": 1.95,
+    "f": "de_qa05m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich wohne in Hamburg.",
+    "foc_found": true,
+    "z": 0.634,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.882,
+    "pk": 5.65,
+    "len_s": 2.0,
+    "f": "de_qa05m__2.wav"
+   }
+  ]
+ },
+ "de_qa06f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -0.637,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.733,
+    "pk": 0.29,
+    "len_s": 2.16,
+    "f": "de_qa06f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": 0.069,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.917,
+    "pk": 0.38,
+    "len_s": 1.68,
+    "f": "de_qa06f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": 0.84,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.75,
+    "pk": 1.32,
+    "len_s": 1.52,
+    "f": "de_qa06f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -0.444,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 0.684,
+    "pk": 0.44,
+    "len_s": 2.13,
+    "f": "de_qa06f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -0.057,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.714,
+    "pk": 0.72,
+    "len_s": 1.67,
+    "f": "de_qa06f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": 0.12,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.625,
+    "pk": 1.88,
+    "len_s": 1.83,
+    "f": "de_qa06f__2.wav"
+   }
+  ]
+ },
+ "de_qa06m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -0.201,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.714,
+    "pk": 0.75,
+    "len_s": 2.32,
+    "f": "de_qa06m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -0.5,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.643,
+    "pk": 0.74,
+    "len_s": 1.84,
+    "f": "de_qa06m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -0.344,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.688,
+    "pk": 0.54,
+    "len_s": 2.08,
+    "f": "de_qa06m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -0.563,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.714,
+    "pk": 0.05,
+    "len_s": 2.06,
+    "f": "de_qa06m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": -1.01,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.571,
+    "pk": 0.01,
+    "len_s": 1.8,
+    "f": "de_qa06m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Der Kurs beginnt um 9 Uhr.",
+    "foc_found": true,
+    "z": 0.146,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.688,
+    "pk": 2.66,
+    "len_s": 2.02,
+    "f": "de_qa06m__2.wav"
+   }
+  ]
+ },
+ "de_qa07f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -2.322,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 0.833,
+    "pk": 0.42,
+    "len_s": 1.36,
+    "f": "de_qa07f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -3.14,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.214,
+    "pk": 0.64,
+    "len_s": 1.68,
+    "f": "de_qa07f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -3.231,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.25,
+    "pk": -0.34,
+    "len_s": 1.68,
+    "f": "de_qa07f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -1.287,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 0.923,
+    "pk": 1.31,
+    "len_s": 1.34,
+    "f": "de_qa07f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -1.965,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.154,
+    "pk": -0.42,
+    "len_s": 2.08,
+    "f": "de_qa07f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -1.373,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.0,
+    "pk": 0.24,
+    "len_s": 1.44,
+    "f": "de_qa07f__2.wav"
+   }
+  ]
+ },
+ "de_qa07m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -2.484,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.154,
+    "pk": 0.0,
+    "len_s": 1.6,
+    "f": "de_qa07m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -1.875,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.154,
+    "pk": -1.24,
+    "len_s": 1.76,
+    "f": "de_qa07m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -0.637,
+    "top": false,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 1.167,
+    "pk": 2.25,
+    "len_s": 1.28,
+    "f": "de_qa07m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -1.642,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.0,
+    "pk": -0.45,
+    "len_s": 1.58,
+    "f": "de_qa07m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -2.178,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.143,
+    "pk": 0.3,
+    "len_s": 1.73,
+    "f": "de_qa07m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Heute kocht mein Bruder.",
+    "foc_found": true,
+    "z": -1.646,
+    "top": false,
+    "first_top": false,
+    "dur": 0.32,
+    "dur_rel": 1.333,
+    "pk": 1.44,
+    "len_s": 1.57,
+    "f": "de_qa07m__2.wav"
+   }
+  ]
+ },
+ "de_qa13m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -1.083,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 2.0,
+    "pk": 1.32,
+    "len_s": 2.08,
+    "f": "de_qa13m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -2.272,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": 1.61,
+    "len_s": 2.64,
+    "f": "de_qa13m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -0.77,
+    "top": false,
+    "first_top": false,
+    "dur": 0.32,
+    "dur_rel": 1.6,
+    "pk": 2.55,
+    "len_s": 1.76,
+    "f": "de_qa13m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": 0.094,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.8,
+    "pk": 2.91,
+    "len_s": 1.98,
+    "f": "de_qa13m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -0.969,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.8,
+    "pk": 1.32,
+    "len_s": 2.06,
+    "f": "de_qa13m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich gehe mit meiner Schwester ins Kino.",
+    "foc_found": true,
+    "z": -2.082,
+    "top": false,
+    "first_top": false,
+    "dur": 0.32,
+    "dur_rel": 1.778,
+    "pk": -0.78,
+    "len_s": 1.6,
+    "f": "de_qa13m__2.wav"
+   }
+  ]
+ },
+ "de_qa14f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -0.931,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 0.857,
+    "pk": 0.31,
+    "len_s": 1.92,
+    "f": "de_qa14f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -0.202,
+    "top": false,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 1.0,
+    "pk": 1.69,
+    "len_s": 1.6,
+    "f": "de_qa14f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -1.225,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 0.897,
+    "pk": 1.64,
+    "len_s": 1.6,
+    "f": "de_qa14f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -1.347,
+    "top": false,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 0.824,
+    "pk": 0.9,
+    "len_s": 2.08,
+    "f": "de_qa14f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -1.125,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.059,
+    "pk": 1.11,
+    "len_s": 2.4,
+    "f": "de_qa14f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -0.574,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 0.649,
+    "pk": 0.44,
+    "len_s": 2.04,
+    "f": "de_qa14f__2.wav"
+   }
+  ]
+ },
+ "de_qa14m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": 1.788,
+    "top": true,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 0.8,
+    "pk": 4.55,
+    "len_s": 2.0,
+    "f": "de_qa14m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -0.636,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 0.737,
+    "pk": 5.11,
+    "len_s": 1.92,
+    "f": "de_qa14m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -1.239,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.185,
+    "pk": 2.15,
+    "len_s": 1.76,
+    "f": "de_qa14m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -1.188,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 0.923,
+    "pk": 1.18,
+    "len_s": 1.86,
+    "f": "de_qa14m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -1.576,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.143,
+    "pk": 1.06,
+    "len_s": 1.65,
+    "f": "de_qa14m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Ich habe heute schlecht geschlafen.",
+    "foc_found": true,
+    "z": -0.234,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 0.909,
+    "pk": 1.09,
+    "len_s": 2.0,
+    "f": "de_qa14m__2.wav"
+   }
+  ]
+ },
+ "de_qa15f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": -0.645,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 2.5,
+    "pk": 0.01,
+    "len_s": 2.08,
+    "f": "de_qa15f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": -1.111,
+    "top": false,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 2.333,
+    "pk": 0.51,
+    "len_s": 2.72,
+    "f": "de_qa15f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": -1.134,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 3.0,
+    "pk": -0.74,
+    "len_s": 1.92,
+    "f": "de_qa15f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": 1.572,
+    "top": true,
+    "first_top": false,
+    "dur": 0.44,
+    "dur_rel": 3.667,
+    "pk": 3.0,
+    "len_s": 1.95,
+    "f": "de_qa15f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": -2.064,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 3.167,
+    "pk": -2.26,
+    "len_s": 2.13,
+    "f": "de_qa15f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": -0.296,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 3.0,
+    "pk": -0.04,
+    "len_s": 1.65,
+    "f": "de_qa15f__2.wav"
+   }
+  ]
+ },
+ "de_qa15m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": 1.907,
+    "top": true,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 3.0,
+    "pk": 3.51,
+    "len_s": 2.16,
+    "f": "de_qa15m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": -0.732,
+    "top": false,
+    "first_top": false,
+    "dur": 0.44,
+    "dur_rel": 3.143,
+    "pk": 3.99,
+    "len_s": 2.32,
+    "f": "de_qa15m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": -0.191,
+    "top": false,
+    "first_top": false,
+    "dur": 0.4,
+    "dur_rel": 2.857,
+    "pk": 3.4,
+    "len_s": 1.76,
+    "f": "de_qa15m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": 0.807,
+    "top": false,
+    "first_top": false,
+    "dur": 0.44,
+    "dur_rel": 2.75,
+    "pk": 5.7,
+    "len_s": 2.29,
+    "f": "de_qa15m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": 2.884,
+    "top": true,
+    "first_top": false,
+    "dur": 0.44,
+    "dur_rel": 3.667,
+    "pk": 2.87,
+    "len_s": 1.76,
+    "f": "de_qa15m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Nein, ich habe ihn nur gelesen.",
+    "foc_found": true,
+    "z": 0.223,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 3.167,
+    "pk": 1.58,
+    "len_s": 1.84,
+    "f": "de_qa15m__2.wav"
+   }
+  ]
+ },
+ "en_qa00f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday?",
+    "foc_found": true,
+    "z": 1.871,
+    "top": true,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.185,
+    "pk": 1.99,
+    "len_s": 1.68,
+    "f": "en_qa00f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 4.058,
+    "top": true,
+    "first_top": true,
+    "dur": 0.64,
+    "dur_rel": 2.667,
+    "pk": 7.63,
+    "len_s": 1.84,
+    "f": "en_qa00f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 3.665,
+    "top": true,
+    "first_top": true,
+    "dur": 0.5,
+    "dur_rel": 2.632,
+    "pk": 7.47,
+    "len_s": 1.68,
+    "f": "en_qa00f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 3.79,
+    "top": true,
+    "first_top": true,
+    "dur": 0.62,
+    "dur_rel": 3.263,
+    "pk": 8.95,
+    "len_s": 1.89,
+    "f": "en_qa00f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 1.013,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.579,
+    "pk": -0.08,
+    "len_s": 1.36,
+    "f": "en_qa00f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 3.286,
+    "top": true,
+    "first_top": true,
+    "dur": 0.48,
+    "dur_rel": 2.526,
+    "pk": 2.72,
+    "len_s": 1.73,
+    "f": "en_qa00f__2.wav"
+   }
+  ]
+ },
+ "en_qa00m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 0.536,
+    "top": false,
+    "first_top": false,
+    "dur": 0.8,
+    "dur_rel": 3.636,
+    "pk": 2.53,
+    "len_s": 2.0,
+    "f": "en_qa00m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 2.401,
+    "top": true,
+    "first_top": true,
+    "dur": 0.52,
+    "dur_rel": 2.364,
+    "pk": 5.61,
+    "len_s": 2.4,
+    "f": "en_qa00m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 3.002,
+    "top": true,
+    "first_top": true,
+    "dur": 0.58,
+    "dur_rel": 2.636,
+    "pk": 7.68,
+    "len_s": 1.76,
+    "f": "en_qa00m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday?",
+    "foc_found": true,
+    "z": 2.333,
+    "top": true,
+    "first_top": true,
+    "dur": 0.52,
+    "dur_rel": 1.926,
+    "pk": 6.14,
+    "len_s": 2.1,
+    "f": "en_qa00m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday?",
+    "foc_found": true,
+    "z": -0.208,
+    "top": false,
+    "first_top": false,
+    "dur": 0.82,
+    "dur_rel": 3.905,
+    "pk": -0.49,
+    "len_s": 2.25,
+    "f": "en_qa00m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday?",
+    "foc_found": true,
+    "z": 1.175,
+    "top": false,
+    "first_top": false,
+    "dur": 0.66,
+    "dur_rel": 3.3,
+    "pk": 1.82,
+    "len_s": 1.75,
+    "f": "en_qa00m__2.wav"
+   }
+  ]
+ },
+ "en_qa01f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -2.11,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.714,
+    "pk": 0.33,
+    "len_s": 1.76,
+    "f": "en_qa01f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -2.963,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.545,
+    "pk": -0.74,
+    "len_s": 1.68,
+    "f": "en_qa01f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -1.974,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.6,
+    "pk": 0.02,
+    "len_s": 1.68,
+    "f": "en_qa01f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -1.418,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 2.0,
+    "pk": 0.32,
+    "len_s": 1.54,
+    "f": "en_qa01f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 1.47,
+    "top": true,
+    "first_top": false,
+    "dur": 0.34,
+    "dur_rel": 2.0,
+    "pk": 9.3,
+    "len_s": 1.83,
+    "f": "en_qa01f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -1.749,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.684,
+    "pk": 0.5,
+    "len_s": 1.58,
+    "f": "en_qa01f__2.wav"
+   }
+  ]
+ },
+ "en_qa01m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -2.309,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.36,
+    "pk": -0.75,
+    "len_s": 1.6,
+    "f": "en_qa01m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -1.288,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.417,
+    "pk": 1.53,
+    "len_s": 1.76,
+    "f": "en_qa01m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -3.49,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.538,
+    "pk": -4.74,
+    "len_s": 1.92,
+    "f": "en_qa01m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 1.33,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 2.0,
+    "pk": 3.83,
+    "len_s": 1.68,
+    "f": "en_qa01m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": -0.016,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.364,
+    "pk": 1.8,
+    "len_s": 1.86,
+    "f": "en_qa01m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought the car yesterday.",
+    "foc_found": true,
+    "z": 0.566,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 2.0,
+    "pk": 2.08,
+    "len_s": 1.65,
+    "f": "en_qa01m__2.wav"
+   }
+  ]
+ },
+ "en_qa02f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 1.143,
+    "top": true,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.552,
+    "pk": 5.59,
+    "len_s": 1.68,
+    "f": "en_qa02f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 0.682,
+    "top": false,
+    "first_top": true,
+    "dur": 0.14,
+    "dur_rel": 0.483,
+    "pk": 1.98,
+    "len_s": 1.68,
+    "f": "en_qa02f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 0.302,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.593,
+    "pk": 2.88,
+    "len_s": 1.68,
+    "f": "en_qa02f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 0.536,
+    "top": false,
+    "first_top": true,
+    "dur": 0.14,
+    "dur_rel": 0.5,
+    "pk": 5.18,
+    "len_s": 1.45,
+    "f": "en_qa02f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 0.818,
+    "top": true,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.815,
+    "pk": 4.73,
+    "len_s": 2.19,
+    "f": "en_qa02f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": -0.522,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.516,
+    "pk": 0.61,
+    "len_s": 1.9,
+    "f": "en_qa02f__2.wav"
+   }
+  ]
+ },
+ "en_qa02m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 0.225,
+    "top": false,
+    "first_top": true,
+    "dur": 0.26,
+    "dur_rel": 0.765,
+    "pk": 0.37,
+    "len_s": 2.0,
+    "f": "en_qa02m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 1.638,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 0.889,
+    "pk": 1.9,
+    "len_s": 1.76,
+    "f": "en_qa02m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 0.824,
+    "top": false,
+    "first_top": true,
+    "dur": 0.16,
+    "dur_rel": 0.552,
+    "pk": 3.89,
+    "len_s": 1.76,
+    "f": "en_qa02m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 1.469,
+    "top": false,
+    "first_top": true,
+    "dur": 0.2,
+    "dur_rel": 0.741,
+    "pk": 3.03,
+    "len_s": 1.79,
+    "f": "en_qa02m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": 2.812,
+    "top": true,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.741,
+    "pk": 20.11,
+    "len_s": 1.82,
+    "f": "en_qa02m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "Anna bought a car yesterday.",
+    "foc_found": true,
+    "z": -0.066,
+    "top": false,
+    "first_top": true,
+    "dur": 0.16,
+    "dur_rel": 0.667,
+    "pk": 2.47,
+    "len_s": 1.57,
+    "f": "en_qa02m__2.wav"
+   }
+  ]
+ },
+ "en_qa03f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 0.494,
+    "top": false,
+    "first_top": true,
+    "dur": 0.2,
+    "dur_rel": 1.667,
+    "pk": 1.63,
+    "len_s": 1.36,
+    "f": "en_qa03f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 1.951,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 1.714,
+    "pk": 2.45,
+    "len_s": 1.68,
+    "f": "en_qa03f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 2.133,
+    "top": true,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.833,
+    "pk": 6.44,
+    "len_s": 1.36,
+    "f": "en_qa03f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 0.38,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 1.714,
+    "pk": 0.46,
+    "len_s": 1.32,
+    "f": "en_qa03f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 1.274,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 1.833,
+    "pk": 5.19,
+    "len_s": 1.29,
+    "f": "en_qa03f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 1.011,
+    "top": false,
+    "first_top": true,
+    "dur": 0.26,
+    "dur_rel": 1.857,
+    "pk": 6.73,
+    "len_s": 1.65,
+    "f": "en_qa03f__2.wav"
+   }
+  ]
+ },
+ "en_qa03m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 1.103,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 1.091,
+    "pk": 2.23,
+    "len_s": 1.92,
+    "f": "en_qa03m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 1.523,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.636,
+    "pk": 5.14,
+    "len_s": 2.0,
+    "f": "en_qa03m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 1.298,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 2.0,
+    "pk": 2.17,
+    "len_s": 1.44,
+    "f": "en_qa03m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 0.488,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 1.833,
+    "pk": 2.78,
+    "len_s": 1.16,
+    "f": "en_qa03m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": -0.592,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 0.917,
+    "pk": 2.97,
+    "len_s": 1.72,
+    "f": "en_qa03m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, she bought it.",
+    "foc_found": true,
+    "z": 0.617,
+    "top": false,
+    "first_top": true,
+    "dur": 0.2,
+    "dur_rel": 1.429,
+    "pk": 1.39,
+    "len_s": 1.04,
+    "f": "en_qa03m__2.wav"
+   }
+  ]
+ },
+ "en_qa04f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -1.841,
+    "top": false,
+    "first_top": true,
+    "dur": 0.26,
+    "dur_rel": 1.529,
+    "pk": 0.4,
+    "len_s": 1.84,
+    "f": "en_qa04f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -1.827,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 1.263,
+    "pk": 3.32,
+    "len_s": 1.36,
+    "f": "en_qa04f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": 1.468,
+    "top": true,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.263,
+    "pk": 5.71,
+    "len_s": 1.6,
+    "f": "en_qa04f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": 0.892,
+    "top": false,
+    "first_top": true,
+    "dur": 0.18,
+    "dur_rel": 1.059,
+    "pk": 3.49,
+    "len_s": 1.43,
+    "f": "en_qa04f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -3.697,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 1.2,
+    "pk": -1.74,
+    "len_s": 1.43,
+    "f": "en_qa04f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": 2.136,
+    "top": true,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.412,
+    "pk": 5.98,
+    "len_s": 1.45,
+    "f": "en_qa04f__2.wav"
+   }
+  ]
+ },
+ "en_qa04m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -0.251,
+    "top": false,
+    "first_top": true,
+    "dur": 0.26,
+    "dur_rel": 1.3,
+    "pk": 3.1,
+    "len_s": 2.24,
+    "f": "en_qa04m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -1.75,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 1.263,
+    "pk": -1.0,
+    "len_s": 2.32,
+    "f": "en_qa04m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": 0.694,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.579,
+    "pk": 3.83,
+    "len_s": 1.92,
+    "f": "en_qa04m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -4.074,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 1.158,
+    "pk": -4.39,
+    "len_s": 1.59,
+    "f": "en_qa04m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -1.98,
+    "top": false,
+    "first_top": true,
+    "dur": 0.2,
+    "dur_rel": 1.25,
+    "pk": 0.5,
+    "len_s": 1.48,
+    "f": "en_qa04m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I ride my bike.",
+    "foc_found": true,
+    "z": -0.01,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 0.889,
+    "pk": 1.46,
+    "len_s": 2.46,
+    "f": "en_qa04m__2.wav"
+   }
+  ]
+ },
+ "en_qa05f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -0.637,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 2.0,
+    "pk": 2.45,
+    "len_s": 1.52,
+    "f": "en_qa05f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -1.261,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 2.308,
+    "pk": 1.89,
+    "len_s": 1.52,
+    "f": "en_qa05f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -0.81,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 2.0,
+    "pk": 8.43,
+    "len_s": 1.92,
+    "f": "en_qa05f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -2.813,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.867,
+    "pk": 1.42,
+    "len_s": 1.5,
+    "f": "en_qa05f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -0.34,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 2.133,
+    "pk": 5.83,
+    "len_s": 1.89,
+    "f": "en_qa05f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -3.92,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 2.143,
+    "pk": -0.92,
+    "len_s": 1.68,
+    "f": "en_qa05f__2.wav"
+   }
+  ]
+ },
+ "en_qa05m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -0.53,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 2.267,
+    "pk": 2.81,
+    "len_s": 1.68,
+    "f": "en_qa05m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -2.688,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 2.286,
+    "pk": -2.19,
+    "len_s": 1.76,
+    "f": "en_qa05m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -0.739,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.429,
+    "pk": 3.75,
+    "len_s": 2.08,
+    "f": "en_qa05m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": 2.113,
+    "top": true,
+    "first_top": false,
+    "dur": 0.32,
+    "dur_rel": 2.462,
+    "pk": 3.22,
+    "len_s": 1.62,
+    "f": "en_qa05m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -0.836,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.875,
+    "pk": 1.43,
+    "len_s": 1.81,
+    "f": "en_qa05m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I live in Chicago.",
+    "foc_found": true,
+    "z": -3.76,
+    "top": false,
+    "first_top": true,
+    "dur": 0.16,
+    "dur_rel": 1.455,
+    "pk": -3.77,
+    "len_s": 1.45,
+    "f": "en_qa05m__2.wav"
+   }
+  ]
+ },
+ "en_qa06f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -1.07,
+    "top": false,
+    "first_top": false,
+    "dur": 0.14,
+    "dur_rel": 0.667,
+    "pk": 0.67,
+    "len_s": 1.36,
+    "f": "en_qa06f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -2.718,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.643,
+    "pk": -0.5,
+    "len_s": 1.44,
+    "f": "en_qa06f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -2.907,
+    "top": false,
+    "first_top": false,
+    "dur": 0.14,
+    "dur_rel": 0.483,
+    "pk": -1.33,
+    "len_s": 1.52,
+    "f": "en_qa06f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -1.546,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.88,
+    "pk": 0.47,
+    "len_s": 1.68,
+    "f": "en_qa06f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": 1.326,
+    "top": true,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.75,
+    "pk": 5.47,
+    "len_s": 1.5,
+    "f": "en_qa06f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": 1.147,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.762,
+    "pk": 3.01,
+    "len_s": 1.16,
+    "f": "en_qa06f__2.wav"
+   }
+  ]
+ },
+ "en_qa06m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": 0.881,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.64,
+    "pk": 3.95,
+    "len_s": 1.76,
+    "f": "en_qa06m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -0.696,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.615,
+    "pk": 0.57,
+    "len_s": 1.68,
+    "f": "en_qa06m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -0.635,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.815,
+    "pk": -0.45,
+    "len_s": 1.92,
+    "f": "en_qa06m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -1.318,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.741,
+    "pk": 0.05,
+    "len_s": 1.64,
+    "f": "en_qa06m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -0.103,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.696,
+    "pk": 0.78,
+    "len_s": 1.32,
+    "f": "en_qa06m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The class starts at 9.",
+    "foc_found": true,
+    "z": -1.657,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.741,
+    "pk": -3.08,
+    "len_s": 1.85,
+    "f": "en_qa06m__2.wav"
+   }
+  ]
+ },
+ "en_qa07f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 0.634,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 0.923,
+    "pk": 1.0,
+    "len_s": 2.08,
+    "f": "en_qa07f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 2.255,
+    "top": true,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.091,
+    "pk": 12.97,
+    "len_s": 1.6,
+    "f": "en_qa07f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 1.769,
+    "top": true,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.957,
+    "pk": 3.34,
+    "len_s": 1.52,
+    "f": "en_qa07f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 1.6,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.263,
+    "pk": 11.15,
+    "len_s": 1.3,
+    "f": "en_qa07f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight?",
+    "foc_found": true,
+    "z": -0.512,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.2,
+    "pk": -2.58,
+    "len_s": 1.29,
+    "f": "en_qa07f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 1.993,
+    "top": true,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 1.217,
+    "pk": 5.52,
+    "len_s": 1.79,
+    "f": "en_qa07f__2.wav"
+   }
+  ]
+ },
+ "en_qa07m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 1.982,
+    "top": true,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.182,
+    "pk": 10.64,
+    "len_s": 1.84,
+    "f": "en_qa07m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": -0.297,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 0.774,
+    "pk": -0.46,
+    "len_s": 1.84,
+    "f": "en_qa07m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight?",
+    "foc_found": true,
+    "z": -0.183,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.0,
+    "pk": -1.42,
+    "len_s": 2.0,
+    "f": "en_qa07m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 0.79,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.071,
+    "pk": 5.26,
+    "len_s": 2.38,
+    "f": "en_qa07m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 2.795,
+    "top": true,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.1,
+    "pk": 5.45,
+    "len_s": 1.57,
+    "f": "en_qa07m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "My brother is cooking tonight.",
+    "foc_found": true,
+    "z": 1.787,
+    "top": true,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.048,
+    "pk": 7.62,
+    "len_s": 1.85,
+    "f": "en_qa07m__2.wav"
+   }
+  ]
+ },
+ "en_qa08f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 0.154,
+    "top": true,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 1.615,
+    "pk": 2.86,
+    "len_s": 1.6,
+    "f": "en_qa08f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": -0.084,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.727,
+    "pk": 5.95,
+    "len_s": 1.28,
+    "f": "en_qa08f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": -0.141,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.818,
+    "pk": 3.04,
+    "len_s": 1.44,
+    "f": "en_qa08f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 1.452,
+    "top": false,
+    "first_top": true,
+    "dur": 0.38,
+    "dur_rel": 1.727,
+    "pk": 3.09,
+    "len_s": 1.75,
+    "f": "en_qa08f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 1.795,
+    "top": true,
+    "first_top": false,
+    "dur": 0.38,
+    "dur_rel": 1.727,
+    "pk": 14.53,
+    "len_s": 1.42,
+    "f": "en_qa08f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 1.52,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.818,
+    "pk": 2.77,
+    "len_s": 1.99,
+    "f": "en_qa08f__2.wav"
+   }
+  ]
+ },
+ "en_qa08m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": -1.387,
+    "top": false,
+    "first_top": true,
+    "dur": 0.4,
+    "dur_rel": 1.818,
+    "pk": 0.85,
+    "len_s": 1.44,
+    "f": "en_qa08m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 0.871,
+    "top": false,
+    "first_top": true,
+    "dur": 0.42,
+    "dur_rel": 1.75,
+    "pk": 3.33,
+    "len_s": 2.16,
+    "f": "en_qa08m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 1.649,
+    "top": true,
+    "first_top": false,
+    "dur": 0.46,
+    "dur_rel": 1.917,
+    "pk": 9.26,
+    "len_s": 1.92,
+    "f": "en_qa08m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 1.385,
+    "top": false,
+    "first_top": true,
+    "dur": 0.46,
+    "dur_rel": 1.643,
+    "pk": 6.87,
+    "len_s": 1.7,
+    "f": "en_qa08m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": -1.536,
+    "top": false,
+    "first_top": true,
+    "dur": 0.5,
+    "dur_rel": 2.083,
+    "pk": 0.52,
+    "len_s": 1.91,
+    "f": "en_qa08m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I prefer coffee.",
+    "foc_found": true,
+    "z": 2.148,
+    "top": true,
+    "first_top": false,
+    "dur": 0.48,
+    "dur_rel": 2.182,
+    "pk": 4.71,
+    "len_s": 2.15,
+    "f": "en_qa08m__2.wav"
+   }
+  ]
+ },
+ "en_qa09f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": -0.658,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 2.0,
+    "pk": -1.88,
+    "len_s": 1.76,
+    "f": "en_qa09f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": -1.626,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.714,
+    "pk": -1.22,
+    "len_s": 1.12,
+    "f": "en_qa09f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": -2.279,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.444,
+    "pk": -0.55,
+    "len_s": 1.44,
+    "f": "en_qa09f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": 0.137,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 2.167,
+    "pk": 2.14,
+    "len_s": 1.6,
+    "f": "en_qa09f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": 0.543,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.833,
+    "pk": 2.51,
+    "len_s": 1.8,
+    "f": "en_qa09f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": -1.443,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.222,
+    "pk": 0.92,
+    "len_s": 1.6,
+    "f": "en_qa09f__2.wav"
+   }
+  ]
+ },
+ "en_qa09m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": -0.754,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.222,
+    "pk": 1.26,
+    "len_s": 1.84,
+    "f": "en_qa09m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": -0.738,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.333,
+    "pk": 2.41,
+    "len_s": 1.76,
+    "f": "en_qa09m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": -0.943,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.222,
+    "pk": -0.83,
+    "len_s": 1.84,
+    "f": "en_qa09m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": 0.659,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 1.1,
+    "pk": 2.82,
+    "len_s": 1.61,
+    "f": "en_qa09m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": 0.302,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 2.0,
+    "pk": -0.08,
+    "len_s": 1.24,
+    "f": "en_qa09m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The keys are on the table.",
+    "foc_found": true,
+    "z": 1.647,
+    "top": true,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 2.6,
+    "pk": 3.62,
+    "len_s": 1.47,
+    "f": "en_qa09m__2.wav"
+   }
+  ]
+ },
+ "en_qa10f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": 0.773,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 1.8,
+    "pk": 6.82,
+    "len_s": 2.08,
+    "f": "en_qa10f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": -0.904,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.524,
+    "pk": 2.78,
+    "len_s": 1.92,
+    "f": "en_qa10f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": -2.916,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.7,
+    "pk": -2.06,
+    "len_s": 2.16,
+    "f": "en_qa10f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": -0.165,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.579,
+    "pk": 6.55,
+    "len_s": 1.8,
+    "f": "en_qa10f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": -3.801,
+    "top": false,
+    "first_top": false,
+    "dur": 0.34,
+    "dur_rel": 1.619,
+    "pk": -1.02,
+    "len_s": 2.21,
+    "f": "en_qa10f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": -3.961,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.6,
+    "pk": -3.0,
+    "len_s": 1.86,
+    "f": "en_qa10f__2.wav"
+   }
+  ]
+ },
+ "en_qa10m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": -2.056,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.75,
+    "pk": 0.25,
+    "len_s": 1.92,
+    "f": "en_qa10m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": 1.33,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.684,
+    "pk": 3.31,
+    "len_s": 1.92,
+    "f": "en_qa10m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": 0.985,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 1.36,
+    "pk": 5.93,
+    "len_s": 2.8,
+    "f": "en_qa10m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": -2.408,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.529,
+    "pk": 0.87,
+    "len_s": 1.82,
+    "f": "en_qa10m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": 0.736,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.667,
+    "pk": 3.87,
+    "len_s": 1.97,
+    "f": "en_qa10m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, he's coming on Wednesday.",
+    "foc_found": true,
+    "z": 0.183,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.667,
+    "pk": 1.85,
+    "len_s": 1.89,
+    "f": "en_qa10m__2.wav"
+   }
+  ]
+ },
+ "en_qa11f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": 0.048,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.571,
+    "pk": 3.36,
+    "len_s": 1.52,
+    "f": "en_qa11f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": -0.174,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.696,
+    "pk": 1.46,
+    "len_s": 1.36,
+    "f": "en_qa11f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": 1.864,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.88,
+    "pk": 5.42,
+    "len_s": 1.52,
+    "f": "en_qa11f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": -0.544,
+    "top": false,
+    "first_top": false,
+    "dur": 0.16,
+    "dur_rel": 0.64,
+    "pk": 0.38,
+    "len_s": 1.41,
+    "f": "en_qa11f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": -0.305,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.8,
+    "pk": 2.89,
+    "len_s": 1.49,
+    "f": "en_qa11f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": -0.882,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.645,
+    "pk": 0.35,
+    "len_s": 1.88,
+    "f": "en_qa11f__2.wav"
+   }
+  ]
+ },
+ "en_qa11m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": 0.301,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.606,
+    "pk": 1.61,
+    "len_s": 1.92,
+    "f": "en_qa11m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": 0.464,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 0.667,
+    "pk": 4.8,
+    "len_s": 2.4,
+    "f": "en_qa11m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": -0.008,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 0.867,
+    "pk": 6.05,
+    "len_s": 2.4,
+    "f": "en_qa11m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": 1.061,
+    "top": true,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.645,
+    "pk": 4.36,
+    "len_s": 1.65,
+    "f": "en_qa11m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": 0.551,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 0.667,
+    "pk": 2.34,
+    "len_s": 1.8,
+    "f": "en_qa11m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "The trip takes two hours.",
+    "foc_found": true,
+    "z": -0.093,
+    "top": false,
+    "first_top": false,
+    "dur": 0.22,
+    "dur_rel": 0.667,
+    "pk": 2.55,
+    "len_s": 2.23,
+    "f": "en_qa11m__2.wav"
+   }
+  ]
+ },
+ "en_qa12f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -2.785,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.75,
+    "pk": -1.47,
+    "len_s": 1.44,
+    "f": "en_qa12f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": 0.68,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.778,
+    "pk": 7.17,
+    "len_s": 1.84,
+    "f": "en_qa12f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": 0.963,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.667,
+    "pk": 5.77,
+    "len_s": 1.84,
+    "f": "en_qa12f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -1.555,
+    "top": false,
+    "first_top": true,
+    "dur": 0.36,
+    "dur_rel": 2.0,
+    "pk": 0.5,
+    "len_s": 2.0,
+    "f": "en_qa12f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -0.611,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.778,
+    "pk": 1.49,
+    "len_s": 2.08,
+    "f": "en_qa12f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -2.117,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 2.0,
+    "pk": 1.1,
+    "len_s": 1.91,
+    "f": "en_qa12f__2.wav"
+   }
+  ]
+ },
+ "en_qa12m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -0.681,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.667,
+    "pk": 2.28,
+    "len_s": 2.24,
+    "f": "en_qa12m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -0.386,
+    "top": false,
+    "first_top": false,
+    "dur": 0.32,
+    "dur_rel": 1.778,
+    "pk": 1.68,
+    "len_s": 1.92,
+    "f": "en_qa12m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -0.728,
+    "top": false,
+    "first_top": false,
+    "dur": 0.34,
+    "dur_rel": 1.417,
+    "pk": 1.33,
+    "len_s": 2.0,
+    "f": "en_qa12m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -1.382,
+    "top": false,
+    "first_top": true,
+    "dur": 0.34,
+    "dur_rel": 2.125,
+    "pk": 1.41,
+    "len_s": 2.21,
+    "f": "en_qa12m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": 0.957,
+    "top": true,
+    "first_top": false,
+    "dur": 0.32,
+    "dur_rel": 1.778,
+    "pk": 1.58,
+    "len_s": 2.47,
+    "f": "en_qa12m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, the room is pretty small.",
+    "foc_found": true,
+    "z": -1.884,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.6,
+    "pk": -0.01,
+    "len_s": 1.75,
+    "f": "en_qa12m__2.wav"
+   }
+  ]
+ },
+ "en_qa13f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -0.117,
+    "top": false,
+    "first_top": false,
+    "dur": 0.24,
+    "dur_rel": 1.333,
+    "pk": 7.94,
+    "len_s": 1.28,
+    "f": "en_qa13f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -0.172,
+    "top": false,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 1.4,
+    "pk": 2.54,
+    "len_s": 1.52,
+    "f": "en_qa13f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -0.162,
+    "top": false,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.667,
+    "pk": 4.66,
+    "len_s": 1.52,
+    "f": "en_qa13f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -0.902,
+    "top": false,
+    "first_top": false,
+    "dur": 0.18,
+    "dur_rel": 0.9,
+    "pk": 6.82,
+    "len_s": 1.35,
+    "f": "en_qa13f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -1.416,
+    "top": false,
+    "first_top": false,
+    "dur": 0.2,
+    "dur_rel": 1.25,
+    "pk": 7.39,
+    "len_s": 1.06,
+    "f": "en_qa13f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -0.16,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.733,
+    "pk": 7.21,
+    "len_s": 1.21,
+    "f": "en_qa13f__2.wav"
+   }
+  ]
+ },
+ "en_qa13m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": 0.0,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.529,
+    "pk": 3.1,
+    "len_s": 1.6,
+    "f": "en_qa13m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -1.486,
+    "top": false,
+    "first_top": false,
+    "dur": 0.28,
+    "dur_rel": 1.4,
+    "pk": 0.89,
+    "len_s": 1.6,
+    "f": "en_qa13m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -3.055,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.556,
+    "pk": -1.48,
+    "len_s": 1.44,
+    "f": "en_qa13m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -1.301,
+    "top": false,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.625,
+    "pk": 1.23,
+    "len_s": 1.62,
+    "f": "en_qa13m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": -1.113,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.474,
+    "pk": 4.92,
+    "len_s": 1.55,
+    "f": "en_qa13m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I'm going with my sister.",
+    "foc_found": true,
+    "z": 1.176,
+    "top": true,
+    "first_top": false,
+    "dur": 0.26,
+    "dur_rel": 1.857,
+    "pk": 5.34,
+    "len_s": 1.15,
+    "f": "en_qa13m__2.wav"
+   }
+  ]
+ },
+ "en_qa14f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.129,
+    "top": false,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 1.448,
+    "pk": 2.02,
+    "len_s": 1.6,
+    "f": "en_qa14f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 0.593,
+    "top": false,
+    "first_top": false,
+    "dur": 0.46,
+    "dur_rel": 1.586,
+    "pk": 2.14,
+    "len_s": 1.84,
+    "f": "en_qa14f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.68,
+    "top": true,
+    "first_top": false,
+    "dur": 0.42,
+    "dur_rel": 1.5,
+    "pk": 3.26,
+    "len_s": 1.76,
+    "f": "en_qa14f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.129,
+    "top": false,
+    "first_top": false,
+    "dur": 0.46,
+    "dur_rel": 1.314,
+    "pk": 2.52,
+    "len_s": 1.98,
+    "f": "en_qa14f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.143,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.5,
+    "pk": 4.0,
+    "len_s": 1.54,
+    "f": "en_qa14f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 0.944,
+    "top": false,
+    "first_top": false,
+    "dur": 0.44,
+    "dur_rel": 1.467,
+    "pk": 3.04,
+    "len_s": 2.0,
+    "f": "en_qa14f__2.wav"
+   }
+  ]
+ },
+ "en_qa14m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.277,
+    "top": false,
+    "first_top": false,
+    "dur": 0.4,
+    "dur_rel": 1.333,
+    "pk": 8.01,
+    "len_s": 1.84,
+    "f": "en_qa14m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 0.809,
+    "top": false,
+    "first_top": false,
+    "dur": 0.48,
+    "dur_rel": 1.6,
+    "pk": 3.66,
+    "len_s": 2.24,
+    "f": "en_qa14m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 2.241,
+    "top": true,
+    "first_top": false,
+    "dur": 0.46,
+    "dur_rel": 1.586,
+    "pk": 7.41,
+    "len_s": 1.76,
+    "f": "en_qa14m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.825,
+    "top": true,
+    "first_top": false,
+    "dur": 0.3,
+    "dur_rel": 1.071,
+    "pk": 8.13,
+    "len_s": 1.6,
+    "f": "en_qa14m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.297,
+    "top": true,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.161,
+    "pk": 6.66,
+    "len_s": 1.83,
+    "f": "en_qa14m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "I slept badly last night.",
+    "foc_found": true,
+    "z": 1.594,
+    "top": false,
+    "first_top": false,
+    "dur": 0.36,
+    "dur_rel": 1.2,
+    "pk": 3.91,
+    "len_s": 1.94,
+    "f": "en_qa14m__2.wav"
+   }
+  ]
+ },
+ "en_qa15f": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": 1.134,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 2.0,
+    "pk": 5.89,
+    "len_s": 1.52,
+    "f": "en_qa15f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": -0.916,
+    "top": false,
+    "first_top": true,
+    "dur": 0.24,
+    "dur_rel": 1.6,
+    "pk": 0.28,
+    "len_s": 1.44,
+    "f": "en_qa15f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": 0.476,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 1.571,
+    "pk": 2.1,
+    "len_s": 1.44,
+    "f": "en_qa15f__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": 1.553,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.647,
+    "pk": 7.19,
+    "len_s": 1.5,
+    "f": "en_qa15f__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": -1.097,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.647,
+    "pk": 0.29,
+    "len_s": 1.33,
+    "f": "en_qa15f__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": -0.86,
+    "top": false,
+    "first_top": true,
+    "dur": 0.22,
+    "dur_rel": 1.375,
+    "pk": 0.4,
+    "len_s": 1.19,
+    "f": "en_qa15f__2.wav"
+   }
+  ]
+ },
+ "en_qa15m": {
+  "alone": [
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": -0.265,
+    "top": false,
+    "first_top": true,
+    "dur": 0.3,
+    "dur_rel": 1.5,
+    "pk": 0.4,
+    "len_s": 1.92,
+    "f": "en_qa15m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": 0.951,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.556,
+    "pk": 2.61,
+    "len_s": 2.16,
+    "f": "en_qa15m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": 1.037,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 2.0,
+    "pk": 6.68,
+    "len_s": 1.6,
+    "f": "en_qa15m__2.wav"
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": 0.238,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.556,
+    "pk": 2.19,
+    "len_s": 1.9,
+    "f": "en_qa15m__0.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": -0.009,
+    "top": false,
+    "first_top": true,
+    "dur": 0.28,
+    "dur_rel": 1.647,
+    "pk": 3.07,
+    "len_s": 1.69,
+    "f": "en_qa15m__1.wav"
+   },
+   {
+    "ok": true,
+    "said": "No, I just signed it.",
+    "foc_found": true,
+    "z": 0.586,
+    "top": false,
+    "first_top": true,
+    "dur": 0.32,
+    "dur_rel": 1.882,
+    "pk": 2.96,
+    "len_s": 2.21,
+    "f": "en_qa15m__2.wav"
+   }
+  ]
+ }
+}

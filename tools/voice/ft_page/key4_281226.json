@@ -1,0 +1,74 @@
+{
+ "1": {
+  "id": "de_a1s07f",
+  "text": "Und du? Was machst du am Abend?",
+  "А": "old",
+  "Б": "new"
+ },
+ "2": {
+  "id": "de_a1s06m",
+  "text": "Am Abend koche ich gern.",
+  "А": "old",
+  "Б": "new"
+ },
+ "3": {
+  "id": "de_a1s04m",
+  "text": "Mittags esse ich mit Anna.",
+  "А": "new",
+  "Б": "old"
+ },
+ "4": {
+  "id": "de_a1s13m",
+  "text": "Wie spät ist es?",
+  "А": "old",
+  "Б": "new"
+ },
+ "5": {
+  "id": "de_a1s16f",
+  "text": "Ich komme aus der Ukraine.",
+  "А": "new",
+  "Б": "old"
+ },
+ "6": {
+  "id": "de_a1s01f",
+  "text": "Ich wohne in Wien.",
+  "А": "new",
+  "Б": "old"
+ },
+ "7": {
+  "id": "de_a1s04m",
+  "text": "Mittags esse ich mit Anna.",
+  "А": "old",
+  "Б": "new"
+ },
+ "8": {
+  "id": "de_a1s01f",
+  "text": "Ich wohne in Wien.",
+  "А": "old",
+  "Б": "new"
+ },
+ "9": {
+  "id": "de_a1s06m",
+  "text": "Am Abend koche ich gern.",
+  "А": "new",
+  "Б": "old"
+ },
+ "10": {
+  "id": "de_a1s16f",
+  "text": "Ich komme aus der Ukraine.",
+  "А": "old",
+  "Б": "new"
+ },
+ "11": {
+  "id": "de_a1s13m",
+  "text": "Wie spät ist es?",
+  "А": "new",
+  "Б": "old"
+ },
+ "12": {
+  "id": "de_a1s07f",
+  "text": "Und du? Was machst du am Abend?",
+  "А": "new",
+  "Б": "old"
+ }
+}
