@@ -594,7 +594,7 @@ D das Geschenk|подарунок|подарок|.881|.52|Welches Geschenk ist v
 D die Blume|квітка|цветок|.828|.41|Die Blumen sind von seiner Mutter.|Квіти від його мами.|Цветы от его мамы.
 D die Kamera|фотоапарат|фотоаппарат|.817|.555|Nimm die Kamera, wir machen ein Foto!|Бери фотоапарат, зробимо фото!|Бери фотоаппарат, сделаем фото!
 D der Stuhl|стілець|стул|.35|.66|Es fehlen noch zwei Stühle.|Бракує ще двох стільців.|Не хватает ещё двух стульев.
-A Mach das Licht aus! Was pustet Felix gleich aus?|Вимкни світло! Що зараз задмухає Фелікс?|Выключи свет! Что сейчас задует Феликс?|die Kerze
+A Mach das Licht aus! Was puste ich gleich aus?|Вимкни світло! Що я зараз задмухаю?|Выключи свет! Что я сейчас задую?|die Kerze
 A Ich möchte es endlich auspacken!|Я хочу його нарешті розпакувати!|Я хочу его наконец распаковать!|das Geschenk
 A Welcher Tag ist heute eigentlich? Schau nach!|А яке сьогодні число? Подивися!|А какое сегодня число? Посмотри!|der Kalender
 A Alle lächeln, bitte! Was brauchen wir?|Усі усміхаємось! Що нам потрібно?|Все улыбаемся! Что нам нужно?|die Kamera
@@ -1360,7 +1360,7 @@ A Die Butter wird weich! Räum sie schnell weg!|Масло тане! Швидк�
 A Wir haben die Tomaten gewaschen. Worauf schneiden wir sie?|Помідори помиті. На чому їх різати?|Помидоры помыты. На чём их резать?|das Schneidebrett
 A Für den Tee brauchen wir heißes Wasser.|Для чаю потрібен окріп.|Для чая нужен кипяток.|der Wasserkocher
 Z Guten Appetit! Das Rezept schicke ich dir später.|Смачного! Рецепт надішлю тобі згодом.|Приятного аппетита! Рецепт пришлю тебе позже.
-@ 039|de|restaurant|fuss|male-adult-15:Karim|business-male-06:Herr Berger
+@ 039|de|restaurant|fuss|male-adult-17:Karim|business-male-06:Herr Berger
 ? Guten Abend! Ich habe einen Tisch für zwei, aber mein Freund ist krank. Kommst du mit?|Добрий вечір! У мене столик на двох, але друг захворів. Підеш зі мною?|Добрый вечер! У меня столик на двоих, но друг заболел. Пойдёшь со мной?
 > Hier riecht es nach Schnitzel! Der Kellner kommt schon.|Тут пахне шніцелем! Офіціант уже йде.|Здесь пахнет шницелем! Официант уже идёт.
 H Guten Abend! Haben Sie reserviert?|Добрий вечір! У вас заброньовано?|Добрый вечер! У вас забронировано?
