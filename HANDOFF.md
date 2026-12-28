@@ -3889,6 +3889,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Записи (98 новых): 96 в хранилище (audio v12); «Im Sack sind Kartoffeln.» — на перезаписи.
 - План: документ проекта `claude/ПЛАН_3D_мир.md`.
 
+### 🔊 Записи уроков — новым голосом (28.12, audio v14)
+
+- 2440 записей слов и предложений из уроков (запуск 52135807394, разрешение преподавателя 27.12, 18:50) — в хранилище. Независимая проверка: 2456 прослушано, 2313 дословно; 16 спорных не поставлены: «sich beschweren über», «erstatten jdm etw.», «das Top-Management», «Das Rad war ein Schnäppchen.», «festsitzen», «Ich habe eine Prepaid-Karte.», «die Schulpflicht», «Den Chef siezen alle.», «die Karenz», «Am Sonntag faulenze ich.» и 6 английских — на перезапись.
+- Одна английская запись не получилась (best_apply: «никакая»).
+
 ### 🚇 3D-метро: 25 линий, 750 станций (выложено на сайт 28.12.2026, 00:10)
 
 - Адрес станции — `welt.html?st=NNN` (номер темы). Вход: кнопка «U» вверху городка и павильон на площади → `welt/bahn.js` (карта: уровни A1–C1, «твій урок», линии).
