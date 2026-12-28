@@ -315,5 +315,22 @@
    "uk": "продавати",
    "ru": "продавать"
   }
- ]
+ ],
+ "read": {
+  "t": "Sixty Cakes a Week",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Lunch with Rosa",
+  "a": 0,
+  "v": 1
+ },
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Our Biggest Customers & Best Markets · додаткові вправи"
+  }
+ ],
+ "hw": "https://sprichdeutsch2027.github.io/homework/be24_U14_A2_2026-12-28.html"
 }

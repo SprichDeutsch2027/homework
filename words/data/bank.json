@@ -30047,6 +30047,46 @@
 "s": "lesson"
 }
 ],
+"best market": [
+{
+"w": "the best market",
+"t": [
+"лучши",
+"найкр",
+"ринок",
+"рынок"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/best_market.webp",
+"s": "lesson"
+}
+],
+"best-selling": [
+{
+"w": "best-selling",
+"t": [
+"найкр",
+"прода",
+"самый",
+"який"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/best-selling.webp",
+"s": "lesson"
+}
+],
+"biggest customer": [
+{
+"w": "the biggest customer",
+"t": [
+"клиен",
+"клієн",
+"крупн",
+"найбі",
+"самый"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/biggest_customer.webp",
+"s": "lesson"
+}
+],
 "bilingual": [
 {
 "w": "bilingual",
@@ -30526,6 +30566,18 @@
 "s": "chalk"
 }
 ],
+"central buyer": [
+{
+"w": "a central buyer",
+"t": [
+"главн",
+"голов",
+"закуп"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/central_buyer.webp",
+"s": "lesson"
+}
+],
 "cereal": [
 {
 "w": "cereal",
@@ -30534,6 +30586,18 @@
 "хлопь"
 ],
 "i": "img/lx/en25_U10_A2_2026-12-07/cereal.webp",
+"s": "lesson"
+}
+],
+"chain": [
+{
+"w": "a chain",
+"t": [
+"магаз",
+"мереж",
+"сеть"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/chain.webp",
 "s": "lesson"
 }
 ],
@@ -33207,6 +33271,19 @@
 "s": "chalk"
 }
 ],
+"loyal": [
+{
+"w": "loyal",
+"t": [
+"верны",
+"відда",
+"вірни",
+"преда"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/loyal.webp",
+"s": "lesson"
+}
+],
 "lunch at a diner": [
 {
 "w": "lunch at a diner",
@@ -33242,6 +33319,17 @@
 ],
 "i": "img/T002/a_maedchenname.webp",
 "s": "chalk"
+}
+],
+"main": [
+{
+"w": "main",
+"t": [
+"главн",
+"голов"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/main.webp",
+"s": "lesson"
 }
 ],
 "make plans": [
@@ -33555,6 +33643,18 @@
 ],
 "i": "img/T005/a_vormittag.webp",
 "s": "chalk"
+}
+],
+"most important": [
+{
+"w": "the most important",
+"t": [
+"важны",
+"найва",
+"самый"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/most_important.webp",
+"s": "lesson"
 }
 ],
 "mother": [
@@ -34190,6 +34290,17 @@
 "s": "lesson"
 }
 ],
+"per cent": [
+{
+"w": "per cent",
+"t": [
+"відсо",
+"проце"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/per_cent.webp",
+"s": "lesson"
+}
+],
 "per person": [
 {
 "w": "per person",
@@ -34328,6 +34439,16 @@
 ],
 "i": "img/T001/a_hoeflich.webp",
 "s": "chalk"
+}
+],
+"popular": [
+{
+"w": "popular",
+"t": [
+"попул"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/popular.webp",
+"s": "lesson"
 }
 ],
 "postpone": [
@@ -34559,6 +34680,17 @@
 "s": "lesson"
 }
 ],
+"region": [
+{
+"w": "a region",
+"t": [
+"регио",
+"регіо"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/region.webp",
+"s": "lesson"
+}
+],
 "register": [
 {
 "w": "a register",
@@ -34745,6 +34877,16 @@
 "опазд"
 ],
 "i": "img/lx/en30_U15_A2_2026-12-25/run_late.webp",
+"s": "lesson"
+}
+],
+"sales": [
+{
+"w": "sales",
+"t": [
+"прода"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/sales.webp",
 "s": "lesson"
 }
 ],
@@ -35955,6 +36097,31 @@
 ],
 "i": "img/T005/a_zu-spaet.webp",
 "s": "chalk"
+}
+],
+"top ten": [
+{
+"w": "the top ten",
+"t": [
+"десят",
+"лучши",
+"найкр"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/top_ten.webp",
+"s": "lesson"
+}
+],
+"total": [
+{
+"w": "a total",
+"t": [
+"загал",
+"общая",
+"сума",
+"сумма"
+],
+"i": "img/lx/be24_U14_A2_2026-12-28/total.webp",
+"s": "lesson"
 }
 ],
 "toward evening": [
