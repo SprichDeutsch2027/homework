@@ -5,7 +5,8 @@
 import collections, glob, io, json, os, random, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-REPO, LANG = "ylacombe/cml-tts", {"de": "german"}
+SRC = {"de": ("ylacombe/cml-tts", ("german/dev-", "german/test-"), "german/train-", "text"),
+       "en": ("mythicinfinity/libritts_r", ("data/dev.clean/", "data/test.clean/"), "data/train.clean.100/", "text_normalized")}      # EN: LibriTTS-R (Koizumi и др. 2023, SLR141; CC BY 4.0; 24 кГц) — https://huggingface.co/datasets/mythicinfinity/libritts_r
 PER, CAND, MINSPK = 14, 36, int(os.environ.get("MINSPK", 30))      # фраз на чтеца в наборе; кандидатов на чтеца; сколько чтецов нужно
 
 def f0med(x):
@@ -15,8 +16,8 @@ def f0med(x):
 def build(out, wd, tl, g, n="450"):
     import pyarrow.parquet as pq, soundfile as sf
     from huggingface_hub import HfApi, hf_hub_download
-    random.seed(28); os.makedirs(wd, exist_ok=True); A = [f for f in HfApi().list_repo_files(REPO, repo_type="dataset") if f.startswith(LANG[tl] + "/")]
-    tr = sorted(f for f in A if "/train-" in f); random.shuffle(tr); files = sorted(f for f in A if "/dev-" in f or "/test-" in f) + tr[:int(os.environ.get("SHARDS", 40))]
+    random.seed(28); os.makedirs(wd, exist_ok=True); (REPO, EV, TR, TX) = SRC[tl]; A = HfApi().list_repo_files(REPO, repo_type="dataset")
+    tr = sorted(f for f in A if f.startswith(TR)); random.shuffle(tr); files = sorted(f for f in A if f.startswith(EV)) + tr[:int(os.environ.get("SHARDS", 40))]
     S, F0 = collections.defaultdict(list), {}
     good = lambda k: g == "all" or (F0[k] < 150 if g == "m" else F0[k] >= 165)
     for nf, f in enumerate(files):
@@ -24,7 +25,8 @@ def build(out, wd, tl, g, n="450"):
         if len(ok) >= MINSPK: break
         p = hf_hub_download(REPO, f, repo_type="dataset", local_dir=os.path.join(wd, "dl")); pf = pq.ParquetFile(p)
         for rg in range(pf.num_row_groups):
-            m = pf.read_row_group(rg, columns=["text", "duration", "speaker_id", "levenshtein"]).to_pylist()
+            m = pf.read_row_group(rg, columns=[c for c in (TX, "duration", "speaker_id", "levenshtein") if c in pf.schema_arrow.names]).to_pylist()
+            for z in m: z["text"] = (z[TX] or "").strip(); z.setdefault("duration", 4); z.setdefault("levenshtein", 1)      # нет поля — длину проверим по звуку
             keep = [i for i, r in enumerate(m) if 1.8 <= r["duration"] <= 9 and (r["levenshtein"] or 0) >= .9 and len(S[r["speaker_id"]]) < CAND and 3 <= len(r["text"].split()) <= 20 and re.fullmatch(r"[A-ZÄÖÜ][A-Za-zÄÖÜäöüß ,:;’'-]+[.?!]", r["text"].strip())]
             if not keep: continue
             au = pf.read_row_group(rg, columns=["audio"]).column("audio")
@@ -32,7 +34,7 @@ def build(out, wd, tl, g, n="450"):
                 r = m[i]; k = r["speaker_id"]
                 if len(S[k]) >= CAND: continue
                 x, sr = sf.read(io.BytesIO(au[i].as_py()["bytes"]), dtype="float32"); x = x if x.ndim == 1 else x.mean(1)
-                if sr != 24000 or np.abs(x).max() < .02: continue
+                if sr != 24000 or not 1.8 <= len(x) / sr <= 9 or np.abs(x).max() < .02: continue
                 w = os.path.join(wd, f"{k}_{len(S[k]):03d}.wav"); sf.write(w, x, sr); S[k].append((w, r["text"].strip(), r["duration"]))
                 if k not in F0 and len(S[k]) == 3: F0[k] = float(np.median([f0med(sf.read(z[0], dtype="float32")[0]) for z in S[k]]))
         os.remove(p); print(nf + 1, "из", len(files), f, "чтецов", len(S), "нужных", len([k for k in S if len(S[k]) >= 12 and k in F0 and good(k)]), flush=True)
