@@ -125,11 +125,14 @@
   /* 25.12 (жалоба преподавателя: «тест исчезает при возврате на предыдущее слово»): пока в 1.1 открыт тест «Вгадай!» (mind.js), ‹ › и стрелки листают его слова */
   const miNav = (d, dry) => { try { const M = window.sdMind, g = G[cur]; return M && M.nav && g ? M.nav(g.el, d, (g.cks && g.ck) || 0, dry) : false } catch (e) { return false } };
   const miOn = () => { try { const M = window.sdMind, g = G[cur]; return !!(M && M.testOn && g && M.testOn(g.el)) } catch (e) { return false } };
+  /* 28.12: итог теста пройден — сразу следующее упражнение (с отметкой «сделано»), карточки коллажа не открываются */
+  const miNext = () => { if (!fwdTry()) return; fwdMark(); doneCur() };
+  const miFwd = () => { const r = miNav(1); if (r === "next") miNext(); return !!r };
   const miBack = () => { const r = miNav(-1); if (r === "out") { if (cur > 0) go(cur - 1, -1); return true } return !!r };
   bar.querySelector(".sd-gm-prev").onclick = () => { if (miBack()) return; const g = G[cur]; if (g && g.cks && g.ck > 0) return ckGo(g.ck - 1); if (ltGo(g, -1)) return; if (cur > 0) go(cur - 1, -1) };
   bar.querySelector(".sd-gm-skip").onclick = () => { if (!fwdTry()) return; fwdMark(); if (cur < N - 1) go(cur + 1, 1); else endScreen() };
   /* 14.12 (вечер): на последней странице упражнения кнопка активна всегда: всё сделано — «✓ Готово», нет — «Дальше ›» (к следующему упражнению, без отметки «сделано») */
-  bar.querySelector(".sd-gm-ok").onclick = () => { if (miNav(1)) return; if (!fwdTry()) return; fwdMark(); const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1);
+  bar.querySelector(".sd-gm-ok").onclick = () => { if (miFwd()) return; if (!fwdTry()) return; fwdMark(); const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1);
     if (ltGo(g, 1)) return;
     if (HWT && window.hwx && !S.done[cur] && window.hwx.tryCheck(g.el)) return;      // всё вписано, но не проверено — сначала проверка, потом дальше
     const p = prog(g); if (p.need && p.have < p.need && !S.done[cur]) { if (cur < N - 1) go(cur + 1, 1); else endScreen(); return } doneCur() };
@@ -1766,7 +1769,7 @@
     if (!ON) return;
     if (e.key === "Escape") { if (MENU) { menuClose(); e.preventDefault() } else if (memoBox) memoClose(); else if (endBox) endClose(); return }
     const a = document.activeElement; if (MENU || (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))) return;
-    if (e.key === "ArrowRight" && !e.altKey) { if (miOn()) return void miNav(1); if (cur < N - 1 && fwdTry()) { fwdMark(); go(cur + 1, 1) } } else if (e.key === "ArrowLeft" && !e.altKey) { if (miOn()) return void miBack(); if (cur > 0) go(cur - 1, -1) }
+    if (e.key === "ArrowRight" && !e.altKey) { if (miOn()) return void miFwd(); if (cur < N - 1 && fwdTry()) { fwdMark(); go(cur + 1, 1) } } else if (e.key === "ArrowLeft" && !e.altKey) { if (miOn()) return void miBack(); if (cur > 0) go(cur - 1, -1) }
   });
 
   /* ---------- 📌 памятка поверх упражнения (Часть 2) ---------- */
@@ -3450,7 +3453,7 @@
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
     window.__gm.std = { G, S, N, cur: () => cur, go, part: partNo, partName, navHome, navNext, title: txt(page.querySelector(".chap h1") || page.querySelector(".chap")).replace(/^\d+\s*/, ""), sec: secShort, hwt: HWT, tick: stdTick, sheet: () => setMode(false) };
     addEventListener("sd-std", () => { stdTick(); setTimeout(() => ringFit(true), 40) }); addEventListener("resize", stdTick);
-    window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.upd = upd;
+    window.__gm.go = go; window.__gm.next = miNext; window.__gm.ck = k => ckGo(k); window.__gm.upd = upd;
     window.__gm.mi = ex => { const g = G[cur]; upd(); if (!g || g.el !== ex) return; g.vidOut = g.noRing = g.apK = g.pi = null; g.vk = g.nrTry = 0; ringLater(20, true) };      /* 25.12: тест «Вгадай!» открылся / закрылся — круг и окна видео подбираются заново */
     window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
     /* 18.12: для прогона урока перед занятием (tools/test/lesson_run.py) — те же функции проверки, что видит ученик */

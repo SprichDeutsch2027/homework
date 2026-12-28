@@ -29,7 +29,7 @@ with sync_playwright() as p:
         def ans(good=True):
             g.evaluate("""good=>{const st=document.querySelector('.mi-gl').closest('.mi-st'),B=[...st.querySelectorAll('.mi-ch button')],bg=st.querySelector('.mi-b>.mi-pic>span').style.backgroundPosition,f=[...document.querySelectorAll('.sd-gm-fc')].find(c=>c.querySelector('.sd-gm-ff').style.backgroundPosition===bg),w=f.querySelector('.sd-gm-fcap').textContent.replace(/\\s+/g,' ').trim();B.find(b=>(b.dataset.w===w)===good).click()}""",good)
         g.goto(U+P,wait_until='domcontentloaded'); load(); i0=g.evaluate("__gm.std.cur()"); x=s(); N=x['all']
-        ck(x['test'] and x['N']==N and x['i']==0 and x['cards']==0,f'в тесте все слова коллажа ({N})',x); ck(len(set(x['opts']))==3,'три разных варианта',x['opts']); o=g.evaluate(OUT); ck(not o,'всё помещается',o); g.screenshot(path=nm+'_1.png')
+        ck(x['test'] and x['N']==N and x['i']==0 and x['cards']==0,f'в тесте все слова коллажа ({N})',x); ck(not g.locator('.mi-gl ~ .mi-h').count(),'строки «Что это?» нет'); ck(len(set(x['opts']))==3,'три разных варианта',x['opts']); o=g.evaluate(OUT); ck(not o,'всё помещается',o); g.screenshot(path=nm+'_1.png')
         ans(); g.wait_for_timeout(2900); x=s(); ck(x['i']==1 and x['right']==1,'верно → сам дальше',x); ans(False); g.wait_for_timeout(3800); x=s(); ck(x['i']==2 and x['done']==2 and x['right']==1,'неверно → сам дальше',x)
         prv(); x=s(); ck(x['test'] and x['i']==1 and x['ans']==3 and x['num']==s()['num'],'‹ — предыдущее слово, тест на месте, ответ виден',x); g.wait_for_timeout(3600); x=s(); ck(x['i']==1,'на пройденном слове тест стоит, не убегает',x); g.screenshot(path=nm+'_back.png')
         prv(); ck(s()['i']==0,'‹ ещё раз'); nxt(); nxt(); x=s(); ck(x['i']==2 and x['ans']==0,'› › — снова на новое слово',x)
@@ -39,8 +39,10 @@ with sync_playwright() as p:
         for k in range(s()['i'],N):
             t=s(); assert t['i']==k and len(set(t['opts']))==3,(k,t); ans(); g.wait_for_timeout(2750)
         x=s(); g.wait_for_timeout(900); ck(x['end'] and x['done']==N and x['right']==N-1,'итог после последнего слова',x); o=g.evaluate(OUT); ck(not o,'итог помещается',o); g.screenshot(path=nm+'_end.png'); t=g.locator('.mi-st .mi-h').first.inner_text(); ck(str(N-1) in t and str(N) in t,'в итоге верное число',t)
-        nxt(); g.wait_for_timeout(1000); x=s(); ck(not x['test'] and x['cards']>0 and x['ck']==0,'› — карточки с первой страницы',x); g.screenshot(path=nm+'_cards.png')
-        prv(); x=s(); ck(x['test'] and x['end'],'‹ с первых карточек — снова тест',x); prv(); x=s(); ck(x['test'] and x['i']==N-1 and x['ans']==3,'‹ — последнее слово',x)
+        nxt(); g.wait_for_timeout(1000); ck(g.evaluate("[__gm.std.cur(),!!__gm.std.S.done[%d]]"%i0)==[i0+1,True],'› — следующее упражнение, это — сделано',g.evaluate("__gm.std.cur()")); g.screenshot(path=nm+'_next.png')
+        to(i0); x=s(); ck(x['test'] and x['end'],'вернулись — итог, карточек нет',x); g.evaluate("document.querySelector('.mi-nx').click()"); g.wait_for_timeout(1800); ck(g.evaluate("__gm.std.cur()")==i0+1,'«Дальше» — следующее упражнение',g.evaluate("__gm.std.cur()"))
+        to(i0); prv(); g.evaluate("document.querySelector('.mi-x[data-x]').click()"); g.wait_for_timeout(1500); x=s(); ck(not x['test'] and x['cards']>0 and x['ck']==0,'«К словам» — карточки с первой страницы',x); g.screenshot(path=nm+'_cards.png')
+        prv(); x=s(); ck(x['test'] and x['i']==N-1,'‹ с первых карточек — снова тест',x); nxt(); x=s(); ck(x['end'],'› — итог',x); prv(); x=s(); ck(x['test'] and x['i']==N-1 and x['ans']==3,'‹ — последнее слово',x)
         # собеседник: старое состояние не перебивает новое, новое — принимается, при связи верно состояние ученика
         ev=lambda q,role,**k: (g.evaluate("([q,r,k])=>document.dispatchEvent(new CustomEvent('gm:recv',{detail:{role:r,mi:Object.assign({q},k)}}))",[q,role,k]),g.wait_for_timeout(700))
         ev({'a':[],'n':0,'x':1,'c':1},'s'); x=s(); ck(x['test'] and x['i']==N-1,'устаревшее состояние собеседника не закрывает тест',x); ev({'a':[],'n':4,'x':0,'c':999},'s'); x=s(); ck(x['i']==4 and x['done']==0,'новое состояние собеседника принято',x)

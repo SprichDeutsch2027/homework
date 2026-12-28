@@ -31,11 +31,11 @@
   /* 25.12 (решение преподавателя): в разговоре по шагам всё внутри карточки — на изучаемом языке; образец фразы — только по нажатию 💡 */
   const TRL = { de: { go: "Los!", said: "✓ Gesagt!", hint: "💡 Hilfe", full: "💡 Ganzer Satz", hide: "💡 Ausblenden", re: "🔊 Noch einmal", ok: "Fertig", pick: "Wähle und sag es laut", again: "↺ Von vorn", turn: "🎤 Du bist dran", hr: "Noch einmal hören", qz: "Das Gespräch ist zu Ende. Was weißt du noch?", qn: (a, b) => `Frage ${a} von ${b}`, own: "✏️ etwas anderes", ownp: "dein Wort", tell: "Sag es laut! Noch ein Satz?", film: "Jetzt die ganze Geschichte!", tap: "Tipp auf ein Bild: Da ist dein Satz.", chg: "ändern" },
     en: { go: "Let's go!", said: "✓ Said it!", hint: "💡 Help", full: "💡 Full sentence", hide: "💡 Hide", re: "🔊 One more time", ok: "Done", pick: "Choose and say it out loud", again: "↺ Start again", turn: "🎤 Your turn", hr: "Listen again", qz: "The conversation is over. What do you remember?", qn: (a, b) => `Question ${a} of ${b}`, own: "✏️ something else", ownp: "your word", tell: "Say it out loud! One more sentence?", film: "Now tell the whole story!", tap: "Tap a picture to see your sentence.", chg: "change" } };
-  const T = () => uk() ? { g: "Що це?", gs: "Ще не вчили — просто вгадай", skip: "До слів", gend: (n, N) => `Ти вже відчуваєш ${n} з ${N}`, gend0: "Тепер ти точно їх запам'ятаєш", gsub: "Зараз побачиш усі слова.", go: "До слів →", sound: "Послухати",
+  const T = () => uk() ? { skip: "До слів", gend: (n, N) => `Правильно: ${n} з ${N}`, sound: "Послухати",
       take: "Дубль", act: "Мотор!", cut: "Стоп", next: "Далі →", redo: "Ще раз", to: "Кому:", prem: "Прем'єра!", prems: "Скільки ти говорив(ла) у кожному дублі", left: "Скажи ту саму історію, тепер:", only: "Тепер лише картинка", sec: "с",
       pre: "Спершу скажи сам", preB: "Я сказав(ла)", preS: "Тихо… почуй фразу в голові", preA: "А тепер ще раз уголос", ear: "Яке слово звучить?", ears: n => `${n} з 6 — різні голоси`, late: (a, b) => `${a} з ${b}`, lates: "Відповідай на всі, колір з'явиться в кінці", sum: "Готово! Торкнись лампочки — побачиш пункт",
       g2t: "Обери відповідь у кожному реченні. Колір з'явиться, коли натиснеш «Перевірити все».", dbl: "Сумніваюсь", dh: "Не впевнений у відповіді? Натисни 🤔 — це не помилка, це чуття.", hot: "⚡ Впевнена помилка", gem: "💎 А ти це знаєш!", sense: (a, b) => `Твоє чуття: ${a} з ${b}`, seam: n => `✨ ${n} → Золоті шви`, chk: "Перевірити все", chkn: n => `Без відповіді: ${n}` }
-    : { g: "Что это?", gs: "Ещё не учили — просто угадай", skip: "К словам", gend: (n, N) => `Ты уже чувствуешь ${n} из ${N}`, gend0: "Теперь ты точно их запомнишь", gsub: "Сейчас увидишь все слова.", go: "К словам →", sound: "Послушать",
+    : { skip: "К словам", gend: (n, N) => `Верно: ${n} из ${N}`, sound: "Послушать",
       take: "Дубль", act: "Мотор!", cut: "Стоп", next: "Дальше →", redo: "Ещё раз", to: "Кому:", prem: "Премьера!", prems: "Сколько ты говорил(а) в каждом дубле", left: "Скажи ту же историю, теперь:", only: "Теперь только картинка", sec: "с",
       pre: "Сначала скажи сам", preB: "Я сказал(а)", preS: "Тихо… услышь фразу в голове", preA: "А теперь ещё раз вслух", ear: "Какое слово звучит?", ears: n => `${n} из 6 — разные голоса`, late: (a, b) => `${a} из ${b}`, lates: "Отвечай на все, цвет появится в конце", sum: "Готово! Нажми на лампочку — увидишь пункт",
       g2t: "Выбери ответ в каждом предложении. Цвет появится, когда нажмёшь «Проверить всё».", dbl: "Сомневаюсь", dh: "Не уверен в ответе? Нажми 🤔 — это не ошибка, это чутьё.", hot: "⚡ Уверенная ошибка", gem: "💎 А ты это знаешь!", sense: (a, b) => `Твоё чутьё: ${a} из ${b}`, seam: n => `✨ ${n} → Золотые швы`, chk: "Проверить всё", chkn: n => `Без ответа: ${n}` };
@@ -67,7 +67,7 @@
 .mi-st :is(button):focus-visible{outline:3px solid #F5B83D;outline-offset:2px}
 .mi-lamps{display:flex;gap:9px;height:22px;align-items:center}.mi-lamps i{width:13px;height:17px;border-radius:50%/38% 38% 62% 62%;background:#C9D7E7;transition:background .3s,box-shadow .3s,scale .3s}.mi-lamps i.now{scale:1.25;background:#8FA9C8}.mi-lamps i.yes{background:#F5B83D;box-shadow:0 0 12px 2px rgba(245,184,61,.75)}.mi-lamps i.nop{background:#9CC3EC;box-shadow:0 0 8px rgba(120,170,220,.6)}
 .mi-gl{display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%}.mi-gl .mi-lamps{gap:0;height:30px}.mi-gl .mi-lamps button{border:0;background:none;padding:5px 4px;line-height:0;min-width:0}.mi-gl .mi-lamps i{display:block}.mi-gl .mi-lamps button:hover i{scale:1.25}
-.mi-gn{flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid #C6D6E8!important;background:#fff;font-size:22px!important;line-height:1}.mi-gn:disabled{visibility:hidden}.mi-st.ring:not(.nav) .mi-gn{display:none}html.mi-g .sd-gm-ck{display:none!important}
+.mi-gn{flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid #C6D6E8!important;background:#fff;font-size:22px!important;line-height:1}.mi-gn:disabled{visibility:hidden}.mi-st.ring:not(.nav) .mi-gn,html:not(.gm) .mi-nx{display:none!important}html.mi-g .sd-gm-ck{display:none!important}
 /* угадай */
 .mi-pic{position:relative;width:176px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 36px -18px rgba(28,50,90,.55),0 0 0 1px #D8E4F0;transform:perspective(900px);transition:transform .25s;animation:miCard .6s cubic-bezier(.2,.9,.25,1.05)}
 @keyframes miCard{from{transform:perspective(900px) rotateY(80deg) translateY(10px);opacity:0}}
@@ -162,9 +162,11 @@
      — в тесте все слова коллажа; порядок прежний, первые пять — те же;
      — ‹ и › круга, стрелки клавиатуры и лампочки листают слова теста (M.nav, зовёт play.js); с первой страницы карточек ‹ возвращает в тест;
      — сам листает дальше только свежий ответ, у того, кто ответил; на слове, к которому вернулись, тест стоит.
+     28.12 (преподаватель): без строки «Что это?»; в итоге — только «Верно: X из Y»; после итога «Дальше» и › — сразу следующее упражнение (__gm.next),
+     карточки коллажа открывает только ссылка «К словам».
      Состояние S.q = {a: ответы, n: слово (N — итог), x: 1 — открыты карточки, c: счётчик действий}. Новее то, где c больше; при новой связи верно состояние ученика. */
   const NAV = [];
-  M.nav = (ex, d, ck, dry) => { const v = NAV.find(x => x.ex === ex); return v ? v.nav(d, ck, dry) : false };      // true — листнул тест; "out" — выйти из упражнения; false — листает круг
+  M.nav = (ex, d, ck, dry) => { const v = NAV.find(x => x.ex === ex); return v ? v.nav(d, ck, dry) : false };      // true — листнул тест; "out" — выйти из упражнения; "next" — итог пройден, следующее упражнение; false — листает круг
   M.testOn = ex => { const v = NAV.find(x => x.ex === ex); return !!(v && v.show()) };
   function guess() {
     const wrap = document.querySelector(".page .sd-gm-flip"); if (!wrap || wrap._mi) return; wrap._mi = 1; const ex = wrap.closest(".ex"), fs = QA(".sd-gm-fc", wrap);
@@ -178,13 +180,14 @@
     let shown = -1, shownA = false, fresh = -1, last = 0, tm = 0;
     const own = f => { const g = G(); f(g); g.c = (g.c || 0) + 1; keep(); draw(v) };
     const cards = on => { fresh = -1; own(g => { g.x = on ? 1 : 0 }); if (on && window.__gm && window.__gm.ck) window.__gm.ck(0); dispatchEvent(new Event("resize")) };
+    const next = () => { if (window.__gm && window.__gm.next) window.__gm.next() };
     const v = { ex, node, k: "g", at: () => wrap, show: () => !G().x, hide: h => { wrap.classList.toggle("mi-wait", h); wrap.style.display = h && !(window.sdRing && window.sdRing.on) ? "none" : "" },
       vis: on => { document.documentElement.classList.toggle("mi-g", on); if (v.was !== on) { v.was = on; if (window.__gm && window.__gm.mi) window.__gm.mi(ex) } },
       nav(d, ck, dry) { const g = G();
         if (g.x) { if (d > 0) return !dry && Date.now() - last < 900; if (ck > 0) return false; if (!dry) cards(false); return true }      // карточки: ‹ с первой страницы — снова тест
         if (d < 0) { if (g.n <= 0) return "out"; if (!dry) { fresh = -1; own(q => { q.n-- }) } return true }
         if (dry) return true; if (Date.now() - last < 900) return true;      // только что листнулось само или у собеседника — не перескочить через слово
-        if (g.n >= N) cards(true); else { fresh = -1; own(q => { q.n++ }) } return true },
+        if (g.n >= N) return "next"; fresh = -1; own(q => { q.n++ }); return true },
       take(m, force, role) { const q = m.q; if (!q || typeof q !== "object" || !Array.isArray(q.a)) return; const me = G(), c = +q.c || 0, mc = me.c || 0;
         const z = { a: Array.from(q.a.slice(0, N), x => typeof x === "string" ? x : null), n: Math.max(0, Math.min(N, Math.floor(+q.n) || 0)), x: q.x ? 1 : 0, c };
         if (!(force || c > mc || (c === mc && role === "s"))) return; if (force) z.c = Math.max(c, mc); if (z.n > me.n || z.x > me.x) last = Date.now(); if (z.n !== me.n) fresh = -1;
@@ -193,14 +196,14 @@
        
         const lamps = `<div class="mi-gl"><button type="button" class="mi-gn" data-d="-1" aria-label="‹"${i <= 0 ? " disabled" : ""}>‹</button><div class="mi-lamps">${all.map((y, k) => `<button type="button" data-n="${k}" aria-label="${k + 1} / ${N}"${k === i ? ' aria-current="step"' : ""}><i class="${(g.a[k] == null ? "" : g.a[k] === y.w ? "yes" : "nop") + (k === i ? " now" : "")}"></i></button>`).join("")}</div><button type="button" class="mi-gn" data-d="1" aria-label="›">›</button></div>`;
         if (i >= N) { const ok = g.a.filter((a, k) => all[k] && a === all[k].w).length, st = Math.min(15, 76 / (N - 1)), sig = "e" + JSON.stringify(g.a); if (shown === sig) return;
-          node.innerHTML = `<div class="mi-b">${lamps}<div class="mi-fan">${all.map((x, k) => pic(x, " o" + (g.a[k] === x.w ? "" : " no"), `--r:${((k - (N - 1) / 2) * st).toFixed(1)}deg;--d:${(k * .06).toFixed(2)}s`)).join("")}</div><p class="mi-h">${ok ? t.gend(ok, N) : t.gend0}</p><p class="mi-s">${t.gsub}</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:9px"><button type="button" class="mi-btn soft" data-re>↺ ${t.redo}</button><button type="button" class="mi-btn" data-x>${t.go}</button></div></div>`; shown = sig; setTimeout(() => node.isConnected && shown === sig && boom(node), 350); return }
+          node.innerHTML = `<div class="mi-b">${lamps}<div class="mi-fan">${all.map((x, k) => pic(x, " o" + (g.a[k] === x.w ? "" : " no"), `--r:${((k - (N - 1) / 2) * st).toFixed(1)}deg;--d:${(k * .06).toFixed(2)}s`)).join("")}</div><p class="mi-h">${t.gend(ok, N)}</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:9px"><button type="button" class="mi-btn soft" data-re>↺ ${t.redo}</button><button type="button" class="mi-btn mi-nx" data-nx>${t.next}</button></div></div>`; shown = sig; setTimeout(() => node.isConnected && shown === sig && boom(node), 350); return }
         const x = all[i], a = g.a[i], o = a != null;
-        if (shown !== i || (shownA && !o) || !node.querySelector(".mi-ch")) { shown = i; node.innerHTML = `<div class="mi-b">${lamps}<p class="mi-h">${t.g}</p>${pic(x)}<div class="mi-ch" lang="${tl}">${sets[i].map(y => `<button type="button" data-w="${esc(y.w)}">${esc(word(y.w))}</button>`).join("")}</div><div class="mi-tr"></div><button type="button" class="mi-x" data-x>${t.skip}</button></div>` }
+        if (shown !== i || (shownA && !o) || !node.querySelector(".mi-ch")) { shown = i; node.innerHTML = `<div class="mi-b">${lamps}${pic(x)}<div class="mi-ch" lang="${tl}">${sets[i].map(y => `<button type="button" data-w="${esc(y.w)}">${esc(word(y.w))}</button>`).join("")}</div><div class="mi-tr"></div><button type="button" class="mi-x" data-x>${t.skip}</button></div>` }
         shownA = o; QA(".mi-lamps i", node).forEach((l, k) => { l.className = (g.a[k] == null ? "" : g.a[k] === all[k].w ? "yes" : "nop") + (k === i ? " now" : "") });
         if (o) { node.querySelector(".mi-pic").classList.add("o"); QA(".mi-ch button", node).forEach(b => { b.disabled = true; b.className = b.dataset.w === x.w ? "yes" : b.dataset.w === a ? "nop" : "z" }); const r = node.querySelector(".mi-tr"); r.textContent = x.tr; r.classList.add("o") } } };
     node.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = G(), D = b.dataset;
-      if (D.x !== undefined) return cards(true); if (D.re !== undefined) return own(q => { q.a = []; q.n = 0 }); if (D.n !== undefined) { fresh = -1; return own(q => { q.n = +D.n }) }
-      if (D.d) { const n = Math.max(0, Math.min(N, g.n + +D.d)); if (n === g.n) return cards(true); fresh = -1; return own(q => { q.n = n }) }
+      if (D.x !== undefined) return cards(true); if (D.nx !== undefined) return next(); if (D.re !== undefined) return own(q => { q.a = []; q.n = 0 }); if (D.n !== undefined) { fresh = -1; return own(q => { q.n = +D.n }) }
+      if (D.d) { const n = Math.max(0, Math.min(N, g.n + +D.d)); if (n === g.n) return next(); fresh = -1; return own(q => { q.n = n }) }
       if (D.w && g.n < N && g.a[g.n] == null) { const x = all[g.n], i = g.n; fresh = i; own(q => { q.a[i] = D.w }); /* 25.12: слово вслух не звучит — просьба преподавателя */ if (D.w === x.w) boom(b);
         clearTimeout(tm); tm = setTimeout(() => { if (fresh !== i || G().n !== i || G().x) return; fresh = -1; last = Date.now(); own(q => { q.n = i + 1 }) }, D.w === x.w ? 2100 : 3000) } });
     node.addEventListener("pointermove", e => { const p = node.querySelector(".mi-b>.mi-pic"); if (!p || RM) return; const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; p.style.transform = Math.abs(x) < 1.4 && Math.abs(y) < 1.4 ? `perspective(900px) rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)` : "" });
