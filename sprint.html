@@ -146,7 +146,7 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="live.js?v=3" defer></script>
 <script src="live-stories.js?v=1" defer></script>
 <script src="today.js?v=3" defer></script>
-<script src="home.js?v=3" defer></script>
+<script src="home.js?v=4" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -223,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const speed = (kind, ok, ms, o) => window.SdMem ? SdMem.grade(S, kind, ok, ms, o) : ok ? 3 : 1;
   /* норма в день: к дате экзамена — сколько слов пути осталось ÷ сколько дней осталось; без даты — «N слов за D дней» */
   let IDX = null;
-  const lvs = () => { const i = Math.max(0, LVS.indexOf(S.goal.lv)); return S.goal.path ? LVS.slice(0, i + 1) : [LVS[i]] };
+  const lvs = () => { const i = Math.max(0, LVS.indexOf(S.goal.lv)); return !S.goal.path ? [LVS[i]] : S.goal.set ? LVS.slice(0, i + 1).reverse() : LVS.slice(0, i + 1) };      // 28.12: уровень выбран учеником — новые слова начинаются с него (B2 → слова B2), ниже — потом
   const lvLab = lv => lv === "0" ? (ru() ? "0 · с нуля" : "0 · з нуля") : lv;
   const byLv = (lv, pas) => Object.values(S.w).filter(r => r.lv === lv && r.b > 0 && !!r.p === !!pas).length;
   /* пассивный запас пути: письменные слова уровней пути + слова следующего уровня курса (их пока только узнают) */
@@ -346,7 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("stats").innerHTML = `<div class="st${due ? " hot" : ""}"><b>${due}</b><span>${t.due}</span></div><div class="st"><b>${today}<small style="font-size:16px;color:var(--mute)"> / ${pd}</small></b><span>${t.today}</span></div>
       <div class="st"><b>${dn}<small style="font-size:16px;color:var(--mute)"> / ${tot}</small></b><span>${t.act} ${S.goal.path ? t.upTo(lvLab(S.goal.lv)) : lvLab(S.goal.lv)}</span><div class="meter"><i style="width:${tot ? Math.max(1, Math.round(dn / tot * 100)) : 0}%"></i></div></div>
       ${ptot ? `<div class="st"><b>${pdn}<small style="font-size:16px;color:var(--mute)"> / ${ptot}</small></b><span>${t.pas}</span><div class="meter"><i style="width:${Math.max(1, Math.round(pdn / ptot * 100))}%;background:linear-gradient(90deg,#9CC3E8,#5B8FC7)"></i></div></div>` : ""}`;
-    const chips = lvs().map(lv => { const n = (IDX && IDX[tl] && IDX[tl].a[lv]) || 0, d = byLv(lv), full = n && d >= n * .95; return `<span class="lvc${full ? " ok" : d ? " go" : ""}"><b>${lvLab(lv)}</b> ${d} / ${n}</span>` }).join("");
+    const chips = LVS.filter(l => lvs().includes(l)).map(lv => { const n = (IDX && IDX[tl] && IDX[tl].a[lv]) || 0, d = byLv(lv), full = n && d >= n * .95; return `<span class="lvc${full ? " ok" : d ? " go" : ""}"><b>${lvLab(lv)}</b> ${d} / ${n}</span>` }).join("");
     $("plan").innerHTML = `<div class="row"><span class="lab">${t.exam}</span><input type="date" id="dt" value="${esc(S.goal.date || "")}" min="${dayKey()}">${S.goal.date ? `<button class="btn" id="dx" style="min-height:36px;padding:0 12px">✕</button>` : ""}
       ${S.goal.date ? "" : `<span class="lab" style="margin-left:10px">${t.plan}</span><span class="seg" id="sg">${[[50, 1], [100, 2], [200, 4], [300, 7]].map(([n, d]) => `<button data-n="${n}" data-d="${d}" class="${S.goal.n === n && S.goal.d === d ? "on" : ""}">${t.planT(n, d)}</button>`).join("")}</span>`}</div>
       <p class="plan">${S.goal.date ? t.perExam(pd, perDayP(), daysLeft(), Math.max(0, tot - dn)) : t.per(pd)}</p><div class="lvs">${chips}</div>`;

@@ -14,10 +14,10 @@ export function worldMat(o, snow) {
   m.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 glow;varying vec4 vG;varying vec3 vN2;varying vec3 vP2;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvG=glow;vN2=normal;vP2=position;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vG;varying vec3 vN2;varying vec3 vP2;float h2(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}")
-      .replace("#include <color_fragment>", "#include <color_fragment>\n" + (snow ? "{float n=normalize(vN2).y+(ns(vP2.xz*1.7)-.5)*.34+(ns(vP2.xz*6.)-.5)*.12;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.91,1.),smoothstep(.62,.8,n)*(1.-step(.005,vG.a)));}" : ""))
+      .replace("#include <color_fragment>", "#include <color_fragment>\n" + (snow ? "{float n=normalize(vN2).y+" + (snow > 1 ? "(ns(vec2(vP2.x+vP2.z,vP2.y*1.5)*1.5)-.5)*.4+(ns(vP2.xz*6.)-.5)*.08;" : "(ns(vP2.xz*1.7)-.5)*.34+(ns(vP2.xz*6.)-.5)*.12;") + "diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.91,1.),smoothstep(" + (snow > 1 ? ".36,.52" : ".62,.8") + ",n)*(1.-step(.005,vG.a)));}" : ""))
       .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vG.rgb;if(vG.a>.02)totalEmissiveRadiance+=vG.a*vec3(1.,.62,.24);");
   };
-  m.customProgramCacheKey = () => "w" + (snow ? 1 : 0); return m;
+  m.customProgramCacheKey = () => "w" + (snow ? +snow : 0); return m;
 }
 const groups = {}, MATS = {};
 const G = g => groups[g] || (groups[g] = { by: {}, o: new T.Group() });
@@ -71,7 +71,7 @@ export function finish(scene) {
       const N = L.reduce((a, f) => a + f.n, 0), I = L.reduce((a, f) => a + f.ix.length, 0), p = new Float32Array(N * 3), q = new Float32Array(N * 3), uv = new Float32Array(N * 2), gl = new Float32Array(N * 4), c = k === "own" ? new Float32Array(N * 3) : null, ix = new Uint32Array(I); let a = 0, b = 0;
       for (const f of L) { p.set(f.p, a * 3); q.set(f.q, a * 3); uv.set(f.uv, a * 2); if (c) c.set(f.c, a * 3); gl.set(bake(f.p, f.q, f.n, null, f.w, inside), a * 4); for (let i = 0; i < f.ix.length; i++) ix[b + i] = f.ix[i] + a; a += f.n; b += f.ix.length }
       const ge = new T.BufferGeometry(); ge.setAttribute("position", new T.BufferAttribute(p, 3)); ge.setAttribute("normal", new T.BufferAttribute(q, 3)); ge.setAttribute("glow", new T.BufferAttribute(gl, 4)); if (c) ge.setAttribute("color", new T.BufferAttribute(c, 3)); else ge.setAttribute("uv", new T.BufferAttribute(uv, 2)); ge.setIndex(new T.BufferAttribute(ix, 1));
-      const key = k + inside, mat = MATS[key] || (MATS[key] = worldMat(k === "own" ? { vertexColors: true } : { map: PK[k].map }, !inside && OPT.snow)), m = new T.Mesh(ge, mat); m.castShadow = !inside; m.receiveShadow = !inside; g.o.add(m);
+      const key = k + inside, mat = MATS[key] || (MATS[key] = worldMat(k === "own" ? { vertexColors: true } : { map: PK[k].map }, !inside && (OPT.snow === 2 ? (k === "dorf" || k === "stadt") && 2 : OPT.snow))), m = new T.Mesh(ge, mat); m.castShadow = !inside; m.receiveShadow = !inside; g.o.add(m);
     }
     g.by = {}; scene.add(g.o);
   }

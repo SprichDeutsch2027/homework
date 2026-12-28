@@ -37,3 +37,10 @@ body:not(.play) #arr,body:not(.play) #lab{visibility:hidden}
 #end{z-index:3}
 #lab .bd{white-space:normal}
 #task:not([hidden])~#toast{top:max(24vh,calc(150px + env(safe-area-inset-top)))}
+#card.im{grid-template-columns:104px 44px minmax(0,1fr)}#card>img{width:104px;height:104px;object-fit:cover;border-radius:16px;display:block}
+#toast img{display:block;width:120px;height:120px;object-fit:cover;border-radius:14px;margin:0 auto 6px}
+#lab .im{padding:5px 5px 6px;border-radius:16px;text-align:center}#lab .im img{display:block;width:74px;height:74px;object-fit:cover;border-radius:12px;margin:0 auto 3px}#lab .im span{display:block;width:104px;white-space:normal;line-height:1.12;overflow-wrap:anywhere;hyphens:auto;margin:0 auto;font-size:.86em}
+@media(max-width:480px){#card.im{grid-template-columns:84px 44px minmax(0,1fr)}#card>img{width:84px;height:84px}}
+.bn{display:block;width:100%;height:128px;object-fit:cover;object-position:50% 72%;border-radius:18px;margin:0 0 12px}#end .bn{height:120px;margin:-8px 0 14px}
+#ubahn .re button{background:linear-gradient(rgba(16,20,56,.05),rgba(16,20,56,.72)),var(--b) 50% 74%/cover;color:#fff;min-height:112px;align-content:space-between;text-shadow:0 1px 6px rgba(10,14,50,.7)}#ubahn .re button em{color:#fff}
+#card>div{min-width:0;overflow-wrap:anywhere}

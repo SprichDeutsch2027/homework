@@ -1,6 +1,7 @@
 /* Sprich Deutsch · 3D-городок (27.12.2026) — само место: площадь с ёлкой, ярмарка, кафе, дом Лены, улица с такси. Возвращает подвижные вещи. */
 import * as T from "./three.js";
 import { V, rnd, put, own, box, house, sol, obj, ground, glowTex, finish, LIGHTS, U } from "./bau.js";
+import { kulisse } from "./kulisse.js";
 const PI = Math.PI, C = c => new T.Color(c), M = (x, y, z, rx = 0, ry = 0, rz = 0, s = 1) => new T.Matrix4().compose(V(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), Array.isArray(s) ? V(...s) : V(s, s, s));
 export function build(scene) {
   const W = { hot: [], glow: [], lan: [], drop: {}, thing: {} }, gt = glowTex(), hot = (w, x, y, z, o = {}) => { const h = { w, p: V(x, y, z), ...o }; W.hot.push(h); return h };
@@ -16,7 +17,6 @@ export function build(scene) {
   hot("das Geschäft", 13.5, 3.1, 24.9, { r: 11 }); hot("das Haus", -13, 5.4, -30.6, { r: 15 }); hot("die Kirche", 11, 7.6, -27.5, { r: 30 }); hot("das Dach", -29 + 5, 7.6, 20, { r: 14 });
   /* ---- лес и горы ---- */
   for (let i = 0; i < 26; i++) { const a = i / 26 * PI * 2 + .1, r = 50 + rnd() * 12; put("dorf", rnd() < .5 ? "trees_A_large" : "trees_B_large", Math.cos(a) * r, -.2, Math.sin(a) * r * (Math.sin(a) > 0 ? 1.25 : 1), rnd() * 6, 9 + rnd() * 4) }
-  for (let i = 0; i < 13; i++) { const a = i / 13 * PI * 2, r = 84 + rnd() * 14, s = 20 + rnd() * 14; put("dorf", "mountain_A", Math.cos(a) * r, -3, Math.sin(a) * r, rnd() * 6, [s, s * (1 + rnd() * .5), s]) }
   const tree = (x, z, s, n) => { put("dorf", "tree_single_" + (n || (rnd() < .5 ? "A" : "B")), x, 0, z, rnd() * 6, s); sol(x - .45, x + .45, z - .45, z + .45) };
   for (const [x, z, s] of [[19.5, -13, 5.5], [22.5, -15.5, 6.5], [17.6, 10.5, 5], [20, 14, 6], [-18.5, -10.5, 5.5], [-21.5, -14, 6.5], [-18, 12, 5.2], [-21, 14.5, 6.2], [4, -31, 5.5], [20, -28, 6], [-19, 24.5, 5.4], [19.5, 23.6, 5.6], [-7.6, -32, 5]]) tree(x, z, s);
   hot("der Baum", 17.6, 3.6, 10.5, { r: 9 });
@@ -100,6 +100,6 @@ export function build(scene) {
     for (const [a, b, r] of [[14.8, -1.2, 7], [-14.8, 1, 7], [-12.6, -18.6, 6], [-6.2, -19.6, 6], [.2, -18.6, 6], [8.6, 13.2, 6.5], [0, 0, 10], [11, -26, 6], [-3.4, 36.4, 6.5], [3.4, 36.4, 6.5], [-10.8, 23, 7], [10.8, 23, 7], [-13, -29.5, 6], [-2.5, -30, 6]]) Li(a, b, r);
   }));
   /* небо */
-  const sky = new T.Mesh(new T.SphereGeometry(190, 24, 14), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { t: U.time }, vertexShader: "varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "varying vec3 v;uniform float t;float h(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}void main(){float y=max(v.y,0.);vec3 c=mix(vec3(.33,.33,.62),vec3(.07,.085,.24),pow(smoothstep(0.,.75,y),.65));c=mix(c,vec3(.62,.42,.58),.55*pow(1.-y,9.));vec3 g=floor(v*150.);float s=step(.9972,h(g))*smoothstep(.12,.4,y);s*=.55+.45*sin(t*1.4+h(g+3.)*40.);gl_FragColor=vec4(c+s*vec3(1.,.96,.85),1.);\n#include <colorspace_fragment>\n}" })); scene.add(sky); W.sky = sky;
+  const sky = new T.Mesh(new T.SphereGeometry(190, 24, 14), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { t: U.time }, vertexShader: "varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "varying vec3 v;uniform float t;float h(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}void main(){float y=max(v.y,0.);vec3 c=mix(vec3(.33,.33,.62),vec3(.07,.085,.24),pow(smoothstep(0.,.75,y),.65));c=mix(c,vec3(.62,.42,.58),.55*pow(1.-y,9.));vec3 g=floor(v*150.);float s=step(.9972,h(g))*smoothstep(.12,.4,y);s*=.55+.45*sin(t*1.4+h(g+3.)*40.);gl_FragColor=vec4(c+s*vec3(1.,.96,.85),1.);\n#include <colorspace_fragment>\n}" })); scene.add(sky); W.sky = sky; kulisse(scene, U, "stern", { r: 165, y: 4, z: 0 });
   W.g = finish(scene); W.halo = halo; W.gt = gt; return W;
 }

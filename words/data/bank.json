@@ -425,6 +425,16 @@
 "s": "chalk"
 }
 ],
+"albtraum": [
+{
+"w": "der Albtraum",
+"t": [
+"кошма"
+],
+"i": "img/bank/de/albtraum.webp",
+"s": "gemini"
+}
+],
 "all-inclusive": [
 {
 "w": "all-inclusive",
@@ -845,6 +855,18 @@
 "s": "lesson"
 }
 ],
+"auf augenhöhe sprechen": [
+{
+"w": "auf Augenhöhe sprechen",
+"t": [
+"говор",
+"равны",
+"рівни"
+],
+"i": "img/bank/de/auf_augenhoehe_sprechen.webp",
+"s": "gemini"
+}
+],
 "auf die minute": [
 {
 "w": "auf die Minute",
@@ -854,6 +876,21 @@
 ],
 "i": "img/T005/a_auf-die-minute.webp",
 "s": "chalk"
+}
+],
+"auf eigene faust": [
+{
+"w": "auf eigene Faust",
+"t": [
+"власн",
+"риск",
+"розсу",
+"самос",
+"свой",
+"страх"
+],
+"i": "img/bank/de/auf_eigene_faust.webp",
+"s": "gemini"
 }
 ],
 "auf wiederhören": [
@@ -1224,6 +1261,14 @@
 ],
 "i": "img/lx/de903_U3_B1_2026-12-26/automatisierung.webp",
 "s": "lesson"
+},
+{
+"w": "die Automatisierung",
+"t": [
+"автом"
+],
+"i": "img/bank/de/automatisierung.webp",
+"s": "gemini"
 }
 ],
 "baby": [
@@ -1744,6 +1789,18 @@
 "s": "lesson"
 }
 ],
+"bewegungsmelder": [
+{
+"w": "der Bewegungsmelder",
+"t": [
+"датчи",
+"движе",
+"руху"
+],
+"i": "img/bank/de/bewegungsmelder.webp",
+"s": "gemini"
+}
+],
 "bewertung": [
 {
 "w": "die Bewertung",
@@ -1755,6 +1812,18 @@
 ],
 "i": "img/lx/de46_U6_B1_2026-12-16/bewertung.webp",
 "s": "lesson"
+}
+],
+"bewässern": [
+{
+"w": "bewässern",
+"t": [
+"зрошу",
+"ороша",
+"полив"
+],
+"i": "img/bank/de/bewaessern.webp",
+"s": "gemini"
 }
 ],
 "bild": [
@@ -1868,6 +1937,17 @@
 ],
 "i": "img/T001/a_bitte.webp",
 "s": "chalk"
+}
+],
+"blackout": [
+{
+"w": "der Blackout",
+"t": [
+"памят",
+"прова"
+],
+"i": "img/bank/de/blackout.webp",
+"s": "gemini"
 }
 ],
 "blass": [
@@ -2119,6 +2199,29 @@
 "s": "lesson"
 }
 ],
+"burg": [
+{
+"w": "die Burg",
+"t": [
+"замок",
+"крепо",
+"форте"
+],
+"i": "img/bank/de/burg.webp",
+"s": "gemini"
+}
+],
+"burnout": [
+{
+"w": "das Burnout",
+"t": [
+"вигор",
+"выгор"
+],
+"i": "img/bank/de/burnout.webp",
+"s": "gemini"
+}
+],
 "böller": [
 {
 "w": "der Böller",
@@ -2127,6 +2230,16 @@
 ],
 "i": "img/lx/de47_U7_B1_2026-12-23/boeller.webp",
 "s": "lesson"
+}
+],
+"büffeln": [
+{
+"w": "büffeln",
+"t": [
+"зубри"
+],
+"i": "img/bank/de/bueffeln.webp",
+"s": "gemini"
 }
 ],
 "bühne": [
@@ -2198,6 +2311,17 @@
 "s": "lesson"
 }
 ],
+"chirurg": [
+{
+"w": "der Chirurg",
+"t": [
+"хирур",
+"хірур"
+],
+"i": "img/bank/de/chirurg.webp",
+"s": "gemini"
+}
+],
 "christbaumschmuck": [
 {
 "w": "der Christbaumschmuck (nur Singular)",
@@ -2223,6 +2347,19 @@
 ],
 "i": "img/lx/de47_U7_B1_2026-12-23/christkind.webp",
 "s": "lesson"
+}
+],
+"cloud-speicher": [
+{
+"w": "der Cloud-Speicher",
+"t": [
+"облач",
+"схови",
+"хмарн",
+"храни"
+],
+"i": "img/bank/de/cloud_speicher.webp",
+"s": "gemini"
 }
 ],
 "cola": [
@@ -2255,6 +2392,29 @@
 ],
 "i": "img/T006/a_cousine.webp",
 "s": "chalk"
+}
+],
+"crash": [
+{
+"w": "der Crash",
+"t": [
+"биржи",
+"біржі",
+"крах"
+],
+"i": "img/bank/de/crash.webp",
+"s": "gemini"
+}
+],
+"dachdecker": [
+{
+"w": "der Dachdecker",
+"t": [
+"крове",
+"покрі"
+],
+"i": "img/bank/de/dachdecker.webp",
+"s": "gemini"
 }
 ],
 "danke": [
@@ -2309,6 +2469,20 @@
 ],
 "i": "img/T005/a_dauern.webp",
 "s": "chalk"
+}
+],
+"deadline": [
+{
+"w": "die Deadline",
+"t": [
+"дедла",
+"крайн",
+"кінце",
+"срок",
+"строк"
+],
+"i": "img/bank/de/deadline.webp",
+"s": "gemini"
 }
 ],
 "decke": [
@@ -2620,6 +2794,20 @@
 ],
 "i": "img/lx/de78_U11_B1_2026-12-09/durchfallen.webp",
 "s": "lesson"
+}
+],
+"durchschlafen": [
+{
+"w": "durchschlafen",
+"t": [
+"без",
+"пробу",
+"просы",
+"спати",
+"спать"
+],
+"i": "img/bank/de/durchschlafen.webp",
+"s": "gemini"
 }
 ],
 "durchschnitt": [
@@ -3092,6 +3280,18 @@
 "s": "lesson"
 }
 ],
+"einwilligen": [
+{
+"w": "einwilligen",
+"t": [
+"дават",
+"згоду",
+"согла"
+],
+"i": "img/bank/de/einwilligen.webp",
+"s": "gemini"
+}
+],
 "einzelkind": [
 {
 "w": "das Einzelkind",
@@ -3138,6 +3338,17 @@
 ],
 "i": "img/lx/de77_U10_B1_2026-12-07/elternbeitrag.webp",
 "s": "lesson"
+}
+],
+"empathie": [
+{
+"w": "die Empathie",
+"t": [
+"емпат",
+"эмпат"
+],
+"i": "img/bank/de/empathie.webp",
+"s": "gemini"
 }
 ],
 "empfang": [
@@ -3241,6 +3452,19 @@
 "s": "lesson"
 }
 ],
+"entrümpeln": [
+{
+"w": "entrümpeln",
+"t": [
+"від",
+"мотло",
+"расхл",
+"розчи"
+],
+"i": "img/bank/de/entruempeln.webp",
+"s": "gemini"
+}
+],
 "entscheiden für": [
 {
 "w": "sich entscheiden für",
@@ -3276,6 +3500,17 @@
 ],
 "i": "img/lx/de11_U8_A1_2026-12-20/erdgeschoss.webp",
 "s": "lesson"
+}
+],
+"erfindung": [
+{
+"w": "die Erfindung",
+"t": [
+"винах",
+"изобр"
+],
+"i": "img/bank/de/erfindung.webp",
+"s": "gemini"
 }
 ],
 "erholen": [
@@ -3359,6 +3594,18 @@
 ],
 "i": "img/lx/de86_U9_A2_2026-12-15/ermaessigung.webp",
 "s": "lesson"
+}
+],
+"ernte": [
+{
+"w": "die Ernte",
+"t": [
+"жатва",
+"жнива",
+"урожа"
+],
+"i": "img/bank/de/ernte.webp",
+"s": "gemini"
 }
 ],
 "erschwinglich": [
@@ -3453,6 +3700,29 @@
 ],
 "i": "img/T001/a_es-geht-so.webp",
 "s": "chalk"
+}
+],
+"eselsbrücke": [
+{
+"w": "die Eselsbrücke",
+"t": [
+"мнемо",
+"подск",
+"підка"
+],
+"i": "img/bank/de/eselsbruecke.webp",
+"s": "gemini"
+}
+],
+"eskalieren": [
+{
+"w": "eskalieren",
+"t": [
+"загос",
+"обост"
+],
+"i": "img/bank/de/eskalieren.webp",
+"s": "gemini"
 }
 ],
 "eszett": [
@@ -3639,6 +3909,21 @@
 "s": "chalk"
 }
 ],
+"fehlermeldung": [
+{
+"w": "die Fehlermeldung",
+"t": [
+"об",
+"ошибк",
+"повід",
+"помил",
+"про",
+"сообщ"
+],
+"i": "img/bank/de/fehlermeldung.webp",
+"s": "gemini"
+}
+],
 "feierabend": [
 {
 "w": "der Feierabend",
@@ -3752,6 +4037,16 @@
 "s": "lesson"
 }
 ],
+"ferkel": [
+{
+"w": "das Ferkel",
+"t": [
+"порос"
+],
+"i": "img/bank/de/ferkel.webp",
+"s": "gemini"
+}
+],
 "fernbedienung": [
 {
 "w": "die Fernbedienung",
@@ -3861,6 +4156,16 @@
 ],
 "i": "img/lx/de13_U11_Starter_2026-12-18/fleisch.webp",
 "s": "lesson"
+}
+],
+"fliesenleger": [
+{
+"w": "der Fliesenleger",
+"t": [
+"плито"
+],
+"i": "img/bank/de/fliesenleger.webp",
+"s": "gemini"
 }
 ],
 "fließend": [
@@ -4480,6 +4785,27 @@
 "s": "chalk"
 }
 ],
+"gedenkstätte": [
+{
+"w": "die Gedenkstätte",
+"t": [
+"мемор"
+],
+"i": "img/bank/de/gedenkstaette.webp",
+"s": "gemini"
+}
+],
+"gefängnis": [
+{
+"w": "das Gefängnis",
+"t": [
+"вязни",
+"тюрьм"
+],
+"i": "img/bank/de/gefaengnis.webp",
+"s": "gemini"
+}
+],
 "gefühle": [
 {
 "w": "die Gefühle",
@@ -4849,6 +5175,17 @@
 ],
 "i": "img/lx/de54_U8_B1_2026-12-16/glatt.webp",
 "s": "lesson"
+}
+],
+"glücksbringer": [
+{
+"w": "der Glücksbringer",
+"t": [
+"талис",
+"таліс"
+],
+"i": "img/bank/de/gluecksbringer.webp",
+"s": "gemini"
 }
 ],
 "glückwunschkarte": [
@@ -5942,6 +6279,16 @@
 "s": "lesson"
 }
 ],
+"horoskop": [
+{
+"w": "das Horoskop",
+"t": [
+"горос"
+],
+"i": "img/bank/de/horoskop.webp",
+"s": "gemini"
+}
+],
 "hose": [
 {
 "w": "die Hose",
@@ -6324,6 +6671,17 @@
 "s": "lesson"
 }
 ],
+"kalb": [
+{
+"w": "das Kalb",
+"t": [
+"теля",
+"телён"
+],
+"i": "img/bank/de/kalb.webp",
+"s": "gemini"
+}
+],
 "kalender": [
 {
 "w": "der Kalender",
@@ -6420,6 +6778,16 @@
 ],
 "i": "img/lx/de14_U12_Starter_2026-12-20/kasse.webp",
 "s": "lesson"
+}
+],
+"kathedrale": [
+{
+"w": "die Kathedrale",
+"t": [
+"собор"
+],
+"i": "img/bank/de/kathedrale.webp",
+"s": "gemini"
 }
 ],
 "katze": [
@@ -6750,6 +7118,16 @@
 "s": "lesson"
 }
 ],
+"kloster": [
+{
+"w": "das Kloster",
+"t": [
+"монас"
+],
+"i": "img/bank/de/kloster.webp",
+"s": "gemini"
+}
+],
 "knallen": [
 {
 "w": "knallen",
@@ -6901,6 +7279,16 @@
 "s": "lesson"
 }
 ],
+"korkenzieher": [
+{
+"w": "der Korkenzieher",
+"t": [
+"штопо"
+],
+"i": "img/bank/de/korkenzieher.webp",
+"s": "gemini"
+}
+],
 "kosten": [
 {
 "w": "kosten",
@@ -6967,6 +7355,17 @@
 "s": "lesson"
 }
 ],
+"kreuzfahrt": [
+{
+"w": "die Kreuzfahrt",
+"t": [
+"круиз",
+"круїз"
+],
+"i": "img/bank/de/kreuzfahrt.webp",
+"s": "gemini"
+}
+],
 "krippe": [
 {
 "w": "die Krippe",
@@ -7011,6 +7410,15 @@
 ],
 "i": "img/lx/gb2t6_B2_2026-12-08/kulturschock.webp",
 "s": "lesson"
+},
+{
+"w": "der Kulturschock",
+"t": [
+"культ",
+"шок"
+],
+"i": "img/bank/de/kulturschock.webp",
+"s": "gemini"
 }
 ],
 "kulturunterschied": [
@@ -7130,6 +7538,17 @@
 "s": "lesson"
 }
 ],
+"lamm": [
+{
+"w": "das Lamm",
+"t": [
+"ягня",
+"ягнён"
+],
+"i": "img/bank/de/lamm.webp",
+"s": "gemini"
+}
+],
 "lampe": [
 {
 "w": "die Lampe",
@@ -7138,6 +7557,20 @@
 ],
 "i": "img/lx/de12_U5_Starter_2026-12-01/lampe.webp",
 "s": "lesson"
+}
+],
+"lampenfieber": [
+{
+"w": "das Lampenfieber",
+"t": [
+"висту",
+"волне",
+"высту",
+"перед",
+"хвилю"
+],
+"i": "img/bank/de/lampenfieber.webp",
+"s": "gemini"
 }
 ],
 "land": [
@@ -7411,6 +7844,18 @@
 "s": "lesson"
 }
 ],
+"lieferkette": [
+{
+"w": "die Lieferkette",
+"t": [
+"ланцю",
+"поста",
+"цепоч"
+],
+"i": "img/bank/de/lieferkette.webp",
+"s": "gemini"
+}
+],
 "liegen lassen": [
 {
 "w": "liegen lassen",
@@ -7501,6 +7946,16 @@
 "s": "lesson"
 }
 ],
+"mahnmal": [
+{
+"w": "das Mahnmal",
+"t": [
+"мемор"
+],
+"i": "img/bank/de/mahnmal.webp",
+"s": "gemini"
+}
+],
 "mai": [
 {
 "w": "der Mai",
@@ -7588,6 +8043,17 @@
 ],
 "i": "img/lx/de901_U1_B1_2026-12-12/mathematikerin.webp",
 "s": "lesson"
+}
+],
+"maurer": [
+{
+"w": "der Maurer",
+"t": [
+"камен",
+"муляр"
+],
+"i": "img/bank/de/maurer.webp",
+"s": "gemini"
 }
 ],
 "mediathek": [
@@ -7777,6 +8243,15 @@
 ],
 "i": "img/lx/gb2t6_B2_2026-12-08/mit_haenden_und_fuessen.webp",
 "s": "lesson"
+},
+{
+"w": "mit Händen und Füßen",
+"t": [
+"жеста",
+"пальц"
+],
+"i": "img/bank/de/mit_haenden_und_fuessen.webp",
+"s": "gemini"
 }
 ],
 "mitglied": [
@@ -7969,6 +8444,16 @@
 ],
 "i": "img/T005/a_montag.webp",
 "s": "chalk"
+}
+],
+"moos": [
+{
+"w": "das Moos",
+"t": [
+"мох"
+],
+"i": "img/bank/de/moos.webp",
+"s": "gemini"
 }
 ],
 "morgen": [
@@ -8812,6 +9297,17 @@
 "s": "chalk"
 }
 ],
+"pflügen": [
+{
+"w": "pflügen",
+"t": [
+"орати",
+"пахат"
+],
+"i": "img/bank/de/pfluegen.webp",
+"s": "gemini"
+}
+],
 "pfote": [
 {
 "w": "die Pfote",
@@ -8984,6 +9480,26 @@
 "s": "lesson"
 }
 ],
+"prokrastination": [
+{
+"w": "die Prokrastination",
+"t": [
+"прокр"
+],
+"i": "img/bank/de/prokrastination.webp",
+"s": "gemini"
+}
+],
+"protestieren": [
+{
+"w": "protestieren",
+"t": [
+"проте"
+],
+"i": "img/bank/de/protestieren.webp",
+"s": "gemini"
+}
+],
 "prüfung": [
 {
 "w": "die Prüfung",
@@ -9133,6 +9649,18 @@
 "s": "lesson"
 }
 ],
+"rauchmelder": [
+{
+"w": "der Rauchmelder",
+"t": [
+"датчи",
+"диму",
+"дыма"
+],
+"i": "img/bank/de/rauchmelder.webp",
+"s": "gemini"
+}
+],
 "realschule": [
 {
 "w": "die Realschule",
@@ -9190,6 +9718,16 @@
 ],
 "i": "img/T005/a_rechtzeitig.webp",
 "s": "chalk"
+}
+],
+"recycling": [
+{
+"w": "das Recycling",
+"t": [
+"перер"
+],
+"i": "img/bank/de/recycling.webp",
+"s": "gemini"
 }
 ],
 "regal": [
@@ -9396,6 +9934,18 @@
 ],
 "i": "img/lx/de8_U6_Starter_2026-12-04/rot.webp",
 "s": "lesson"
+}
+],
+"rotkehlchen": [
+{
+"w": "das Rotkehlchen",
+"t": [
+"вільш",
+"зарян",
+"малин"
+],
+"i": "img/bank/de/rotkehlchen.webp",
+"s": "gemini"
 }
 ],
 "router": [
@@ -9627,6 +10177,17 @@
 "s": "lesson"
 }
 ],
+"schadenfreude": [
+{
+"w": "die Schadenfreude",
+"t": [
+"зловт",
+"злора"
+],
+"i": "img/bank/de/schadenfreude.webp",
+"s": "gemini"
+}
+],
 "schadensmeldung": [
 {
 "w": "die Schadensmeldung",
@@ -9744,6 +10305,17 @@
 "s": "lesson"
 }
 ],
+"schlagzeug": [
+{
+"w": "das Schlagzeug",
+"t": [
+"ударн",
+"устан"
+],
+"i": "img/bank/de/schlagzeug.webp",
+"s": "gemini"
+}
+],
 "schlank": [
 {
 "w": "schlank",
@@ -9815,6 +10387,17 @@
 "s": "lesson"
 }
 ],
+"schnarchen": [
+{
+"w": "schnarchen",
+"t": [
+"храпе",
+"хропі"
+],
+"i": "img/bank/de/schnarchen.webp",
+"s": "gemini"
+}
+],
 "schnee": [
 {
 "w": "der Schnee",
@@ -9837,6 +10420,17 @@
 ],
 "i": "img/lx/de92_U14_B1_2026-12-20/schnee_raeumen.webp",
 "s": "lesson"
+}
+],
+"schneebesen": [
+{
+"w": "der Schneebesen",
+"t": [
+"венчи",
+"вінчи"
+],
+"i": "img/bank/de/schneebesen.webp",
+"s": "gemini"
 }
 ],
 "schneien": [
@@ -9895,6 +10489,18 @@
 ],
 "i": "img/lx/de12_U5_Starter_2026-12-01/schrank.webp",
 "s": "lesson"
+}
+],
+"schraubenschlüssel": [
+{
+"w": "der Schraubenschlüssel",
+"t": [
+"гаечн",
+"гайко",
+"ключ"
+],
+"i": "img/bank/de/schraubenschluessel.webp",
+"s": "gemini"
 }
 ],
 "schreiben": [
@@ -10193,6 +10799,39 @@
 ],
 "i": "img/lx/de53_U7_B1_2026-12-09/selbstbewusst.webp",
 "s": "lesson"
+}
+],
+"selbstdisziplin": [
+{
+"w": "die Selbstdisziplin",
+"t": [
+"самод"
+],
+"i": "img/bank/de/selbstdisziplin.webp",
+"s": "gemini"
+}
+],
+"selbstporträt": [
+{
+"w": "das Selbstporträt",
+"t": [
+"автоп"
+],
+"i": "img/bank/de/selbstportraet.webp",
+"s": "gemini"
+}
+],
+"selbstvertrauen": [
+{
+"w": "das Selbstvertrauen",
+"t": [
+"вера",
+"віра",
+"себе",
+"себя"
+],
+"i": "img/bank/de/selbstvertrauen.webp",
+"s": "gemini"
 }
 ],
 "sender": [
@@ -10555,6 +11194,17 @@
 "s": "lesson"
 }
 ],
+"spatz": [
+{
+"w": "der Spatz",
+"t": [
+"вороб",
+"гороб"
+],
+"i": "img/bank/de/spatz.webp",
+"s": "gemini"
+}
+],
 "spaziergang": [
 {
 "w": "der Spaziergang",
@@ -10658,6 +11308,19 @@
 "s": "chalk"
 }
 ],
+"sprachbarriere": [
+{
+"w": "die Sprachbarriere",
+"t": [
+"барье",
+"барєр",
+"мовни",
+"языко"
+],
+"i": "img/bank/de/sprachbarriere.webp",
+"s": "gemini"
+}
+],
 "sprache": [
 {
 "w": "die Sprache",
@@ -10746,6 +11409,32 @@
 ],
 "i": "img/T002/a_stadt.webp",
 "s": "chalk"
+}
+],
+"stadtmauer": [
+{
+"w": "die Stadtmauer",
+"t": [
+"город",
+"міськ",
+"стена",
+"стіна"
+],
+"i": "img/bank/de/stadtmauer.webp",
+"s": "gemini"
+}
+],
+"stall": [
+{
+"w": "der Stall",
+"t": [
+"конюш",
+"стайн",
+"хлев",
+"хлів"
+],
+"i": "img/bank/de/stall.webp",
+"s": "gemini"
 }
 ],
 "stammbaum": [
@@ -10932,6 +11621,16 @@
 ],
 "i": "img/lx/de27_U6_B1_2026-12-10/stille.webp",
 "s": "lesson"
+}
+],
+"stillleben": [
+{
+"w": "das Stillleben",
+"t": [
+"натюр"
+],
+"i": "img/bank/de/stillleben.webp",
+"s": "gemini"
 }
 ],
 "stimmt das so": [
@@ -11890,6 +12589,17 @@
 "s": "lesson"
 }
 ],
+"umstritten": [
+{
+"w": "umstritten",
+"t": [
+"спорн",
+"спірн"
+],
+"i": "img/bank/de/umstritten.webp",
+"s": "gemini"
+}
+],
 "umziehen": [
 {
 "w": "sich umziehen",
@@ -12104,6 +12814,16 @@
 "s": "chalk"
 }
 ],
+"usb-stick": [
+{
+"w": "der USB-Stick",
+"t": [
+"флешк"
+],
+"i": "img/bank/de/usb_stick.webp",
+"s": "gemini"
+}
+],
 "vater": [
 {
 "w": "der Vater",
@@ -12174,6 +12894,16 @@
 "устар"
 ],
 "i": "img/bank/de/veraltet.webp",
+"s": "gemini"
+}
+],
+"verbandskasten": [
+{
+"w": "der Verbandskasten",
+"t": [
+"аптеч"
+],
+"i": "img/bank/de/verbandskasten.webp",
 "s": "gemini"
 }
 ],
@@ -12436,6 +13166,16 @@
 ],
 "i": "img/lx/de85_U8_A2_2026-12-10/vermieter.webp",
 "s": "lesson"
+}
+],
+"verputzen": [
+{
+"w": "verputzen",
+"t": [
+"штука"
+],
+"i": "img/bank/de/verputzen.webp",
+"s": "gemini"
 }
 ],
 "verrechnen": [
@@ -13014,6 +13754,18 @@
 "s": "chalk"
 }
 ],
+"wahlbeteiligung": [
+{
+"w": "die Wahlbeteiligung",
+"t": [
+"вибор",
+"избир",
+"явка"
+],
+"i": "img/bank/de/wahlbeteiligung.webp",
+"s": "gemini"
+}
+],
 "wandern": [
 {
 "w": "wandern",
@@ -13106,6 +13858,19 @@
 ],
 "i": "img/lx/de95_U13_A2_2026-12-17/wasserhahn.webp",
 "s": "lesson"
+}
+],
+"wasserknappheit": [
+{
+"w": "die Wasserknappheit",
+"t": [
+"води",
+"воды",
+"неста",
+"нехва"
+],
+"i": "img/bank/de/wasserknappheit.webp",
+"s": "gemini"
 }
 ],
 "wechselgeld": [
@@ -13303,6 +14068,17 @@
 "s": "lesson"
 }
 ],
+"weltenbummler": [
+{
+"w": "der Weltenbummler",
+"t": [
+"мандр",
+"путеш"
+],
+"i": "img/bank/de/weltenbummler.webp",
+"s": "gemini"
+}
+],
 "wenig": [
 {
 "w": "wenig",
@@ -13346,6 +14122,18 @@
 ],
 "i": "img/T005/a_werktags.webp",
 "s": "chalk"
+}
+],
+"werkzeugkasten": [
+{
+"w": "der Werkzeugkasten",
+"t": [
+"инстр",
+"ящик",
+"інстр"
+],
+"i": "img/bank/de/werkzeugkasten.webp",
+"s": "gemini"
 }
 ],
 "wetter": [
@@ -13562,6 +14350,28 @@
 ],
 "i": "img/T005/a_winterzeit.webp",
 "s": "chalk"
+}
+],
+"winzer": [
+{
+"w": "der Winzer",
+"t": [
+"винод",
+"винор"
+],
+"i": "img/bank/de/winzer.webp",
+"s": "gemini"
+}
+],
+"wirbelsäule": [
+{
+"w": "die Wirbelsäule",
+"t": [
+"позво",
+"хребе"
+],
+"i": "img/bank/de/wirbelsaeule.webp",
+"s": "gemini"
 }
 ],
 "wirken": [
@@ -13936,6 +14746,18 @@
 ],
 "i": "img/lx/de85_U8_A2_2026-12-10/zelt.webp",
 "s": "lesson"
+}
+],
+"zentralheizung": [
+{
+"w": "die Zentralheizung",
+"t": [
+"опале",
+"отопл",
+"центр"
+],
+"i": "img/bank/de/zentralheizung.webp",
+"s": "gemini"
 }
 ],
 "zerstritten": [
