@@ -1,0 +1,122 @@
+{
+ "1": {
+  "id": "de_fw20m",
+  "text": "Unser Flug ist gestrichen, wir fliegen erst morgen.",
+  "А": "close",
+  "Б": "expr",
+  "files": {
+   "close": "de_fw20m__2",
+   "expr": "de_fw20m__0"
+  }
+ },
+ "2": {
+  "id": "de_fw33m",
+  "text": "Auf dem Brief steht kein Absender.",
+  "А": "expr",
+  "Б": "close",
+  "files": {
+   "expr": "de_fw33m__1",
+   "close": "de_fw33m__0"
+  }
+ },
+ "3": {
+  "id": "de_fw03m",
+  "text": "Die Treppe ist sehr eng.",
+  "А": "expr",
+  "Б": "close",
+  "files": {
+   "expr": "de_fw03m__1",
+   "close": "de_fw03m__2"
+  }
+ },
+ "4": {
+  "id": "de_fw30m",
+  "text": "Der rote Luftballon ist weggeflogen.",
+  "А": "close",
+  "Б": "expr",
+  "files": {
+   "close": "de_fw30m__2",
+   "expr": "de_fw30m__1"
+  }
+ },
+ "5": {
+  "id": "de_fw52m",
+  "text": "In welchem Zeitraum waren Sie krank?",
+  "А": "expr",
+  "Б": "close",
+  "files": {
+   "expr": "de_fw52m__0",
+   "close": "de_fw52m__2"
+  }
+ },
+ "6": {
+  "id": "de_fw17m",
+  "text": "Gute Freunde sind immer für dich da.",
+  "А": "close",
+  "Б": "expr",
+  "files": {
+   "close": "de_fw17m__0",
+   "expr": "de_fw17m__1"
+  }
+ },
+ "7": {
+  "id": "de_fw30m",
+  "text": "Der rote Luftballon ist weggeflogen.",
+  "А": "expr",
+  "Б": "close",
+  "files": {
+   "expr": "de_fw30m__1",
+   "close": "de_fw30m__2"
+  }
+ },
+ "8": {
+  "id": "de_fw20m",
+  "text": "Unser Flug ist gestrichen, wir fliegen erst morgen.",
+  "А": "expr",
+  "Б": "close",
+  "files": {
+   "expr": "de_fw20m__0",
+   "close": "de_fw20m__2"
+  }
+ },
+ "9": {
+  "id": "de_fw17m",
+  "text": "Gute Freunde sind immer für dich da.",
+  "А": "expr",
+  "Б": "close",
+  "files": {
+   "expr": "de_fw17m__1",
+   "close": "de_fw17m__0"
+  }
+ },
+ "10": {
+  "id": "de_fw03m",
+  "text": "Die Treppe ist sehr eng.",
+  "А": "close",
+  "Б": "expr",
+  "files": {
+   "close": "de_fw03m__2",
+   "expr": "de_fw03m__1"
+  }
+ },
+ "11": {
+  "id": "de_fw52m",
+  "text": "In welchem Zeitraum waren Sie krank?",
+  "А": "close",
+  "Б": "expr",
+  "files": {
+   "close": "de_fw52m__2",
+   "expr": "de_fw52m__0"
+  }
+ },
+ "12": {
+  "id": "de_fw33m",
+  "text": "Auf dem Brief steht kein Absender.",
+  "А": "close",
+  "Б": "expr",
+  "files": {
+   "close": "de_fw33m__0",
+   "expr": "de_fw33m__1"
+  }
+ }
+}

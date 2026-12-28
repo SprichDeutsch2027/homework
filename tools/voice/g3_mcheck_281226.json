@@ -1,0 +1,865 @@
+{
+ "pick": [
+  {
+   "id": "de_fw33m",
+   "text": "Auf dem Brief steht kein Absender.",
+   "close": "de_fw33m__0",
+   "expr": "de_fw33m__1",
+   "dist": [
+    0.769,
+    1.3
+   ],
+   "ex": [
+    0.63,
+    3.64
+   ],
+   "dyn": [
+    16.6,
+    16.5
+   ],
+   "move": [
+    49.2,
+    72.8
+   ],
+   "rate": [
+    4.348,
+    4.819
+   ]
+  },
+  {
+   "id": "de_fw20m",
+   "text": "Unser Flug ist gestrichen, wir fliegen erst morgen.",
+   "close": "de_fw20m__2",
+   "expr": "de_fw20m__0",
+   "dist": [
+    1.086,
+    1.561
+   ],
+   "ex": [
+    0.48,
+    2.9
+   ],
+   "dyn": [
+    18.8,
+    20.3
+   ],
+   "move": [
+    40.5,
+    54.4
+   ],
+   "rate": [
+    5.2,
+    4.61
+   ]
+  },
+  {
+   "id": "de_fw52m",
+   "text": "In welchem Zeitraum waren Sie krank?",
+   "close": "de_fw52m__2",
+   "expr": "de_fw52m__0",
+   "dist": [
+    0.884,
+    1.065
+   ],
+   "ex": [
+    -1.17,
+    1.17
+   ],
+   "dyn": [
+    14.3,
+    15.9
+   ],
+   "move": [
+    42.9,
+    55.6
+   ],
+   "rate": [
+    4.639,
+    5.357
+   ]
+  },
+  {
+   "id": "de_fw30m",
+   "text": "Der rote Luftballon ist weggeflogen.",
+   "close": "de_fw30m__2",
+   "expr": "de_fw30m__1",
+   "dist": [
+    0.612,
+    1.145
+   ],
+   "ex": [
+    -0.57,
+    1.76
+   ],
+   "dyn": [
+    16.8,
+    20.3
+   ],
+   "move": [
+    39.0,
+    45.7
+   ],
+   "rate": [
+    5.789,
+    5.67
+   ]
+  },
+  {
+   "id": "de_fw17m",
+   "text": "Gute Freunde sind immer für dich da.",
+   "close": "de_fw17m__0",
+   "expr": "de_fw17m__1",
+   "dist": [
+    1.233,
+    1.731
+   ],
+   "ex": [
+    1.6,
+    3.77
+   ],
+   "dyn": [
+    18.5,
+    22.2
+   ],
+   "move": [
+    50.5,
+    54.8
+   ],
+   "rate": [
+    5.682,
+    6.289
+   ]
+  },
+  {
+   "id": "de_fw03m",
+   "text": "Die Treppe ist sehr eng.",
+   "close": "de_fw03m__2",
+   "expr": "de_fw03m__1",
+   "dist": [
+    0.382,
+    0.838
+   ],
+   "ex": [
+    -1.96,
+    -0.05
+   ],
+   "dyn": [
+    14.9,
+    16.3
+   ],
+   "move": [
+    34.9,
+    44.8
+   ],
+   "rate": [
+    4.878,
+    4.225
+   ]
+  }
+ ],
+ "all": [
+  {
+   "id": "de_fw33m",
+   "text": "Auf dem Brief steht kein Absender.",
+   "close": "de_fw33m__0",
+   "expr": "de_fw33m__1",
+   "dist": [
+    0.769,
+    1.3
+   ],
+   "ex": [
+    0.63,
+    3.64
+   ],
+   "dyn": [
+    16.6,
+    16.5
+   ],
+   "move": [
+    49.2,
+    72.8
+   ],
+   "rate": [
+    4.348,
+    4.819
+   ]
+  },
+  {
+   "id": "de_fw20m",
+   "text": "Unser Flug ist gestrichen, wir fliegen erst morgen.",
+   "close": "de_fw20m__2",
+   "expr": "de_fw20m__0",
+   "dist": [
+    1.086,
+    1.561
+   ],
+   "ex": [
+    0.48,
+    2.9
+   ],
+   "dyn": [
+    18.8,
+    20.3
+   ],
+   "move": [
+    40.5,
+    54.4
+   ],
+   "rate": [
+    5.2,
+    4.61
+   ]
+  },
+  {
+   "id": "de_fw52m",
+   "text": "In welchem Zeitraum waren Sie krank?",
+   "close": "de_fw52m__2",
+   "expr": "de_fw52m__0",
+   "dist": [
+    0.884,
+    1.065
+   ],
+   "ex": [
+    -1.17,
+    1.17
+   ],
+   "dyn": [
+    14.3,
+    15.9
+   ],
+   "move": [
+    42.9,
+    55.6
+   ],
+   "rate": [
+    4.639,
+    5.357
+   ]
+  },
+  {
+   "id": "de_fw30m",
+   "text": "Der rote Luftballon ist weggeflogen.",
+   "close": "de_fw30m__2",
+   "expr": "de_fw30m__1",
+   "dist": [
+    0.612,
+    1.145
+   ],
+   "ex": [
+    -0.57,
+    1.76
+   ],
+   "dyn": [
+    16.8,
+    20.3
+   ],
+   "move": [
+    39.0,
+    45.7
+   ],
+   "rate": [
+    5.789,
+    5.67
+   ]
+  },
+  {
+   "id": "de_fw17m",
+   "text": "Gute Freunde sind immer für dich da.",
+   "close": "de_fw17m__0",
+   "expr": "de_fw17m__1",
+   "dist": [
+    1.233,
+    1.731
+   ],
+   "ex": [
+    1.6,
+    3.77
+   ],
+   "dyn": [
+    18.5,
+    22.2
+   ],
+   "move": [
+    50.5,
+    54.8
+   ],
+   "rate": [
+    5.682,
+    6.289
+   ]
+  },
+  {
+   "id": "de_fw06m",
+   "text": "In Europa ist das nicht einheitlich geregelt.",
+   "close": "de_fw06m__1",
+   "expr": "de_fw06m__2",
+   "dist": [
+    0.802,
+    0.854
+   ],
+   "ex": [
+    -1.21,
+    0.88
+   ],
+   "dyn": [
+    15.3,
+    18.5
+   ],
+   "move": [
+    39.5,
+    44.8
+   ],
+   "rate": [
+    6.132,
+    5.727
+   ]
+  },
+  {
+   "id": "de_fw03m",
+   "text": "Die Treppe ist sehr eng.",
+   "close": "de_fw03m__2",
+   "expr": "de_fw03m__1",
+   "dist": [
+    0.382,
+    0.838
+   ],
+   "ex": [
+    -1.96,
+    -0.05
+   ],
+   "dyn": [
+    14.9,
+    16.3
+   ],
+   "move": [
+    34.9,
+    44.8
+   ],
+   "rate": [
+    4.878,
+    4.225
+   ]
+  },
+  {
+   "id": "de_fw07m",
+   "text": "Oh nein, so eine lange Schlange!",
+   "close": "de_fw07m__2",
+   "expr": "de_fw07m__0",
+   "dist": [
+    1.153,
+    1.176
+   ],
+   "ex": [
+    -5.19,
+    -3.33
+   ],
+   "dyn": [
+    8.8,
+    12.3
+   ],
+   "move": [
+    30.2,
+    33.1
+   ],
+   "rate": [
+    5.114,
+    4.225
+   ]
+  },
+  {
+   "id": "de_fw51m",
+   "text": "In kleinen Teams kann man sich besser einbringen.",
+   "close": "de_fw51m__1",
+   "expr": "de_fw51m__2",
+   "dist": [
+    0.484,
+    1.054
+   ],
+   "ex": [
+    -2.17,
+    -0.33
+   ],
+   "dyn": [
+    14.7,
+    16.4
+   ],
+   "move": [
+    33.7,
+    42.5
+   ],
+   "rate": [
+    6.0,
+    5.854
+   ]
+  },
+  {
+   "id": "de_fw19m",
+   "text": "Tom hat blondes Haar und grüne Augen.",
+   "close": "de_fw19m__1",
+   "expr": "de_fw19m__0",
+   "dist": [
+    0.647,
+    1.751
+   ],
+   "ex": [
+    -1.14,
+    0.61
+   ],
+   "dyn": [
+    16.2,
+    13.1
+   ],
+   "move": [
+    36.8,
+    60.9
+   ],
+   "rate": [
+    4.902,
+    4.785
+   ]
+  },
+  {
+   "id": "de_fw18m",
+   "text": "In Gesprächen sollte ich mich mehr zurücknehmen.",
+   "close": "de_fw18m__2",
+   "expr": "de_fw18m__0",
+   "dist": [
+    0.881,
+    1.089
+   ],
+   "ex": [
+    -1.26,
+    0.39
+   ],
+   "dyn": [
+    15.1,
+    16.0
+   ],
+   "move": [
+    39.5,
+    49.3
+   ],
+   "rate": [
+    6.25,
+    6.132
+   ]
+  },
+  {
+   "id": "de_fw47m",
+   "text": "Max legt seine Nudeln auf das Kassenband.",
+   "close": "de_fw47m__0",
+   "expr": "de_fw47m__2",
+   "dist": [
+    0.678,
+    0.865
+   ],
+   "ex": [
+    -1.5,
+    0.14
+   ],
+   "dyn": [
+    16.3,
+    17.0
+   ],
+   "move": [
+    33.7,
+    44.1
+   ],
+   "rate": [
+    5.446,
+    5.528
+   ]
+  },
+  {
+   "id": "de_fw21m",
+   "text": "Pass auf, die Kugel ist aus Glas!",
+   "close": "de_fw21m__0",
+   "expr": "de_fw21m__1",
+   "dist": [
+    0.878,
+    0.974
+   ],
+   "ex": [
+    -0.32,
+    1.27
+   ],
+   "dyn": [
+    16.8,
+    17.8
+   ],
+   "move": [
+    41.2,
+    50.0
+   ],
+   "rate": [
+    4.545,
+    4.678
+   ]
+  },
+  {
+   "id": "de_fw48m",
+   "text": "Welche Kaffeespezialität können Sie mir empfehlen?",
+   "close": "de_fw48m__1",
+   "expr": "de_fw48m__0",
+   "dist": [
+    0.838,
+    1.181
+   ],
+   "ex": [
+    -0.64,
+    0.91
+   ],
+   "dyn": [
+    16.4,
+    18.1
+   ],
+   "move": [
+    40.0,
+    46.4
+   ],
+   "rate": [
+    6.073,
+    5.435
+   ]
+  },
+  {
+   "id": "de_fw24m",
+   "text": "Die ersten Aufgaben waren ganz leicht.",
+   "close": "de_fw24m__0",
+   "expr": "de_fw24m__1",
+   "dist": [
+    1.069,
+    1.176
+   ],
+   "ex": [
+    -2.08,
+    -0.6
+   ],
+   "dyn": [
+    14.6,
+    15.8
+   ],
+   "move": [
+    35.0,
+    42.3
+   ],
+   "rate": [
+    5.291,
+    5.714
+   ]
+  },
+  {
+   "id": "de_fw57m",
+   "text": "Die alte Brücke ist schön.",
+   "close": "de_fw57m__1",
+   "expr": "de_fw57m__0",
+   "dist": [
+    1.381,
+    1.672
+   ],
+   "ex": [
+    1.58,
+    3.04
+   ],
+   "dyn": [
+    13.3,
+    18.3
+   ],
+   "move": [
+    67.7,
+    62.4
+   ],
+   "rate": [
+    6.195,
+    4.965
+   ]
+  },
+  {
+   "id": "de_fw05m",
+   "text": "Die Darstellung im Lehrbuch ist leicht zu verstehen.",
+   "close": "de_fw05m__1",
+   "expr": "de_fw05m__0",
+   "dist": [
+    0.721,
+    1.038
+   ],
+   "ex": [
+    -2.08,
+    -0.82
+   ],
+   "dyn": [
+    14.3,
+    14.3
+   ],
+   "move": [
+    35.8,
+    45.7
+   ],
+   "rate": [
+    5.508,
+    5.417
+   ]
+  },
+  {
+   "id": "de_fw25m",
+   "text": "Heute habe ich keine Lust zu kochen.",
+   "close": "de_fw25m__0",
+   "expr": "de_fw25m__2",
+   "dist": [
+    0.804,
+    1.149
+   ],
+   "ex": [
+    0.59,
+    1.81
+   ],
+   "dyn": [
+    18.4,
+    18.0
+   ],
+   "move": [
+    42.7,
+    53.8
+   ],
+   "rate": [
+    6.832,
+    6.667
+   ]
+  },
+  {
+   "id": "de_fw11m",
+   "text": "Lea findet einen roten Kuli unter dem Sessel.",
+   "close": "de_fw11m__1",
+   "expr": "de_fw11m__2",
+   "dist": [
+    0.64,
+    1.263
+   ],
+   "ex": [
+    -1.29,
+    -0.2
+   ],
+   "dyn": [
+    15.1,
+    17.2
+   ],
+   "move": [
+    39.4,
+    40.7
+   ],
+   "rate": [
+    5.932,
+    5.761
+   ]
+  },
+  {
+   "id": "de_fw23m",
+   "text": "Im Preis ist Halbpension dabei.",
+   "close": "de_fw23m__0",
+   "expr": "de_fw23m__1",
+   "dist": [
+    0.552,
+    1.146
+   ],
+   "ex": [
+    -1.76,
+    -0.9
+   ],
+   "dyn": [
+    14.9,
+    15.1
+   ],
+   "move": [
+    36.4,
+    42.2
+   ],
+   "rate": [
+    4.878,
+    4.124
+   ]
+  },
+  {
+   "id": "de_fw26m",
+   "text": "Bei so viel Niederschlag verschiebe ich die Radtour.",
+   "close": "de_fw26m__1",
+   "expr": "de_fw26m__2",
+   "dist": [
+    0.875,
+    0.894
+   ],
+   "ex": [
+    0.61,
+    1.07
+   ],
+   "dyn": [
+    17.0,
+    17.8
+   ],
+   "move": [
+    47.8,
+    48.4
+   ],
+   "rate": [
+    5.603,
+    5.778
+   ]
+  },
+  {
+   "id": "de_fw01m",
+   "text": "Und ich musste noch einkaufen für die Party.",
+   "close": "de_fw01m__2",
+   "expr": "de_fw01m__1",
+   "dist": [
+    0.911,
+    1.109
+   ],
+   "ex": [
+    1.02,
+    1.34
+   ],
+   "dyn": [
+    18.7,
+    18.2
+   ],
+   "move": [
+    45.3,
+    49.3
+   ],
+   "rate": [
+    6.486,
+    5.687
+   ]
+  },
+  {
+   "id": "de_fw12m",
+   "text": "Welchen Film siehst du in den Ferien gern?",
+   "close": "de_fw12m__0",
+   "expr": "de_fw12m__2",
+   "dist": [
+    0.729,
+    1.117
+   ],
+   "ex": [
+    -0.01,
+    0.29
+   ],
+   "dyn": [
+    17.3,
+    18.1
+   ],
+   "move": [
+    41.9,
+    41.5
+   ],
+   "rate": [
+    4.854,
+    5.263
+   ]
+  },
+  {
+   "id": "de_fw55m",
+   "text": "Vorsicht, das ist eine bekannte Masche von Betrügern!",
+   "close": "de_fw55m__0",
+   "expr": "de_fw55m__2",
+   "dist": [
+    1.013,
+    1.16
+   ],
+   "ex": [
+    0.63,
+    0.92
+   ],
+   "dyn": [
+    16.9,
+    17.0
+   ],
+   "move": [
+    48.1,
+    50.2
+   ],
+   "rate": [
+    5.618,
+    5.725
+   ]
+  },
+  {
+   "id": "de_fw41m",
+   "text": "Die Autobahnfahrt war leicht, die Nachtfahrt nicht.",
+   "close": "de_fw41m__1",
+   "expr": "de_fw41m__2",
+   "dist": [
+    0.594,
+    0.78
+   ],
+   "ex": [
+    0.03,
+    0.27
+   ],
+   "dyn": [
+    18.1,
+    20.3
+   ],
+   "move": [
+    39.4,
+    34.0
+   ],
+   "rate": [
+    5.023,
+    4.681
+   ]
+  },
+  {
+   "id": "de_fw56m",
+   "text": "Das Haus hat fünf Stockwerke.",
+   "close": "de_fw56m__2",
+   "expr": "de_fw56m__1",
+   "dist": [
+    0.868,
+    0.984
+   ],
+   "ex": [
+    1.12,
+    1.3
+   ],
+   "dyn": [
+    19.3,
+    19.1
+   ],
+   "move": [
+    43.9,
+    45.9
+   ],
+   "rate": [
+    4.545,
+    4.636
+   ]
+  },
+  {
+   "id": "de_fw00m",
+   "text": "Nach dem Rundgang kenne ich das Büro.",
+   "close": "de_fw00m__1",
+   "expr": "de_fw00m__2",
+   "dist": [
+    0.796,
+    0.892
+   ],
+   "ex": [
+    -0.97,
+    -0.94
+   ],
+   "dyn": [
+    15.9,
+    16.6
+   ],
+   "move": [
+    39.1,
+    37.1
+   ],
+   "rate": [
+    5.181,
+    5.076
+   ]
+  }
+ ],
+ "_note": "close — ближе к чтецам Tatoeba, expr — выразительнее (dyn + move); голос m6, run 52259633632"
+}
