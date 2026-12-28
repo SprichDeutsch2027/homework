@@ -80,6 +80,18 @@ def pic(w, u, r):     # картинка базы — только если со
         t = (u + " " + r).lower().replace("’", "").replace("'", "")
         if any(z and z in t for z in o.get("t", [])) and "words/" + o["i"] in IM: return o["i"]
     return ""
+Z2 = {}; O2 = []      # sinn2.txt: значение слова именно на этой станции; пока примера нет в записях — слово без примера, но не с чужим
+for l in open("tools/welt/sinn2.txt"):
+    if l[0] != "#" and l.strip():
+        z = [x.strip() for x in l.split("|")]; Z2[int(z[0]), z[1]] = z[2:] + [""] * (8 - len(z))
+def S2(i, out):
+    for x in out:
+        z = Z2.get((i, x[0]))
+        if not z: continue
+        u, r, s, su, sr, pc = z[:6]; x[1] = u or x[1]; x[2] = r or x[2]; a = s.index("*"); c = s.replace("*", ""); n = s.index("*", a + 1) - a - 1; O2.append((i, x[0], heard(c)))
+        if heard(c): x[3:8] = [c, a, n, su, sr]
+        elif u or pc: x[3:8] = [x[0], 0, len(x[0]), x[1], x[2]]      # прежний пример — про другое значение
+        if pc and pc != "!": x[10] = "" if pc == "-" else pc
 I = []; need = Counter(); C = Counter(); os.makedirs("welt/t", exist_ok=True)
 for p in sorted(glob.glob("words/data/topics/T*.json")):
     t = json.load(open(p)); W = []; US = set(); order = []; cs = (t.get("sets") or {}).get("course") or {}
@@ -104,9 +116,11 @@ for p in sorted(glob.glob("words/data/topics/T*.json")):
     t["id"] in SHOW and print(t["id"], t["name"], len(W), [(o[1], o[3]) for o in sorted(order, key=lambda o: o[0])][:26]); W.sort(key=lambda x: (x[1], x[0])); t["level"] in ("B2", "C1") and W.sort(key=lambda x: (0 if rk(x[2][0]) >= 4 else 1 if rk(x[2][0]) == 3 else 2 if rk(x[2][0]) == 2 else 3, x[1], x[0])); GW = [x for x in W if x[3]]; L = [x[2] for x in GW] + [x[2] for x in W if not x[3]][:max(0, 8 - len(GW))]; t["level"] in ("B2", "C1") and (L := [x for x in L if rk(x[0]) >= 3] + [x for x in L if rk(x[0]) < 3][:max(2, 8 - sum(rk(x[0]) >= 3 for x in L))]); ph = [x for x in L if x[8] == "p"][:4]; seen = set(); out = []
     for x in L[:14 - len(ph)] + ph + L:      # одно предложение — одно слово: два слова с одной фразой рядом не ставим
         if x[0] not in seen and len(out) < 14 and x[3] not in {y[3] for y in out}: seen.add(x[0]); out.append(x); UG[x[3]] += 1; x[6] or NOUK.update({x[3]: x[7]})
-    PC = [x.append(pic(x[0], x[1], x[2])) for x in out]; C[len(out)] += 1; json.dump({"id": t["id"], "n": t["name"], "l": t["line"], "lv": t["level"], "w": out}, open(f"welt/t/{t['id']:03d}.json", "w"), ensure_ascii=False, separators=(",", ":")); I.append([t["id"], t["name"], t["line"], t["level"], len(out)])
+    PC = [x.append(pic(x[0], x[1], x[2])) for x in out]; S2(t["id"], out); C[len(out)] += 1; json.dump({"id": t["id"], "n": t["name"], "l": t["line"], "lv": t["level"], "w": out}, open(f"welt/t/{t['id']:03d}.json", "w"), ensure_ascii=False, separators=(",", ":")); I.append([t["id"], t["name"], t["line"], t["level"], len(out)])
 json.dump(I, open("welt/t/index.json", "w"), ensure_ascii=False, separators=(",", ":")); print(sorted(C.items())); print("меньше 8:", [(x[0], x[4]) for x in I if x[4] < 8])
 json.dump(NOUK, open("/tmp/nouk.json", "w"), ensure_ascii=False); print("без украинского перевода:", len(NOUK))
 json.dump(FREMD, open("/tmp/fremd.json", "w"), ensure_ascii=False); print("другое значение или вольный перевод:", len(FREMD))
 print("нет примера в нужном значении:", MISS)
 json.dump(WANT, open("/tmp/want.json", "w"), ensure_ascii=False)
+print("уточнено значений:", len(O2), "с записью", sum(o[2] for o in O2), "нет на станции:", [k for k in Z2 if not any(o[:2] == k for o in O2)])
+json.dump([[i, w, z[2].replace("*", ""), z[3], z[4]] for (i, w), z in Z2.items() if not heard(z[2].replace("*", ""))], open("/tmp/want2.json", "w"), ensure_ascii=False)

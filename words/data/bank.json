@@ -13,6 +13,21 @@
 "s": "lesson"
 }
 ],
+"abbiegen": [
+{
+"w": "abbiegen",
+"t": [
+"вулиц",
+"другу",
+"повер",
+"повор",
+"улицу",
+"іншу"
+],
+"i": "img/bank/de/abbiegen.webp",
+"s": "gemini"
+}
+],
 "abbrechen": [
 {
 "w": "abbrechen",
@@ -340,6 +355,29 @@
 "s": "chalk"
 }
 ],
+"abschleppen": [
+{
+"w": "abschleppen",
+"t": [
+"авто",
+"еваку",
+"эваку"
+],
+"i": "img/bank/de/abschleppen.webp",
+"s": "gemini"
+}
+],
+"abschleppwagen": [
+{
+"w": "der Abschleppwagen",
+"t": [
+"еваку",
+"эваку"
+],
+"i": "img/bank/de/abschleppwagen.webp",
+"s": "gemini"
+}
+],
 "abschließen": [
 {
 "w": "abschließen",
@@ -460,6 +498,18 @@
 "s": "lesson"
 }
 ],
+"abwaschen": [
+{
+"w": "abwaschen",
+"t": [
+"мити",
+"мыть",
+"посуд"
+],
+"i": "img/bank/de/abwaschen.webp",
+"s": "gemini"
+}
+],
 "abwechseln": [
 {
 "w": "sich abwechseln",
@@ -469,6 +519,15 @@
 ],
 "i": "img/lx/de91_U9_A2_2026-12-03/sich_abwechseln.webp",
 "s": "lesson"
+},
+{
+"w": "sich abwechseln",
+"t": [
+"чергу",
+"черед"
+],
+"i": "img/bank/de/abwechseln.webp",
+"s": "gemini"
 }
 ],
 "abwechslungsreich": [
@@ -535,6 +594,18 @@
 ],
 "i": "img/lx/de81_U14_B1_2026-12-20/akku.webp",
 "s": "lesson"
+}
+],
+"akkuschrauber": [
+{
+"w": "der Akkuschrauber",
+"t": [
+"аккум",
+"акуму",
+"шуруп"
+],
+"i": "img/bank/de/akkuschrauber.webp",
+"s": "gemini"
 }
 ],
 "aktivurlaub": [
@@ -1199,6 +1270,17 @@
 "s": "gemini"
 }
 ],
+"arbeitsvertrag": [
+{
+"w": "der Arbeitsvertrag",
+"t": [
+"догов",
+"трудо"
+],
+"i": "img/bank/de/arbeitsvertrag.webp",
+"s": "gemini"
+}
+],
 "arbeitszimmer": [
 {
 "w": "das Arbeitszimmer",
@@ -1352,6 +1434,17 @@
 "s": "lesson"
 }
 ],
+"aufhellen": [
+{
+"w": "aufhellen",
+"t": [
+"освет",
+"освіт"
+],
+"i": "img/bank/de/aufhellen.webp",
+"s": "gemini"
+}
+],
 "aufladen": [
 {
 "w": "aufladen",
@@ -1389,6 +1482,17 @@
 ],
 "i": "img/lx/de96_U14_A2_2026-12-20/aufpassen.webp",
 "s": "lesson"
+}
+],
+"aufpassen auf": [
+{
+"w": "aufpassen auf",
+"t": [
+"догля",
+"присм"
+],
+"i": "img/bank/de/aufpassen_auf.webp",
+"s": "gemini"
 }
 ],
 "aufrunden": [
@@ -1448,6 +1552,17 @@
 "s": "lesson"
 }
 ],
+"aufwachen": [
+{
+"w": "aufwachen",
+"t": [
+"проки",
+"просы"
+],
+"i": "img/bank/de/aufwachen.webp",
+"s": "gemini"
+}
+],
 "aufwachsen": [
 {
 "w": "aufwachsen",
@@ -1478,6 +1593,18 @@
 "око"
 ],
 "i": "img/bank/de/auge.webp",
+"s": "gemini"
+}
+],
+"ausblasen": [
+{
+"w": "ausblasen",
+"t": [
+"задут",
+"свечи",
+"свічк"
+],
+"i": "img/bank/de/ausblasen.webp",
 "s": "gemini"
 }
 ],
@@ -1774,6 +1901,29 @@
 "s": "gemini"
 }
 ],
+"autor": [
+{
+"w": "der Autor",
+"t": [
+"автор"
+],
+"i": "img/bank/de/autor.webp",
+"s": "gemini"
+}
+],
+"azubi": [
+{
+"w": "der Azubi",
+"t": [
+"предп",
+"підпр",
+"учени",
+"учень"
+],
+"i": "img/bank/de/azubi.webp",
+"s": "gemini"
+}
+],
 "baby": [
 {
 "w": "das Baby",
@@ -1783,6 +1933,17 @@
 ],
 "i": "img/T006/a_baby.webp",
 "s": "chalk"
+}
+],
+"backen": [
+{
+"w": "backen",
+"t": [
+"пекти",
+"печь"
+],
+"i": "img/bank/de/backen.webp",
+"s": "gemini"
 }
 ],
 "backpacking": [
@@ -1871,6 +2032,16 @@
 "s": "lesson"
 }
 ],
+"ball": [
+{
+"w": "der Ball",
+"t": [
+"мяч"
+],
+"i": "img/bank/de/ball.webp",
+"s": "gemini"
+}
+],
 "banane": [
 {
 "w": "die Banane",
@@ -1892,6 +2063,16 @@
 ],
 "i": "img/lx/de89_U12_A2_2026-12-24/band.webp",
 "s": "lesson"
+},
+{
+"w": "das Band",
+"t": [
+"багаж",
+"лента",
+"стріч"
+],
+"i": "img/bank/de/band.webp",
+"s": "gemini"
 }
 ],
 "bank": [
@@ -1937,6 +2118,17 @@
 "s": "lesson"
 }
 ],
+"basteln": [
+{
+"w": "basteln",
+"t": [
+"майст",
+"масте"
+],
+"i": "img/bank/de/basteln.webp",
+"s": "gemini"
+}
+],
 "bauch": [
 {
 "w": "der Bauch",
@@ -1976,6 +2168,29 @@
 "дерев"
 ],
 "i": "img/bank/de/baum.webp",
+"s": "gemini"
+}
+],
+"baustelle": [
+{
+"w": "die Baustelle",
+"t": [
+"будів",
+"майда",
+"строй"
+],
+"i": "img/bank/de/baustelle.webp",
+"s": "gemini"
+}
+],
+"beamer": [
+{
+"w": "der Beamer",
+"t": [
+"проек",
+"проєк"
+],
+"i": "img/bank/de/beamer.webp",
 "s": "gemini"
 }
 ],
@@ -2036,6 +2251,15 @@
 ],
 "i": "img/T001/a_sich-bedanken.webp",
 "s": "chalk"
+},
+{
+"w": "sich bedanken",
+"t": [
+"благо",
+"дякув"
+],
+"i": "img/bank/de/bedanken.webp",
+"s": "gemini"
 }
 ],
 "begeistert": [
@@ -2131,6 +2355,17 @@
 ],
 "i": "img/lx/de28_U7_B1_2026-12-17/beissen.webp",
 "s": "lesson"
+}
+],
+"bekommen": [
+{
+"w": "bekommen",
+"t": [
+"отрим",
+"получ"
+],
+"i": "img/bank/de/bekommen.webp",
+"s": "gemini"
 }
 ],
 "bemalen": [
@@ -2326,6 +2561,15 @@
 ],
 "i": "img/lx/de7_U3_A2_2026-12-01/sich_beschweren.webp",
 "s": "lesson"
+},
+{
+"w": "sich beschweren",
+"t": [
+"жалов",
+"скарж"
+],
+"i": "img/bank/de/beschweren.webp",
+"s": "gemini"
 }
 ],
 "beschweren über": [
@@ -2358,6 +2602,28 @@
 "осмот"
 ],
 "i": "img/bank/de/besichtigung.webp",
+"s": "gemini"
+}
+],
+"besprechung": [
+{
+"w": "die Besprechung",
+"t": [
+"нарад",
+"совещ"
+],
+"i": "img/bank/de/besprechung.webp",
+"s": "gemini"
+}
+],
+"besteck": [
+{
+"w": "das Besteck",
+"t": [
+"прибо",
+"столо"
+],
+"i": "img/bank/de/besteck.webp",
 "s": "gemini"
 }
 ],
@@ -2488,6 +2754,15 @@
 ],
 "i": "img/bank/de/bewerben_um.webp",
 "s": "gemini"
+},
+{
+"w": "sich bewerben um",
+"t": [
+"заявк",
+"подав"
+],
+"i": "img/bank/de/bewerben_um_2.webp",
+"s": "gemini"
 }
 ],
 "bewerbung": [
@@ -2537,6 +2812,17 @@
 "плати"
 ],
 "i": "img/bank/de/bezahlen.webp",
+"s": "gemini"
+}
+],
+"bibliothek": [
+{
+"w": "die Bibliothek",
+"t": [
+"библи",
+"біблі"
+],
+"i": "img/bank/de/bibliothek.webp",
 "s": "gemini"
 }
 ],
@@ -2806,6 +3092,18 @@
 "s": "lesson"
 }
 ],
+"blutdruck": [
+{
+"w": "der Blutdruck",
+"t": [
+"давле",
+"кровя",
+"тиск"
+],
+"i": "img/bank/de/blutdruck.webp",
+"s": "gemini"
+}
+],
 "blutdruck messen": [
 {
 "w": "Blutdruck messen (misst",
@@ -2839,6 +3137,17 @@
 ],
 "i": "img/lx/de92_U10_A2_2026-12-07/bohren.webp",
 "s": "lesson"
+}
+],
+"bohrer": [
+{
+"w": "der Bohrer",
+"t": [
+"сверд",
+"сверл"
+],
+"i": "img/bank/de/bohrer.webp",
+"s": "gemini"
 }
 ],
 "bohrmaschine": [
@@ -2905,6 +3214,17 @@
 "широк"
 ],
 "i": "img/bank/de/breit.webp",
+"s": "gemini"
+}
+],
+"bremse": [
+{
+"w": "die Bremse",
+"t": [
+"гальм",
+"тормо"
+],
+"i": "img/bank/de/bremse.webp",
 "s": "gemini"
 }
 ],
@@ -3045,6 +3365,16 @@
 ],
 "i": "img/T003/a_buchstabieren.webp",
 "s": "chalk"
+},
+{
+"w": "buchstabieren",
+"t": [
+"буква",
+"говор",
+"казат"
+],
+"i": "img/bank/de/buchstabieren.webp",
+"s": "gemini"
 }
 ],
 "budget": [
@@ -3142,6 +3472,19 @@
 ],
 "i": "img/lx/de89_U11_B1_2026-12-10/buehne.webp",
 "s": "lesson"
+}
+],
+"bürgeramt": [
+{
+"w": "das Bürgeramt",
+"t": [
+"гражд",
+"грома",
+"обслу",
+"центр"
+],
+"i": "img/bank/de/buergeramt.webp",
+"s": "gemini"
 }
 ],
 "bürgersteig": [
@@ -3340,6 +3683,30 @@
 "s": "gemini"
 }
 ],
+"creme": [
+{
+"w": "die Creme",
+"t": [
+"крем"
+],
+"i": "img/bank/de/creme.webp",
+"s": "gemini"
+}
+],
+"currywurst": [
+{
+"w": "die Currywurst",
+"t": [
+"карри",
+"каррі",
+"ковба",
+"колба",
+"соусо"
+],
+"i": "img/bank/de/currywurst.webp",
+"s": "gemini"
+}
+],
 "dachdecker": [
 {
 "w": "der Dachdecker",
@@ -3444,6 +3811,19 @@
 "s": "lesson"
 }
 ],
+"den boden wischen": [
+{
+"w": "den Boden wischen",
+"t": [
+"мити",
+"мыть",
+"пол",
+"підло"
+],
+"i": "img/bank/de/den_boden_wischen.webp",
+"s": "gemini"
+}
+],
 "den horizont erweitern": [
 {
 "w": "den Horizont erweitern",
@@ -3495,6 +3875,29 @@
 "s": "chalk"
 }
 ],
+"den tisch decken": [
+{
+"w": "den Tisch decken",
+"t": [
+"накри",
+"накры",
+"стол",
+"стіл"
+],
+"i": "img/bank/de/den_tisch_decken.webp",
+"s": "gemini"
+}
+],
+"deo": [
+{
+"w": "das Deo",
+"t": [
+"дезод"
+],
+"i": "img/bank/de/deo.webp",
+"s": "gemini"
+}
+],
 "deutlich": [
 {
 "w": "deutlich",
@@ -3530,6 +3933,17 @@
 ],
 "i": "img/T002/a_dialekt.webp",
 "s": "chalk"
+}
+],
+"dieb": [
+{
+"w": "der Dieb",
+"t": [
+"вор",
+"злоді"
+],
+"i": "img/bank/de/dieb.webp",
+"s": "gemini"
 }
 ],
 "dienstag": [
@@ -3575,6 +3989,17 @@
 "прямо"
 ],
 "i": "img/bank/de/direkt.webp",
+"s": "gemini"
+}
+],
+"diskutieren": [
+{
+"w": "diskutieren",
+"t": [
+"обгов",
+"обсуж"
+],
+"i": "img/bank/de/diskutieren.webp",
 "s": "gemini"
 }
 ],
@@ -3678,6 +4103,17 @@
 "s": "lesson"
 }
 ],
+"dosierung": [
+{
+"w": "die Dosierung",
+"t": [
+"дозир",
+"дозув"
+],
+"i": "img/bank/de/dosierung.webp",
+"s": "gemini"
+}
+],
 "dran sein": [
 {
 "w": "dran sein",
@@ -3743,6 +4179,22 @@
 ],
 "i": "img/T004/a_drittel.webp",
 "s": "chalk"
+}
+],
+"drogerie": [
+{
+"w": "die Drogerie",
+"t": [
+"бытов",
+"косме",
+"магаз",
+"побут",
+"та",
+"химии",
+"хімії"
+],
+"i": "img/bank/de/drogerie.webp",
+"s": "gemini"
 }
 ],
 "drosseln": [
@@ -4129,6 +4581,16 @@
 "s": "lesson"
 }
 ],
+"einchecken": [
+{
+"w": "einchecken",
+"t": [
+"засел"
+],
+"i": "img/bank/de/einchecken.webp",
+"s": "gemini"
+}
+],
 "eincremen": [
 {
 "w": "sich eincremen",
@@ -4138,6 +4600,16 @@
 ],
 "i": "img/lx/de96_U14_A2_2026-12-20/sich_eincremen.webp",
 "s": "lesson"
+},
+{
+"w": "sich eincremen",
+"t": [
+"кремо",
+"мазат",
+"намащ"
+],
+"i": "img/bank/de/eincremen.webp",
+"s": "gemini"
 }
 ],
 "eine nummer größer": [
@@ -4179,6 +4651,18 @@
 ],
 "i": "img/lx/de52_U6_B1_2026-12-02/einen_guten_eindruck_machen.webp",
 "s": "lesson"
+}
+],
+"einen helm tragen": [
+{
+"w": "einen Helm tragen",
+"t": [
+"носит",
+"шлем",
+"шолом"
+],
+"i": "img/bank/de/einen_helm_tragen.webp",
+"s": "gemini"
 }
 ],
 "einen termin ausmachen": [
@@ -4362,6 +4846,29 @@
 "s": "lesson"
 }
 ],
+"einpacken": [
+{
+"w": "einpacken",
+"t": [
+"пакув",
+"склад",
+"упако"
+],
+"i": "img/bank/de/einpacken.webp",
+"s": "gemini"
+}
+],
+"einparken": [
+{
+"w": "einparken",
+"t": [
+"парко",
+"парку"
+],
+"i": "img/bank/de/einparken.webp",
+"s": "gemini"
+}
+],
 "einplanen": [
 {
 "w": "einplanen",
@@ -4524,6 +5031,19 @@
 "s": "gemini"
 }
 ],
+"elternabend": [
+{
+"w": "der Elternabend",
+"t": [
+"батьк",
+"збори",
+"родит",
+"собра"
+],
+"i": "img/bank/de/elternabend.webp",
+"s": "gemini"
+}
+],
 "elternbeitrag": [
 {
 "w": "der Elternbeitrag",
@@ -4535,6 +5055,19 @@
 ],
 "i": "img/lx/de77_U10_B1_2026-12-07/elternbeitrag.webp",
 "s": "lesson"
+}
+],
+"elterngespräch": [
+{
+"w": "das Elterngespräch",
+"t": [
+"батьк",
+"бесед",
+"родит",
+"розмо"
+],
+"i": "img/bank/de/elterngespraech.webp",
+"s": "gemini"
 }
 ],
 "empathie": [
@@ -4755,6 +5288,18 @@
 "s": "lesson"
 }
 ],
+"erde": [
+{
+"w": "die Erde",
+"t": [
+"земля",
+"почва",
+"ґрунт"
+],
+"i": "img/bank/de/erde.webp",
+"s": "gemini"
+}
+],
 "erdgeschoss": [
 {
 "w": "das Erdgeschoss",
@@ -4893,6 +5438,19 @@
 "урожа"
 ],
 "i": "img/bank/de/ernte.webp",
+"s": "gemini"
+}
+],
+"ernten": [
+{
+"w": "ernten",
+"t": [
+"врожа",
+"збира",
+"собир",
+"урожа"
+],
+"i": "img/bank/de/ernten.webp",
 "s": "gemini"
 }
 ],
@@ -5066,6 +5624,17 @@
 "s": "chalk"
 }
 ],
+"fach": [
+{
+"w": "das Fach",
+"t": [
+"комір",
+"ячейк"
+],
+"i": "img/bank/de/fach.webp",
+"s": "gemini"
+}
+],
 "fachberaterin": [
 {
 "w": "die Fachberaterin",
@@ -5128,6 +5697,19 @@
 "s": "gemini"
 }
 ],
+"fahrlehrer": [
+{
+"w": "der Fahrlehrer",
+"t": [
+"водін",
+"вожде",
+"инстр",
+"інстр"
+],
+"i": "img/bank/de/fahrlehrer.webp",
+"s": "gemini"
+}
+],
 "fahrplan": [
 {
 "w": "der Fahrplan",
@@ -5172,6 +5754,16 @@
 ],
 "i": "img/lx/de44_U4_B1_2026-12-02/fahrradstreifen.webp",
 "s": "lesson"
+}
+],
+"falafel": [
+{
+"w": "die Falafel",
+"t": [
+"фалаф"
+],
+"i": "img/bank/de/falafel.webp",
+"s": "gemini"
 }
 ],
 "falsch": [
@@ -5344,6 +5936,20 @@
 "s": "lesson"
 }
 ],
+"feierabend machen": [
+{
+"w": "Feierabend machen",
+"t": [
+"день",
+"закон",
+"закін",
+"рабоч",
+"робоч"
+],
+"i": "img/bank/de/feierabend_machen.webp",
+"s": "gemini"
+}
+],
 "feierabendbier": [
 {
 "w": "das Feierabendbier",
@@ -5429,6 +6035,17 @@
 "s": "lesson"
 }
 ],
+"ferien": [
+{
+"w": "die Ferien",
+"t": [
+"каник",
+"канік"
+],
+"i": "img/bank/de/ferien.webp",
+"s": "gemini"
+}
+],
 "ferienhaus": [
 {
 "w": "das Ferienhaus",
@@ -5474,6 +6091,18 @@
 "s": "lesson"
 }
 ],
+"fernbus": [
+{
+"w": "der Fernbus",
+"t": [
+"автоб",
+"между",
+"міжмі"
+],
+"i": "img/bank/de/fernbus.webp",
+"s": "gemini"
+}
+],
 "fernsehen": [
 {
 "w": "fernsehen",
@@ -5484,6 +6113,16 @@
 ],
 "i": "img/lx/de27_U10_A1_2026-12-04/fernsehen.webp",
 "s": "lesson"
+}
+],
+"fernseher": [
+{
+"w": "der Fernseher",
+"t": [
+"телев"
+],
+"i": "img/bank/de/fernseher.webp",
+"s": "gemini"
 }
 ],
 "fest": [
@@ -5506,6 +6145,19 @@
 ],
 "i": "img/lx/de47_U4_A2_2026-12-01/festlich.webp",
 "s": "lesson"
+}
+],
+"feucht": [
+{
+"w": "feucht",
+"t": [
+"влажн",
+"волог",
+"сирий",
+"сырой"
+],
+"i": "img/bank/de/feucht.webp",
+"s": "gemini"
 }
 ],
 "feuer": [
@@ -5564,6 +6216,17 @@
 ],
 "i": "img/lx/de8_U6_Starter_2026-12-04/finden.webp",
 "s": "lesson"
+}
+],
+"firma": [
+{
+"w": "die Firma",
+"t": [
+"фирма",
+"фірма"
+],
+"i": "img/bank/de/firma.webp",
+"s": "gemini"
 }
 ],
 "fisch": [
@@ -5815,6 +6478,19 @@
 "s": "gemini"
 }
 ],
+"fragen stellen": [
+{
+"w": "Fragen stellen",
+"t": [
+"вопро",
+"задав",
+"запит",
+"стави"
+],
+"i": "img/bank/de/fragen_stellen.webp",
+"s": "gemini"
+}
+],
 "frau": [
 {
 "w": "die Frau",
@@ -5948,6 +6624,15 @@
 ],
 "i": "img/bank/de/freuen.webp",
 "s": "gemini"
+},
+{
+"w": "sich freuen",
+"t": [
+"радов",
+"радіт"
+],
+"i": "img/bank/de/freuen_2.webp",
+"s": "gemini"
 }
 ],
 "freuen über": [
@@ -5982,6 +6667,16 @@
 ],
 "i": "img/T001/a_freundlich.webp",
 "s": "chalk"
+}
+],
+"freundschaft": [
+{
+"w": "die Freundschaft",
+"t": [
+"дружб"
+],
+"i": "img/bank/de/freundschaft.webp",
+"s": "gemini"
 }
 ],
 "freut mich": [
@@ -6208,6 +6903,19 @@
 "s": "lesson"
 }
 ],
+"führerschein": [
+{
+"w": "der Führerschein",
+"t": [
+"водит",
+"водій",
+"посві",
+"права"
+],
+"i": "img/bank/de/fuehrerschein.webp",
+"s": "gemini"
+}
+],
 "führung": [
 {
 "w": "die Führung",
@@ -6324,6 +7032,19 @@
 "s": "lesson"
 }
 ],
+"gast": [
+{
+"w": "der Gast",
+"t": [
+"відві",
+"гость",
+"гість",
+"посет"
+],
+"i": "img/bank/de/gast.webp",
+"s": "gemini"
+}
+],
 "gastgeber": [
 {
 "w": "der Gastgeber",
@@ -6335,6 +7056,32 @@
 ],
 "i": "img/lx/de98_U16_A2_2026-12-28/gastgeber.webp",
 "s": "lesson"
+},
+{
+"w": "der Gastgeber",
+"t": [
+"вечер",
+"вечор",
+"госпо",
+"хозяи"
+],
+"i": "img/bank/de/gastgeber.webp",
+"s": "gemini"
+}
+],
+"gasthof": [
+{
+"w": "der Gasthof",
+"t": [
+"двор",
+"двір",
+"заїжд",
+"корчм",
+"посто",
+"тракт"
+],
+"i": "img/bank/de/gasthof.webp",
+"s": "gemini"
 }
 ],
 "geboren sein": [
@@ -6382,6 +7129,19 @@
 "s": "chalk"
 }
 ],
+"geburt": [
+{
+"w": "die Geburt",
+"t": [
+"народ",
+"полог",
+"роды",
+"рожде"
+],
+"i": "img/bank/de/geburt.webp",
+"s": "gemini"
+}
+],
 "geburtsname": [
 {
 "w": "der Geburtsname",
@@ -6419,6 +7179,20 @@
 ],
 "i": "img/lx/de9_U7_Starter_2026-12-09/geburtstag.webp",
 "s": "lesson"
+}
+],
+"geburtsurkunde": [
+{
+"w": "die Geburtsurkunde",
+"t": [
+"народ",
+"про",
+"рожде",
+"свиде",
+"свідо"
+],
+"i": "img/bank/de/geburtsurkunde.webp",
+"s": "gemini"
 }
 ],
 "gebürtig": [
@@ -6474,6 +7248,16 @@
 ],
 "i": "img/T005/a_gegen-abend.webp",
 "s": "chalk"
+}
+],
+"gehalt": [
+{
+"w": "das Gehalt",
+"t": [
+"зарпл"
+],
+"i": "img/bank/de/gehalt.webp",
+"s": "gemini"
 }
 ],
 "gehaltsabrechnung": [
@@ -6625,6 +7409,29 @@
 ],
 "i": "img/lx/de54_U8_B1_2026-12-16/gepflegt.webp",
 "s": "lesson"
+}
+],
+"gepäckanhänger": [
+{
+"w": "der Gepäckanhänger",
+"t": [
+"багаж",
+"бирка"
+],
+"i": "img/bank/de/gepaeckanhaenger.webp",
+"s": "gemini"
+}
+],
+"gepäckausgabe": [
+{
+"w": "die Gepäckausgabe",
+"t": [
+"багаж",
+"видач",
+"выдач"
+],
+"i": "img/bank/de/gepaeckausgabe.webp",
+"s": "gemini"
 }
 ],
 "gepäckband": [
@@ -6868,6 +7675,16 @@
 "s": "lesson"
 }
 ],
+"gießen": [
+{
+"w": "gießen",
+"t": [
+"полив"
+],
+"i": "img/bank/de/giessen.webp",
+"s": "gemini"
+}
+],
 "gitarre": [
 {
 "w": "die Gitarre",
@@ -6913,6 +7730,28 @@
 "путь"
 ],
 "i": "img/bank/de/gleis.webp",
+"s": "gemini"
+}
+],
+"glut": [
+{
+"w": "die Glut",
+"t": [
+"жар",
+"угли"
+],
+"i": "img/bank/de/glut.webp",
+"s": "gemini"
+}
+],
+"glätten": [
+{
+"w": "glätten",
+"t": [
+"випря",
+"выпря"
+],
+"i": "img/bank/de/glaetten.webp",
 "s": "gemini"
 }
 ],
@@ -7421,6 +8260,18 @@
 "s": "lesson"
 }
 ],
+"gutschein": [
+{
+"w": "der Gutschein",
+"t": [
+"купон",
+"подар",
+"серти"
+],
+"i": "img/bank/de/gutschein.webp",
+"s": "gemini"
+}
+],
 "gymnasium": [
 {
 "w": "das Gymnasium",
@@ -7475,6 +8326,16 @@
 "волос"
 ],
 "i": "img/bank/de/haare.webp",
+"s": "gemini"
+}
+],
+"haarschnitt": [
+{
+"w": "der Haarschnitt",
+"t": [
+"стриж"
+],
+"i": "img/bank/de/haarschnitt.webp",
 "s": "gemini"
 }
 ],
@@ -7694,6 +8555,18 @@
 "s": "chalk"
 }
 ],
+"handgepäck": [
+{
+"w": "das Handgepäck",
+"t": [
+"кладь",
+"покла",
+"ручна"
+],
+"i": "img/bank/de/handgepaeck.webp",
+"s": "gemini"
+}
+],
 "handschuhe": [
 {
 "w": "die Handschuhe",
@@ -7703,6 +8576,17 @@
 ],
 "i": "img/lx/de19_U3_A2_2026-12-01/handschuhe.webp",
 "s": "lesson"
+}
+],
+"handtuch": [
+{
+"w": "das Handtuch",
+"t": [
+"полот",
+"рушни"
+],
+"i": "img/bank/de/handtuch.webp",
+"s": "gemini"
 }
 ],
 "handwerker": [
@@ -8079,6 +8963,29 @@
 "s": "lesson"
 }
 ],
+"helfen gegen": [
+{
+"w": "helfen gegen",
+"t": [
+"від",
+"допом",
+"помог"
+],
+"i": "img/bank/de/helfen_gegen.webp",
+"s": "gemini"
+}
+],
+"helfer": [
+{
+"w": "der Helfer",
+"t": [
+"помощ",
+"поміч"
+],
+"i": "img/bank/de/helfer.webp",
+"s": "gemini"
+}
+],
 "hell": [
 {
 "w": "hell",
@@ -8205,6 +9112,20 @@
 "s": "lesson"
 }
 ],
+"herunterdrehen": [
+{
+"w": "herunterdrehen",
+"t": [
+"зменш",
+"опале",
+"отопл",
+"прикр",
+"убави"
+],
+"i": "img/bank/de/herunterdrehen.webp",
+"s": "gemini"
+}
+],
 "herunterfahren": [
 {
 "w": "herunterfahren (fährt herunter",
@@ -8267,6 +9188,19 @@
 "s": "chalk"
 }
 ],
+"hilfe rufen": [
+{
+"w": "Hilfe rufen",
+"t": [
+"допом",
+"звать",
+"клика",
+"помощ"
+],
+"i": "img/bank/de/hilfe_rufen.webp",
+"s": "gemini"
+}
+],
 "hilfsbereit": [
 {
 "w": "hilfsbereit",
@@ -8290,6 +9224,17 @@
 "s": "lesson"
 }
 ],
+"hinten": [
+{
+"w": "hinten",
+"t": [
+"позад",
+"сзади"
+],
+"i": "img/bank/de/hinten.webp",
+"s": "gemini"
+}
+],
 "hitze": [
 {
 "w": "die Hitze",
@@ -8310,6 +9255,18 @@
 ],
 "i": "img/lx/de16_U14_Starter_2026-12-25/hobby.webp",
 "s": "lesson"
+}
+],
+"hochbeet": [
+{
+"w": "das Hochbeet",
+"t": [
+"висок",
+"высок",
+"грядк"
+],
+"i": "img/bank/de/hochbeet.webp",
+"s": "gemini"
 }
 ],
 "hochfahren": [
@@ -8519,6 +9476,27 @@
 "s": "lesson"
 }
 ],
+"hörbuch": [
+{
+"w": "das Hörbuch",
+"t": [
+"аудио",
+"аудіо"
+],
+"i": "img/bank/de/hoerbuch.webp",
+"s": "gemini"
+}
+],
+"hörsaal": [
+{
+"w": "der Hörsaal",
+"t": [
+"аудит"
+],
+"i": "img/bank/de/hoersaal.webp",
+"s": "gemini"
+}
+],
 "idee": [
 {
 "w": "die Idee",
@@ -8554,6 +9532,54 @@
 ],
 "i": "img/T005/a_im-viertelstundentakt.webp",
 "s": "chalk"
+}
+],
+"impfen": [
+{
+"w": "impfen",
+"t": [
+"приви",
+"щепит"
+],
+"i": "img/bank/de/impfen.webp",
+"s": "gemini"
+}
+],
+"impfung": [
+{
+"w": "die Impfung",
+"t": [
+"приви",
+"щепле"
+],
+"i": "img/bank/de/impfung.webp",
+"s": "gemini"
+}
+],
+"in den urlaub fahren": [
+{
+"w": "in den Urlaub fahren",
+"t": [
+"відпу",
+"ехать",
+"отпус",
+"їхати"
+],
+"i": "img/bank/de/in_den_urlaub_fahren.webp",
+"s": "gemini"
+}
+],
+"in den warenkorb legen": [
+{
+"w": "in den Warenkorb legen",
+"t": [
+"добав",
+"додат",
+"корзи",
+"кошик"
+],
+"i": "img/bank/de/in_den_warenkorb_legen.webp",
+"s": "gemini"
 }
 ],
 "in rente sein": [
@@ -8844,6 +9870,17 @@
 "s": "lesson"
 }
 ],
+"kamm": [
+{
+"w": "der Kamm",
+"t": [
+"гребі",
+"расчё"
+],
+"i": "img/bank/de/kamm.webp",
+"s": "gemini"
+}
+],
 "kanal": [
 {
 "w": "der Kanal",
@@ -9069,6 +10106,30 @@
 "s": "lesson"
 }
 ],
+"kerzen anzünden": [
+{
+"w": "Kerzen anzünden",
+"t": [
+"зажиг",
+"запал",
+"свечи",
+"свічк"
+],
+"i": "img/bank/de/kerzen_anzuenden.webp",
+"s": "gemini"
+}
+],
+"kette": [
+{
+"w": "die Kette",
+"t": [
+"ланцю",
+"цепь"
+],
+"i": "img/bank/de/kette.webp",
+"s": "gemini"
+}
+],
 "kilowattstunde": [
 {
 "w": "die Kilowattstunde",
@@ -9221,6 +10282,17 @@
 ],
 "i": "img/lx/de89_U12_A2_2026-12-24/klatschen.webp",
 "s": "lesson"
+}
+],
+"klauen": [
+{
+"w": "klauen",
+"t": [
+"поцуп",
+"стащи"
+],
+"i": "img/bank/de/klauen.webp",
+"s": "gemini"
 }
 ],
 "kleid": [
@@ -9720,6 +10792,19 @@
 "s": "lesson"
 }
 ],
+"krankschreiben": [
+{
+"w": "krankschreiben",
+"t": [
+"больн",
+"випис",
+"выпис",
+"лікар"
+],
+"i": "img/bank/de/krankschreiben.webp",
+"s": "gemini"
+}
+],
 "kratzer": [
 {
 "w": "der Kratzer",
@@ -9907,6 +10992,18 @@
 "сыр"
 ],
 "i": "img/bank/de/kaese.webp",
+"s": "gemini"
+}
+],
+"kästchen": [
+{
+"w": "das Kästchen",
+"t": [
+"квадр",
+"клето",
+"кліти"
+],
+"i": "img/bank/de/kaestchen.webp",
 "s": "gemini"
 }
 ],
@@ -10395,6 +11492,19 @@
 "s": "gemini"
 }
 ],
+"licht anmachen": [
+{
+"w": "das Licht anmachen",
+"t": [
+"включ",
+"свет",
+"світл",
+"увімк"
+],
+"i": "img/bank/de/licht_anmachen.webp",
+"s": "gemini"
+}
+],
 "lieb": [
 {
 "w": "lieb",
@@ -10426,6 +11536,17 @@
 "любит"
 ],
 "i": "img/bank/de/lieben.webp",
+"s": "gemini"
+}
+],
+"lieferadresse": [
+{
+"w": "die Lieferadresse",
+"t": [
+"адрес",
+"доста"
+],
+"i": "img/bank/de/lieferadresse.webp",
 "s": "gemini"
 }
 ],
@@ -10478,6 +11599,27 @@
 "s": "gemini"
 }
 ],
+"links": [
+{
+"w": "links",
+"t": [
+"лівор",
+"слева"
+],
+"i": "img/bank/de/links.webp",
+"s": "gemini"
+}
+],
+"loben": [
+{
+"w": "loben",
+"t": [
+"хвали"
+],
+"i": "img/bank/de/loben.webp",
+"s": "gemini"
+}
+],
 "locker": [
 {
 "w": "locker",
@@ -10503,6 +11645,29 @@
 "s": "gemini"
 }
 ],
+"luftballon": [
+{
+"w": "der Luftballon",
+"t": [
+"возду",
+"кульк",
+"повіт",
+"шарик"
+],
+"i": "img/bank/de/luftballon.webp",
+"s": "gemini"
+}
+],
+"luftpumpe": [
+{
+"w": "die Luftpumpe",
+"t": [
+"насос"
+],
+"i": "img/bank/de/luftpumpe.webp",
+"s": "gemini"
+}
+],
 "lärm": [
 {
 "w": "der Lärm",
@@ -10524,6 +11689,17 @@
 ],
 "i": "img/lx/de47_U7_B1_2026-12-23/laeuten.webp",
 "s": "lesson"
+}
+],
+"lüften": [
+{
+"w": "lüften",
+"t": [
+"прове",
+"прові"
+],
+"i": "img/bank/de/lueften.webp",
+"s": "gemini"
 }
 ],
 "mach's gut": [
@@ -10686,6 +11862,19 @@
 "s": "lesson"
 }
 ],
+"maultasche": [
+{
+"w": "die Maultasche",
+"t": [
+"варен",
+"мауль",
+"пельм",
+"швабс"
+],
+"i": "img/bank/de/maultasche.webp",
+"s": "gemini"
+}
+],
 "maurer": [
 {
 "w": "der Maurer",
@@ -10764,6 +11953,29 @@
 "s": "lesson"
 }
 ],
+"mensa": [
+{
+"w": "die Mensa",
+"t": [
+"столо",
+"студе",
+"їдаль"
+],
+"i": "img/bank/de/mensa.webp",
+"s": "gemini"
+}
+],
+"messen": [
+{
+"w": "messen",
+"t": [
+"мерит",
+"мірят"
+],
+"i": "img/bank/de/messen.webp",
+"s": "gemini"
+}
+],
 "mieter": [
 {
 "w": "der Mieter",
@@ -10774,6 +11986,18 @@
 ],
 "i": "img/lx/de92_U14_B1_2026-12-20/mieter.webp",
 "s": "lesson"
+}
+],
+"mietvertrag": [
+{
+"w": "der Mietvertrag",
+"t": [
+"аренд",
+"догов",
+"оренд"
+],
+"i": "img/bank/de/mietvertrag.webp",
+"s": "gemini"
 }
 ],
 "migrationshintergrund": [
@@ -10884,6 +12108,32 @@
 "s": "lesson"
 }
 ],
+"mit dem auto fahren": [
+{
+"w": "mit dem Auto fahren",
+"t": [
+"автом",
+"ехать",
+"машин",
+"їхати"
+],
+"i": "img/bank/de/mit_dem_auto_fahren.webp",
+"s": "gemini"
+}
+],
+"mit dem zug fahren": [
+{
+"w": "mit dem Zug fahren",
+"t": [
+"ехать",
+"поезд",
+"потяг",
+"їхати"
+],
+"i": "img/bank/de/mit_dem_zug_fahren.webp",
+"s": "gemini"
+}
+],
 "mit händen und füßen": [
 {
 "w": "mit Händen und Füßen",
@@ -10906,6 +12156,18 @@
 "s": "gemini"
 }
 ],
+"mit karte zahlen": [
+{
+"w": "mit Karte zahlen",
+"t": [
+"картк",
+"карто",
+"плати"
+],
+"i": "img/bank/de/mit_karte_zahlen.webp",
+"s": "gemini"
+}
+],
 "mitbringen": [
 {
 "w": "mitbringen",
@@ -10915,6 +12177,18 @@
 "собою"
 ],
 "i": "img/bank/de/mitbringen.webp",
+"s": "gemini"
+}
+],
+"mitbringsel": [
+{
+"w": "das Mitbringsel",
+"t": [
+"небол",
+"невел",
+"подар"
+],
+"i": "img/bank/de/mitbringsel.webp",
 "s": "gemini"
 }
 ],
@@ -11230,6 +12504,16 @@
 ],
 "i": "img/T002/a_maedchenname.webp",
 "s": "chalk"
+}
+],
+"mähen": [
+{
+"w": "mähen",
+"t": [
+"косит"
+],
+"i": "img/bank/de/maehen.webp",
+"s": "gemini"
 }
 ],
 "möbel": [
@@ -11589,6 +12873,16 @@
 "s": "chalk"
 }
 ],
+"natur": [
+{
+"w": "die Natur",
+"t": [
+"приро"
+],
+"i": "img/bank/de/natur.webp",
+"s": "gemini"
+}
+],
 "nebensaison": [
 {
 "w": "die Nebensaison",
@@ -11927,6 +13221,17 @@
 "s": "gemini"
 }
 ],
+"operieren": [
+{
+"w": "operieren",
+"t": [
+"опери",
+"оперу"
+],
+"i": "img/bank/de/operieren.webp",
+"s": "gemini"
+}
+],
 "ordentlich": [
 {
 "w": "ordentlich",
@@ -11989,6 +13294,17 @@
 "s": "lesson"
 }
 ],
+"ostern": [
+{
+"w": "Ostern",
+"t": [
+"велик",
+"пасха"
+],
+"i": "img/bank/de/ostern.webp",
+"s": "gemini"
+}
+],
 "paar": [
 {
 "w": "das Paar",
@@ -12033,6 +13349,27 @@
 "s": "lesson"
 }
 ],
+"parkautomat": [
+{
+"w": "der Parkautomat",
+"t": [
+"парко"
+],
+"i": "img/bank/de/parkautomat.webp",
+"s": "gemini"
+}
+],
+"parken": [
+{
+"w": "parken",
+"t": [
+"парко",
+"парку"
+],
+"i": "img/bank/de/parken.webp",
+"s": "gemini"
+}
+],
 "parkett": [
 {
 "w": "das Parkett",
@@ -12041,6 +13378,41 @@
 ],
 "i": "img/lx/de89_U11_B1_2026-12-10/parkett.webp",
 "s": "lesson"
+}
+],
+"parkhaus": [
+{
+"w": "das Parkhaus",
+"t": [
+"багат",
+"много",
+"парко",
+"паркі"
+],
+"i": "img/bank/de/parkhaus.webp",
+"s": "gemini"
+}
+],
+"parkplatz": [
+{
+"w": "der Parkplatz",
+"t": [
+"парко"
+],
+"i": "img/bank/de/parkplatz.webp",
+"s": "gemini"
+}
+],
+"parkschein": [
+{
+"w": "der Parkschein",
+"t": [
+"парко",
+"парку",
+"талон"
+],
+"i": "img/bank/de/parkschein.webp",
+"s": "gemini"
 }
 ],
 "partner": [
@@ -12168,6 +13540,28 @@
 "s": "gemini"
 }
 ],
+"pause machen": [
+{
+"w": "die Pause machen",
+"t": [
+"делат",
+"перер",
+"робит"
+],
+"i": "img/bank/de/pause_machen.webp",
+"s": "gemini"
+}
+],
+"pediküre": [
+{
+"w": "die Pediküre",
+"t": [
+"педик"
+],
+"i": "img/bank/de/pedikuere.webp",
+"s": "gemini"
+}
+],
 "per du sein": [
 {
 "w": "per Du sein",
@@ -12204,6 +13598,17 @@
 ],
 "i": "img/lx/de14_U12_Starter_2026-12-20/pfand.webp",
 "s": "lesson"
+}
+],
+"pflanzen": [
+{
+"w": "pflanzen",
+"t": [
+"садит",
+"сажат"
+],
+"i": "img/bank/de/pflanzen.webp",
+"s": "gemini"
 }
 ],
 "pflegefamilie": [
@@ -12251,6 +13656,17 @@
 "s": "lesson"
 }
 ],
+"pinsel": [
+{
+"w": "der Pinsel",
+"t": [
+"кисть",
+"пензе"
+],
+"i": "img/bank/de/pinsel.webp",
+"s": "gemini"
+}
+],
 "plan": [
 {
 "w": "der Plan",
@@ -12269,6 +13685,14 @@
 "місце"
 ],
 "i": "img/bank/de/platz.webp",
+"s": "gemini"
+},
+{
+"w": "der Platz",
+"t": [
+"площа"
+],
+"i": "img/bank/de/platz_2.webp",
 "s": "gemini"
 }
 ],
@@ -12298,6 +13722,29 @@
 "s": "lesson"
 }
 ],
+"pommes": [
+{
+"w": "die Pommes",
+"t": [
+"карто",
+"фри",
+"фрі"
+],
+"i": "img/bank/de/pommes.webp",
+"s": "gemini"
+}
+],
+"portemonnaie": [
+{
+"w": "das Portemonnaie",
+"t": [
+"гаман",
+"кошел"
+],
+"i": "img/bank/de/portemonnaie.webp",
+"s": "gemini"
+}
+],
 "post": [
 {
 "w": "die Post",
@@ -12320,6 +13767,17 @@
 ],
 "i": "img/T003/a_postleitzahl.webp",
 "s": "chalk"
+},
+{
+"w": "die Postleitzahl",
+"t": [
+"индек",
+"почто",
+"пошто",
+"індек"
+],
+"i": "img/bank/de/postleitzahl.webp",
+"s": "gemini"
 }
 ],
 "praxis": [
@@ -12510,6 +13968,27 @@
 "s": "gemini"
 }
 ],
+"präsentation": [
+{
+"w": "die Präsentation",
+"t": [
+"презе"
+],
+"i": "img/bank/de/praesentation.webp",
+"s": "gemini"
+}
+],
+"prüfer": [
+{
+"w": "der Prüfer",
+"t": [
+"екзам",
+"экзам"
+],
+"i": "img/bank/de/pruefer.webp",
+"s": "gemini"
+}
+],
 "prüfung": [
 {
 "w": "die Prüfung",
@@ -12616,6 +14095,16 @@
 "s": "lesson"
 }
 ],
+"quittung": [
+{
+"w": "die Quittung",
+"t": [
+"квита"
+],
+"i": "img/bank/de/quittung.webp",
+"s": "gemini"
+}
+],
 "rabatt": [
 {
 "w": "der Rabatt",
@@ -12644,6 +14133,18 @@
 "велос"
 ],
 "i": "img/bank/de/rad.webp",
+"s": "gemini"
+}
+],
+"rad fahren": [
+{
+"w": "Rad fahren",
+"t": [
+"велос",
+"катат",
+"їздит"
+],
+"i": "img/bank/de/rad_fahren.webp",
 "s": "gemini"
 }
 ],
@@ -12687,6 +14188,17 @@
 ],
 "i": "img/lx/de86_U9_A2_2026-12-15/rathaus.webp",
 "s": "lesson"
+}
+],
+"rauch": [
+{
+"w": "der Rauch",
+"t": [
+"дим",
+"дым"
+],
+"i": "img/bank/de/rauch.webp",
+"s": "gemini"
 }
 ],
 "rauchmelder": [
@@ -12843,6 +14355,26 @@
 "s": "lesson"
 }
 ],
+"reifen": [
+{
+"w": "der Reifen",
+"t": [
+"шина"
+],
+"i": "img/bank/de/reifen.webp",
+"s": "gemini"
+}
+],
+"reihe": [
+{
+"w": "die Reihe",
+"t": [
+"ряд"
+],
+"i": "img/bank/de/reihe.webp",
+"s": "gemini"
+}
+],
 "reis": [
 {
 "w": "der Reis",
@@ -12877,6 +14409,19 @@
 "s": "gemini"
 }
 ],
+"reisezentrum": [
+{
+"w": "das Reisezentrum",
+"t": [
+"обслу",
+"пасаж",
+"пасса",
+"центр"
+],
+"i": "img/bank/de/reisezentrum.webp",
+"s": "gemini"
+}
+],
 "rennen": [
 {
 "w": "rennen",
@@ -12900,6 +14445,17 @@
 "ремон"
 ],
 "i": "img/bank/de/renoviert.webp",
+"s": "gemini"
+}
+],
+"rente": [
+{
+"w": "die Rente",
+"t": [
+"пенси",
+"пенсі"
+],
+"i": "img/bank/de/rente.webp",
 "s": "gemini"
 }
 ],
@@ -12934,6 +14490,14 @@
 ],
 "i": "img/lx/de89_U12_A2_2026-12-24/reservieren.webp",
 "s": "lesson"
+},
+{
+"w": "reservieren",
+"t": [
+"резер"
+],
+"i": "img/bank/de/reservieren.webp",
+"s": "gemini"
 }
 ],
 "reservierung": [
@@ -12954,6 +14518,21 @@
 "ресто"
 ],
 "i": "img/bank/de/restaurant.webp",
+"s": "gemini"
+}
+],
+"rettungswagen": [
+{
+"w": "der Rettungswagen",
+"t": [
+"допом",
+"карет",
+"машин",
+"помощ",
+"скоро",
+"швидк"
+],
+"i": "img/bank/de/rettungswagen.webp",
 "s": "gemini"
 }
 ],
@@ -13173,6 +14752,18 @@
 "s": "lesson"
 }
 ],
+"rundgang": [
+{
+"w": "der Rundgang",
+"t": [
+"обход",
+"обхід",
+"прогу"
+],
+"i": "img/bank/de/rundgang.webp",
+"s": "gemini"
+}
+],
 "runterdrehen": [
 {
 "w": "runterdrehen",
@@ -13197,6 +14788,28 @@
 ],
 "i": "img/lx/de27_U6_B1_2026-12-10/runterkommen.webp",
 "s": "lesson"
+}
+],
+"rutsche": [
+{
+"w": "die Rutsche",
+"t": [
+"горка",
+"гірка"
+],
+"i": "img/bank/de/rutsche.webp",
+"s": "gemini"
+}
+],
+"rutschig": [
+{
+"w": "rutschig",
+"t": [
+"сколь",
+"слизь"
+],
+"i": "img/bank/de/rutschig.webp",
+"s": "gemini"
 }
 ],
 "rücken": [
@@ -13366,6 +14979,17 @@
 "s": "lesson"
 }
 ],
+"sattel": [
+{
+"w": "der Sattel",
+"t": [
+"седло",
+"сідло"
+],
+"i": "img/bank/de/sattel.webp",
+"s": "gemini"
+}
+],
 "sauber": [
 {
 "w": "sauber",
@@ -13435,6 +15059,17 @@
 "s": "lesson"
 }
 ],
+"scharf": [
+{
+"w": "scharf",
+"t": [
+"гостр",
+"остры"
+],
+"i": "img/bank/de/scharf.webp",
+"s": "gemini"
+}
+],
 "scharfe s": [
 {
 "w": "das scharfe S",
@@ -13468,6 +15103,17 @@
 ],
 "i": "img/lx/de83_U6_A2_2026-12-03/schatz.webp",
 "s": "lesson"
+}
+],
+"schauen": [
+{
+"w": "schauen",
+"t": [
+"дивит",
+"смотр"
+],
+"i": "img/bank/de/schauen.webp",
+"s": "gemini"
 }
 ],
 "schauspieler": [
@@ -13560,6 +15206,18 @@
 "s": "lesson"
 }
 ],
+"schimpfen": [
+{
+"w": "schimpfen",
+"t": [
+"лаяти",
+"ругат",
+"свари"
+],
+"i": "img/bank/de/schimpfen.webp",
+"s": "gemini"
+}
+],
 "schinken": [
 {
 "w": "der Schinken",
@@ -13612,6 +15270,18 @@
 ],
 "i": "img/lx/de54_U8_B1_2026-12-16/schlank.webp",
 "s": "lesson"
+}
+],
+"schlauch": [
+{
+"w": "der Schlauch",
+"t": [
+"камер",
+"шини",
+"шины"
+],
+"i": "img/bank/de/schlauch.webp",
+"s": "gemini"
 }
 ],
 "schloss": [
@@ -13809,6 +15479,18 @@
 ],
 "i": "img/lx/de12_U5_Starter_2026-12-01/schrank.webp",
 "s": "lesson"
+}
+],
+"schraube": [
+{
+"w": "die Schraube",
+"t": [
+"винт",
+"гвинт",
+"шуруп"
+],
+"i": "img/bank/de/schraube.webp",
+"s": "gemini"
 }
 ],
 "schraubenschlüssel": [
@@ -14098,6 +15780,18 @@
 "s": "chalk"
 }
 ],
+"scrollen": [
+{
+"w": "scrollen",
+"t": [
+"горта",
+"листа",
+"скрол"
+],
+"i": "img/bank/de/scrollen.webp",
+"s": "gemini"
+}
+],
 "secondhandladen": [
 {
 "w": "der Secondhandladen",
@@ -14129,6 +15823,17 @@
 ],
 "i": "img/lx/de86_U9_A2_2026-12-15/sehenswuerdigkeit.webp",
 "s": "lesson"
+}
+],
+"seife": [
+{
+"w": "die Seife",
+"t": [
+"мило",
+"мыло"
+],
+"i": "img/bank/de/seife.webp",
+"s": "gemini"
 }
 ],
 "sekt": [
@@ -14164,6 +15869,19 @@
 ],
 "i": "img/lx/de93_U11_A2_2026-12-10/selbst_gemacht.webp",
 "s": "lesson"
+}
+],
+"selbst kochen": [
+{
+"w": "selbst kochen",
+"t": [
+"готов",
+"готув",
+"самом",
+"самос"
+],
+"i": "img/bank/de/selbst_kochen.webp",
+"s": "gemini"
 }
 ],
 "selbstbewusst": [
@@ -14232,6 +15950,17 @@
 ],
 "i": "img/lx/de27_U6_B1_2026-12-10/serie.webp",
 "s": "lesson"
+}
+],
+"serviette": [
+{
+"w": "die Serviette",
+"t": [
+"салфе",
+"серве"
+],
+"i": "img/bank/de/serviette.webp",
+"s": "gemini"
 }
 ],
 "servus": [
@@ -14460,6 +16189,15 @@
 ],
 "i": "img/T006/a_sohn.webp",
 "s": "chalk"
+},
+{
+"w": "der Sohn",
+"t": [
+"син",
+"сын"
+],
+"i": "img/bank/de/sohn.webp",
+"s": "gemini"
 }
 ],
 "sommer": [
@@ -14581,6 +16319,16 @@
 "s": "gemini"
 }
 ],
+"soße": [
+{
+"w": "die Soße",
+"t": [
+"соус"
+],
+"i": "img/bank/de/sosse.webp",
+"s": "gemini"
+}
+],
 "spannend": [
 {
 "w": "spannend",
@@ -14604,6 +16352,26 @@
 ],
 "i": "img/T004/a_sparen.webp",
 "s": "chalk"
+},
+{
+"w": "sparen",
+"t": [
+"заоща",
+"копит",
+"эконо"
+],
+"i": "img/bank/de/sparen.webp",
+"s": "gemini"
+}
+],
+"spargel": [
+{
+"w": "der Spargel",
+"t": [
+"спарж"
+],
+"i": "img/bank/de/spargel.webp",
+"s": "gemini"
 }
 ],
 "sparsam": [
@@ -14729,6 +16497,17 @@
 "s": "lesson"
 }
 ],
+"spind": [
+{
+"w": "der Spind",
+"t": [
+"шафка",
+"шкафч"
+],
+"i": "img/bank/de/spind.webp",
+"s": "gemini"
+}
+],
 "spitzname": [
 {
 "w": "der Spitzname",
@@ -14757,6 +16536,18 @@
 "спорт"
 ],
 "i": "img/bank/de/sport.webp",
+"s": "gemini"
+}
+],
+"sport machen": [
+{
+"w": "Sport machen",
+"t": [
+"займа",
+"заним",
+"спорт"
+],
+"i": "img/bank/de/sport_machen.webp",
 "s": "gemini"
 }
 ],
@@ -15058,6 +16849,30 @@
 "s": "lesson"
 }
 ],
+"stau": [
+{
+"w": "der Stau",
+"t": [
+"затор",
+"пробк"
+],
+"i": "img/bank/de/stau.webp",
+"s": "gemini"
+}
+],
+"staub wischen": [
+{
+"w": "Staub wischen",
+"t": [
+"витир",
+"вытир",
+"пил",
+"пыль"
+],
+"i": "img/bank/de/staub_wischen.webp",
+"s": "gemini"
+}
+],
 "stecker": [
 {
 "w": "der Stecker",
@@ -15089,6 +16904,17 @@
 ],
 "i": "img/lx/de89_U11_B1_2026-12-10/stehplatz.webp",
 "s": "lesson"
+}
+],
+"steil": [
+{
+"w": "steil",
+"t": [
+"крути",
+"круто"
+],
+"i": "img/bank/de/steil.webp",
+"s": "gemini"
 }
 ],
 "stelle": [
@@ -15355,6 +17181,17 @@
 "s": "lesson"
 }
 ],
+"streichen": [
+{
+"w": "streichen",
+"t": [
+"краси",
+"фарбу"
+],
+"i": "img/bank/de/streichen.webp",
+"s": "gemini"
+}
+],
 "streik": [
 {
 "w": "der Streik",
@@ -15364,6 +17201,28 @@
 ],
 "i": "img/lx/de79_U12_B1_2026-12-13/streik.webp",
 "s": "lesson"
+}
+],
+"streiten": [
+{
+"w": "sich streiten",
+"t": [
+"свари",
+"ссори"
+],
+"i": "img/bank/de/streiten.webp",
+"s": "gemini"
+}
+],
+"streng": [
+{
+"w": "streng",
+"t": [
+"строг",
+"сувор"
+],
+"i": "img/bank/de/streng.webp",
+"s": "gemini"
 }
 ],
 "strom": [
@@ -15457,6 +17316,19 @@
 ],
 "i": "img/T005/a_stunde.webp",
 "s": "chalk"
+}
+],
+"stundenplan": [
+{
+"w": "der Stundenplan",
+"t": [
+"распи",
+"розкл",
+"уроко",
+"урокі"
+],
+"i": "img/bank/de/stundenplan.webp",
+"s": "gemini"
 }
 ],
 "stur": [
@@ -15656,6 +17528,18 @@
 "s": "chalk"
 }
 ],
+"tageszeitung": [
+{
+"w": "die Tageszeitung",
+"t": [
+"газет",
+"ежедн",
+"щоден"
+],
+"i": "img/bank/de/tageszeitung.webp",
+"s": "gemini"
+}
+],
 "tagsüber": [
 {
 "w": "tagsüber",
@@ -15699,6 +17583,19 @@
 ],
 "i": "img/lx/de8_U6_Starter_2026-12-04/tasche.webp",
 "s": "lesson"
+}
+],
+"taschengeld": [
+{
+"w": "das Taschengeld",
+"t": [
+"гроші",
+"деньг",
+"карма",
+"кишен"
+],
+"i": "img/bank/de/taschengeld.webp",
+"s": "gemini"
 }
 ],
 "taschenlampe": [
@@ -15829,6 +17726,17 @@
 ],
 "i": "img/T003/a_telefonnummer.webp",
 "s": "chalk"
+}
+],
+"teller": [
+{
+"w": "der Teller",
+"t": [
+"тарел",
+"таріл"
+],
+"i": "img/bank/de/teller.webp",
+"s": "gemini"
 }
 ],
 "tempo": [
@@ -15965,6 +17873,57 @@
 "s": "lesson"
 }
 ],
+"tief durchatmen": [
+{
+"w": "tief durchatmen",
+"t": [
+"вдихн",
+"вздох",
+"глибо",
+"глубо"
+],
+"i": "img/bank/de/tief_durchatmen.webp",
+"s": "gemini"
+}
+],
+"tiefgarage": [
+{
+"w": "die Tiefgarage",
+"t": [
+"парко",
+"паркі",
+"подзе",
+"підзе"
+],
+"i": "img/bank/de/tiefgarage.webp",
+"s": "gemini"
+}
+],
+"tierarztpraxis": [
+{
+"w": "die Tierarztpraxis",
+"t": [
+"ветер",
+"клини",
+"кліні"
+],
+"i": "img/bank/de/tierarztpraxis.webp",
+"s": "gemini"
+}
+],
+"tierheim": [
+{
+"w": "das Tierheim",
+"t": [
+"живот",
+"приту",
+"приют",
+"твари"
+],
+"i": "img/bank/de/tierheim.webp",
+"s": "gemini"
+}
+],
 "tippfehler": [
 {
 "w": "der Tippfehler",
@@ -16075,6 +18034,16 @@
 "s": "gemini"
 }
 ],
+"transporter": [
+{
+"w": "der Transporter",
+"t": [
+"фурго"
+],
+"i": "img/bank/de/transporter.webp",
+"s": "gemini"
+}
+],
 "treffen": [
 {
 "w": "sich treffen",
@@ -16083,6 +18052,28 @@
 "зустр"
 ],
 "i": "img/bank/de/treffen.webp",
+"s": "gemini"
+},
+{
+"w": "sich treffen",
+"t": [
+"встре",
+"зустр"
+],
+"i": "img/bank/de/treffen_2.webp",
+"s": "gemini"
+}
+],
+"treffpunkt": [
+{
+"w": "der Treffpunkt",
+"t": [
+"встре",
+"зустр",
+"место",
+"місце"
+],
+"i": "img/bank/de/treffpunkt.webp",
 "s": "gemini"
 }
 ],
@@ -16195,6 +18186,17 @@
 ],
 "i": "img/T001/a_tschuess.webp",
 "s": "chalk"
+}
+],
+"turnschuhe": [
+{
+"w": "die Turnschuhe",
+"t": [
+"кросс",
+"кросі"
+],
+"i": "img/bank/de/turnschuhe.webp",
+"s": "gemini"
 }
 ],
 "typisch": [
@@ -16451,6 +18453,15 @@
 ],
 "i": "img/bank/de/umziehen.webp",
 "s": "gemini"
+},
+{
+"w": "sich umziehen",
+"t": [
+"перев",
+"перео"
+],
+"i": "img/bank/de/umziehen_2.webp",
+"s": "gemini"
 }
 ],
 "umzug": [
@@ -16464,6 +18475,15 @@
 ],
 "i": "img/lx/de97_U15_A2_2026-12-25/umzug.webp",
 "s": "lesson"
+},
+{
+"w": "der Umzug",
+"t": [
+"перее",
+"переї"
+],
+"i": "img/bank/de/umzug.webp",
+"s": "gemini"
 }
 ],
 "und dir": [
@@ -16498,6 +18518,21 @@
 "s": "chalk"
 }
 ],
+"unfall": [
+{
+"w": "der Unfall",
+"t": [
+"авари",
+"аварі",
+"випад",
+"несча",
+"нещас",
+"случа"
+],
+"i": "img/bank/de/unfall.webp",
+"s": "gemini"
+}
+],
 "ungefähr": [
 {
 "w": "ungefähr",
@@ -16520,6 +18555,17 @@
 "s": "chalk"
 }
 ],
+"uni": [
+{
+"w": "die Uni",
+"t": [
+"униве",
+"уніве"
+],
+"i": "img/bank/de/uni.webp",
+"s": "gemini"
+}
+],
 "unkompliziert": [
 {
 "w": "unkompliziert",
@@ -16531,6 +18577,18 @@
 ],
 "i": "img/lx/de53_U7_B1_2026-12-09/unkompliziert.webp",
 "s": "lesson"
+}
+],
+"unkraut jäten": [
+{
+"w": "Unkraut jäten",
+"t": [
+"бурян",
+"полот",
+"сорня"
+],
+"i": "img/bank/de/unkraut_jaeten.webp",
+"s": "gemini"
 }
 ],
 "unter der woche": [
@@ -16632,6 +18690,17 @@
 "s": "gemini"
 }
 ],
+"untersuchung": [
+{
+"w": "die Untersuchung",
+"t": [
+"обсле",
+"обсте"
+],
+"i": "img/bank/de/untersuchung.webp",
+"s": "gemini"
+}
+],
 "untertitel": [
 {
 "w": "der Untertitel",
@@ -16729,6 +18798,16 @@
 "s": "gemini"
 }
 ],
+"vegetarier": [
+{
+"w": "der Vegetarier",
+"t": [
+"вегет"
+],
+"i": "img/bank/de/vegetarier.webp",
+"s": "gemini"
+}
+],
 "verabreden": [
 {
 "w": "sich verabreden",
@@ -16753,6 +18832,18 @@
 ],
 "i": "img/T005/a_sich-verabreden.webp",
 "s": "chalk"
+},
+{
+"w": "sich verabreden",
+"t": [
+"встре",
+"догов",
+"домов",
+"зустр",
+"про"
+],
+"i": "img/bank/de/verabreden.webp",
+"s": "gemini"
 }
 ],
 "verabredung": [
@@ -16810,6 +18901,17 @@
 ],
 "i": "img/T002/a_verbessern.webp",
 "s": "chalk"
+}
+],
+"verbieten": [
+{
+"w": "verbieten",
+"t": [
+"забор",
+"запре"
+],
+"i": "img/bank/de/verbieten.webp",
+"s": "gemini"
 }
 ],
 "verbinden": [
@@ -17008,6 +19110,15 @@
 ],
 "i": "img/lx/de83_U6_A2_2026-12-03/sich_verlieben.webp",
 "s": "lesson"
+},
+{
+"w": "sich verlieben",
+"t": [
+"влюбл",
+"закох"
+],
+"i": "img/bank/de/verlieben.webp",
+"s": "gemini"
 }
 ],
 "verliebt": [
@@ -17041,6 +19152,15 @@
 ],
 "i": "img/lx/de83_U6_A2_2026-12-03/sich_verloben.webp",
 "s": "lesson"
+},
+{
+"w": "sich verloben",
+"t": [
+"заруч",
+"обруч"
+],
+"i": "img/bank/de/verloben.webp",
+"s": "gemini"
 }
 ],
 "verlobt": [
@@ -17106,6 +19226,18 @@
 "s": "gemini"
 }
 ],
+"verpassen": [
+{
+"w": "verpassen",
+"t": [
+"опозд",
+"пропу",
+"спізн"
+],
+"i": "img/bank/de/verpassen.webp",
+"s": "gemini"
+}
+],
 "verputzen": [
 {
 "w": "verputzen",
@@ -17138,6 +19270,18 @@
 "їхати"
 ],
 "i": "img/bank/de/verreisen.webp",
+"s": "gemini"
+}
+],
+"versand": [
+{
+"w": "der Versand",
+"t": [
+"відпр",
+"доста",
+"отпра"
+],
+"i": "img/bank/de/versand.webp",
 "s": "gemini"
 }
 ],
@@ -17253,6 +19397,15 @@
 ],
 "i": "img/T005/a_sich-verspaeten.webp",
 "s": "chalk"
+},
+{
+"w": "sich verspäten",
+"t": [
+"запіз",
+"опазд"
+],
+"i": "img/bank/de/verspaeten.webp",
+"s": "gemini"
 }
 ],
 "verspätung": [
@@ -17431,6 +19584,17 @@
 "s": "chalk"
 }
 ],
+"videokonferenz": [
+{
+"w": "die Videokonferenz",
+"t": [
+"видео",
+"відео"
+],
+"i": "img/bank/de/videokonferenz.webp",
+"s": "gemini"
+}
+],
 "viel": [
 {
 "w": "viel",
@@ -17597,6 +19761,15 @@
 ],
 "i": "img/bank/de/vorbereiten_auf.webp",
 "s": "gemini"
+},
+{
+"w": "sich vorbereiten auf",
+"t": [
+"готов",
+"готув"
+],
+"i": "img/bank/de/vorbereiten_auf_2.webp",
+"s": "gemini"
 }
 ],
 "vorbereitung": [
@@ -17754,6 +19927,14 @@
 ],
 "i": "img/bank/de/vorstellen.webp",
 "s": "gemini"
+},
+{
+"w": "sich vorstellen",
+"t": [
+"предс"
+],
+"i": "img/bank/de/vorstellen_2.webp",
+"s": "gemini"
 }
 ],
 "vorstellung": [
@@ -17828,6 +20009,28 @@
 "s": "gemini"
 }
 ],
+"wald": [
+{
+"w": "der Wald",
+"t": [
+"лес",
+"ліс"
+],
+"i": "img/bank/de/wald.webp",
+"s": "gemini"
+}
+],
+"wand": [
+{
+"w": "die Wand",
+"t": [
+"стена",
+"стіна"
+],
+"i": "img/bank/de/wand.webp",
+"s": "gemini"
+}
+],
 "wandern": [
 {
 "w": "wandern",
@@ -17838,6 +20041,30 @@
 ],
 "i": "img/lx/de16_U14_Starter_2026-12-25/wandern.webp",
 "s": "lesson"
+}
+],
+"wandertag": [
+{
+"w": "der Wandertag",
+"t": [
+"день",
+"поход",
+"школе",
+"школі"
+],
+"i": "img/bank/de/wandertag.webp",
+"s": "gemini"
+}
+],
+"wanderung": [
+{
+"w": "die Wanderung",
+"t": [
+"поход",
+"похід"
+],
+"i": "img/bank/de/wanderung.webp",
+"s": "gemini"
 }
 ],
 "warenkorb": [
@@ -17887,6 +20114,32 @@
 "s": "gemini"
 }
 ],
+"warndreieck": [
+{
+"w": "das Warndreieck",
+"t": [
+"авари",
+"аварі",
+"знак",
+"зупин",
+"остан"
+],
+"i": "img/bank/de/warndreieck.webp",
+"s": "gemini"
+}
+],
+"warnweste": [
+{
+"w": "die Warnweste",
+"t": [
+"жилет",
+"свето",
+"світл"
+],
+"i": "img/bank/de/warnweste.webp",
+"s": "gemini"
+}
+],
 "warteliste": [
 {
 "w": "die Warteliste",
@@ -17919,6 +20172,18 @@
 "чекат"
 ],
 "i": "img/bank/de/warten_auf.webp",
+"s": "gemini"
+}
+],
+"wartenummer": [
+{
+"w": "die Wartenummer",
+"t": [
+"номер",
+"очере",
+"черзі"
+],
+"i": "img/bank/de/wartenummer.webp",
 "s": "gemini"
 }
 ],
@@ -17972,6 +20237,15 @@
 ],
 "i": "img/bank/de/waschen.webp",
 "s": "gemini"
+},
+{
+"w": "sich waschen",
+"t": [
+"умива",
+"умыва"
+],
+"i": "img/bank/de/waschen_2.webp",
+"s": "gemini"
 }
 ],
 "waschmaschine": [
@@ -17994,6 +20268,17 @@
 ],
 "i": "img/lx/de7_U5_Starter_2026-12-02/wasser.webp",
 "s": "lesson"
+}
+],
+"wasser kochen": [
+{
+"w": "das Wasser kochen",
+"t": [
+"воду",
+"кипят"
+],
+"i": "img/bank/de/wasser_kochen.webp",
+"s": "gemini"
 }
 ],
 "wasserhahn": [
@@ -18019,6 +20304,19 @@
 "s": "gemini"
 }
 ],
+"wasserwaage": [
+{
+"w": "die Wasserwaage",
+"t": [
+"будів",
+"рівен",
+"строи",
+"урове"
+],
+"i": "img/bank/de/wasserwaage.webp",
+"s": "gemini"
+}
+],
 "wechselgeld": [
 {
 "w": "das Wechselgeld",
@@ -18029,6 +20327,19 @@
 ],
 "i": "img/T004/a_wechselgeld.webp",
 "s": "chalk"
+}
+],
+"wechselkleidung": [
+{
+"w": "die Wechselkleidung",
+"t": [
+"змінн",
+"одежд",
+"одяг",
+"сменн"
+],
+"i": "img/bank/de/wechselkleidung.webp",
+"s": "gemini"
 }
 ],
 "wechseln": [
@@ -18261,6 +20572,16 @@
 "s": "gemini"
 }
 ],
+"weinen": [
+{
+"w": "weinen",
+"t": [
+"плака"
+],
+"i": "img/bank/de/weinen.webp",
+"s": "gemini"
+}
+],
 "weit weg wohnen": [
 {
 "w": "weit weg wohnen",
@@ -18326,6 +20647,17 @@
 ],
 "i": "img/lx/de90_U12_B1_2026-12-13/werbung.webp",
 "s": "lesson"
+}
+],
+"werkstatt": [
+{
+"w": "die Werkstatt",
+"t": [
+"майст",
+"масте"
+],
+"i": "img/bank/de/werkstatt.webp",
+"s": "gemini"
 }
 ],
 "werktag": [
@@ -18567,6 +20899,18 @@
 "s": "lesson"
 }
 ],
+"wiese": [
+{
+"w": "die Wiese",
+"t": [
+"галяв",
+"луг",
+"полян"
+],
+"i": "img/bank/de/wiese.webp",
+"s": "gemini"
+}
+],
 "wind": [
 {
 "w": "der Wind",
@@ -18598,6 +20942,18 @@
 ],
 "i": "img/lx/de9_U7_Starter_2026-12-09/winter.webp",
 "s": "lesson"
+}
+],
+"winterreifen": [
+{
+"w": "der Winterreifen",
+"t": [
+"зимня",
+"зимов",
+"шина"
+],
+"i": "img/bank/de/winterreifen.webp",
+"s": "gemini"
 }
 ],
 "winterzeit": [
@@ -18648,6 +21004,18 @@
 ],
 "i": "img/lx/de54_U8_B1_2026-12-16/wirken.webp",
 "s": "lesson"
+}
+],
+"wischen": [
+{
+"w": "wischen",
+"t": [
+"витир",
+"вытир",
+"проти"
+],
+"i": "img/bank/de/wischen.webp",
+"s": "gemini"
 }
 ],
 "wlan": [
@@ -18883,6 +21251,16 @@
 "s": "lesson"
 }
 ],
+"zahnarzt": [
+{
+"w": "der Zahnarzt",
+"t": [
+"стома"
+],
+"i": "img/bank/de/zahnarzt.webp",
+"s": "gemini"
+}
+],
 "zahnbürste": [
 {
 "w": "die Zahnbürste",
@@ -18905,6 +21283,28 @@
 ],
 "i": "img/lx/de88_U10_B1_2026-12-07/zahnersatz.webp",
 "s": "lesson"
+}
+],
+"zange": [
+{
+"w": "die Zange",
+"t": [
+"плоск"
+],
+"i": "img/bank/de/zange.webp",
+"s": "gemini"
+}
+],
+"zapfsäule": [
+{
+"w": "die Zapfsäule",
+"t": [
+"колон",
+"палив",
+"топли"
+],
+"i": "img/bank/de/zapfsaeule.webp",
+"s": "gemini"
 }
 ],
 "zeigen": [
@@ -19018,6 +21418,17 @@
 "центр"
 ],
 "i": "img/bank/de/zentralheizung.webp",
+"s": "gemini"
+}
+],
+"zerbrechlich": [
+{
+"w": "zerbrechlich",
+"t": [
+"крихк",
+"хрупк"
+],
+"i": "img/bank/de/zerbrechlich.webp",
 "s": "gemini"
 }
 ],
@@ -19180,6 +21591,31 @@
 "s": "gemini"
 }
 ],
+"zuhören": [
+{
+"w": "zuhören",
+"t": [
+"вислу",
+"выслу",
+"слуха",
+"слуша"
+],
+"i": "img/bank/de/zuhoeren.webp",
+"s": "gemini"
+}
+],
+"zuklappen": [
+{
+"w": "zuklappen",
+"t": [
+"закри",
+"закры",
+"ноутб"
+],
+"i": "img/bank/de/zuklappen.webp",
+"s": "gemini"
+}
+],
 "zum mitnehmen": [
 {
 "w": "zum Mitnehmen",
@@ -19225,6 +21661,19 @@
 ],
 "i": "img/T001/a_zunicken.webp",
 "s": "chalk"
+}
+],
+"zur arbeit fahren": [
+{
+"w": "zur Arbeit fahren",
+"t": [
+"ехать",
+"работ",
+"робот",
+"їхати"
+],
+"i": "img/bank/de/zur_arbeit_fahren.webp",
+"s": "gemini"
 }
 ],
 "zurechtfinden": [
@@ -19631,6 +22080,18 @@
 "s": "lesson"
 }
 ],
+"zählerstand": [
+{
+"w": "der Zählerstand",
+"t": [
+"лічил",
+"показ",
+"счётч"
+],
+"i": "img/bank/de/zaehlerstand.webp",
+"s": "gemini"
+}
+],
 "ähnlich sehen": [
 {
 "w": "ähnlich sehen",
@@ -19733,6 +22194,19 @@
 "s": "gemini"
 }
 ],
+"ölwechsel": [
+{
+"w": "der Ölwechsel",
+"t": [
+"замен",
+"замін",
+"масла",
+"оливи"
+],
+"i": "img/bank/de/oelwechsel.webp",
+"s": "gemini"
+}
+],
 "üben": [
 {
 "w": "üben",
@@ -19744,6 +22218,17 @@
 ],
 "i": "img/T002/a_ueben.webp",
 "s": "chalk"
+},
+{
+"w": "üben",
+"t": [
+"вправ",
+"трени",
+"трену",
+"упраж"
+],
+"i": "img/bank/de/ueben.webp",
+"s": "gemini"
 }
 ],
 "überholen": [
