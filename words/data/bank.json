@@ -15277,6 +15277,18 @@
 "s": "lesson"
 }
 ],
+"battery": [
+{
+"w": "a battery",
+"t": [
+"аккум",
+"акуму",
+"батар"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/battery.webp",
+"s": "lesson"
+}
+],
 "be born": [
 {
 "w": "to be born",
@@ -15681,6 +15693,17 @@
 "s": "lesson"
 }
 ],
+"call back": [
+{
+"w": "call back",
+"t": [
+"перед",
+"перез"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/call_back.webp",
+"s": "lesson"
+}
+],
 "can": [
 {
 "w": "a can",
@@ -15689,6 +15712,19 @@
 "консе"
 ],
 "i": "img/lx/en13_U5_A1_2026-12-05/can.webp",
+"s": "lesson"
+}
+],
+"can i speak to": [
+{
+"w": "Can I speak to …?",
+"t": [
+"можно",
+"можу",
+"погов",
+"чи"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/can_i_speak_to_.webp",
 "s": "lesson"
 }
 ],
@@ -15785,6 +15821,18 @@
 "узнат"
 ],
 "i": "img/lx/en26_U11_A2_2026-12-11/catch_up_with.webp",
+"s": "lesson"
+}
+],
+"cell phone": [
+{
+"w": "a cell phone",
+"t": [
+"мобіл",
+"сотов",
+"телеф"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/cell_phone.webp",
 "s": "lesson"
 }
 ],
@@ -16151,6 +16199,17 @@
 "поздр"
 ],
 "i": "img/lx/en29_U14_A2_2026-12-20/congratulations_.webp",
+"s": "lesson"
+}
+],
+"conversation": [
+{
+"w": "a conversation",
+"t": [
+"разго",
+"розмо"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/conversation.webp",
 "s": "lesson"
 }
 ],
@@ -17597,6 +17656,19 @@
 "s": "lesson"
 }
 ],
+"hang up": [
+{
+"w": "hang up",
+"t": [
+"покла",
+"полож",
+"слуха",
+"трубк"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/hang_up.webp",
+"s": "lesson"
+}
+],
 "hard": [
 {
 "w": "hard",
@@ -17703,6 +17775,19 @@
 ],
 "i": "img/T001/a_hallo-zusammen.webp",
 "s": "chalk"
+}
+],
+"hold on": [
+{
+"w": "Hold on!",
+"t": [
+"минут",
+"подож",
+"почек",
+"хвили"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/hold_on_.webp",
+"s": "lesson"
 }
 ],
 "hometown": [
@@ -18250,6 +18335,19 @@
 "s": "lesson"
 }
 ],
+"leave a message": [
+{
+"w": "leave a message",
+"t": [
+"залиш",
+"остав",
+"повід",
+"сообщ"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/leave_a_message.webp",
+"s": "lesson"
+}
+],
 "legible": [
 {
 "w": "legible",
@@ -18695,6 +18793,18 @@
 ],
 "i": "img/T003/a_sich-verhoeren.webp",
 "s": "chalk"
+}
+],
+"missed call": [
+{
+"w": "a missed call",
+"t": [
+"дзвін",
+"звоно",
+"пропу"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/missed_call.webp",
+"s": "lesson"
 }
 ],
 "misspell": [
@@ -19445,6 +19555,21 @@
 "s": "lesson"
 }
 ],
+"pick up": [
+{
+"w": "pick up",
+"t": [
+"взяти",
+"взять",
+"відпо",
+"ответ",
+"слуха",
+"трубк"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/pick_up.webp",
+"s": "lesson"
+}
+],
 "picture": [
 {
 "w": "a picture",
@@ -19816,6 +19941,19 @@
 "s": "chalk"
 }
 ],
+"ring": [
+{
+"w": "ring",
+"t": [
+"дзвон",
+"звони",
+"про",
+"телеф"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/ring.webp",
+"s": "lesson"
+}
+],
 "ripe": [
 {
 "w": "ripe",
@@ -20050,6 +20188,19 @@
 ],
 "i": "img/T001/a_bis-morgen.webp",
 "s": "chalk"
+}
+],
+"send a text": [
+{
+"w": "send a text",
+"t": [
+"надіс",
+"отпра",
+"повід",
+"сообщ"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/send_a_text.webp",
+"s": "lesson"
 }
 ],
 "separately": [
@@ -20423,6 +20574,18 @@
 ],
 "i": "img/T002/a_sprechen.webp",
 "s": "chalk"
+}
+],
+"speak up": [
+{
+"w": "Speak up!",
+"t": [
+"говор",
+"голос",
+"громч"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/speak_up_.webp",
+"s": "lesson"
 }
 ],
 "special character": [
@@ -21525,6 +21688,19 @@
 "s": "lesson"
 }
 ],
+"who's calling": [
+{
+"w": "Who's calling?",
+"t": [
+"звони",
+"кто",
+"телеф",
+"хто"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/who_s_calling_.webp",
+"s": "lesson"
+}
+],
 "widowed": [
 {
 "w": "widowed",
@@ -21655,6 +21831,18 @@
 "тот"
 ],
 "i": "img/lx/en30_U15_A2_2026-12-25/wrong_entrance.webp",
+"s": "lesson"
+}
+],
+"wrong number": [
+{
+"w": "the wrong number",
+"t": [
+"номер",
+"той",
+"тот"
+],
+"i": "img/lx/en31_U16_A2_2026-12-28/wrong_number.webp",
 "s": "lesson"
 }
 ],
