@@ -24,6 +24,10 @@ for p in glob.glob("words/data/tx/de/T*.json"):      # реплики и фра�
 for l in open("tools/krist/neu.txt"):      # новые ситуации для бедных слов
     if l[0] != "#" and l.strip():
         w_, s_, u_, r_ = [x.strip() for x in l.split(" | ")]; S.setdefault(s_, (u_, r_)); E.setdefault(w_.lower(), {}).setdefault(s_, (0, 0, u_, r_, 0))
+for l in open("tools/welt/bring.txt"):      # просьбы «Принеси» — тоже ситуации слова
+    if l[0] != "#" and l.strip():
+        w_, *z_ = l.rstrip("\n").split("|")
+        for i_ in (0, 3): S.setdefault(z_[i_], (z_[i_ + 1], z_[i_ + 2])); E.setdefault(w_.lower(), {}).setdefault(z_[i_], (0, 0, z_[i_ + 1], z_[i_ + 2], 0))
 HE = {s for s in S if heard(s)}; print("предложений", len(S), "озвучено", len(HE))
 GA = {}      # выражения сада: слово → [левая часть, глагол, правая, uk, ru, предложение, неверные]
 for x in json.load(open("words/data/garten/de.json")):
@@ -91,6 +95,7 @@ def noun(s, i, w):
         elif dt[:3] in ("die", "jed", "wel", "jen") and dt not in ("die",): r_ = re.match(r"(dies|jed|welch|jen)", dt).group(1); opt = three(dt, [r_ + e for e in DIES[gg].split() + ["em", "en", "er"]])
         elif m: opt = three(dt, [m.group(1) + e for e in (EIN[g if not plur else "P"] + ["en", "em", "e", "er"])])
         else: opt = three(dt, [*DEF[gg].split(), "den", "dem", "der"])
+        if gg == "P" and f == base and w.startswith(("der ", "das ")): opt = None      # für die / den Vegetarier — верны оба
         if opt:
             opt = [cap(x, D["t"]) for x in opt]; full = DEF[gg].split()[CS.index(c)] + " " + f
             if prep and prep not in GEN or prep in GEN and c == "G":
@@ -109,7 +114,7 @@ def noun(s, i, w):
             if e and e.group(1) == want:
                 r = A[:-len(want)]; opt = three(A, [r + x for x in ("e", "en", "er", "es", "em")][:: 1 if want != "e" else 1])
                 if opt: o.append(dict(s=s, h=sp(T[a]), o=opt, g="adj_ein" if m else "adj_der", y="adj", v=[D["t"].lower() + " " + A + " " + f], q=sp(D), z="J" + c + gg))
-    if plur and f != base:
+    if plur and f != base and not (i == 0 and f.endswith("n") and len(T) > 1 and (T[1]["t"].endswith("t") or T[1]["t"] in ("war", "kann", "soll", "muss", "darf"))) and not (d is not None and re.search("(des|es)$", T[d]["t"].lower())):
         opt = three(f, [base, f + "n" if not f.endswith(("n", "s")) else "", base + "s" if f.endswith("s") else ""] ) or None
         opt = opt or ([f, base] if f != base else None); o.append(dict(s=s, h=sp(t), o=opt, g="plural", y="pl", v=[w, "die " + (f if w.startswith("die ") and NP.get(base) == base else NP.get(base, f))], z="PL"))
     return o
@@ -124,7 +129,8 @@ for k, L in F.items():
     for x in L:
         if x[1] == "V" and isinstance(x[2], str):
             for y in x[2].split("|"): VF[x[0]][y].append(k)
-zuf = lambda v: next(iter(vform(v, "Zu")), "") if " " not in next(iter(vform(v, "Zu")), "x y") else "zu " + v
+def zuf(v):      # zu kaufen, но einzukaufen
+    x = next(iter(vform(v, "Zu")), "x y"); return "zu " + v if " " in x or x.lower() == "zu" + v.lower() else x
 nv = lambda x: x.replace("ä", "a").replace("ie", "e").replace("i", "e")
 def verb(s, i, w):
     T = P[s]; t = T[i]; f = t["t"]; o = []; rf = w.startswith("sich "); ws = w.split(" "); base = next((x for x in ws if x.endswith("n") and x not in ("sich", "an", "von", "in", "haben") or x == "haben"), ws[-1]); pf, st = pre_split(base); low = f.lower()
