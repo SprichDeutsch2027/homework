@@ -1,5 +1,6 @@
-# Sprich-Stimme, Г4 (28.12): записи людей из открытых наборов — проверка источника (tools/voice/g3_people.py). Запуск — изменение tools/voice/people_run.txt. На сайт ничего не пишет, записи людей не выкладывает.
-name: Голос — открытые записи людей (источник)
+# Sprich-Stimme, Г4 (28.12): обучение манере речи на открытых записях многих людей (tools/voice/g3_people.py → g3_ft.py). Запуск — изменение tools/voice/people_run.txt, задания — people_jobs.json: [{name, tl, g: m|f|all, n, epochs, lr, test: [списки], tg: m|f}].
+# Наружу — артефакт pp-<name>: веса, журнал, сводка и озвучка проверочных фраз НАШИМ голосом. Записи людей остаются на машине и стираются вместе с ней. На сайт ничего не пишет.
+name: Голос — обучение на записях людей (Г4)
 on:
   push:
     branches: [voice-check]
@@ -7,12 +8,53 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: "tools/voice/g3_people.py"}
-      - run: |
-          pip install -q requests remotezip
-          python3 tools/voice/g3_people.py probe
+        with: {sparse-checkout: tools/voice/people_jobs.json, sparse-checkout-cone-mode: false}
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/people_jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  pp:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {include: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
+    env: {THREADS: "4", TQDM_DISABLE: "1", HF_HUB_DISABLE_PROGRESS_BARS: "1"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            tools/ipa_g2p.py
+            words/data/read/
+            words/data/ipa/
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng; sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper safetensors pyarrow speechmos onnxruntime librosa
+          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
+      - name: Отбор живых фраз
+        env: {MINSPK: "${{ matrix.spk || '30' }}", SHARDS: "${{ matrix.shards || '40' }}"}
+        run: set -o pipefail; mkdir -p /tmp/out; python3 tools/voice/g3_people.py build /tmp/data.json /tmp/ppl ${{ matrix.tl }} ${{ matrix.g }} ${{ matrix.n || 450 }} 2>&1 | tee /tmp/out/people.log
+      - name: Обучение
+        env: {MODE: sft, EPOCHS: "${{ matrix.epochs || '2' }}", LR: "${{ matrix.lr || '1e-4' }}", LIMIT: "${{ matrix.limit || '0' }}", MAX_MIN: "${{ matrix.max_min || '150' }}"}
+        run: |
+          set -o pipefail
+          python3 tools/voice/g3_ft.py train /tmp/data.json tools/voice/g3_ref/v6 /tmp/out/lora.safetensors 2>&1 | grep -v pad_token | tee /tmp/out/train.log
+      - name: Озвучка нашим голосом
+        env: {LORA: /tmp/out/lora.safetensors, LORA_SCALE: "${{ matrix.scale || '1.0' }}", TAKES: "3", JUDGE2: phrases, VOICE: "1", ALLTAKES: "1", BATCH: "1", HUMAN: "1", DOT: qwen_cl}
+        run: |
+          python3 -c "import json;L=[x for f in '${{ matrix.test }}'.split() for x in json.load(open(f))][:int('${{ matrix.nt || 99 }}')];[json.dump(L[i:i+5],open(f'/tmp/part{i//5:03d}.json','w'),ensure_ascii=False) for i in range(0,len(L),5)]"
+          for p in /tmp/part*.json; do for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl ${{ matrix.tl }} /tmp/out --refs tools/voice/g3_ref/v6 --list $p | grep -v pad_token || true; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "pp-${{ matrix.name }}", path: /tmp/out/}

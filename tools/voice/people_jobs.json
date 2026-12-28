@@ -1,0 +1,1 @@
+[{"name": "smoke", "tl": "de", "g": "m", "n": "16", "spk": "4", "shards": "0", "limit": "12", "epochs": "1", "nt": "2", "test": "tools/voice/g3_lists/de_ftval2_m_0.json tools/voice/g3_lists/de_ftval2_m_1.json tools/voice/g3_lists/de_ftval2_m_2.json"}]

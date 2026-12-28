@@ -79,8 +79,9 @@ def train(a):
     codes = lambda p: torch.from_numpy(np.load(p[:-4] + ".npy").astype("int64"))      # только исходные коды синтеза: перекодированная запись — «шум» (потери кода 0: 5,9 против 0,8)
     X = []
     for x in D:
-        key = (x["tl"], x["g"])
-        if key not in pr: pr[key] = m.create_voice_clone_prompt(ref_audio=os.path.join(a[1], "ref_%s_%s.wav" % key), ref_text=open(os.path.join(a[1], "ref_%s_%s.txt" % key)).read().strip())
+        key = x.get("ref") or (x["tl"], x["g"])      # 28.12: записи людей (g3_people.py) — образец у каждой свой: другая фраза того же чтеца
+        if key not in pr: pr[key] = m.create_voice_clone_prompt(ref_audio=x["ref"], ref_text=x["ref_text"]) if x.get("ref") else m.create_voice_clone_prompt(ref_audio=os.path.join(a[1], "ref_%s_%s.wav" % key), ref_text=open(os.path.join(a[1], "ref_%s_%s.txt" % key)).read().strip())
+        if x.get("ref") and not os.path.exists(x["good"][:-4] + ".npy"): np.save(x["good"][:-4] + ".npy", m.create_voice_clone_prompt(ref_audio=x["good"], ref_text=x["text"])[0].ref_code.cpu().numpy())      # настоящая запись: коды даёт кодировщик модели
         T.generate = stop
         try: m.generate_voice_clone(text=x.get("said") or hint(x["tl"], tts_text(x["text"])), language=QWEN_LANG[x["tl"]], voice_clone_prompt=pr[key], max_new_tokens=9)
         except (StopIteration, RuntimeError):
