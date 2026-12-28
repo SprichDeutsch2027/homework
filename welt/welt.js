@@ -134,7 +134,7 @@ function labels(dt) {
   for (const h of shown) if (!keep.has(h) && h.n) { h.n.on = 0; h.n.classList.remove("on") } for (const h of keep) if (!h.n.on) { h.n.on = 1; h.n.classList.add("on") } shown = [...keep];
 }
 const star = p => p.star && (!P.busy || P.busy === p.id || p.id === "vera");
-const mapOpen = () => { P.lock = 1; import("./bahn.js?v=3").then(m => m.openMap({ base: BASE, ui, uiq: Q.get("ui") ? "&ui=" + ui : "", onclose: () => P.lock = 0 })) };
+const mapOpen = () => { P.lock = 1; import("./bahn.js?v=4").then(m => m.openMap({ base: BASE, ui, uiq: Q.get("ui") ? "&ui=" + ui : "", onclose: () => P.lock = 0 })) };
 function tap(h) {
   if (W.station && P.z > 16.6 && !ev && !h.s && !h.go) { P.lock || walk(0, 14.6, 0); return }   // из вагона любое касание — выйти на перрон
   if (h.u) return Math.hypot(P.x - h.p.x, P.z - h.p.z) > 7 ? walk(h.p.x, h.p.z, 4.2, mapOpen, 2) : mapOpen(); if (h.go) return h.go(); if (h.s) { W.stone && W.stone(h.s); return }

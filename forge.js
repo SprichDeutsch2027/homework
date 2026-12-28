@@ -83,7 +83,7 @@
   const plain = e => (e.p + e.f + e.q).replace(/[{}]/g, "");
 
   /* ---------- данные и семьи ---------- */
-  const bankJ = () => BANK || (BANK = fetch("words/data/bank.json?v=4").then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const bankJ = () => BANK || (BANK = fetch("words/data/bank.json?v=5").then(r => r.ok ? r.json() : {}).catch(() => ({})));
   const load = tl => D[tl] || (D[tl] = fetch(`words/data/forms/${tl}.json?v=1`).then(r => r.ok ? r.json() : null).catch(() => null).then(async j => { if (!j) { delete D[tl]; return null } return prep(j, tl, await bankJ()) }));
   const ALT = { backen: { p: ["buk"] }, senden: { p: ["sendete"], q: ["gesendet"] }, get: { q: ["got"] }, dream: { p: ["dreamt"], q: ["dreamt"] }, burn: { p: ["burnt"], q: ["burnt"] }, smell: { p: ["smelt"], q: ["smelt"] }, shine: { p: ["shined"], q: ["shined"] }, light: { p: ["lighted"], q: ["lighted"] }, quit: { p: ["quitted"], q: ["quitted"] }, bet: { p: ["betted"], q: ["betted"] }, hang: { p: ["hanged"], q: ["hanged"] }, show: { q: ["showed"] }, "wake up": { p: ["woke"], q: ["woken"] }, hängen: { p: ["hängte"], q: ["gehängt"] }, erschrecken: { p: ["erschreckte"], q: ["erschreckt"] }, reißen: {}, wiegen: { p: ["wiegte"], q: ["gewiegt"] }, wash: {} };
   const FV = { de: ["uni", "modal", "e-a-e", "e-a-o", "i-a-u", "ei-ie-ie", "ei-i-i", "ie-o-o", "a-u-a", "a-ie-a", "mix"], en: ["uni", "abb", "abc", "aba", "abt", "ught", "iau", "oo", "aaa", "reg"] };

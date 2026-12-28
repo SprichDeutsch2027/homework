@@ -132,8 +132,8 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="levels.js?v=7" defer></script>
 <script src="brain.js?v=4" defer></script>
 <script src="mem.js?v=2" defer></script>
-<script src="groza.js?v=13" defer></script>
-<script src="forge.js?v=6" defer></script>
+<script src="groza.js?v=14" defer></script>
+<script src="forge.js?v=7" defer></script>
 <script src="garden-xmas.js?v=2" defer></script>
 <script src="garden.js?v=4" defer></script>
 <script src="markt.js?v=4" defer></script>
@@ -457,7 +457,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (thawStory.cur === me) thSt = R.map(x => Object.assign({ t: ru() ? x.ru : x.uk }, x)) } catch (e) { }
   }
   /* 24.12: картинка слова из общей базы (игра «Проявка», thaw-games3.js) — только если перевод сходится */
-  let BANK = null; async function thawPics(ks) { BANK = BANK || fetch("words/data/bank.json?v=4").then(r => r.ok ? r.json() : {}).catch(() => ({})); const D = ((await Promise.race([BANK, new Promise(x => setTimeout(() => x({}), 1500))]))[tl]) || {}, out = {}; ks.forEach(k => { const o = INFO.get(k); if (!o) return; const tr = `${o.uk || ""} ${o.ru || ""}`.toLowerCase(), x = (D[o.w.replace(ART, "").toLowerCase()] || []).find(b => (b.t || []).some(z => z.length > 3 && tr.includes(z))); if (x) out[k] = "words/" + x.i }); return out }
+  let BANK = null; async function thawPics(ks) { BANK = BANK || fetch("words/data/bank.json?v=5").then(r => r.ok ? r.json() : {}).catch(() => ({})); const D = ((await Promise.race([BANK, new Promise(x => setTimeout(() => x({}), 1500))]))[tl]) || {}, out = {}; ks.forEach(k => { const o = INFO.get(k); if (!o) return; const tr = `${o.uk || ""} ${o.ru || ""}`.toLowerCase(), x = (D[o.w.replace(ART, "").toLowerCase()] || []).find(b => (b.t || []).some(z => z.length > 3 && tr.includes(z))); if (x) out[k] = "words/" + x.i }); return out }
   async function startThaw(mode) {
     if (mode !== undefined) xmode = mode; audioOn(); const b = xmode ? null : $("th"); if (b) { b.disabled = true; b.textContent = T().loading } let r; do { r = READY; await r } while (r !== READY); await Promise.all([ensureLevel(), Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]), xmode && xLibLoad(), xmode && xInfo()]); const ks = xmode ? xKeys() : thawKeys(); if (!ks.length) return drawHome();
     const ST = await grab1("exs/stress_de.json"), W = await Promise.all(ks.map(async k => { const o = INFO.get(k); return { k, w: o.w, st: ST[o.w.replace(ART, "").toLowerCase()], tr: xmode && S.xs === "x" && xInfo.d.t.has(k) ? xInfo.d.t.get(k)[ru() ? 2 : 1] : trOf(o), sk: (S.w[k] && S.w[k].b && S.w[k].a) || 0, ex: await thawEx(o).catch(() => []) } })); if (!xmode) thawStory(W); else thSt = null; thawAi(W, ks);
@@ -689,7 +689,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const KBG = "dorf wald alpen markt stadt abend stern hafen park".split(" ").map(x => "k_" + x);
   async function kristGo(ok) {
     await Promise.all([sayRdy(), window.SdKrist ? 0 : new Promise((y, n) => { const s = document.createElement("script"); s.src = "kristall.js?v=3"; s.onload = y; s.onerror = n; document.head.append(s) })]); await ensureLevel(); const now = jp(LS("sd_krist"), {}) || {}, last = now.w || {}, lv = String(go3().lv || S.goal.lv || "B1").replace("A2-B1", "B1");
-    const BK = ((await (await fetch("words/data/bank.json?v=4")).json().catch(() => ({}))).de) || {}, PIC = o => { const L = BK[o.w.replace(ART, "").trim().toLowerCase()] || [], z = `${o.uk} ${o.ru} ${trOf(o)}`.toLowerCase(), x = L.find(b => (b.t || []).some(q => q.length > 3 && z.includes(q))); return x ? "words/" + x.i : "" };
+    const BK = ((await (await fetch("words/data/bank.json?v=5")).json().catch(() => ({}))).de) || {}, PIC = o => { const L = BK[o.w.replace(ART, "").trim().toLowerCase()] || [], z = `${o.uk} ${o.ru} ${trOf(o)}`.toLowerCase(), x = L.find(b => (b.t || []).some(q => q.length > 3 && z.includes(q))); return x ? "words/" + x.i : "" };
     const cand = [...new Set([...dueList().map(x => x[0]), ...LSN.slice().sort((a, b) => b.at - a.at).slice(0, 4).flatMap(x => x.ks), ...Object.keys(S.w).filter(k => S.w[k].b > 0), ...newOnes(60)])].filter(k => INFO.get(k) && trOf(INFO.get(k)) && !(Date.now() - (last[k] || 0) < 2592e5)).slice(0, 90), D = await SdKrist.load(cand.map(k => INFO.get(k).w)), L = [], used = {};
     for (const k of cand) { if (L.length > 3) break; const o = INFO.get(k), f = SdKrist.pick(D[o.w], { tr: `${o.uk} ${o.ru}`, lv, has: s => SiteSay.has("de", s), n: 3 }); if (f.length < 2) continue; const g = f.map(x => x.g).filter(x => used[x]).length; if (g > 1 && cand.length > 30) continue; f.forEach(x => used[x.g] = 1); L.push({ w: o.w, uk: o.uk || trOf(o), ru: o.ru || trOf(o), img: PIC(o), f, k }) }
     if (!L.length) return ok ? ok() : goHome(); const bg = "img/welt/" + KBG[Math.floor(Math.random() * KBG.length)] + ".webp"; SdKrist.play({ list: L, ru: ru(), bg, say: s => SiteSay.say(s, { tl: "de", after: 1 }), stop: () => SiteSay.stop(), done: r => { const m = jp(LS("sd_krist"), {}) || {}; m.w = m.w || {}; for (const x of L) { const F = x.f.filter(q => "ok" in q); if (!F.length) continue; m.w[x.k] = Date.now(); const ok = F.every(q => q.ok), e = S.w[x.k]; if (e) { ok ? e.ok++ : (e.bad++, e.due = Math.min(e.due || 0, Date.now())) } } LS("sd_krist", JSON.stringify(m)); S.day[dayKey()] = (S.day[dayKey()] || 0) + 1; save(); ok && (r.fin || r.ok + r.bad > r.n / 2) ? ok() : goHome() } })
