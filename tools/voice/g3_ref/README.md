@@ -44,3 +44,4 @@ DE ж — de_mlsc8325 (MLS, CC-BY 4.0), DE м — de_th2 (Thorsten-Voice, CC-BY 
 - **v6b (27.12.2026, проба)** — v6, но мужской DE — m7 (новый спокойный голос по описанию, Qwen3-TTS VoiceDesign, Apache 2.0; не копия человека; `g3_ref/live/m7`).
 
 - `cast_gp1`, `cast_gp2`, `cast_gp3` (28.12) — девочка: образцы `v6/ref_de_f` и `v5/ref_de_f` (синтетические голоса по описанию, Apache 2.0), изменённые Praat «Change gender» (форманты × 1,12 / 1,17 / 1,12, высота 245 / 262 / 250 Гц). Не копия человека.
+- `cast_fo4` (бабушка), `cast_mo2` (продавец) — голоса по описанию (Qwen3-TTS VoiceDesign, Apache 2.0), приняты преподавателем на слух 28.12; девочка — `cast_gp1`.
