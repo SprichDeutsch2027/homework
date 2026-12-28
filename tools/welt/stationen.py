@@ -27,7 +27,7 @@ for f in glob.glob("words/data/sprint/de_*.json"):
         if w[4]:
             g = gap(clean(w[4]), w[0]); g and add(w[0], w[4], g[0], g[1], w[5], w[6], 1)
 NEU = set()      # примеры, написанные для бедных станций (tools/welt/ex_neu.txt)
-for l in [*open("tools/welt/ex_neu.txt"), *open("tools/welt/ex_c1.txt")]:
+for l in [*open("tools/welt/ex_neu.txt"), *open("tools/welt/ex_c1.txt"), *open("tools/welt/ex_b2.txt")]:
     if l[0] != "#" and l.strip():
         w, x, u, r = [y.strip() for y in l.split(" | ")]; s0 = x.replace("*", ""); a = x.find("*"); n = x.find("*", a + 1) - a - 1; add(w, s0, a, n, u, r, 0); NEU.add(s0)
 G2 = lambda s: re.sub(r"\{([^|{}]*)\|[^{}]*\}", r"\1", s)
@@ -73,9 +73,10 @@ rk = lambda w: LV.get(PL.get(w.lower(), "C1"), 5) if PL.get(w.lower()) != "C2" e
 WANT = {}      # слова B2–C1, которым нужна запись: очередь озвучки
 import subprocess
 BK = json.load(open("words/data/bank.json"))["de"]; IM = set(subprocess.check_output(["git", "ls-files", "words/img"], text=True).split("\n")) | set(glob.glob("words/img/bank/de/*"))      # рисунки могут быть не выгружены на диск
+sys.path.insert(0, "tools"); import pic_bank as PB
 def pic(w, u, r):     # картинка базы — только если совпало значение (начало перевода)
     k = ART.sub("", w).lower()
-    for o in BK.get(k, []) + BK.get(w.lower(), []):
+    for o in BK.get(k, []) + BK.get(w.lower(), []) + BK.get(PB.key(w), []):      # ключ базы — без sich и артикля
         if o["s"] == "chalk": continue      # детские рисунки мелом — другой стиль
         t = (u + " " + r).lower().replace("’", "").replace("'", "")
         if any(z and z in t for z in o.get("t", [])) and "words/" + o["i"] in IM: return o["i"]
@@ -90,8 +91,8 @@ def S2(i, out):
         if not z: continue
         u, r, s, su, sr, pc = z[:6]; x[1] = u or x[1]; x[2] = r or x[2]; a = s.index("*"); c = s.replace("*", ""); n = s.index("*", a + 1) - a - 1; O2.append((i, x[0], heard(c)))
         if heard(c): x[3:8] = [c, a, n, su, sr]
-        elif u or pc: x[3:8] = [x[0], 0, len(x[0]), x[1], x[2]]      # прежний пример — про другое значение
-        if pc and pc != "!": x[10] = "" if pc == "-" else pc
+        elif u or pc and pc != "~": x[3:8] = [x[0], 0, len(x[0]), x[1], x[2]]      # прежний пример — про другое значение
+        if pc and pc != "!": x[10] = "" if pc in "-~" else pc
 I = []; need = Counter(); C = Counter(); os.makedirs("welt/t", exist_ok=True)
 for p in sorted(glob.glob("words/data/topics/T*.json")):
     t = json.load(open(p)); W = []; US = set(); order = []; cs = (t.get("sets") or {}).get("course") or {}

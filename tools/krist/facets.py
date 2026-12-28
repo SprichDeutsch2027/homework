@@ -21,7 +21,7 @@ for p in glob.glob("words/data/tx/de/T*.json"):      # реплики и фра�
         elif isinstance(x, list):
             for v in x: walk(v)
     walk(json.load(open(p)))
-for l in open("tools/krist/neu.txt"):      # новые ситуации для бедных слов
+for l in [*open("tools/krist/neu.txt"), *(x_.replace("*", "") for x_ in open("tools/welt/ex_b2.txt"))]:      # новые ситуации для бедных слов
     if l[0] != "#" and l.strip():
         w_, s_, u_, r_ = [x.strip() for x in l.split(" | ")]; S.setdefault(s_, (u_, r_)); E.setdefault(w_.lower(), {}).setdefault(s_, (0, 0, u_, r_, 0))
 for l in open("tools/welt/bring.txt"):      # просьбы «Принеси» — тоже ситуации слова

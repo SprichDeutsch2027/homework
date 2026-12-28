@@ -1,0 +1,206 @@
+# 28.12.2026: примеры для слов B2, у которых есть картинка, но не было предложения. слово | предложение с *формой* | uk | ru
+der Bewegungsmelder | Dank dem *Bewegungsmelder* geht das Licht von selbst an. | Завдяки датчику руху світло вмикається саме. | Благодаря датчику движения свет включается сам.
+der Geschirrspüler | Räumst du bitte den *Geschirrspüler* aus? | Розвантажиш посудомийку, будь ласка? | Разгрузишь посудомойку, пожалуйста?
+der Wäschetrockner | Mein Pullover ist im *Wäschetrockner* eingelaufen. | Мій светр сів у сушильній машині. | Мой свитер сел в сушильной машине.
+der Raser | Die Polizei hat den *Raser* endlich gestoppt. | Поліція нарешті зупинила лихача. | Полиция наконец остановила лихача.
+das Stoppschild | Am *Stoppschild* muss man immer anhalten. | Біля знака «стоп» завжди треба зупинятися. | У знака «стоп» всегда нужно останавливаться.
+die Nachbarschaftshilfe | Ohne *Nachbarschaftshilfe* hätte Oma es schwer. | Без допомоги сусідів бабусі було б важко. | Без помощи соседей бабушке пришлось бы трудно.
+das Buffet | Am *Buffet* nimmt sich jeder, was er möchte. | Біля шведського столу кожен бере, що хоче. | У шведского стола каждый берёт, что хочет.
+die Tombola | Bei der *Tombola* gab es ein Fahrrad zu gewinnen. | У лотереї можна було виграти велосипед. | В лотерее можно было выиграть велосипед.
+die Absperrung | Bitte bleiben Sie hinter der *Absperrung*! | Будь ласка, залишайтеся за огорожею! | Пожалуйста, оставайтесь за ограждением!
+die Kreuzfahrt | Zur Rente schenken wir den Eltern eine *Kreuzfahrt*. | До пенсії ми подаруємо батькам круїз. | К пенсии мы подарим родителям круиз.
+das Kreuzfahrtschiff | Auf dem *Kreuzfahrtschiff* gibt es sogar ein Kino. | На круїзному лайнері є навіть кінотеатр. | На круизном лайнере есть даже кинотеатр.
+der Reiseleiter | Unser *Reiseleiter* kennt hier jede Gasse. | Наш гід знає тут кожен провулок. | Наш гид знает здесь каждый переулок.
+an Bord gehen | In zehn Minuten dürfen wir *an Bord gehen*. | За десять хвилин нам дозволять піднятися на борт. | Через десять минут нам разрешат подняться на борт.
+seekrank | Bei hohen Wellen werde ich sofort *seekrank*. | Коли великі хвилі, мене одразу нудить. | При высоких волнах меня сразу укачивает.
+protzen | Er *protzt* gern mit seinem neuen Auto. | Він любить похизуватися новим авто. | Он любит покрасоваться новой машиной.
+das Hörspiel | Auf langen Fahrten hören die Kinder ein *Hörspiel*. | У довгих поїздках діти слухають радіовиставу. | В долгих поездках дети слушают радиоспектакль.
+das Recycling | Durch *Recycling* wird aus alten Flaschen neues Glas. | Завдяки переробці зі старих пляшок роблять нове скло. | Благодаря переработке из старых бутылок делают новое стекло.
+die Plastiktüte | Statt einer *Plastiktüte* nehme ich einen Stoffbeutel. | Замість пластикового пакета я беру торбинку з тканини. | Вместо пластикового пакета я беру тканевую сумку.
+die Alufolie | Wickel die Kartoffeln in *Alufolie* ein! | Загорни картоплю у фольгу! | Заверни картошку в фольгу!
+das Styropor | Die Gläser waren gut in *Styropor* verpackt. | Склянки були добре запаковані в пінопласт. | Стаканы были хорошо упакованы в пенопласт.
+der Strohhalm | Ich trinke meine Limonade ohne *Strohhalm*. | Я п’ю лимонад без соломинки. | Я пью лимонад без соломинки.
+lose kaufen | Auf dem Markt kann man Nudeln und Nüsse *lose kaufen*. | На ринку макарони й горіхи можна купити на вагу. | На рынке макароны и орехи можно купить на развес.
+das Schlagzeug | Seit er *Schlagzeug* spielt, schläft hier niemand mehr. | Відколи він грає на барабанах, тут уже ніхто не спить. | С тех пор как он играет на барабанах, здесь больше никто не спит.
+die Blockflöte | Viele Kinder fangen mit der *Blockflöte* an. | Багато дітей починають із блокфлейти. | Многие дети начинают с блокфлейты.
+das Keyboard | Ein *Keyboard* nimmt weniger Platz weg als ein Klavier. | Синтезатор займає менше місця, ніж піаніно. | Синтезатор занимает меньше места, чем пианино.
+die Saite | Mitten im Konzert ist eine *Saite* gerissen. | Посеред концерту порвалася струна. | Посреди концерта лопнула струна.
+der Cloud-Speicher | Mein *Cloud-Speicher* ist fast voll. | Моє хмарне сховище майже повне. | Моё облачное хранилище почти заполнено.
+der USB-Stick | Die Präsentation habe ich auf einem *USB-Stick*. | Презентація в мене на флешці. | Презентация у меня на флешке.
+der Papierkorb | Zum Glück lag die Datei noch im *Papierkorb*. | На щастя, файл ще лежав у кошику. | К счастью, файл ещё лежал в корзине.
+einscannen | Könntest du den Vertrag für mich *einscannen*? | Можеш відсканувати для мене договір? | Можешь отсканировать для меня договор?
+der Verbandskasten | Ein *Verbandskasten* gehört in jedes Auto. | Аптечка має бути в кожній машині. | Аптечка должна быть в каждой машине.
+die Prellung | Zum Glück ist es nur eine *Prellung*, kein Bruch. | На щастя, це лише забій, а не перелом. | К счастью, это только ушиб, а не перелом.
+die Zecke | Nach dem Waldspaziergang suchen wir uns nach *Zecken* ab. | Після прогулянки лісом ми перевіряємо, чи немає кліщів. | После прогулки по лесу мы проверяем, нет ли клещей.
+das Nasenbluten | Bei *Nasenbluten* beugt man den Kopf nach vorne. | Коли йде кров із носа, голову нахиляють уперед. | При кровотечении из носа голову наклоняют вперёд.
+das Horoskop | Laut *Horoskop* soll heute mein Glückstag sein. | За гороскопом сьогодні в мене щасливий день. | По гороскопу сегодня у меня счастливый день.
+in Panik geraten | Bei der ersten Frage ist er *in Panik geraten*. | На першому ж запитанні він запанікував. | На первом же вопросе он запаниковал.
+die Vorbereitung | Eine gute *Vorbereitung* nimmt einem die Angst. | Добра підготовка знімає страх. | Хорошая подготовка снимает страх.
+die Stadtmauer | Von der alten *Stadtmauer* sieht man den ganzen Fluss. | Зі старого міського муру видно всю річку. | Со старой городской стены видна вся река.
+verdampfen | In der Sonne *verdampft* das Wasser ganz schnell. | На сонці вода випаровується дуже швидко. | На солнце вода испаряется очень быстро.
+der Rotwein | Zum Käse passt ein trockener *Rotwein*. | До сиру пасує сухе червоне вино. | К сыру подходит сухое красное вино.
+der Winzer | Der *Winzer* zeigt uns seinen Weinkeller. | Винороб показує нам свій винний льох. | Винодел показывает нам свой винный погреб.
+der Korkenzieher | Ohne *Korkenzieher* bekommen wir die Flasche nicht auf. | Без штопора ми пляшку не відкриємо. | Без штопора мы бутылку не откроем.
+zapfen | Ein gutes Bier muss man langsam *zapfen*. | Добре пиво треба наливати повільно. | Хорошее пиво надо наливать медленно.
+der Spieleabend | Am Freitag laden wir zum *Spieleabend* ein. | У п’ятницю запрошуємо на вечір настільних ігор. | В пятницу приглашаем на вечер настольных игр.
+die Spielfigur | Der Hund hat meine *Spielfigur* gefressen! | Собака з’їв мою фішку! | Собака съел мою фишку!
+die Lichtung | Auf der *Lichtung* grasen drei Rehe. | На галявині пасуться три косулі. | На поляне пасутся три косули.
+das Moos | Auf dem weichen *Moos* geht man wie auf einem Teppich. | По м’якому моху йдеш, мов по килиму. | По мягкому мху идёшь, как по ковру.
+die Eiche | Diese *Eiche* ist über dreihundert Jahre alt. | Цьому дубу понад триста років. | Этому дубу больше трёхсот лет.
+die Tanne | Unter der *Tanne* bleibt es auch bei Regen trocken. | Під ялицею сухо навіть у дощ. | Под пихтой сухо даже в дождь.
+der Werkzeugkasten | Der Hammer liegt ganz unten im *Werkzeugkasten*. | Молоток лежить на самому дні ящика з інструментами. | Молоток лежит на самом дне ящика с инструментами.
+der Schraubenschlüssel | Reich mir mal den kleinen *Schraubenschlüssel*! | Подай-но мені маленький гайковий ключ! | Подай-ка мне маленький гаечный ключ!
+sägen | Das Brett muss man genau in der Mitte *sägen*. | Дошку треба розпиляти точно посередині. | Доску надо распилить точно посередине.
+die Feile | Mit der *Feile* wird die Kante schön glatt. | Напилком край стає рівненьким. | Напильником край становится гладким.
+der Leim | Der *Leim* muss über Nacht trocknen. | Клей має висохнути за ніч. | Клей должен высохнуть за ночь.
+wegziehen | Viele Junge *ziehen* aus dem Dorf *weg*. | Багато молоді виїжджає із села. | Многие молодые уезжают из деревни.
+idyllisch | Das Haus liegt *idyllisch* direkt am See. | Будинок ідилічно стоїть просто біля озера. | Дом идиллически стоит прямо у озера.
+einstecken | Kein Wunder, du hast das Kabel nicht *eingesteckt*! | Не дивно, кабель же не під’єднано! | Неудивительно, кабель ведь не подключён!
+die Installation | Durch diese *Installation* kann man hindurchgehen. | Крізь цю інсталяцію можна пройти. | Сквозь эту инсталляцию можно пройти.
+manipuliert | Das Foto ist ganz klar *manipuliert*. | Це фото явно підроблене. | Это фото явно подделано.
+das Pflegeheim | Oma fühlt sich im *Pflegeheim* richtig wohl. | Бабусі в пансіонаті справді добре. | Бабушке в пансионате правда хорошо.
+der Monteur | Der *Monteur* kommt erst am Donnerstag. | Монтажник прийде аж у четвер. | Монтажник придёт только в четверг.
+die Dämmung | Mit einer guten *Dämmung* bleibt die Wärme im Haus. | З доброю теплоізоляцією тепло лишається в домі. | С хорошим утеплением тепло остаётся в доме.
+die Zentralheizung | Die *Zentralheizung* springt morgens um sechs an. | Центральне опалення вмикається о шостій ранку. | Центральное отопление включается в шесть утра.
+der Kaminofen | Abends sitzen wir gemütlich vor dem *Kaminofen*. | Увечері ми затишно сидимо біля каміна. | Вечером мы уютно сидим у камина.
+Plakate aufhängen | Vor der Wahl darf jede Partei *Plakate aufhängen*. | Перед виборами кожна партія може вішати плакати. | Перед выборами каждая партия может вешать плакаты.
+der Einlass | Der *Einlass* beginnt eine Stunde vor dem Konzert. | Вхід відкривають за годину до концерту. | Вход открывают за час до концерта.
+mitsingen | Beim letzten Lied *singen* alle *mit*. | Останню пісню підспівують усі. | Последнюю песню подпевают все.
+die Band | Die *Band* spielt heute zum ersten Mal hier. | Гурт сьогодні тут грає вперше. | Группа сегодня здесь играет впервые.
+die Empathie | Ein Roboter kennt keine echte *Empathie*. | Робот не знає справжньої емпатії. | Робот не знает настоящей эмпатии.
+schummeln | Beim Kartenspiel hat Opa schon wieder *geschummelt*. | За картами дідусь знову махлював. | За картами дедушка опять жульничал.
+der Wälzer | An diesem *Wälzer* lese ich schon seit Oktober. | Цей товстелезний том я читаю ще з жовтня. | Этот толстенный том я читаю ещё с октября.
+der Bücherwurm | Als *Bücherwurm* verbringt sie jeden Samstag in der Bibliothek. | Вона книголюбка, тож щосуботи сидить у бібліотеці. | Она книжный червь и каждую субботу сидит в библиотеке.
+der Werbespot | Diesen *Werbespot* kann ich schon auswendig. | Цей рекламний ролик я вже знаю напам’ять. | Этот рекламный ролик я уже знаю наизусть.
+der Chirurg | Der *Chirurg* erklärt die Operation in einfachen Worten. | Хірург пояснює операцію простими словами. | Хирург объясняет операцию простыми словами.
+die Gedenkstätte | In der *Gedenkstätte* sprechen alle leise. | У меморіалі всі говорять тихо. | В мемориале все говорят тихо.
+die Amsel | Morgens um vier singt schon die erste *Amsel*. | О четвертій ранку вже співає перший дрізд. | В четыре утра уже поёт первый дрозд.
+die Meise | In unserem Nistkasten wohnen *Meisen*. | У нашій шпаківні живуть синиці. | В нашем скворечнике живут синицы.
+der Spatz | Ein frecher *Spatz* klaut mir den Kuchen vom Teller. | Нахабний горобець краде в мене з тарілки пиріг. | Наглый воробей ворует у меня с тарелки пирог.
+das Rotkehlchen | Im Winter kommt oft ein *Rotkehlchen* ans Fenster. | Узимку до вікна часто прилітає вільшанка. | Зимой к окну часто прилетает зарянка.
+die Schwalbe | Wenn die *Schwalben* tief fliegen, kommt Regen. | Якщо ластівки літають низько, буде дощ. | Если ласточки летают низко, будет дождь.
+die Krähe | Eine *Krähe* knackt Nüsse auf der Straße. | Ворона розбиває горіхи на дорозі. | Ворона разбивает орехи на дороге.
+der Acker | Nach der Ernte liegt der *Acker* leer da. | Після жнив поле стоїть порожнє. | После уборки поле стоит пустым.
+die Weide | Im Mai kommen die Kühe wieder auf die *Weide*. | У травні корови знову йдуть на пасовище. | В мае коровы снова идут на пастбище.
+pflügen | Im Herbst *pflügt* der Bauer das Feld. | Восени фермер оре поле. | Осенью фермер пашет поле.
+bewässern | Bei dieser Hitze muss man die Felder *bewässern*. | За такої спеки поля треба поливати. | В такую жару поля надо орошать.
+das Einfamilienhaus | Ein *Einfamilienhaus* mit Garten kostet hier ein Vermögen. | Окремий будинок із садом тут коштує цілого статку. | Отдельный дом с садом здесь стоит целое состояние.
+der Makler | Den *Makler* bezahlt meistens, wer ihn bestellt. | Маклеру зазвичай платить той, хто його найняв. | Маклеру обычно платит тот, кто его нанял.
+dicht gedrängt | Morgens stehen die Leute *dicht gedrängt* in der Bahn. | Зранку люди стоять у вагоні впритул. | По утрам люди стоят в вагоне вплотную.
+ausbessern | Die Jacke kann man leicht *ausbessern*. | Куртку легко полагодити. | Куртку легко починить.
+die Hitzewelle | Wegen der *Hitzewelle* haben die Schulen früher Schluss. | Через спеку уроки закінчуються раніше. | Из-за жары уроки заканчиваются раньше.
+das Kohlekraftwerk | Bis 2030 soll das *Kohlekraftwerk* geschlossen werden. | До 2030 року вугільну електростанцію мають закрити. | К 2030 году угольную электростанцию должны закрыть.
+digital beantragen | Den neuen Ausweis kann man *digital beantragen*. | Подати заяву на новий паспорт можна онлайн. | Подать заявление на новый паспорт можно онлайн.
+der Albtraum | Heute Nacht hatte ich einen schrecklichen *Albtraum*. | Сьогодні вночі мені наснився жахливий сон. | Сегодня ночью мне приснился страшный сон.
+schnarchen | Wenn Opa *schnarcht*, wackeln die Wände. | Коли дідусь хропе, тремтять стіни. | Когда дедушка храпит, дрожат стены.
+der Mittagsschlaf | Nach dem Essen macht Oma ihren *Mittagsschlaf*. | Після обіду бабуся лягає подрімати. | После обеда бабушка ложится вздремнуть.
+gähnen | Wenn einer *gähnt*, gähnen bald alle. | Коли один позіхає, скоро позіхають усі. | Когда один зевает, скоро зевают все.
+die Kathedrale | In der *Kathedrale* ist es auch im Sommer kühl. | У кафедральному соборі навіть улітку прохолодно. | В кафедральном соборе даже летом прохладно.
+das Kloster | Im alten *Kloster* wird heute Bier gebraut. | У старому монастирі тепер варять пиво. | В старом монастыре теперь варят пиво.
+der Kirchturm | Vom *Kirchturm* aus sieht man bis zu den Bergen. | З дзвіниці видно аж до гір. | С колокольни видно до самых гор.
+der Hort | Nach der Schule geht Lilli in den *Hort*. | Після школи Ліллі йде на продовжений день. | После школы Лилли идёт на продлёнку.
+die Kinderkrippe | Mit einem Jahr kam er in die *Kinderkrippe*. | У рік його віддали в ясла. | В год его отдали в ясли.
+das Mahnmal | Vor dem *Mahnmal* liegen frische Blumen. | Перед меморіалом лежать свіжі квіти. | Перед мемориалом лежат свежие цветы.
+das Sonnensystem | In unserem *Sonnensystem* gibt es acht Planeten. | У нашій Сонячній системі вісім планет. | В нашей Солнечной системе восемь планет.
+das Backpulver | Du hast das *Backpulver* vergessen, der Kuchen ist ganz flach! | Розпушувач забуто, пиріг зовсім плаский! | Разрыхлитель забыт, пирог совсем плоский!
+verrühren | Zuerst *verrührt* man Butter und Zucker. | Спершу змішують масло з цукром. | Сначала смешивают масло с сахаром.
+das Eigelb | Für die Creme braucht man nur das *Eigelb*. | Для крему потрібен лише жовток. | Для крема нужен только желток.
+das Backblech | Leg die Brötchen bitte auf das *Backblech*. | Виклади булочки на деко, будь ласка. | Выложи булочки на противень, пожалуйста.
+die Kruste | Am liebsten esse ich die *Kruste* vom Brot. | Найбільше я люблю скоринку від хліба. | Больше всего я люблю корочку от хлеба.
+der Startschuss | Nach dem *Startschuss* rennen alle gleichzeitig los. | Після стартового пострілу всі зриваються з місця. | После стартового выстрела все срываются с места.
+das Kalb | Das *Kalb* kann schon nach einer Stunde stehen. | Теля вже за годину може стояти. | Телёнок уже через час может стоять.
+das Ferkel | Die *Ferkel* schlafen alle auf einem Haufen. | Поросята сплять усі купкою. | Поросята спят все в куче.
+das Lamm | Das kleine *Lamm* bekommt Milch aus der Flasche. | Маленьке ягня годують молоком із пляшки. | Маленького ягнёнка кормят молоком из бутылочки.
+das Fohlen | Das *Fohlen* weicht seiner Mutter nicht von der Seite. | Лоша не відходить від матері. | Жеребёнок не отходит от матери.
+verputzen | Morgen wollen wir die Wand *verputzen*. | Завтра ми хочемо тинькувати стіну. | Завтра мы хотим штукатурить стену.
+der Maurer | Der *Maurer* arbeitet auch bei Regen. | Муляр працює і в дощ. | Каменщик работает и в дождь.
+der Dachdecker | Als *Dachdecker* darf man keine Höhenangst haben. | Покрівельнику не можна боятися висоти. | Кровельщику нельзя бояться высоты.
+der Fliesenleger | Der *Fliesenleger* braucht für das Bad drei Tage. | Плиточнику на ванну треба три дні. | Плиточнику на ванную нужно три дня.
+die Bescheinigung | Für das Amt brauche ich eine *Bescheinigung* vom Arbeitgeber. | Для установи мені потрібна довідка від роботодавця. | Для ведомства мне нужна справка от работодателя.
+der Papierkram | Der ganze *Papierkram* macht mich wahnsinnig! | Уся ця паперова тяганина зводить мене з розуму! | Вся эта бумажная волокита сводит меня с ума!
+die Sitten | Andere Länder, andere *Sitten*. | Що країна, то звичай. | Что ни страна, то обычай.
+das Hostel | Im *Hostel* habe ich Leute aus zehn Ländern getroffen. | У хостелі були люди з десяти країн. | В хостеле были люди из десяти стран.
+das Regenwasser | Die Blumen gießen wir nur mit *Regenwasser*. | Квіти ми поливаємо лише дощовою водою. | Цветы мы поливаем только дождевой водой.
+filtern | Das Wasser wird mehrmals *gefiltert*. | Воду фільтрують кілька разів. | Воду фильтруют несколько раз.
+der Kalk | Gegen *Kalk* im Wasserkocher hilft Essig. | Від накипу в чайнику допомагає оцет. | От накипи в чайнике помогает уксус.
+das Stillleben | Auf dem *Stillleben* sieht man Obst und einen Krug. | На натюрморті зображено фрукти й глечик. | На натюрморте изображены фрукты и кувшин.
+das Selbstporträt | Auf seinem *Selbstporträt* schaut der Maler sehr ernst. | На автопортреті художник дуже серйозний. | На автопортрете художник очень серьёзный.
+der Crash | Nach dem *Crash* waren viele Aktien wertlos. | Після краху багато акцій нічого не були варті. | После краха многие акции ничего не стоили.
+aneinandergeraten | In der Sitzung sind die beiden *aneinandergeraten*. | На засіданні ці двоє посварилися. | На заседании эти двое сцепились.
+die Wirbelsäule | Schweres Heben schadet der *Wirbelsäule*. | Піднімати важке шкідливо для хребта. | Поднимать тяжёлое вредно для позвоночника.
+der Physiotherapeut | Mein *Physiotherapeut* zeigt mir drei einfache Übungen. | Мій фізіотерапевт показує мені три прості вправи. | Мой физиотерапевт показывает мне три простых упражнения.
+die Höhenangst | Trotz ihrer *Höhenangst* steigt sie auf den Turm. | Попри страх висоти вона піднімається на вежу. | Несмотря на страх высоты, она поднимается на башню.
+die Flugangst | Gegen die *Flugangst* hört er ruhige Musik. | Від страху перед польотом він слухає спокійну музику. | От страха перед полётом он слушает спокойную музыку.
+schäumen | Dieses Shampoo *schäumt* kaum. | Цей шампунь майже не піниться. | Этот шампунь почти не пенится.
+der Heuschnupfen | Mit *Heuschnupfen* ist der Frühling kein Vergnügen. | Із сінною гарячкою весна не в радість. | С сенной лихорадкой весна не в радость.
+der Hautausschlag | Von Erdbeeren bekomme ich einen *Hautausschlag*. | Від полуниці в мене з’являється висип. | От клубники у меня появляется сыпь.
+niesen | Seit heute Morgen muss ich ständig *niesen*. | Від самого ранку я весь час чхаю. | С самого утра я всё время чихаю.
+das Snowboard | Auf dem *Snowboard* stehe ich heute zum ersten Mal. | На сноуборді я сьогодні стою вперше. | На сноуборде я сегодня стою впервые.
+rodeln | Nach der Schule gehen die Kinder *rodeln*. | Після школи діти йдуть кататися на санчатах. | После школы дети идут кататься на санках.
+der Schlitten | Papa zieht uns auf dem *Schlitten* nach Hause. | Тато везе нас додому на санчатах. | Папа везёт нас домой на санках.
+die Gondel | Mit der *Gondel* ist man in zehn Minuten oben. | Гондолою за десять хвилин уже нагорі. | На гондоле через десять минут уже наверху.
+die Lawine | Abseits der Piste kann eine *Lawine* abgehen. | Поза трасою може зійти лавина. | Вне трассы может сойти лавина.
+der Pfifferling | Rührei mit *Pfifferlingen* ist mein Lieblingsessen. | Яєчня з лисичками — моя улюблена страва. | Яичница с лисичками — моё любимое блюдо.
+die Himbeere | Die *Himbeeren* sind direkt aus dem Garten. | Малина просто з саду. | Малина прямо из сада.
+die Brombeere | Von den *Brombeeren* sind meine Finger ganz blau. | Від ожини мої пальці зовсім сині. | От ежевики мои пальцы совсем синие.
+die Nähmaschine | Omas alte *Nähmaschine* läuft wie am ersten Tag. | Бабусина стара швейна машинка працює, як нова. | Бабушкина старая швейная машинка работает как новая.
+die Stecknadel | Es war so still, dass man eine *Stecknadel* fallen hörte. | Було так тихо, що чути, як падає шпилька. | Было так тихо, что слышно, как падает булавка.
+einfädeln | Ohne Brille kann ich den Faden nicht *einfädeln*. | Без окулярів я не можу засилити нитку. | Без очков я не могу вдеть нитку.
+die Skyline | Frankfurt ist für seine *Skyline* bekannt. | Франкфурт відомий своїм силуетом хмарочосів. | Франкфурт известен своим силуэтом небоскрёбов.
+der Wolkenkratzer | Im 40. Stock des *Wolkenkratzers* gibt es ein Restaurant. | На сороковому поверсі хмарочоса є ресторан. | На сороковом этаже небоскрёба есть ресторан.
+der Taschendiebstahl | Im Gedränge kommt es oft zu *Taschendiebstahl*. | У натовпі часто трапляються кишенькові крадіжки. | В толпе часто случаются карманные кражи.
+der Reisepass | Mein *Reisepass* ist nur noch zwei Monate gültig. | Мій закордонний паспорт дійсний ще тільки два місяці. | Мой загранпаспорт действителен ещё только два месяца.
+das Souvenir | Aus jeder Stadt bringt sie ein *Souvenir* mit. | З кожного міста вона привозить сувенір. | Из каждого города она привозит сувенир.
+die Tätowierung | Seine *Tätowierung* hat eine lange Geschichte. | Його татуювання має довгу історію. | У его татуировки долгая история.
+interviewen | Für die Schülerzeitung *interviewen* wir den Hausmeister. | Для шкільної газети ми беремо інтерв’ю в завгоспа. | Для школьной газеты мы берём интервью у завхоза.
+der Smog | Bei *Smog* sollen Kinder drinnen spielen. | Коли смог, дітям краще гратися в приміщенні. | При смоге детям лучше играть в помещении.
+der Illustrator | Der *Illustrator* hat den Bären aus Versehen blau gemalt. | Ілюстратор випадково намалював ведмедя синім. | Иллюстратор случайно нарисовал медведя синим.
+das Studentenwohnheim | Im *Studentenwohnheim* teilen sich zwölf Leute eine Küche. | У гуртожитку на дванадцять людей одна кухня. | В общежитии на двенадцать человек одна кухня.
+die Ebbe | Bei *Ebbe* kann man zu Fuß zur Insel laufen. | У відплив до острова можна дійти пішки. | В отлив до острова можно дойти пешком.
+der Deich | Auf dem *Deich* weiden Hunderte von Schafen. | На дамбі пасуться сотні овець. | На дамбе пасутся сотни овец.
+die Düne | Die *Dünen* darf man nicht betreten. | На дюни заходити не можна. | На дюны заходить нельзя.
+das Containerschiff | Das *Containerschiff* ist länger als drei Fußballfelder. | Контейнеровоз довший за три футбольні поля. | Контейнеровоз длиннее трёх футбольных полей.
+die Warteschlange | Die *Warteschlange* reicht bis auf die Straße. | Черга тягнеться аж на вулицю. | Очередь тянется до самой улицы.
+der Tanzlehrer | Unser *Tanzlehrer* zählt immer laut mit. | Наш учитель танців завжди голосно рахує. | Наш учитель танцев всегда громко считает.
+der Regenwald | Jeden Tag verschwindet ein Stück *Regenwald*. | Щодня зникає шматок тропічного лісу. | Каждый день исчезает кусок тропического леса.
+der Gabelstapler | Für den *Gabelstapler* braucht man einen eigenen Schein. | Щоб водити навантажувач, потрібне окреме посвідчення. | Чтобы водить погрузчик, нужно отдельное удостоверение.
+die Palette | Die Ware kommt auf *Paletten* aus Holz. | Товар привозять на дерев’яних піддонах. | Товар привозят на деревянных поддонах.
+die Tapete | Die alte *Tapete* müssen wir erst abreißen. | Старі шпалери спершу треба зідрати. | Старые обои сначала надо содрать.
+der Teppichboden | Unter dem *Teppichboden* liegt altes Parkett. | Під ковроліном лежить старий паркет. | Под ковролином лежит старый паркет.
+die Gardine | Wasch bitte mal die *Gardinen*, sie sind ganz grau. | Випери, будь ласка, фіранки, вони геть сірі. | Постирай, пожалуйста, занавески, они совсем серые.
+der Maler | Nächste Woche streichen die *Maler* das Treppenhaus. | Наступного тижня маляри фарбують під’їзд. | На следующей неделе маляры красят подъезд.
+die Lichterkette | Mit einer *Lichterkette* wirkt der Balkon gleich gemütlicher. | З гірляндою балкон одразу затишніший. | С гирляндой балкон сразу уютнее.
+die Gebärdensprache | Die Nachrichten gibt es auch in *Gebärdensprache*. | Новини є й мовою жестів. | Новости есть и на языке жестов.
+der Rollstuhlfahrer | Für *Rollstuhlfahrer* gibt es einen eigenen Eingang. | Для людей на візках є окремий вхід. | Для людей на колясках есть отдельный вход.
+die Rampe | Über die *Rampe* kommt man auch mit dem Kinderwagen hinein. | Пандусом можна заїхати і з дитячим візком. | По пандусу можно заехать и с детской коляской.
+die Jugendherberge | In der *Jugendherberge* schlafen wir zu sechst. | У молодіжному хостелі ми спимо вшістьох. | В молодёжном хостеле мы спим вшестером.
+der Feldweg | Der *Feldweg* führt direkt zum Bauernhof. | Польова дорога веде просто до ферми. | Полевая дорога ведёт прямо к ферме.
+das Dampfbad | Nach zehn Minuten im *Dampfbad* bin ich wie neu. | Після десяти хвилин у парній почуваєшся як нова людина. | После десяти минут в парной чувствуешь себя новым человеком.
+der Whirlpool | Im *Whirlpool* vergisst man die Zeit. | У джакузі забуваєш про час. | В джакузи забываешь о времени.
+der Ultraschall | Beim *Ultraschall* hat das Baby gewinkt. | На УЗД малюк помахав ручкою. | На УЗИ малыш помахал ручкой.
+wickeln | Papa kann schneller *wickeln* als ich. | Тато міняє підгузок швидше за мене. | Папа меняет подгузник быстрее меня.
+die Schwangere | Ein junger Mann bietet der *Schwangeren* seinen Platz an. | Молодий чоловік пропонує вагітній своє місце. | Молодой человек предлагает беременной своё место.
+die Überschwemmung | Nach der *Überschwemmung* stand der Keller unter Wasser. | Після повені підвал був під водою. | После наводнения подвал был под водой.
+der Sandsack | Die ganze Nacht füllen Helfer *Sandsäcke*. | Усю ніч помічники наповнюють мішки піском. | Всю ночь помощники наполняют мешки песком.
+der Erdrutsch | Ein *Erdrutsch* hat die Straße blockiert. | Зсув ґрунту заблокував дорогу. | Оползень заблокировал дорогу.
+die Trockenheit | Unter der *Trockenheit* leiden vor allem die Bauern. | Від посухи страждають насамперед фермери. | От засухи страдают прежде всего фермеры.
+die Sirene | Jeden ersten Samstag wird die *Sirene* getestet. | Кожної першої суботи перевіряють сирену. | Каждую первую субботу проверяют сирену.
+der Demonstrant | Rund tausend *Demonstranten* zogen durch die Stadt. | Містом пройшло близько тисячі демонстрантів. | По городу прошло около тысячи демонстрантов.
+Unterschriften sammeln | Für den Spielplatz wollen wir *Unterschriften sammeln*. | Ми хочемо збирати підписи за дитячий майданчик. | Мы хотим собирать подписи за детскую площадку.
+sprühen | Nachts hat jemand ein Herz an die Wand *gesprüht*. | Уночі хтось намалював на стіні серце балончиком. | Ночью кто-то нарисовал на стене сердце баллончиком.
+die Schablone | Mit einer *Schablone* geht es viel schneller. | З трафаретом виходить набагато швидше. | С трафаретом получается намного быстрее.
+das Wandgemälde | Das *Wandgemälde* ist zwanzig Meter hoch. | Мурал заввишки двадцять метрів. | Мурал высотой двадцать метров.
+die Drohne | Die *Drohne* liefert Medikamente auf die Insel. | Дрон доставляє ліки на острів. | Дрон доставляет лекарства на остров.
+greifen | Der Roboter *greift* das Ei, ohne es zu zerbrechen. | Робот бере яйце й не розбиває його. | Робот берёт яйцо и не разбивает его.
+der Zeichner | Der *Zeichner* beginnt immer mit den Augen. | Художник завжди починає з очей. | Художник всегда начинает с глаз.
+das Familienunternehmen | Das *Familienunternehmen* gibt es seit vier Generationen. | Сімейному підприємству вже чотири покоління. | Семейному предприятию уже четыре поколения.
+der Mentor | Bei Fragen hilft mir mein *Mentor*. | Коли є запитання, мені допомагає наставник. | Когда есть вопросы, мне помогает наставник.
+der Einzelgänger | Er ist ein *Einzelgänger*, aber nicht unglücklich. | Він самітник, але не нещасний. | Он одиночка, но не несчастен.
+der Perfektionist | Als *Perfektionist* wird er nie rechtzeitig fertig. | Він перфекціоніст і ніколи не встигає вчасно. | Он перфекционист и никогда не успевает вовремя.
+der Bergmann | Mein Urgroßvater war sein Leben lang *Bergmann*. | Мій прадід усе життя був шахтарем. | Мой прадед всю жизнь был шахтёром.
+der Hochofen | In dem alten *Hochofen* finden heute Konzerte statt. | У старій домні тепер влаштовують концерти. | В старой домне теперь устраивают концерты.
+die Konserve | Im Keller stehen *Konserven* für den Notfall. | У підвалі стоять консерви про всяк випадок. | В подвале стоят консервы на всякий случай.
+das Foul | Für dieses *Foul* gibt es Gelb. | За цей фол дають жовту картку. | За этот фол дают жёлтую карточку.
+das Gehege | Die Wölfe haben ein sehr großes *Gehege*. | У вовків дуже великий вольєр. | У волков очень большой вольер.
+die Fütterung | Zur *Fütterung* der Pinguine kommen alle Kinder. | На годування пінгвінів приходять усі діти. | На кормление пингвинов приходят все дети.
+das Kunststück | Unser Hund kann nur ein *Kunststück*: schlafen. | Наш собака вміє лише один трюк: спати. | Наша собака умеет только один трюк: спать.

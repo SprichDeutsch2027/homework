@@ -1,4 +1,4 @@
-# 28.12.2026: слово на станции — в значении этой темы. станция | слово | uk | ru (пусто — перевод верный) | предложение с *формой* | uk | ru | картинка: «-» убрать, путь — поставить; «!» — прежний пример про другое значение: убрать сразу, не дожидаясь записи
+# 28.12.2026: слово на станции — в значении этой темы. станция | слово | uk | ru (пусто — перевод верный) | предложение с *формой* | uk | ru | картинка: «-» убрать, путь — поставить; «~» — картинку снять, прежний пример до записи оставить; «!» — прежний пример про другое значение: убрать сразу, не дожидаясь записи
 10 | kalt | | | Heute ist es draußen sehr *kalt*. | Сьогодні надворі дуже холодно. | Сегодня на улице очень холодно.
 12 | brauchen | | | Wir *brauchen* noch zwei Stühle. | Нам потрібні ще два стільці. | Нам нужны ещё два стула.
 17 | das Viertel | район, квартал | район, квартал | Unser *Viertel* ist sehr ruhig. | Наш район дуже тихий. | Наш район очень тихий. | -
@@ -12,13 +12,13 @@
 40 | der Grad | | | Handtücher wasche ich bei sechzig *Grad*. | Рушники я перу на шістдесяти градусах. | Полотенца я стираю при шестидесяти градусах.
 40 | das Wasser | | | In den Eimer kommt warmes *Wasser*. | У відро наливаємо теплу воду. | В ведро наливаем тёплую воду.
 40 | putzen | | | Am Samstag *putze* ich die ganze Wohnung. | У суботу я прибираю всю квартиру. | В субботу я убираю всю квартиру.
-41 | das Glas | скло | стекло | Altes *Glas* kommt in den Glascontainer. | Старе скло викидають у контейнер для скла. | Старое стекло выбрасывают в контейнер для стекла. | -
+41 | das Glas | скло | стекло | Altes *Glas* kommt in den Glascontainer. | Старе скло викидають у контейнер для скла. | Старое стекло выбрасывают в контейнер для стекла. | img/bank/de/glas.webp
 41 | abholen | вивозити, забирати | вывозить, забирать | Der Müll wird jeden Montag *abgeholt*. | Сміття вивозять щопонеділка. | Мусор вывозят каждый понедельник.
 44 | das Schloss | | | Mein Fahrrad braucht ein gutes *Schloss*. | Моєму велосипеду потрібен добрий замок. | Моему велосипеду нужен хороший замок. | -
 44 | parken | | | Hier darf man keine Fahrräder *parken*. | Тут не можна ставити велосипеди. | Здесь нельзя ставить велосипеды.
 45 | fliegen | | | Wir *fliegen* im Juli nach Spanien. | У липні ми летимо до Іспанії. | В июле мы летим в Испанию.
 45 | reisen | | | Ich *reise* am liebsten mit dem Zug. | Найбільше я люблю подорожувати потягом. | Больше всего я люблю путешествовать на поезде.
-47 | der Baum | ялинка, дерево | ёлка, дерево | Unter dem *Baum* liegen die Geschenke. | Під ялинкою лежать подарунки. | Под ёлкой лежат подарки. | -
+47 | der Baum | ялинка, дерево | ёлка, дерево | Unter dem *Baum* liegen die Geschenke. | Під ялинкою лежать подарунки. | Под ёлкой лежат подарки. | img/bank/de/baum_2.webp
 50 | das Album | | | In dem alten *Album* sind Fotos von Oma. | У старому альбомі бабусині фото. | В старом альбоме бабушкины фото. | !
 50 | das Bild | знімок, картинка | снимок, картинка | Auf diesem *Bild* bin ich fünf. | На цьому знімку мені п’ять років. | На этом снимке мне пять лет.
 53 | ruhig | спокійний | спокойный | Mein Bruder ist ein *ruhiger* Mensch. | Мій брат — спокійна людина. | Мой брат — спокойный человек.
@@ -50,26 +50,26 @@
 71 | offen | відчинений | открытый | Ist das Bürgeramt am Samstag *offen*? | Бюргерамт у суботу відчинений? | Бюргерамт в субботу открыт?
 71 | zeigen | | | *Zeigen* Sie mir bitte Ihren Ausweis. | Покажіть, будь ласка, ваше посвідчення. | Покажите, пожалуйста, ваше удостоверение.
 73 | die Kette | | | Die *Kette* vom Fahrrad ist ab. | Ланцюг на велосипеді злетів. | Цепь на велосипеде слетела. | !
-73 | wechseln | міняти, замінювати | менять, заменять | Der Mechaniker *wechselt* den Reifen. | Механік міняє шину. | Механик меняет шину. | -
+73 | wechseln | міняти, замінювати | менять, заменять | Der Mechaniker *wechselt* den Reifen. | Механік міняє шину. | Механик меняет шину. | img/bank/de/wechseln_2.webp
 74 | voll | | | Einmal *voll* tanken, bitte! | Повний бак, будь ласка! | Полный бак, пожалуйста!
-75 | tragen | | | Zwei Männer *tragen* das Sofa nach unten. | Двоє чоловіків несуть диван униз. | Двое мужчин несут диван вниз. | -
+75 | tragen |  |  | Zwei Männer *tragen* das Sofa nach unten. | Двоє чоловіків несуть диван униз. | Двое мужчин несут диван вниз. | img/bank/de/tragen.webp
 75 | packen | | | Hilfst du mir, die Kartons zu *packen*? | Допоможеш мені складати коробки? | Поможешь мне укладывать коробки?
 75 | leer | | | Die alte Wohnung ist schon *leer*. | Стара квартира вже порожня. | Старая квартира уже пустая.
 76 | wechseln | міняти | менять | Wir wollen den Stromanbieter *wechseln*. | Ми хочемо змінити постачальника струму. | Мы хотим сменить поставщика электричества. | -
 76 | kündigen | розривати (договір) | расторгать (договор) | Ich habe den alten Stromvertrag *gekündigt*. | Старий договір на струм уже розірвано. | Старый договор на электричество уже расторгнут. | -
 76 | aufdrehen | увімкнути (опалення) | включить (отопление) | Mir ist kalt, kannst du die Heizung *aufdrehen*? | Мені холодно, можеш увімкнути опалення? | Мне холодно, можешь включить отопление?
-78 | das Fach | предмет (шкільний) | предмет (школьный) | Mathe ist mein liebstes *Fach*. | Математика — мій улюблений предмет. | Математика — мой любимый предмет. | -
+78 | das Fach | предмет (шкільний) | предмет (школьный) | Mathe ist mein liebstes *Fach*. | Математика — мій улюблений предмет. | Математика — мой любимый предмет. | img/bank/de/fach_2.webp
 78 | wechseln | міняти | менять | Er möchte die Schule *wechseln*. | Він хоче змінити школу. | Он хочет сменить школу. | -
 78 | streng | | | Die neue Lehrerin ist sehr *streng*. | Нова вчителька дуже сувора. | Новая учительница очень строгая.
-79 | erreichen | встигнути на | успеть на | Wir haben den Zug gerade noch *erreicht*. | Ми ледве встигли на потяг. | Мы еле успели на поезд. | -
-80 | einchecken | реєструватися (на рейс) | регистрироваться (на рейс) | Man kann schon zu Hause online *einchecken*. | Зареєструватися можна онлайн ще вдома. | Зарегистрироваться можно онлайн ещё дома. | -
+79 | erreichen | встигнути на | успеть на | Wir haben den Zug gerade noch *erreicht*. | Ми ледве встигли на потяг. | Мы еле успели на поезд. | img/bank/de/erreichen.webp
+80 | einchecken | реєструватися (на рейс) | регистрироваться (на рейс) | Man kann schon zu Hause online *einchecken*. | Зареєструватися можна онлайн ще вдома. | Зарегистрироваться можно онлайн ещё дома. | img/bank/de/einchecken_2.webp
 80 | das Band | | | Unser Koffer kommt gleich aufs *Band*. | Наша валіза зараз буде на стрічці. | Наш чемодан сейчас появится на ленте.
 80 | packen | | | Ich muss noch meinen Koffer *packen*. | Мені ще треба зібрати валізу. | Мне ещё надо собрать чемодан.
 80 | verpassen | | | Beeil dich, sonst *verpassen* wir den Flug! | Поквапся, бо спізнимося на рейс! | Поторопись, а то опоздаем на рейс!
 80 | wiegen | | | Am Schalter *wiegt* man das Gepäck. | На стійці зважують багаж. | На стойке взвешивают багаж.
 81 | kündigen | розривати (договір) | расторгать (договор) | Ich habe den Handyvertrag *gekündigt*. | Договір на мобільний уже розірвано. | Договор на мобильный уже расторгнут. | -
 82 | das Programm | | | Welches *Programm* nutzt du zum Schreiben? | Якою програмою ти користуєшся, щоб писати тексти? | Какой программой ты пользуешься, чтобы писать тексты? | !
-82 | hängen | зависнути | зависнуть | Der Computer *hängt* schon wieder. | Комп’ютер знову завис. | Компьютер опять завис. | -
+82 | hängen | зависнути | зависнуть | Der Computer *hängt* schon wieder. | Комп’ютер знову завис. | Компьютер опять завис. | img/bank/de/haengen.webp
 82 | verbinden | з’єднувати, підключати | соединять, подключать | Ich kann das Handy nicht mit dem WLAN *verbinden*. | Я не можу підключити телефон до вайфаю. | Я не могу подключить телефон к вайфаю.
 83 | getrennt | окремо, нарізно | раздельно, порознь | Meine Eltern leben seit Jahren *getrennt*. | Мої батьки вже багато років живуть окремо. | Мои родители уже много лет живут отдельно. | -
 88 | wechseln | міняти | менять | Ich möchte die Krankenkasse *wechseln*. | Я хочу змінити лікарняну касу. | Я хочу сменить больничную кассу. | -
@@ -82,7 +82,7 @@
 95 | nachsehen | | | Können Sie bitte *nachsehen*, warum es tropft? | Можете подивитися, чому капає? | Можете посмотреть, почему капает?
 96 | aufpassen | | | Am See muss man gut auf die Kinder *aufpassen*. | На озері треба добре пильнувати дітей. | На озере надо хорошо следить за детьми.
 96 | flach | мілкий | мелкий | Das Wasser ist hier ganz *flach*. | Тут зовсім мілко. | Здесь совсем мелко. | -
-99 | fettig | | | Meine Haare werden schnell *fettig*. | Моє волосся швидко стає жирним. | Мои волосы быстро становятся жирными.
+99 | fettig | | | Meine Haare werden schnell *fettig*. | Моє волосся швидко стає жирним. | Мои волосы быстро становятся жирными. | ~
 101 | kündigen | розривати (договір) | расторгать (договор) | Wir haben die Wohnung zum Juni *gekündigt*. | Ми розірвали договір на квартиру з червня. | Мы расторгли договор на квартиру с июня. | -
 101 | der Zustand | | | Die Wohnung ist in einem guten *Zustand*. | Квартира в доброму стані. | Квартира в хорошем состоянии.
 101 | unbefristet | | | Der Mietvertrag ist *unbefristet*. | Договір оренди безстроковий. | Договор аренды бессрочный.
@@ -104,7 +104,7 @@
 120 | der Platz | місце | место | Ist der *Platz* neben Ihnen noch frei? | Місце біля вас ще вільне? | Место рядом с вами ещё свободно? | -
 121 | belegen | записатися на (курс) | записаться на (курс) | Ich *belege* dieses Semester drei Kurse. | Цього семестру в мене три курси. | В этом семестре у меня три курса. | -
 124 | die Anlage | | | Zur Steuererklärung gehören mehrere *Anlagen*. | До податкової декларації входить кілька додатків. | К налоговой декларации прилагается несколько приложений. | !
-126 | löschen | гасити | тушить | Vor dem Gehen muss man das Feuer *löschen*. | Перш ніж піти, треба загасити вогонь. | Перед уходом надо потушить огонь. | -
+126 | löschen | гасити | тушить | Vor dem Gehen muss man das Feuer *löschen*. | Перш ніж піти, треба загасити вогонь. | Перед уходом надо потушить огонь. | img/bank/de/loeschen.webp
 126 | hinterlassen | | | Bitte *hinterlassen* Sie keinen Müll im Park. | Не залишайте, будь ласка, сміття в парку. | Не оставляйте, пожалуйста, мусор в парке.
 127 | wischen | свайпнути | свайпнуть | Wer nicht passt, den *wischt* man nach links. | Хто не підходить, того свайпають ліворуч. | Кто не подходит, того свайпают влево. | -
 130 | ablehnen | | | Der Chef hat meinen Urlaub leider *abgelehnt*. | Шеф, на жаль, відхилив мою відпустку. | Шеф, к сожалению, отклонил мой отпуск.
@@ -115,7 +115,7 @@
 135 | die Zusage | | | Die Bank hat uns eine *Zusage* für den Kredit gegeben. | Банк погодив нам кредит. | Банк одобрил нам кредит.
 137 | die Reichweite | охоплення (аудиторії) | охват (аудитории) | Mit Videos bekommt man mehr *Reichweite*. | З відео охоплення більше. | С видео охват больше. | -
 137 | der Filter | | | Auf diesem Foto liegt ein starker *Filter*. | На цьому фото сильний фільтр. | На этом фото сильный фильтр. | -
-140 | der Abstieg | спуск | спуск | Der *Abstieg* ins Tal dauert zwei Stunden. | Спуск у долину триває дві години. | Спуск в долину длится два часа. | -
+140 | der Abstieg | спуск | спуск | Der *Abstieg* ins Tal dauert zwei Stunden. | Спуск у долину триває дві години. | Спуск в долину длится два часа. | img/bank/de/abstieg.webp
 140 | die Karte | карта (місцевості) | карта (местности) | Auf der *Karte* sehen wir den Weg zur Hütte. | На карті видно дорогу до хатини. | На карте видна дорога к хижине. | -
 143 | der Teil | | | Die Prüfung hat vier *Teile*. | Іспит має чотири частини. | Экзамен состоит из четырёх частей. | !
 143 | wiederholen | перескладати | пересдавать | Ich muss die Prüfung leider *wiederholen*. | На жаль, мені треба перескладати іспит. | К сожалению, мне надо пересдавать экзамен. | -
@@ -133,7 +133,7 @@
 398 | das Blatt | | | Die *Blätter* meiner Pflanze werden gelb. | Листя моєї рослини жовтіє. | Листья моего растения желтеют. | !
 409 | die Stimme | | | Ich gebe meine *Stimme* einer kleinen Partei. | Я віддам голос за маленьку партію. | Я отдам голос за маленькую партию. | !
 415 | die Steuer | | | Für die Kirche zahlt man in Deutschland eine *Steuer*. | На церкву в Німеччині платять податок. | На церковь в Германии платят налог. | !
-416 | das Fach | предмет, спеціальність | предмет, специальность | Welches *Fach* willst du studieren? | Яку спеціальність ти хочеш вивчати? | Какую специальность ты хочешь изучать? | -
+416 | das Fach | предмет, спеціальність | предмет, специальность | Welches *Fach* willst du studieren? | Яку спеціальність ти хочеш вивчати? | Какую специальность ты хочешь изучать? | img/bank/de/fach_2.webp
 422 | das Teil | деталь | деталь | Mir fehlt noch ein kleines *Teil* für die Lok. | Мені бракує ще однієї деталі для паровоза. | Мне не хватает ещё одной детали для паровоза.
 423 | das Pony | поні | пони | Das *Pony* auf dem Hof heißt Max. | Поні на фермі звати Макс. | Пони на ферме зовут Макс. | -
 473 | die Schlange | змія | змея | Die *Schlange* im Terrarium schläft. | Змія в тераріумі спить. | Змея в террариуме спит. | -
@@ -157,3 +157,12 @@
 710 | das Programm | | | Das *Programm* des Festivals ist sehr bunt. | Програма фестивалю дуже різноманітна. | Программа фестиваля очень разнообразная. | !
 727 | das Gericht | суд | суд | Das *Gericht* entscheidet unabhängig von der Politik. | Суд ухвалює рішення незалежно від політики. | Суд принимает решения независимо от политики. | -
 738 | die Stimme | | | In der Genossenschaft hat jeder eine *Stimme*. | У кооперативі кожен має один голос. | В кооперативе у каждого один голос. | !
+200 | der Hof | ферма, двір | ферма, двор | Auf dem *Hof* leben Kühe und Hühner. | На фермі живуть корови й кури. | На ферме живут коровы и куры. | -
+244 | zerstören | | | Nach dem Krieg war die halbe Stadt *zerstört*. | Після війни пів міста було зруйновано. | После войны полгорода было разрушено. | ~
+244 | die Ruine | | | Nach dem Krieg standen hier nur noch *Ruinen*. | Після війни тут стояли самі руїни. | После войны здесь стояли одни руины. | ~
+405 | fettig | | | Diese Creme ist mir zu *fettig*. | Цей крем для мене зажирний. | Этот крем для меня слишком жирный. | ~
+522 | das Brett | шахівниця, дошка | шахматная доска | Das *Brett* hat vierundsechzig Felder. | На шахівниці шістдесят чотири клітинки. | На шахматной доске шестьдесят четыре клетки. | -
+541 | bestehen | | | Mit solchen Noten *bestehst* du die Prüfung sicher. | З такими оцінками ти точно складеш іспит. | С такими оценками ты точно сдашь экзамен. | !
+642 | beobachten | стежити, спостерігати | следить, наблюдать | Die Stasi hat ihn jahrelang *beobachtet*. | Штазі роками стежила за ним. | Штази годами следила за ним. | -
+660 | der Maler | художник | художник | Der *Maler* dieses Bildes ist unbekannt. | Художник цієї картини невідомий. | Художник этой картины неизвестен. | -
+734 | zerstören | | | Der Krieg hat ganze Dörfer *zerstört*. | Війна зруйнувала цілі села. | Война разрушила целые деревни. | ~
