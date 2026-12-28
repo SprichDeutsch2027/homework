@@ -1622,18 +1622,18 @@ H Denkt daran: Auf dem Gehweg darf man nicht fahren!|Пам’ятайте: тр
 + Klar, wir nehmen immer den Radweg.|Звісно, ми завжди їдемо велодоріжкою.|Конечно, мы всегда едем по велодорожке.
 - Klar, wir nehmen immer den Fußweg.|Звісно, ми завжди їдемо пішохідною.|Конечно, мы всегда едем по пешеходной.|der Fußweg — для пішоходів|der Fußweg — для пешеходов
 - Klar, wir gehen immer mit dem Rad.|Звісно, ми завжди йдемо з велосипедом.|Конечно, мы всегда идём с велосипедом.|fahren — їхати, gehen — іти|fahren — ехать, gehen — идти
-D das Fahrrad|велосипед|велосипед|0|0|Mit dem Fahrrad bin ich schneller als mit dem Bus.|Велосипедом я швидше, ніж автобусом.|На велосипеде я быстрее, чем на автобусе.
-D der Helm|шолом|шлем|0|0|Der Helm muss gut sitzen.|Шолом має добре сидіти.|Шлем должен хорошо сидеть.
-D der Korb|кошик|корзина|0|0|In den Korb passt der ganze Einkauf.|У кошик влазять усі покупки.|В корзину влезают все покупки.
-D der Gepäckträger|багажник|багажник|0|0|Auf dem Gepäckträger darf niemand mitfahren.|На багажнику не можна возити людей.|На багажнике нельзя возить людей.
-D das Licht|світло, ліхтар|свет, фонарь|0|0|Ohne Licht zahlt man zwanzig Euro Strafe.|Без світла — двадцять євро штрафу.|Без света — двадцать евро штрафа.
-D der Reifen|шина|шина|0|0|Im Winter fahre ich mit anderen Reifen.|Узимку я їжджу на інших шинах.|Зимой я езжу на других шинах.
-D das Schloss|замок|замок|0|0|Das Schloss kostet mehr als mein altes Rad.|Замок коштує дорожче за мій старий велосипед.|Замок стоит дороже моего старого велосипеда.
-D die Luftpumpe|насос|насос|0|0|Leih mir kurz die Luftpumpe!|Позич на хвилинку насос!|Одолжи на минутку насос!
-D die Kette|ланцюг|цепь|0|0|Die Kette ist rostig und quietscht.|Ланцюг іржавий і скрипить.|Цепь ржавая и скрипит.
-D die Klingel|дзвінок|звонок|0|0|Klingel mal, sonst hört dich keiner!|Подзвони, бо ніхто тебе не чує!|Позвони, а то никто тебя не слышит!
-D das Kinderrad|дитячий велосипед|детский велосипед|0|0|Das Kinderrad hat noch Stützräder.|Дитячий велосипед іще має бокові коліщатка.|У детского велосипеда ещё есть боковые колёсики.
-D die Ampel|світлофор|светофор|0|0|An der Ampel warten auch Radfahrer.|Біля світлофора чекають і велосипедисти.|У светофора ждут и велосипедисты.
+D das Fahrrad|велосипед|велосипед|0.127|0.62|Mit dem Fahrrad bin ich schneller als mit dem Bus.|Велосипедом я швидше, ніж автобусом.|На велосипеде я быстрее, чем на автобусе.
+D der Helm|шолом|шлем|0.058|0.245|Der Helm muss gut sitzen.|Шолом має добре сидіти.|Шлем должен хорошо сидеть.
+D der Korb|кошик|корзина|0.316|0.456|In den Korb passt der ganze Einkauf.|У кошик влазять усі покупки.|В корзину влезают все покупки.
+D der Gepäckträger|багажник|багажник|0.041|0.549|Auf dem Gepäckträger darf niemand mitfahren.|На багажнику не можна возити людей.|На багажнике нельзя возить людей.
+D das Licht|світло, ліхтар|свет, фонарь|0.211|0.545|Ohne Licht zahlt man zwanzig Euro Strafe.|Без світла — двадцять євро штрафу.|Без света — двадцать евро штрафа.
+D der Reifen|шина|шина|0.817|0.093|Im Winter fahre ich mit anderen Reifen.|Узимку я їжджу на інших шинах.|Зимой я езжу на других шинах.
+D das Schloss|замок|замок|0.795|0.265|Das Schloss kostet mehr als mein altes Rad.|Замок коштує дорожче за мій старий велосипед.|Замок стоит дороже моего старого велосипеда.
+D die Luftpumpe|насос|насос|0.903|0.69|Leih mir kurz die Luftpumpe!|Позич на хвилинку насос!|Одолжи на минутку насос!
+D die Kette|ланцюг|цепь|0.851|0.284|Die Kette ist rostig und quietscht.|Ланцюг іржавий і скрипить.|Цепь ржавая и скрипит.
+D die Klingel|дзвінок|звонок|0.98|0.446|Klingel mal, sonst hört dich keiner!|Подзвони, бо ніхто тебе не чує!|Позвони, а то никто тебя не слышит!
+D das Kinderrad|дитячий велосипед|детский велосипед|0.4425|0.53|Das Kinderrad hat noch Stützräder.|Дитячий велосипед іще має бокові коліщатка.|У детского велосипеда ещё есть боковые колёсики.
+D die Ampel|світлофор|светофор|0.44|0.25|An der Ampel warten auch Radfahrer.|Біля світлофора чекають і велосипедисти.|У светофора ждут и велосипедисты.
 A Mein Kopf ist mir wichtig!|Моя голова мені дорога!|Моя голова мне дорога!|der Helm
 A Der Reifen ist platt! Was brauchen wir jetzt?|Шина спустила! Що нам тепер треба?|Шина спустила! Что нам теперь нужно?|die Luftpumpe
 A Vor uns laufen Leute auf dem Radweg.|Перед нами люди йдуть велодоріжкою.|Перед нами люди идут по велодорожке.|die Klingel
@@ -1655,18 +1655,18 @@ H Und was machst du an Silvester?|А що робитимеш на Новий р�
 + Wir schauen um Mitternacht das Feuerwerk an.|Опівночі дивитимемося феєрверк.|В полночь будем смотреть фейерверк.
 - Wir schauen am Mitternacht das Feuerwerk an.|Опівночі дивитимемося феєрверк.|В полночь будем смотреть фейерверк.|um Mitternacht|um Mitternacht
 - Wir haben um Mitternacht das Feuerwerk angeschaut.|Опівночі ми бачили феєрверк.|В полночь мы видели фейерверк.|Питали про плани → Präsens|Спросили о планах → Präsens
-D der Weihnachtsbaum|різдвяна ялинка|рождественская ёлка|0|0|Den Weihnachtsbaum schmücken wir alle zusammen.|Ялинку прикрашаємо всі разом.|Ёлку украшаем все вместе.
-D die Kugel|ялинкова кулька|ёлочный шар|0|0|Pass auf, die Kugeln sind aus Glas!|Обережно, кульки скляні!|Осторожно, шары стеклянные!
-D der Stern|зірка|звезда|0|0|Ganz oben sitzt der goldene Stern.|На самому вершечку золота зірка.|На самой верхушке золотая звезда.
-D das Geschenk|подарунок|подарок|0|0|Unter dem Baum liegt ein Geschenk für dich.|Під ялинкою подарунок для тебе.|Под ёлкой подарок для тебя.
-D das Plätzchen|печиво|печенье|0|0|Ein Plätzchen geht immer noch!|Одне печиво ще завжди влізе!|Одно печенье всегда ещё влезет!
-D der Glühwein|глінтвейн|глинтвейн|0|0|Der Glühwein wärmt nach dem Spaziergang.|Глінтвейн зігріває після прогулянки.|Глинтвейн согревает после прогулки.
-D der Adventskranz|адвентський вінок|адвентский венок|0|0|Am Adventskranz brennen heute alle vier Kerzen.|На вінку сьогодні горять усі чотири свічки.|На венке сегодня горят все четыре свечи.
-D der Adventskalender|адвент-календар|адвент-календарь|0|0|Im Adventskalender war jeden Tag Schokolade.|В адвент-календарі щодня була шоколадка.|В адвент-календаре каждый день была шоколадка.
-D die Gans|гуска|гусь|0|0|Die Gans war vier Stunden im Ofen.|Гуска була чотири години в духовці.|Гусь был четыре часа в духовке.
-D der Kamin|камін|камин|0|0|Am Kamin liest Opa eine Geschichte vor.|Біля каміна дідусь читає вголос історію.|У камина дедушка читает вслух историю.
-D das Feuerwerk|феєрверк|фейерверк|0|0|Das Feuerwerk sieht man am besten vom Fenster aus.|Феєрверк найкраще видно з вікна.|Фейерверк лучше всего видно из окна.
-D das Sektglas|келих для ігристого|бокал для игристого|0|0|Hebt die Sektgläser auf das neue Jahr!|Підніміть келихи за новий рік!|Поднимите бокалы за новый год!
+D der Weihnachtsbaum|різдвяна ялинка|рождественская ёлка|0.261|0.4|Den Weihnachtsbaum schmücken wir alle zusammen.|Ялинку прикрашаємо всі разом.|Ёлку украшаем все вместе.
+D die Kugel|ялинкова кулька|ёлочный шар|0.287|0.55|Pass auf, die Kugeln sind aus Glas!|Обережно, кульки скляні!|Осторожно, шары стеклянные!
+D der Stern|зірка|звезда|0.263|0.093|Ganz oben sitzt der goldene Stern.|На самому вершечку золота зірка.|На самой верхушке золотая звезда.
+D das Geschenk|подарунок|подарок|0.287|0.708|Unter dem Baum liegt ein Geschenk für dich.|Під ялинкою подарунок для тебе.|Под ёлкой подарок для тебя.
+D das Plätzchen|печиво|печенье|0.7836|0.575|Ein Plätzchen geht immer noch!|Одне печиво ще завжди влізе!|Одно печенье всегда ещё влезет!
+D der Glühwein|глінтвейн|глинтвейн|0.761|0.533|Der Glühwein wärmt nach dem Spaziergang.|Глінтвейн зігріває після прогулянки.|Глинтвейн согревает после прогулки.
+D der Adventskranz|адвентський вінок|адвентский венок|0.8396|0.52|Am Adventskranz brennen heute alle vier Kerzen.|На вінку сьогодні горять усі чотири свічки.|На венке сегодня горят все четыре свечи.
+D der Adventskalender|адвент-календар|адвент-календарь|0.914|0.463|Im Adventskalender war jeden Tag Schokolade.|В адвент-календарі щодня була шоколадка.|В адвент-календаре каждый день была шоколадка.
+D die Gans|гуска|гусь|0.903|0.562|Die Gans war vier Stunden im Ofen.|Гуска була чотири години в духовці.|Гусь был четыре часа в духовке.
+D der Kamin|камін|камин|0.675|0.483|Am Kamin liest Opa eine Geschichte vor.|Біля каміна дідусь читає вголос історію.|У камина дедушка читает вслух историю.
+D das Feuerwerk|феєрверк|фейерверк|0.444|0.271|Das Feuerwerk sieht man am besten vom Fenster aus.|Феєрверк найкраще видно з вікна.|Фейерверк лучше всего видно из окна.
+D das Sektglas|келих для ігристого|бокал для игристого|0.957|0.51|Hebt die Sektgläser auf das neue Jahr!|Підніміть келихи за новий рік!|Поднимите бокалы за новый год!
 A Die Spitze vom Baum ist noch leer!|Вершечок ялинки ще порожній!|Верхушка ёлки ещё пустая!|der Stern
 A Um Mitternacht sagen wir «Prosit Neujahr!» Was brauchen wir in der Hand?|Опівночі скажемо «З Новим роком!» Що в руці?|В полночь скажем «С Новым годом!» Что в руке?|das Sektglas
 A Ich habe noch nichts ausgepackt!|У мене ще нічого не розпаковано!|У меня ещё ничего не распаковано!|das Geschenk
@@ -1688,17 +1688,17 @@ H Gut reagiert! Welche Nummer wählt man bei einem Brand?|Чудова реак�
 + Die 112, und dann sage ich: wer, wo und was.|112, а потім кажу: хто, де і що.|112, а потом говорю: кто, где и что.
 - Die 112, und dann lege ich sofort auf.|112, а потім одразу кладу слухавку.|112, а потом сразу кладу трубку.|Не клади слухавку: чекай запитань|Не клади трубку: жди вопросов
 - Die 110, das ist die Feuerwehr.|110, це пожежники.|110, это пожарные.|110 — поліція, 112 — пожежники й швидка|110 — полиция, 112 — пожарные и скорая
-D das Feuerwehrauto|пожежна машина|пожарная машина|0|0|Das Feuerwehrauto war nach sechs Minuten da.|Пожежна машина приїхала за шість хвилин.|Пожарная машина приехала через шесть минут.
-D die Leiter|драбина|лестница|0|0|Die Leiter reicht bis in den siebten Stock.|Драбина сягає восьмого поверху.|Лестница достаёт до восьмого этажа.
-D der Schlauch|шланг|шланг|0|0|Der Schlauch ist schwer, wenn Wasser drin ist.|Шланг важкий, коли в ньому вода.|Шланг тяжёлый, когда в нём вода.
-D der Hydrant|гідрант|гидрант|0|0|Vor dem Hydranten darf niemand parken.|Перед гідрантом не можна паркуватися.|Перед гидрантом нельзя парковаться.
-D der Rauch|дим|дым|0|0|Aus dem Fenster kommt Rauch!|З вікна йде дим!|Из окна идёт дым!
-D der Krankenwagen|швидка (авто)|скорая (машина)|0|0|Der Krankenwagen fährt mit Blaulicht ins Krankenhaus.|Швидка їде з мигалкою до лікарні.|Скорая едет с мигалкой в больницу.
-D die Trage|ноші|носилки|0|0|Zwei Sanitäter holen die Trage.|Двоє медиків несуть ноші.|Два медика несут носилки.
-D der Erste-Hilfe-Koffer|аптечка першої допомоги|аптечка первой помощи|0|0|Der Erste-Hilfe-Koffer gehört in jedes Büro.|Аптечка має бути в кожному офісі.|Аптечка должна быть в каждом офисе.
-D das Polizeiauto|поліцейська машина|полицейская машина|0|0|Das Polizeiauto sperrt die Straße.|Поліцейська машина перекриває вулицю.|Полицейская машина перекрывает улицу.
-D das Fahrrad|велосипед|велосипед|0|0|Das Fahrrad ist völlig kaputt.|Велосипед геть розбитий.|Велосипед полностью разбит.
-D das Warndreieck|знак аварійної зупинки|знак аварийной остановки|0|0|Stell das Warndreieck hundert Meter vor dem Unfall auf.|Постав знак за сто метрів до місця аварії.|Поставь знак за сто метров до места аварии.
+D das Feuerwehrauto|пожежна машина|пожарная машина|0.284|0.516|Das Feuerwehrauto war nach sechs Minuten da.|Пожежна машина приїхала за шість хвилин.|Пожарная машина приехала через шесть минут.
+D die Leiter|драбина|лестница|0.231|0.43|Die Leiter reicht bis in den siebten Stock.|Драбина сягає восьмого поверху.|Лестница достаёт до восьмого этажа.
+D der Schlauch|шланг|шланг|0.17|0.73|Der Schlauch ist schwer, wenn Wasser drin ist.|Шланг важкий, коли в ньому вода.|Шланг тяжёлый, когда в нём вода.
+D der Hydrant|гідрант|гидрант|0.236|0.635|Vor dem Hydranten darf niemand parken.|Перед гідрантом не можна паркуватися.|Перед гидрантом нельзя парковаться.
+D der Rauch|дим|дым|0.328|0.2|Aus dem Fenster kommt Rauch!|З вікна йде дим!|Из окна идёт дым!
+D der Krankenwagen|швидка (авто)|скорая (машина)|0.61|0.52|Der Krankenwagen fährt mit Blaulicht ins Krankenhaus.|Швидка їде з мигалкою до лікарні.|Скорая едет с мигалкой в больницу.
+D die Trage|ноші|носилки|0.694|0.575|Zwei Sanitäter holen die Trage.|Двоє медиків несуть ноші.|Два медика несут носилки.
+D der Erste-Hilfe-Koffer|аптечка першої допомоги|аптечка первой помощи|0.628|0.67|Der Erste-Hilfe-Koffer gehört in jedes Büro.|Аптечка має бути в кожному офісі.|Аптечка должна быть в каждом офисе.
+D das Polizeiauto|поліцейська машина|полицейская машина|0.817|0.562|Das Polizeiauto sperrt die Straße.|Поліцейська машина перекриває вулицю.|Полицейская машина перекрывает улицу.
+D das Fahrrad|велосипед|велосипед|0.81|0.708|Das Fahrrad ist völlig kaputt.|Велосипед геть розбитий.|Велосипед полностью разбит.
+D das Warndreieck|знак аварійної зупинки|знак аварийной остановки|0.899|0.74|Stell das Warndreieck hundert Meter vor dem Unfall auf.|Постав знак за сто метрів до місця аварії.|Поставь знак за сто метров до места аварии.
 A Es brennt im dritten Stock, und eine Frau steht am Fenster!|Пожежа на четвертому поверсі, біля вікна жінка!|Пожар на четвёртом этаже, у окна женщина!|die Leiter
 A Der Mann hat nur eine kleine Wunde. Wo sind die Pflaster?|У чоловіка лише маленька рана. Де пластирі?|У мужчины только маленькая рана. Где пластыри?|der Erste-Hilfe-Koffer
 A Er kann nicht laufen. Wie bringen wir ihn zum Wagen?|Він не може йти. Як доправити його до машини?|Он не может идти. Как доставить его к машине?|die Trage
@@ -1724,17 +1724,17 @@ H Komm, setz dich zu uns! Zusammen lachen hilft am besten.|Ходи, сідай 
 + Danke, das tut mir richtig gut.|Дякую, мені від цього справді краще.|Спасибо, мне от этого правда лучше.
 - Danke, das tut mir richtig leid.|Дякую, мені від цього дуже прикро.|Спасибо, мне от этого очень жаль.|das tut gut — стає краще, tut mir leid — прикро|das tut gut — становится лучше, tut mir leid — жаль
 - Danke, das tut mich richtig gut.|Дякую, мене від цього справді краще.|Спасибо, меня от этого правда лучше.|es tut + mir (Dativ) gut|es tut + mir (Dativ) gut
-D das Boot|човен|лодка|0|0|Im Boot vergesse ich alle Sorgen.|У човні я забуваю всі турботи.|В лодке я забываю все заботы.
-D die Laterne|ліхтар|фонарь|0|0|Die Laterne macht mir Mut im Dunkeln.|Ліхтар додає мені сміливості в темряві.|Фонарь придаёт мне смелости в темноте.
-D die Bank|лава|скамейка|0|0|Auf dieser Bank war ich zum ersten Mal verliebt.|На цій лаві народилося моє перше кохання.|На этой скамейке родилась моя первая любовь.
-D die Decke|плед|плед|0|0|Unter der Decke fühle ich mich geborgen.|Під пледом мені затишно й безпечно.|Под пледом мне уютно и безопасно.
-D die Gitarre|гітара|гитара|0|0|Traurige Lieder auf der Gitarre machen mich froh.|Сумні пісні на гітарі мене тішать.|Грустные песни на гитаре меня радуют.
-D die Thermoskanne|термос|термос|0|0|In der Thermoskanne ist heiße Schokolade gegen schlechte Laune.|У термосі гарячий шоколад від поганого настрою.|В термосе горячий шоколад от плохого настроения.
-D das Herz|серце|сердце|0|0|Mein Herz klopft vor Freude!|Серце калатає з радощів!|Сердце колотится от радости!
-D das Feuer|вогонь|огонь|0|0|Am Feuer erzählen wir uns alles.|Біля вогню ми розповідаємо одне одному все.|У огня мы рассказываем друг другу всё.
-D die Wolke|хмара|облако, туча|0|0|Die dunkle Wolke passt zu meiner Stimmung.|Темна хмара пасує до мого настрою.|Тёмная туча подходит к моему настроению.
-D der Berg|гора|гора|0|0|Auf dem Berg war ich stolz auf mich.|На вершині мене переповнювала гордість.|На вершине меня переполняла гордость.
-D der See|озеро|озеро|0|0|Der See ist ganz ruhig, und ich bin es auch.|Озеро зовсім спокійне, і я теж.|Озеро совсем спокойное, и я тоже.
+D das Boot|човен|лодка|0.149|0.74|Im Boot vergesse ich alle Sorgen.|У човні я забуваю всі турботи.|В лодке я забываю все заботы.
+D die Laterne|ліхтар|фонарь|0.335|0.397|Die Laterne macht mir Mut im Dunkeln.|Ліхтар додає мені сміливості в темряві.|Фонарь придаёт мне смелости в темноте.
+D die Bank|лава|скамейка|0.754|0.56|Auf dieser Bank war ich zum ersten Mal verliebt.|На цій лаві народилося моє перше кохання.|На этой скамейке родилась моя первая любовь.
+D die Decke|плед|плед|0.776|0.655|Unter der Decke fühle ich mich geborgen.|Під пледом мені затишно й безпечно.|Под пледом мне уютно и безопасно.
+D die Gitarre|гітара|гитара|0.836|0.675|Traurige Lieder auf der Gitarre machen mich froh.|Сумні пісні на гітарі мене тішать.|Грустные песни на гитаре меня радуют.
+D die Thermoskanne|термос|термос|0.863|0.604|In der Thermoskanne ist heiße Schokolade gegen schlechte Laune.|У термосі гарячий шоколад від поганого настрою.|В термосе горячий шоколад от плохого настроения.
+D das Herz|серце|сердце|0.675|0.604|Mein Herz klopft vor Freude!|Серце калатає з радощів!|Сердце колотится от радости!
+D das Feuer|вогонь|огонь|0.944|0.807|Am Feuer erzählen wir uns alles.|Біля вогню ми розповідаємо одне одному все.|У огня мы рассказываем друг другу всё.
+D die Wolke|хмара|облако, туча|0.858|0.16|Die dunkle Wolke passt zu meiner Stimmung.|Темна хмара пасує до мого настрою.|Тёмная туча подходит к моему настроению.
+D der Berg|гора|гора|0.724|0.377|Auf dem Berg war ich stolz auf mich.|На вершині мене переповнювала гордість.|На вершине меня переполняла гордость.
+D der See|озеро|озеро|0.612|0.57|Der See ist ganz ruhig, und ich bin es auch.|Озеро зовсім спокійне, і я теж.|Озеро совсем спокойное, и я тоже.
 A Lea friert und ist müde. Was tut ihr gut?|Леа змерзла й утомилася. Що їй допоможе?|Лея замёрзла и устала. Что ей поможет?|die Decke
 A Ich bin so gelangweilt! Machen wir Musik?|Мені так нудно! Зіграємо щось?|Мне так скучно! Сыграем что-нибудь?|die Gitarre
 A Ich bin neugierig: Was ist am anderen Ufer?|Мені цікаво: що на тому березі?|Мне любопытно: что на том берегу?|das Boot
@@ -1756,17 +1756,17 @@ H Wie schön! Haben Sie davon noch Bilder?|Як гарно! А світлини 
 + Ja, sie kleben in einem alten Album.|Так, вони вклеєні в старий альбом.|Да, они вклеены в старый альбом.
 - Ja, sie kleben in ein altes Album.|Так, вони вклеєні в старий альбом.|Да, они вклеены в старый альбом.|Wo? → in einem alten Album|Wo? → in einem alten Album
 - Ja, ich habe sie alle gelöscht.|Так, усі видалено.|Да, все удалены.|gelöscht — видалено, їх немає|gelöscht — удалены, их нет
-D das Foto|фото|фото|0|0|Auf dem Foto erkenne ich dich gar nicht!|На цьому фото я тебе зовсім не впізнаю!|На этом фото я тебя совсем не узнаю!
-D der Rahmen|рамка|рамка|0|0|Der Rahmen ist teurer als das Bild.|Рамка дорожча за фото.|Рамка дороже фото.
-D das Album|альбом|альбом|0|0|Im Album ist unsere ganze Kindheit.|В альбомі все наше дитинство.|В альбоме всё наше детство.
-D die alte Kamera|старий фотоапарат|старый фотоаппарат|0|0|Die alte Kamera ist von meinem Urgroßvater.|Старий фотоапарат — від мого прадідуся.|Старый фотоаппарат — от моего прадедушки.
-D die Kamera|камера|камера|0|0|Schau in die Kamera und sag «Käse»!|Дивись у камеру й скажи «Käse»!|Смотри в камеру и скажи «Käse»!
-D das Stativ|штатив|штатив|0|0|Mit dem Stativ wird das Bild nicht unscharf.|Зі штативом знімок не буде розмитим.|Со штативом снимок не будет размытым.
-D der Scheinwerfer|прожектор|прожектор|0|0|Der Scheinwerfer blendet mich!|Прожектор мене сліпить!|Прожектор меня слепит!
-D der Hocker|табурет|табурет|0|0|Setzen Sie sich auf den Hocker, Kopf nach links.|Сядьте на табурет, голову ліворуч.|Сядьте на табурет, голову налево.
-D der Computer|комп’ютер|компьютер|0|0|Am Computer kann man das Foto bearbeiten.|На комп’ютері фото можна відредагувати.|На компьютере фото можно отредактировать.
-D der Drucker|принтер|принтер|0|0|Der Drucker macht Bilder bis A3.|Принтер друкує знімки до формату A3.|Принтер печатает снимки до формата A3.
-D der Karton|коробка|коробка|0|0|Im Karton sind Briefe und Bilder aus dem Urlaub.|У коробці листи й знімки з відпустки.|В коробке письма и снимки из отпуска.
+D das Foto|фото|фото|0.0955|0.119|Auf dem Foto erkenne ich dich gar nicht!|На цьому фото я тебе зовсім не впізнаю!|На этом фото я тебя совсем не узнаю!
+D der Rahmen|рамка|рамка|0.1455|0.33|Der Rahmen ist teurer als das Bild.|Рамка дорожча за фото.|Рамка дороже фото.
+D das Album|альбом|альбом|0.183|0.569|Im Album ist unsere ganze Kindheit.|В альбомі все наше дитинство.|В альбоме всё наше детство.
+D die alte Kamera|старий фотоапарат|старый фотоаппарат|0.104|0.51|Die alte Kamera ist von meinem Urgroßvater.|Старий фотоапарат — від мого прадідуся.|Старый фотоаппарат — от моего прадедушки.
+D die Kamera|камера|камера|0.774|0.47|Schau in die Kamera und sag «Käse»!|Дивись у камеру й скажи «Käse»!|Смотри в камеру и скажи «Käse»!
+D das Stativ|штатив|штатив|0.77|0.6|Mit dem Stativ wird das Bild nicht unscharf.|Зі штативом знімок не буде розмитим.|Со штативом снимок не будет размытым.
+D der Scheinwerfer|прожектор|прожектор|0.683|0.384|Der Scheinwerfer blendet mich!|Прожектор мене сліпить!|Прожектор меня слепит!
+D der Hocker|табурет|табурет|0.819|0.635|Setzen Sie sich auf den Hocker, Kopf nach links.|Сядьте на табурет, голову ліворуч.|Сядьте на табурет, голову налево.
+D der Computer|комп’ютер|компьютер|0.873|0.492|Am Computer kann man das Foto bearbeiten.|На комп’ютері фото можна відредагувати.|На компьютере фото можно отредактировать.
+D der Drucker|принтер|принтер|0.948|0.562|Der Drucker macht Bilder bis A3.|Принтер друкує знімки до формату A3.|Принтер печатает снимки до формата A3.
+D der Karton|коробка|коробка|0.94|0.675|Im Karton sind Briefe und Bilder aus dem Urlaub.|У коробці листи й знімки з відпустки.|В коробке письма и снимки из отпуска.
 A Halten Sie die Kamera nicht in der Hand, es ist zu dunkel.|Не тримайте камеру в руці, надто темно.|Не держите камеру в руке, слишком темно.|das Stativ
 A Ich möchte das Bild an die Wand hängen.|Хочу повісити фото на стіну.|Хочу повесить фото на стену.|der Rahmen
 A Oma, zeig uns Bilder von früher!|Бабусю, покажи давні світлини!|Бабушка, покажи старые снимки!|das Album

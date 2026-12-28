@@ -1,6 +1,6 @@
 /* Sprich Deutsch · «Живой город» (28.12.2026). Улица → человек зовёт в тему → дорога (повторение слов в новых ситуациях) → место темы (разговор, предметы, просьбы, предложения) → итог и карта.
    Сцена — buehne.js, голос — stimme.js, память слов — wort.js, темы — t/<язык>/NNN.json (tools/stadt/bau.py). Проверка: ?test=1&st=024&tl=de&ab=ort|weg|karte */
-import{Buehne,V,cl}from'./buehne.js?v=2';import*as St from'./stimme.js?v=2';import{Wort,SIT}from'./wort.js?v=2';import{karte}from'./karte.js?v=2';
+import{Buehne,V,cl}from'./buehne.js?v=3';import*as St from'./stimme.js?v=3';import{Wort,SIT}from'./wort.js?v=3';import{karte}from'./karte.js?v=3';
 const Q=new URLSearchParams(location.search),LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 export const ui=Q.get('ui')||LS.get('wr_ui_l')||'uk',tr=(u,r)=>ui==='ru'?r:u,ue=a=>a[ui==='ru'?2:1],TEST=!!Q.get('test');if(TEST)window.STADT_SCHNELL=1;
 const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),warte=s=>new Promise(r=>setTimeout(r,TEST?s*120:s*1000)),misch=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -8,7 +8,7 @@ export const IC={ton:'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.
 let B,TL,W,IX,ALLE,NZ,lauf=0;
 const hoch=()=>innerWidth<innerHeight,schw=v=>new Promise(r=>{$('#schw').classList.toggle('weg',!v);setTimeout(r,TEST?30:620)});
 const foto=o=>`background-image:url(${window.SDX?SDX(`stadt/o/${o}_m.webp`):`stadt/o/${o}_m.webp`})`;
-const thema=id=>fetch(`stadt/t/${TL}/${String(id).padStart(3,'0')}.json?v=2`).then(r=>r.json());
+const thema=id=>fetch(`stadt/t/${TL}/${String(id).padStart(3,'0')}.json?v=3`).then(r=>r.json());
 /* ── нижняя панель ── */
 let zeile=null;const unten=()=>$('#unten'),leer=()=>{unten().innerHTML='';zeile=null};
 function satz(t,wer,{html,ueb=0,stumm=0}={}){const d=el('div','satzw'),b=el('div','gl satz'+(LS.get('st_ue')==='1'||ueb?' zu':''),`${wer?`<span class="wer">${esc(wer)}</span>`:''}<span lang="${TL}">${html||esc(t[0])}</span><span class="ue">${esc(ue(t))}</span>`),r=el('div','rei');
@@ -25,7 +25,7 @@ const wache=new Map;async function mensch(id,name){const c=wache.get(id);if(c){w
 const weg=p=>{B.weg(p);p.weg=null;p.fuss.forEach(f=>f.visible=false)};const alleWeg=()=>[...B.leute].forEach(weg);
 /* ── слова на повторение: сначала те, чей срок пришёл, потом начатые; у новичка — первые темы ── */
 let VOR=null;async function vorrat(){if(VOR)return VOR;VOR=[];if(TL!=='de'){for(const x of IX[TL]){const t=await thema(x[0]);VOR.push(...t.d.map(d=>[d[0],d[1],d[2],d[5],-1,0,d[6],d[7],'n']))}return VOR}
-  const ids=ALLE.map(x=>x[0]).filter(i=>W.fertig(i)).slice(0,12);for(const i of [...ids,1,2,3,4,5,8].slice(0,14)){try{VOR.push(...(await fetch(`welt/t/${String(i).padStart(3,'0')}.json?v=7`).then(r=>r.json())).w)}catch(e){}}return VOR}
+  const ids=ALLE.map(x=>x[0]).filter(i=>W.fertig(i)).slice(0,12);for(const i of [...ids,1,2,3,4,5,8].slice(0,14)){try{VOR.push(...(await fetch(`welt/t/${String(i).padStart(3,'0')}.json?v=8`).then(r=>r.json())).w)}catch(e){}}return VOR}
 async function wiederholen(n,ohne){const L=(await vorrat()).filter(w=>w[3]!==w[0]&&w[3].length<70&&!ohne.has(w[0])),r=w=>({heute:0,bald:1,neu:2,kann:3})[W.stand(w[0])]+Math.random()*.9,O=[...L].sort((a,b)=>0);const S=O.map(w=>[r(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),out=[];for(const w of S)if(out.length<n&&!out.some(o=>o[0]===w[0]||o[1]===w[1]))out.push(w);return out}
 const mitLicht=w=>w[4]>=0?esc(w[3].slice(0,w[4]))+'<b class="w">'+esc(w[3].slice(w[4],w[4]+w[5]))+'</b>'+esc(w[3].slice(w[4]+w[5])):esc(w[3]);
 async function frage(p,w,pool){const t=[w[3],w[6],w[7]];satz(t,p.name,{html:mitLicht(w)});zeile.classList.remove('zu');zeile.querySelector('.ue').style.display='none';const a=St.sprich(TL,w[3]);p.sag(w[3],a.audio,{dauer:a.dauer});a.fertig.then(()=>{p.still();p.ruhe()});
@@ -90,7 +90,7 @@ function saetze(z,n){const out=[];if(TL==='de'){const K=z.w.filter(w=>w[4]>=0&&w
 async function zeigKarte(neu){const me=++lauf;St.still();klang(0);karte({ui,tr,TL,W,IX,ALLE,NZ,IC,neu,onsprache:async t=>{await sprache(t);zeigKarte()},onzu:()=>strasse(),onort:async(id)=>{const x=IX[TL].find(x=>x[0]===id);if(!x){if(window.SDX)return zeigKarte();if(TL==='de')location.href='welt.html?st='+String(id).padStart(3,'0')+(Q.get('ui')?'&ui='+ui:'');return}await los(id)}})}
 async function los(id){const me=++lauf,x=IX[TL].find(x=>x[0]===id);leer();$('#punkte').innerHTML='';const z=await thema(id);await schw(1);alleWeg();await B.zeig('gasse');einst(hoch()?.3:.2);const p=await mensch(x[3][0],x[3][1]);p.stell(hoch()?0:.15,zN(),0);await p.spiel('idle',{ein:0});B.schritt(.01,1);nah(p,zN());p.schau('du');await schw(0);p.laune=.7;await redet(p,x[4]);if(me!==lauf)return;leer();reise(z,p,me)}
 async function sprache(t){TL=t;LS.set('st_tl',t);W=new Wort(t);VOR=null;await St.bereit(t)}
-export async function start(){TL=Q.get('tl')||LS.get('st_tl')||'de';if(TL!=='en')TL='de';[IX,ALLE,NZ]=await Promise.all(['stadt/t/index.json?v=2','welt/t/index.json?v=7','stadt/t/n.json?v=1'].map(u=>fetch(u).then(r=>r.json())));await sprache(TL);
+export async function start(){TL=Q.get('tl')||LS.get('st_tl')||'de';if(TL!=='en')TL='de';[IX,ALLE,NZ]=await Promise.all(['stadt/t/index.json?v=3','welt/t/index.json?v=8','stadt/t/n.json?v=1'].map(u=>fetch(u).then(r=>r.json())));await sprache(TL);
   B=window.SdStadt=new Buehne($('#c'));B.schnell=TEST?+(Q.get('x')||10):1;B.los();dreh();window.SdS={B,stellen,platz,punkte,PL,nah,zN,einst,alleWeg,strasse,los,ort,reise,thema,mensch,zeigKarte,W:()=>W,St};
   const ab=Q.get('ab'),st=+Q.get('st');if(ab==='ort'){const z=await thema(st),x=IX[TL].find(x=>x[0]===st),me=++lauf;await B.zeig('gasse');return ort(z,await mensch(x[3][0],x[3][1]),me,3)}if(ab==='karte')return zeigKarte();if(st){return los(st)}
   const t=el('div','',`<h1 lang="de">Winterstadt</h1>`);t.id='titel';const s=el('div','gl sprw');[['de','Deutsch'],['en','English']].forEach(([k,n])=>{const b=el('button',k===TL?'an':'',n);b.onclick=async()=>{if(k!==TL){await sprache(k);[...s.children].forEach(c=>c.classList.toggle('an',c===b))}};s.append(b)});const g=el('button','haupt',tr('Увійти','Войти'));t.append(s,g,el('small','','3D: Microsoft Rocketbox · MIT'));document.body.append(t);let ok;const w=new Promise(r=>ok=r);g.onclick=()=>{St.entsperr();t.remove();ok()};if(TEST)setTimeout(()=>g.click(),200);await strasse(w)}

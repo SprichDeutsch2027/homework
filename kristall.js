@@ -6,7 +6,7 @@
 (function () {
   "use strict"; if (window.SdKrist) return;
   const BASE = (document.currentScript && document.currentScript.src || location.href).replace(/[^/]*$/, ""), LV = { A1: 1, A2: 2, "A2-B1": 2.5, B1: 3, B2: 4, C1: 5 }, C = {}, esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const get = f => C[f] || (C[f] = fetch(BASE + "words/data/krist/" + f + ".json?v=2").then(r => r.ok ? r.json() : {}).catch(() => { delete C[f]; return {} })), hash = w => String([...w.toLowerCase()].reduce((a, c) => a + c.charCodeAt(0), 0) % 64).padStart(2, "0");
+  const get = f => C[f] || (C[f] = fetch(BASE + "words/data/krist/" + f + ".json?v=3").then(r => r.ok ? r.json() : {}).catch(() => { delete C[f]; return {} })), hash = w => String([...w.toLowerCase()].reduce((a, c) => a + c.charCodeAt(0), 0) % 64).padStart(2, "0");
   let GM = null; const mem = () => { try { return JSON.parse(localStorage.getItem("sd_krist") || "{}") || {} } catch (e) { return {} } }, note = (g, ok) => { const m = mem(); m.g = m.g || {}; const a = m.g[g] = m.g[g] || [0, 0, 0]; a[ok ? 0 : 1]++; a[2] = Date.now(); try { localStorage.setItem("sd_krist", JSON.stringify(m)) } catch (e) { } };
   async function load(ws) { GM = GM || await get("gram"); const o = {}; await Promise.all(ws.map(async w => { const d = await get(hash(w)), k = d[w] ? w : Object.keys(d).find(x => x.toLowerCase() === w.toLowerCase()); if (k) o[w] = { w: k, f: d[k][0].map(x => ({ w: k, s: x[0], uk: x[1], ru: x[2], a: x[3], n: x[4], o: x[5], g: x[6], y: x[7], v: x[8], q: x[9] })), x: d[k][1] || [] } })); return o }
   /* сначала правила, в которых были ошибки, потом новые, потом остальные; по уровню; без повтора предложений */
