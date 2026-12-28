@@ -38,7 +38,7 @@ CON = {"im": ("in", "D"), "am": ("an", "D"), "zum": ("zu", "D"), "zur": ("zu", "
 COPT = {"im": ["ins", "in den"], "ins": ["im", "in den"], "am": ["ans", "an den"], "ans": ["am", "an den"], "zum": ["zur", "zu den"], "zur": ["zum", "zu den"], "beim": ["bei der", "bei den"], "vom": ["von der", "von den"]}
 DEF = {"M": "der den dem des", "F": "die die der der", "N": "das das dem des", "P": "die die den der"}; EIN = {"M": ["", "en", "em", "es"], "F": ["e", "e", "er", "er"], "N": ["", "", "em", "es"], "P": ["e", "e", "en", "er"]}; CS = "NADG"; DIES = {"M": "er en em es", "F": "e e er er", "N": "es es em es", "P": "e e en er"}
 POSS = r"(ein|kein|mein|dein|sein|ihr|unser|euer|eur)"; GN = {"der": "M", "die": "F", "das": "N"}
-SEIN = "gehen kommen fahren fliegen laufen reisen steigen fallen wachsen werden bleiben sein passieren sterben aufstehen einschlafen aufwachen springen schwimmen rennen umziehen einziehen wegziehen treten eintreten zurücktreten auftreten landen starten folgen verschwinden entstehen gelingen begegnen geschehen joggen wandern klettern".split()
+SEIN = "gehen kommen fahren fliegen laufen reisen steigen fallen wachsen werden bleiben sein passieren sterben aufstehen einschlafen aufwachen springen schwimmen rennen umziehen einziehen wegziehen treten eintreten zurücktreten auftreten landen starten folgen verschwinden entstehen gelingen begegnen geschehen joggen wandern klettern auftauchen untertauchen ausscheiden beitreten scheitern stürzen sinken rausfliegen umknicken untergehen zusammenbrechen ausbrechen aufwachsen ankommen verreisen platzen explodieren flüchten fliehen eskalieren erscheinen genesen verreisen altern ausrutschen stolpern".split()
 PERS = [("habe", "bin", "werde"), ("hast", "bist", "wirst"), ("hat", "ist", "wird"), ("haben", "sind", "werden"), ("habt", "seid", "werdet"), ("hatte", "war", "wurde"), ("hatten", "waren", "wurden")]
 MOD = {"können": "modal", "müssen": "modal", "wollen": "modal", "sollen": "modal", "dürfen": "modal", "möchten": "modal", "mögen": "modal"}
 PRE = "an auf aus ab ein mit vor zu weg los zurück nach fern statt teil fest um her hin herunter heraus zusammen weiter vorbei bei frei".split()
@@ -111,7 +111,7 @@ def noun(s, i, w):
                 if opt: o.append(dict(s=s, h=sp(T[a]), o=opt, g="adj_ein" if m else "adj_der", y="adj", v=[D["t"].lower() + " " + A + " " + f], q=sp(D), z="J" + c + gg))
     if plur and f != base:
         opt = three(f, [base, f + "n" if not f.endswith(("n", "s")) else "", base + "s" if f.endswith("s") else ""] ) or None
-        opt = opt or ([f, base] if f != base else None); o.append(dict(s=s, h=sp(t), o=opt, g="plural", y="pl", v=[w, "die " + NP.get(base, f)], z="PL"))
+        opt = opt or ([f, base] if f != base else None); o.append(dict(s=s, h=sp(t), o=opt, g="plural", y="pl", v=[w, "die " + (f if w.startswith("die ") and NP.get(base) == base else NP.get(base, f))], z="PL"))
     return o
 def fin(T, i): return T[i]["m"].get("VerbForm") == "Fin"
 def pre_split(w): 
@@ -137,10 +137,10 @@ def verb(s, i, w):
         j = min(aux, key=lambda j: abs(j - i) if T[j]["t"].lower() not in ("sein", "werden") else 99); x = T[j]["t"]; row = next(p for p in PERS if x.lower() in p); wh = row.index(x.lower()); worden = any(y["t"].lower() == "worden" for y in T); modal = any(y["l"] in MOD or y["g"] == "VMFIN" for y in T)
         isS = base in SEIN or st in SEIN and not base.startswith(("be", "ver", "er", "ent", "zer", "miss")) and base not in ("anfahren", "überfahren", "angehen", "umgehen", "übergehen", "ablaufen", "anfallen", "gefallen", "abfliegen") or base in ("ablaufen", "abfliegen")
         if len(aux) == 1 and not modal and not worden:
-            if wh == 1 and isS: o.append(dict(s=s, h=sp(T[j]), o=[x, cap(row[0], x), cap(row[2], x)], g="plusquam" if x.lower() in ("war", "waren") else "perfekt", y="perfs", v=[base, "ist " + low], q=sp(t), z="PS"))
-            elif wh == 0: o.append(dict(s=s, h=sp(t), o=three(f, [base, next(iter(vform(base, "Prät.1/3Sg")), ""), next(iter(vform(base, "Präs.3Sg")), "")]), g="plusquam" if x.lower() in ("hatte", "hatten") else "perfekt", y="perfh", v=[base, "hat " + low], q=sp(T[j]), z="PH"))
+            if wh == 1 and isS: o.append(dict(s=s, h=sp(T[j]), o=[x, cap(row[0], x), cap(row[2], x)], g="plusquam" if x.lower() in ("war", "waren") else "perfekt", y="perfs", v=[base, ("war " if x.lower() in ("war", "waren") else "ist ") + low], q=sp(t), z="PS"))
+            elif wh == 0: o.append(dict(s=s, h=sp(t), o=three(f, [base, next(iter(vform(base, "Prät.1/3Sg")), ""), next(iter(vform(base, "Präs.3Sg")), "")]), g="plusquam" if x.lower() in ("hatte", "hatten") else "perfekt", y="perfh", v=[base, ("hatte " if x.lower() in ("hatte", "hatten") else "hat ") + low], q=sp(T[j]), z="PH"))
             elif wh == 2 and not (i + 1 < len(T) and T[i + 1]["t"] == "sein"): o.append(dict(s=s, h=sp(T[j]), o=[x, cap(row[0], x), cap({"wird": "werden", "werden": "wird", "werde": "wird", "wurde": "wurden", "wurden": "wurde", "wirst": "wird", "werdet": "wird"}[x.lower()], x)], g="passiv", y="pas", v=[low], q=sp(t), z="PA"))
-            elif wh == 1 and not isS and base not in ("wohnen", "abbrechen", "brechen", "heilen", "erschrecken", "trocknen"): o.append(dict(s=s, h=sp(t), o=three(f, [base, next(iter(vform(base, "Präs.3Sg")), "")]), g="passiv2", y="zust", v=[low], q=sp(T[j]), z="PZ"))
+            elif wh == 1 and not isS and base not in ("wohnen", "abbrechen", "brechen", "heilen", "erschrecken", "trocknen", "nachsehen", "verlieren", "vergleichen", "versprechen", "ausschlafen", "liegen", "denken", "fragen", "hochfahren", "stehen", "sitzen", "schlafen", "machen"): o.append(dict(s=s, h=sp(t), o=three(f, [base, next(iter(vform(base, "Präs.3Sg")), "")]), g="passiv2", y="zust", v=[low], q=sp(T[j]), z="PZ"))
         elif modal and any(y["t"].lower() == "werden" for y in T): 
             j = next(k for k, y in enumerate(T) if y["t"].lower() == "werden"); o.append(dict(s=s, h=sp(T[j]), o=["werden", "worden", "wird"], g="passiv2", y="pasm", v=[low], q=sp(t), z="PM"))
     if t["g"] in ("VVINF", "VAINF", "VVIZU") or t["m"].get("VerbForm") == "Inf":
@@ -151,7 +151,7 @@ def verb(s, i, w):
             m = next((j for j, y in enumerate(T) if y["g"] == "VMFIN" or y["l"] in MOD and y["p"] in ("AUX", "VERB")), None)
             if m is not None and m < i and not (i + 1 < len(T) and T[i + 1]["g"] in ("VVINF", "VAINF", "VMINF") or T[t["h"]]["l"] == "lassen"):
                 x = T[m]["t"].lower(); k2 = bool(re.match("könnt|möcht|dürft|müsst|sollt", x)) and "Konj2" in str(F.get(x)); pt = bool(re.match("konnt|musst|wollt|durft|sollt", x)) and not k2; k2 = k2 and not x.startswith("möcht")
-                o.append(dict(s=s, h=sp(t), o=three(f, [next(iter(vform(base, "Präs.3Sg")), ""), zuf(base), next(iter(vform(base, "Präs.1Sg")), "")]), g="konj2" if k2 else "war_hatte" if pt and x not in ("musst",) else "modal", y="mod", v=[T[m]["t"], base], q=sp(T[m]), z="MO" + ("2" if k2 else "")))
+                o.append(dict(s=s, h=sp(t), o=three(f, [next(iter(vform(base, "Präs.3Sg")), ""), zuf(base), next(iter(vform(base, "Präs.1Sg")), "")]), g="konj2" if k2 else "war_hatte" if pt and x not in ("musst", "wollt", "sollt") else "modal", y="mod", v=[T[m]["t"], base], q=sp(T[m]), z="MO" + ("2" if k2 else "")))
             j = next((j for j, y in enumerate(T) if y["t"].lower() in ("werde", "wirst", "wird", "werden", "werdet") and y["p"] == "AUX" and j < i), None)
             if j is not None: o.append(dict(s=s, h=sp(t), o=three(f, [next(iter(vform(base, "Part2")), ""), zuf(base)]), g="futur", y="fut", v=[T[j]["t"], base], q=sp(T[j]), z="FU"))
             j = next((j for j, y in enumerate(T) if y["t"].lower() in ("würde", "würdest", "würden", "würdet") and j < i), None)
@@ -255,8 +255,12 @@ def paar(w):
             if len(c) > 2: o.append(dict(s=s, h=sp(t), o=[t["t"], cap(c[k], t["t"]), cap(c[k + 1], t["t"])], g="nvv", y="nvv", v=[w], z="NV" + v))
             break
     return o
+def eins(x):      # слово и его причина — в одном предложении: «Es wird dunkel. Wir sollten …» — не Futur
+    q = x.get("q")
+    if not q or not q[1]: return True
+    a, b = sorted([(q[0], q[0] + q[1]), (x["h"][0], x["h"][0] + x["h"][1])]); z = x["s"][a[1]:b[0]]; return not (re.search(r"(?<!\d)[.!?:;]\s|[“”] –", z) or "," in z and x["y"] in ("fut", "mod", "wue"))
 def pick(o, lim=6):      # разные правила и разные ситуации; не больше двух граней на тему, предложение — один раз
-    o.sort(key=lambda x: (RANK.get(x["y"], 5) + (0 if x["s"] in HE else 1.5), len(x["s"]))); r = []; gs = Counter(); zs = set(); ss = set()
+    o = [x for x in o if eins(x) and not (x["y"] == "pl" and x["s"].startswith(("Reisen inspiriert", "Viele Verbraucher lesen die Etiketten", "Am Hof gilt eine strenge Etikette")))]; o.sort(key=lambda x: (RANK.get(x["y"], 5) + (0 if x["s"] in HE else 1.5), len(x["s"]))); r = []; gs = Counter(); zs = set(); ss = set()
     for rnd in (0, 1):
         for x in o:
             if len(r) >= lim: break
