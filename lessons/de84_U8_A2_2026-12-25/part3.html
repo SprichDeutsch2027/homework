@@ -598,6 +598,7 @@ document.querySelectorAll(".au-b").forEach(b=>b.title=T.play);document.querySele
 .fx-wh i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(40,30,90,.16);font-style:normal;font-size:1.15em;line-height:1}
 .fx-st.f .fx-tk .fx-bc{border-radius:5px 17px 17px 17px}.fx-st.f .fx-tk.r2 .fx-bc{border-radius:17px 5px 17px 17px}
 .fx-qb{display:block;padding:9px 16px;border-radius:5px 17px 17px 17px;background:linear-gradient(160deg,#F6F3FF,#E9E3FF);border:1.5px solid #7357F6;color:#2B2840;box-shadow:0 4px 14px rgba(115,87,246,.18)}.fx-tk.r2 .fx-qb{border-radius:17px 5px 17px 17px}
+.fx-st.qa{gap:9px}.fx-st.qa .say{font-size:.82em;font-weight:600;line-height:1.3;color:#5B41DB;opacity:0;transition:opacity .35s .25s}.fx-st.qa.got .say{opacity:1}
 .fx-st.q.r.tk .qt{align-self:stretch;display:flex;flex-direction:column}
 .fx-nx{flex:none;padding:5px 10px;border-radius:999px;border:1.5px solid #7357F6;background:#fff;color:#5B41DB;font:inherit;font-size:.84em;font-weight:700;line-height:1.3;cursor:pointer;transition:background .2s,color .2s,box-shadow .25s}
 .fx-nx:hover,.fx-nx:focus-visible{background:#7357F6;color:#fff;box-shadow:0 5px 14px rgba(115,87,246,.3);outline:none}
@@ -840,8 +841,8 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
   function backB() { var b = el("button", "fx-bk no", "‹"); b.type = "button"; b.title = "Назад"; b.setAttribute("aria-label", b.title); return b }      // шаг назад (25.12)
   function backP(sh, n) { var b = sh.querySelector(".fx-bk"); if (b && b.classList.contains("no") !== !n) { b.classList.toggle("no", !n); b.tabIndex = n ? 0 : -1 } }
   /* ---------- круги «фразы → вопрос» (24.12, решение преподавателя): фразы с пропущенным словом по одной, потом вопрос, потом следующие фразы ---------- */
-  var LB = UK ? { w: "⏎ Enter", f: "Далі →", q: "💬 Питання", s: "🗣️ Усе разом", z: "↺ Спочатку", l: "Фрази, які допоможуть", t: "Впиши слово і натисни Enter. Не пам’ятаєш — просто Enter" }
-              : { w: "⏎ Enter", f: "Дальше →", q: "💬 Вопрос", s: "🗣️ Всё вместе", z: "↺ Сначала", l: "Фразы, которые помогут", t: "Впиши слово и нажми Enter. Не помнишь — просто Enter" };
+  var LB = UK ? { w: "⏎ Enter", f: "Далі →", q: "💬 Питання", s: "🗣️ Усе разом", z: "↺ Спочатку", a: "Відповідай уголос", l: "Фрази, які допоможуть", t: "Впиши слово і натисни Enter. Не пам’ятаєш — просто Enter" }
+              : { w: "⏎ Enter", f: "Дальше →", q: "💬 Вопрос", s: "🗣️ Всё вместе", z: "↺ Сначала", a: "Ответь вслух", l: "Фразы, которые помогут", t: "Впиши слово и нажми Enter. Не помнишь — просто Enter" };
   function lw(x) { return (x || "").toLowerCase().match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [] }
   function autoGap(x, used) {                                                   // старая фраза без {…}: прячем последнее заметное слово, которого нет в начале пункта и в варианте
     if (/\{/.test(x) || /…\s*$/.test(x)) return x; var W = x.match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [], h = null;
@@ -856,7 +857,7 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
       H = H.filter(function (x) { return !isQ(x) }).map(function (x) { return autoGap(x, used) }); L = [];
       for (var r = 0; r < n; r++) { L = L.concat(cut(H, n, r), cut(B, n, r)); if (Q[r]) L.push(Q[r]) } }
     var j = 0, from = 0, R = [], N = []; L.slice(0, 14).forEach(function (x) { var h = whoCut(x); if (h) { x = h.t; if (N.indexOf(h.n) < 0) N.push(h.n); h.r = N.indexOf(h.n) % 2 }
-      if (isQ(x)) { R.push({ k: "q", t: x, a: from, b: j, h: h }); from = j } else if (j < 8) R.push({ k: "f", c: brParse(x), j: j++, h: h }) });
+      if (isQ(x)) { R.push({ k: "q", t: x, a: from, b: j, h: h }); from = j } else if (j < 8) R.push({ k: "f", qa: /\?\s*$/.test(x), c: brParse(x), j: j++, h: h }) });      // qa — вопрос ученику, в нём самом пропущено слово (28.12)
     if (!N.length) R.forEach(function (x, i) { x.h = { e: i % 2 ? "👨" : "👩", n: "", r: i % 2 } });      // уроки до 25.12: имён в разметке нет — фразы по очереди говорят двое, вопрос — следующий из них
     if (j) R.push({ k: "s" }); return R }
   function tOf(p, sh) { var v = FS["t" + keyOf(p)]; return v != null && (v >> 4 & 15) === sh.__oi ? { n: Math.min(v & 15, sh.__r.length - 1), l: v >> 8 & 1 } : { n: 0, l: 0 } }
@@ -864,12 +865,12 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
   function isOpen(p, sh, x) { return !x.c.w || !!((FS["g" + keyOf(p)] || 0) & (1 << (sh.__oi * 8 + x.j))) }
   function sheetR(p, oi) {
     var R = p.__fx.r[oi], sh = el("span", "fx-sh"), ss = el("span", "fx-ss"); sh.appendChild(ss); sh.__oi = oi; sh.__r = R;
-    R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "") + (x.h ? " tk" : "")); ss.appendChild(s);
-      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)) }
+    R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "") + (x.qa ? " qa" : "") + (x.h ? " tk" : "")); ss.appendChild(s);
+      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)); if (x.qa) s.appendChild(el("span", "say", "🎤 " + LB.a)) }
       else if (x.k === "q") { var t = el("span", "qt", x.h ? null : x.t), qb = x.h ? el("span", "fx-qb", x.t) : t; if (x.h) t.appendChild(talk(x, qb)); qb.appendChild(el("span", "mic", "🎤")); s.appendChild(t); if (x.b > x.a) s.appendChild(el("span", "fp")) }
       else { var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) } });
     var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), lp = el("button", "fx-lp", "💡"), nx = el("button", "fx-nx"), bk = backB(); nx.type = lp.type = "button"; lp.title = LB.l; lp.setAttribute("aria-label", LB.l);
-    R.forEach(function (x) { dt.appendChild(el("i", x.k === "q" ? "q" : "")) }); f.appendChild(bk); f.appendChild(dt); f.appendChild(lp); f.appendChild(nx); if (R.length > 1) sh.appendChild(f);
+    R.forEach(function (x) { dt.appendChild(el("i", x.k === "q" || x.qa ? "q" : "")) }); f.appendChild(bk); f.appendChild(dt); f.appendChild(lp); f.appendChild(nx); if (R.length > 1) sh.appendChild(f);
     function put(o, still) { Object.keys(o).forEach(function (k) { if (o[k] === null) delete FS[k]; else FS[k] = o[k] }); save(); send(o); paintR(p, sh); if (!still) toField(360) }
     function field() { var s = sh.querySelectorAll(".fx-st")[tOf(p, sh).n]; return s && s.querySelector(".fx-wi") }
     function toField(ms) { focIn(p, sh, field, ms) }
@@ -878,7 +879,7 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
     function openW(x, n) { var o = {}, k = keyOf(p), w = field(), a = wTry(x.c.w, w && w.textContent), good = !!a && wnz(a) === wnz(x.c.w), vk = vKey(p, sh, x); sh.__at = Date.now();
       if (a) o[vk] = a.slice(0, 40); else if (FS[vk] != null) o[vk] = null; if (w) w.blur();      // курсор ушёл — круг может пересчитать размер
       tell(p, sh, x.j, a, good);
-      o["g" + k] = (FS["g" + k] || 0) | (1 << (oi * 8 + x.j)); put(o); clearTimeout(sh.__tm);      // ответ есть → слово дочитали → следующий шаг приходит сам
+      o["g" + k] = (FS["g" + k] || 0) | (1 << (oi * 8 + x.j)); put(o); clearTimeout(sh.__tm); if (x.qa) return;      // 28.12: в вопросе слово встало — ученик отвечает вслух, дальше листает сам; фраза (старая разметка) → следующий шаг приходит сам
       sh.__tm = setTimeout(function () { if (sh.isConnected && tOf(p, sh).n === n && n + 1 < R.length) put(go(n + 1)) }, (a && !good ? 2600 : 1500) + 55 * x.c.w.length) }
     sh.addEventListener("click", function (ev) { ev.stopPropagation(); if (!keyOf(p)) return; var T = tOf(p, sh), x = R[T.n], t = ev.target;
       if (t.closest(".fx-lp")) return put(go(T.n, !T.l), 1);
@@ -902,11 +903,11 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
     if (x.k === "f" && !isOpen(p, sh, x)) { typed(st[T.n].querySelector(".fx-wi"), FS[vKey(p, sh, x)] || "") }
     var s = sh.querySelector(".fx-st.s .fs"); if (s) { var o = emoCut((p.querySelectorAll(".ia-pick .ia-opt")[sh.__oi] || {}).textContent), say = (p.__fx.stem ? p.__fx.stem + " " : "") + (/[!?]$/.test(o[1]) ? o[1] : o[1].replace(/\.+$/, "") + ".");
       if (s.__t !== say) s.firstChild.textContent = s.__t = say }
-    Array.prototype.forEach.call(st, function (y, j) { var on = j === T.n; if (y.classList.contains("now") !== on) y.classList.toggle("now", on); if (R[j].k === "q") { y.classList.toggle("lamp", on && !!T.l); var fq = y.querySelector(".fp"), qy = fq ? Math.round(fq.offsetHeight / 2 + 4) + "px" : "0"; if (y.__qy !== qy) { y.__qy = qy; y.style.setProperty("--qy", qy) } }      // пока 💡 закрыта, вопрос стоит посередине: место под фразы занято заранее
+    Array.prototype.forEach.call(st, function (y, j) { var on = j === T.n; if (y.classList.contains("now") !== on) y.classList.toggle("now", on); if (R[j].qa) y.classList.toggle("got", isOpen(p, sh, R[j])); if (R[j].k === "q") { y.classList.toggle("lamp", on && !!T.l); var fq = y.querySelector(".fp"), qy = fq ? Math.round(fq.offsetHeight / 2 + 4) + "px" : "0"; if (y.__qy !== qy) { y.__qy = qy; y.style.setProperty("--qy", qy) } }      // пока 💡 закрыта, вопрос стоит посередине: место под фразы занято заранее
       y.setAttribute("aria-hidden", on ? "false" : "true"); var c = y.querySelector(".fx-bc"); if (c && c.tagName === "BUTTON") c.tabIndex = on && c.className.indexOf("pl") < 0 ? 0 : -1 });
     Array.prototype.forEach.call(sh.querySelectorAll(".fx-dt i"), function (y, j) { y.classList.toggle("now", j === T.n) });
     var lp = sh.querySelector(".fx-lp"); if (lp) { var hid = !(x.k === "q" && x.b > x.a); if (lp.hidden !== hid) lp.hidden = hid; lp.classList.toggle("on", !!T.l) }
-    var nx = sh.querySelector(".fx-nx"), lb = x.k === "f" && !isOpen(p, sh, x) ? LB.w : nxt ? LB[nxt.k] : LB.z; if (nx && nx.textContent !== lb) nx.textContent = lb; backP(sh, T.n) }
+    var nx = sh.querySelector(".fx-nx"), lb = x.k === "f" && !isOpen(p, sh, x) ? LB.w : nxt ? LB[nxt.qa ? "q" : nxt.k] : LB.z; if (nx && nx.textContent !== lb) nx.textContent = lb; backP(sh, T.n) }
   function pickPaint(p, pk) { var oi = onIdx(pk), say = p.classList.contains("fx-say"), cur = p.querySelector(".fx-sh"), has = function (i) { var D = p.__fx; return D.r ? D.r[i].length : (D.h[i] || []).length || (D.b[i] || []).length };
     if (say) Array.prototype.forEach.call(pk.querySelectorAll(".fx-sc"), function (w, j) { if (w.classList.contains("on") !== (j === oi)) w.classList.toggle("on", j === oi); var dim = oi >= 0 && j !== oi; if (w.classList.contains("fx-dim") !== dim) w.classList.toggle("fx-dim", dim);
       w.querySelector(".ia-opt").setAttribute("aria-pressed", j === oi ? "true" : "false") });

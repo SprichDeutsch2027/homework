@@ -32,6 +32,8 @@
                                  неверно или пусто — слово встаёт само (жёлтое; своя ошибка — зачёркнута рядом с именем). Вписанное — FS["v<упр>:<пункт>:<вариант>.<фраза>"] (строка), видна обоим на видеоуроке.
                                  Слово открыто → следующая фраза приходит сама; у вопроса 💡 — фразы этого круга; в конце — «🎤 всё вместе». Правила и образцы — REGELN.md, раздел 8.
                                  Состояние — FS["g<упр>:<пункт>"] (биты: вариант*8 + фраза) и FS["t<упр>:<пункт>"] (💡*256 + вариант*16 + шаг).
+                                 28.12 (решение преподавателя, главнее порядка «фразы → вопрос»): внутри карточки СРАЗУ три вопроса ученику, в каждом пропущено ключевое слово: «👩 Lea: 📺 Wie {oft} schaust du Krimis?».
+                                 Вписал слово, Enter → под вопросом «🎤 Ответь вслух», следующий вопрос — кнопкой (сам не приходит). Отдельных фраз нет, карточек в упражнении 3. Фразы без «?» — только старая разметка.
                                  Говорящий (25.12, решение преподавателя: «выражения — от лица собеседников, вопрос — от одного из них»): шаг начинается с «👩 Lea: …» — фразы говорят двое,
                                  вопрос задаёт один из них; первый в варианте — слева, второй — справа. Без имён (уроки до 25.12) — те же двое, 👩 и 👨 по очереди. «‹» — шаг назад (открытые слова остаются открытыми).
                                  Нет data-steps (1.9 или есть data-q) — порядок собирается из data-h / data-b / data-q сам (в фразах data-h прячется слово);
@@ -105,6 +107,7 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 .fx-wh i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(40,30,90,.16);font-style:normal;font-size:1.15em;line-height:1}
 .fx-st.f .fx-tk .fx-bc{border-radius:5px 17px 17px 17px}.fx-st.f .fx-tk.r2 .fx-bc{border-radius:17px 5px 17px 17px}
 .fx-qb{display:block;padding:9px 16px;border-radius:5px 17px 17px 17px;background:linear-gradient(160deg,#F6F3FF,#E9E3FF);border:1.5px solid #7357F6;color:#2B2840;box-shadow:0 4px 14px rgba(115,87,246,.18)}.fx-tk.r2 .fx-qb{border-radius:17px 5px 17px 17px}
+.fx-st.qa{gap:9px}.fx-st.qa .say{font-size:.82em;font-weight:600;line-height:1.3;color:#5B41DB;opacity:0;transition:opacity .35s .25s}.fx-st.qa.got .say{opacity:1}
 .fx-st.q.r.tk .qt{align-self:stretch;display:flex;flex-direction:column}
 .fx-nx{flex:none;padding:5px 10px;border-radius:999px;border:1.5px solid #7357F6;background:#fff;color:#5B41DB;font:inherit;font-size:.84em;font-weight:700;line-height:1.3;cursor:pointer;transition:background .2s,color .2s,box-shadow .25s}
 .fx-nx:hover,.fx-nx:focus-visible{background:#7357F6;color:#fff;box-shadow:0 5px 14px rgba(115,87,246,.3);outline:none}
@@ -349,8 +352,8 @@ JS = r'''(function () {
   function backB() { var b = el("button", "fx-bk no", "‹"); b.type = "button"; b.title = "Назад"; b.setAttribute("aria-label", b.title); return b }      // шаг назад (25.12)
   function backP(sh, n) { var b = sh.querySelector(".fx-bk"); if (b && b.classList.contains("no") !== !n) { b.classList.toggle("no", !n); b.tabIndex = n ? 0 : -1 } }
   /* ---------- круги «фразы → вопрос» (24.12, решение преподавателя): фразы с пропущенным словом по одной, потом вопрос, потом следующие фразы ---------- */
-  var LB = UK ? { w: "⏎ Enter", f: "Далі →", q: "💬 Питання", s: "🗣️ Усе разом", z: "↺ Спочатку", l: "Фрази, які допоможуть", t: "Впиши слово і натисни Enter. Не пам’ятаєш — просто Enter" }
-              : { w: "⏎ Enter", f: "Дальше →", q: "💬 Вопрос", s: "🗣️ Всё вместе", z: "↺ Сначала", l: "Фразы, которые помогут", t: "Впиши слово и нажми Enter. Не помнишь — просто Enter" };
+  var LB = UK ? { w: "⏎ Enter", f: "Далі →", q: "💬 Питання", s: "🗣️ Усе разом", z: "↺ Спочатку", a: "Відповідай уголос", l: "Фрази, які допоможуть", t: "Впиши слово і натисни Enter. Не пам’ятаєш — просто Enter" }
+              : { w: "⏎ Enter", f: "Дальше →", q: "💬 Вопрос", s: "🗣️ Всё вместе", z: "↺ Сначала", a: "Ответь вслух", l: "Фразы, которые помогут", t: "Впиши слово и нажми Enter. Не помнишь — просто Enter" };
   function lw(x) { return (x || "").toLowerCase().match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [] }
   function autoGap(x, used) {                                                   // старая фраза без {…}: прячем последнее заметное слово, которого нет в начале пункта и в варианте
     if (/\{/.test(x) || /…\s*$/.test(x)) return x; var W = x.match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [], h = null;
@@ -365,7 +368,7 @@ JS = r'''(function () {
       H = H.filter(function (x) { return !isQ(x) }).map(function (x) { return autoGap(x, used) }); L = [];
       for (var r = 0; r < n; r++) { L = L.concat(cut(H, n, r), cut(B, n, r)); if (Q[r]) L.push(Q[r]) } }
     var j = 0, from = 0, R = [], N = []; L.slice(0, 14).forEach(function (x) { var h = whoCut(x); if (h) { x = h.t; if (N.indexOf(h.n) < 0) N.push(h.n); h.r = N.indexOf(h.n) % 2 }
-      if (isQ(x)) { R.push({ k: "q", t: x, a: from, b: j, h: h }); from = j } else if (j < 8) R.push({ k: "f", c: brParse(x), j: j++, h: h }) });
+      if (isQ(x)) { R.push({ k: "q", t: x, a: from, b: j, h: h }); from = j } else if (j < 8) R.push({ k: "f", qa: /\?\s*$/.test(x), c: brParse(x), j: j++, h: h }) });      // qa — вопрос ученику, в нём самом пропущено слово (28.12)
     if (!N.length) R.forEach(function (x, i) { x.h = { e: i % 2 ? "👨" : "👩", n: "", r: i % 2 } });      // уроки до 25.12: имён в разметке нет — фразы по очереди говорят двое, вопрос — следующий из них
     if (j) R.push({ k: "s" }); return R }
   function tOf(p, sh) { var v = FS["t" + keyOf(p)]; return v != null && (v >> 4 & 15) === sh.__oi ? { n: Math.min(v & 15, sh.__r.length - 1), l: v >> 8 & 1 } : { n: 0, l: 0 } }
@@ -373,12 +376,12 @@ JS = r'''(function () {
   function isOpen(p, sh, x) { return !x.c.w || !!((FS["g" + keyOf(p)] || 0) & (1 << (sh.__oi * 8 + x.j))) }
   function sheetR(p, oi) {
     var R = p.__fx.r[oi], sh = el("span", "fx-sh"), ss = el("span", "fx-ss"); sh.appendChild(ss); sh.__oi = oi; sh.__r = R;
-    R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "") + (x.h ? " tk" : "")); ss.appendChild(s);
-      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)) }
+    R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "") + (x.qa ? " qa" : "") + (x.h ? " tk" : "")); ss.appendChild(s);
+      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)); if (x.qa) s.appendChild(el("span", "say", "🎤 " + LB.a)) }
       else if (x.k === "q") { var t = el("span", "qt", x.h ? null : x.t), qb = x.h ? el("span", "fx-qb", x.t) : t; if (x.h) t.appendChild(talk(x, qb)); qb.appendChild(el("span", "mic", "🎤")); s.appendChild(t); if (x.b > x.a) s.appendChild(el("span", "fp")) }
       else { var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) } });
     var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), lp = el("button", "fx-lp", "💡"), nx = el("button", "fx-nx"), bk = backB(); nx.type = lp.type = "button"; lp.title = LB.l; lp.setAttribute("aria-label", LB.l);
-    R.forEach(function (x) { dt.appendChild(el("i", x.k === "q" ? "q" : "")) }); f.appendChild(bk); f.appendChild(dt); f.appendChild(lp); f.appendChild(nx); if (R.length > 1) sh.appendChild(f);
+    R.forEach(function (x) { dt.appendChild(el("i", x.k === "q" || x.qa ? "q" : "")) }); f.appendChild(bk); f.appendChild(dt); f.appendChild(lp); f.appendChild(nx); if (R.length > 1) sh.appendChild(f);
     function put(o, still) { Object.keys(o).forEach(function (k) { if (o[k] === null) delete FS[k]; else FS[k] = o[k] }); save(); send(o); paintR(p, sh); if (!still) toField(360) }
     function field() { var s = sh.querySelectorAll(".fx-st")[tOf(p, sh).n]; return s && s.querySelector(".fx-wi") }
     function toField(ms) { focIn(p, sh, field, ms) }
@@ -387,7 +390,7 @@ JS = r'''(function () {
     function openW(x, n) { var o = {}, k = keyOf(p), w = field(), a = wTry(x.c.w, w && w.textContent), good = !!a && wnz(a) === wnz(x.c.w), vk = vKey(p, sh, x); sh.__at = Date.now();
       if (a) o[vk] = a.slice(0, 40); else if (FS[vk] != null) o[vk] = null; if (w) w.blur();      // курсор ушёл — круг может пересчитать размер
       tell(p, sh, x.j, a, good);
-      o["g" + k] = (FS["g" + k] || 0) | (1 << (oi * 8 + x.j)); put(o); clearTimeout(sh.__tm);      // ответ есть → слово дочитали → следующий шаг приходит сам
+      o["g" + k] = (FS["g" + k] || 0) | (1 << (oi * 8 + x.j)); put(o); clearTimeout(sh.__tm); if (x.qa) return;      // 28.12: в вопросе слово встало — ученик отвечает вслух, дальше листает сам; фраза (старая разметка) → следующий шаг приходит сам
       sh.__tm = setTimeout(function () { if (sh.isConnected && tOf(p, sh).n === n && n + 1 < R.length) put(go(n + 1)) }, (a && !good ? 2600 : 1500) + 55 * x.c.w.length) }
     sh.addEventListener("click", function (ev) { ev.stopPropagation(); if (!keyOf(p)) return; var T = tOf(p, sh), x = R[T.n], t = ev.target;
       if (t.closest(".fx-lp")) return put(go(T.n, !T.l), 1);
@@ -411,11 +414,11 @@ JS = r'''(function () {
     if (x.k === "f" && !isOpen(p, sh, x)) { typed(st[T.n].querySelector(".fx-wi"), FS[vKey(p, sh, x)] || "") }
     var s = sh.querySelector(".fx-st.s .fs"); if (s) { var o = emoCut((p.querySelectorAll(".ia-pick .ia-opt")[sh.__oi] || {}).textContent), say = (p.__fx.stem ? p.__fx.stem + " " : "") + (/[!?]$/.test(o[1]) ? o[1] : o[1].replace(/\.+$/, "") + ".");
       if (s.__t !== say) s.firstChild.textContent = s.__t = say }
-    Array.prototype.forEach.call(st, function (y, j) { var on = j === T.n; if (y.classList.contains("now") !== on) y.classList.toggle("now", on); if (R[j].k === "q") { y.classList.toggle("lamp", on && !!T.l); var fq = y.querySelector(".fp"), qy = fq ? Math.round(fq.offsetHeight / 2 + 4) + "px" : "0"; if (y.__qy !== qy) { y.__qy = qy; y.style.setProperty("--qy", qy) } }      // пока 💡 закрыта, вопрос стоит посередине: место под фразы занято заранее
+    Array.prototype.forEach.call(st, function (y, j) { var on = j === T.n; if (y.classList.contains("now") !== on) y.classList.toggle("now", on); if (R[j].qa) y.classList.toggle("got", isOpen(p, sh, R[j])); if (R[j].k === "q") { y.classList.toggle("lamp", on && !!T.l); var fq = y.querySelector(".fp"), qy = fq ? Math.round(fq.offsetHeight / 2 + 4) + "px" : "0"; if (y.__qy !== qy) { y.__qy = qy; y.style.setProperty("--qy", qy) } }      // пока 💡 закрыта, вопрос стоит посередине: место под фразы занято заранее
       y.setAttribute("aria-hidden", on ? "false" : "true"); var c = y.querySelector(".fx-bc"); if (c && c.tagName === "BUTTON") c.tabIndex = on && c.className.indexOf("pl") < 0 ? 0 : -1 });
     Array.prototype.forEach.call(sh.querySelectorAll(".fx-dt i"), function (y, j) { y.classList.toggle("now", j === T.n) });
     var lp = sh.querySelector(".fx-lp"); if (lp) { var hid = !(x.k === "q" && x.b > x.a); if (lp.hidden !== hid) lp.hidden = hid; lp.classList.toggle("on", !!T.l) }
-    var nx = sh.querySelector(".fx-nx"), lb = x.k === "f" && !isOpen(p, sh, x) ? LB.w : nxt ? LB[nxt.k] : LB.z; if (nx && nx.textContent !== lb) nx.textContent = lb; backP(sh, T.n) }
+    var nx = sh.querySelector(".fx-nx"), lb = x.k === "f" && !isOpen(p, sh, x) ? LB.w : nxt ? LB[nxt.qa ? "q" : nxt.k] : LB.z; if (nx && nx.textContent !== lb) nx.textContent = lb; backP(sh, T.n) }
   function pickPaint(p, pk) { var oi = onIdx(pk), say = p.classList.contains("fx-say"), cur = p.querySelector(".fx-sh"), has = function (i) { var D = p.__fx; return D.r ? D.r[i].length : (D.h[i] || []).length || (D.b[i] || []).length };
     if (say) Array.prototype.forEach.call(pk.querySelectorAll(".fx-sc"), function (w, j) { if (w.classList.contains("on") !== (j === oi)) w.classList.toggle("on", j === oi); var dim = oi >= 0 && j !== oi; if (w.classList.contains("fx-dim") !== dim) w.classList.toggle("fx-dim", dim);
       w.querySelector(".ia-opt").setAttribute("aria-pressed", j === oi ? "true" : "false") });
@@ -564,8 +567,8 @@ def leaks(b):
 
 
 def steps_check(t, starter=False, num=""):
-    """круги 1.9 (data-steps): [(пункт, «✗»|«⚠», замечание)] — берёт и ex_lint.py. Правила — REGELN.md, раздел 8."""
-    out = []; W = lambda s: re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", s.lower())
+    """1.9 (data-steps): три карточки, в каждом варианте три вопроса с одним пропущенным словом: [(пункт, «✗»|«⚠», замечание)] — берёт и ex_lint.py. Правила — REGELN.md, раздел 8 (28.12.2026)."""
+    out = []; W = lambda s: re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", s.lower()); cards = 0
     for at, x in re.findall(r"<p\b([^>]*\bfx-say\b[^>]*)>(.*?)</p>", t, re.S):
         if re.search(r'class="[^"]*\bhl\b', at): continue
         n = re.search(r'class="n">\s*(\d+)', x); n = n.group(1) if n else "?"; A = lambda s: out.append((n, "✗", s)); B = lambda s: out.append((n, "⚠", s))
@@ -573,39 +576,27 @@ def steps_check(t, starter=False, num=""):
         stem = body.replace(o.group(0), " ") if o else body
         m = re.search(r'data-steps="([^"]*)"', at)
         if not m and num != "1.9" and "data-q=" not in at and not re.search(r"Слово про м", t): continue      # 3.13 «Три слова» — другое упражнение
-        if not m: A("карточка без data-steps: нужны 2–3 фразы с пропуском → вопрос → фразы → вопрос (REGELN, раздел 8)"); continue
+        cards += 1
+        if not m: A("карточка без data-steps: в каждом варианте нужны три вопроса с пропущенным словом (REGELN, раздел 8)"); continue
         V = html.unescape(m.group(1)).split("|")
         if len(V) != len(O): A(f"вариантов в data-steps {len(V)}, а кнопок {len(O)}")
         for i, v in enumerate(V):
             S = [z.strip() for z in v.split(";") if z.strip()]; w = f"вариант {i + 1}: "
             H = [re.match(r"^([^\w\s{]\S*)\s+([^\W\d_][\w-]*):\s+(.+)$", z) for z in S]; N = [h.group(2) if h else "" for h in H]; S = [h.group(3) if h else z for h, z in zip(H, S)]      # говорящий: «👩 Lea: …» (25.12)
-            if not all(N): A(w + "не у каждой фразы и вопроса есть говорящий: «👩 Lea: 🧖 Danach brauche ich ein {Handtuch}.» (REGELN, раздел 8)")
-            else:
-                if len(set(N)) != 2: A(w + f"говорящих {len(set(N))}, нужно двое")
-                c = []
-                for z, nm in zip(S, N):
-                    if z.endswith("?") and "{" not in z:
-                        if len(set(c)) < 2: A(w + f"перед вопросом «{z}» говорит только один собеседник")
-                        c = []
-                    else: c.append(nm)
-            seen = W(stem + " " + (O[i] if i < len(O) else "")); f = q = 0
+            if not all(N): A(w + "не у каждого вопроса есть говорящий: «👩 Lea: 📺 Wie {oft} schaust du Krimis?» (REGELN, раздел 8)")
+            elif len(set(N)) != 2: A(w + f"говорящих {len(set(N))}, нужно двое, по очереди")
+            if len(S) != 3: A(w + f"вопросов {len(S)}, нужно 3")
+            seen = W(stem + " " + (O[i] if i < len(O) else ""))
             for z in S:
-                g = re.findall(r"\{([^}]+)\}", z)
-                if z.endswith("?") and not g:
-                    if not 2 <= f <= 3: A(w + f"перед вопросом «{z}» фраз {f}, нужно 2–3")
-                    if len(z) > 45: B(w + f"вопрос длинный ({len(z)}): «{z}»")
-                    f = 0; q += 1; seen += W(z); continue
-                f += 1
-                if len(g) == 1 and (len(g[0].strip()) < 2 or " " in g[0].strip()): B(w + f"слово «{g[0]}» ученик вписывает по первой букве: нужно одно слово от двух букв")
-                if len(g) != 1: A(w + f"в фразе «{z}» пропусков {len(g)}, нужен один {{…}}"); seen += W(z); continue
-                k = W(g[0]); full = z.replace("{", "").replace("}", "")
-                rest = W(re.sub(r"\{[^}]+\}", " ", z))
+                g = re.findall(r"\{([^}]+)\}", z); full = z.replace("{", "").replace("}", "")
+                if not z.endswith("?"): A(w + f"«{full}» — не вопрос: внутри карточки только вопросы ученику"); seen += W(full); continue
+                if len(g) != 1: A(w + f"в вопросе «{full}» пропусков {len(g)}, нужен один {{…}}"); seen += W(full); continue
+                if len(g[0].strip()) < 2 or " " in g[0].strip(): B(w + f"слово «{g[0]}» ученик вписывает по первой букве: нужно одно слово от двух букв")
+                k = W(g[0]); rest = W(re.sub(r"\{[^}]+\}", " ", z))
                 if k and all(any(y == a or (len(a) > 4 and y.startswith(a[:max(4, len(a) - 2)])) for y in seen + rest) for a in k): A(w + f"слово «{g[0]}» уже видно раньше в этой карточке")
-                if len(W(full)) > (6 if starter else 9): B(w + f"фраза длинная ({len(W(full))} слов): «{full}»")
-                if len(W(full)) < 3 or not re.search(r"[.!?]$", full): B(w + f"«{full}» — не целая фраза: с ней не ответить на вопрос")
+                if len(W(full)) > (7 if starter else 10): B(w + f"вопрос длинный ({len(W(full))} слов): «{full}»")
                 seen += W(full)
-            if f: A(w + "после последних фраз нет вопроса")
-            if q != 2: B(w + f"вопросов {q}, по правилам 2")
+    if cards and cards != 3: out.append(("–", "✗", f"карточек {cards}, нужно 3"))
     return out
 
 
@@ -630,7 +621,7 @@ def report(path):
         if 'class="fx-find' in b: k.append(f"находка в тексте ({b.count('class=\"fx-find')})")
         nq = len(re.findall(r'<p\b[^>]*\sdata-q="', b))
         if nq: k.append(f"вопросы ({nq})")
-        if 'data-steps="' in b: k.append(f"фразы → вопрос ({b.count('data-steps=')})")
+        if 'data-steps="' in b: k.append(f"вопросы с пропуском ({b.count('data-steps=')})")
         k += [f"{s} п. {n}: {z}" for n, s, z in steps_check(b, num=m.group(1))]
         k += leaks(b)
         if 'fx-card' in b: k.append(f"3D-карточки ({b.count('fx-card')})")

@@ -1,4 +1,4 @@
-"""🙋 Карточки 1.9 (fx_layer.py, p.fx-say[data-steps]): двое говорят, один из них спрашивает; слово вписывают (первая буква есть), Enter — верное слово; «‹» — шаг назад.
+"""🙋 Карточки 1.9 (fx_layer.py, p.fx-say[data-steps]): 3 карточки, внутри сразу три вопроса с пропущенным словом (28.12); слово вписывают (первая буква есть), Enter — верное слово, «Ответь вслух», дальше — кнопкой; «‹» — шаг назад.
 python3 tools/test/say_test.py chromium|webkit W H [mob] [flow] /tmp/папка [адрес части 1]"""
 import sys,threading,http.server,functools,os
 from playwright.sync_api import sync_playwright
@@ -29,14 +29,14 @@ with sync_playwright() as p:
             if at()>=N-1: return False
             nx.click(); g.wait_for_timeout(700)
     N=s0.locator('.fx-st').count(); bk=s0.locator('.fx-bk'); nx=s0.locator('.fx-nx'); shot(); h()
-    ck(not bk.is_visible(),'на первом шаге «назад» нет'); ck(s0.locator('.fx-st.now .fx-tk').count()==1,'фразу говорит собеседник',now()); ck(okb.count()==0 and wi.count()==1,'слово закрыто, есть поле'); w0=word()
+    ck(not bk.is_visible(),'на первом шаге «назад» нет'); ck(s0.locator('.fx-st.now .fx-tk').count()==1,'вопрос задаёт собеседник',now()); ck(g.locator('p.fx-say').count()==3,'карточек три',g.locator('p.fx-say').count()); ck(s0.locator('.fx-st.qa').count()==3 and N==4,'внутри три вопроса и «всё вместе»',N); ck(all(x.strip().endswith('?') for x in s0.evaluate("p=>[...p.querySelectorAll('.fx-st.qa .fx-bc')].map(e=>e.textContent)")),'каждый шаг — вопрос'); ck(okb.count()==0 and wi.count()==1,'слово закрыто, есть поле'); w0=word()
     ck(s0.locator('.fx-st.now .fl').text_content()==w0[0],'первая буква видна'); ck(nx.inner_text()=='⏎ Enter','кнопка «⏎ Enter»',nx.inner_text())
     ck(('fx-wi' in foc())==(not mob),'курсор в слове — только на компьютере',foc())
     if mob: wi.click()
     # 1) верно: дописал без первой буквы
     g.keyboard.type(w0[1:],delay=25); g.wait_for_timeout(400); shot(); h(); ck(okb.count()==0,'до Enter ничего не решено'); ck(any(t=='gm:send' and any(str(z).startswith('v') and v==w0[1:] for z,v in (d.get('fx') or {}).items()) for t,d in g.evaluate('__ev')),'собеседник видит, что пишут')
     g.keyboard.press('Enter'); g.wait_for_timeout(500); ck(okb.count()==1 and s0.locator('.fx-st.now .sh').count()==0 and s0.locator('.fx-st.now .mk').inner_text()=='✓','верно — зелёное'); ck(w0 in now(),'слово целиком',now()); ck(any(t=='sd:good' for t,_ in g.evaluate('__ev')),'верный ответ засчитан'); shot(); h()
-    g.wait_for_timeout(2600); ck(at()==1,'следующий шаг пришёл сам',at())
+    g.wait_for_timeout(3200); ck(at()==0,'вопрос ждёт ответа, сам не ушёл',at()); ck(s0.locator('.fx-st.now .say').evaluate('e=>+getComputedStyle(e).opacity')>.9,'«Ответь вслух» видно'); nx.click(); g.wait_for_timeout(900); ck(at()==1,'дальше — кнопкой',at())
     bk.click(); g.wait_for_timeout(700); ck(at()==0 and okb.count()==1,'«‹» — назад, слово открыто'); g.wait_for_timeout(2500); ck(at()==0,'сам вперёд не убежал'); nx.click(); g.wait_for_timeout(900)
     # 2) пусто + Enter
     nq(); w1=word(); wi.click(); g.keyboard.press('Enter'); g.wait_for_timeout(500); ck(okb.count()==1 and s0.locator('.fx-st.now .ok.sh').count()==1 and w1 in now(),'пусто + Enter — слово встало само',now()); shot(); h(); nx.click(); g.wait_for_timeout(800)
