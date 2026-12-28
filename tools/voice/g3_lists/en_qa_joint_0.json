@@ -1,0 +1,98 @@
+[
+[
+"en_qa00f",
+"Who bought the car yesterday? Anna bought the car yesterday.",
+"f",
+"A2"
+],
+[
+"en_qa00m",
+"Who bought the car yesterday? Anna bought the car yesterday.",
+"m",
+"A2"
+],
+[
+"en_qa01f",
+"When did Anna buy the car? Anna bought the car yesterday.",
+"f",
+"A2"
+],
+[
+"en_qa01m",
+"When did Anna buy the car? Anna bought the car yesterday.",
+"m",
+"A2"
+],
+[
+"en_qa02f",
+"What did Anna buy yesterday? Anna bought a car yesterday.",
+"f",
+"A2"
+],
+[
+"en_qa02m",
+"What did Anna buy yesterday? Anna bought a car yesterday.",
+"m",
+"A2"
+],
+[
+"en_qa03f",
+"Did Anna rent the car? No, she bought it.",
+"f",
+"A2"
+],
+[
+"en_qa03m",
+"Did Anna rent the car? No, she bought it.",
+"m",
+"A2"
+],
+[
+"en_qa04f",
+"Do you take the bus to work? No, I ride my bike.",
+"f",
+"A2"
+],
+[
+"en_qa04m",
+"Do you take the bus to work? No, I ride my bike.",
+"m",
+"A2"
+],
+[
+"en_qa05f",
+"Do you live in Boston? No, I live in Chicago.",
+"f",
+"A2"
+],
+[
+"en_qa05m",
+"Do you live in Boston? No, I live in Chicago.",
+"m",
+"A2"
+],
+[
+"en_qa06f",
+"What time does the class start? The class starts at nine.",
+"f",
+"A2"
+],
+[
+"en_qa06m",
+"What time does the class start? The class starts at nine.",
+"m",
+"A2"
+],
+[
+"en_qa07f",
+"Who is cooking tonight? My brother is cooking tonight.",
+"f",
+"A2"
+],
+[
+"en_qa07m",
+"Who is cooking tonight? My brother is cooking tonight.",
+"m",
+"A2"
+]
+]

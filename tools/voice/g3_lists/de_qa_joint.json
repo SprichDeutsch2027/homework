@@ -1,0 +1,194 @@
+[
+[
+"de_qa00f",
+"Wer hat gestern das Auto gekauft? Anna hat gestern das Auto gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa00m",
+"Wer hat gestern das Auto gekauft? Anna hat gestern das Auto gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa01f",
+"Wann hat Anna das Auto gekauft? Anna hat das Auto gestern gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa01m",
+"Wann hat Anna das Auto gekauft? Anna hat das Auto gestern gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa02f",
+"Was hat Anna gestern gekauft? Anna hat gestern ein Auto gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa02m",
+"Was hat Anna gestern gekauft? Anna hat gestern ein Auto gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa03f",
+"Hat Anna das Auto gemietet? Nein, sie hat es gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa03m",
+"Hat Anna das Auto gemietet? Nein, sie hat es gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa04f",
+"Fährst du mit dem Bus zur Arbeit? Nein, ich fahre mit dem Fahrrad.",
+"f",
+"A2"
+],
+[
+"de_qa04m",
+"Fährst du mit dem Bus zur Arbeit? Nein, ich fahre mit dem Fahrrad.",
+"m",
+"A2"
+],
+[
+"de_qa05f",
+"Wohnst du in Berlin? Nein, ich wohne in Hamburg.",
+"f",
+"A2"
+],
+[
+"de_qa05m",
+"Wohnst du in Berlin? Nein, ich wohne in Hamburg.",
+"m",
+"A2"
+],
+[
+"de_qa06f",
+"Um wie viel Uhr beginnt der Kurs? Der Kurs beginnt um neun Uhr.",
+"f",
+"A2"
+],
+[
+"de_qa06m",
+"Um wie viel Uhr beginnt der Kurs? Der Kurs beginnt um neun Uhr.",
+"m",
+"A2"
+],
+[
+"de_qa07f",
+"Wer kocht heute? Heute kocht mein Bruder.",
+"f",
+"A2"
+],
+[
+"de_qa07m",
+"Wer kocht heute? Heute kocht mein Bruder.",
+"m",
+"A2"
+],
+[
+"de_qa08f",
+"Trinkst du lieber Tee? Nein, ich trinke lieber Kaffee.",
+"f",
+"A2"
+],
+[
+"de_qa08m",
+"Trinkst du lieber Tee? Nein, ich trinke lieber Kaffee.",
+"m",
+"A2"
+],
+[
+"de_qa09f",
+"Wo liegt der Schlüssel? Der Schlüssel liegt auf dem Tisch.",
+"f",
+"A2"
+],
+[
+"de_qa09m",
+"Wo liegt der Schlüssel? Der Schlüssel liegt auf dem Tisch.",
+"m",
+"A2"
+],
+[
+"de_qa10f",
+"Kommt Peter am Montag? Nein, er kommt am Mittwoch.",
+"f",
+"A2"
+],
+[
+"de_qa10m",
+"Kommt Peter am Montag? Nein, er kommt am Mittwoch.",
+"m",
+"A2"
+],
+[
+"de_qa11f",
+"Wie lange dauert die Fahrt? Die Fahrt dauert zwei Stunden.",
+"f",
+"A2"
+],
+[
+"de_qa11m",
+"Wie lange dauert die Fahrt? Die Fahrt dauert zwei Stunden.",
+"m",
+"A2"
+],
+[
+"de_qa12f",
+"Ist das Zimmer groß? Nein, das Zimmer ist ziemlich klein.",
+"f",
+"A2"
+],
+[
+"de_qa12m",
+"Ist das Zimmer groß? Nein, das Zimmer ist ziemlich klein.",
+"m",
+"A2"
+],
+[
+"de_qa13f",
+"Mit wem gehst du ins Kino? Ich gehe mit meiner Schwester ins Kino.",
+"f",
+"A2"
+],
+[
+"de_qa13m",
+"Mit wem gehst du ins Kino? Ich gehe mit meiner Schwester ins Kino.",
+"m",
+"A2"
+],
+[
+"de_qa14f",
+"Warum bist du so müde? Ich habe heute schlecht geschlafen.",
+"f",
+"A2"
+],
+[
+"de_qa14m",
+"Warum bist du so müde? Ich habe heute schlecht geschlafen.",
+"m",
+"A2"
+],
+[
+"de_qa15f",
+"Hast du den Brief geschrieben? Nein, ich habe ihn nur gelesen.",
+"f",
+"A2"
+],
+[
+"de_qa15m",
+"Hast du den Brief geschrieben? Nein, ich habe ihn nur gelesen.",
+"m",
+"A2"
+]
+]

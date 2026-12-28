@@ -1,0 +1,98 @@
+[
+[
+"en_qa08f",
+"Do you prefer tea? No, I prefer coffee.",
+"f",
+"A2"
+],
+[
+"en_qa08m",
+"Do you prefer tea? No, I prefer coffee.",
+"m",
+"A2"
+],
+[
+"en_qa09f",
+"Where are the keys? The keys are on the table.",
+"f",
+"A2"
+],
+[
+"en_qa09m",
+"Where are the keys? The keys are on the table.",
+"m",
+"A2"
+],
+[
+"en_qa10f",
+"Is Peter coming on Monday? No, he's coming on Wednesday.",
+"f",
+"A2"
+],
+[
+"en_qa10m",
+"Is Peter coming on Monday? No, he's coming on Wednesday.",
+"m",
+"A2"
+],
+[
+"en_qa11f",
+"How long is the trip? The trip takes two hours.",
+"f",
+"A2"
+],
+[
+"en_qa11m",
+"How long is the trip? The trip takes two hours.",
+"m",
+"A2"
+],
+[
+"en_qa12f",
+"Is the room big? No, the room is pretty small.",
+"f",
+"A2"
+],
+[
+"en_qa12m",
+"Is the room big? No, the room is pretty small.",
+"m",
+"A2"
+],
+[
+"en_qa13f",
+"Who are you going to the movies with? I'm going with my sister.",
+"f",
+"A2"
+],
+[
+"en_qa13m",
+"Who are you going to the movies with? I'm going with my sister.",
+"m",
+"A2"
+],
+[
+"en_qa14f",
+"Why are you so tired? I slept badly last night.",
+"f",
+"A2"
+],
+[
+"en_qa14m",
+"Why are you so tired? I slept badly last night.",
+"m",
+"A2"
+],
+[
+"en_qa15f",
+"Did you write the letter? No, I just signed it.",
+"f",
+"A2"
+],
+[
+"en_qa15m",
+"Did you write the letter? No, I just signed it.",
+"m",
+"A2"
+]
+]

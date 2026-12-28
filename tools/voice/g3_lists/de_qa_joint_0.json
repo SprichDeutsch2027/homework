@@ -1,0 +1,98 @@
+[
+[
+"de_qa00f",
+"Wer hat gestern das Auto gekauft? Anna hat gestern das Auto gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa00m",
+"Wer hat gestern das Auto gekauft? Anna hat gestern das Auto gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa01f",
+"Wann hat Anna das Auto gekauft? Anna hat das Auto gestern gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa01m",
+"Wann hat Anna das Auto gekauft? Anna hat das Auto gestern gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa02f",
+"Was hat Anna gestern gekauft? Anna hat gestern ein Auto gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa02m",
+"Was hat Anna gestern gekauft? Anna hat gestern ein Auto gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa03f",
+"Hat Anna das Auto gemietet? Nein, sie hat es gekauft.",
+"f",
+"A2"
+],
+[
+"de_qa03m",
+"Hat Anna das Auto gemietet? Nein, sie hat es gekauft.",
+"m",
+"A2"
+],
+[
+"de_qa04f",
+"Fährst du mit dem Bus zur Arbeit? Nein, ich fahre mit dem Fahrrad.",
+"f",
+"A2"
+],
+[
+"de_qa04m",
+"Fährst du mit dem Bus zur Arbeit? Nein, ich fahre mit dem Fahrrad.",
+"m",
+"A2"
+],
+[
+"de_qa05f",
+"Wohnst du in Berlin? Nein, ich wohne in Hamburg.",
+"f",
+"A2"
+],
+[
+"de_qa05m",
+"Wohnst du in Berlin? Nein, ich wohne in Hamburg.",
+"m",
+"A2"
+],
+[
+"de_qa06f",
+"Um wie viel Uhr beginnt der Kurs? Der Kurs beginnt um neun Uhr.",
+"f",
+"A2"
+],
+[
+"de_qa06m",
+"Um wie viel Uhr beginnt der Kurs? Der Kurs beginnt um neun Uhr.",
+"m",
+"A2"
+],
+[
+"de_qa07f",
+"Wer kocht heute? Heute kocht mein Bruder.",
+"f",
+"A2"
+],
+[
+"de_qa07m",
+"Wer kocht heute? Heute kocht mein Bruder.",
+"m",
+"A2"
+]
+]

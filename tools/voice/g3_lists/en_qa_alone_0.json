@@ -1,0 +1,98 @@
+[
+[
+"en_qa00f",
+"Anna bought the car yesterday.",
+"f",
+"A2"
+],
+[
+"en_qa00m",
+"Anna bought the car yesterday.",
+"m",
+"A2"
+],
+[
+"en_qa01f",
+"Anna bought the car yesterday.",
+"f",
+"A2"
+],
+[
+"en_qa01m",
+"Anna bought the car yesterday.",
+"m",
+"A2"
+],
+[
+"en_qa02f",
+"Anna bought a car yesterday.",
+"f",
+"A2"
+],
+[
+"en_qa02m",
+"Anna bought a car yesterday.",
+"m",
+"A2"
+],
+[
+"en_qa03f",
+"No, she bought it.",
+"f",
+"A2"
+],
+[
+"en_qa03m",
+"No, she bought it.",
+"m",
+"A2"
+],
+[
+"en_qa04f",
+"No, I ride my bike.",
+"f",
+"A2"
+],
+[
+"en_qa04m",
+"No, I ride my bike.",
+"m",
+"A2"
+],
+[
+"en_qa05f",
+"No, I live in Chicago.",
+"f",
+"A2"
+],
+[
+"en_qa05m",
+"No, I live in Chicago.",
+"m",
+"A2"
+],
+[
+"en_qa06f",
+"The class starts at nine.",
+"f",
+"A2"
+],
+[
+"en_qa06m",
+"The class starts at nine.",
+"m",
+"A2"
+],
+[
+"en_qa07f",
+"My brother is cooking tonight.",
+"f",
+"A2"
+],
+[
+"en_qa07m",
+"My brother is cooking tonight.",
+"m",
+"A2"
+]
+]

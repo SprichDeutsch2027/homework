@@ -1,0 +1,386 @@
+{
+ "de_qa00f": {
+  "q": "Wer hat gestern das Auto gekauft?",
+  "a": "Anna hat gestern das Auto gekauft.",
+  "foc": "Anna",
+  "tl": "de"
+ },
+ "de_qa00m": {
+  "q": "Wer hat gestern das Auto gekauft?",
+  "a": "Anna hat gestern das Auto gekauft.",
+  "foc": "Anna",
+  "tl": "de"
+ },
+ "de_qa01f": {
+  "q": "Wann hat Anna das Auto gekauft?",
+  "a": "Anna hat das Auto gestern gekauft.",
+  "foc": "gestern",
+  "tl": "de"
+ },
+ "de_qa01m": {
+  "q": "Wann hat Anna das Auto gekauft?",
+  "a": "Anna hat das Auto gestern gekauft.",
+  "foc": "gestern",
+  "tl": "de"
+ },
+ "de_qa02f": {
+  "q": "Was hat Anna gestern gekauft?",
+  "a": "Anna hat gestern ein Auto gekauft.",
+  "foc": "Auto",
+  "tl": "de"
+ },
+ "de_qa02m": {
+  "q": "Was hat Anna gestern gekauft?",
+  "a": "Anna hat gestern ein Auto gekauft.",
+  "foc": "Auto",
+  "tl": "de"
+ },
+ "de_qa03f": {
+  "q": "Hat Anna das Auto gemietet?",
+  "a": "Nein, sie hat es gekauft.",
+  "foc": "gekauft",
+  "tl": "de"
+ },
+ "de_qa03m": {
+  "q": "Hat Anna das Auto gemietet?",
+  "a": "Nein, sie hat es gekauft.",
+  "foc": "gekauft",
+  "tl": "de"
+ },
+ "de_qa04f": {
+  "q": "Fährst du mit dem Bus zur Arbeit?",
+  "a": "Nein, ich fahre mit dem Fahrrad.",
+  "foc": "Fahrrad",
+  "tl": "de"
+ },
+ "de_qa04m": {
+  "q": "Fährst du mit dem Bus zur Arbeit?",
+  "a": "Nein, ich fahre mit dem Fahrrad.",
+  "foc": "Fahrrad",
+  "tl": "de"
+ },
+ "de_qa05f": {
+  "q": "Wohnst du in Berlin?",
+  "a": "Nein, ich wohne in Hamburg.",
+  "foc": "Hamburg",
+  "tl": "de"
+ },
+ "de_qa05m": {
+  "q": "Wohnst du in Berlin?",
+  "a": "Nein, ich wohne in Hamburg.",
+  "foc": "Hamburg",
+  "tl": "de"
+ },
+ "de_qa06f": {
+  "q": "Um wie viel Uhr beginnt der Kurs?",
+  "a": "Der Kurs beginnt um neun Uhr.",
+  "foc": "neun",
+  "tl": "de"
+ },
+ "de_qa06m": {
+  "q": "Um wie viel Uhr beginnt der Kurs?",
+  "a": "Der Kurs beginnt um neun Uhr.",
+  "foc": "neun",
+  "tl": "de"
+ },
+ "de_qa07f": {
+  "q": "Wer kocht heute?",
+  "a": "Heute kocht mein Bruder.",
+  "foc": "Bruder",
+  "tl": "de"
+ },
+ "de_qa07m": {
+  "q": "Wer kocht heute?",
+  "a": "Heute kocht mein Bruder.",
+  "foc": "Bruder",
+  "tl": "de"
+ },
+ "de_qa08f": {
+  "q": "Trinkst du lieber Tee?",
+  "a": "Nein, ich trinke lieber Kaffee.",
+  "foc": "Kaffee",
+  "tl": "de"
+ },
+ "de_qa08m": {
+  "q": "Trinkst du lieber Tee?",
+  "a": "Nein, ich trinke lieber Kaffee.",
+  "foc": "Kaffee",
+  "tl": "de"
+ },
+ "de_qa09f": {
+  "q": "Wo liegt der Schlüssel?",
+  "a": "Der Schlüssel liegt auf dem Tisch.",
+  "foc": "Tisch",
+  "tl": "de"
+ },
+ "de_qa09m": {
+  "q": "Wo liegt der Schlüssel?",
+  "a": "Der Schlüssel liegt auf dem Tisch.",
+  "foc": "Tisch",
+  "tl": "de"
+ },
+ "de_qa10f": {
+  "q": "Kommt Peter am Montag?",
+  "a": "Nein, er kommt am Mittwoch.",
+  "foc": "Mittwoch",
+  "tl": "de"
+ },
+ "de_qa10m": {
+  "q": "Kommt Peter am Montag?",
+  "a": "Nein, er kommt am Mittwoch.",
+  "foc": "Mittwoch",
+  "tl": "de"
+ },
+ "de_qa11f": {
+  "q": "Wie lange dauert die Fahrt?",
+  "a": "Die Fahrt dauert zwei Stunden.",
+  "foc": "zwei",
+  "tl": "de"
+ },
+ "de_qa11m": {
+  "q": "Wie lange dauert die Fahrt?",
+  "a": "Die Fahrt dauert zwei Stunden.",
+  "foc": "zwei",
+  "tl": "de"
+ },
+ "de_qa12f": {
+  "q": "Ist das Zimmer groß?",
+  "a": "Nein, das Zimmer ist ziemlich klein.",
+  "foc": "klein",
+  "tl": "de"
+ },
+ "de_qa12m": {
+  "q": "Ist das Zimmer groß?",
+  "a": "Nein, das Zimmer ist ziemlich klein.",
+  "foc": "klein",
+  "tl": "de"
+ },
+ "de_qa13f": {
+  "q": "Mit wem gehst du ins Kino?",
+  "a": "Ich gehe mit meiner Schwester ins Kino.",
+  "foc": "Schwester",
+  "tl": "de"
+ },
+ "de_qa13m": {
+  "q": "Mit wem gehst du ins Kino?",
+  "a": "Ich gehe mit meiner Schwester ins Kino.",
+  "foc": "Schwester",
+  "tl": "de"
+ },
+ "de_qa14f": {
+  "q": "Warum bist du so müde?",
+  "a": "Ich habe heute schlecht geschlafen.",
+  "foc": "schlecht",
+  "tl": "de"
+ },
+ "de_qa14m": {
+  "q": "Warum bist du so müde?",
+  "a": "Ich habe heute schlecht geschlafen.",
+  "foc": "schlecht",
+  "tl": "de"
+ },
+ "de_qa15f": {
+  "q": "Hast du den Brief geschrieben?",
+  "a": "Nein, ich habe ihn nur gelesen.",
+  "foc": "gelesen",
+  "tl": "de"
+ },
+ "de_qa15m": {
+  "q": "Hast du den Brief geschrieben?",
+  "a": "Nein, ich habe ihn nur gelesen.",
+  "foc": "gelesen",
+  "tl": "de"
+ },
+ "en_qa00f": {
+  "q": "Who bought the car yesterday?",
+  "a": "Anna bought the car yesterday.",
+  "foc": "Anna",
+  "tl": "en"
+ },
+ "en_qa00m": {
+  "q": "Who bought the car yesterday?",
+  "a": "Anna bought the car yesterday.",
+  "foc": "Anna",
+  "tl": "en"
+ },
+ "en_qa01f": {
+  "q": "When did Anna buy the car?",
+  "a": "Anna bought the car yesterday.",
+  "foc": "yesterday",
+  "tl": "en"
+ },
+ "en_qa01m": {
+  "q": "When did Anna buy the car?",
+  "a": "Anna bought the car yesterday.",
+  "foc": "yesterday",
+  "tl": "en"
+ },
+ "en_qa02f": {
+  "q": "What did Anna buy yesterday?",
+  "a": "Anna bought a car yesterday.",
+  "foc": "car",
+  "tl": "en"
+ },
+ "en_qa02m": {
+  "q": "What did Anna buy yesterday?",
+  "a": "Anna bought a car yesterday.",
+  "foc": "car",
+  "tl": "en"
+ },
+ "en_qa03f": {
+  "q": "Did Anna rent the car?",
+  "a": "No, she bought it.",
+  "foc": "bought",
+  "tl": "en"
+ },
+ "en_qa03m": {
+  "q": "Did Anna rent the car?",
+  "a": "No, she bought it.",
+  "foc": "bought",
+  "tl": "en"
+ },
+ "en_qa04f": {
+  "q": "Do you take the bus to work?",
+  "a": "No, I ride my bike.",
+  "foc": "bike",
+  "tl": "en"
+ },
+ "en_qa04m": {
+  "q": "Do you take the bus to work?",
+  "a": "No, I ride my bike.",
+  "foc": "bike",
+  "tl": "en"
+ },
+ "en_qa05f": {
+  "q": "Do you live in Boston?",
+  "a": "No, I live in Chicago.",
+  "foc": "Chicago",
+  "tl": "en"
+ },
+ "en_qa05m": {
+  "q": "Do you live in Boston?",
+  "a": "No, I live in Chicago.",
+  "foc": "Chicago",
+  "tl": "en"
+ },
+ "en_qa06f": {
+  "q": "What time does the class start?",
+  "a": "The class starts at nine.",
+  "foc": "nine",
+  "tl": "en"
+ },
+ "en_qa06m": {
+  "q": "What time does the class start?",
+  "a": "The class starts at nine.",
+  "foc": "nine",
+  "tl": "en"
+ },
+ "en_qa07f": {
+  "q": "Who is cooking tonight?",
+  "a": "My brother is cooking tonight.",
+  "foc": "brother",
+  "tl": "en"
+ },
+ "en_qa07m": {
+  "q": "Who is cooking tonight?",
+  "a": "My brother is cooking tonight.",
+  "foc": "brother",
+  "tl": "en"
+ },
+ "en_qa08f": {
+  "q": "Do you prefer tea?",
+  "a": "No, I prefer coffee.",
+  "foc": "coffee",
+  "tl": "en"
+ },
+ "en_qa08m": {
+  "q": "Do you prefer tea?",
+  "a": "No, I prefer coffee.",
+  "foc": "coffee",
+  "tl": "en"
+ },
+ "en_qa09f": {
+  "q": "Where are the keys?",
+  "a": "The keys are on the table.",
+  "foc": "table",
+  "tl": "en"
+ },
+ "en_qa09m": {
+  "q": "Where are the keys?",
+  "a": "The keys are on the table.",
+  "foc": "table",
+  "tl": "en"
+ },
+ "en_qa10f": {
+  "q": "Is Peter coming on Monday?",
+  "a": "No, he's coming on Wednesday.",
+  "foc": "Wednesday",
+  "tl": "en"
+ },
+ "en_qa10m": {
+  "q": "Is Peter coming on Monday?",
+  "a": "No, he's coming on Wednesday.",
+  "foc": "Wednesday",
+  "tl": "en"
+ },
+ "en_qa11f": {
+  "q": "How long is the trip?",
+  "a": "The trip takes two hours.",
+  "foc": "two",
+  "tl": "en"
+ },
+ "en_qa11m": {
+  "q": "How long is the trip?",
+  "a": "The trip takes two hours.",
+  "foc": "two",
+  "tl": "en"
+ },
+ "en_qa12f": {
+  "q": "Is the room big?",
+  "a": "No, the room is pretty small.",
+  "foc": "small",
+  "tl": "en"
+ },
+ "en_qa12m": {
+  "q": "Is the room big?",
+  "a": "No, the room is pretty small.",
+  "foc": "small",
+  "tl": "en"
+ },
+ "en_qa13f": {
+  "q": "Who are you going to the movies with?",
+  "a": "I'm going with my sister.",
+  "foc": "sister",
+  "tl": "en"
+ },
+ "en_qa13m": {
+  "q": "Who are you going to the movies with?",
+  "a": "I'm going with my sister.",
+  "foc": "sister",
+  "tl": "en"
+ },
+ "en_qa14f": {
+  "q": "Why are you so tired?",
+  "a": "I slept badly last night.",
+  "foc": "badly",
+  "tl": "en"
+ },
+ "en_qa14m": {
+  "q": "Why are you so tired?",
+  "a": "I slept badly last night.",
+  "foc": "badly",
+  "tl": "en"
+ },
+ "en_qa15f": {
+  "q": "Did you write the letter?",
+  "a": "No, I just signed it.",
+  "foc": "signed",
+  "tl": "en"
+ },
+ "en_qa15m": {
+  "q": "Did you write the letter?",
+  "a": "No, I just signed it.",
+  "foc": "signed",
+  "tl": "en"
+ }
+}
