@@ -21,16 +21,20 @@ def data(a):
         if "__" in i and i in I: G.setdefault(i.split("__")[0], []).append((i, r))
     out = []; st = [0, 0]
     for rec, T in sorted(G.items()):
-        g = rec[-1]; ok = []
+        g = rec[-1]; ok, no = [], []
         for i, r in T:
             tl = r["tl"]; st[0] += 1
-            if wer(norm(r["text"]), norm(r.get("heard", ""))) > 0 or abs(12 * math.log2(r["f"]["f0"] / TARGET[f"{tl}_{g}"])) > 3.5: continue
+            if wer(norm(r["text"]), norm(r.get("heard", ""))) > 0: no.append(i); continue
+            if abs(12 * math.log2(r["f"]["f0"] / TARGET[f"{tl}_{g}"])) > 3.5: continue
             ok.append((dist(r["f"], r["text"], N[tl]), i)); st[1] += 1
         ok.sort()
         if not ok or ok[0][0] > 1.2: continue
-        out.append({"id": rec, "tl": tl, "g": g, "text": T[0][1]["text"], "said": I[ok[0][1]].get("said"), "good": I[ok[0][1]]["src"], "bad": I[ok[-1][1]]["src"] if len(ok) > 1 and ok[-1][0] - ok[0][0] > 0.25 else None, "d": [round(x[0], 3) for x in ok]})
+        # 28.12: больше пар на предложение (первая проба — одна пара — переучивалась после ≈ 250 шагов): второй дубль против второго с конца; верный против неверно услышанного (если верных больше половины — значит ошибка настоящая, а не запись)
+        more = [[I[ok[1][1]]["src"], I[ok[-2][1]]["src"]]] if len(ok) > 3 and ok[-2][0] - ok[1][0] > 0.25 else []
+        if no and len(ok) >= len(no): more.append([I[ok[0][1]]["src"], I[no[0]]["src"]])
+        out.append({"more": more, "id": rec, "tl": tl, "g": g, "text": T[0][1]["text"], "said": I[ok[0][1]].get("said"), "good": I[ok[0][1]]["src"], "bad": I[ok[-1][1]]["src"] if len(ok) > 1 and ok[-1][0] - ok[0][0] > 0.25 else None, "d": [round(x[0], 3) for x in ok]})
     json.dump(out, open(a[0], "w"), ensure_ascii=False, indent=0)
-    print("дублей", st[0], "годных", st[1], "| записей", len(out), "с парой", sum(1 for x in out if x["bad"]), "| расстояние лучших", round(float(np.median([x["d"][0] for x in out])), 2), "худших", round(float(np.median([x["d"][-1] for x in out if x["bad"]])), 2))
+    print("пар всего", sum(bool(x["bad"]) + len(x["more"]) for x in out), "| дублей", st[0], "годных", st[1], "| записей", len(out), "с парой", sum(1 for x in out if x["bad"]), "| расстояние лучших", round(float(np.median([x["d"][0] for x in out])), 2), "худших", round(float(np.median([x["d"][-1] for x in out if x["bad"]])), 2))
 
 class Lora:
     """надстройка на nn.Linear: y = W x + B A x · scale"""
@@ -67,7 +71,7 @@ def train(a):
     from build import tts_text
     torch.set_num_threads(E("THREADS", 4)); torch.manual_seed(1); random.seed(1); t0 = time.time()
     D = json.load(open(a[0])); mode, ep, lr, r, acc, mx = E("MODE", "sft"), E("EPOCHS", 3.0), E("LR", 1e-4), E("RANK", 16), E("ACC", 4), E("MAX_MIN", 270.0)
-    if mode == "dpo": D = [x for x in D if x["bad"]]
+    if mode == "dpo": D = [y for x in D for y in ([x] if x["bad"] else []) + [{**x, "good": a_, "bad": b_} for a_, b_ in x.get("more", [])]]
     if E("LIMIT", 0): D = D[:E("LIMIT", 0)]
     m = Qwen3TTSModel.from_pretrained(local(os.environ.get("QWEN_BASE", "Qwen/Qwen3-TTS-12Hz-0.6B-Base")), device_map="cpu", dtype=torch.float32); T = m.model.talker; cfg = m.model.config.talker_config
     pr = {}; cap = {}; gen = T.generate
@@ -81,7 +85,7 @@ def train(a):
         try: m.generate_voice_clone(text=x.get("said") or hint(x["tl"], tts_text(x["text"])), language=QWEN_LANG[x["tl"]], voice_clone_prompt=pr[key], max_new_tokens=9)
         except (StopIteration, RuntimeError):
             if "inputs_embeds" not in cap: raise
-        X.append({"pre": cap["inputs_embeds"].detach().clone(), "tr": cap["trailing_text_hidden"].detach().clone(), "pad": cap["tts_pad_embed"].detach().clone(), "good": codes(x["good"]), "bad": codes(x["bad"]) if mode == "dpo" else None}); cap.clear()
+        X.append({"id": x["id"], "pre": cap["inputs_embeds"].detach().clone(), "tr": cap["trailing_text_hidden"].detach().clone(), "pad": cap["tts_pad_embed"].detach().clone(), "good": codes(x["good"]), "bad": codes(x["bad"]) if mode == "dpo" else None}); cap.clear()
     T.generate = gen; print("подготовлено", len(X), "записей за", round(time.time() - t0), "с; кадров", sum(len(x["good"]) for x in X), "начало", X[0]["pre"].shape[1], flush=True)
     for p in m.model.parameters(): p.requires_grad_(False)
     sc = 1.0; P, mods = [], []
@@ -99,7 +103,7 @@ def train(a):
         return lp, s
     def on(v):
         for _, l in mods: l.on = v
-    idx = list(range(len(X))); random.shuffle(idx); nv = max(1, len(idx) // 10); va, trn = idx[:nv], idx[nv:]
+    idx = list(range(len(X))); random.shuffle(idx); ids = sorted({x["id"] for x in X}); random.shuffle(ids); vs = set(ids[:max(1, len(ids) // 10)]); va, trn = [i for i in idx if X[i]["id"] in vs], [i for i in idx if X[i]["id"] not in vs]      # проверка — другие предложения
     if mode == "dpo":
         on(False)
         with torch.no_grad():
