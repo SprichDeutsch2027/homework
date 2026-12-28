@@ -4,7 +4,7 @@ import { kuBild } from "./kulisse.js";
 const LV = ["A1", "A2", "B1", "B2", "C1"], J = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "") || d } catch (e) { return d } }, esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let IX = null, box = null;
 export async function openMap({ base, ui, uiq = "", onclose }) {
-  IX = IX || await (await fetch(base + "t/index.json?v=2")).json(); const tr = (u, r) => ui === "ru" ? r : u, B = J("sd_bahn", {}), by = Object.fromEntries(IX.map(x => [x[0], x]));
+  IX = IX || await (await fetch(base + "t/index.json?v=3")).json(); const tr = (u, r) => ui === "ru" ? r : u, B = J("sd_bahn", {}), by = Object.fromEntries(IX.map(x => [x[0], x]));
   const les = [...new Set([...Object.entries(J("sd_lp", {}).L || {}).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).map(x => x[0]), ...Object.entries(J("sd_lessons", {})).sort((a, b) => ((b[1] && b[1].at) || 0) - ((a[1] && a[1].at) || 0)).map(x => x[0])].map(s => (/^de(\d+)_/.exec(s) || [])[1]).filter(Boolean).map(Number))].filter(i => by[i] && by[i][4] > 4).slice(0, 3);
   let lv = localStorage.getItem("sd_bahn_lv") || (les[0] ? by[les[0]][3].slice(0, 2) : "A1"); if (!LV.includes(lv)) lv = "A1"; let open = null; const inLv = x => x[3].includes(lv) || lv === "A2" && x[3] === "A2-B1", last = Object.entries(B).sort((a, b) => b[1].at - a[1].at)[0];
   const rec = () => { const R = [...les], nx = IX.filter(x => inLv(x) && x[4] > 6 && !B[x[0]]); if (last && by[last[0]]) { const s = nx.find(x => x[2] === by[last[0]][2]); s && R.push(s[0]) } for (const x of nx) { if (R.length > 4) break; if (!R.includes(x[0]) && !R.some(r => by[r][2] === x[2])) R.push(x[0]) } return [...new Set(R)].slice(0, 5) };

@@ -1,7 +1,7 @@
 {
  "n": 6,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "тихий, спокойный"
    },
    "ex": "Die Straße ist ruhig.",
-   "scene": "eine leere Straße mit Bäumen, eine Katze schläft auf einer Bank"
+   "scene": "eine leere Straße mit Bäumen, eine Katze schläft auf einer Bank",
+   "bad": false,
+   "img": "img/bank/de/ruhig.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "вход"
    },
    "ex": "Wo ist der Eingang?",
-   "scene": "ein Hauseingang mit Stufen und Vordach, ein Pfeil auf dem Boden führt hinein"
+   "scene": "ein Hauseingang mit Stufen und Vordach, ein Pfeil auf dem Boden führt hinein",
+   "bad": false,
+   "img": "img/bank/de/eingang.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "отопление, батарея"
    },
    "ex": "Die Heizung ist warm.",
-   "scene": "ein weißer Heizkörper unter dem Fenster mit aufsteigenden warmen Wellen, eine Katze liegt darauf"
+   "scene": "ein weißer Heizkörper unter dem Fenster mit aufsteigenden warmen Wellen, eine Katze liegt darauf",
+   "bad": false,
+   "img": "img/bank/de/heizung.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "запирать на ключ"
    },
    "ex": "Ich schließe die Tür ab.",
-   "scene": "eine Hand dreht einen Schlüssel im Schloss einer Wohnungstür"
+   "scene": "eine Hand dreht einen Schlüssel im Schloss einer Wohnungstür",
+   "bad": false,
+   "img": "img/bank/de/abschliessen.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "въезжать, заселяться"
    },
    "ex": "Wir ziehen morgen ein.",
-   "scene": "ein Paar trägt Umzugskartons durch die Tür in eine leere Wohnung"
+   "scene": "ein Paar trägt Umzugskartons durch die Tür in eine leere Wohnung",
+   "bad": false,
+   "img": "img/bank/de/einziehen.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "кабинет"
    },
    "ex": "Mein Arbeitszimmer ist klein.",
-   "scene": "ein kleines Arbeitszimmer mit Schreibtisch, Laptop, Lampe und Bücherregal"
+   "scene": "ein kleines Arbeitszimmer mit Schreibtisch, Laptop, Lampe und Bücherregal",
+   "bad": false,
+   "img": "img/bank/de/arbeitszimmer.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "тесный"
    },
    "ex": "Der Flur ist eng.",
-   "scene": "ein sehr schmaler Flur, ein Mann zwängt sich seitlich zwischen Wand und Schrank hindurch"
+   "scene": "ein sehr schmaler Flur, ein Mann zwängt sich seitlich zwischen Wand und Schrank hindurch",
+   "bad": false,
+   "img": "img/bank/de/eng.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "тёмный"
    },
    "ex": "Der Keller ist dunkel.",
-   "scene": "eine Person geht mit Taschenlampe eine dunkle Kellertreppe hinunter"
+   "scene": "eine Person geht mit Taschenlampe eine dunkle Kellertreppe hinunter",
+   "bad": false,
+   "img": "img/bank/de/dunkel.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "поведение потребителей"
    },
    "ex": "Unser Konsumverhalten hat sich stark verändert.",
-   "scene": "links eine Person mit vielen vollen Einkaufstüten, rechts eine Person mit einem einzigen Stoffbeutel, dazwischen ein Pfeil"
+   "scene": "links eine Person mit vielen vollen Einkaufstüten, rechts eine Person mit einem einzigen Stoffbeutel, dazwischen ein Pfeil",
+   "bad": false,
+   "img": "img/bank/de/konsumverhalten.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "потребитель"
    },
    "ex": "Viele Verbraucher lesen die Etiketten nicht.",
-   "scene": "eine Kundin im Supermarkt liest prüfend die Rückseite einer Packung"
+   "scene": "eine Kundin im Supermarkt liest prüfend die Rückseite einer Packung",
+   "bad": false,
+   "img": "img/bank/de/verbraucher.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "устойчивость, экологичность"
    },
    "ex": "Viele Firmen werben mit Nachhaltigkeit.",
-   "scene": "eine Hand hält eine kleine grüne Erdkugel, aus der ein Baum wächst, dahinter Windräder"
+   "scene": "eine Hand hält eine kleine grüne Erdkugel, aus der ein Baum wächst, dahinter Windräder",
+   "bad": false,
+   "img": "img/bank/de/nachhaltigkeit.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "общество одноразового потребления"
    },
    "ex": "Wir leben in einer Wegwerfgesellschaft.",
-   "scene": "ein riesiger Berg aus Kleidung, Handys und Bechern, davor wirft eine Person noch einen Föhn dazu"
+   "scene": "ein riesiger Berg aus Kleidung, Handys und Bechern, davor wirft eine Person noch einen Föhn dazu",
+   "bad": false,
+   "img": "img/bank/de/wegwerfgesellschaft.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "упаковка"
    },
    "ex": "Die Gurke steckt in einer Verpackung aus Plastik.",
-   "scene": "eine Gurke, eng in Plastikfolie eingeschweißt"
+   "scene": "eine Gurke, eng in Plastikfolie eingeschweißt",
+   "bad": false,
+   "img": "img/bank/de/verpackung.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "отходы, мусор"
    },
    "ex": "Beim Einkaufen entsteht viel Abfall.",
-   "scene": "eine überquellende Mülltonne mit Verpackungen und Resten"
+   "scene": "eine überquellende Mülltonne mit Verpackungen und Resten",
+   "bad": false,
+   "img": "img/bank/de/abfall.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "раздельный сбор мусора"
    },
    "ex": "In Österreich ist Mülltrennung selbstverständlich.",
-   "scene": "eine Frau sortiert Müll in vier Tonnen in verschiedenen Farben"
+   "scene": "eine Frau sortiert Müll in vier Tonnen in verschiedenen Farben",
+   "bad": false,
+   "img": "img/bank/de/muelltrennung.webp"
   }
  ]
 }

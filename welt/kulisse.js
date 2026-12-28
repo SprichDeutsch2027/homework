@@ -2,7 +2,7 @@
    Живёт: мигают окна и фонари, переливается сияние, плывёт свет. KUL — цвета и линия снега каждой картинки (считает tools/welt/kulissen.py). */
 import * as T from "./three.js";
 import { KUL } from "./kulissen.js";
-export const KU = { "01": "alpen", "02": "stadt", "03": "alpen", "04": "uni", "05": "abend", "06": "stadt", "07": "stadt", "08": "uni", "09": "stern", 10: "netz", 11: "wind", 12: "wind", 13: "reise", 14: "sport", 15: "kultur", 16: "stadt", 17: "uni", 18: "abend", 19: "burg", 20: "kultur", 21: "stern", 22: "stern", 23: "markt", 24: "hafen", 25: "stadt" };   // дальний план линии
+export const KU = { "01": "dorf", "02": "siedlung", "03": "hof", "04": "klinik", "05": "abend", "06": "stadt", "07": "bank", "08": "uni", "09": "stern", 10: "netz", 11: "wald", 12: "wind", 13: "reise", 14: "sport", 15: "medien", 16: "rathaus", 17: "gericht", 18: "park", 19: "burg", 20: "kultur", 21: "buch", 22: "kloster", 23: "markt", 24: "hafen", 25: "boulevard" };   // дальний план линии
 export const kuBild = l => new URL("../img/welt/k_" + KU[l] + ".webp", import.meta.url).href;
 export function kulisse(S, U, name, o = {}) {
   const K = KUL[name]; if (!K) return null; const R = o.r || 150, H = R * Math.PI / 2 * K.h;

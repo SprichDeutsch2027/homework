@@ -1,7 +1,7 @@
 {
  "n": 9,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "зважати на інших"
    },
    "ex": "Wir nehmen Rücksicht auf die Kinder.",
-   "scene": "ein Mann schließt leise die Tür und legt den Finger an die Lippen, weil im Zimmer Kinder schlafen"
+   "scene": "ein Mann schließt leise die Tür und legt den Finger an die Lippen, weil im Zimmer Kinder schlafen",
+   "bad": false,
+   "img": "img/bank/de/ruecksicht_nehmen_auf.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "стиральная машина"
    },
    "ex": "Die Waschmaschine ist laut.",
-   "scene": "eine Waschmaschine mit Wäsche und Schaum in der Trommel"
+   "scene": "eine Waschmaschine mit Wäsche und Schaum in der Trommel",
+   "bad": false,
+   "img": "img/bank/de/waschmaschine.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "объявление (на доске)"
    },
    "ex": "Hast du den Aushang gelesen?",
-   "scene": "eine Pinnwand im Treppenhaus mit einem angehefteten Blatt mit grauen Linien, eine Nachbarin liest es"
+   "scene": "eine Pinnwand im Treppenhaus mit einem angehefteten Blatt mit grauen Linien, eine Nachbarin liest es",
+   "bad": false,
+   "img": "img/bank/de/aushang.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "дрель"
    },
    "ex": "Leihst du mir deine Bohrmaschine?",
-   "scene": "eine Hand hält eine Bohrmaschine und bohrt ein Loch in die Wand"
+   "scene": "eine Hand hält eine Bohrmaschine und bohrt ein Loch in die Wand",
+   "bad": false,
+   "img": "img/bank/de/bohrmaschine.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "запрет на гриль"
    },
    "ex": "Im Hof gilt ein Grillverbot.",
-   "scene": "ein rotes rundes Verbotsschild, darin ein durchgestrichener Grill, dahinter ein Innenhof"
+   "scene": "ein rotes rundes Verbotsschild, darin ein durchgestrichener Grill, dahinter ein Innenhof",
+   "bad": false,
+   "img": "img/bank/de/grillverbot.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "беруши"
    },
    "ex": "Ich schlafe mit Ohrstöpseln.",
-   "scene": "eine Frau steckt sich im Bett gelbe Ohrstöpsel in die Ohren"
+   "scene": "eine Frau steckt sich im Bett gelbe Ohrstöpsel in die Ohren",
+   "bad": false,
+   "img": "img/bank/de/ohrstoepsel.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "общее помещение"
    },
    "ex": "Wir feiern im Gemeinschaftsraum.",
-   "scene": "Nachbarn sitzen zusammen in einem großen Raum mit Tischen, Sofa und Tischkicker"
+   "scene": "Nachbarn sitzen zusammen in einem großen Raum mit Tischen, Sofa und Tischkicker",
+   "bad": false,
+   "img": "img/bank/de/gemeinschaftsraum.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "режим полёта"
    },
    "ex": "Im Kino schalte ich den Flugmodus ein.",
-   "scene": "ein Smartphone, auf dem Bildschirm nur ein großes Flugzeug-Symbol"
+   "scene": "ein Smartphone, auf dem Bildschirm nur ein großes Flugzeug-Symbol",
+   "bad": false,
+   "img": "img/bank/de/flugmodus.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "докупить (пакет)"
    },
    "ex": "Ich buche ein Gigabyte nach.",
-   "scene": "ein fast leerer Datenbalken auf dem Smartphone wird mit einem Pluszeichen wieder aufgefüllt"
+   "scene": "ein fast leerer Datenbalken auf dem Smartphone wird mit einem Pluszeichen wieder aufgefüllt",
+   "bad": false,
+   "img": "img/bank/de/nachbuchen.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "уведомление"
    },
    "ex": "Die Benachrichtigung ist laut.",
-   "scene": "ein Smartphone mit einem Glocken-Symbol und rotem Punkt vibriert auf dem Tisch"
+   "scene": "ein Smartphone mit einem Glocken-Symbol und rotem Punkt vibriert auf dem Tisch",
+   "bad": false,
+   "img": "img/bank/de/benachrichtigung.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "разблокировать"
    },
    "ex": "Ich entsperre das Handy.",
-   "scene": "ein Daumen liegt auf dem Fingerabdrucksensor eines Smartphones, auf dem Bildschirm öffnet sich ein Schloss"
+   "scene": "ein Daumen liegt auf dem Fingerabdrucksensor eines Smartphones, auf dem Bildschirm öffnet sich ein Schloss",
+   "bad": false,
+   "img": "img/bank/de/entsperren.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "режим энергосбережения"
    },
    "ex": "Der Stromsparmodus ist an.",
-   "scene": "ein Smartphone mit einer fast leeren Batterie und einem grünen Blatt darauf"
+   "scene": "ein Smartphone mit einer fast leeren Batterie und einem grünen Blatt darauf",
+   "bad": false,
+   "img": "img/bank/de/stromsparmodus.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "замедлять (скорость)"
    },
    "ex": "Der Anbieter drosselt das Internet.",
-   "scene": "eine Schnecke trägt ein WLAN-Symbol, daneben ein Tachometer ohne Zahlen mit der Nadel ganz links"
+   "scene": "eine Schnecke trägt ein WLAN-Symbol, daneben ein Tachometer ohne Zahlen mit der Nadel ganz links",
+   "bad": false,
+   "img": "img/bank/de/drosseln.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "объём трафика"
    },
    "ex": "Mein Datenvolumen ist klein.",
-   "scene": "ein durchsichtiger Tank in Smartphone-Form, zur Hälfte mit blauen Datenwürfeln gefüllt"
+   "scene": "ein durchsichtiger Tank in Smartphone-Form, zur Hälfte mit blauen Datenwürfeln gefüllt",
+   "bad": false,
+   "img": "img/bank/de/datenvolumen.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "карта с предоплатой"
    },
    "ex": "Ich habe eine Prepaid-Karte.",
-   "scene": "eine SIM-Karte neben einem kleinen Stapel Münzen und einem Smartphone"
+   "scene": "eine SIM-Karte neben einem kleinen Stapel Münzen und einem Smartphone",
+   "bad": false,
+   "img": "img/bank/de/prepaid_karte.webp"
   }
  ]
 }

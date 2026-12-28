@@ -3,7 +3,7 @@
 import sys,os,json
 from PIL import Image
 # n — ночь/вечер (мигают огни), b — доля высоты под землёй
-N={"alpen":(0,.13),"stadt":(0,.2),"netz":(1,.14),"abend":(.8,.06),"stern":(1,.05),"burg":(1,.08),"markt":(1,.12),"reise":(0,.17),"wind":(0,.1),"sport":(0,.06),"kultur":(1,.07),"hafen":(.4,.1),"uni":(0,.1)}
+N={"alpen":(0,.13),"stadt":(0,.2),"netz":(1,.14),"abend":(.8,.06),"stern":(1,.05),"burg":(1,.08),"markt":(1,.12),"reise":(0,.17),"wind":(0,.1),"sport":(0,.06),"kultur":(1,.07),"hafen":(.4,.1),"uni":(0,.1),"dorf":(.5,.13),"siedlung":(0,.17),"hof":(0,.15),"klinik":(0,.2),"bank":(.6,.19),"wald":(0,.17),"medien":(1,.17),"rathaus":(1,.18),"gericht":(0,.22),"park":(1,.18),"buch":(1,.17),"kloster":(.2,.12),"boulevard":(1,.12)}
 os.makedirs("img/welt",exist_ok=True); K={}
 hx=lambda c:"#%02X%02X%02X"%tuple(int(round(v)) for v in c)
 def avg(im,box): return im.crop(box).resize((1,1),Image.BOX).getpixel((0,0))

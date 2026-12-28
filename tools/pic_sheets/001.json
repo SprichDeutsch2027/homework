@@ -1,7 +1,7 @@
 {
  "n": 1,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "место"
    },
    "ex": "Wir haben keinen Platz.",
-   "scene": "eine Frau sitzt auf dem Sofa und klopft einladend auf den freien Platz neben sich"
+   "scene": "eine Frau sitzt auf dem Sofa und klopft einladend auf den freien Platz neben sich",
+   "bad": false,
+   "img": "img/bank/de/platz.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "мебель"
    },
    "ex": "Die Möbel sind neu.",
-   "scene": "ein helles Zimmer mit Schrank, Tisch, Stuhl, Sofa und Bett nebeneinander, wie in einem Möbelhaus"
+   "scene": "ein helles Zimmer mit Schrank, Tisch, Stuhl, Sofa und Bett nebeneinander, wie in einem Möbelhaus",
+   "bad": false,
+   "img": "img/bank/de/moebel.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "не хватать"
    },
    "ex": "Ein Stuhl fehlt.",
-   "scene": "ein gedeckter Esstisch mit drei Stühlen, an der vierten Seite ein gestrichelter Umriss eines Stuhls"
+   "scene": "ein gedeckter Esstisch mit drei Stühlen, an der vierten Seite ein gestrichelter Umriss eines Stuhls",
+   "bad": false,
+   "img": "img/bank/de/fehlen.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "широкий"
    },
    "ex": "Das Sofa ist breit.",
-   "scene": "ein sehr breites Sofa, darüber ein langer waagerechter Doppelpfeil"
+   "scene": "ein sehr breites Sofa, darüber ein langer waagerechter Doppelpfeil",
+   "bad": false,
+   "img": "img/bank/de/breit.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "иметь место (быть месту)"
    },
    "ex": "Ich habe keinen Platz.",
-   "scene": "eine Frau schiebt einen neuen Sessel in eine große freie Ecke eines Wohnzimmers und lächelt"
+   "scene": "eine Frau schiebt einen neuen Sessel in eine große freie Ecke eines Wohnzimmers und lächelt",
+   "bad": false,
+   "img": "img/bank/de/platz_haben.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "подушка (для сна)"
    },
    "ex": "Das Kopfkissen ist neu.",
-   "scene": "ein weißes Kopfkissen auf einem gemachten Bett, Nahaufnahme"
+   "scene": "ein weißes Kopfkissen auf einem gemachten Bett, Nahaufnahme",
+   "bad": false,
+   "img": "img/bank/de/kopfkissen.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "ложиться спать"
    },
    "ex": "Er geht ins Bett.",
-   "scene": "ein müder Mann im Schlafanzug schlägt abends die Bettdecke zurück, Mond im Fenster"
+   "scene": "ein müder Mann im Schlafanzug schlägt abends die Bettdecke zurück, Mond im Fenster",
+   "bad": false,
+   "img": "img/bank/de/ins_bett_gehen.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "остановка"
    },
    "ex": "Die Haltestelle ist vor dem Rathaus.",
-   "scene": "Menschen warten an einer Bushaltestelle mit Wartehäuschen"
+   "scene": "Menschen warten an einer Bushaltestelle mit Wartehäuschen",
+   "bad": false,
+   "img": "img/bank/de/haltestelle.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "линия, маршрут"
    },
    "ex": "Welche Linie fährt zum Bahnhof?",
-   "scene": "ein stark vereinfachter Netzplan mit drei farbigen Linien und runden Punkten, eine rote Linie leuchtet hervor"
+   "scene": "ein stark vereinfachter Netzplan mit drei farbigen Linien und runden Punkten, eine rote Linie leuchtet hervor",
+   "bad": false,
+   "img": "img/bank/de/linie.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "направление"
    },
    "ex": "Der Bus fährt in Richtung Zentrum.",
-   "scene": "ein Bus an einer Straßengabelung, ein großer Pfeil auf der Straße zeigt zur Stadt am Horizont"
+   "scene": "ein Bus an einer Straßengabelung, ein großer Pfeil auf der Straße zeigt zur Stadt am Horizont",
+   "bad": false,
+   "img": "img/bank/de/richtung.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "расписание движения"
    },
    "ex": "Der Fahrplan ist neu.",
-   "scene": "eine Frau an der Haltestelle fährt mit dem Finger über einen Aushang mit einer Tabelle aus leeren Zeilen und einem Bus-Symbol"
+   "scene": "eine Frau an der Haltestelle fährt mit dem Finger über einen Aushang mit einer Tabelle aus leeren Zeilen und einem Bus-Symbol",
+   "bad": false,
+   "img": "img/bank/de/fahrplan.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "автомат по продаже билетов"
    },
    "ex": "Wo ist hier ein Fahrkartenautomat?",
-   "scene": "ein Mann drückt am Bahnhof auf den Bildschirm eines Fahrkartenautomaten, unten kommt ein Ticket heraus"
+   "scene": "ein Mann drückt am Bahnhof auf den Bildschirm eines Fahrkartenautomaten, unten kommt ein Ticket heraus",
+   "bad": false,
+   "img": "img/bank/de/fahrkartenautomat.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "месячный проездной"
    },
    "ex": "Meine Monatskarte kostet 49 Euro.",
-   "scene": "eine Hand hält eine Plastikkarte mit Bus-Symbol und kleinem Kalenderblatt-Symbol"
+   "scene": "eine Hand hält eine Plastikkarte mit Bus-Symbol und kleinem Kalenderblatt-Symbol",
+   "bad": false,
+   "img": "img/bank/de/monatskarte.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "выходить (из транспорта)"
    },
    "ex": "Wir steigen hier aus.",
-   "scene": "eine Frau steigt aus der offenen Tür eines Busses auf den Gehweg"
+   "scene": "eine Frau steigt aus der offenen Tür eines Busses auf den Gehweg",
+   "bad": false,
+   "img": "img/bank/de/aussteigen.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "опоздание"
    },
    "ex": "Der Bus hat Verspätung.",
-   "scene": "ein genervter Mann am Bahnsteig schaut auf seine Armbanduhr, das Gleis ist leer"
+   "scene": "ein genervter Mann am Bahnsteig schaut auf seine Armbanduhr, das Gleis ist leer",
+   "bad": false,
+   "img": "img/bank/de/verspaetung.webp"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "n": 10,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "семейный врач"
    },
    "ex": "Mein Hausarzt kennt die ganze Familie.",
-   "scene": "ein freundlicher Arzt begrüßt in seiner Praxis eine Familie mit zwei Kindern"
+   "scene": "ein freundlicher Arzt begrüßt in seiner Praxis eine Familie mit zwei Kindern",
+   "bad": false,
+   "img": "img/bank/de/hausarzt.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "домовитися про прийом, записатися"
    },
    "ex": "Ich möchte einen Termin vereinbaren.",
-   "scene": "eine Frau telefoniert und tippt dabei auf ein Feld in einem leeren Kalenderblatt"
+   "scene": "eine Frau telefoniert und tippt dabei auf ein Feld in einem leeren Kalenderblatt",
+   "bad": false,
+   "img": "img/bank/de/einen_termin_vereinbaren.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "часы приёма"
    },
    "ex": "Die Sprechstunde beginnt um acht.",
-   "scene": "ein Arzt sitzt am Schreibtisch und spricht mit einer Patientin, die Tür steht offen, an der Wand eine Uhr ohne Ziffern"
+   "scene": "ein Arzt sitzt am Schreibtisch und spricht mit einer Patientin, die Tür steht offen, an der Wand eine Uhr ohne Ziffern",
+   "bad": false,
+   "img": "img/bank/de/sprechstunde.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "карточка медицинского страхования"
    },
    "ex": "Haben Sie Ihre Versichertenkarte dabei?",
-   "scene": "eine Patientin reicht an der Anmeldung der Arztpraxis eine Chipkarte über den Tresen"
+   "scene": "eine Patientin reicht an der Anmeldung der Arztpraxis eine Chipkarte über den Tresen",
+   "bad": false,
+   "img": "img/bank/de/versichertenkarte.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "комната ожидания"
    },
    "ex": "Bitte warten Sie im Wartezimmer.",
-   "scene": "mehrere Patienten sitzen auf Stühlen im Wartezimmer und lesen Zeitschriften"
+   "scene": "mehrere Patienten sitzen auf Stühlen im Wartezimmer und lesen Zeitschriften",
+   "bad": false,
+   "img": "img/bank/de/wartezimmer.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "жалобы (на здоровье)"
    },
    "ex": "Was für Beschwerden haben Sie?",
-   "scene": "ein Mann hält sich Rücken und Bauch, rote Schmerzpunkte leuchten an Kopf, Rücken und Bauch"
+   "scene": "ein Mann hält sich Rücken und Bauch, rote Schmerzpunkte leuchten an Kopf, Rücken und Bauch",
+   "bad": false,
+   "img": "img/bank/de/beschwerden.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "грипп"
    },
    "ex": "Er hat Grippe und liegt im Bett.",
-   "scene": "ein kranker Mann liegt im Bett mit Fieberthermometer, Taschentüchern und Tee"
+   "scene": "ein kranker Mann liegt im Bett mit Fieberthermometer, Taschentüchern und Tee",
+   "bad": false,
+   "img": "img/bank/de/grippe.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "оглядати, обстежувати"
    },
    "ex": "Die Ärztin untersucht das Kind.",
-   "scene": "eine Ärztin hört ein Kind mit dem Stethoskop ab"
+   "scene": "eine Ärztin hört ein Kind mit dem Stethoskop ab",
+   "bad": false,
+   "img": "img/bank/de/untersuchen.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "міряти тиск"
    },
    "ex": "Ich messe jetzt Ihren Blutdruck.",
-   "scene": "eine Ärztin misst einem Mann mit einer Manschette am Oberarm den Blutdruck"
+   "scene": "eine Ärztin misst einem Mann mit einer Manschette am Oberarm den Blutdruck",
+   "bad": false,
+   "img": "img/bank/de/blutdruck_messen.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "рецепт"
    },
    "ex": "Dieses Medikament gibt es nur mit Rezept.",
-   "scene": "eine Ärztin gibt einem Patienten ein kleines rosa Blatt mit grauen Linien, daneben eine Medizinflasche"
+   "scene": "eine Ärztin gibt einem Patienten ein kleines rosa Blatt mit grauen Linien, daneben eine Medizinflasche",
+   "bad": false,
+   "img": "img/bank/de/rezept.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "таблетка"
    },
    "ex": "Nehmen Sie eine Tablette nach dem Essen.",
-   "scene": "eine Hand hält eine weiße Tablette, daneben ein Glas Wasser"
+   "scene": "eine Hand hält eine weiße Tablette, daneben ein Glas Wasser",
+   "bad": false,
+   "img": "img/bank/de/tablette.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "быть на больничном"
    },
    "ex": "Ich bin bis Freitag krankgeschrieben.",
-   "scene": "ein Mann mit Schal sitzt mit Tee auf dem Sofa, vor ihm liegt ein gelbes Attest, sein Bürostuhl ist leer"
+   "scene": "ein Mann mit Schal sitzt mit Tee auf dem Sofa, vor ihm liegt ein gelbes Attest, sein Bürostuhl ist leer",
+   "bad": false,
+   "img": "img/bank/de/krankgeschrieben_sein.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "экстренный случай"
    },
    "ex": "",
-   "scene": "ein Rettungswagen mit Blaulicht, Sanitäter schieben eine Trage"
+   "scene": "ein Rettungswagen mit Blaulicht, Sanitäter schieben eine Trage",
+   "bad": false,
+   "img": "img/bank/de/notfall.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "скасувати (прийом)"
    },
    "ex": "",
-   "scene": "eine Frau telefoniert mit bedauerndem Gesicht, im Kalender daneben ist ein Tag rot durchgestrichen"
+   "scene": "eine Frau telefoniert mit bedauerndem Gesicht, im Kalender daneben ist ein Tag rot durchgestrichen",
+   "bad": false,
+   "img": "img/bank/de/absagen.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "направление (к врачу)"
    },
    "ex": "",
-   "scene": "ein Hausarzt gibt einer Patientin ein Blatt, ein Pfeil führt von seiner Tür zu einer Tür mit Augen-Symbol"
+   "scene": "ein Hausarzt gibt einer Patientin ein Blatt, ein Pfeil führt von seiner Tür zu einer Tür mit Augen-Symbol",
+   "bad": false,
+   "img": "img/bank/de/ueberweisung.webp"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "n": 8,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "бесконтактно"
    },
    "ex": "Ich zahle kontaktlos.",
-   "scene": "eine Hand hält eine Bankkarte über ein Kartenlesegerät, kleine Funkwellen dazwischen"
+   "scene": "eine Hand hält eine Bankkarte über ein Kartenlesegerät, kleine Funkwellen dazwischen",
+   "bad": false,
+   "img": "img/bank/de/kontaktlos.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "сдавать"
    },
    "ex": "Ich möchte Flaschen abgeben.",
-   "scene": "ein Mann schiebt leere Pfandflaschen in den Rückgabeautomaten im Supermarkt"
+   "scene": "ein Mann schiebt leere Pfandflaschen in den Rückgabeautomaten im Supermarkt",
+   "bad": false,
+   "img": "img/bank/de/abgeben.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "руководитель отдела персонала"
    },
    "ex": "Ich war Assistentin des Personalleiters.",
-   "scene": "ein Mann im Anzug führt an seinem Schreibtisch ein Bewerbungsgespräch, vor ihm liegen Mappen mit Porträtfotos"
+   "scene": "ein Mann im Anzug führt an seinem Schreibtisch ein Bewerbungsgespräch, vor ihm liegen Mappen mit Porträtfotos",
+   "bad": false,
+   "img": "img/bank/de/personalleiter.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "консультант-специалист (о женщине)"
    },
    "ex": "Ich habe als Fachberaterin angefangen.",
-   "scene": "eine Beraterin mit Headset und Tablet erklärt einem Kunden am Tisch etwas, leere Diagramme daneben"
+   "scene": "eine Beraterin mit Headset und Tablet erklärt einem Kunden am Tisch etwas, leere Diagramme daneben",
+   "bad": false,
+   "img": "img/bank/de/fachberaterin.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "частные клиенты"
    },
    "ex": "Ich habe Privatkunden beraten.",
-   "scene": "eine Bankangestellte berät eine Familie in Alltagskleidung am Schalter"
+   "scene": "eine Bankangestellte berät eine Familie in Alltagskleidung am Schalter",
+   "bad": false,
+   "img": "img/bank/de/privatkunden.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "социальные выплаты и льготы"
    },
    "ex": "Ich habe Unterlagen zu Sozialleistungen geprüft.",
-   "scene": "eine Hand reicht einer Familie mit Kind einen Umschlag mit Münzen und einem Herz, dahinter ein Amtsgebäude"
+   "scene": "eine Hand reicht einer Familie mit Kind einen Umschlag mit Münzen und einem Herz, dahinter ein Amtsgebäude",
+   "bad": false,
+   "img": "img/bank/de/sozialleistungen.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "контроллинг"
    },
    "ex": "Im HR-Controlling habe ich Daten analysiert.",
-   "scene": "eine Analystin prüft mit einer Lupe Balken- und Liniendiagramme auf zwei Bildschirmen"
+   "scene": "eine Analystin prüft mit einer Lupe Balken- und Liniendiagramme auf zwei Bildschirmen",
+   "bad": false,
+   "img": "img/bank/de/controlling.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "основа для решения"
    },
    "ex": "Die Zahlen waren eine Entscheidungsgrundlage für die HR-Leitung.",
-   "scene": "eine Chefin steht vor zwei Türen und schaut auf ein Blatt mit Diagrammen, das ihr den Weg zeigt"
+   "scene": "eine Chefin steht vor zwei Türen und schaut auf ein Blatt mit Diagrammen, das ihr den Weg zeigt",
+   "bad": false,
+   "img": "img/bank/de/entscheidungsgrundlage.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "поездка, путешествие"
    },
    "ex": "Ich habe auch Reisen organisiert.",
-   "scene": "ein Koffer, ein Reisepass ohne Schrift, eine Landkarte und ein kleiner Zug"
+   "scene": "ein Koffer, ein Reisepass ohne Schrift, eine Landkarte und ein kleiner Zug",
+   "bad": false,
+   "img": "img/bank/de/reise.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "общий, в целом"
    },
    "ex": "Ich habe Kunden zu allgemeinen Bankdienstleistungen beraten.",
-   "scene": "ein großer Kreis umschließt viele verschiedene kleine Symbole: Haus, Auto, Buch, Apfel, Uhr ohne Ziffern"
+   "scene": "ein großer Kreis umschließt viele verschiedene kleine Symbole: Haus, Auto, Buch, Apfel, Uhr ohne Ziffern",
+   "bad": false,
+   "img": "img/bank/de/allgemein.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "скаржитися на"
    },
    "ex": "Sie beschwert sich über den Hund.",
-   "scene": "eine verärgerte Frau spricht mit dem Hausmeister und zeigt auf einen laut bellenden Hund"
+   "scene": "eine verärgerte Frau spricht mit dem Hausmeister und zeigt auf einen laut bellenden Hund",
+   "bad": false,
+   "img": "img/bank/de/beschweren_ueber.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "сделать тише"
    },
    "ex": "Dreh die Musik runter!",
-   "scene": "eine Hand dreht den Lautstärkeregler einer Musikanlage zurück, die Schallwellen werden kleiner"
+   "scene": "eine Hand dreht den Lautstärkeregler einer Musikanlage zurück, die Schallwellen werden kleiner",
+   "bad": false,
+   "img": "img/bank/de/runterdrehen.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "коридор, прихожая"
    },
    "ex": "Im Flur ist es dunkel.",
-   "scene": "ein Wohnungsflur mit Garderobe, Schuhen und mehreren Türen"
+   "scene": "ein Wohnungsflur mit Garderobe, Schuhen und mehreren Türen",
+   "bad": false,
+   "img": "img/bank/de/flur.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "детская коляска"
    },
    "ex": "Der Kinderwagen ist neu.",
-   "scene": "ein moderner Kinderwagen im Park"
+   "scene": "ein moderner Kinderwagen im Park",
+   "bad": false,
+   "img": "img/bank/de/kinderwagen.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "подвал для велосипедов"
    },
    "ex": "Mein Rad steht im Fahrradkeller.",
-   "scene": "viele Fahrräder stehen in Ständern in einem Kellerraum"
+   "scene": "viele Fahrräder stehen in Ständern in einem Kellerraum",
+   "bad": false,
+   "img": "img/bank/de/fahrradkeller.webp"
   }
  ]
 }

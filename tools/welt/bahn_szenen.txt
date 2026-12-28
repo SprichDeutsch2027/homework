@@ -1,0 +1,721 @@
+# 28.12.2026: житель на станции просит о помощи. «## линия уровень голос имя», «A» — житель, «+» — верный ответ, «-» — неверные; уровни a (A1–A2), b (B1–B2), c (C1)
+## 01 a f Mia
+A | Hallo! Das ist mein Familienfoto. Hast du auch Geschwister? | Привіт! Це моє сімейне фото. У тебе теж є брати чи сестри? | Привет! Это моё семейное фото. У тебя тоже есть братья или сёстры?
++ | Ja, ich habe einen Bruder. | Так, у мене є брат. | Да, у меня есть брат.
+- | Ja, ich habe einen Termin. | Так, у мене є запис. | Да, у меня есть запись.
+- | Nein, ich habe keinen Hunger. | Ні, я не хочу їсти. | Нет, я не хочу есть.
+A | Schön! Meine Oma wird morgen achtzig. Was kann ich ihr schenken? | Гарно! Моїй бабусі завтра виповнюється вісімдесят. Що мені їй подарувати? | Здорово! Моей бабушке завтра исполняется восемьдесят. Что мне ей подарить?
++ | Schenk ihr doch ein Fotoalbum! | Подаруй їй фотоальбом! | Подари ей фотоальбом!
+- | Sie ist seit gestern krank. | Вона зі вчора хворіє. | Она со вчера болеет.
+- | Ich komme um acht Uhr. | Я прийду о восьмій. | Я приду в восемь.
+A | Super Idee, das mache ich! | Супер ідея, так і зроблю! | Супер идея, так и сделаю!
+## 01 b m Jonas
+A | Unsere Tochter ist vierzehn und redet kaum noch mit uns. Kennst du das? | Нашій доньці чотирнадцять, і вона майже не розмовляє з нами. Тобі це знайомо? | Нашей дочери четырнадцать, и она почти не разговаривает с нами. Тебе это знакомо?
++ | Ja, in dem Alter ist das ganz normal. | Так, у цьому віці це цілком нормально. | Да, в этом возрасте это совершенно нормально.
+- | Ja, die Tasche war im Angebot. | Так, сумка була зі знижкою. | Да, сумка была со скидкой.
+- | Nein, ich habe schon gekündigt. | Ні, заява на звільнення вже подана. | Нет, заявление об уходе уже подано.
+A | Und was würdest du an unserer Stelle machen? | А яка твоя порада? | А что посоветуешь?
++ | Ich würde ihr Zeit lassen und einfach da sein. | Дати їй час і просто бути поруч. | Дать ей время и просто быть рядом.
+- | Ich würde den Zug um neun nehmen. | Я б поїхав потягом о дев'ятій. | Я бы поехал поездом в девять.
+- | Ich hätte gern zwei Karten für heute. | Мені, будь ласка, два квитки на сьогодні. | Мне, пожалуйста, два билета на сегодня.
+A | Du hast recht. Das nimmt mir ein bisschen Druck. | Твоя правда. Мені трохи легше. | Верно говоришь. Мне немного легче.
+## 01 c f Helene
+A | Zu Weihnachten kommen wieder alle, und ich ahne schon, dass es kracht. | На Різдво знову всі зберуться, і я вже відчуваю, що буде сварка. | На Рождество опять все соберутся, и я уже чувствую, что будет ссора.
++ | Woran entzündet sich der Streit denn meistens? | А через що сварка зазвичай спалахує? | А из-за чего ссора обычно вспыхивает?
+- | Dann würde ich den Kamin besser reinigen lassen. | Тоді краще дати почистити камін. | Тогда лучше дать почистить камин.
+- | Das Feuerwerk haben wir dieses Jahr auch verpasst. | Феєрверк цього року ми теж пропустили. | Фейерверк в этом году мы тоже пропустили.
+A | Am Erbe. Mein Bruder fühlt sich übergangen, sagt es aber nie offen. | Через спадщину. Мій брат почувається обділеним, але ніколи не каже цього прямо. | Из-за наследства. Мой брат чувствует себя обделённым, но никогда не говорит об этом прямо.
++ | Vielleicht sprichst du es vorher unter vier Augen an. | Може, поговориш із ним про це заздалегідь наодинці. | Может, поговоришь с ним об этом заранее наедине.
+- | Dann sollte er unbedingt eine Brille tragen. | Тоді йому обов'язково треба носити окуляри. | Тогда ему обязательно нужно носить очки.
+- | Hauptsache, alle hören es beim Essen. | Головне, щоб усі почули це за столом. | Главное, чтобы все услышали это за столом.
+A | Du meinst, bevor der Braten auf dem Tisch steht. Klug! | Тобто ще до того, як печеня буде на столі. Розумно! | То есть ещё до того, как жаркое будет на столе. Умно!
+## 02 a f Mia
+A | Hallo! Ich ziehe heute um. Hilfst du mir mit dem Tisch? | Привіт! Я сьогодні переїжджаю. Допоможеш мені зі столом? | Привет! Я сегодня переезжаю. Поможешь мне со столом?
++ | Klar! Wohin soll der Tisch? | Звісно! Куди його поставити? | Конечно! Куда его поставить?
+- | Klar! Wann fährt der Bus? | Звісно! Коли їде автобус? | Конечно! Когда едет автобус?
+- | Nein danke, ich bin satt. | Ні, дякую, я не хочу їсти. | Нет, спасибо, я не хочу есть.
+A | Ins Wohnzimmer, ans Fenster. Ist der schwer? | У вітальню, до вікна. Він важкий? | В гостиную, к окну. Он тяжёлый?
++ | Ein bisschen, aber zu zweit geht das. | Трохи, але вдвох впораємось. | Немного, но вдвоём справимся.
+- | Ja, er kommt aus Berlin. | Так, він із Берліна. | Да, он из Берлина.
+- | Nein, das Zimmer ist frei. | Ні, кімната вільна. | Нет, комната свободна.
+A | Danke! Jetzt sieht es schon nach Zuhause aus. | Дякую! Тепер це вже схоже на дім. | Спасибо! Теперь это уже похоже на дом.
+## 02 b m Herr Kurz
+A | Sie möchten die Wohnung mieten? Es gibt noch zwanzig andere Bewerber. | Ви хочете винайняти квартиру? Є ще двадцять інших охочих. | Вы хотите снять квартиру? Есть ещё двадцать других желающих.
++ | Ich verdiene regelmäßig und rauche nicht. | Я маю постійний заробіток і не палю. | У меня постоянный заработок, и я не курю.
+- | Ich nehme zwanzig Stück, bitte. | Мені двадцять штук, будь ласка. | Мне двадцать штук, пожалуйста.
+- | Meine Nachbarn sind leider sehr laut. | Мої сусіди, на жаль, дуже галасливі. | Мои соседи, к сожалению, очень шумные.
+A | Das klingt gut. Haben Sie die Unterlagen dabei? | Звучить добре. Документи у вас із собою? | Звучит хорошо. Документы у вас с собой?
++ | Ja, hier sind die letzten drei Gehaltsabrechnungen. | Так, ось останні три розрахунки зарплати. | Да, вот последние три расчётных листка.
+- | Nein, der Aufzug ist kaputt. | Ні, ліфт зламаний. | Нет, лифт сломан.
+- | Ja, die Küche ist wirklich schön hell. | Так, кухня справді гарна, світла. | Да, кухня правда красивая, светлая.
+A | Sehr ordentlich. Ich melde mich bis Freitag bei Ihnen. | Дуже охайно. Я озвуся до п'ятниці. | Очень аккуратно. Я свяжусь с вами до пятницы.
+## 02 c f Petra
+A | Unser Viertel wird immer schicker, und meine alten Nachbarn verschwinden. | Наш район стає дедалі моднішим, а мої давні сусіди зникають. | Наш район становится всё моднее, а мои старые соседи исчезают.
++ | Weil sie sich die Mieten nicht mehr leisten können? | Бо вони вже не можуть дозволити собі таку оренду? | Потому что они больше не могут позволить себе такую аренду?
+- | Dann sollten wir die Polizei rufen und sie suchen. | Тоді треба викликати поліцію і шукати їх. | Тогда надо вызвать полицию и искать их.
+- | Weil die Kleidung jetzt im Angebot ist? | Бо на одяг зараз знижка? | Потому что на одежду сейчас скидка?
+A | Genau. Und wer sich beschwert, gilt gleich als Spielverderber. | Саме так. А хто скаржиться, той одразу «псує всім свято». | Именно. А кто жалуется, тот сразу «портит всем праздник».
++ | Schließt euch zusammen, allein erreicht man da wenig. | Об'єднайтеся, наодинці тут мало чого досягнеш. | Объединитесь, в одиночку тут мало чего добьёшься.
+- | Dann spielt doch lieber etwas anderes. | Тоді краще зіграйте в щось інше. | Тогда лучше сыграйте во что-нибудь другое.
+- | Seid froh, dass das Problem jetzt gelöst ist. | Радійте, що проблему вже вирішено. | Радуйтесь, что проблема уже решена.
+A | Morgen trifft sich die Mieterinitiative. Komm doch mit! | Завтра збирається ініціатива орендарів. Ходімо разом! | Завтра собирается инициатива жильцов. Пойдём вместе!
+## 03 a m Emil
+A | Guten Tag! Was darf es sein? | Добрий день! Що бажаєте? | Добрый день! Что желаете?
++ | Ein Kilo Äpfel, bitte. | Кілограм яблук, будь ласка. | Килограмм яблок, пожалуйста.
+- | Ein Kilo Milch, bitte. | Кілограм молока, будь ласка. (молоко — літр) | Килограмм молока, пожалуйста. (молоко — литр)
+- | Einen Liter Äpfel, bitte. | Літр яблук, будь ласка. | Литр яблок, пожалуйста.
+A | Gern. Möchten Sie eine Tüte? | Прошу. Бажаєте пакет? | Пожалуйста. Хотите пакет?
++ | Nein danke, ich habe eine Tasche. | Ні, дякую, у мене є сумка. | Нет, спасибо, у меня есть сумка.
+- | Nein danke, ich trinke keinen Kaffee. | Ні, дякую, я не п'ю каву. | Нет, спасибо, я не пью кофе.
+- | Ja, heute ist es kalt. | Так, сьогодні холодно. | Да, сегодня холодно.
+A | Sehr gut! Und der Apfel hier ist für Sie. | Дуже добре! А це яблуко для вас. | Очень хорошо! А это яблоко для вас.
+## 03 b f Rosa
+A | Heute Abend kommen sechs Gäste, und einer isst kein Fleisch. Was koche ich nur? | Сьогодні ввечері прийде шестеро гостей, і один не їсть м'яса. Що ж мені готувати? | Сегодня вечером придут шесть гостей, и один не ест мяса. Что же мне приготовить?
++ | Mach doch einen Gemüseauflauf für alle. | Зроби для всіх овочеву запіканку. | Сделай для всех овощную запеканку.
+- | Mach doch einen Braten für alle. | Зроби для всіх печеню. (а один не їсть м'яса) | Сделай для всех жаркое. (а один не ест мяса)
+- | Bestell doch sechs Stühle für morgen. | Замов шість стільців на завтра. | Закажи шесть стульев на завтра.
+A | Gute Idee! Und wenn jemand Käse nicht verträgt? | Гарна ідея! А якщо хтось не переносить сир? | Хорошая идея! А если кто-то не переносит сыр?
++ | Dann lass eine Ecke ohne Käse. | Тоді залиш один край без сиру. | Тогда оставь один край без сыра.
+- | Dann nimm einfach doppelt so viel Käse. | Тоді візьми вдвічі більше сиру. | Тогда возьми вдвое больше сыра.
+- | Dann verträgt ihr euch bestimmt wieder. | Тоді ви точно помиритеся. | Тогда вы точно помиритесь.
+A | Du bist mein Retter. Bleib doch auch zum Essen! | Мій порятунок! Залишайся теж на вечерю! | Моё спасение! Оставайся тоже на ужин!
+## 03 c m Herr Falk
+A | Der Kritiker schreibt, meine Küche sei „solide“. Das ist doch ein Kompliment, oder? | Критик пише, що моя кухня «солідна». Це ж комплімент, так? | Критик пишет, что моя кухня «добротная». Это же комплимент, да?
++ | Naja, zwischen den Zeilen heißt das eher: langweilig. | Ну, між рядками це радше означає: нудна. | Ну, между строк это скорее значит: скучная.
+- | Ja, er lobt den stabilen Tisch in der Küche. | Так, він хвалить міцний стіл на кухні. | Да, он хвалит крепкий стол на кухне.
+- | Nein, er wollte sicher die Rechnung sehen. | Ні, він, мабуть, хотів побачити рахунок. | Нет, он, наверное, хотел увидеть счёт.
+A | Autsch. Soll ich mich beschweren oder die Karte ändern? | Ой. Мені поскаржитися чи змінити меню? | Ой. Мне пожаловаться или изменить меню?
++ | Weder noch: Lad ihn zu deinem mutigsten Gericht ein. | Ні те, ні інше: запроси його на свою найсміливішу страву. | Ни то, ни другое: пригласи его на своё самое смелое блюдо.
+- | Zahl lieber bar, das geht schneller. | Краще заплати готівкою, так швидше. | Лучше заплати наличными, так быстрее.
+- | Beides kostet leider acht Euro. | Обидва, на жаль, коштують вісім євро. | Оба, к сожалению, стоят восемь евро.
+A | Das hat Biss! Genau so mache ich es. | Оце смак! Саме так і зроблю. | Вот это дерзко! Именно так и сделаю.
+## 04 a f Frau Doktor Sommer
+A | Guten Tag! Was fehlt Ihnen denn? | Добрий день! Що вас турбує? | Добрый день! Что вас беспокоит?
++ | Ich habe seit gestern Halsschmerzen. | У мене з учора болить горло. | У меня со вчера болит горло.
+- | Mir fehlt noch ein Kilo Mehl. | Мені ще бракує кілограма борошна. | Мне ещё не хватает килограмма муки.
+- | Ich habe morgen Geburtstag. | У мене завтра день народження. | У меня завтра день рождения.
+A | Haben Sie auch Fieber? | Температура теж є? | Температура тоже есть?
++ | Ja, heute Morgen neununddreißig Grad. | Так, сьогодні вранці тридцять дев'ять. | Да, сегодня утром тридцать девять.
+- | Nein, ich habe kein Kleingeld. | Ні, у мене немає дрібних грошей. | Нет, у меня нет мелочи.
+- | Ja, zwei Schwestern. | Так, дві сестри. | Да, две сестры.
+A | Dann bleiben Sie drei Tage im Bett. Gute Besserung! | Тоді побудьте три дні в ліжку. Одужуйте! | Тогда побудьте три дня в постели. Выздоравливайте!
+## 04 b m Herr Brandt
+A | Praxis Doktor Sommer, guten Tag. Der nächste freie Termin ist in sechs Wochen. | Кабінет лікарки Зоммер, добрий день. Найближчий вільний запис — через шість тижнів. | Кабинет врача Зоммер, добрый день. Ближайшая свободная запись — через шесть недель.
++ | So lange kann ich mit den Schmerzen nicht warten. | Так довго я з цим болем чекати не можу. | Так долго я с этой болью ждать не могу.
+- | Dann bin ich ja noch pünktlich. | Тоді я ще встигаю. | Тогда я ещё успеваю.
+- | Schön, ich nehme sechs davon. | Чудово, візьму шість таких. | Отлично, возьму шесть таких.
+A | Dann kommen Sie morgen um acht in die Akutsprechstunde. Bringen Sie Zeit mit. | Тоді приходьте завтра о восьмій на терміновий прийом. Візьміть із собою час. | Тогда приходите завтра в восемь на срочный приём. Запаситесь временем.
++ | Vielen Dank! Brauche ich eine Überweisung? | Щиро дякую! Мені потрібне направлення? | Большое спасибо! Мне нужно направление?
+- | Danke, ich habe leider keine Uhr. | Дякую, але в мене немає годинника. | Спасибо, но у меня нет часов.
+- | Nein danke, ich schaue nur. | Ні, дякую, я тільки дивлюся. | Нет, спасибо, я только смотрю.
+A | Nein, nur Ihre Versichertenkarte. Bis morgen! | Ні, тільки картку страхування. До завтра! | Нет, только карточку страхования. До завтра!
+## 04 c f Schwester Karin
+A | Der Arzt sagt, die Operation sei „reine Routine“. Mir ist trotzdem mulmig. | Лікар каже, що операція — «чиста рутина». А мені все одно моторошно. | Врач говорит, что операция — «чистая рутина». А мне всё равно не по себе.
++ | Für ihn ist es Routine, für dich nicht. | Для нього це рутина, а для тебе — ні. | Для него это рутина, а для тебя — нет.
+- | Dann iss heute lieber etwas Leichtes. | Тоді з'їж сьогодні краще щось легке. | Тогда съешь сегодня лучше что-нибудь лёгкое.
+- | Rein ist hier alles, keine Sorge. | Тут усе чисте, не хвилюйся. | Здесь всё чистое, не волнуйся.
+A | Soll ich eine zweite Meinung einholen, oder wirkt das misstrauisch? | Чи запитати думку іншого лікаря, чи це виглядатиме як недовіра? | Узнать мнение другого врача, или это будет выглядеть как недоверие?
++ | Das ist dein gutes Recht, kein Misstrauen. | Це твоє повне право, а не недовіра. | Это твоё полное право, а не недоверие.
+- | Eine Meinung reicht völlig, wenn sie laut genug ist. | Однієї думки досить, якщо вона гучна. | Одного мнения достаточно, если оно громкое.
+- | Das wirkt nur mit viel Wasser. | Це діє лише з великою кількістю води. | Это действует только с большим количеством воды.
+A | Stimmt. Ich rufe gleich in der anderen Klinik an. | Справді. Зараз же подзвоню в іншу клініку. | Верно. Сейчас же позвоню в другую клинику.
+## 05 a f Nora
+A | Hey, du siehst müde aus. Alles gut bei dir? | Гей, ти маєш втомлений вигляд. У тебе все добре? | Эй, у тебя усталый вид. У тебя всё хорошо?
++ | Es geht. Ich habe schlecht geschlafen. | Так собі. Погано спалося. | Так себе. Плохо спалось.
+- | Es geht. Der Laden macht um acht auf. | Так собі. Крамниця відчиняється о восьмій. | Так себе. Магазин открывается в восемь.
+- | Ja, der Tee ist grün. | Так, чай зелений. | Да, чай зелёный.
+A | Oh, das kenne ich. Was machst du dann? | О, мені це знайомо. Що ти тоді робиш? | О, мне это знакомо. Что ты тогда делаешь?
++ | Ich gehe spazieren und höre Musik. | Я гуляю і слухаю музику. | Я гуляю и слушаю музыку.
+- | Ich bin Koch von Beruf. | За професією я кухар. | По профессии я повар.
+- | Ich möchte bitte zahlen. | Я хочу заплатити, будь ласка. | Я хочу заплатить, пожалуйста.
+A | Das probiere ich auch. Kommst du mit? | Я теж спробую. Підеш зі мною? | Я тоже попробую. Пойдёшь со мной?
+## 05 b m Tim
+A | Morgen muss ich vor hundert Leuten sprechen. Mir zittern jetzt schon die Knie. | Завтра мені виступати перед сотнею людей. У мене вже тремтять коліна. | Завтра мне выступать перед сотней людей. У меня уже дрожат колени.
++ | Atme tief durch. Die meisten sind auf deiner Seite. | Глибоко вдихни. Більшість — на твоєму боці. | Вдохни глубоко. Большинство на твоей стороне.
+- | Dann zieh dir eine lange Hose an. | Тоді одягни довгі штани. | Тогда надень длинные брюки.
+- | Hundert Euro sind wirklich zu viel. | Сто євро — це справді забагато. | Сто евро — это правда слишком много.
+A | Und wenn ich mitten im Satz alles vergesse? | А якщо я посеред речення все забуду? | А если я посреди предложения всё забуду?
++ | Dann machst du eine Pause und schaust auf deine Notizen. | Тоді зробиш паузу і глянеш у нотатки. | Тогда сделаешь паузу и посмотришь в заметки.
+- | Dann gehst du schnell nach Hause. | Тоді швидко підеш додому. | Тогда быстро уйдёшь домой.
+- | Dann hast du den Schlüssel sicher in der Jacke. | Тоді ключ точно в куртці. | Тогда ключ точно в куртке.
+A | Eine Pause … Das klingt sogar souverän. Danke! | Пауза… Це навіть звучить упевнено. Дякую! | Пауза… Это даже звучит уверенно. Спасибо!
+## 05 c f Vera
+A | Meine Freundin sagt ständig: „Nimm es nicht so schwer.“ Das macht mich rasend. | Подруга постійно каже: «Не бери близько до серця». Мене це доводить до сказу. | Подруга постоянно говорит: «Не принимай близко к сердцу». Меня это приводит в бешенство.
++ | Weil sie dein Gefühl damit wegwischt? | Бо цим вона відмахується від твого почуття? | Потому что этим она отмахивается от твоего чувства?
+- | Weil der Koffer zu viele Kilo hat? | Бо валіза заважка? | Потому что чемодан слишком тяжёлый?
+- | Weil du dich beim Fahren beeilen musst? | Бо тобі треба поспішати за кермом? | Потому что тебе надо спешить за рулём?
+A | Genau! Sie meint es ja gut, aber es kommt anders an. | Саме так! Вона ж бажає добра, але сприймається це інакше. | Именно! Она ведь желает добра, но воспринимается это иначе.
++ | Sag ihr doch, dass Zuhören dir mehr hilft als Rat. | Скажи їй, що тобі більше допомагає, коли слухають, ніж поради. | Скажи ей, что тебе больше помогает, когда слушают, чем советы.
+- | Dann kommt sie bestimmt mit dem nächsten Zug an. | Тоді вона точно приїде наступним потягом. | Тогда она точно приедет следующим поездом.
+- | Sag am besten nichts und melde dich nie wieder. | Краще нічого не кажи й більше ніколи не озивайся. | Лучше ничего не говори и больше никогда не объявляйся.
+A | Das hast du schön auf den Punkt gebracht. | Це дуже влучно сказано. | Это очень точно сказано.
+## 06 a m Herr Lang
+A | Willkommen im Team! Wie heißen Sie? | Вітаємо в команді! Як вас звати? | Добро пожаловать в команду! Как вас зовут?
++ | Freut mich! Ich bin neu im Team. | Дуже приємно! Я в команді вперше. | Очень приятно! Я в команде впервые.
+- | Freut mich! Ich bin zwei Kilo schwer. | Дуже приємно! Я важу два кілограми. | Очень приятно! Я вешу два килограмма.
+- | Danke, mir geht es gut. | Дякую, у мене все добре. (а питають ім'я) | Спасибо, у меня всё хорошо. (а спрашивают имя)
+A | Schön! Um zwölf machen wir Pause. Essen Sie mit uns? | Чудово! О дванадцятій у нас перерва. Пообідаєте з нами? | Отлично! В двенадцать у нас перерыв. Пообедаете с нами?
++ | Ja, gern! Wo ist die Kantine? | Так, залюбки! Де їдальня? | Да, с удовольствием! Где столовая?
+- | Ja, gern! Wo ist mein Zahnarzt? | Так, залюбки! Де мій стоматолог? | Да, с удовольствием! Где мой стоматолог?
+- | Nein, ich wohne im dritten Stock. | Ні, я живу на четвертому поверсі. | Нет, я живу на четвёртом этаже.
+A | Im Erdgeschoss, gleich rechts. Bis später! | На першому поверсі, одразу праворуч. До зустрічі! | На первом этаже, сразу направо. До встречи!
+## 06 b f Frau Peters
+A | Warum sollten wir gerade Sie einstellen? | Чому ми маємо взяти саме вас? | Почему мы должны взять именно вас?
++ | Weil ich Erfahrung habe und schnell Neues lerne. | Бо я маю досвід і швидко вчуся нового. | Потому что у меня есть опыт и я быстро учусь новому.
+- | Weil das Büro nah an meiner Lieblingsbäckerei liegt. | Бо офіс близько до моєї улюбленої пекарні. | Потому что офис рядом с моей любимой пекарней.
+- | Weil ich die Heizung schon eingestellt habe. | Бо опалення вже відрегульоване. | Потому что отопление уже отрегулировано.
+A | Und was machen Sie, wenn der Chef und Sie nicht einer Meinung sind? | А що ви робите, якщо ви з керівником не згодні? | А что вы делаете, если вы с руководителем не согласны?
++ | Ich sage meine Meinung ruhig und mit Argumenten. | Спокійно кажу свою думку й наводжу аргументи. | Спокойно говорю своё мнение и привожу аргументы.
+- | Ich kündige sofort und schließe die Tür laut. | Одразу звільняюся й гучно грюкаю дверима. | Сразу увольняюсь и громко хлопаю дверью.
+- | Ich nehme lieber einen Kaffee ohne Milch. | Краще візьму каву без молока. | Лучше возьму кофе без молока.
+A | Das gefällt mir. Wann können Sie anfangen? | Мені це подобається. Коли зможете почати? | Мне это нравится. Когда сможете начать?
+## 06 c m Herr Stein
+A | Wir sind hier eine große Familie. Da schaut keiner auf die Uhr. | Ми тут одна велика родина. Ніхто не дивиться на годинник. | Мы здесь одна большая семья. Никто не смотрит на часы.
++ | Heißt das, Überstunden werden nicht bezahlt? | Тобто понаднормові не оплачуються? | То есть сверхурочные не оплачиваются?
+- | Schön, dann bringe ich meine Oma mit. | Чудово, тоді я приведу бабусю. | Отлично, тогда я приведу бабушку.
+- | Das stört mich nicht, ich habe die Zeit am Handy. | Не заважає, у мене час на телефоні. | Не мешает, у меня время на телефоне.
+A | Nun ja, wir erwarten schon ein gewisses Engagement. | Ну, певної самовіддачі ми таки очікуємо. | Ну, определённой самоотдачи мы всё же ожидаем.
++ | Das haben Sie. Die Regelung hätte ich trotzdem gern schriftlich. | Вона буде. Але умови все ж прошу письмово. | Она будет. Но условия всё же прошу письменно.
+- | Dann engagiere ich gern einen Musiker für die Feier. | Тоді я залюбки найму музиканта на свято. | Тогда я с удовольствием найму музыканта на праздник.
+- | Gut, dann arbeite ich eben ohne Vertrag. | Добре, тоді попрацюю без договору. | Хорошо, тогда поработаю без договора.
+A | Verhandeln können Sie jedenfalls. Einverstanden. | Домовлятися ви точно вмієте. Згода. | Договариваться вы точно умеете. Согласен.
+## 07 a f Frau Klein
+A | Das macht zwölf Euro. Bar oder mit Karte? | З вас дванадцять євро. Готівкою чи карткою? | С вас двенадцать евро. Наличными или картой?
++ | Mit Karte, bitte. | Карткою, будь ласка. | Картой, пожалуйста.
+- | Mit Milch, bitte. | З молоком, будь ласка. | С молоком, пожалуйста.
+- | Mit dem Bus, bitte. | Автобусом, будь ласка. | На автобусе, пожалуйста.
+A | Brauchen Sie den Kassenbon? | Чек потрібен? | Чек нужен?
++ | Ja, bitte, für den Umtausch. | Так, будь ласка, для обміну. | Да, пожалуйста, для обмена.
+- | Ja, bitte, mit viel Eis. | Так, будь ласка, і багато льоду. | Да, пожалуйста, и много льда.
+- | Nein, ich bin nicht verheiratet. | Ні, я не в шлюбі. | Нет, я не в браке.
+A | Bitte schön. Einen schönen Tag noch! | Прошу. Гарного дня! | Пожалуйста. Хорошего дня!
+## 07 b m Herr Vogt
+A | Unterschreiben Sie heute, dann bekommen Sie den Kredit fast geschenkt! | Підпишіть сьогодні, і отримаєте кредит майже задарма! | Подпишите сегодня, и получите кредит почти даром!
++ | Wie hoch ist denn der effektive Jahreszins? | А яка реальна річна ставка? | А какая реальная годовая ставка?
+- | Danke, ein Geschenkpapier brauche ich nicht. | Дякую, подарунковий папір мені не потрібен. | Спасибо, подарочная бумага мне не нужна.
+- | Super, wo unterschreibe ich? | Супер, де підписати? (спершу дізнайся умови) | Супер, где подписать? (сначала узнай условия)
+A | Vierzehn Prozent. Aber das merken Sie bei kleinen Raten kaum! | Чотирнадцять відсотків. Але за малих внесків ви цього й не помітите! | Четырнадцать процентов. Но при маленьких взносах вы этого и не заметите!
++ | Am Ende zahle ich damit viel mehr zurück. Nein, danke. | У підсумку я поверну значно більше. Ні, дякую. | В итоге я верну намного больше. Нет, спасибо.
+- | Vierzehn Uhr passt mir sehr gut. | О чотирнадцятій мені дуже зручно. | В четырнадцать мне очень удобно.
+- | Dann nehme ich zwei Kredite. | Тоді візьму два кредити. | Тогда возьму два кредита.
+A | Schade. Mit Ihnen macht man keine Geschäfte. | Шкода. На вас не заробиш. | Жаль. На вас не заработаешь.
+## 07 c f Frau Adler
+A | Mein Neffe schwärmt von einer App, die jedes Jahr dreißig Prozent bringt. Garantiert! | Мій племінник у захваті від застосунку, що дає тридцять відсотків на рік. Гарантовано! | Мой племянник в восторге от приложения, которое даёт тридцать процентов в год. Гарантированно!
++ | Wo hohe Rendite garantiert wird, ist meistens etwas faul. | Де гарантують високий прибуток, там зазвичай щось нечисто. | Где гарантируют высокую доходность, там обычно что-то нечисто.
+- | Dann sollte er weniger am Handy sitzen. | Тоді йому варто менше сидіти в телефоні. | Тогда ему стоит меньше сидеть в телефоне.
+- | Dreißig Grad sind für April ungewöhnlich. | Тридцять градусів — незвично для квітня. | Тридцать градусов — необычно для апреля.
+A | Aber er hat schon Geld ausgezahlt bekommen! | Але йому вже виплачували гроші! | Но ему уже выплачивали деньги!
++ | Das gehört oft zur Masche: Erst Vertrauen, dann der große Verlust. | Це часто частина схеми: спершу довіра, потім велика втрата. | Это часто часть схемы: сначала доверие, потом большая потеря.
+- | Dann kann er ja die nächste Runde bezahlen. | Тоді хай пригощає всіх. | Тогда пусть угощает всех.
+- | Na dann ist ja alles in Ordnung. | Ну, тоді все гаразд. | Ну, тогда всё в порядке.
+A | Ich rufe ihn sofort an, bevor er sein Erspartes einzahlt. | Зараз же подзвоню йому, поки він не вклав заощадження. | Сейчас же позвоню ему, пока он не вложил сбережения.
+## 08 a f Frau Berg
+A | Guten Morgen! Warum kommst du so spät? | Доброго ранку! Чому так пізно? | Доброе утро! Почему так поздно?
++ | Entschuldigung, der Bus hatte Verspätung. | Вибачте, автобус запізнився. | Извините, автобус опоздал.
+- | Entschuldigung, der Bus ist blau. | Вибачте, автобус синій. | Извините, автобус синий.
+- | Danke, gleichfalls! | Дякую, навзаєм! | Спасибо, взаимно!
+A | Kein Problem. Hast du die Hausaufgabe gemacht? | Нічого. Домашнє завдання зроблено? | Ничего. Домашнее задание сделано?
++ | Ja, aber eine Frage habe ich noch. | Так, але в мене є ще одне питання. | Да, но у меня есть ещё один вопрос.
+- | Ja, aber die Suppe ist kalt. | Так, але суп холодний. | Да, но суп холодный.
+- | Nein, das Haus ist zu groß. | Ні, будинок завеликий. | Нет, дом слишком большой.
+A | Sehr gut! Fragen sind immer willkommen. | Дуже добре! Питання завжди вітаються. | Очень хорошо! Вопросы всегда приветствуются.
+## 08 b m Leo
+A | Ich lerne jeden Tag zwei Stunden Vokabeln, und am nächsten Morgen ist alles weg. | Я щодня дві години вчу слова, а наступного ранку все зникає. | Я каждый день два часа учу слова, а на следующее утро всё исчезает.
++ | Wiederhol lieber kurz, aber mit Abstand. | Краще повторюй коротко, але з перервами в часі. | Лучше повторяй коротко, но с промежутками во времени.
+- | Dann schließ nachts besser die Tür ab. | Тоді краще зачиняй двері на ніч. | Тогда лучше запирай дверь на ночь.
+- | Lern doch einfach vier Stunden am Stück. | Вчи просто чотири години поспіль. | Учи просто четыре часа подряд.
+A | Und woran merke ich, dass ein Wort wirklich sitzt? | А як зрозуміти, що слово справді засвоєне? | А как понять, что слово действительно усвоено?
++ | Wenn du es im Gespräch benutzt, ohne nachzudenken. | Коли вживаєш його в розмові, не замислюючись. | Когда употребляешь его в разговоре, не задумываясь.
+- | Wenn der Stuhl bequem genug ist. | Коли стілець достатньо зручний. | Когда стул достаточно удобный.
+- | Wenn du es einmal gelesen hast. | Коли раз його прочитаєш. | Когда раз его прочитаешь.
+A | Dann rede ich ab heute einfach mehr. Mit dir zum Beispiel! | Тоді від сьогодні я просто більше говоритиму. Наприклад, з тобою! | Тогда с сегодняшнего дня я просто буду больше говорить. Например, с тобой!
+## 08 c f Professorin Weber
+A | Ihre Arbeit ist ordentlich. Mir fehlt allerdings ein wenig Ihre eigene Stimme. | Ваша робота охайна. Але мені трохи бракує вашого власного голосу. | Ваша работа аккуратная. Но мне немного не хватает вашего собственного голоса.
++ | Sie meinen, ich gebe zu viel wieder und bewerte zu wenig? | Тобто я забагато переказую й замало оцінюю? | То есть я слишком много пересказываю и мало оцениваю?
+- | Soll ich beim nächsten Mal lauter sprechen? | Наступного разу мені говорити голосніше? | В следующий раз мне говорить громче?
+- | Entschuldigung, ich war letzte Woche erkältet. | Вибачте, минулого тижня в мене була застуда. | Извините, на прошлой неделе у меня была простуда.
+A | Genau. Wo stehen Sie denn selbst in dieser Debatte? | Саме так. А яка ваша власна позиція в цій дискусії? | Именно. А какова ваша собственная позиция в этой дискуссии?
++ | Offen gesagt, überzeugt mich keine der beiden Seiten ganz. | Чесно кажучи, жодна зі сторін не переконує мене до кінця. | Честно говоря, ни одна из сторон не убеждает меня до конца.
+- | Ganz hinten, neben der Tür. | У самому кінці, біля дверей. | В самом конце, у двери.
+- | Meistens stehe ich um sieben auf. | Зазвичай я встаю о сьомій. | Обычно я встаю в семь.
+A | Schreiben Sie genau das hinein, und die Arbeit gewinnt sofort. | Напишіть саме це, і робота одразу виграє. | Напишите именно это, и работа сразу выиграет.
+## 09 b m Doktor Funk
+A | Schau, das Ei schwimmt! Weißt du, was ich ins Wasser getan habe? | Дивись, яйце плаває! Знаєш, що я додав у воду? | Смотри, яйцо плавает! Знаешь, что я добавил в воду?
++ | Bestimmt Salz, dadurch wird das Wasser dichter. | Мабуть, сіль: через неї вода стає густішою. | Наверное, соль: из-за неё вода становится плотнее.
+- | Bestimmt das Handtuch, es ist noch nass. | Мабуть, рушник, він ще мокрий. | Наверное, полотенце, оно ещё мокрое.
+- | Bestimmt eine Schwimmweste. | Мабуть, рятувальний жилет. | Наверное, спасательный жилет.
+A | Richtig! Und wie beweisen wir, dass es wirklich am Salz liegt? | Правильно! А як довести, що справа саме в солі? | Правильно! А как доказать, что дело именно в соли?
++ | Wir machen denselben Versuch noch einmal ohne Salz. | Повторимо той самий дослід без солі. | Повторим тот же опыт без соли.
+- | Wir essen das Ei und warten ab. | З'їмо яйце й почекаємо. | Съедим яйцо и подождём.
+- | Wir glauben es einfach, das reicht. | Просто повіримо, цього досить. | Просто поверим, этого достаточно.
+A | Du denkst wie ein echter Profi. Weiter so! | Ти мислиш як справжній профі. Так тримати! | Ты мыслишь как настоящий профи. Так держать!
+## 09 c f Doktor Lind
+A | In der Zeitung steht: „Schokolade macht schlau.“ Und meine Studie dient als Beweis! | У газеті пишуть: «Шоколад робить розумнішим». І доказом слугує моє дослідження! | В газете пишут: «Шоколад делает умнее». И доказательством служит моё исследование!
++ | Und das hat die Studie gar nicht gezeigt? | А дослідження цього зовсім не показало? | А исследование этого вовсе не показало?
+- | Dann esse ich ab jetzt jeden Tag drei Tafeln. | Тоді я відтепер їм по три плитки на день. | Тогда я теперь ем по три плитки в день.
+- | Glückwunsch, dann sind Sie ja sehr schlau. | Вітаю, тоді ви дуже розумна. | Поздравляю, тогда вы очень умны.
+A | Nein! Wir haben nur einen Zusammenhang gefunden, keine Ursache. | Ні! Ми знайшли лише зв'язок, а не причину. | Нет! Мы нашли только связь, а не причину.
++ | Vielleicht können sich Wohlhabende einfach beides eher leisten. | Може, заможні просто частіше можуть дозволити собі й те, й інше. | Может, обеспеченные просто чаще могут позволить себе и то, и другое.
+- | Dann war die Schokolade wohl schon abgelaufen. | Тоді шоколад, мабуть, був прострочений. | Тогда шоколад, наверное, был просрочен.
+- | Eine Ursache finde ich auch im Supermarkt nicht. | Причину я й у супермаркеті не знаходжу. | Причину я и в супермаркете не нахожу.
+A | Endlich jemand, der weiterdenkt! Darf ich Sie zitieren? | Нарешті хтось думає далі! Можна вас процитувати? | Наконец кто-то думает дальше! Можно вас процитировать?
+## 10 a m Ben
+A | Hilfe! Mein Handy geht nicht mehr an. | Допоможіть! Мій телефон більше не вмикається. | Помогите! Мой телефон больше не включается.
++ | Vielleicht ist der Akku leer. | Може, акумулятор сів. | Может, аккумулятор сел.
+- | Vielleicht ist der Kühlschrank leer. | Може, холодильник порожній. | Может, холодильник пустой.
+- | Vielleicht ist morgen Montag. | Може, завтра понеділок. | Может, завтра понедельник.
+A | Ach ja! Hast du ein Ladekabel für mich? | А, точно! Маєш для мене зарядку? | А, точно! У тебя есть для меня зарядка?
++ | Ja, hier ist eins. Da ist die Steckdose. | Так, ось. А там розетка. | Да, вот. А там розетка.
+- | Ja, das Kabel kostet viel Zeit. | Так, кабель забирає багато часу. | Да, кабель отнимает много времени.
+- | Nein, ich habe keinen Hund. | Ні, в мене немає собаки. | Нет, у меня нет собаки.
+A | Es leuchtet wieder! Du hast mich gerettet. | Знову світиться! Дуже виручила ця порада. | Снова светится! Очень выручил этот совет.
+## 10 b f Oma Gerda
+A | Die Bank schreibt mir, ich soll auf diesen Link klicken, sonst sperren sie mein Konto! | Банк пише, щоб я натиснула на це посилання, бо заблокують рахунок! | Банк пишет, чтобы я нажала на эту ссылку, иначе заблокируют счёт!
++ | Nicht klicken! Das ist wahrscheinlich Betrug. | Не натискайте! Це, мабуть, шахрайство. | Не нажимайте! Это, скорее всего, мошенники.
+- | Klick schnell, bevor es zu spät ist! | Тисни швидше, поки не пізно! | Нажимай быстрее, пока не поздно! 
+- | Bei mir klickt die Tür auch immer. | У мене двері теж завжди клацають. | У меня дверь тоже всегда щёлкает.
+A | Aber da steht doch das Logo von meiner Bank! | Але ж там логотип мого банку! | Но там же логотип моего банка!
++ | Das kann jeder kopieren. Ruf lieber direkt bei der Bank an. | Його може скопіювати будь-хто. Краще подзвони просто в банк. | Его может скопировать кто угодно. Лучше позвони прямо в банк.
+- | Dann ist es bestimmt echt, kein Problem. | Тоді це точно справжнє, без проблем. | Тогда это точно настоящее, без проблем.
+- | Dann setz dich doch auf die Bank. | Тоді сядь на лавку. | Тогда сядь на скамейку.
+A | Du hast recht, die wissen von nichts. Danke, mein Schatz! | Твоя правда, вони про це нічого не знають. Дякую, золотко! | И правда, они ничего об этом не знают. Спасибо, золотце!
+## 10 c m Kai
+A | Mir ist egal, was die Konzerne über mich wissen. Ich habe nichts zu verbergen. | Мені байдуже, що корпорації про мене знають. Мені нема чого приховувати. | Мне всё равно, что корпорации обо мне знают. Мне нечего скрывать.
++ | Würdest du mir dann dein Handy entsperrt geben? | Тоді даси мені свій розблокований телефон? | Тогда дашь мне свой разблокированный телефон?
+- | Dann such noch einmal unter dem Sofa. | Тоді пошукай ще раз під диваном. | Тогда поищи ещё раз под диваном.
+- | Mir auch, ich nehme das kleine Menü. | Мені теж, візьму маленьке меню. | Мне тоже, возьму маленькое меню.
+A | Natürlich nicht! Das ist doch etwas ganz anderes. | Звісно, ні! Це ж зовсім інше. | Конечно, нет! Это же совсем другое.
++ | Eben. Privat heißt nicht verboten, sondern persönlich. | Отож. Приватне — це не заборонене, а особисте. | Вот именно. Личное — это не запретное, а своё.
+- | Stimmt, mein Handy ist auch ein anderes Modell. | Справді, у мене теж інша модель. | Верно, у меня тоже другая модель.
+- | Dann frage ich eben deinen Nachbarn nach dem Weg. | Тоді я спитаю дорогу у твого сусіда. | Тогда я спрошу дорогу у твоего соседа.
+A | Mist, jetzt hast du mich erwischt. | От чорт, тепер я спіймався. | Чёрт, вот теперь я попался.
+## 11 a f Lisa
+A | Hallo! Ist das dein Hund? Der ist ja süß! | Привіт! Це твій собака? Який милий! | Привет! Это твоя собака? Какая милая!
++ | Ja, das ist Bello. Er ist drei Jahre alt. | Так, це Белло. Йому три роки. | Да, это Белло. Ему три года.
+- | Ja, das ist Bello. Er kostet drei Euro. | Так, це Белло. Він коштує три євро. | Да, это Белло. Он стоит три евро.
+- | Nein danke, ich trinke Wasser. | Ні, дякую, я п'ю воду. | Нет, спасибо, я пью воду.
+A | Darf ich ihn streicheln? | Можна його погладити? | Можно его погладить?
++ | Ja, gern. Er ist ganz lieb. | Так, будь ласка. Він дуже лагідний. | Да, пожалуйста. Он очень ласковый.
+- | Ja, gern. Er ist ganz neu. | Так, будь ласка. Він зовсім новий. | Да, пожалуйста. Он совсем новый.
+- | Ja, aber nur mit Salat. | Так, але тільки з салатом. | Да, но только с салатом.
+A | Oh, er mag mich! Bis morgen, Bello! | О, я йому подобаюся! До завтра, Белло! | О, я ему нравлюсь! До завтра, Белло!
+## 11 b m Förster Holz
+A | Halt, bitte nicht füttern! Die Rehe werden sonst krank. | Стійте, не годуйте, будь ласка! Бо косулі захворіють. | Стойте, не кормите, пожалуйста! А то косули заболеют.
++ | Oh, das wusste ich nicht. Ist Brot für sie gefährlich? | Ой, це для мене новина. Хліб для них небезпечний? | Ой, это для меня новость. Хлеб для них опасен?
+- | Keine Sorge, ich bin gegen Katzen allergisch. | Не хвилюйтеся, у мене алергія на котів. | Не волнуйтесь, у меня аллергия на кошек.
+- | Gut, dann füttere ich eben den Baum. | Добре, тоді погодую дерево. | Хорошо, тогда покормлю дерево.
+A | Ja, sehr. Im Winter vertragen sie nur Heu und Rinde. | Так, дуже. Узимку їм можна тільки сіно й кору. | Да, очень. Зимой им можно только сено и кору.
++ | Dann beobachte ich sie lieber von Weitem. | Тоді краще спостерігатиму здалеку. | Тогда лучше понаблюдаю издалека.
+- | Dann bringe ich ihnen morgen Kuchen mit. | Тоді завтра принесу їм пиріг. | Тогда завтра принесу им пирог.
+- | Dann ist die Rinde wohl ausverkauft. | Тоді кора, мабуть, розпродана. | Тогда кора, наверное, распродана.
+A | So machen wir das. Schauen Sie, dort drüben, ein Hirsch! | Так і зробимо. Дивіться, он там олень! | Так и сделаем. Смотрите, вон там олень!
+## 11 c f Imke
+A | Seit der Wolf zurück ist, spricht unser Dorf über nichts anderes mehr. | Відколи повернувся вовк, у нашому селі ні про що інше не говорять. | С тех пор как вернулся волк, в нашей деревне ни о чём другом не говорят.
++ | Und du stehst zwischen den Fronten? | І ти між двох вогнів? | И ты между двух огней?
+- | Dann sollte der Wolf besser einen Deutschkurs machen. | Тоді вовкові варто піти на курси німецької. | Тогда волку стоит пойти на курсы немецкого.
+- | Schön, dass alle ihn zum Essen einladen. | Гарно, що всі запрошують його на обід. | Здорово, что все приглашают его на обед.
+A | Leider ja. Mein Bruder hat Schafe, meine Tochter ist beim Naturschutz. | На жаль, так. У брата вівці, а донька працює в охороні природи. | К сожалению, да. У брата овцы, а дочь работает в охране природы.
++ | Mit Zäunen und Herdenhunden wäre beiden geholfen. | Огорожі й сторожові собаки допомогли б обом. | Ограды и пастушьи собаки помогли бы обоим.
+- | Dann verkauf doch einfach deine Tochter. | Тоді просто продай доньку. | Тогда просто продай дочь.
+- | Hauptsache, der Wolf bekommt seinen eigenen Garten. | Головне, щоб у вовка був свій сад. | Главное, чтобы у волка был свой сад.
+A | Das schlage ich heute Abend vor. Wünsch mir Glück! | Запропоную це сьогодні ввечері. Побажай мені удачі! | Предложу это сегодня вечером. Пожелай мне удачи!
+## 12 a m Olaf
+A | Brr! Wie wird das Wetter morgen? | Брр! Яка завтра буде погода? | Брр! Какая завтра будет погода?
++ | Es schneit, und es wird sehr kalt. | Ітиме сніг, і буде дуже холодно. | Пойдёт снег, и будет очень холодно.
+- | Es ist halb neun. | Зараз пів на дев'яту. | Сейчас половина девятого.
+- | Es kostet zehn Euro. | Це коштує десять євро. | Это стоит десять евро.
+A | Oh nein! Was soll ich anziehen? | О ні! Що мені вдягти? | О нет! Что мне надеть?
++ | Eine warme Jacke und eine Mütze. | Теплу куртку і шапку. | Тёплую куртку и шапку.
+- | Eine Sonnenbrille und Sandalen. | Сонцезахисні окуляри й сандалі. | Солнечные очки и сандалии.
+- | Einen Teller und eine Gabel. | Тарілку й виделку. | Тарелку и вилку.
+A | Danke! Dann bauen wir morgen einen Schneemann! | Дякую! Тоді завтра ліпимо сніговика! | Спасибо! Тогда завтра лепим снеговика!
+## 12 b f Frau Wolf
+A | Halt! Der Joghurtbecher gehört doch nicht in die Papiertonne! | Стійте! Стаканчик від йогурту не кидають у контейнер для паперу! | Стойте! Стаканчик от йогурта не бросают в контейнер для бумаги!
++ | Ach so, kommt der in die gelbe Tonne? | А, то його в жовтий бак? | А, так его в жёлтый бак?
+- | Doch, der Joghurt schmeckt nach Papier. | Та ні, йогурт смакує папером. | Да нет, у йогурта вкус бумаги.
+- | Ach so, dann esse ich ihn später. | А, тоді з'їм його потім. | А, тогда съем его потом.
+A | Genau. Und der Deckel aus Alu muss ab. | Саме так. А кришечку з фольги треба зняти. | Именно. А крышечку из фольги нужно снять.
++ | Alles klar, dann trenne ich die beiden. | Зрозуміло, тоді розділю їх. | Понятно, тогда разделю их.
+- | Schade, die beiden waren so ein schönes Paar. | Шкода, вони були такою гарною парою. | Жаль, они были такой красивой парой.
+- | Gut, dann werfe ich alles in den Restmüll. | Добре, тоді викину все в загальне сміття. | Хорошо, тогда выброшу всё в общий мусор.
+A | Perfekt. So kann man wirklich etwas daraus machen. | Ідеально. Так із цього справді можна щось зробити. | Идеально. Так из этого правда можно что-то сделать.
+## 12 c m Herr Kohl
+A | Dieses T-Shirt ist „klimaneutral“, steht jedenfalls auf dem Etikett. | Ця футболка «кліматично нейтральна», принаймні так на етикетці. | Эта футболка «климатически нейтральная», по крайней мере так на этикетке.
++ | Steht da auch, wie das berechnet wurde? | А там написано, як це порахували? | А там написано, как это посчитали?
+- | Dann kann ich es also bei jedem Wetter tragen. | Отже, її можна носити за будь-якої погоди. | Значит, её можно носить в любую погоду.
+- | Neutral ist langweilig, ich nehme lieber Rot. | Нейтральне — нудне, краще візьму червоне. | Нейтральное — скучно, лучше возьму красное.
+A | Man pflanzt wohl irgendwo ein paar Bäume. | Мабуть, десь садять кілька дерев. | Наверное, где-то сажают несколько деревьев.
++ | Das klingt eher nach Greenwashing als nach Verantwortung. | Це більше схоже на зелений піар, ніж на відповідальність. | Это больше похоже на зелёный пиар, чем на ответственность.
+- | Bäume passen wirklich gut zu einem T-Shirt. | Дерева справді личать футболці. | Деревья правда идут футболке.
+- | Dann kaufen wir am besten gleich zehn davon. | Тоді краще одразу купити десять. | Тогда лучше сразу купить десять.
+A | Da ist was dran. Ich trage mein altes noch ein Jahr. | У цьому щось є. Поношу стару ще рік. | В этом что-то есть. Поношу старую ещё год.
+## 13 a f Anna
+A | Entschuldigung, wie komme ich zum Bahnhof? | Перепрошую, як пройти до вокзалу? | Извините, как пройти к вокзалу?
++ | Geradeaus und an der Ampel links. | Прямо, а на світлофорі ліворуч. | Прямо, а на светофоре налево.
+- | Gestern und am Abend links. | Учора, а ввечері ліворуч. | Вчера, а вечером налево.
+- | Der Bahnhof ist sehr alt. | Вокзал дуже старий. | Вокзал очень старый.
+A | Ist das weit? | Це далеко? | Это далеко?
++ | Nein, nur fünf Minuten zu Fuß. | Ні, лише п'ять хвилин пішки. | Нет, всего пять минут пешком.
+- | Nein, nur fünf Personen. | Ні, лише п'ять осіб. | Нет, всего пять человек.
+- | Ja, er ist sehr teuer. | Так, він дуже дорогий. | Да, он очень дорогой.
+A | Super, dann schaffe ich den Zug noch. Danke! | Супер, тоді я встигну на потяг. Дякую! | Супер, тогда я успею на поезд. Спасибо!
+## 13 b m Herr Bahr
+A | Ich kann es nicht glauben: Der Zug fällt aus, und um drei habe ich einen Termin! | Не можу повірити: потяг скасували, а о третій у мене зустріч! | Не могу поверить: поезд отменили, а в три у меня встреча!
++ | Gibt es eine andere Verbindung? Ich schaue in der App nach. | Є інший варіант? Зараз гляну в застосунку. | Есть другой вариант? Сейчас посмотрю в приложении.
+- | Zum Glück ist er nicht auf uns gefallen. | Добре, що він не впав на нас. | Хорошо, что он на нас не упал.
+- | Drei Termine sind wirklich zu viel. | Три зустрічі — це справді забагато. | Три встречи — это правда слишком много.
+A | Und? Komme ich noch rechtzeitig an? | Ну що? Я ще встигаю? | Ну что? Я ещё успеваю?
++ | Ja, mit dem Bus, wenn Sie sofort losgehen. | Так, автобусом, якщо вирушите просто зараз. | Да, на автобусе, если выйдете прямо сейчас.
+- | Ja, wenn Sie morgen losfahren. | Так, якщо вирушите завтра. | Да, если поедете завтра.
+- | Nein, das Ticket ist leider zu klein. | Ні, квиток, на жаль, замалий. | Нет, билет, к сожалению, слишком маленький.
+A | Sie sind ein Engel! Ich renne! | Ви просто ангел! Біжу! | Вы просто ангел! Бегу!
+## 13 c f Carla
+A | Früher war hier ein Fischerdorf. Heute kommen am Tag drei Kreuzfahrtschiffe. | Колись тут було рибальське село. А тепер щодня приходить три круїзні лайнери. | Раньше здесь была рыбацкая деревня. А теперь каждый день приходят три круизных лайнера.
++ | Und was bleibt davon bei den Einheimischen hängen? | А що з цього мають місцеві? | А что с этого имеют местные?
+- | Dann gibt es hier sicher sehr frischen Fisch. | Тоді тут точно дуже свіжа риба. | Тогда здесь точно очень свежая рыба.
+- | Schade, ich werde leicht seekrank. | Шкода, мене легко заколисує. | Жаль, меня легко укачивает.
+A | Wenig. Die Gäste schlafen und essen an Bord, wir haben den Müll. | Мало. Гості сплять і їдять на борту, а нам лишається сміття. | Мало. Гости спят и едят на борту, а нам остаётся мусор.
++ | Dann wäre eine Obergrenze ja nur konsequent. | Тоді обмеження кількості було б логічним. | Тогда ограничение количества было бы логичным.
+- | Dann sollte die Gemeinde noch mehr Schiffe einladen. | Тоді громаді варто запросити ще більше лайнерів. | Тогда общине стоит пригласить ещё больше лайнеров.
+- | Dann sind die Gäste wenigstens satt. | Тоді гості хоча б ситі. | Тогда гости хотя бы сыты.
+A | Genau darüber stimmen wir im Frühjahr ab. | Саме про це ми й голосуємо навесні. | Именно об этом мы и голосуем весной.
+## 14 a m Max
+A | Hallo! Wir spielen gleich Fußball. Machst du mit? | Привіт! Ми зараз гратимемо у футбол. Граєш із нами? | Привет! Мы сейчас будем играть в футбол. Играешь с нами?
++ | Gern! In welchem Team bin ich? | Залюбки! У якій я команді? | С удовольствием! В какой я команде?
+- | Gern! Mit Zucker, bitte. | Залюбки! З цукром, будь ласка. | С удовольствием! С сахаром, пожалуйста.
+- | Nein, der Ball ist rund. | Ні, м'яч круглий. | Нет, мяч круглый.
+A | Bei den Roten. Kannst du im Tor stehen? | У червоних. Можеш стати на ворота? | У красных. Можешь встать на ворота?
++ | Klar, das mache ich gern. | Звісно, це я люблю. | Конечно, это я люблю.
+- | Klar, das Tor ist im Garten. | Звісно, ворота в саду. | Конечно, ворота в саду.
+- | Nein, ich habe schon bezahlt. | Ні, вже оплачено. | Нет, уже оплачено.
+A | Los geht's! Drei, zwei, eins, Anpfiff! | Починаймо! Три, два, один, свисток! | Начинаем! Три, два, один, свисток!
+## 14 b f Trainerin Jana
+A | Du bist zu schnell gestartet, jetzt geht dir die Luft aus. | Занадто швидкий старт, і тепер тобі бракує повітря. | Слишком быстрый старт, и теперь тебе не хватает воздуха.
++ | Stimmt, ich bekomme Seitenstechen. Was hilft da? | Справді, коле в боці. Що допоможе? | Правда, колет в боку. Что поможет?
+- | Stimmt, das Fenster ist schon offen. | Справді, вікно вже відчинене. | Правда, окно уже открыто.
+- | Dann laufe ich jetzt noch schneller. | Тоді зараз побіжу ще швидше. | Тогда сейчас побегу ещё быстрее.
+A | Langsamer werden und tief ausatmen. Willst du aufhören? | Сповільнитися й глибоко видихати. Хочеш зупинитися? | Замедлиться и глубоко выдыхать. Хочешь остановиться?
++ | Nein, ich gehe kurz und laufe dann weiter. | Ні, трохи пройдуся і побіжу далі. | Нет, немного пройдусь и побегу дальше.
+- | Nein, ich höre lieber Radio. | Ні, краще послухаю радіо. | Нет, лучше послушаю радио.
+- | Ja, der Laden hat noch offen. | Так, крамниця ще відчинена. | Да, магазин ещё открыт.
+A | So gefällst du mir! Noch zwei Kilometer! | Оце мені подобається! Ще два кілометри! | Вот это мне нравится! Ещё два километра!
+## 14 c m Reporter Ulf
+A | Der Verein spricht von einem „Neuanfang“. Drei Trainer in einem Jahr! | Клуб говорить про «новий початок». Три тренери за рік! | Клуб говорит о «новом начале». Три тренера за год!
++ | Neuanfang ist wohl ein schönes Wort für Ratlosigkeit. | «Новий початок» — мабуть, гарне слово для безпорадності. | «Новое начало» — видимо, красивое слово для растерянности.
+- | Drei Trainer schaffen das Training sicher schneller. | Троє тренерів точно швидше проведуть тренування. | Три тренера точно быстрее проведут тренировку.
+- | Im Januar fangen doch alle neu an. | У січні ж усі починають знову. | В январе же все начинают заново.
+A | Darf ich das so schreiben? Der Vorstand liest mit. | Можна так і написати? Керівництво це читає. | Можно так и написать? Руководство это читает.
++ | Schreiben Sie lieber: „Der Verein sucht noch seine Linie.“ | Краще напишіть: «Клуб іще шукає свій шлях». | Лучше напишите: «Клуб ещё ищет свою линию».
+- | Dann soll der Vorstand sich bitte hinten anstellen. | Тоді хай керівництво стане в чергу. | Тогда пусть руководство встанет в очередь.
+- | Klar, und meine Kontonummer schreiben Sie dazu. | Звісно, і номер мого рахунку допишіть. | Конечно, и номер моего счёта допишите.
+A | Diplomatisch und trotzdem deutlich. Chapeau! | Дипломатично і водночас чітко. Знімаю капелюха! | Дипломатично и при этом ясно. Снимаю шляпу!
+## 15 a m Paketbote Udo
+A | Guten Tag! Ein Paket für Ihre Nachbarin. Nehmen Sie das an? | Добрий день! Посилка для вашої сусідки. Приймете? | Добрый день! Посылка для вашей соседки. Примете?
++ | Ja, natürlich. Wo soll ich unterschreiben? | Так, звісно. Де підписати? | Да, конечно. Где подписать?
+- | Ja, natürlich. Wo soll ich aussteigen? | Так, звісно. Де мені виходити? | Да, конечно. Где мне выходить?
+- | Nein, das Paket ist braun. | Ні, посилка коричнева. | Нет, посылка коричневая.
+A | Hier, bitte. Wie ist Ihr Name? | Ось тут, будь ласка. Як ваше прізвище? | Вот здесь, пожалуйста. Как ваша фамилия?
++ | Moment, ich buchstabiere. | Хвилинку, зараз назву по літерах. | Минутку, сейчас назову по буквам.
+- | Moment, ich koche gerade Suppe für Sie. | Хвилинку, я саме варю вам суп. | Минутку, я как раз варю вам суп.
+- | Danke, sehr gut. Und Ihnen? | Дякую, дуже добре. А ви? | Спасибо, очень хорошо. А вы?
+A | Danke! Ich lege ihr eine Karte in den Briefkasten. | Дякую! Покладу їй картку в поштову скриньку. | Спасибо! Положу ей карточку в почтовый ящик.
+## 15 b f Nele
+A | Schau mal, dieses Video hat drei Millionen Klicks. Das muss doch stimmen! | Глянь, у цього відео три мільйони переглядів. Отже, це правда! | Смотри, у этого видео три миллиона просмотров. Значит, это правда!
++ | Viele Klicks beweisen nichts. Wer hat es denn gemacht? | Багато переглядів нічого не доводить. А хто його зробив? | Много просмотров ничего не доказывает. А кто его сделал?
+- | Drei Millionen? Dann ist es ja noch viel wahrer! | Три мільйони? Тоді це ще більша правда! | Три миллиона? Тогда это ещё большая правда!
+- | Bei mir klickt nur der Kugelschreiber. | У мене клацає тільки ручка. | У меня щёлкает только ручка.
+A | Steht nicht dabei. Und eine Quelle finde ich auch nicht. | Не вказано. І джерела теж немає. | Не указано. И источника тоже нет.
++ | Dann teile es lieber nicht, bevor wir es geprüft haben. | Тоді краще не поширюй, поки ми не перевіримо. | Тогда лучше не делись им, пока мы не проверим.
+- | Dann teile es schnell mit allen. | Тоді швидко поділися з усіма. | Тогда быстро поделись со всеми.
+- | Im Park gibt es eine schöne Quelle. | У парку є гарне джерело. | В парке есть красивый родник.
+A | Du, das Bild ist von 2015! Gut, dass ich gefragt habe. | Слухай, це фото з 2015 року! Добре, що ми перевірили. | Слушай, это фото 2015 года! Хорошо, что мы проверили.
+## 15 c m Chefredakteur Roth
+A | Zwei Überschriften: „Chaos im Rathaus“ oder „Rathaus prüft Kosten“. Welche nehmen wir? | Два заголовки: «Хаос у ратуші» або «Ратуша перевіряє витрати». Який беремо? | Два заголовка: «Хаос в ратуше» или «Ратуша проверяет расходы». Какой берём?
++ | Die zweite. Von Chaos steht im Artikel kein Wort. | Другий. Про хаос у статті ні слова. | Второй. О хаосе в статье ни слова.
+- | Die erste, denn mein Schreibtisch sieht auch so aus. | Перший, бо в мене на столі так само. | Первый, потому что у меня на столе так же.
+- | Beide, dann ist die Seite schneller voll. | Обидва, тоді сторінка швидше заповниться. | Оба, тогда страница быстрее заполнится.
+A | Aber die erste klickt sich zehnmal besser! | Але на перший клікатимуть удесятеро більше! | Но на первый будут кликать в десять раз чаще!
++ | Kurzfristig ja. Langfristig verspielen wir Vertrauen. | Короткий час — так. А надовго ми втратимо довіру. | На короткое время — да. А надолго мы потеряем доверие.
+- | Dann kaufen wir eben neue Computermäuse. | Тоді купимо нові комп'ютерні мишки. | Тогда купим новые компьютерные мышки.
+- | Gut, dann erfinden wir das Chaos eben dazu. | Добре, тоді хаос просто вигадаємо. | Хорошо, тогда хаос просто придумаем.
+A | Punkt für dich. Die zweite geht in Druck. | Очко на твою користь. Друкуємо другий. | Очко в твою пользу. Печатаем второй.
+## 16 a f Frau Amt
+A | Nummer vierzehn, bitte! Was kann ich für Sie tun? | Номер чотирнадцять, прошу! Чим можу допомогти? | Номер четырнадцать, пожалуйста! Чем могу помочь?
++ | Ich möchte meine neue Adresse anmelden. | Я хочу зареєструвати нову адресу. | Я хочу зарегистрировать новый адрес.
+- | Ich möchte vierzehn Brötchen, bitte. | Мені чотирнадцять булочок, будь ласка. | Мне четырнадцать булочек, пожалуйста.
+- | Ich wohne gern in der Stadt. | Мені подобається жити в місті. | Мне нравится жить в городе.
+A | Haben Sie Ihren Pass und das Formular dabei? | Паспорт і формуляр у вас із собою? | Паспорт и формуляр у вас с собой?
++ | Ja, hier ist alles. | Так, ось усе. | Да, вот всё.
+- | Ja, ich passe auf. | Так, я пильную. | Да, я слежу.
+- | Nein, ich habe keinen Durst. | Ні, я не хочу пити. | Нет, я не хочу пить.
+A | Wunderbar, das war es schon. Willkommen in der Stadt! | Чудово, це все. Ласкаво просимо до міста! | Отлично, это всё. Добро пожаловать в город!
+## 16 b m Herr Sauer
+A | Ihr Antrag ist unvollständig. Da kann ich leider nichts machen. | Ваша заява неповна. На жаль, нічим не можу допомогти. | Ваше заявление неполное. К сожалению, ничем не могу помочь.
++ | Könnten Sie mir sagen, was genau fehlt? | Можете сказати, чого саме бракує? | Можете сказать, чего именно не хватает?
+- | Dann machen Sie doch bitte das Licht an. | Тоді ввімкніть, будь ласка, світло. | Тогда включите, пожалуйста, свет.
+- | Gut, dann gebe ich eben auf. | Добре, тоді я здаюся. | Хорошо, тогда я сдаюсь.
+A | Die Bescheinigung vom Vermieter. Und die Frist endet morgen. | Довідка від орендодавця. А термін спливає завтра. | Справка от арендодателя. А срок истекает завтра.
++ | Kann ich sie Ihnen heute noch per E-Mail schicken? | Можна надіслати її вам ще сьогодні поштою? | Можно прислать её вам ещё сегодня по почте?
+- | Morgen soll es zum Glück nicht regnen. | Завтра, на щастя, без дощу. | Завтра, к счастью, без дождя.
+- | Dann komme ich nächsten Monat noch einmal. | Тоді прийду ще раз наступного місяця. | Тогда приду ещё раз в следующем месяце.
+A | Das geht. Ich lege den Antrag so lange zur Seite. | Можна. Поки що відкладу вашу заяву. | Можно. Пока отложу ваше заявление.
+## 16 c f Abgeordnete Kern
+A | Meine Gegner werfen mir vor, ich hätte „meine Position verraten“. | Опоненти закидають мені, що я «зрадила свою позицію». | Оппоненты обвиняют меня в том, что я «предала свою позицию».
++ | Haben Sie sie verraten oder einen Kompromiss geschlossen? | Ви її зрадили чи уклали компроміс? | Вы её предали или заключили компромисс?
+- | Dann bauen Sie Ihre Position einfach neu auf. | Тоді просто збудуйте позицію заново. | Тогда просто постройте позицию заново.
+- | Werfen Sie doch einfach etwas zurück. | Просто киньте щось у відповідь. | Просто бросьте что-нибудь в ответ.
+A | Einen Kompromiss natürlich. Nur lässt sich der schlecht auf ein Plakat drucken. | Компроміс, звісно. Тільки на плакаті його не дуже надрукуєш. | Компромисс, конечно. Только на плакате его не очень-то напечатаешь.
++ | Zeigen Sie, was Sie dafür herausgeholt haben. | Покажіть, чого ви завдяки цьому досягли. | Покажите, чего вы благодаря этому добились.
+- | Nehmen Sie doch einfach ein größeres Plakat. | Візьміть просто більший плакат. | Возьмите просто плакат побольше.
+- | Dann schließen Sie nie wieder einen Kompromiss. | Тоді більше ніколи не йдіть на компроміс. | Тогда больше никогда не идите на компромисс.
+A | „Weniger versprochen, mehr erreicht.“ Das nehme ich! | «Менше обіцяли — більше зробили». Беру! | «Меньше обещали — больше сделали». Беру!
+## 17 a f Tessa
+A | Hilfe, meine Tasche ist weg! Was mache ich jetzt? | Допоможіть, моя сумка зникла! Що мені робити? | Помогите, моя сумка пропала! Что мне делать?
++ | Ruf zuerst die Polizei an! | Спершу подзвони в поліцію! | Сначала позвони в полицию!
+- | Ruf zuerst den Kellner! | Спершу поклич офіціанта! | Сначала позови официанта!
+- | Nimm doch eine Tasse Tee! | Випий чашку чаю! | Выпей чашку чая!
+A | Ja! Welche Nummer ist das? | Так! Який це номер? | Да! Какой это номер?
++ | Eins, eins, null. Ich helfe dir. | Один, один, нуль. Я допоможу. | Один, один, ноль. Я помогу.
+- | Hausnummer zwölf, zweiter Stock. | Будинок дванадцять, третій поверх. | Дом двенадцать, третий этаж.
+- | Größe achtunddreißig. | Розмір тридцять восьмий. | Размер тридцать восьмой.
+A | Danke! Ohne dich wäre ich jetzt ganz allein. | Дякую! Добре, що ти поруч. | Спасибо! Хорошо, что ты рядом.
+## 17 b m Herr Neumann
+A | Die Jacke ist nach zwei Wochen kaputt, und der Laden will sie nicht zurücknehmen! | Куртка за два тижні порвалася, а крамниця не хоче її прийняти! | Куртка за две недели порвалась, а магазин не хочет её принять!
++ | Bei einem Mangel haben Sie ein Recht auf Reparatur oder Ersatz. | Якщо товар із дефектом, ви маєте право на ремонт або заміну. | Если товар с дефектом, у вас есть право на ремонт или замену.
+- | Nehmen Sie doch zwei Wochen Urlaub. | Візьміть двотижневу відпустку. | Возьмите двухнедельный отпуск.
+- | Dann ziehen Sie sie eben falsch herum an. | Тоді вдягніть її навиворіт. | Тогда наденьте её наизнанку.
+A | Und wenn sie wieder Nein sagen? | А якщо вони знову скажуть «ні»? | А если они снова скажут «нет»?
++ | Setzen Sie eine Frist, am besten schriftlich. | Поставте термін, найкраще письмово. | Установите срок, лучше всего письменно.
+- | Setzen Sie sich, am besten ans Fenster. | Сідайте, найкраще біля вікна. | Садитесь, лучше всего у окна.
+- | Dann werfen Sie die Jacke in den Laden. | Тоді закиньте куртку в крамницю. | Тогда забросьте куртку в магазин.
+A | Schriftlich, natürlich! Ich schreibe noch heute. | Письмово, звісно! Напишу ще сьогодні. | Письменно, конечно! Напишу ещё сегодня.
+## 17 c f Richterin Sander
+A | Alle wissen, dass er es war. Aber die Beweise reichen nicht. | Усі знають, що це зробив він. Але доказів бракує. | Все знают, что это сделал он. Но доказательств не хватает.
++ | Dann muss im Zweifel für den Angeklagten entschieden werden. | Тоді сумніви тлумачать на користь обвинуваченого. | Тогда сомнения толкуются в пользу обвиняемого.
+- | Dann reichen Sie sie bitte noch einmal herum. | Тоді пустіть їх іще раз по колу. | Тогда пустите их ещё раз по кругу.
+- | Wenn es alle wissen, braucht man keine Beweise. | Якщо всі знають, докази не потрібні. | Если все знают, доказательства не нужны.
+A | Morgen wird man mir vorwerfen, ich sei zu weich. | Завтра мені закидатимуть, що я занадто м'яка. | Завтра мне будут ставить в вину, что я слишком мягкая.
++ | Lieber dieser Vorwurf als ein Unschuldiger im Gefängnis. | Краще такий докір, ніж невинний за ґратами. | Лучше такой упрёк, чем невиновный за решёткой.
+- | Dann schlafen Sie lieber auf einer härteren Matratze. | Тоді краще спіть на твердішому матраці. | Тогда лучше спите на более жёстком матрасе.
+- | Dann verurteilen Sie ihn doch, damit Ruhe ist. | Тоді засудіть його, щоб був спокій. | Тогда осудите его, чтобы было спокойно.
+A | Genau dafür gibt es den Rechtsstaat. | Саме для цього й існує правова держава. | Именно для этого и существует правовое государство.
+## 18 a f Emma
+A | Hallo, ich bin Emma! Bist du neu hier? | Привіт, я Емма! Ти тут уперше? | Привет, я Эмма! Ты здесь впервые?
++ | Ja, ich wohne seit einer Woche hier. | Так, я живу тут уже тиждень. | Да, я живу здесь уже неделю.
+- | Ja, ich wohne seit einer Stunde auf Emma. | Так, я вже годину живу на Еммі. | Да, я уже час живу на Эмме.
+- | Nein, die Schuhe sind alt. | Ні, черевики старі. | Нет, ботинки старые.
+A | Dann komm doch am Samstag zu meiner Party! | Тоді приходь у суботу на мою вечірку! | Тогда приходи в субботу на мою вечеринку!
++ | Danke, sehr gern! Soll ich etwas mitbringen? | Дякую, залюбки! Щось принести? | Спасибо, с удовольствием! Что-нибудь принести?
+- | Danke, sehr gern! Wann haben Sie geöffnet? | Дякую, залюбки! Коли у вас відчинено? | Спасибо, с удовольствием! Когда у вас открыто?
+- | Danke, der Samstag schmeckt gut. | Дякую, субота смачна. | Спасибо, суббота вкусная.
+A | Nur gute Laune! Bis Samstag! | Тільки гарний настрій! До суботи! | Только хорошее настроение! До субботы!
+## 18 b m Rashid
+A | Ich lebe seit fünf Jahren hier, und trotzdem fragt jeder: „Woher kommst du wirklich?“ | Я живу тут п'ять років, а всі все одно питають: «Звідки ти насправді?» | Я живу здесь пять лет, а все всё равно спрашивают: «Откуда ты на самом деле?»
++ | Das nervt bestimmt. Was antwortest du dann? | Це, мабуть, дратує. Що ти тоді відповідаєш? | Это, наверное, раздражает. Что ты тогда отвечаешь?
+- | Und? Woher kommst du denn wirklich? | І що? Звідки ж ти насправді? | И что? Откуда же ты на самом деле?
+- | Fünf Jahre sind für ein Auto nicht viel. | П'ять років для машини — небагато. | Пять лет для машины — немного.
+A | Meistens: „Aus der Küche.“ Manche lachen dann sogar. | Зазвичай: «З кухні». Дехто навіть сміється. | Обычно: «С кухни». Некоторые даже смеются.
++ | Humor hilft. Aber du musst dich nicht erklären. | Гумор допомагає. Але ти нічого не мусиш пояснювати. | Юмор помогает. Но объяснять ничего не нужно.
+- | Dann ruf doch besser einen Koch an. | Тоді краще подзвони кухареві. | Тогда лучше позвони повару.
+- | Dann ist in der Küche sicher viel Platz. | Тоді на кухні точно багато місця. | Тогда на кухне точно много места.
+A | Danke. Das hat mir lange keiner gesagt. | Дякую. Мені давно ніхто такого не казав. | Спасибо. Мне давно никто такого не говорил.
+## 18 c f Sophie
+A | Beim Abendessen macht mein Onkel ständig „nur Witze“ über andere. | За вечерею мій дядько постійно «просто жартує» з інших. | За ужином мой дядя постоянно «просто шутит» над другими.
++ | Und sobald jemand widerspricht, heißt es: „Versteh doch Spaß“? | А щойно хтось заперечить, він каже: «Ти що, жартів не розумієш»? | А как только кто-то возразит, он говорит: «Ты что, шуток не понимаешь»?
+- | Schön, so eine lustige Familie hätte ich auch gern. | Чудово, я теж хочу таку веселу родину. | Здорово, я тоже хочу такую весёлую семью.
+- | Dann sollte er im Zirkus auftreten. | Тоді йому варто виступати в цирку. | Тогда ему стоит выступать в цирке.
+A | Haargenau. Wie reagiert man da, ohne den Abend zu sprengen? | Достеменно так. Як тут відповісти й не зіпсувати вечір? | Точь-в-точь. Как тут ответить и не испортить вечер?
++ | Frag ganz ruhig: „Was genau ist daran lustig?“ | Спокійно запитай: «А що саме тут смішного?» | Спокойно спроси: «А что именно здесь смешного?»
+- | Lach einfach lauter als alle anderen. | Просто смійся голосніше за всіх. | Просто смейся громче всех.
+- | Spreng lieber erst am nächsten Morgen. | Краще підірви наступного ранку. | Лучше взорви на следующее утро.
+A | Oh, das ist gut. Dann muss er sich erklären, nicht ich. | О, це добре. Тоді пояснювати доведеться йому, а не мені. | О, это хорошо. Тогда объясняться придётся ему, а не мне.
+## 19 b m Opa Heinrich
+A | Als Kind habe ich hier gespielt. Da, wo jetzt der Supermarkt steht, war ein Feld. | Дитиною я тут грався. Там, де зараз супермаркет, було поле. | Ребёнком я здесь играл. Там, где сейчас супермаркет, было поле.
++ | Wie sah das Leben hier damals aus? | Яким тут було життя тоді? | Какой здесь была жизнь тогда?
+- | Haben Sie die Kinderkarte noch? | Дитячий квиток у вас іще є? | Детский билет у вас ещё есть?
+- | Im Supermarkt gibt es heute Rabatt. | У супермаркеті сьогодні знижки. | В супермаркете сегодня скидки.
+A | Wir hatten wenig, aber die Türen waren immer offen. | Ми мали мало, але двері завжди були відчинені. | У нас было мало, но двери всегда были открыты.
++ | Vermissen Sie diese Zeit manchmal? | Ви іноді сумуєте за тим часом? | Вы иногда скучаете по тому времени?
+- | War es dann nicht ziemlich kalt im Flur? | А в коридорі не було холодно? | А в коридоре не было холодно?
+- | Dann rufen Sie besser einen Schlosser. | Тоді краще викличте слюсаря. | Тогда лучше вызовите слесаря.
+A | Die Zeit nicht. Aber die Menschen. Schön, dass du fragst. | За часом — ні. А за людьми — так. Добре, що ти питаєш. | По времени — нет. А по людям — да. Хорошо, что ты спрашиваешь.
+## 19 c f Archivarin Behr
+A | Dieses Tagebuch erzählt den Winter ganz anders als mein Schulbuch. | Цей щоденник розповідає про ту зиму зовсім інакше, ніж мій підручник. | Этот дневник рассказывает о той зиме совсем иначе, чем мой учебник.
++ | Welche der beiden Quellen ist denn näher am Geschehen? | А яке з двох джерел ближче до подій? | А какой из двух источников ближе к событиям?
+- | Dann sollten Sie sich wärmer anziehen. | Тоді вам варто тепліше вдягтися. | Тогда вам стоит теплее одеться.
+- | Dann werfen wir das Tagebuch am besten weg. | Тоді щоденник краще викинути. | Тогда дневник лучше выбросить.
+A | Das Tagebuch. Aber auch wer dabei war, sieht nur einen Ausschnitt. | Щоденник. Але й очевидець бачить лише частину. | Дневник. Но и очевидец видит только часть.
++ | Deshalb braucht man mehrere Stimmen nebeneinander. | Тому й потрібні кілька голосів поруч. | Поэтому и нужны несколько голосов рядом.
+- | Dann setzen wir ihn beim nächsten Mal weiter nach vorn. | Тоді наступного разу посадимо його ближче. | Тогда в следующий раз посадим его поближе.
+- | Dann ist Geschichte eben reine Erfindung. | Тоді історія — чиста вигадка. | Тогда история — чистая выдумка.
+A | Ganz genau. Setzen Sie sich, ich zeige Ihnen noch einen Brief. | Саме так. Сідайте, покажу вам іще один лист. | Именно так. Садитесь, покажу вам ещё одно письмо.
+## 20 a f Clara
+A | Hallo! Ich habe zwei Karten für das Konzert heute Abend. Kommst du mit? | Привіт! Маю два квитки на концерт сьогодні ввечері. Підеш зі мною? | Привет! У меня два билета на концерт сегодня вечером. Пойдёшь со мной?
++ | Ja, super! Wann fängt es an? | Так, супер! Коли початок? | Да, супер! Когда начало?
+- | Ja, super! Wann bist du geboren? | Так, супер! Коли ти народилася? | Да, супер! Когда ты родилась?
+- | Nein, ich habe schon zwei Fahrkarten. | Ні, у мене вже є два проїзні квитки. | Нет, у меня уже есть два проездных билета.
+A | Um acht. Wo treffen wir uns? | О восьмій. Де зустрінемося? | В восемь. Где встретимся?
++ | Um halb acht vor dem Eingang. | О пів на восьму біля входу. | В половине восьмого у входа.
+- | Um halb acht unter dem Sofa. | О пів на восьму під диваном. | В половине восьмого под диваном.
+- | Wir treffen uns gern. | Ми любимо зустрічатися. | Мы любим встречаться.
+A | Perfekt, ich freue mich! | Чудово, вже чекаю! | Отлично, уже жду!
+## 20 b m Moritz
+A | Seit drei Monaten lerne ich Gitarre, und es klingt immer noch schrecklich. | Я вже три місяці вчуся грати на гітарі, а звучить досі жахливо. | Я уже три месяца учусь играть на гитаре, а звучит до сих пор ужасно.
++ | Übst du regelmäßig oder nur ab und zu? | Ти займаєшся регулярно чи лише час від часу? | Ты занимаешься регулярно или только время от времени?
+- | Dann stell sie doch leiser. | Тоді зроби її тихіше. | Тогда сделай её тише.
+- | Drei Monate Garantie sind normal. | Три місяці гарантії — це нормально. | Три месяца гарантии — это нормально.
+A | Naja, sonntags drei Stunden. | Ну, щонеділі три години. | Ну, по воскресеньям три часа.
++ | Spiel lieber jeden Tag zehn Minuten, das bringt mehr. | Краще грай щодня по десять хвилин, з цього більше користі. | Лучше играй каждый день по десять минут, от этого больше пользы.
+- | Spiel lieber am Montag Fußball. | Краще в понеділок пограй у футбол. | Лучше в понедельник поиграй в футбол.
+- | Sonntags sind die Läden leider zu. | У неділю крамниці, на жаль, зачинені. | По воскресеньям магазины, к сожалению, закрыты.
+A | Zehn Minuten schaffe ich sogar vor dem Frühstück! | Десять хвилин я встигну навіть до сніданку! | Десять минут я успею даже до завтрака!
+## 20 c m Galerist Voss
+A | Ein leeres weißes Bild für achtzigtausend Euro. Was denken Sie? | Порожня біла картина за вісімдесят тисяч євро. Що скажете? | Пустая белая картина за восемьдесят тысяч евро. Что скажете?
++ | Mich reizt eher die Frage, warum es uns so ärgert. | Мене більше цікавить, чому це нас так дратує. | Мне интереснее, почему это нас так раздражает.
+- | Ist der Maler noch nicht fertig? | Художник іще не закінчив? | Художник ещё не закончил?
+- | Weiß passt gut in jede Küche. | Білий пасує до будь-якої кухні. | Белый подходит к любой кухне.
+A | Interessant! Die meisten sagen: „Das kann mein Kind auch.“ | Цікаво! Більшість каже: «Так і моя дитина вміє». | Интересно! Большинство говорит: «Так и мой ребёнок умеет».
++ | Vielleicht. Aber Ihr Kind hat den Gedanken nicht gehabt. | Може. Але цієї думки дитині не спало. | Может. Но эта мысль ребёнку не пришла.
+- | Dann verkaufen Sie doch lieber Ihr Kind. | Тоді краще продайте дитину. | Тогда лучше продайте ребёнка.
+- | Kinder zahlen im Museum meistens nichts. | Діти в музеї зазвичай не платять. | Дети в музее обычно не платят.
+A | Den Satz hänge ich neben das Bild. | Цю фразу повішу поруч із картиною. | Эту фразу повешу рядом с картиной.
+## 21 a f Bibliothekarin Lena
+A | Guten Tag! Suchen Sie ein bestimmtes Buch? | Добрий день! Шукаєте якусь конкретну книжку? | Добрый день! Ищете какую-то конкретную книгу?
++ | Ja, einen leichten Krimi auf Deutsch. | Так, легкий детектив німецькою. | Да, лёгкий детектив на немецком.
+- | Ja, einen leichten Salat mit Käse. | Так, легкий салат із сиром. | Да, лёгкий салат с сыром.
+- | Nein, das Buch ist unter dem Tisch gestorben. | Ні, книжка померла під столом. | Нет, книга умерла под столом.
+A | Da habe ich etwas! Sie können ihn vier Wochen behalten. | Маю дещо! Можете тримати її чотири тижні. | Есть кое-что! Можете держать его четыре недели.
++ | Prima! Und kann ich ihn verlängern? | Чудово! А можна продовжити? | Отлично! А можно продлить?
+- | Prima! Und kann ich ihn aufessen? | Чудово! А можна його з'їсти? | Отлично! А можно его съесть?
+- | Vier Wochen Urlaub sind schön. | Чотири тижні відпустки — це гарно. | Четыре недели отпуска — это здорово.
+A | Natürlich, ganz einfach online. Viel Spaß beim Lesen! | Звісно, дуже просто онлайн. Приємного читання! | Конечно, очень просто онлайн. Приятного чтения!
+## 21 b m Kommissar Krug
+A | Der Täter war drinnen, aber die Tür war von innen abgeschlossen. Seltsam, nicht wahr? | Злочинець був усередині, але двері були замкнені зсередини. Дивно, правда? | Преступник был внутри, но дверь была заперта изнутри. Странно, правда?
++ | Vielleicht ist er durch das Fenster geflohen. | Може, він утік через вікно. | Может, он сбежал через окно.
+- | Vielleicht hat er drinnen bessere Laune. | Може, всередині в нього кращий настрій. | Может, внутри у него лучше настроение.
+- | Vielleicht braucht die Tür frische Farbe. | Може, двері треба пофарбувати. | Может, дверь пора покрасить.
+A | Im Schnee vor dem Fenster sind aber keine Spuren! | Але на снігу під вікном немає слідів! | Но на снегу под окном нет следов!
++ | Dann ist er womöglich noch im Haus! | Тоді він, можливо, ще в будинку! | Тогда он, возможно, ещё в доме!
+- | Dann ist der Schnee wohl zu teuer. | Тоді сніг, мабуть, задорогий. | Тогда снег, наверное, слишком дорогой.
+- | Dann war es sicher der Schneemann. | Тоді це точно сніговик. | Тогда это точно снеговик.
+A | Leise … Hinter dem Vorhang hat sich etwas bewegt! | Тихо… За шторою щось ворухнулося! | Тихо… За шторой что-то шевельнулось!
+## 21 c f Autorin Mira
+A | Die Kritik nennt meinen Roman „ambitioniert“. Soll ich feiern oder weinen? | Критика називає мій роман «амбітним». Мені святкувати чи плакати? | Критика называет мой роман «амбициозным». Мне праздновать или плакать?
++ | Kommt darauf an: Folgt danach ein „aber“? | Залежить від того, чи є далі «але». | Зависит от того, есть ли дальше «но».
+- | Feiern Sie lieber draußen, da ist mehr Platz. | Краще святкуйте надворі, там більше місця. | Лучше празднуйте на улице, там больше места.
+- | Weinen ist schlecht für das Papier. | Сльози шкодять паперу. | Слёзы вредят бумаге.
+A | „… aber streckenweise zäh.“ Autsch. | «…але місцями затягнутий». Ой. | «…но местами затянутый». Ой.
++ | Dann kürzen Sie im nächsten Buch, was Sie selbst überblättern würden. | Тоді в наступній книжці скоротіть те, що самі б прогорнули. | Тогда в следующей книге сократите то, что сами бы пролистали.
+- | Dann braten Sie es beim nächsten Mal kürzer. | Тоді наступного разу смажте коротше. | Тогда в следующий раз жарьте меньше.
+- | Dann schreiben Sie am besten gar nichts mehr. | Тоді краще взагалі більше нічого не пишіть. | Тогда лучше вообще больше ничего не пишите.
+A | Hart, aber hilfreich. Der Rotstift liegt schon bereit. | Жорстко, але корисно. Червоний олівець уже готовий. | Жёстко, но полезно. Красный карандаш уже готов.
+## 22 b f Paula
+A | Ich habe hundert Euro gefunden, und niemand hat mich gesehen. | Я знайшла сто євро, і ніхто мене не бачив. | Я нашла сто евро, и никто меня не видел.
++ | Und was sagt dein Gewissen? | А що каже твоє сумління? | А что говорит твоя совесть?
+- | Dann hol doch schnell deine Brille. | Тоді швидко візьми окуляри. | Тогда быстро возьми очки.
+- | Dann behalte sie, es sieht ja keiner. | Тоді залиш собі, ніхто ж не бачить. | Тогда оставь себе, никто же не видит.
+A | Dass jemand sie vielleicht dringend braucht. | Що комусь вони, може, дуже потрібні. | Что кому-то они, может, очень нужны.
++ | Dann gib sie im Fundbüro ab. Dir wird es besser gehen. | Тоді віднеси їх у бюро знахідок. Тобі стане легше. | Тогда отнеси их в бюро находок. Тебе станет легче.
+- | Dann kauf davon schnell etwas Schönes. | Тоді швидко купи на них щось гарне. | Тогда быстро купи на них что-нибудь красивое.
+- | Dann such noch einmal hundert Euro. | Тоді пошукай ще сто євро. | Тогда поищи ещё сто евро.
+A | Stimmt. Ich fühle mich jetzt schon leichter. | Правда. Мені вже легше. | Правда. Мне уже легче.
+## 22 c m Philosoph Arndt
+A | Wenn alles vorherbestimmt ist, bin ich dann überhaupt für etwas verantwortlich? | Якщо все визначено наперед, чи відповідаю я взагалі за щось? | Если всё предопределено, отвечаю ли я вообще за что-нибудь?
++ | Sie handeln doch jeden Tag so, als hätten Sie eine Wahl. | Але ж ви щодня дієте так, ніби маєте вибір. | Но вы же каждый день действуете так, будто у вас есть выбор.
+- | Fragen Sie am besten im Reisebüro nach. | Краще запитайте в турагенції. | Лучше спросите в турагентстве.
+- | Nein, verantwortlich ist hier die Hausverwaltung. | Ні, за це відповідає управління будинку. | Нет, за это отвечает управление дома.
+A | Vielleicht ist genau dieses Gefühl die Täuschung? | А може, саме це відчуття — омана? | А может, именно это ощущение — обман?
++ | Dann ist es eine, ohne die wir nicht zusammenleben könnten. | Тоді без цієї омани ми не могли б жити разом. | Тогда без этого обмана мы не могли бы жить вместе.
+- | Dann verlangen Sie sofort Ihr Geld zurück. | Тоді негайно вимагайте повернути гроші. | Тогда немедленно требуйте вернуть деньги.
+- | Dann nehmen Sie lieber eine Tablette. | Тоді краще прийміть таблетку. | Тогда лучше примите таблетку.
+A | Darüber muss ich eine Nacht schlafen. Freiwillig, natürlich. | З цією думкою треба переспати. Добровільно, звісно. | С этой мыслью надо переспать. Добровольно, конечно.
+## 23 a m Weihnachtsmann Klaus
+A | Ho, ho, ho! Was wünschst du dir zu Weihnachten? | Хо-хо-хо! Що ти хочеш на Різдво? | Хо-хо-хо! Что ты хочешь на Рождество?
++ | Ich wünsche mir ein gutes Buch. | Я хочу гарну книжку. | Я хочу хорошую книгу.
+- | Ich wünsche dir gute Besserung. | Бажаю тобі одужання. | Желаю тебе выздоровления.
+- | Ich komme aus dem Supermarkt. | Я йду із супермаркету. | Я иду из супермаркета.
+A | Sehr schön! Und wie feiert ihr zu Hause? | Чудово! А як ви святкуєте вдома? | Чудесно! А как вы празднуете дома?
++ | Wir kochen zusammen und singen Lieder. | Разом готуємо і співаємо пісні. | Вместе готовим и поём песни.
+- | Wir feiern gern im Büro der Bank. | Ми любимо святкувати в офісі банку. | Мы любим праздновать в офисе банка.
+- | Das Haus hat vier Zimmer. | У будинку чотири кімнати. | В доме четыре комнаты.
+A | Wie gemütlich! Frohe Weihnachten! | Як затишно! Веселого Різдва! | Как уютно! Счастливого Рождества!
+## 23 b f Frau Moser aus Wien
+A | Grüß Gott! Möchten Sie einen Faschingskrapfen? | Вітаю! Бажаєте Faschingskrapfen? | Здравствуйте! Хотите Faschingskrapfen?
++ | Gern! Heißt der in Berlin nicht Pfannkuchen? | Залюбки! А в Берліні це не «Pfannkuchen»? | С удовольствием! А в Берлине это не «Pfannkuchen»?
+- | Danke, aber ich fahre lieber mit dem Bus. | Дякую, але я краще поїду автобусом. | Спасибо, но я лучше поеду на автобусе.
+- | Gern! Ist der auch wasserdicht? | Залюбки! А він теж водонепроникний? | С удовольствием! А он тоже водонепроницаемый?
+A | Bei uns ist ein Pfannkuchen etwas ganz anderes: ein Palatschinken! | У нас Pfannkuchen — це зовсім інше: млинець, Palatschinken! | У нас Pfannkuchen — это совсем другое: блинчик, Palatschinken!
++ | Eine Sprache und so viele Wörter für einen Kuchen! | Одна мова — і стільки слів для однієї випічки! | Один язык — и столько слов для одной выпечки!
+- | Palatschinken? Danke, ich esse keinen Schinken. | Palatschinken? Дякую, я не їм шинки. (шинки там немає) | Palatschinken? Спасибо, я не ем ветчину. (ветчины там нет)
+- | Dann nehme ich zwei Fahrkarten nach Wien. | Тоді мені два квитки до Відня. | Тогда мне два билета до Вены.
+A | So ist es! Greifen Sie zu, solange sie warm sind. | Саме так! Беріть, поки теплі. | Именно так! Берите, пока тёплые.
+## 23 c m Hein aus Hamburg
+A | Na, was sagst du zu unserem Wetter? „Da kann man nicht meckern“, oder? | Ну, що скажеш про нашу погоду? «Скаржитися нема на що», правда? | Ну, что скажешь о нашей погоде? «Жаловаться не на что», правда?
++ | Bei Sturm und Regen? Das ist wohl hanseatische Ironie. | У бурю й дощ? Це, мабуть, ганзейська іронія. | В бурю и дождь? Это, видимо, ганзейская ирония.
+- | Meckern tun doch nur die Ziegen. | Мекають же тільки кози. | Мекают же только козы.
+- | Stimmt, ich habe leider auch keine Sonnencreme dabei. | Справді, і крему від сонця в мене немає. | Правда, и крема от солнца у меня нет.
+A | Du lernst schnell! Bei uns ist das übrigens schon großes Lob. | Ти швидко вчишся! У нас це, до речі, вже велика похвала. | Ты быстро учишься! У нас это, кстати, уже большая похвала.
++ | Dann sage ich mal: Hamburg ist gar nicht so schlecht. | Тоді скажу так: Гамбург не такий уже й поганий. | Тогда скажу так: Гамбург не так уж и плох.
+- | Dann bekomme ich jetzt sicher ein Zeugnis. | Тоді мені зараз точно дадуть табель. | Тогда мне сейчас точно дадут табель.
+- | Dann ist das Lob hier wohl ausverkauft. | Тоді похвала тут, мабуть, розпродана. | Тогда похвала здесь, видимо, распродана.
+A | Jetzt klingst du wie wir. Moin! | Тепер ти говориш, як наші. Мойн! | Теперь ты говоришь, как наши. Мойн!
+## 24 a m Mechaniker Toni
+A | Hallo! Was ist mit deinem Fahrrad los? | Привіт! Що сталося з твоїм велосипедом? | Привет! Что случилось с твоим велосипедом?
++ | Der Reifen ist platt. | Шина спустила. | Шина спустила.
+- | Der Reifen ist lecker. | Шина смачна. | Шина вкусная.
+- | Das Fahrrad ist acht Uhr. | Велосипед — восьма година. | Велосипед — восемь часов.
+A | Kein Problem. Hast du eine Stunde Zeit? | Нічого страшного. Маєш годину часу? | Ничего страшного. Есть час времени?
++ | Ja, ich warte hier. Was kostet das? | Так, я почекаю тут. Скільки це коштує? | Да, я подожду здесь. Сколько это стоит?
+- | Ja, ich warte seit 1990. | Так, я чекаю з 1990 року. | Да, я жду с 1990 года.
+- | Nein, ich habe eine Uhr. | Ні, у мене є годинник. | Нет, у меня есть часы.
+A | Zwölf Euro, und die Kette öle ich dir gratis. | Дванадцять євро, а ланцюг змащу безплатно. | Двенадцать евро, а цепь смажу бесплатно.
+## 24 b f Handwerkerin Kim
+A | Bei Ihnen tropft der Hahn? Seit wann denn? | У вас капає кран? І відколи? | У вас капает кран? И с каких пор?
++ | Seit Montag, und nachts wird es immer lauter. | З понеділка, і вночі дедалі гучніше. | С понедельника, и ночью всё громче.
+- | Seit Montag, aber die Hühner schlafen noch. | З понеділка, але кури ще сплять. | С понедельника, но куры ещё спят.
+- | Ich nehme die Tropfen dreimal am Tag. | Я приймаю краплі тричі на день. | Я принимаю капли три раза в день.
+A | Da ist nur die Dichtung kaputt. Soll ich sie gleich austauschen? | Зламалася лише прокладка. Одразу замінити? | Испортилась только прокладка. Сразу заменить?
++ | Ja, bitte. Mit welchen Kosten muss ich rechnen? | Так, будь ласка. На яку суму розраховувати? | Да, пожалуйста. На какую сумму рассчитывать?
+- | Ja, bitte, gegen eine größere Badewanne. | Так, будь ласка, на більшу ванну. | Да, пожалуйста, на ванну побольше.
+- | Nein, ich verstehe Gedichte nicht. | Ні, я не розумію віршів. | Нет, я не понимаю стихов.
+A | Mit der Anfahrt sechzig Euro. In zehn Minuten ist Ruhe. | Разом із виїздом шістдесят євро. За десять хвилин буде тихо. | Вместе с выездом шестьдесят евро. Через десять минут будет тихо.
+## 24 c m Meister Gruber
+A | Drei Lehrlinge haben dieses Jahr hingeschmissen. Die Jugend kann eben nichts mehr aushalten. | Троє учнів цього року все кинули. Молодь просто нічого вже не витримує. | Три ученика в этом году всё бросили. Молодёжь просто ничего уже не выдерживает.
++ | Oder liegt es vielleicht auch an den Bedingungen? | А може, справа ще й в умовах? | А может, дело ещё и в условиях?
+- | Dann heben Sie die Sachen doch wieder auf. | То підніміть ці речі назад. | Так поднимите эти вещи обратно.
+- | Ja, früher war einfach alles besser. | Так, раніше просто все було краще. | Да, раньше просто всё было лучше.
+A | Bei uns hat man früher auch nicht gefragt, ob es Spaß macht. | Нас колись теж не питали, чи нам це подобається. | Нас раньше тоже не спрашивали, нравится ли нам это.
++ | Heute können sie wählen. Fragen Sie die drei doch einmal. | Сьогодні вони можуть обирати. Запитайте цих трьох. | Сегодня они могут выбирать. Спросите этих троих.
+- | Dann erzählen Sie ihnen am besten Witze. | Тоді краще розповідайте їм анекдоти. | Тогда лучше рассказывайте им анекдоты.
+- | Dann suchen Sie einfach drei Roboter. | Тоді просто знайдіть трьох роботів. | Тогда просто найдите трёх роботов.
+A | Hm. Einer hat mir sogar geschrieben. Ich habe nie geantwortet. | Гм. Один мені навіть писав. А я так і не відповів. | Хм. Один мне даже писал. А я так и не ответил.
+## 25 a f Verkäuferin Sina
+A | Guten Tag! Kann ich Ihnen helfen? | Добрий день! Можу вам допомогти? | Добрый день! Могу вам помочь?
++ | Ja, haben Sie den Pullover auch in Blau? | Так, чи є цей светр синього кольору? | Да, есть ли этот свитер синего цвета?
+- | Ja, haben Sie den Pullover auch mit Käse? | Так, чи є цей светр із сиром? | Да, есть ли этот свитер с сыром?
+- | Ja, ich helfe Ihnen gern beim Umzug. | Так, залюбки допоможу вам із переїздом. | Да, с удовольствием помогу вам с переездом.
+A | Ja, hier. Möchten Sie ihn anprobieren? | Так, ось. Бажаєте приміряти? | Да, вот. Хотите примерить?
++ | Gern! Wo sind die Umkleidekabinen? | Залюбки! Де примірочні? | С удовольствием! Где примерочные?
+- | Gern! Wo ist der Zahnarzt? | Залюбки! Де стоматолог? | С удовольствием! Где стоматолог?
+- | Nein, blau ist kalt. | Ні, синій холодний. | Нет, синий холодный.
+A | Gleich hier links. Blau steht Ihnen bestimmt gut! | Ось тут ліворуч. Синій вам точно личить! | Вот здесь слева. Синий вам точно идёт!
+## 25 b m Friseur Mario
+A | Was machen wir heute? Nur die Spitzen oder etwas ganz Neues? | Що робимо сьогодні? Тільки кінчики чи щось зовсім нове? | Что делаем сегодня? Только кончики или что-то совсем новое?
++ | Lieber nur die Spitzen, ich möchte die Länge behalten. | Краще тільки кінчики, довжину хочу залишити. | Лучше только кончики, длину хочу оставить.
+- | Lieber die Spitze vom Weihnachtsbaum. | Краще верхівку ялинки. | Лучше верхушку ёлки.
+- | Etwas Neues, bitte: einen Kaffee und die Zeitung von gestern. | Щось нове, будь ласка: каву і вчорашню газету. | Что-нибудь новое, пожалуйста: кофе и вчерашнюю газету.
+A | So, fertig! Und? Sagen Sie ehrlich! | Ну ось, готово! І як? Кажіть чесно! | Ну вот, готово! И как? Говорите честно!
++ | Hinten ist es mir noch ein bisschen zu lang. | Ззаду ще трохи задовго. | Сзади ещё немного длинновато.
+- | Der Film war leider zu lang. | Фільм, на жаль, був задовгий. | Фильм, к сожалению, был слишком длинный.
+- | Ehrlich gesagt, wohne ich gleich um die Ecke. | Чесно кажучи, я живу зовсім поруч. | Честно говоря, я живу совсем рядом.
+A | Kein Problem, dafür frage ich ja. Noch zwei Minuten. | Без проблем, для того й питаю. Ще дві хвилини. | Без проблем, для того и спрашиваю. Ещё две минуты.
+## 25 c f Stilberaterin Coco
+A | Auf der Einladung steht „festlich, aber ungezwungen“. Was soll das bitte sein? | У запрошенні написано: «святково, але невимушено». І що це має бути? | В приглашении написано: «празднично, но непринуждённо». И что это должно быть?
++ | Wahrscheinlich: Man soll sich Mühe geben, ohne dass man es sieht. | Мабуть: треба постаратися, але щоб цього не було видно. | Наверное: надо постараться, но чтобы этого не было видно.
+- | Dass niemand gezwungen wird zu tanzen. | Що нікого не змусять танцювати. | Что никого не заставят танцевать.
+- | Dass man auch im Bademantel kommen darf. | Що можна прийти і в халаті. | Что можно прийти и в халате.
+A | Also Seidenbluse zur Jeans? Oder wirkt das unentschlossen? | Тобто шовкова блузка до джинсів? Чи це виглядатиме нерішуче? | То есть шёлковая блузка к джинсам? Или это будет выглядеть нерешительно?
++ | Im Gegenteil, genau dieser Bruch macht es interessant. | Навпаки, саме цей контраст і робить образ цікавим. | Наоборот, именно этот контраст и делает образ интересным.
+- | Dann entscheiden Sie am besten per Losverfahren. | Тоді краще вирішіть жеребом. | Тогда лучше решите жребием.
+- | Ja, Seide gehört nur ins Bett. | Так, шовк — тільки для ліжка. | Да, шёлк — только для постели.
+A | Sie haben ein Auge dafür. Suchen Sie zufällig einen Job? | У вас є чуття. Ви часом не шукаєте роботу? | У вас есть чутьё. Вы случайно не ищете работу?

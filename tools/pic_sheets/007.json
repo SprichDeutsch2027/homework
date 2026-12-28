@@ -1,7 +1,7 @@
 {
  "n": 7,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "сырьё"
    },
    "ex": "Für ein Handy braucht man seltene Rohstoffe.",
-   "scene": "ein Bagger lädt Erz in einen Lastwagen, daneben ein Smartphone"
+   "scene": "ein Bagger lädt Erz in einen Lastwagen, daneben ein Smartphone",
+   "bad": false,
+   "img": "img/bank/de/rohstoff.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "изменение климата"
    },
    "ex": "Durch den Klimawandel gibt es mehr Hitzetage.",
-   "scene": "eine Eisscholle mit Eisbär schmilzt unter heißer Sonne, daneben rissiger trockener Boden"
+   "scene": "eine Eisscholle mit Eisbär schmilzt unter heißer Sonne, daneben rissiger trockener Boden",
+   "bad": false,
+   "img": "img/bank/de/klimawandel.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "выбросы CO₂"
    },
    "ex": "Der Zug hat einen geringeren CO₂-Ausstoß.",
-   "scene": "ein Auto mit dicker grauer Abgaswolke neben einem Zug mit ganz kleiner Wolke"
+   "scene": "ein Auto mit dicker grauer Abgaswolke neben einem Zug mit ganz kleiner Wolke",
+   "bad": false,
+   "img": "img/bank/de/co_ausstoss.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "экологический след"
    },
    "ex": "Fliegen vergrößert den ökologischen Fußabdruck.",
-   "scene": "ein großer grüner Fußabdruck auf der Erde, darin Flugzeug, Auto, Haus und Steak als kleine Symbole"
+   "scene": "ein großer grüner Fußabdruck auf der Erde, darin Flugzeug, Auto, Haus und Steak als kleine Symbole",
+   "bad": false,
+   "img": "img/bank/de/oekologische_fussabdruck.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "выбрасывание продуктов"
    },
    "ex": "Gegen Lebensmittelverschwendung hilft eine Einkaufsliste.",
-   "scene": "eine Person wirft frisches Brot, Obst und Gemüse in den Mülleimer"
+   "scene": "eine Person wirft frisches Brot, Obst und Gemüse in den Mülleimer",
+   "bad": false,
+   "img": "img/bank/de/lebensmittelverschwendung.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "дешёвая быстрая мода"
    },
    "ex": "Ein T-Shirt aus der Billigmode hält nicht lange.",
-   "scene": "eine Wühlkiste voller billiger T-Shirts, ein T-Shirt hat ein Loch und lose Fäden"
+   "scene": "eine Wühlkiste voller billiger T-Shirts, ein T-Shirt hat ein Loch und lose Fäden",
+   "bad": false,
+   "img": "img/bank/de/billigmode.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "ремонт"
    },
    "ex": "Die Reparatur war billiger als ein neues Gerät.",
-   "scene": "ein Techniker schraubt mit Werkzeug an einer geöffneten Waschmaschine"
+   "scene": "ein Techniker schraubt mit Werkzeug an einer geöffneten Waschmaschine",
+   "bad": false,
+   "img": "img/bank/de/reparatur.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "долговечность"
    },
    "ex": "Beim Kauf achte ich auf Langlebigkeit.",
-   "scene": "ein altes, gut gepflegtes Paar Lederschuhe auf einem Podest, dahinter eine Sanduhr"
+   "scene": "ein altes, gut gepflegtes Paar Lederschuhe auf einem Podest, dahinter eine Sanduhr",
+   "bad": false,
+   "img": "img/bank/de/langlebigkeit.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "избегать"
    },
    "ex": "Wir versuchen, Plastik zu vermeiden.",
-   "scene": "eine Frau im Laden lehnt eine Plastiktüte mit der Hand ab und zeigt ihren Stoffbeutel"
+   "scene": "eine Frau im Laden lehnt eine Plastiktüte mit der Hand ab und zeigt ihren Stoffbeutel",
+   "bad": false,
+   "img": "img/bank/de/vermeiden.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "растрачивать"
    },
    "ex": "Man sollte kein Essen verschwenden.",
-   "scene": "ein Wasserhahn läuft voll auf, niemand ist da, Wasser fließt über den Beckenrand"
+   "scene": "ein Wasserhahn läuft voll auf, niemand ist da, Wasser fließt über den Beckenrand",
+   "bad": false,
+   "img": "img/bank/de/verschwenden.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "беречь"
    },
    "ex": "Eine Reparatur schont Rohstoffe.",
-   "scene": "zwei Hände schützen eine kleine Pflanze wie ein Dach"
+   "scene": "zwei Hände schützen eine kleine Pflanze wie ein Dach",
+   "bad": false,
+   "img": "img/bank/de/schonen.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "повторно перерабатывать"
    },
    "ex": "Altglas wird wiederverwertet.",
-   "scene": "leere Glasflaschen gehen in einen Kreislauf aus drei grünen Pfeilen und kommen als neue Gläser heraus"
+   "scene": "leere Glasflaschen gehen in einen Kreislauf aus drei grünen Pfeilen und kommen als neue Gläser heraus",
+   "bad": false,
+   "img": "img/bank/de/wiederverwerten.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "вносить вклад"
    },
    "ex": "Jeder kann einen Beitrag leisten.",
-   "scene": "viele Menschen setzen je ein Puzzleteil in ein großes Bild der Erde ein"
+   "scene": "viele Menschen setzen je ein Puzzleteil in ein großes Bild der Erde ein",
+   "bad": false,
+   "img": "img/bank/de/einen_beitrag_leisten.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "uk": "пересідати"
    },
    "ex": "Viele sind auf die Öffis umgestiegen.",
-   "scene": "ein Mann lässt sein Auto stehen und steigt in eine Straßenbahn"
+   "scene": "ein Mann lässt sein Auto stehen und steigt in eine Straßenbahn",
+   "bad": false,
+   "img": "img/bank/de/umsteigen.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "карта покупателя"
    },
    "ex": "Haben Sie eine Kundenkarte?",
-   "scene": "eine Kundin zeigt an der Kasse eine bunte Plastikkarte mit Stern-Symbol"
+   "scene": "eine Kundin zeigt an der Kasse eine bunte Plastikkarte mit Stern-Symbol",
+   "bad": false,
+   "img": "img/bank/de/kundenkarte.webp"
   }
  ]
 }

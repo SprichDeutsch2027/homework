@@ -1,7 +1,7 @@
 {
  "n": 2,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "путь (на вокзале)"
    },
    "ex": "Der Zug steht auf Gleis 7.",
-   "scene": "leere Bahnschienen neben einem Bahnsteig, von vorne gesehen"
+   "scene": "leere Bahnschienen neben einem Bahnsteig, von vorne gesehen",
+   "bad": false,
+   "img": "img/bank/de/gleis.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "информационное табло"
    },
    "ex": "Die Anzeigetafel hängt über dem Eingang.",
-   "scene": "eine große schwarze Anzeigetafel hängt in einer Bahnhofshalle, darauf nur leuchtende Balken, Reisende schauen hinauf"
+   "scene": "eine große schwarze Anzeigetafel hängt in einer Bahnhofshalle, darauf nur leuchtende Balken, Reisende schauen hinauf",
+   "bad": false,
+   "img": "img/bank/de/anzeigetafel.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "объявление по громкой связи"
    },
    "ex": "Hast du die Durchsage gehört?",
-   "scene": "ein Lautsprecher am Bahnhof mit Schallwellen, darunter horchen Reisende auf"
+   "scene": "ein Lautsprecher am Bahnhof mit Schallwellen, darunter horchen Reisende auf",
+   "bad": false,
+   "img": "img/bank/de/durchsage.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "прямо, без пересадки"
    },
    "ex": "Der Zug fährt direkt nach Bonn.",
-   "scene": "zwei Städte, verbunden durch eine einzige gerade Bahnlinie mit fahrendem Zug, ohne Halt dazwischen"
+   "scene": "zwei Städte, verbunden durch eine einzige gerade Bahnlinie mit fahrendem Zug, ohne Halt dazwischen",
+   "bad": false,
+   "img": "img/bank/de/direkt.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "действительный"
    },
    "ex": "Das Ticket ist heute gültig.",
-   "scene": "ein Ticket mit großem grünem Häkchen"
+   "scene": "ein Ticket mit großem grünem Häkchen",
+   "bad": false,
+   "img": "img/bank/de/gueltig.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "конечная остановка"
    },
    "ex": "Wir fahren bis zur Endstation.",
-   "scene": "eine leere Straßenbahn steht am Ende der Schienen vor einem Prellbock, der letzte Fahrgast geht weg"
+   "scene": "eine leere Straßenbahn steht am Ende der Schienen vor einem Prellbock, der letzte Fahrgast geht weg",
+   "bad": false,
+   "img": "img/bank/de/endstation.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "проверять"
    },
    "ex": "Der Mann kontrolliert die Tickets.",
-   "scene": "ein Kontrolleur in Uniform prüft im Zug das Ticket einer Frau"
+   "scene": "ein Kontrolleur in Uniform prüft im Zug das Ticket einer Frau",
+   "bad": false,
+   "img": "img/bank/de/kontrollieren.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "пересадка, стыковка"
    },
    "ex": "Ich habe in Köln Anschluss nach Bonn.",
-   "scene": "eine Frau mit Rucksack eilt über den Bahnsteig von einem Zug zum gegenüber wartenden Zug"
+   "scene": "eine Frau mit Rucksack eilt über den Bahnsteig von einem Zug zum gegenüber wartenden Zug",
+   "bad": false,
+   "img": "img/bank/de/anschluss.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "штраф, наказание"
    },
    "ex": "Ohne Ticket zahlt man eine Strafe.",
-   "scene": "ein Kontrolleur überreicht einem verlegenen Fahrgast ohne Ticket einen Zettel, der Mann holt Geldscheine heraus"
+   "scene": "ein Kontrolleur überreicht einem verlegenen Fahrgast ohne Ticket einen Zettel, der Mann holt Geldscheine heraus",
+   "bad": false,
+   "img": "img/bank/de/strafe.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "uk": "відремонтований"
    },
    "ex": "Die Wohnung ist frisch renoviert.",
-   "scene": "ein frisch gestrichenes helles Zimmer, Farbrolle und Eimer stehen in der Ecke, alles glänzt"
+   "scene": "ein frisch gestrichenes helles Zimmer, Farbrolle und Eimer stehen in der Ecke, alles glänzt",
+   "bad": false,
+   "img": "img/bank/de/renoviert.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "uk": "гараж"
    },
    "ex": "Das Auto steht in der Garage.",
-   "scene": "ein Auto steht in einer offenen Garage neben einem Haus"
+   "scene": "ein Auto steht in einer offenen Garage neben einem Haus",
+   "bad": false,
+   "img": "img/bank/de/garage.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "uk": "від власника"
    },
    "ex": "Wir mieten von privat.",
-   "scene": "ein älteres Paar übergibt vor seiner Haustür einer jungen Frau direkt die Schlüssel, Handschlag"
+   "scene": "ein älteres Paar übergibt vor seiner Haustür einer jungen Frau direkt die Schlüssel, Handschlag",
+   "bad": false,
+   "img": "img/bank/de/von_privat.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "родственники"
    },
    "ex": "Alle Verwandten kommen zu uns.",
-   "scene": "viele Verwandte verschiedener Generationen begrüßen sich vor einem Haus"
+   "scene": "viele Verwandte verschiedener Generationen begrüßen sich vor einem Haus",
+   "bad": false,
+   "img": "img/bank/de/verwandten.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "бабушка"
    },
    "ex": "Meine Oma backt gern.",
-   "scene": "eine freundliche Großmutter mit grauem Haar und Schürze hält ein Backblech mit Keksen"
+   "scene": "eine freundliche Großmutter mit grauem Haar und Schürze hält ein Backblech mit Keksen",
+   "bad": false,
+   "img": "img/bank/de/oma.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "дедушка"
    },
    "ex": "Mein Opa liest viel.",
-   "scene": "ein freundlicher Großvater mit weißem Bart und Brille liest im Sessel ein Buch"
+   "scene": "ein freundlicher Großvater mit weißem Bart und Brille liest im Sessel ein Buch",
+   "bad": false,
+   "img": "img/bank/de/opa.webp"
   }
  ]
 }

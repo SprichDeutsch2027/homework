@@ -1,7 +1,7 @@
 {
  "n": 5,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "бегать, мчаться"
    },
    "ex": "Die Kinder rennen zum Wasser.",
-   "scene": "Kinder rennen über den Strand zum Wasser"
+   "scene": "Kinder rennen über den Strand zum Wasser",
+   "bad": false,
+   "img": "img/bank/de/rennen.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "мелкий"
    },
    "ex": "Hier ist das Wasser flach.",
-   "scene": "ein kleines Kind steht im See, das Wasser reicht ihm nur bis zu den Knöcheln"
+   "scene": "ein kleines Kind steht im See, das Wasser reicht ihm nur bis zu den Knöcheln",
+   "bad": false,
+   "img": "img/bank/de/flach.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "нырять"
    },
    "ex": "Ich tauche gern.",
-   "scene": "ein Mädchen mit Taucherbrille taucht unter Wasser zwischen Fischen"
+   "scene": "ein Mädchen mit Taucherbrille taucht unter Wasser zwischen Fischen",
+   "bad": false,
+   "img": "img/bank/de/tauchen.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "озеро"
    },
    "ex": "Der See ist heute kalt.",
-   "scene": "ein stiller Bergsee mit Steg und Wald am Ufer"
+   "scene": "ein stiller Bergsee mit Steg und Wald am Ufer",
+   "bad": false,
+   "img": "img/bank/de/see.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "принимать душ"
    },
    "ex": "Ich dusche vor dem Schwimmen.",
-   "scene": "ein Mann steht unter der Dusche, Wasser und Schaum, nur Kopf und Schultern sichtbar"
+   "scene": "ein Mann steht unter der Dusche, Wasser und Schaum, nur Kopf und Schultern sichtbar",
+   "bad": false,
+   "img": "img/bank/de/duschen.webp"
   },
   {
    "tl": "en",
@@ -67,7 +77,9 @@
     "uk": "заскочити, зайти ненадовго"
    },
    "ex": "Stop by after work!",
-   "scene": "eine Frau in Arbeitskleidung steht kurz mit einer Kuchenschachtel an der Haustür ihrer Freundin"
+   "scene": "eine Frau in Arbeitskleidung steht kurz mit einer Kuchenschachtel an der Haustür ihrer Freundin",
+   "bad": false,
+   "img": "img/bank/en/stop_by.webp"
   },
   {
    "tl": "en",
@@ -78,7 +90,9 @@
     "uk": "вся родина"
    },
    "ex": "The whole family came.",
-   "scene": "eine ganze Großfamilie mit Baby, Kindern, Eltern, Großeltern und Hund stellt sich für ein Foto auf"
+   "scene": "eine ganze Großfamilie mit Baby, Kindern, Eltern, Großeltern und Hund stellt sich für ein Foto auf",
+   "bad": false,
+   "img": "img/bank/en/whole_family.webp"
   },
   {
    "tl": "en",
@@ -89,7 +103,9 @@
     "uk": "листівка"
    },
    "ex": "I wrote a card for Mom.",
-   "scene": "eine Hand klebt ein Herz auf eine bunte gefaltete Grußkarte"
+   "scene": "eine Hand klebt ein Herz auf eine bunte gefaltete Grußkarte",
+   "bad": false,
+   "img": "img/bank/en/card.webp"
   },
   {
    "tl": "en",
@@ -100,7 +116,9 @@
     "uk": "ладнати з кимось"
    },
    "ex": "She gets along with her in-laws.",
-   "scene": "eine junge Frau kocht lachend zusammen mit ihrer Schwiegermutter"
+   "scene": "eine junge Frau kocht lachend zusammen mit ihrer Schwiegermutter",
+   "bad": false,
+   "img": "img/bank/en/get_along_with.webp"
   },
   {
    "tl": "en",
@@ -111,7 +129,9 @@
     "uk": "підняти келих (за когось)"
    },
    "ex": "Let's raise a glass to Grandma!",
-   "scene": "mehrere Hände stoßen über einem Festtisch mit Gläsern an, in der Mitte sitzt eine strahlende Großmutter"
+   "scene": "mehrere Hände stoßen über einem Festtisch mit Gläsern an, in der Mitte sitzt eine strahlende Großmutter",
+   "bad": false,
+   "img": "img/bank/en/raise_a_glass.webp"
   },
   {
    "tl": "en",
@@ -122,7 +142,9 @@
     "uk": "родич"
    },
    "ex": "We have relatives in Florida.",
-   "scene": "ein Stammbaum mit kleinen Porträts, ein Porträt ist farbig hervorgehoben"
+   "scene": "ein Stammbaum mit kleinen Porträts, ein Porträt ist farbig hervorgehoben",
+   "bad": false,
+   "img": "img/bank/en/relative.webp"
   },
   {
    "tl": "en",
@@ -133,7 +155,9 @@
     "uk": "День матері"
    },
    "ex": "I call Mom on Mother's Day.",
-   "scene": "ein Kind überreicht seiner Mutter einen Blumenstrauß und ein gebasteltes Herz"
+   "scene": "ein Kind überreicht seiner Mutter einen Blumenstrauß und ein gebasteltes Herz",
+   "bad": false,
+   "img": "img/bank/en/mother_s_day.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "светлый"
    },
    "ex": "Das Zimmer ist hell.",
-   "scene": "ein weißes Zimmer mit großen Fenstern, durch die viel Sonnenlicht fällt"
+   "scene": "ein weißes Zimmer mit großen Fenstern, durch die viel Sonnenlicht fällt",
+   "bad": false,
+   "img": "img/bank/de/hell.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "лифт"
    },
    "ex": "Der Aufzug ist neu.",
-   "scene": "ein offener Aufzug in einem Hausflur, eine Person drückt den Knopf"
+   "scene": "ein offener Aufzug in einem Hausflur, eine Person drückt den Knopf",
+   "bad": false,
+   "img": "img/bank/de/aufzug.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,8 @@
     "ru": "слева, налево"
    },
    "ex": "Links ist das Bad.",
-   "scene": "eine Weggabelung, ein großer Pfeil und der ausgestreckte Arm einer Person zeigen nach links"
+   "scene": "eine Weggabelung, ein großer Pfeil und der ausgestreckte Arm einer Person zeigen nach links",
+   "bad": true
   }
  ]
 }

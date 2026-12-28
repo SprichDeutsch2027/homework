@@ -1,7 +1,7 @@
 {
  "n": 4,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "тост"
    },
    "ex": "Opa kennt viele Trinksprüche.",
-   "scene": "ein Mann steht am Festtisch auf und hebt sein Glas, alle Gäste schauen ihn an"
+   "scene": "ein Mann steht am Festtisch auf und hebt sein Glas, alle Gäste schauen ihn an",
+   "bad": false,
+   "img": "img/bank/de/trinkspruch.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "держаться вместе"
    },
    "ex": "Wir halten immer zusammen.",
-   "scene": "eine Familie steht im Regen eng zusammen unter einem großen Schirm"
+   "scene": "eine Familie steht im Regen eng zusammen unter einem großen Schirm",
+   "bad": false,
+   "img": "img/bank/de/zusammenhalten.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "дополнительное страхование"
    },
    "ex": "Ich habe eine Zusatzversicherung für die Zähne.",
-   "scene": "ein großer blauer Schutzschild mit einem Pluszeichen, daneben ein Zahn und eine Brille"
+   "scene": "ein großer blauer Schutzschild mit einem Pluszeichen, daneben ein Zahn und eine Brille",
+   "bad": false,
+   "img": "img/bank/de/zusatzversicherung.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "страхование домашнего имущества"
    },
    "ex": "Die Hausratversicherung zahlt nach dem Einbruch.",
-   "scene": "ein großer Schirm schützt Sofa, Fernseher, Fahrrad und Laptop vor Regen"
+   "scene": "ein großer Schirm schützt Sofa, Fernseher, Fahrrad und Laptop vor Regen",
+   "bad": false,
+   "img": "img/bank/de/hausratversicherung.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "страхование ответственности"
    },
    "ex": "Ohne Haftpflichtversicherung zahlst du alles selbst.",
-   "scene": "ein Junge hat mit dem Ball eine Fensterscheibe zerbrochen, sein Vater reicht dem Nachbarn ein Dokument mit Schutzschild-Symbol"
+   "scene": "ein Junge hat mit dem Ball eine Fensterscheibe zerbrochen, sein Vater reicht dem Nachbarn ein Dokument mit Schutzschild-Symbol",
+   "bad": false,
+   "img": "img/bank/de/haftpflichtversicherung.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "доплата"
    },
    "ex": "Die Zuzahlung kostet fünf Euro.",
-   "scene": "in der Apotheke legt ein Mann neben sein Rezept noch einige Münzen auf den Tresen"
+   "scene": "in der Apotheke legt ein Mann neben sein Rezept noch einige Münzen auf den Tresen",
+   "bad": false,
+   "img": "img/bank/de/zuzahlung.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "ru": "застрахованный через семью"
    },
    "ex": "Mein Bruder ist familienversichert.",
-   "scene": "ein großer Schutzschild, dahinter stehen Mutter, Vater und zwei Kinder"
+   "scene": "ein großer Schutzschild, dahinter stehen Mutter, Vater und zwei Kinder",
+   "bad": false,
+   "img": "img/bank/de/familienversichert.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "бонусная программа"
    },
    "ex": "Das Bonusprogramm ist kostenlos.",
-   "scene": "eine joggende Frau, neben ihr sammeln sich goldene Sterne auf einer Punktekarte, daneben ein kleines Geschenk"
+   "scene": "eine joggende Frau, neben ihr sammeln sich goldene Sterne auf einer Punktekarte, daneben ein kleines Geschenk",
+   "bad": false,
+   "img": "img/bank/de/bonusprogramm.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "справка"
    },
    "ex": "Ich brauche eine Bescheinigung vom Verein.",
-   "scene": "eine Hand überreicht ein Blatt mit rundem Stempel und Unterschriftslinie"
+   "scene": "eine Hand überreicht ein Blatt mit rundem Stempel und Unterschriftslinie",
+   "bad": false,
+   "img": "img/bank/de/bescheinigung.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "подстраховаться"
    },
    "ex": "Ich will mich gut absichern.",
-   "scene": "ein Radfahrer setzt vor der Fahrt Helm und Knieschützer auf"
+   "scene": "ein Radfahrer setzt vor der Fahrt Helm und Knieschützer auf",
+   "bad": false,
+   "img": "img/bank/de/absichern.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "бланк, формуляр"
    },
    "ex": "Das Formular ist auf dem Tisch.",
-   "scene": "ein Formular mit leeren Feldern und Kästchen auf einem Tisch, daneben ein Kugelschreiber"
+   "scene": "ein Formular mit leeren Feldern und Kästchen auf einem Tisch, daneben ein Kugelschreiber",
+   "bad": false,
+   "img": "img/bank/de/formular.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "сломать, разбить"
    },
    "ex": "Der Hund macht alles kaputt.",
-   "scene": "ein Hund steht neben einer zerbrochenen Vase und einem zerrissenen Kissen"
+   "scene": "ein Hund steht neben einer zerbrochenen Vase und einem zerrissenen Kissen",
+   "bad": false,
+   "img": "img/bank/de/kaputt_machen.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "спасатель в бассейне"
    },
    "ex": "Der Bademeister sitzt am Becken.",
-   "scene": "ein Bademeister mit Trillerpfeife sitzt auf einem Hochstuhl am Schwimmbecken"
+   "scene": "ein Bademeister mit Trillerpfeife sitzt auf einem Hochstuhl am Schwimmbecken",
+   "bad": false,
+   "img": "img/bank/de/bademeister.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "тень"
    },
    "ex": "Wir liegen im Schatten.",
-   "scene": "eine Familie liegt auf einer Decke im Schatten eines großen Baumes, ringsum pralle Sonne"
+   "scene": "eine Familie liegt auf einer Decke im Schatten eines großen Baumes, ringsum pralle Sonne",
+   "bad": false,
+   "img": "img/bank/de/schatten.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "прыгать"
    },
    "ex": "Er springt ins Wasser.",
-   "scene": "ein Junge springt vom Sprungbrett ins Wasser"
+   "scene": "ein Junge springt vom Sprungbrett ins Wasser",
+   "bad": false,
+   "img": "img/bank/de/springen.webp"
   }
  ]
 }

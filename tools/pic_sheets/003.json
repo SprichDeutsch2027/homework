@@ -1,7 +1,7 @@
 {
  "n": 3,
  "date": "2026-12-24",
- "done": false,
+ "done": true,
  "items": [
   {
    "tl": "de",
@@ -12,7 +12,9 @@
     "ru": "бабушка и дедушка"
    },
    "ex": "Die Großeltern wohnen in Bremen.",
-   "scene": "ein Großelternpaar sitzt Arm in Arm auf einer Gartenbank"
+   "scene": "ein Großelternpaar sitzt Arm in Arm auf einer Gartenbank",
+   "bad": false,
+   "img": "img/bank/de/grosseltern.webp"
   },
   {
    "tl": "de",
@@ -23,7 +25,9 @@
     "ru": "праздновать"
    },
    "ex": "Wir feiern im Garten.",
-   "scene": "fröhliche Menschen feiern im Garten mit Lichterkette, Kuchen und Getränken"
+   "scene": "fröhliche Menschen feiern im Garten mit Lichterkette, Kuchen und Getränken",
+   "bad": false,
+   "img": "img/bank/de/feiern.webp"
   },
   {
    "tl": "de",
@@ -34,7 +38,9 @@
     "ru": "снова увидеться"
    },
    "ex": "Wir sehen uns bald wieder.",
-   "scene": "zwei Freunde laufen am Bahnhof mit offenen Armen aufeinander zu"
+   "scene": "zwei Freunde laufen am Bahnhof mit offenen Armen aufeinander zu",
+   "bad": false,
+   "img": "img/bank/de/wiedersehen.webp"
   },
   {
    "tl": "de",
@@ -45,7 +51,9 @@
     "ru": "танцевать"
    },
    "ex": "Tanzt du gern?",
-   "scene": "ein Paar tanzt auf einer Tanzfläche unter bunten Lichtern"
+   "scene": "ein Paar tanzt auf einer Tanzfläche unter bunten Lichtern",
+   "bad": false,
+   "img": "img/bank/de/tanzen.webp"
   },
   {
    "tl": "de",
@@ -56,7 +64,9 @@
     "ru": "подарок"
    },
    "ex": "Das Geschenk ist für Oma.",
-   "scene": "ein großes Geschenk mit roter Schleife"
+   "scene": "ein großes Geschenk mit roter Schleife",
+   "bad": false,
+   "img": "img/bank/de/geschenk.webp"
   },
   {
    "tl": "de",
@@ -67,7 +77,9 @@
     "ru": "жить далеко"
    },
    "ex": "Mein Onkel wohnt weit weg.",
-   "scene": "ein kleines Haus auf einem fernen Hügel, davor eine sehr lange kurvige Straße, vorne winkt eine Person"
+   "scene": "ein kleines Haus auf einem fernen Hügel, davor eine sehr lange kurvige Straße, vorne winkt eine Person",
+   "bad": false,
+   "img": "img/bank/de/weit_weg_wohnen.webp"
   },
   {
    "tl": "de",
@@ -78,7 +90,9 @@
     "uk": "добре ладнати з кимось"
    },
    "ex": "Ich verstehe mich gut mit Tom.",
-   "scene": "zwei junge Männer lachen zusammen auf einer Parkbank, einer legt den Arm um den anderen"
+   "scene": "zwei junge Männer lachen zusammen auf einer Parkbank, einer legt den Arm um den anderen",
+   "bad": false,
+   "img": "img/bank/de/gut_verstehen_mit.webp"
   },
   {
    "tl": "de",
@@ -89,7 +103,9 @@
     "ru": "тётя"
    },
    "ex": "Meine Tante ist Lehrerin.",
-   "scene": "eine Frau spielt mit Nichte und Neffe, daneben steht ihr Bruder, der Vater der Kinder"
+   "scene": "eine Frau spielt mit Nichte und Neffe, daneben steht ihr Bruder, der Vater der Kinder",
+   "bad": false,
+   "img": "img/bank/de/tante.webp"
   },
   {
    "tl": "de",
@@ -100,7 +116,9 @@
     "ru": "праздник"
    },
    "ex": "Das Fest ist im Garten.",
-   "scene": "ein Straßenfest mit Girlanden, langen Tischen und Musik"
+   "scene": "ein Straßenfest mit Girlanden, langen Tischen und Musik",
+   "bad": false,
+   "img": "img/bank/de/fest.webp"
   },
   {
    "tl": "de",
@@ -111,7 +129,9 @@
     "ru": "сюрприз"
    },
    "ex": "Das ist eine Überraschung!",
-   "scene": "eine Frau öffnet die Tür, Freunde springen mit Luftballons und Torte hervor"
+   "scene": "eine Frau öffnet die Tür, Freunde springen mit Luftballons und Torte hervor",
+   "bad": false,
+   "img": "img/bank/de/ueberraschung.webp"
   },
   {
    "tl": "de",
@@ -122,7 +142,9 @@
     "ru": "беседовать"
    },
    "ex": "Wir unterhalten uns lange.",
-   "scene": "zwei Frauen unterhalten sich angeregt bei einer Tasse Kaffee, leere Sprechblasen über ihnen"
+   "scene": "zwei Frauen unterhalten sich angeregt bei einer Tasse Kaffee, leere Sprechblasen über ihnen",
+   "bad": false,
+   "img": "img/bank/de/unterhalten.webp"
   },
   {
    "tl": "de",
@@ -133,7 +155,9 @@
     "ru": "собираться вместе"
    },
    "ex": "Die Familie kommt am Sonntag zusammen.",
-   "scene": "eine Familie kommt aus verschiedenen Richtungen an einem großen Tisch zusammen"
+   "scene": "eine Familie kommt aus verschiedenen Richtungen an einem großen Tisch zusammen",
+   "bad": false,
+   "img": "img/bank/de/zusammenkommen.webp"
   },
   {
    "tl": "de",
@@ -144,7 +168,9 @@
     "ru": "поддерживать связь"
    },
    "ex": "Wir pflegen den Kontakt.",
-   "scene": "eine Frau macht einen Videoanruf mit ihrer Freundin, daneben liegen Postkarten und Briefe"
+   "scene": "eine Frau macht einen Videoanruf mit ihrer Freundin, daneben liegen Postkarten und Briefe",
+   "bad": false,
+   "img": "img/bank/de/den_kontakt_pflegen.webp"
   },
   {
    "tl": "de",
@@ -155,7 +181,9 @@
     "ru": "двоюродная бабушка"
    },
    "ex": "Meine Großtante ist achtzig.",
-   "scene": "eine alte elegante Dame mit Hut hält die Hand eines kleinen Jungen, daneben ihre Schwester, die Oma"
+   "scene": "eine alte elegante Dame mit Hut hält die Hand eines kleinen Jungen, daneben ihre Schwester, die Oma",
+   "bad": false,
+   "img": "img/bank/de/grosstante.webp"
   },
   {
    "tl": "de",
@@ -166,7 +194,9 @@
     "ru": "прабабушка"
    },
    "ex": "Seine Urgroßmutter war Lehrerin.",
-   "scene": "eine sehr alte Frau im Schaukelstuhl hält ein Baby, hinter ihr stehen Tochter und Enkelin"
+   "scene": "eine sehr alte Frau im Schaukelstuhl hält ein Baby, hinter ihr stehen Tochter und Enkelin",
+   "bad": false,
+   "img": "img/bank/de/urgrossmutter.webp"
   }
  ]
 }
