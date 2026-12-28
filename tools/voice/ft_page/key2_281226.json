@@ -1,0 +1,74 @@
+{
+ "1": {
+  "id": "de_fw46m",
+  "text": "Ich bezahle die Miete monatlich.",
+  "А": "old",
+  "Б": "new"
+ },
+ "2": {
+  "id": "de_fw02m",
+  "text": "Wann soll der Bus abfahren?",
+  "А": "new",
+  "Б": "old"
+ },
+ "3": {
+  "id": "de_fw50m",
+  "text": "Mit dem Jobticket ist es billiger.",
+  "А": "old",
+  "Б": "new"
+ },
+ "4": {
+  "id": "de_fw10m",
+  "text": "Rauchen ist schlecht für die Gesundheit.",
+  "А": "old",
+  "Б": "new"
+ },
+ "5": {
+  "id": "de_fw49m",
+  "text": "Findest du das etwa witzig?",
+  "А": "new",
+  "Б": "old"
+ },
+ "6": {
+  "id": "de_fw09m",
+  "text": "Sie kennt Dennis schon so gut, dass sie seine Bestellung weiß.",
+  "А": "new",
+  "Б": "old"
+ },
+ "7": {
+  "id": "de_fw49m",
+  "text": "Findest du das etwa witzig?",
+  "А": "old",
+  "Б": "new"
+ },
+ "8": {
+  "id": "de_fw46m",
+  "text": "Ich bezahle die Miete monatlich.",
+  "А": "new",
+  "Б": "old"
+ },
+ "9": {
+  "id": "de_fw10m",
+  "text": "Rauchen ist schlecht für die Gesundheit.",
+  "А": "new",
+  "Б": "old"
+ },
+ "10": {
+  "id": "de_fw09m",
+  "text": "Sie kennt Dennis schon so gut, dass sie seine Bestellung weiß.",
+  "А": "old",
+  "Б": "new"
+ },
+ "11": {
+  "id": "de_fw02m",
+  "text": "Wann soll der Bus abfahren?",
+  "А": "old",
+  "Б": "new"
+ },
+ "12": {
+  "id": "de_fw50m",
+  "text": "Mit dem Jobticket ist es billiger.",
+  "А": "new",
+  "Б": "old"
+ }
+}

@@ -1,3 +1,4 @@
+# 28.12 вечером — вторая страница: сборка build2.py (каждая пара дважды).
 # Sprich-Stimme, Г4 (28.12): страница «Мужской голос: до и после обучения» — 10 случайных пар (DE м, v6 без надстройки / sft силой 1,5), порядок А/Б перемешан.
 #   python3 tools/voice/ft_page/build.py FWA_DIR OUT.html KEY.json     FWA_DIR — артефакты g3-fw_{base,sft15}_dem_* (run 52259633632)
 import base64, glob, html, json, os, random, subprocess, sys, tempfile
