@@ -139,6 +139,30 @@ def mind(t, X):
         elif ix.get(l) and q not in ix[l]["p"]: X("3.0", f"пары «{q}» нет в записях; есть: " + ", ".join(ix[l]["p"]))
 
 
+def story(t, starter, exam, out):
+    """3.6–3.9 «История из картинок» (p.fx-story) — REGELN, раздел 10"""
+    CY = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]")
+    for num, b, pos in exercises(t):
+        X = lambda s: out.append(("✗", num, s)); W = lambda s: out.append(("⚠", num, s)); m = re.search(r'<p\b([^>]*\bfx-story\b[^>]*)>(.*?)</p>', b, re.S)
+        if not m:
+            if not exam and num in ("3.6", "3.7", "3.8", "3.9") and "fx-rolle" not in b and 'class="loto"' in b: X("начала фраз и лото текстом: нужна история из картинок — p.fx-story (28.12, REGELN, раздел 10)")
+            continue
+        K = re.findall(r'<span class="fx-sc"([^>]*)>(.*?)</span>\s*(?=<span class="fx-sc"|$)', m[2] + "\n", re.S)
+        if len(K) != 3: X(f"сцен {len(K)}, нужно 3")
+        for i, (at, x) in enumerate(K, 1):
+            q = txt(re.sub(r'<span class="hint">.*?(?:</span>|$)', "", x, flags=re.S)); st = html.unescape((re.search(r'data-s="([^"]*)"', at) or [0, ""])[1]); g = re.findall(r"\{([^}]*)\}", st)
+            if not q.endswith("?"): X(f"сцена {i}: начинается не с вопроса: «{q}»")
+            if CY.search(q + st): X(f"сцена {i}: вопрос и рассказ — на изучаемом языке")
+            if not 1 <= len(g) <= 3: X(f"сцена {i}: пропусков {len(g)}, нужно 2 (можно 1–3)")
+            if not re.search(r"\*[^*]+\*", st): X(f"сцена {i}: нет шаблона *…* — готового сочетания, которое ученик уносит с собой")
+            for z in g:
+                o = z.split("|")
+                if len(o) != 3: X(f"сцена {i}: вариантов {len(o)}, нужно 3")
+                if any(re.match(r"\s*[\w]", y) for y in o): X(f"сцена {i}: у каждого варианта в начале эмодзи (без цифр) — он встаёт в картинку: {{{z}}}")
+            w = len(re.sub(r"\{[^}]*\}", "x", st).split())
+            if w > (13 if starter else 20): W(f"сцена {i}: рассказ длинный ({w} слов)")
+
+
 def rolle(t, starter, exam, out):
     """Ролевая карточка: разговор по шагам (p.fx-rolle) — REGELN, раздел 9"""
     CY = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]"); v = lambda s, k: html.unescape((re.search(k + r'="([^"]*)"', s) or [0, ""])[1]).strip()
@@ -157,6 +181,17 @@ def rolle(t, starter, exam, out):
         for i, (k, x) in enumerate(K, 1):
             s, q, at = txt(re.sub(r'<span class="au.*?</span>(?:</span>)*', "", x, flags=re.S)), v(k, "data-k"), f"шаг {i}: "; o = [z.strip() for z in v(k, "data-o").split("|") if z.strip()]
             if q not in ("show", "ask", "hear", "quiz", "pick", "write", "end"): X(at + f"вид «{q}» неизвестен"); continue
+            if q in ("ask", "pick") and not s:      # 28.12: разговор ведёт собеседник — ученик отвечает на его реплику
+                pv = [(kk, xx) for kk, xx in K[:i - 1] if v(kk, "data-k") == "hear"]
+                if not pv: X(at + "до ответа ученика никто не говорил: первым говорит собеседник (REGELN, раздел 9)")
+                if q == "ask" and (not v(k, "data-h") or not v(k, "data-m")): X(at + "нет data-h или data-m для 💡")
+                if q == "pick" and len(o) < 2: X(at + "нет вариантов ответа")
+                h_ = [z.strip(" .…?!,").lower() for z in v(k, "data-h").split(";")]
+                if q == "ask" and any(z == v(k, "data-m").strip(" .?!").lower() for z in h_): W(at + "начало фразы — это уже весь образец")
+                continue
+            if q == "ask" and num == "3.2": X(at + f"вопрос на экране («{s}») вместо реплики: что сказать, ученик понимает из слов собеседника (28.12, REGELN, раздел 9)")
+            if q in ("quiz", "write") and "hear" in kinds[i:]: X(at + "вопросы о содержании — после всего разговора (28.12, REGELN, раздел 9)")
+            if q in ("quiz", "write") and not v(k, "data-src"): X(at + "нет data-src — какую реплику включает 🔊")
             if not s: X(at + "нет текста"); continue
             if CY.search(s + v(k, "data-do") + v(k, "data-o")): X(at + f"«{s}» — всё внутри карточки на изучаемом языке (REGELN, раздел 9)")
             if q == "ask":      # 25.12: вопрос на изучаемом языке не должен быть готовой фразой ученика
@@ -220,7 +255,7 @@ def main():
         t = clean(open(f, encoding="utf-8").read()); out = []
         lang = "en" if len(re.findall(r"\b(?:the|is|are|you)\b", txt(t))) > len(re.findall(r"\b(?:der|die|das|ist|und)\b", txt(t))) else "de"
         rule = t.find('<div class="rule')
-        mind(t, lambda n, s: out.append(("✗", n, s))); rolle(t, starter, exam, out); cards(t, starter, out); labels(t, out)
+        mind(t, lambda n, s: out.append(("✗", n, s))); rolle(t, starter, exam, out); story(t, starter, exam, out); cards(t, starter, out); labels(t, out)
         if re.search(r"part3[^/]*$", f):      # Часть 3: только новые виды — остальное смотрит прогон урока
             print(f"{f}: " + ("чисто" if not out else "")); [print(f"  {s} {n}: {m}") for s, n, m in out]; bad += len(out); continue
         for num, b, pos in exercises(t):
