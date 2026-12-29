@@ -198,14 +198,15 @@
  ],
  "read": {
   "t": "Zwölf Flaschen",
-  "a": 0,
-  "v": 1
+  "a": 3,
+  "v": 2,
+  "n": 1
  },
  "talk": {
   "t": "Erna geht einkaufen",
-  "a": 0,
-  "v": 2,
-  "n": 0
+  "a": 12,
+  "v": 3,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de14_U8_Starter_2026-12-29.html"
 }
