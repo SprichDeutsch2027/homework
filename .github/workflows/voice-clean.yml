@@ -1,0 +1,41 @@
+name: Голос — чистые согласные (проба очистки)
+# Запуск: изменение tools/voice/clean_run.txt в ветке voice-check. На сайт не пишет. Последняя строка файла: "RUN:артефакт RUN:артефакт …" — откуда брать записи голоса.
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/clean_run.txt]
+permissions: {contents: read, actions: read}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [codec, clear, resemble]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: tools/voice/}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}
+      - name: Записи
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p /tmp/in /tmp/out
+          if [ "${{ matrix.mode }}" = codec ]; then cp tools/voice/g3_ref/v2/*.wav /tmp/in/; for d in v2 v4; do [ -d tools/voice/g3_ref/$d ] && cp tools/voice/g3_ref/$d/ref_en_f.wav /tmp/in/${d}_en_f.wav; done
+          else for r in $(tail -n 1 tools/voice/clean_run.txt); do gh run download "${r%%:*}" -R ${{ github.repository }} -n "${r#*:}" -D /tmp/a/${r#*:}; cp /tmp/a/${r#*:}/qwen_cl/*.wav /tmp/in/; done; fi
+          ls /tmp/in | wc -l
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox git-lfs
+          pip install -q torch==2.6.0 torchaudio==2.6.0 torchvision --index-url https://download.pytorch.org/whl/cpu
+          case ${{ matrix.mode }} in
+            codec) pip install -q qwen-tts soundfile ;;
+            clear) pip install -q clearvoice soundfile librosa ;;
+            resemble) pip install -q --no-deps resemble-enhance && pip install -q "numpy<2" soundfile librosa omegaconf rich tqdm pandas scipy matplotlib tabulate resampy ptflops celluloid deepspeed gradio ;;
+          esac
+      - name: Обработка
+        run: python3 tools/voice/g3_clean.py ${{ matrix.mode }} /tmp/in /tmp/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "clean-${{ matrix.mode }}", path: /tmp/out/}
