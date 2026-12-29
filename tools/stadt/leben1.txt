@@ -1,0 +1,206 @@
+# Своя жизнь героя (stadt/leben.js). B вид|id|картинка места|немецкое имя|английское имя|укр|рус|места работы или хобби (номера тем с местом)|темы из 750, слова которых нужны этой жизни
+# Дальше — разговоры группы: T голос|вопрос de|en|uk|ru и три честных ответа A de|en|uk|ru (верны все: ученик отвечает за себя). «-» вместо текста — в этом языке разговора нет.
+B beruf|pflege|21|in der Pflege|in healthcare|У медицині|В медицине|21,55,56|20,21,55,56,107,108,131,165,183,190,241,266,316,341,364,389,414,439,464,489,514,582,589,614,639,664,689
+T f|Guten Morgen! Wie war die Nacht auf der Station?|Good morning! How was the night on the ward?|Доброго ранку! Як минула ніч у відділенні?|Доброе утро! Как прошла ночь в отделении?
+A Ganz ruhig, alle schlafen noch.|Very quiet, everyone is still asleep.|Зовсім спокійно, усі ще сплять.|Совсем спокойно, все ещё спят.
+A Zimmer drei hatte leider Fieber.|Room three had a fever, unfortunately.|У третій палаті, на жаль, була температура.|В третьей палате, к сожалению, была температура.
+A Es war viel los, ich brauche Kaffee.|It was busy, I need some coffee.|Було багато роботи, мені потрібна кава.|Было много работы, мне нужен кофе.
+T m|Mir ist ein bisschen schwindlig. Darf ich trotzdem aufstehen?|I feel a little dizzy. Can I still get up?|У мене трохи паморочиться голова. Мені можна вставати?|У меня немного кружится голова. Мне можно вставать?
+A Bleiben Sie bitte noch kurz liegen.|Please stay in bed for a moment.|Полежіть, будь ласка, ще трохи.|Полежите, пожалуйста, ещё немного.
+A Langsam, ich helfe Ihnen.|Slowly, I'll help you.|Повільно, я вам допоможу.|Медленно, я вам помогу.
+A Zuerst messen wir den Blutdruck.|First we'll check your blood pressure.|Спочатку поміряємо тиск.|Сначала измерим давление.
+T f|Können Sie am Wochenende eine Schicht übernehmen? Zwei Leute sind krank.|Can you cover a shift this weekend? Two people are out sick.|Чи можете ви взяти зміну на вихідних? Двоє захворіли.|Можете взять смену на выходных? Двое заболели.
+A Samstag geht, Sonntag leider nicht.|Saturday works, but not Sunday.|У суботу можу, у неділю, на жаль, ні.|В субботу могу, в воскресенье, к сожалению, нет.
+A Ja, aber nur die Frühschicht.|Yes, but only the morning shift.|Так, але лише ранкову зміну.|Да, но только утреннюю смену.
+A Nein, ich brauche das freie Wochenende wirklich.|No, I really need the weekend off.|Ні, мені справді потрібні вільні вихідні.|Нет, мне правда нужны свободные выходные.
+T m|Die Angehörigen möchten wissen, wie es weitergeht. Was sagen wir ihnen?|The family wants to know what happens next. What do we tell them?|Родичі хочуть знати, що буде далі. Що ми їм скажемо?|Родственники хотят знать, что будет дальше. Что мы им скажем?
+A Dass wir die Ergebnisse morgen früh besprechen.|That we'll discuss the results tomorrow morning.|Що результати ми обговоримо завтра вранці.|Что результаты мы обсудим завтра утром.
+A Am besten spricht die Ärztin selbst mit ihnen.|It's best if the doctor talks to them herself.|Найкраще, щоб лікарка сама з ними поговорила.|Лучше всего, чтобы врач сама с ними поговорила.
+A Die Wahrheit, aber in einfachen Worten.|The truth, but in simple words.|Правду, але простими словами.|Правду, но простыми словами.
+B beruf|buero|87|im Büro|in an office|В офісі|В офисе|87,66,60|32,35,36,60,87,105,106,113,114,129,176,207,240,279,302,325,338,353,354,400,425,450,455,475,500,546,600,650,700
+T m|Der Drucker streikt schon wieder. Hast du eine Idee?|The printer is on strike again. Any ideas?|Принтер знову не працює. Маєш ідею?|Принтер опять не работает. Есть идея?
+A Schalte ihn einmal aus und wieder ein.|Turn it off and on again.|Вимкни його і знову ввімкни.|Выключи его и снова включи.
+A Vielleicht ist das Papier leer.|Maybe it's out of paper.|Може, скінчився папір.|Может, закончилась бумага.
+A Ich rufe die Technik an.|I'll call tech support.|Я зателефоную технікам.|Я позвоню техникам.
+T f|Passt Ihnen das Meeting um neun oder lieber um elf?|Does nine work for the meeting, or is eleven better?|Вам зручніше зустріч о дев’ятій чи краще об одинадцятій?|Вам удобнее встреча в девять или лучше в одиннадцать?
+A Um elf, vorher habe ich einen Anruf.|Eleven. I have a call before that.|Об одинадцятій, перед тим у мене дзвінок.|В одиннадцать, перед этим у меня звонок.
+A Um neun, dann ist es erledigt.|Nine, then it's done.|О дев’ятій, тоді справу зроблено.|В девять, тогда дело сделано.
+A Mir ist beides recht.|Either one works for me.|Мені підходить і так, і так.|Мне подходит и так, и так.
+T m|Der Kunde wartet seit einer Woche auf unser Angebot. Was ist passiert?|The client has been waiting for our quote for a week. What happened?|Клієнт уже тиждень чекає на нашу пропозицію. Що сталося?|Клиент уже неделю ждёт наше предложение. Что случилось?
+A Es fehlt noch eine Unterschrift.|We're still missing a signature.|Бракує ще одного підпису.|Не хватает ещё одной подписи.
+A Das war mein Fehler, ich schicke es sofort.|That was my mistake, I'll send it right away.|Це моя помилка, надішлю негайно.|Это моя ошибка, отправлю сразу.
+A Die Preise haben sich gestern geändert.|The prices changed yesterday.|Ціни вчора змінилися.|Цены вчера изменились.
+T f|Sie sind jetzt ein Jahr bei uns. Womit sind Sie zufrieden, und was fehlt Ihnen?|You've been with us for a year now. What are you happy with, and what's missing?|Ви з нами вже рік. Чим ви задоволені, а чого бракує?|Вы с нами уже год. Чем вы довольны, а чего не хватает?
+A Das Team ist großartig, aber ich möchte mehr Verantwortung.|The team is great, but I'd like more responsibility.|Команда чудова, але я хочу більше відповідальності.|Команда отличная, но я хочу больше ответственности.
+A Mir fehlt vor allem eine Weiterbildung.|What I'm missing most is training.|Насамперед мені бракує навчання.|Прежде всего мне не хватает обучения.
+A Ich würde gern über mein Gehalt sprechen.|I'd like to talk about my salary.|Мені хотілося б поговорити про зарплату.|Мне хотелось бы поговорить о зарплате.
+B beruf|it|32|in der IT|in tech|В IT|В IT|32,59,82|32,82,117,129,136,137,152,162,187,212,237,263,288,302,313,338,361,425,461,486,536,555,563,586,611,636,661,686,690,711
+T m|Bei mir geht nichts mehr! Nur ein schwarzer Bildschirm!|Nothing works! I just have a black screen!|У мене нічого не працює! Лише чорний екран!|У меня ничего не работает! Только чёрный экран!
+A Ist der Computer überhaupt an?|Is the computer even on?|А комп’ютер узагалі ввімкнено?|А компьютер вообще включён?
+A Halte den Knopf zehn Sekunden gedrückt.|Hold the button down for ten seconds.|Потримай кнопку десять секунд.|Подержи кнопку десять секунд.
+A Ganz ruhig, ich schaue gleich nach.|Don't worry, I'll take a look in a second.|Спокійно, зараз подивлюся.|Спокойно, сейчас посмотрю.
+T f|Wann ist die neue App fertig?|When will the new app be ready?|Коли буде готовий новий застосунок?|Когда будет готово новое приложение?
+A Am Freitag, wenn alles klappt.|On Friday, if all goes well.|У п’ятницю, якщо все вийде.|В пятницу, если всё получится.
+A Wir müssen sie noch testen.|We still have to test it.|Нам ще треба його протестувати.|Нам ещё нужно его протестировать.
+A Fertig ist eine App nie.|An app is never finished.|Застосунок ніколи не буває готовий.|Приложение никогда не бывает готово.
+T m|Seit dem Update beschweren sich die Nutzer. Machen wir es rückgängig?|Users have been complaining since the update. Should we roll it back?|Після оновлення користувачі скаржаться. Скасуємо його?|После обновления пользователи жалуются. Отменим его?
+A Ja, sofort, und dann suchen wir den Fehler.|Yes, right away, and then we'll look for the bug.|Так, негайно, а потім шукатимемо помилку.|Да, сразу, а потом будем искать ошибку.
+A Nein, der Fehler ist in zehn Minuten behoben.|No, the bug will be fixed in ten minutes.|Ні, помилку виправимо за десять хвилин.|Нет, ошибку исправим за десять минут.
+A Schauen wir uns zuerst die Daten an.|Let's look at the data first.|Спочатку подивімося на дані.|Сначала посмотрим на данные.
+T f|Die Kundin will bis Montag eine Funktion, die zwei Wochen braucht. Wie sagen wir ihr das?|The client wants a feature by Monday that takes two weeks. How do we tell her?|Клієнтка хоче до понеділка функцію, яка потребує двох тижнів. Як ми їй про це скажемо?|Клиентка хочет к понедельнику функцию, на которую нужно две недели. Как мы ей об этом скажем?
+A Wir bieten ihr eine einfachere Version an.|We'll offer her a simpler version.|Запропонуємо їй простішу версію.|Предложим ей более простую версию.
+A Offen und ehrlich, mit einem Zeitplan.|Openly and honestly, with a schedule.|Відкрито й чесно, з графіком.|Открыто и честно, с графиком.
+A Wir fragen sie, was ihr am wichtigsten ist.|We'll ask her what matters most to her.|Запитаємо, що для неї найважливіше.|Спросим, что для неё важнее всего.
+B beruf|bau|95|im Handwerk|in construction|У ремеслі та будівництві|В ремесле и на стройке|95,35,52|35,76,95,115,122,151,175,184,202,227,252,277,374,399,449,477,511,524,551,601,674,695,699,726
+T m|Gib mir mal den Hammer! Nein, den großen!|Hand me the hammer! No, the big one!|Дай-но молоток! Ні, великий!|Дай-ка молоток! Нет, большой!
+A Hier, bitte. Vorsicht, schwer!|Here you go. Careful, it's heavy!|Ось, прошу. Обережно, важкий!|Вот, пожалуйста. Осторожно, тяжёлый!
+A Den großen hat Murat.|Murat has the big one.|Великий у Мурата.|Большой у Мурата.
+A Sofort, ich habe nur zwei Hände.|One second, I only have two hands.|Зараз, у мене лише дві руки.|Сейчас, у меня только две руки.
+T f|Wie lange dauert die Reparatur im Bad noch?|How much longer will the bathroom repair take?|Скільки ще триватиме ремонт у ванній?|Сколько ещё продлится ремонт в ванной?
+A Morgen Mittag ist alles trocken.|Everything will be dry by noon tomorrow.|Завтра опівдні все висохне.|Завтра в полдень всё высохнет.
+A Noch zwei Tage, das Rohr ist alt.|Two more days, the pipe is old.|Ще два дні, труба стара.|Ещё два дня, труба старая.
+A In einer Stunde können Sie duschen.|You can shower in an hour.|За годину зможете прийняти душ.|Через час сможете принять душ.
+T m|Die Fliesen sind da, aber es ist die falsche Farbe. Was jetzt?|The tiles are here, but they're the wrong color. Now what?|Плитка прибула, але колір не той. Що тепер?|Плитка приехала, но цвет не тот. Что теперь?
+A Wir schicken sie zurück und machen inzwischen die Decke.|We'll send them back and do the ceiling in the meantime.|Відішлемо назад, а тим часом зробимо стелю.|Отправим назад, а пока сделаем потолок.
+A Ich frage die Kundin, vielleicht gefällt sie ihr.|I'll ask the customer. Maybe she'll like it.|Запитаю клієнтку, може, їй сподобається.|Спрошу клиентку, может, ей понравится.
+A Das muss der Lieferant bezahlen.|The supplier has to pay for that.|За це має заплатити постачальник.|За это должен заплатить поставщик.
+T f|Der Kostenvoranschlag war viertausend, die Rechnung ist sechstausend. Erklären Sie mir das bitte!|The estimate was four thousand, the bill is six thousand. Please explain that!|Кошторис був чотири тисячі, а рахунок — шість. Поясніть, будь ласка!|Смета была четыре тысячи, а счёт — шесть. Объясните, пожалуйста!
+A Hinter der Wand war alles feucht, das konnte niemand sehen.|It was all damp behind the wall. Nobody could see that.|За стіною все було вогке, цього ніхто не міг побачити.|За стеной всё было сырым, этого никто не мог увидеть.
+A Sie haben recht, wir hätten vorher anrufen müssen.|You're right, we should have called first.|Ви маєте рацію, нам слід було спершу зателефонувати.|Вы правы, нам следовало сначала позвонить.
+A Setzen wir uns zusammen und gehen jede Position durch.|Let's sit down and go through every item.|Сядьмо разом і пройдімося по кожному пункту.|Давайте сядем вместе и пройдёмся по каждому пункту.
+B beruf|gastro|39|in der Gastronomie|in a restaurant|У ресторані|В ресторане|39,7,36|7,36,38,39,58,69,70,141,149,172,197,222,248,273,298,348,350,396,421,424,445,496,499,571,596,621,646,721
+T f|Tisch fünf wartet auf die Suppe! Wo ist sie?|Table five is waiting for the soup! Where is it?|П’ятий столик чекає на суп! Де він?|Пятый столик ждёт суп! Где он?
+A Ist schon unterwegs!|It's on its way!|Уже несу!|Уже несу!
+A Noch zwei Minuten, sie ist nicht heiß.|Two more minutes, it isn't hot yet.|Ще дві хвилини, він не гарячий.|Ещё две минуты, он не горячий.
+A Tisch fünf hat Salat bestellt!|Table five ordered salad!|П’ятий столик замовив салат!|Пятый столик заказал салат!
+T m|Ich vertrage keine Nüsse. Was können Sie mir empfehlen?|I'm allergic to nuts. What do you recommend?|У мене алергія на горіхи. Що порадите?|У меня аллергия на орехи. Что посоветуете?
+A Der Fisch ist ohne Nüsse und ganz frisch.|The fish has no nuts and it's very fresh.|Риба без горіхів і зовсім свіжа.|Рыба без орехов и совсем свежая.
+A Ich frage zur Sicherheit in der Küche nach.|I'll check with the kitchen to be safe.|Про всяк випадок запитаю на кухні.|На всякий случай спрошу на кухне.
+A Alles auf dieser Seite, außer dem Kuchen.|Everything on this page except the cake.|Усе на цій сторінці, крім пирога.|Всё на этой странице, кроме пирога.
+T f|Die Gäste an Tisch acht sagen, ihr Steak ist kalt. Und sie sind sehr laut.|The guests at table eight say their steak is cold. And they're very loud.|Гості за восьмим столиком кажуть, що стейк холодний. І дуже голосно.|Гости за восьмым столиком говорят, что стейк холодный. И очень громко.
+A Ich entschuldige mich und bringe ein neues.|I'll apologize and bring a new one.|Вибачуся і принесу новий.|Извинюсь и принесу новый.
+A Der Nachtisch geht heute aufs Haus.|Dessert is on the house today.|Десерт сьогодні за рахунок закладу.|Десерт сегодня за счёт заведения.
+A Ich spreche mit ihnen, bleib du an der Bar.|I'll talk to them, you stay at the bar.|Я з ними поговорю, а ти лишайся за баром.|Я с ними поговорю, а ты оставайся за баром.
+T m|Wir finden seit Monaten kein Personal. Woran liegt das deiner Meinung nach?|We haven't been able to find staff for months. Why do you think that is?|Ми місяцями не можемо знайти персонал. У чому, на твою думку, причина?|Мы месяцами не можем найти персонал. В чём, по-твоему, причина?
+A An den Arbeitszeiten, niemand will jeden Samstag arbeiten.|It's the hours. Nobody wants to work every Saturday.|У графіку: ніхто не хоче працювати щосуботи.|В графике: никто не хочет работать каждую субботу.
+A An der Bezahlung, das Trinkgeld allein reicht nicht.|It's the pay. Tips alone aren't enough.|В оплаті: самих чайових замало.|В оплате: одних чаевых мало.
+A Die Stimmung muss stimmen, dann bleiben die Leute.|The atmosphere has to be right, then people stay.|Має бути добра атмосфера, тоді люди лишаються.|Должна быть хорошая атмосфера, тогда люди остаются.
+B beruf|verkauf|19|im Verkauf|in retail|У торгівлі|В торговле|19,13,62|13,14,19,61,62,67,99,133,156,178,189,206,231,265,307,363,380,436,480,505,513,533,555,580,663,688,730
+T f|Entschuldigung, haben Sie das auch in Blau?|Excuse me, do you have this in blue?|Перепрошую, чи є це у вас у синьому кольорі?|Извините, у вас есть это в синем?
+A Ja, dort hinten rechts.|Yes, back there on the right.|Так, он там позаду праворуч.|Да, вон там сзади справа.
+A Leider nur noch in Schwarz.|Only in black, I'm afraid.|На жаль, лише в чорному.|К сожалению, только в чёрном.
+A Welche Größe brauchen Sie?|What size do you need?|Який розмір вам потрібен?|Какой размер вам нужен?
+T m|Ich möchte das umtauschen, aber der Kassenbon ist weg.|I'd like to exchange this, but I lost the receipt.|Я хочу це обміняти, але чек загубився.|Я хочу это обменять, но чек потерялся.
+A Haben Sie mit Karte bezahlt?|Did you pay by card?|Ви платили карткою?|Вы платили картой?
+A Ohne Bon geht es leider nicht.|I'm afraid we can't do it without a receipt.|Без чека, на жаль, не вийде.|Без чека, к сожалению, не получится.
+A Ich kann Ihnen einen Gutschein geben.|I can give you store credit.|Можу дати вам купон на цю суму.|Могу дать вам купон на эту сумму.
+T f|Morgen beginnt der Schlussverkauf. Was müssen wir noch vorbereiten?|The big sale starts tomorrow. What do we still need to get ready?|Завтра починається розпродаж. Що ще треба підготувати?|Завтра начинается распродажа. Что ещё нужно подготовить?
+A Die roten Schilder fehlen noch.|We still need the red signs.|Ще бракує червоних табличок.|Ещё не хватает красных табличек.
+A Wir brauchen eine zweite Kasse.|We need a second register.|Потрібна друга каса.|Нужна вторая касса.
+A Alles ist fertig, nur das Fenster nicht.|Everything's ready except the window.|Усе готово, крім вітрини.|Всё готово, кроме витрины.
+T m|Die Leute probieren bei uns an und kaufen dann im Internet. Was können wir dagegen tun?|People try things on here and then buy them online. What can we do about it?|Люди приміряють у нас, а купують в інтернеті. Що ми можемо з цим зробити?|Люди примеряют у нас, а покупают в интернете. Что мы можем с этим сделать?
+A Besser beraten, das kann kein Internet.|Give better advice. The internet can't do that.|Краще консультувати, інтернет так не вміє.|Лучше консультировать, интернет так не умеет.
+A Selbst einen Onlineshop aufmachen.|Open an online store ourselves.|Самим відкрити інтернет-магазин.|Самим открыть интернет-магазин.
+A Abends länger öffnen und Kaffee anbieten.|Stay open later and serve coffee.|Довше працювати ввечері й пригощати кавою.|Дольше работать вечером и угощать кофе.
+B beruf|schule|34|an einer Schule|at a school|У школі чи садку|В школе или садике|34,77,78|34,77,78,111,112,122,167,192,217,264,293,318,343,366,388,391,416,431,441,457,466,471,491,516,541,552,643,691
+T f|Finn hat seine Hausaufgaben schon wieder vergessen. Was machen wir?|Finn forgot his homework again. What do we do?|Фінн знову забув домашнє завдання. Що робитимемо?|Финн опять забыл домашнее задание. Что будем делать?
+A Er macht sie in der Pause.|He'll do it at recess.|Він зробить його на перерві.|Он сделает его на перемене.
+A Ich rufe seine Eltern an.|I'll call his parents.|Я зателефоную його батькам.|Я позвоню его родителям.
+A Vielleicht versteht er die Aufgabe nicht.|Maybe he doesn't understand the assignment.|Може, він не розуміє завдання.|Может, он не понимает задание.
+T m|Warum hat meine Tochter eine schlechte Note? Sie hat so viel gelernt!|Why did my daughter get a bad grade? She studied so hard!|Чому в моєї доньки погана оцінка? Вона так багато вчилася!|Почему у моей дочери плохая оценка? Она так много учила!
+A Kommen Sie, wir schauen den Test zusammen an.|Come on, let's look at the test together.|Ходімо, подивимось на тест разом.|Идёмте, посмотрим тест вместе.
+A Sie war sehr nervös, das ist normal.|She was very nervous. That's normal.|Вона дуже хвилювалася, це нормально.|Она очень волновалась, это нормально.
+A Sie kann den Test nächste Woche wiederholen.|She can retake the test next week.|Вона може перескласти тест наступного тижня.|Она может пересдать тест на следующей неделе.
+T f|In meiner Klasse sprechen die Kinder acht Sprachen. Wie nutzen wir das?|The kids in my class speak eight languages. How do we make use of that?|У моєму класі діти говорять вісьмома мовами. Як це використати?|В моём классе дети говорят на восьми языках. Как это использовать?
+A Jedes Kind bringt uns jede Woche ein Wort bei.|Each child teaches us a word every week.|Кожна дитина щотижня вчить нас одного слова.|Каждый ребёнок каждую неделю учит нас одному слову.
+A Wir feiern ein Fest mit Essen aus allen Ländern.|We'll have a party with food from every country.|Влаштуймо свято зі стравами всіх країн.|Устроим праздник с блюдами всех стран.
+A Die Großen helfen den Neuen beim Übersetzen.|The older kids help the new ones translate.|Старші допомагають новеньким перекладати.|Старшие помогают новеньким переводить.
+T m|Sollten Handys an der Schule ganz verboten sein? Morgen stimmen wir ab.|Should phones be banned completely at school? We're voting tomorrow.|Чи варто повністю заборонити телефони в школі? Завтра голосуємо.|Стоит ли полностью запретить телефоны в школе? Завтра голосуем.
+A Ja, in den Pausen sollen sie wieder miteinander reden.|Yes, they should talk to each other at recess again.|Так, на перервах вони мають знову говорити одне з одним.|Да, на переменах они должны снова говорить друг с другом.
+A Nein, sie müssen den Umgang damit lernen.|No, they have to learn how to handle them.|Ні, вони мають навчитися ними користуватися.|Нет, они должны научиться ими пользоваться.
+A Nur im Unterricht, und auch dort mit Ausnahmen.|Only in class, and even then with exceptions.|Лише на уроках, та й там із винятками.|Только на уроках, да и там с исключениями.
+B beruf|transport|67|in der Logistik|in transportation|У логістиці|В логистике|67,74,33|22,23,33,67,68,74,79,109,110,119,120,153,180,205,225,276,350,404,429,454,474,604,605,629,663,679
+T m|Der Wagen ist voll, und hier stehen noch zehn Kisten!|The truck is full, and there are still ten boxes here!|Машина повна, а тут ще десять ящиків!|Машина полная, а здесь ещё десять ящиков!
+A Die kommen in den zweiten Wagen.|They'll go in the second truck.|Вони поїдуть другою машиною.|Они поедут второй машиной.
+A Wir packen alles noch einmal neu.|We'll repack everything.|Перекладемо все наново.|Переложим всё заново.
+A Drei passen noch auf den Sitz.|Three more will fit on the seat.|Ще три помістяться на сидіння.|Ещё три поместятся на сиденье.
+T f|Wo bleibt mein Paket? Ich warte seit heute Morgen!|Where's my package? I've been waiting since this morning!|Де моя посилка? Я чекаю з самого ранку!|Где моя посылка? Я жду с самого утра!
+A Es liegt bei Ihrem Nachbarn im zweiten Stock.|It's with your neighbor upstairs.|Вона у вашого сусіда поверхом вище.|Она у вашего соседа этажом выше.
+A Ich bin in zwanzig Minuten bei Ihnen.|I'll be there in twenty minutes.|Буду у вас за двадцять хвилин.|Буду у вас через двадцать минут.
+A Die Adresse war leider falsch.|The address was wrong, unfortunately.|Адреса, на жаль, була неправильна.|Адрес, к сожалению, был неправильный.
+T m|Auf der Autobahn ist Stau. Fahren wir durch die Stadt oder warten wir?|There's a traffic jam on the highway. Do we drive through town or wait?|На автостраді затор. Поїдемо через місто чи почекаємо?|На автостраде пробка. Поедем через город или подождём?
+A Durch die Stadt, sonst kommen wir zu spät.|Through town, or we'll be late.|Через місто, інакше запізнимося.|Через город, иначе опоздаем.
+A Warten, in der Stadt ist es noch schlimmer.|Wait. It's even worse in town.|Почекаймо, у місті ще гірше.|Подождём, в городе ещё хуже.
+A Machen wir jetzt Pause, die brauchen wir sowieso.|Let's take our break now. We need one anyway.|Зробімо зараз перерву, вона нам і так потрібна.|Сделаем сейчас перерыв, он нам и так нужен.
+T f|Bald fahren die Lkws vielleicht ohne Fahrer. Macht Ihnen das Angst?|Soon trucks may drive themselves. Does that scare you?|Скоро вантажівки, можливо, їздитимуть без водія. Вас це лякає?|Скоро грузовики, возможно, будут ездить без водителя. Вас это пугает?
+A Ein bisschen, aber jemand muss sie doch kontrollieren.|A little, but someone still has to monitor them.|Трохи, але хтось же має їх контролювати.|Немного, но кто-то же должен их контролировать.
+A Nein, bis dahin mache ich eine Weiterbildung.|No, I'll get more training by then.|Ні, до того часу пройду перенавчання.|Нет, к тому времени пройду обучение.
+A Mehr Angst machen mir die Menschen am Steuer.|I'm more scared of the people behind the wheel.|Мене більше лякають люди за кермом.|Меня больше пугают люди за рулём.
+B beruf|salon|54|im Salon|in a salon|У салоні краси|В салоне красоты|54,99,60|54,99,125,156,169,231,256,257,282,332,341,355,380,405,455,601,630,655,680,705
+T f|Nur die Spitzen, bitte! Meine Haare sollen lang bleiben.|Just the ends, please! I want to keep it long.|Лише кінчики, будь ласка! Волосся має лишитися довгим.|Только кончики, пожалуйста! Волосы должны остаться длинными.
+A Zwei Zentimeter, mehr nicht.|Half an inch, no more.|Зовсім трохи, не більше.|Совсем чуть-чуть, не больше.
+A Zeigen Sie mir bitte, wie viel.|Please show me how much.|Покажіть, будь ласка, скільки.|Покажите, пожалуйста, сколько.
+A Gern! Waschen wir sie zuerst?|Sure! Shall we wash it first?|Із задоволенням! Спершу помиємо?|С удовольствием! Сначала помоем?
+T m|Haben Sie heute noch einen Termin frei? Ich heirate morgen!|Do you have any openings today? I'm getting married tomorrow!|У вас є сьогодні ще вільний час? Завтра я одружуюся!|У вас есть сегодня ещё свободное время? Завтра я женюсь!
+A Um sechs, eigentlich haben wir da schon zu.|At six. We're normally closed by then.|О шостій, хоча ми вже зачинені.|В шесть, хотя мы уже закрыты.
+A Herzlichen Glückwunsch! Setzen Sie sich gleich.|Congratulations! Have a seat right now.|Щиро вітаю! Сідайте одразу.|Поздравляю от всей души! Садитесь сразу.
+A Heute nicht, aber morgen früh um acht.|Not today, but tomorrow morning at eight.|Сьогодні ні, але завтра о восьмій ранку.|Сегодня нет, но завтра в восемь утра.
+T f|Die Farbe ist viel dunkler als auf dem Foto! Was nun?|The color is much darker than in the picture! Now what?|Колір набагато темніший, ніж на фото! Що тепер?|Цвет гораздо темнее, чем на фото! Что теперь?
+A Nach dreimal Waschen wird sie heller.|It'll get lighter after three washes.|Після третього миття стане світлішим.|После третьего мытья станет светлее.
+A Ich korrigiere das kostenlos.|I'll fix it for free.|Я виправлю це безкоштовно.|Я исправлю это бесплатно.
+A Bei Tageslicht sieht das ganz anders aus.|It looks completely different in daylight.|При денному світлі це виглядає зовсім інакше.|При дневном свете это выглядит совсем иначе.
+T f|Meine Kundinnen fragen, warum alles teurer wird. Was antwortest du ihnen?|My clients ask why everything is getting more expensive. What do you tell them?|Мої клієнтки питають, чому все дорожчає. Що ти їм відповідаєш?|Мои клиентки спрашивают, почему всё дорожает. Что ты им отвечаешь?
+A Miete und Strom sind gestiegen, das muss ich einrechnen.|Rent and electricity went up, and I have to factor that in.|Оренда і світло подорожчали, мушу це врахувати.|Аренда и свет подорожали, приходится это учитывать.
+A Dafür nehme ich mir mehr Zeit für jede Einzelne.|In return, I take more time for each one.|Зате я приділяю кожній більше часу.|Зато я уделяю каждой больше времени.
+A Stammkunden bekommen bei mir jeden zehnten Besuch gratis.|My regulars get every tenth visit free.|Постійні клієнти мають кожен десятий візит безкоштовно.|Постоянные клиенты получают каждый десятый визит бесплатно.
+B beruf|studium|3|im Studium|in college|Навчаюся|Учусь|3,91,34|3,34,91,121,151,167,192,196,221,268,272,293,297,322,343,347,370,375,393,416,520,541,570,595,645,716,745
+T f|Ist der Platz neben dir noch frei?|Is the seat next to you taken?|Місце поруч із тобою ще вільне?|Место рядом с тобой ещё свободно?
+A Klar, ich nehme meine Tasche weg.|It's free. I'll move my bag.|Звісно, зараз приберу сумку.|Конечно, сейчас уберу сумку.
+A Leider nicht, meine Freundin kommt gleich.|Sorry, my friend is coming in a minute.|На жаль, ні, зараз прийде подруга.|К сожалению, нет, сейчас придёт подруга.
+A Ja, aber der Stuhl wackelt.|It's free, but the chair is wobbly.|Так, але стілець хитається.|Да, но стул шатается.
+T m|Hast du die Aufgabe drei verstanden?|Did you understand question three?|Ти розумієш третє завдання?|Ты понимаешь третье задание?
+A Halb. Machen wir sie zusammen?|Sort of. Want to do it together?|Наполовину. Зробимо разом?|Наполовину. Сделаем вместе?
+A Kein Wort, frag lieber Lena.|Not a word. Ask Lena instead.|Ні слова, краще спитай Лену.|Ни слова, лучше спроси Лену.
+A Ja, ich zeige es dir in der Pause.|Yes, I'll show you at the break.|Так, покажу на перерві.|Да, покажу на перерыве.
+T f|Die Prüfung ist in zwei Wochen. Wie bereitest du dich vor?|The exam is in two weeks. How are you preparing?|Іспит за два тижні. Як ти готуєшся?|Экзамен через две недели. Как ты готовишься?
+A Jeden Tag ein Kapitel, abends wiederhole ich.|One chapter a day, and I review at night.|Щодня один розділ, увечері повторюю.|Каждый день одна глава, вечером повторяю.
+A Ich lerne in einer Gruppe, allein schlafe ich ein.|I study in a group. Alone, I fall asleep.|Вчуся в групі: на самоті засинаю.|Учусь в группе: в одиночку засыпаю.
+A Ehrlich gesagt fange ich morgen an.|To be honest, I'm starting tomorrow.|Чесно кажучи, почну завтра.|Честно говоря, начну завтра.
+T m|Viele brechen das Studium ab und machen eine Ausbildung. Kannst du das verstehen?|A lot of people drop out and learn a trade instead. Does that make sense to you?|Багато хто кидає навчання в університеті та йде здобувати ремесло. Ти це розумієш?|Многие бросают университет и идут учиться ремеслу. Ты это понимаешь?
+A Ja, man verdient sofort eigenes Geld.|Yes, you earn your own money right away.|Так, одразу заробляєш власні гроші.|Да, сразу зарабатываешь свои деньги.
+A Schon, aber mein Fach macht mir zu viel Freude.|Sure, but I enjoy my subject too much.|Так, але мій предмет дає мені забагато радості.|Да, но мой предмет приносит мне слишком много радости.
+A Beides hat Vorteile, wichtig ist, dass es passt.|Both have advantages. What matters is that it fits.|І те, і те має переваги, головне — щоб пасувало.|И то, и другое имеет плюсы, главное — чтобы подходило.
+B beruf|eltern|77|zu Hause mit den Kindern|at home with the kids|Удома з дітьми|Дома с детьми|77,40,13|28,38,40,77,111,112,123,158,259,264,284,309,331,334,357,382,388,414,431,432,457,471,482,507,532,552
+T f|Ihr Kleiner hat heute zum ersten Mal ganz allein gegessen!|Your little one ate all by himself for the first time today!|Ваш малюк сьогодні вперше сам поїв!|Ваш малыш сегодня впервые сам поел!
+A Wirklich? Ich bin so stolz!|Really? I'm so proud!|Справді? Яка гордість!|Правда? Какая гордость!
+A Zu Hause wirft er alles auf den Boden.|At home he throws everything on the floor.|Удома він усе кидає на підлогу.|Дома он всё бросает на пол.
+A Darf ich ein Foto davon haben?|Could I have a picture of that?|Можна мені фото?|Можно мне фото?
+T m|Meine Tochter schläft keine Nacht durch. Kennst du das?|My daughter never sleeps through the night. Do you know that feeling?|Моя донька жодної ночі не спить спокійно. Знайомо?|Моя дочка ни одной ночи не спит спокойно. Знакомо?
+A Oh ja! Bei uns half eine kleine Lampe.|Oh yes! A little night-light helped us.|О так! Нам допоміг маленький світильник.|О да! Нам помог маленький ночник.
+A Das geht vorbei, versprochen.|It'll pass, I promise.|Це мине, обіцяю.|Это пройдёт, обещаю.
+A Komm, wir trinken erst mal Kaffee.|Come on, let's have some coffee first.|Ходімо, спершу вип’ємо кави.|Пойдём, сначала выпьем кофе.
+T f|Wann möchten Sie wieder arbeiten? Und wie viele Stunden?|When would you like to go back to work? And how many hours?|Коли ви хотіли б знову працювати? І скільки годин?|Когда вы хотели бы снова работать? И сколько часов?
+A Ab Herbst, zwanzig Stunden, nur vormittags.|Starting in the fall, twenty hours, mornings only.|З осені, двадцять годин, лише до обіду.|С осени, двадцать часов, только до обеда.
+A Sobald wir einen Betreuungsplatz haben.|As soon as we find childcare.|Щойно знайдеться місце в садочку.|Как только найдётся место в садике.
+A Am liebsten von zu Hause aus.|Preferably from home.|Найкраще — з дому.|Лучше всего — из дома.
+T m|Manche sagen, wer zu Hause bleibt, arbeitet nicht. Was sagst du dazu?|Some people say that if you stay home, you don't work. What do you say to that?|Дехто каже: хто сидить удома, той не працює. Що ти на це скажеш?|Некоторые говорят: кто сидит дома, тот не работает. Что ты на это скажешь?
+A Die sollen mal einen Tag mit mir tauschen!|They should trade places with me for a day!|Нехай поміняються зі мною на один день!|Пусть поменяются со мной на один день!
+A Es ist Arbeit, nur ohne Gehalt und ohne Feierabend.|It is work, just without pay or quitting time.|Це робота, тільки без зарплати й без вихідних.|Это работа, только без зарплаты и без выходных.
+A Jede Familie muss das selbst entscheiden.|Every family has to decide that for itself.|Кожна родина має вирішити це сама.|Каждая семья должна решить это сама.
+B beruf|suche|65|auf Arbeitssuche|looking for a job|Шукаю роботу|Ищу работу|65,66,60|35,65,66,105,106,122,151,176,201,226,229,256,279,325,353,375,400,425,488,500,525,550,566,575,625
+T f|Haben Sie Ihre Unterlagen dabei?|Did you bring your documents?|Ви маєте при собі документи?|У вас документы с собой?
+A Ja, Lebenslauf und Zeugnisse.|Yes, my résumé and my certificates.|Так, резюме й дипломи.|Да, резюме и дипломы.
+A Nur auf dem Handy, geht das?|Only on my phone. Is that OK?|Лише в телефоні, можна так?|Только в телефоне, можно так?
+A Die Übersetzung fehlt leider noch.|The translation isn't ready yet, unfortunately.|Перекладу, на жаль, ще немає.|Перевода, к сожалению, ещё нет.
+T m|Was haben Sie früher gemacht?|What did you do before?|Чим ви займалися раніше?|Чем вы занимались раньше?
+A Acht Jahre im Büro, danach im Verkauf.|Eight years in an office, then in sales.|Вісім років офісу, потім торгівля.|Восемь лет офиса, потом торговля.
+A Verschiedenes, ich lerne sehr schnell.|Different things. I learn very fast.|Різним, я дуже швидко вчуся.|Разным, я очень быстро учусь.
+A Etwas ganz anderes, jetzt möchte ich neu anfangen.|Something completely different. Now I want a fresh start.|Зовсім іншим, а тепер хочу почати наново.|Совсем другим, а теперь хочу начать заново.
+T f|In Ihrem Lebenslauf ist eine Lücke von einem Jahr. Was war da los?|There's a one-year gap in your résumé. What happened there?|У вашому резюме прогалина на рік. Що тоді було?|В вашем резюме пробел в год. Что тогда было?
+A Ich habe die Sprache gelernt, jeden Tag.|I was learning the language, every day.|Щоденне вивчення мови.|Ежедневное изучение языка.
+A Meine Familie hat Hilfe gebraucht.|My family needed help.|Моїй родині була потрібна допомога.|Моей семье нужна была помощь.
+A Wir sind in ein anderes Land gezogen.|We moved to another country.|Ми переїхали в іншу країну.|Мы переехали в другую страну.
+T m|Zwei Angebote, ein sicheres und ein spannendes. Wie entscheidest du dich?|Two offers, one safe and one exciting. How do you decide?|Дві пропозиції: надійна й цікава. Як ти вибираєш?|Два предложения: надёжное и интересное. Как ты выбираешь?
+A Für das sichere, ich habe eine Familie.|The safe one. I have a family.|Надійну, я маю родину.|Надёжное, у меня семья.
+A Für das spannende, Sicherheit gibt es sowieso nicht.|The exciting one. There's no such thing as security anyway.|Цікаву, надійності все одно не існує.|Интересное, надёжности всё равно не существует.
+A Ich schlafe eine Nacht darüber.|I'll sleep on it.|Посплю ніч із цією думкою.|Утро вечера мудренее.

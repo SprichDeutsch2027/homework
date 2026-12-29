@@ -1,0 +1,109 @@
+# Хобби (вечер) — тот же вид, что в leben1.txt
+B hobby|fitness|63|Fitness|working out|Фітнес|Фитнес|63,43,61|20,43,63,131,223,349,411,472,521,547,572,630
+T f|Wie viele Wiederholungen schaffst du noch?|How many more reps can you do?|Скільки ще повторів зможеш?|Сколько ещё повторов сможешь?
+A Höchstens drei!|Three at most!|Щонайбільше три!|Самое большее три!
+A Fünf, wenn du mitzählst.|Five, if you count with me.|П’ять, якщо рахуватимеш зі мною.|Пять, если будешь считать со мной.
+A Keine einzige, ich brauche Wasser.|Not a single one. I need water.|Жодного, мені потрібна вода.|Ни одного, мне нужна вода.
+T m|Bringt das Training etwas, wenn man danach Pizza isst?|Does the workout do anything if you eat pizza afterward?|Чи є користь від тренування, якщо потім їсти піцу?|Есть ли польза от тренировки, если потом есть пиццу?
+A Für die Laune auf jeden Fall!|For your mood, definitely!|Для настрою — точно!|Для настроения — точно!
+A Eine halbe Pizza ist erlaubt.|Half a pizza is allowed.|Пів піци можна.|Полпиццы можно.
+A Ich zähle keine Kalorien mehr.|I don't count calories anymore.|Я більше не рахую калорії.|Я больше не считаю калории.
+B hobby|fussball|64|Fußball|soccer|Футбол|Футбол|64,49,58|64,134,198,299,503,597,622,672,697,722,747
+T m|Wir sind nur zehn! Spielst du heute mit?|There are only ten of us! Will you play today?|Нас лише десятеро! Зіграєш сьогодні з нами?|Нас только десять! Сыграешь сегодня с нами?
+A Klar, wo soll ich spielen?|Sure, where do you want me?|Звісно, де мені грати?|Конечно, где мне играть?
+A Nur eine Halbzeit, mein Knie tut weh.|Only one half, my knee hurts.|Лише один тайм, болить коліно.|Только один тайм, болит колено.
+A Ins Tor gehe ich aber nicht!|But I'm not going in goal!|Але на ворота не стану!|Но на ворота не встану!
+T f|Zwei zu eins für die anderen. Was ruft man jetzt?|Two to one for the other team. What do we yell now?|Два — один на їхню користь. Що тепер кричати?|Два — один в их пользу. Что теперь кричать?
+A Weiter, das drehen wir noch!|Come on, we can still turn it around!|Уперед, ми ще відіграємося!|Вперёд, мы ещё отыграемся!
+A Das war doch Abseits!|That was offside!|Це ж був офсайд!|Это же был офсайд!
+A Nichts, wir holen uns lieber eine Limo.|Nothing. Let's just get a soda.|Нічого, краще візьмемо лимонаду.|Ничего, лучше возьмём лимонада.
+B hobby|kochen|38|Kochen und Backen|cooking and baking|Готування й випічка|Готовка и выпечка|38,70,24|24,25,38,70,93,141,197,222,248,323,348,371,396,445,471,496,596,621,646,696
+T f|Mmh, hier riecht es gut! Was fehlt deiner Meinung nach noch?|Mmm, it smells good in here! What do you think is missing?|Ммм, як смачно пахне! Чого, на твою думку, ще бракує?|Ммм, как вкусно пахнет! Чего, по-твоему, ещё не хватает?
+A Ein bisschen Salz und Zitrone.|A little salt and lemon.|Трохи солі й лимона.|Немного соли и лимона.
+A Nichts, es ist perfekt.|Nothing, it's perfect.|Нічого, все ідеально.|Ничего, всё идеально.
+A Knoblauch! Viel Knoblauch!|Garlic! Lots of garlic!|Часнику! Багато часнику!|Чеснока! Много чеснока!
+T m|Mein Kuchen ist innen noch flüssig. Kann man den retten?|My cake is still runny inside. Can it be saved?|Мій пиріг усередині ще рідкий. Можна його врятувати?|Мой пирог внутри ещё жидкий. Можно его спасти?
+A Noch zehn Minuten, aber mit Folie darüber.|Ten more minutes, but cover it with foil.|Ще десять хвилин, але накрий фольгою.|Ещё десять минут, но накрой фольгой.
+A Nenn es einfach Schokodessert.|Just call it chocolate dessert.|Просто назви це шоколадним десертом.|Просто назови это шоколадным десертом.
+A Nein, aber der Löffel freut sich.|No, but the spoon is happy.|Ні, зате ложка радіє.|Нет, зато ложка рада.
+B hobby|garten|24|Garten und Pflanzen|gardening|Сад і рослини|Сад и растения|24,93,92|93,116,174,200,234,250,275,303,328,398,408,523,576,623,649,670
+T m|Meine Tomaten werden einfach nicht rot. Was mache ich falsch?|My tomatoes just won't turn red. What am I doing wrong?|Мої помідори ніяк не червоніють. Що я роблю не так?|Мои помидоры никак не краснеют. Что я делаю не так?
+A Sie brauchen mehr Sonne.|They need more sun.|Їм потрібно більше сонця.|Им нужно больше солнца.
+A Zu viel Wasser, glaube ich.|Too much water, I think.|Мабуть, забагато води.|Наверное, слишком много воды.
+A Geduld! Meine sind auch noch grün.|Be patient! Mine are still green too.|Терпіння! Мої теж іще зелені.|Терпение! Мои тоже ещё зелёные.
+T f|Darf ich dir ein paar Zucchini schenken? Ich habe viel zu viele!|Can I give you some zucchini? I have way too many!|Можна подарувати тобі кілька кабачків? Їх у мене забагато!|Можно подарить тебе пару кабачков? У меня их слишком много!
+A Gern, dafür bekommst du Kräuter von mir.|Sure, and I'll give you some herbs.|Залюбки, а від мене — зелень.|С удовольствием, а от меня — зелень.
+A Höchstens zwei, wir essen seit Tagen Zucchini.|Two at most. We've been eating zucchini for days.|Щонайбільше два, ми їх уже кілька днів їмо.|Самое большее два, мы их уже несколько дней едим.
+A Bring sie zum Nachbarschaftsfest mit!|Bring them to the block party!|Принось їх на свято сусідів!|Приноси их на праздник соседей!
+B hobby|lesen|100|Lesen|reading|Читання|Чтение|100,3,7|100,163,188,232,238,264,289,314,333,339,387,412,437,462,487,537,562,637,662,687,712
+T f|Welches Buch hast du zuletzt nicht zu Ende gelesen?|What's the last book you didn't finish?|Яку книжку тобі останнім часом не вдалося дочитати?|Какую книгу тебе в последнее время не удалось дочитать?
+A Einen Krimi, der Mörder war mir zu früh klar.|A mystery. I figured out the killer too soon.|Детектив: убивця був зрозумілий зарано.|Детектив: убийца был ясен слишком рано.
+A Keins, ich lese immer alles bis zum Schluss.|None. I always read everything to the end.|Такої немає, я завжди дочитую до кінця.|Такой нет, я всегда дочитываю до конца.
+A Ein ganz dickes, es liegt neben dem Bett.|A really thick one. It's next to my bed.|Дуже товсту, вона лежить біля ліжка.|Очень толстую, она лежит у кровати.
+T m|Liest du lieber auf Papier oder am Bildschirm?|Do you prefer reading on paper or on a screen?|Тобі більше подобається читати на папері чи з екрана?|Тебе больше нравится читать на бумаге или с экрана?
+A Auf Papier, ich mag den Geruch.|On paper. I like the smell.|На папері, люблю цей запах.|На бумаге, люблю этот запах.
+A Unterwegs am Handy, zu Hause auf Papier.|On my phone on the go, on paper at home.|У дорозі з телефона, вдома на папері.|В дороге с телефона, дома на бумаге.
+A Ich höre Bücher, dabei kann ich kochen.|I listen to books, so I can cook at the same time.|Я слухаю книжки: можна водночас готувати.|Я слушаю книги: можно одновременно готовить.
+B hobby|musik|89|Musik|music|Музика|Музыка|89,16,29|89,161,186,262,385,410,435,460,535,560,610,735
+T m|Was für Musik läuft bei dir zu Hause?|What kind of music do you play at home?|Яка музика грає в тебе вдома?|Какая музыка играет у тебя дома?
+A Morgens Radio, abends Jazz.|Radio in the morning, jazz at night.|Зранку радіо, увечері джаз.|Утром радио, вечером джаз.
+A Alles, wozu man tanzen kann.|Anything you can dance to.|Усе, під що можна танцювати.|Всё, под что можно танцевать.
+A Lieder aus meiner Heimat.|Songs from back home.|Пісні з мого рідного краю.|Песни моей родины.
+T f|Unsere Band sucht noch jemanden. Singst du oder spielst du etwas?|Our band is looking for someone. Do you sing or play anything?|Нашому гурту ще хтось потрібен. Ти співаєш чи на чомусь граєш?|Нашей группе ещё кто-то нужен. Ты поёшь или на чём-то играешь?
+A Gitarre, aber nur vier Akkorde.|Guitar, but only four chords.|Гітара, але лише чотири акорди.|Гитара, но только четыре аккорда.
+A Ich singe, aber nur unter der Dusche.|I sing, but only in the shower.|Співаю, але тільки в душі.|Пою, но только в душе.
+A Früher Klavier, das ist lange her.|I used to play the piano, but that was a long time ago.|Колись було піаніно, але це було давно.|Когда-то было пианино, но это было давно.
+B hobby|foto|50|Fotografieren und Malen|photography and art|Фото й малювання|Фото и рисование|50,53,86|50,86,181,236,287,312,337,360,395,485,510,531,625,635,660,685,710
+T f|Das Bild ist schön! Wo hast du das aufgenommen?|That's a beautiful picture! Where did you take it?|Гарне фото! Де це знято?|Красивое фото! Где это снято?
+A Heute früh am Fluss, im Nebel.|By the river this morning, in the fog.|Сьогодні вранці біля річки, у тумані.|Сегодня утром у реки, в тумане.
+A Direkt vor unserer Haustür.|Right outside our front door.|Просто біля наших дверей.|Прямо у нашей двери.
+A Im Urlaub, mit dem alten Handy.|On vacation, with my old phone.|У відпустці, старим телефоном.|В отпуске, старым телефоном.
+T m|Soll ich in dieses Bild noch mehr Rot tun? Sei ehrlich!|Should I add more red to this painting? Be honest!|Додати до цієї картини ще червоного? Тільки чесно!|Добавить в эту картину ещё красного? Только честно!
+A Nein, hör genau jetzt auf!|No, stop right now!|Ні, зупинися саме зараз!|Нет, остановись прямо сейчас!
+A Ein kleiner Punkt oben links reicht.|One small dot in the top left is enough.|Вистачить маленької цятки вгорі ліворуч.|Хватит маленькой точки вверху слева.
+A Ich sehe leider nicht, was es sein soll.|Unfortunately, I can't tell what it's supposed to be.|На жаль, я не бачу, що це має бути.|К сожалению, я не вижу, что это должно быть.
+B hobby|reisen|45|Reisen|travel|Подорожі|Путешествия|46,80,85|45,46,79,80,85,86,120,139,155,210,230,255,306,331,379,454,479,529,554,579,654,704
+T m|Strand oder Berge? Du hast drei Sekunden!|Beach or mountains? You have three seconds!|Пляж чи гори? Маєш три секунди!|Пляж или горы? У тебя три секунды!
+A Berge, am Strand langweile ich mich.|Mountains. I get bored at the beach.|Гори, на пляжі мені нудно.|Горы, на пляже мне скучно.
+A Strand, aber bitte mit Schatten.|Beach, but with some shade, please.|Пляж, але, будь ласка, з тінню.|Пляж, но, пожалуйста, с тенью.
+A Ganz egal, Hauptsache weg.|Doesn't matter, as long as I get away.|Байдуже, головне — кудись поїхати.|Всё равно, главное — уехать.
+T f|Was vergisst du beim Packen jedes Mal?|What do you forget every time you pack?|Що ти щоразу забуваєш покласти у валізу?|Что ты каждый раз забываешь положить в чемодан?
+A Das Ladekabel, immer das Ladekabel!|My charger. It's always the charger!|Зарядку, завжди зарядку!|Зарядку, всегда зарядку!
+A Nichts, ich habe eine Liste.|Nothing, I have a list.|Нічого, у мене є список.|Ничего, у меня есть список.
+A Dass ich alles auch tragen muss.|That I have to carry it all.|Що все це доведеться нести.|Что всё это придётся нести.
+B hobby|natur|49|Wandern und Natur|hiking and nature|Походи й природа|Походы и природа|49,85,96|96,140,174,199,249,281,324,448,447,497,498,504,548,573,598,648,673,698
+T f|Es soll regnen. Gehen wir trotzdem los?|It's supposed to rain. Are we still going?|Обіцяють дощ. Усе одно йдемо?|Обещают дождь. Всё равно идём?
+A Es gibt kein schlechtes Wetter, nur schlechte Kleidung.|There's no bad weather, only bad clothing.|Немає поганої погоди, є поганий одяг.|Нет плохой погоды, есть плохая одежда.
+A Nur eine kleine Runde.|Just a short loop.|Лише невелике коло.|Только небольшой круг.
+A Lieber nicht, meine Schuhe sind undicht.|I'd rather not. My shoes leak.|Краще ні, у мене промокають черевики.|Лучше нет, у меня промокают ботинки.
+T m|Pst! Da vorn bewegt sich etwas. Was könnte das sein?|Shh! Something's moving up there. What could it be?|Тсс! Там попереду щось ворушиться. Що це може бути?|Тсс! Там впереди что-то шевелится. Что это может быть?
+A Ein Reh, bleib ganz still stehen!|A deer. Stand very still!|Косуля, стій зовсім тихо!|Косуля, стой совсем тихо!
+A Nur der Wind in den Büschen.|Just the wind in the bushes.|Лише вітер у кущах.|Просто ветер в кустах.
+A Hoffentlich kein Wildschwein!|Hopefully not a wild boar!|Сподіваюся, не дикий кабан!|Надеюсь, не кабан!
+B hobby|gaming|90|Spiele und Serien|games and shows|Ігри й серіали|Игры и сериалы|90,16,91|27,90,157,173,213,221,362,386,397,412,422,522,587,612,636
+T m|Noch eine Runde? Es ist erst elf!|One more round? It's only eleven!|Ще одну партію? Ще лише одинадцята!|Ещё одну партию? Ещё только одиннадцать!
+A Eine, aber wirklich die letzte.|One, but it's really the last one.|Одну, але справді останню.|Одну, но правда последнюю.
+A Nein, morgen klingelt um sechs der Wecker.|No, my alarm goes off at six tomorrow.|Ні, завтра о шостій дзвонить будильник.|Нет, завтра в шесть звонит будильник.
+A Nur, wenn ich diesmal anfangen darf.|Only if I get to start this time.|Тільки якщо цього разу я починаю.|Только если в этот раз начинаю я.
+T f|Bitte nicht verraten, wie die Serie endet! Bei welcher Folge bist du?|Please don't spoil the ending! What episode are you on?|Тільки не кажи, чим закінчиться серіал! На якій ти серії?|Только не говори, чем кончится сериал! На какой ты серии?
+A Bei der dritten, gestern bin ich eingeschlafen.|The third one. I fell asleep yesterday.|На третій, учора мене зморив сон.|На третьей, вчера меня сморил сон.
+A Ich habe schon alles gesehen, und ich sage nichts.|I've seen it all, and I'm not saying a word.|Я вже знаю все до кінця, але мовчу.|Я уже знаю всё до конца, но молчу.
+A Noch gar nicht angefangen, ist sie gut?|I haven't started yet. Is it any good?|Ще навіть не на першій, він цікавий?|Ещё даже не на первой, он интересный?
+B hobby|basteln|35|Basteln und Reparieren|making and fixing things|Майструвати й лагодити|Мастерить и чинить|35,73,95|73,94,95,115,171,175,251,277,372,480,485,486,495,511,549,599
+T f|Den Stuhl willst du wegwerfen? Der ist doch noch gut!|You want to throw this chair away? It's still good!|Ти хочеш викинути цей стілець? Він же ще добрий!|Ты хочешь выбросить этот стул? Он же ещё хороший!
+A Stimmt, ich klebe das Bein wieder an.|You're right. I'll glue the leg back on.|Правда, приклею ніжку назад.|Правда, приклею ножку обратно.
+A Dann nimm du ihn mit!|Then you take it!|Тоді забирай його собі!|Тогда забирай его себе!
+A Er bekommt eine neue Farbe und bleibt.|It'll get a new coat of paint and stay.|Пофарбую його, і хай лишається.|Покрашу его, и пусть остаётся.
+T m|Nach dem Zusammenbauen sind drei Schrauben übrig. Ist das schlimm?|I put it together, and now there are three screws left. Is that bad?|Усе зібрано, а три шурупи зайві. Це погано?|Всё собрано, а три шурупа лишние. Это плохо?
+A Setz dich lieber noch nicht darauf!|Better not sit on it yet!|Краще поки на це не сідай!|Лучше пока на это не садись!
+A Das sind Ersatzschrauben, hoffe ich.|Those are spares, I hope.|Сподіваюся, це запасні.|Надеюсь, это запасные.
+A Schau noch einmal in die Anleitung.|Check the instructions again.|Глянь ще раз в інструкцію.|Посмотри ещё раз в инструкцию.
+B hobby|tanzen|98|Tanzen und Ausgehen|dancing and going out|Танці й вечірки|Танцы и вечеринки|98,58,84|30,83,89,98,127,172,195,211,274,346,406,585,744
+T f|Links, rechts, Pause! Kannst du den Schritt noch?|Left, right, pause! Do you still remember the step?|Ліворуч, праворуч, пауза! Пам’ятаєш цей крок?|Влево, вправо, пауза! Помнишь этот шаг?
+A Ja, aber bitte langsamer.|Yes, but slower, please.|Так, але, будь ласка, повільніше.|Да, но, пожалуйста, медленнее.
+A Entschuldigung, war das dein Fuß?|Sorry, was that your foot?|Вибач, це була твоя нога?|Извини, это была твоя нога?
+A Zeig ihn mir noch einmal!|Show me one more time!|Покажи ще раз!|Покажи ещё раз!
+T m|Kommst du am Samstag mit in den Club?|Are you coming to the club on Saturday?|Підеш у суботу з нами в клуб?|Пойдёшь в субботу с нами в клуб?
+A Ja, wenn wir vor Mitternacht losgehen.|Yes, if we leave before midnight.|Так, якщо вирушимо до півночі.|Да, если выйдем до полуночи.
+A Lieber in eine Bar, da kann man reden.|I'd rather go to a bar where we can talk.|Краще в бар, там можна поговорити.|Лучше в бар, там можно поговорить.
+A Samstag gehört der Familie.|Saturday is for my family.|Субота — для родини.|Суббота — для семьи.

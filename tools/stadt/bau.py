@@ -411,6 +411,35 @@ for fn in('rede1','rede2','rede3'):
 for tl in RD:
     assert len(RD[tl]['t'])==200 and all(len(x['a'])==3 for x in RD[tl]['t'].values()),[k for k,x in RD[tl]['t'].items() if len(x['a'])!=3]
     json.dump(RD[tl],open(R+f'stadt/t/{tl}/rede.json','w'),ensure_ascii=False,separators=(',',':'))
+# своя жизнь героя (leben1–4.txt)
+LB={tl:{'g':{},'w':{}} for tl in('de','en')}
+for fn in('leben1','leben2','leben3','leben4'):
+    g_=None;auf_={}
+    for n,l in enumerate(open(R+f'tools/stadt/{fn}.txt',encoding='utf8'),1):
+        l=l.rstrip('\n')
+        if not l.strip() or l[0]=='#': continue
+        k,r=l[0],l[2:].split('|')
+        if k=='B':
+            g_='/'.join(r[:2])
+            for tl,z in(('de',3),('en',4)):
+                LB[tl]['g'][g_]={'t':[]}
+                if len(r)>2: assert len(r)==9,(fn,n,len(r));LB[tl]['g'][g_].update(b=int(r[2]),n=r[z],u=[r[5],r[6]],o=[int(x) for x in r[7].split(',')],th=[int(x) for x in r[8].split(',')])
+        elif k=='W':
+            assert len(r)==6,(fn,n)
+            for tl,z in(('de',2),('en',3)): LB[tl]['w'].setdefault(r[0],{})[r[1]]=[r[z],r[4],r[5]]
+        elif k=='T':
+            assert len(r)==5,(fn,n,l);v,_,o=r[0].partition('@')
+            for tl,f in(('de',D_),('en',E_)):
+                q=f(r[1:]);auf_[tl]=q[0]!='-'
+                if auf_[tl]: x={'v':v,'q':q,'a':[]};(x.update(o=int(o)) if o else 0);LB[tl]['g'][g_]['t'].append(x);T.append([tl,v,q[0]])
+        else:
+            assert k=='A' and len(r)==4,(fn,n,l)
+            for tl,f in(('de',D_),('en',E_)):
+                q=f(r);assert (q[0]!='-')==auf_[tl],(fn,n,l)
+                if auf_[tl]: LB[tl]['g'][g_]['t'][-1]['a'].append(q);T.append([tl,'f',q[0]])
+for tl in LB:
+    assert all(len(x['a'])==3 for g in LB[tl]['g'].values() for x in g['t']),tl
+    json.dump(LB[tl],open(R+f'stadt/t/{tl}/leben.json','w'),ensure_ascii=False,separators=(',',':'))
 # занятия, где слово меняет происходящее (spiele.txt)
 SP={tl:{'s':{},'p':[],'o':[],'c':{}} for tl in('de','en')}
 for n,l in enumerate(open(R+'tools/stadt/spiele.txt',encoding='utf8'),1):

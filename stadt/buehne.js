@@ -164,7 +164,7 @@ export class Mensch{
     q('AK_03_BrowInnerUp',.03+.03*ruhig+spricht*.07+this.br*.75+fr*.34+ern*.55,8);mm.b4=this.br*.8+fr*.42+spricht*.04;q('AK_04_BrowOuterUpLeft',mm.b4*(this.seite?1:.7),8);q('AK_05_BrowOuterUpRight',mm.b4*(this.seite?.7:1),8);q('AK_01_BrowDownLeft',this.st_*.62,9);q('AK_02_BrowDownRight',this.st_*.62,9);
     q('AK_21_EyeWideLeft',this.wt+fr*.12,9);q('AK_22_EyeWideRight',this.wt+fr*.12,9);
     // улыбка: губы, щёки и глаза вместе, слегка несимметрично; на «о» и «у» она отступает
-    const l=Math.max(0,la)*1.4*(1-rund*.6)*(spricht?.72:1)*(.92+.08*ruhig),S1=this.seite?1:this.schief,S2=this.seite?this.schief:1;
+    const l=Math.max(0,la)*1.9*(1-rund*.6)*(spricht?.72:1)*(.92+.08*ruhig),S1=this.seite?1:this.schief,S2=this.seite?this.schief:1;
     q('AK_44_MouthSmileLeft',l*S1,5);q('AK_45_MouthSmileRight',l*S2,5);const w=Math.max(0,l-.2);q('AK_07_CheekSquintLeft',w*.8*S1,4);q('AK_08_CheekSquintRight',w*.8*S2,4);q('AK_19_EyeSquintLeft',w*.55+this.st_*.3,5);q('AK_20_EyeSquintRight',w*.55+this.st_*.3,5);q('AK_28_MouthDimpleLeft',w*.3,4);q('AK_29_MouthDimpleRight',w*.3,4);
     q('AK_30_MouthFrownLeft',ern*.5+this.st_*.2,4);q('AK_31_MouthFrownRight',ern*.5+this.st_*.2,4);q('AK_48_MouthUpperUpLeft',spricht*(V_['11_E']||V_['12_I']||0)*.16*S1+w*.12,14);q('AK_49_MouthUpperUpRight',spricht*(V_['11_E']||V_['12_I']||0)*.16*S2+w*.12,14);const pr=spricht||hoert?0:cl(Math.sin(t*.31)*6-5.2,0,1)*.35;q('AK_36_MouthPressLeft',pr,4);q('AK_37_MouthPressRight',pr,4);
     // веки: быстро вниз, мягче вверх; изредка двойное моргание

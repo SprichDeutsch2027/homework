@@ -1,0 +1,133 @@
+# Зачем сегодня в это место: запись в календаре героя. W тема|условие|de|en|uk|ru. Условия: - (всем), partner, kind, hund, katze, вид работы или хобби
+W 1|-|Neue Nachbarn: im Haus vorstellen|New neighbors: introduce myself|Нові сусіди: познайомитися|Новые соседи: познакомиться
+W 2|-|Anmeldung: Name buchstabieren!|Sign up: spell my name!|Реєстрація: назвати ім’я по літерах!|Регистрация: назвать имя по буквам!
+W 2|kind|Kind anmelden: Name buchstabieren!|Sign up my kid: spell the name!|Записати дитину: ім’я по літерах!|Записать ребёнка: имя по буквам!
+W 3|-|Bibliothek: Ausweis beantragen|Library: get a card|Бібліотека: оформити квиток|Библиотека: оформить билет
+W 4|-|Flohmarkt: etwas für die Wohnung suchen|Flea market: find something for the apartment|Блошиний ринок: знайти щось для дому|Блошиный рынок: найти что-то для дома
+W 4|basteln|Flohmarkt: altes Radio zum Reparieren suchen|Flea market: find an old radio to fix|Блошиний ринок: старе радіо для ремонту|Блошиный рынок: старое радио для ремонта
+W 5|-|Uhr abholen und nach dem Preis fragen|Pick up my watch, ask about the price|Забрати годинник, спитати ціну|Забрать часы, спросить цену
+W 6|-|Kaffee bei Oma, Fotos ansehen|Coffee at Grandma's, look at photos|Кава в бабусі, фото родини|Кофе у бабушки, фото семьи
+W 6|kind|Mit dem Kind zu Oma|Take my kid to Grandma's|З дитиною до бабусі|С ребёнком к бабушке
+W 7|-|Pause im Café|Coffee break|Перерва в кафе|Перерыв в кафе
+W 7|partner|Frühstück im Café, nur wir zwei|Breakfast at the café, just the two of us|Сніданок у кафе вдвох|Завтрак в кафе вдвоём
+W 8|-|Fundbüro: Wo ist mein Rucksack?|Lost and found: where's my backpack?|Бюро знахідок: де мій рюкзак?|Бюро находок: где мой рюкзак?
+W 8|kind|Fundbüro: roten Rucksack vom Kind suchen|Lost and found: my kid's red backpack|Бюро знахідок: червоний рюкзак дитини|Бюро находок: красный рюкзак ребёнка
+W 9|-|Geburtstag! Geschenk nicht vergessen|Birthday party! Don't forget the present|День народження! Не забути подарунок|День рождения! Не забыть подарок
+W 10|-|Wetter prüfen, warm anziehen|Check the weather, dress warm|Погода: одягтися тепло|Погода: одеться тепло
+W 10|natur|Wetter prüfen: Wandern am Wochenende?|Check the weather: hiking this weekend?|Погода: чи йти в похід на вихідних?|Погода: идти ли в поход на выходных?
+W 11|-|Besuch: neue Wohnung zeigen|Visitors: show them the new apartment|Гості: показати нову квартиру|Гости: показать новую квартиру
+W 12|-|Möbelhaus: Tisch oder Sofa?|Furniture store: table or couch?|Меблі: стіл чи диван?|Мебель: стол или диван?
+W 12|kind|Möbelhaus: Kinderbett ausmessen|Furniture store: measure for a kid's bed|Меблі: ліжко для дитини|Мебель: кровать для ребёнка
+W 13|-|Großeinkauf mit Liste|Grocery shopping with a list|Великі покупки зі списком|Большие покупки со списком
+W 13|kind|Einkauf: Pausenbrote für die ganze Woche|Groceries: school lunches for the week|Покупки: перекуси до школи на тиждень|Покупки: перекусы в школу на неделю
+W 14|-|Pfandflaschen wegbringen|Return the bottles|Здати пляшки|Сдать бутылки
+W 15|-|Morgen: zehn Minuten früher aufstehen|Tomorrow: get up ten minutes earlier|Завтра встати на десять хвилин раніше|Завтра встать на десять минут раньше
+W 16|-|Neues Hobby ausprobieren|Try a new hobby|Спробувати нове хобі|Попробовать новое хобби
+W 17|-|Stadt erkunden: Wo ist was?|Explore the town: what's where?|Дослідити місто: де що?|Изучить город: где что?
+W 18|-|Zum ersten Mal ohne Karte hinfinden|Find my way without a map|Знайти дорогу без мапи|Найти дорогу без карты
+W 19|-|Winterjacke kaufen|Buy a winter jacket|Купити зимову куртку|Купить зимнюю куртку
+W 19|kind|Kind wächst: neue Winterjacke|My kid's growing: new winter jacket|Дитина росте: нова зимова куртка|Ребёнок растёт: новая зимняя куртка
+W 20|-|Physiotherapie: Rücken|Physical therapy: my back|Фізіотерапія: спина|Физиотерапия: спина
+W 20|bau|Physio: Rücken nach der Baustelle|Physical therapy: my back after work|Фізіотерапія: спина після роботи|Физиотерапия: спина после работы
+W 21|-|Hausarzt: Husten seit einer Woche|Doctor: a week-long cough|Лікар: тиждень кашлю|Врач: неделю кашель
+W 21|kind|Mit dem Kind zum Arzt|Take my kid to the doctor|З дитиною до лікаря|С ребёнком к врачу
+W 22|-|Neue Monatskarte für den Bus|New monthly bus pass|Новий проїзний на місяць|Новый проездной на месяц
+W 23|-|Fahrkarte für Samstag kaufen|Buy a ticket for Saturday|Купити квиток на суботу|Купить билет на субботу
+W 24|-|Markt: frisches Obst und Gemüse|Market: fresh fruit and vegetables|Ринок: свіжі овочі й фрукти|Рынок: свежие овощи и фрукты
+W 24|kochen|Markt: Zutaten für ein neues Rezept|Market: ingredients for a new recipe|Ринок: продукти для нового рецепта|Рынок: продукты для нового рецепта
+W 25|-|Samstag: gemütlich frühstücken|Saturday: a long breakfast|Субота: неквапливий сніданок|Суббота: неспешный завтрак
+W 26|-|Eisbahn mit Freunden|Ice skating with friends|Ковзанка з друзями|Каток с друзьями
+W 26|kind|Eisbahn mit den Kindern|Ice skating with the kids|Ковзанка з дітьми|Каток с детьми
+W 27|-|Heute Abend: nichts tun!|Tonight: do nothing!|Сьогодні ввечері: нічого не робити!|Сегодня вечером: ничего не делать!
+W 28|-|Tierladen: nur mal schauen|Pet store: just looking|Зоомагазин: лише подивитися|Зоомагазин: только посмотреть
+W 28|hund|Tierladen: Futter und neue Leine|Pet store: food and a new leash|Зоомагазин: корм і новий повідець|Зоомагазин: корм и новый поводок
+W 28|katze|Tierladen: Katzenfutter ist leer|Pet store: we're out of cat food|Зоомагазин: скінчився корм для кішки|Зоомагазин: кончился корм для кошки
+W 29|-|Familienfest: alle kommen|Family party: everyone's coming|Родинне свято: будуть усі|Семейный праздник: будут все
+W 30|-|Kino mit Freunden|Movies with friends|Кіно з друзями|Кино с друзьями
+W 30|partner|Kinoabend zu zweit|Movie night for two|Кіно вдвох|Кино вдвоём
+W 31|-|Handy defekt: in den Laden|Phone broken: go to the store|Телефон зламався: до магазину|Телефон сломался: в магазин
+W 32|-|Wichtige E-Mail schreiben|Write an important email|Написати важливий лист|Написать важное письмо
+W 32|kind|E-Mail an die Lehrerin schreiben|Email my kid's teacher|Написати вчительці|Написать учительнице
+W 33|-|Paket zur Post bringen|Take a package to the post office|Віднести посилку на пошту|Отнести посылку на почту
+W 34|-|Sprachkurs: Hausaufgaben mitnehmen|Language class: bring my homework|Мовний курс: узяти домашнє|Языковой курс: взять домашнее
+W 35|-|Werkstatt besichtigen: Welcher Beruf passt?|Visit a workshop: which job fits me?|Майстерня: яка професія мені пасує?|Мастерская: какая профессия мне подходит?
+W 36|-|Mittagspause mit den Kollegen|Lunch break with coworkers|Обід із колегами|Обед с коллегами
+W 36|pflege|Pause nach der Frühschicht|Break after the morning shift|Перерва після ранкової зміни|Перерыв после утренней смены
+W 37|-|Bank: Konto eröffnen|Bank: open an account|Банк: відкрити рахунок|Банк: открыть счёт
+W 38|-|Heute koche ich selbst|I'm cooking tonight|Сьогодні готую вдома, без доставки|Сегодня готовлю дома, без доставки
+W 38|partner|Für uns beide kochen|Cook for the two of us|Приготувати вечерю на двох|Приготовить ужин на двоих
+W 39|-|Tisch für zwei reserviert, 19 Uhr|Table for two at seven|Столик на двох, 19:00|Столик на двоих, 19:00
+W 39|gastro|Heute sitze ich mal am Gästetisch|Tonight I'm the guest|Сьогодні я в ролі гостя|Сегодня я в роли гостя
+W 40|-|Wäsche waschen, Keller bis 18 Uhr frei|Do laundry, machine is free until six|Прання: машина вільна до 18:00|Стирка: машина свободна до 18:00
+W 41|-|Müll trennen: gelb, blau, braun|Sort the trash and recycling|Розсортувати сміття|Рассортировать мусор
+W 42|-|Bei der Nachbarin klingeln: Danke sagen|Ring the neighbor's bell: say thanks|Подзвонити сусідці: подякувати|Позвонить соседке: поблагодарить
+W 43|-|Sportprobe: Welcher Sport passt?|Try a workout: which sport fits me?|Пробне тренування: який спорт мій?|Пробная тренировка: какой спорт мой?
+W 44|-|Fahrradladen: Licht und Schloss|Bike shop: light and lock|Веломагазин: ліхтар і замок|Веломагазин: фонарь и замок
+W 45|-|Flughafen: Koffer packen!|Airport: pack my suitcase!|Аеропорт: зібрати валізу!|Аэропорт: собрать чемодан!
+W 45|kind|Urlaub mit den Kindern: Pässe!|Vacation with the kids: passports!|Відпустка з дітьми: паспорти!|Отпуск с детьми: паспорта!
+W 46|-|Eine Nacht im Hotel|One night at a hotel|Одна ніч у готелі|Одна ночь в отеле
+W 46|partner|Hotel zum Jahrestag|Hotel for our anniversary|Готель на нашу річницю|Отель на нашу годовщину
+W 47|-|Weihnachtsmarkt und Geschenke|Christmas market and presents|Різдвяний ярмарок і подарунки|Рождественская ярмарка и подарки
+W 48|-|Notrufnummern ins Handy speichern|Save emergency numbers|Зберегти номери екстрених служб|Сохранить номера экстренных служб
+W 49|-|Spaziergang am See: Kopf frei bekommen|Walk by the lake: clear my head|Прогулянка біля озера: провітрити голову|Прогулка у озера: проветрить голову
+W 50|-|Passfoto und Familienfoto machen|Get a passport photo and a family photo|Фото на паспорт і фото родини|Фото на паспорт и фото семьи
+W 51|-|Makler: Wohnung in Arbeitsnähe|Real estate agent: a place near work|Агент: квартира ближче до роботи|Агент: квартира ближе к работе
+W 51|kind|Makler: ein Zimmer mehr für das Kind|Agent: one more room for my kid|Агент: ще одна кімната для дитини|Агент: ещё одна комната для ребёнка
+W 52|-|Wohnung besichtigen, 17 Uhr|See an apartment at five|Огляд квартири, 17:00|Осмотр квартиры, 17:00
+W 53|-|Malkurs: Menschen beobachten|Art class: observing people|Курс малювання: люди й характери|Курс рисования: люди и характеры
+W 54|-|Friseur vor dem großen Tag|Haircut before the big day|Перукарня перед важливим днем|Парикмахерская перед важным днём
+W 55|-|Arzttermin, Versichertenkarte mitnehmen|Doctor's appointment, bring my insurance card|До лікаря: взяти картку страхування|К врачу: взять карту страхования
+W 55|kind|Kinderarzt, 8:30 Uhr, nüchtern kommen|Pediatrician at 8:30, no breakfast before|Дитячий лікар, 8:30, без сніданку|Детский врач, 8:30, без завтрака
+W 56|-|Rezept in der Apotheke einlösen|Fill my prescription|Ліки за рецептом в аптеці|Лекарства по рецепту в аптеке
+W 57|-|Miete überweisen, bis zum Dritten!|Pay the rent by the third!|Переказати оренду до третього числа!|Перевести аренду до третьего числа!
+W 58|-|Mit Freunden essen: Wer zahlt?|Dinner with friends: who pays?|Вечеря з друзями: хто платить?|Ужин с друзьями: кто платит?
+W 59|-|87 neue Nachrichten in der Gruppe|87 new messages in the group chat|87 нових повідомлень у групі|87 новых сообщений в группе
+W 59|kind|Elterngruppe: 87 neue Nachrichten|Parents' chat: 87 new messages|Батьківська група: 87 повідомлень|Родительская группа: 87 сообщений
+W 60|-|Hotline anrufen: Rechnung stimmt nicht|Call the hotline: my bill is wrong|Подзвонити на гарячу лінію: помилка в рахунку|Позвонить на горячую линию: ошибка в счёте
+W 61|-|Outfit für das Fest anprobieren|Try on an outfit for the party|Приміряти вбрання на свято|Примерить наряд на праздник
+W 62|-|Schuhe: Die alten sind durch|Shoes: my old ones are done|Взуття: старе протерлося|Обувь: старая протёрлась
+W 63|-|Probetraining im Studio|Trial workout at the gym|Пробне тренування в залі|Пробная тренировка в зале
+W 64|-|Samstag, 15 Uhr: Spiel im Verein|Saturday at three: soccer game|Субота, 15:00: матч клубу|Суббота, 15:00: матч клуба
+W 64|kind|Fußballspiel vom Kind anfeuern|Cheer at my kid's soccer game|Вболівати на матчі дитини|Болеть на матче ребёнка
+W 65|-|Jobcenter: neue Stellenanzeigen|Job center: new openings|Центр зайнятості: нові вакансії|Центр занятости: новые вакансии
+W 65|suche|Drei Bewerbungen bis Freitag|Three applications by Friday|Три заявки на роботу до п’ятниці|Три отклика на вакансии до пятницы
+W 66|-|Vorstellungsgespräch üben|Practice a job interview|Потренувати співбесіду|Потренировать собеседование
+W 66|suche|Vorstellungsgespräch, 10 Uhr!|Job interview at ten!|Співбесіда, 10:00!|Собеседование, 10:00!
+W 67|-|Falsche Größe zurückschicken|Return the wrong size|Повернути річ не того розміру|Вернуть вещь не того размера
+W 68|-|Paket beim Nachbarn abholen|Pick up a package from the neighbor|Забрати посилку в сусіда|Забрать посылку у соседа
+W 69|-|Schneller Imbiss vor dem Kurs|Quick bite before class|Швидкий перекус перед курсом|Быстрый перекус перед курсом
+W 70|-|Gäste um sieben: Tisch decken|Guests at seven: set the table|Гості о сьомій: накрити стіл|Гости в семь: накрыть стол
+W 71|-|Bürgeramt, Nummer ziehen|City office, take a number|Служба для громадян, узяти номерок|Ведомство для граждан, взять номерок
+W 72|-|Brief vom Amt: Frist beachten!|Official letter: mind the deadline!|Лист із відомства: стежити за терміном!|Письмо из ведомства: следить за сроком!
+W 73|-|Fahrrad: Reifen platt|Bike: flat tire|Велосипед: спустило колесо|Велосипед: спустило колесо
+W 74|-|Tanken und Öl prüfen|Get gas and check the oil|Заправитися й перевірити оливу|Заправиться и проверить масло
+W 75|-|Umzug: Kartons und Helfer|Moving day: boxes and helpers|Переїзд: коробки й помічники|Переезд: коробки и помощники
+W 76|-|Strom ablesen im Keller|Read the electric meter|Зняти показники лічильника|Снять показания счётчика
+W 77|-|Kita-Fest: beim Aufbau helfen|Preschool party: help set up|Свято в садочку: допомогти|Праздник в садике: помочь
+W 77|kind|Kind bis 16 Uhr abholen|Pick up my kid by four|Забрати дитину до 16:00|Забрать ребёнка до 16:00
+W 78|-|Schule besuchen: Tag der offenen Tür|School open house|День відкритих дверей у школі|День открытых дверей в школе
+W 78|kind|Elternabend, 19 Uhr|Parent-teacher night at seven|Батьківські збори, 19:00|Родительское собрание, 19:00
+W 79|-|Zug verspätet: Anschluss prüfen|Train delayed: check my connection|Поїзд спізнюється: перевірити пересадку|Поезд опаздывает: проверить пересадку
+W 80|-|Gate B12, Boarding 9:40|Gate B12, boarding 9:40|Вихід B12, посадка 9:40|Выход B12, посадка 9:40
+W 81|-|Handyvertrag: zu teuer?|Phone plan: too expensive?|Тариф: чи не задорогий?|Тариф: не слишком ли дорогой?
+W 82|-|WLAN geht nicht: Router neu starten|Wi-Fi is down: restart the router|Немає вайфаю: перезапустити роутер|Нет вайфая: перезапустить роутер
+W 82|it|Bei Freunden den Router reparieren|Fix a friend's router|Полагодити роутер друзям|Починить роутер друзьям
+W 83|-|Spaziergang am Schloss mit einer Freundin|Castle walk with a friend|Прогулянка біля замку з подругою|Прогулка у замка с подругой
+W 83|partner|Unser Tag: Ausflug zum Schloss|Our day: trip to the castle|Наш день: поїздка до замку|Наш день: поездка к замку
+W 84|-|Hochzeit von Freunden: Karte schreiben|Friends' wedding: write a card|Весілля друзів: підписати листівку|Свадьба друзей: подписать открытку
+W 85|-|Zelt aufbauen, bevor es dunkel wird|Put up the tent before dark|Поставити намет до темряви|Поставить палатку до темноты
+W 86|-|Museum: heute Eintritt frei|Museum: free admission today|Музей: сьогодні вхід вільний|Музей: сегодня вход бесплатный
+W 87|-|Erster Tag im neuen Team|First day on a new team|Перший день у новій команді|Первый день в новой команде
+W 88|-|Versicherung: Was brauche ich wirklich?|Insurance: what do I really need?|Страхування: що справді потрібно?|Страховка: что правда нужно?
+W 89|-|Theaterkarten abholen|Pick up the theater tickets|Забрати квитки до театру|Забрать билеты в театр
+W 90|-|Serienabend bei Freunden|TV night at a friend's|Вечір серіалів у друзів|Вечер сериалов у друзей
+W 91|-|WG-Besuch: Wer ist mit Putzen dran?|Visit a shared apartment: whose turn to clean?|У гостях у студентів: хто прибирає?|В гостях у студентов: кто убирает?
+W 92|-|Hausordnung lesen, bevor es Ärger gibt|Read the house rules before there's trouble|Прочитати правила будинку, поки все мирно|Прочитать правила дома, пока всё мирно
+W 93|-|Bioladen: Was ist gerade reif?|Organic store: what's in season?|Крамниця еко-продуктів: що зараз достигло?|Магазин эко-продуктов: что сейчас созрело?
+W 94|-|Secondhand: Mantel für wenig Geld|Thrift store: a coat for little money|Секонд-хенд: недороге пальто|Секонд-хенд: недорогое пальто
+W 95|-|Handwerker kommt zwischen 8 und 12|Repair person comes between 8 and 12|Майстер прийде між 8:00 і 12:00|Мастер придёт между 8:00 и 12:00
+W 96|-|Schwimmbad: Badesachen einpacken|Pool: pack my swimsuit|Басейн: узяти купальні речі|Бассейн: взять купальные вещи
+W 97|-|Fasching: Kostüm finden|Carnival: find a costume|Карнавал: знайти костюм|Карнавал: найти костюм
+W 98|-|Party bei Freunden: Was bringe ich mit?|Party at a friend's: what should I bring?|Вечірка у друзів: що принести?|Вечеринка у друзей: что принести?
+W 99|-|Drogerie: Zahnpasta und Shampoo|Drugstore: toothpaste and shampoo|Магазин: зубна паста й шампунь|Магазин: зубная паста и шампунь
+W 100|-|Lesecafé: Buch zurückgeben|Reading café: return a book|Книжкова кав’ярня: повернути книжку|Книжное кафе: вернуть книгу

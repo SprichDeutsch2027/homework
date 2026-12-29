@@ -1,0 +1,196 @@
+# Дом: Z условие — утро, A условие — вечер, E — событие. Условия: allein, partnerf, partnerm (голос пары), kind, hund, katze; de|en вместо одного из языков — «-».
+B z|allein
+T f@42|Guten Morgen! Ist das deine Zeitung vor der Tür?|Good morning! Is that your newspaper by the door?|Доброго ранку! Це твоя газета під дверима?|Доброе утро! Это твоя газета у двери?
+A Ja, danke! Hast du gut geschlafen?|Yes, thanks! Did you sleep well?|Так, дякую! Як спалося?|Да, спасибо! Как спалось?
+A Nein, die gehört Herrn Vogel.|No, it's Mr. Vogel's.|Ні, це газета пана Фогеля.|Нет, это газета господина Фогеля.
+A Nimm sie ruhig, ich habe sie schon gelesen.|Go ahead and take it, I already read it.|Бери сміливо, я вже все знаю.|Бери смело, я уже всё знаю.
+T m@42|Du bist aber früh auf! Was hast du heute vor?|You're up early! What are your plans today?|Ти так рано на ногах! Які плани на сьогодні?|Ты так рано на ногах! Какие планы на сегодня?
+A Arbeiten, einkaufen, und dann nur noch Sofa.|Work, shopping, and then nothing but the couch.|Робота, покупки, а потім лише диван.|Работа, покупки, а потом только диван.
+A Heute Abend treffe ich Freunde.|I'm meeting friends tonight.|Сьогодні ввечері зустріч із друзями.|Сегодня вечером встреча с друзьями.
+A Das weiß ich erst nach dem Kaffee.|I won't know until I've had my coffee.|Дізнаюся тільки після кави.|Узнаю только после кофе.
+T f@25|Isst du morgens wirklich nichts? Das ist doch nicht gesund!|You really don't eat anything in the morning? That's not healthy!|Ти справді зранку нічого не їси? Це ж нездорово!|Ты правда утром ничего не ешь? Это же вредно!
+A Doch, aber erst im Büro.|I do, just not until I get to work.|Їм, але вже на роботі.|Ем, но уже на работе.
+A Eine Banane, mehr geht nicht.|A banana. That's all I can manage.|Один банан, більше не можу.|Один банан, больше не могу.
+A Am Wochenende dafür doppelt.|On weekends I eat double.|Зате на вихідних удвічі більше.|Зато на выходных вдвое больше.
+T m@42|Der Aufzug ist kaputt, und ich habe zwei schwere Kisten. Hast du kurz Zeit?|The elevator is broken, and I have two heavy boxes. Do you have a minute?|Ліфт зламався, а в мене дві важкі коробки. Маєш хвилинку?|Лифт сломался, а у меня две тяжёлые коробки. Есть минутка?
+A Klar, ich nehme die große.|Sure, I'll take the big one.|Звісно, беру велику.|Конечно, беру большую.
+A Fünf Minuten, dann kommt mein Bus.|Five minutes, then my bus comes.|П’ять хвилин, потім мій автобус.|Пять минут, потом мой автобус.
+A Mein Rücken macht das leider nicht mit.|My back won't let me, unfortunately.|На жаль, спина не дозволяє.|К сожалению, спина не позволяет.
+T f@11|Hier ist Mama! Du rufst nie an. Geht es dir gut?|It's Mom! You never call. Are you OK?|Це мама! Ти ніколи не дзвониш. Усе гаразд?|Это мама! Ты никогда не звонишь. Всё хорошо?
+A Ja, alles gut! Ich hatte nur viel Arbeit.|Yes, everything's fine! I just had a lot of work.|Так, усе добре! Просто було багато роботи.|Да, всё хорошо! Просто было много работы.
+A Mama, wir haben gestern erst telefoniert!|Mom, we talked just yesterday!|Мамо, ми ж тільки вчора говорили!|Мама, мы же только вчера говорили!
+A Ein bisschen müde, aber sonst gut.|A little tired, but otherwise fine.|Трохи втоми, а так усе добре.|Немного усталости, а так всё хорошо.
+B z|partnerf
+T f@11|Schatz, hast du meinen Schlüssel gesehen? Ich muss los!|Honey, have you seen my keys? I have to go!|Кохання, ти не знаєш, де мій ключ? Мені вже час!|Солнышко, ты не знаешь, где мой ключ? Мне пора!
+A Er liegt neben der Kaffeemaschine.|They're next to the coffee maker.|Він біля кавоварки.|Он рядом с кофеваркой.
+A Schau mal in deine rote Jacke.|Check your red jacket.|Глянь у червоній куртці.|Посмотри в красной куртке.
+A Nimm meinen, ich bin heute zuerst zu Hause.|Take mine, I'll be home first today.|Візьми мій, а сьогодні я вдома раніше.|Возьми мой, а сегодня я дома раньше.
+T f@38|Wer kocht heute Abend, du oder ich?|Who's cooking tonight, you or me?|Хто сьогодні готує вечерю: ти чи я?|Кто сегодня готовит ужин: ты или я?
+A Ich, aber du spülst ab.|I'll cook, but you do the dishes.|Я, але посуд миєш ти.|Я, но посуду моешь ты.
+A Du, bei mir wird es spät.|You. I'll be late.|Ти, я сьогодні пізно.|Ты, я сегодня поздно.
+A Keiner! Wir bestellen Pizza.|Nobody! We're ordering pizza.|Ніхто! Замовимо піцу.|Никто! Закажем пиццу.
+T f@25|Am Sonntag kommen meine Eltern zum Essen. Ist das in Ordnung?|My parents are coming for dinner on Sunday. Is that OK?|У неділю мої батьки прийдуть на обід. Добре?|В воскресенье мои родители придут на обед. Хорошо?
+A Schön! Dann räumen wir am Samstag auf.|Great! Then we'll clean up on Saturday.|Чудово! Тоді в суботу приберемо.|Отлично! Тогда в субботу уберём.
+A Schon wieder? Sie waren doch erst da!|Again? They were just here!|Знову? Вони ж щойно були!|Опять? Они же только что были!
+A Ja, aber diesmal kochen sie!|Yes, but this time they're cooking!|Так, але цього разу готують вони!|Да, но в этот раз готовят они!
+T f@70|Wir haben diesen Monat zu viel ausgegeben. Wo können wir sparen?|We spent too much this month. Where can we save?|Цього місяця ми витратили забагато. На чому можна заощадити?|В этом месяце мы потратили слишком много. На чём можно сэкономить?
+A Weniger bestellen, öfter selbst kochen.|Order less, cook more often.|Менше замовляти, частіше готувати самим.|Меньше заказывать, чаще готовить самим.
+A Wir kündigen zwei Abos, die nutzt niemand.|Let's cancel two subscriptions nobody uses.|Скасуймо дві підписки, ними ніхто не користується.|Отменим две подписки, ими никто не пользуется.
+A Bei allem, nur nicht beim Urlaub!|Anywhere but the vacation!|На всьому, тільки не на відпустці!|На всём, только не на отпуске!
+B z|partnerm
+T m@38|Guten Morgen! Der Kaffee ist fertig. Mit Milch, wie immer?|Good morning! Coffee's ready. With milk, as usual?|Доброго ранку! Кава готова. З молоком, як завжди?|Доброе утро! Кофе готов. С молоком, как всегда?
+A Heute bitte schwarz und stark.|Black and strong today, please.|Сьогодні чорну й міцну, будь ласка.|Сегодня чёрный и крепкий, пожалуйста.
+A Ja, und zwei Löffel Zucker.|Yes, and two spoons of sugar.|Так, і дві ложки цукру.|Да, и две ложки сахара.
+A Du bist ein Engel!|You're an angel!|Ти просто янгол!|Ты просто ангел!
+T m@11|Kannst du heute das Paket abholen? Ich komme erst um acht.|Can you pick up the package today? I won't be back until eight.|Можеш сьогодні забрати посилку? Я буду аж о восьмій.|Можешь сегодня забрать посылку? Я буду только в восемь.
+A Ja, nach der Arbeit komme ich dort vorbei.|Yes, it's on my way home from work.|Так, це мені по дорозі з роботи.|Да, это мне по дороге с работы.
+A Wenn du mir den Zettel gibst.|If you give me the slip.|Якщо даси мені папірець із повідомленням.|Если дашь мне бумажку с извещением.
+A Morgen erst, heute ist alles voll.|Not until tomorrow. Today is packed.|Лише завтра, сьогодні все забито.|Только завтра, сегодня всё забито.
+T m@25|Der Wetterbericht sagt Glatteis. Fährst du trotzdem mit dem Rad?|The forecast says ice on the roads. Are you still taking your bike?|Обіцяють ожеледицю. Ти все одно їдеш велосипедом?|Обещают гололёд. Ты всё равно едешь на велосипеде?
+A Nein, ich nehme die Bahn.|No, I'll take the train.|Ні, поїду поїздом.|Нет, поеду на поезде.
+A Ja, aber ganz langsam und mit Helm.|Yes, but very slowly and with a helmet.|Так, але дуже повільно й у шоломі.|Да, но очень медленно и в шлеме.
+A Ich bleibe heute im Homeoffice.|I'm working from home today.|Сьогодні працюю з дому.|Сегодня работаю из дома.
+T m@15|Ich habe gestern etwas Dummes gesagt. Bist du mir noch böse?|I said something stupid yesterday. Are you still mad at me?|Учора я сказав дурницю. Ти ще сердишся?|Вчера я сказал глупость. Ты ещё сердишься?
+A Ein bisschen. Reden wir heute Abend?|A little. Can we talk tonight?|Трохи. Поговоримо ввечері?|Немного. Поговорим вечером?
+A Nein, vergessen wir das.|No, let's forget about it.|Ні, забудьмо про це.|Нет, забудем об этом.
+A Es hat mir wehgetan, aber danke, dass du fragst.|It hurt me, but thanks for asking.|Мені було боляче, але дякую, що питаєш.|Мне было больно, но спасибо, что спрашиваешь.
+B z|kind
+T f@25|Ich will heute nicht in die Schule! Mir tut der Bauch weh.|I don't want to go to school today! My stomach hurts.|Не хочу сьогодні до школи! У мене болить живіт.|Не хочу сегодня в школу! У меня болит живот.
+A Zeig mal, wo genau tut es weh?|Show me, where exactly does it hurt?|Покажи, де саме болить?|Покажи, где именно болит?
+A Schreibt ihr heute vielleicht einen Test?|Are you having a test today, by any chance?|А сьогодні часом не контрольна?|А сегодня случайно не контрольная?
+A Trink einen Tee, dann sehen wir weiter.|Have some tea, and then we'll see.|Випий чаю, а там побачимо.|Выпей чаю, а там посмотрим.
+T f@11|Wo ist mein zweiter Schuh? Der Bus kommt gleich!|Where's my other shoe? The bus is coming!|Де мій другий черевик? Зараз приїде автобус!|Где мой второй ботинок? Сейчас придёт автобус!
+A Unter dem Sofa, wie jeden Morgen.|Under the couch, like every morning.|Під диваном, як і щоранку.|Под диваном, как и каждое утро.
+A Zieh die anderen an, schnell!|Put on the other ones, quick!|Взувай інші, швиденько!|Надевай другие, быстрее!
+A Ganz ruhig, ich fahre dich hin.|Don't worry, I'll drive you.|Спокійно, я тебе відвезу.|Спокойно, я тебя отвезу.
+T f@70|Kannst du mir bei Mathe helfen? Ich verstehe gar nichts!|Can you help me with math? I don't understand anything!|Допоможеш із математикою? Я нічого не розумію!|Поможешь с математикой? Я ничего не понимаю!
+A Heute Abend in Ruhe, ja?|Tonight, when it's quiet, OK?|Увечері, спокійно, добре?|Вечером, спокойно, хорошо?
+A Lies mir die Aufgabe laut vor.|Read me the problem out loud.|Прочитай мені завдання вголос.|Прочитай мне задачу вслух.
+A Oh je, das habe ich längst vergessen!|Oh no, I forgot all that ages ago!|Ой, це я вже й не згадаю!|Ой, это я уже и не вспомню!
+T f@25|Alle in meiner Klasse haben ein neues Handy. Nur ich nicht!|Everyone in my class has a new phone. Except me!|У всіх у класі новий телефон. Тільки не в мене!|У всех в классе новый телефон. Только не у меня!
+A Wirklich alle? Zähl mal auf!|Really everyone? Name them!|Справді в усіх? Ану перелічи!|Правда у всех? Ну-ка перечисли!
+A Dein altes funktioniert doch noch.|Your old one still works.|Твій старий же ще працює.|Твой старый же ещё работает.
+A Zum Geburtstag vielleicht, wenn du mitsparst.|Maybe for your birthday, if you save up too.|Може, на день народження, якщо й ти заощаджуватимеш.|Может, на день рождения, если и ты будешь копить.
+T f@38|Darf Emma heute bei uns schlafen? Bitte, bitte!|Can Emma sleep over tonight? Please, please!|Можна Емма сьогодні переночує в нас? Будь ласочка!|Можно Эмма сегодня переночует у нас? Ну пожалуйста!
+A Ja, aber um neun ist das Licht aus.|Yes, but lights out at nine.|Так, але о дев’ятій вимикаємо світло.|Да, но в девять выключаем свет.
+A Wenn ihre Eltern einverstanden sind.|If her parents are OK with it.|Якщо її батьки не проти.|Если её родители не против.
+A Heute nicht, morgen ist Schule.|Not tonight, there's school tomorrow.|Не сьогодні, завтра до школи.|Не сегодня, завтра в школу.
+T f@27|Warum musst du immer arbeiten?|Why do you always have to work?|Чому тобі завжди треба на роботу?|Почему тебе всегда нужно на работу?
+A Damit wir im Sommer ans Meer fahren können.|So we can go to the ocean this summer.|Щоб улітку поїхати на море.|Чтобы летом поехать на море.
+A Am Samstag gehöre ich nur dir.|On Saturday, I'm all yours.|У суботу я весь день із тобою.|В субботу я весь день с тобой.
+A Weil mir meine Arbeit auch Spaß macht.|Because I also enjoy my job.|Бо моя робота мені ще й подобається.|Потому что моя работа мне ещё и нравится.
+B z|hund
+T f@17|Ihr Hund hat meinen Handschuh! Hält er den für ein Spielzeug?|Your dog has my glove! Does he think it's a toy?|Ваш пес ухопив мою рукавичку! Він гадає, що це іграшка?|Ваш пёс схватил мою варежку! Он думает, что это игрушка?
+A Entschuldigung! Bruno, gib das her!|I'm so sorry! Bruno, give it back!|Вибачте! Бруно, віддай!|Извините! Бруно, отдай!
+A Er will nur spielen, ich kaufe Ihnen neue.|He just wants to play. I'll buy you new ones.|Він лише хоче погратися, я куплю вам нові.|Он просто хочет поиграть, я куплю вам новые.
+A Er mag Sie, das macht er nicht bei jedem.|He likes you. He doesn't do that with everyone.|Ви йому подобаєтеся, він так не з усіма.|Вы ему нравитесь, он так не со всеми.
+T m@42|Bei dem Regen gehst du raus? Kein Hund will das!|You're going out in this rain? No dog wants that!|У такий дощ надвір? Жоден пес цього не хоче!|В такой дождь на улицу? Ни один пёс этого не хочет!
+A Meiner schon, er wartet seit sechs an der Tür.|Mine does. He's been waiting at the door since six.|Мій хоче: з шостої чекає під дверима.|Мой хочет: с шести ждёт у двери.
+A Fünf Minuten um den Block, mehr nicht.|Five minutes around the block, no more.|П’ять хвилин навколо будинку, не більше.|Пять минут вокруг дома, не больше.
+A Kommst du mit? Ich habe zwei Schirme.|Want to come along? I have two umbrellas.|Підеш із нами? У мене дві парасолі.|Пойдёшь с нами? У меня два зонта.
+B z|katze
+T f@42|Ihre Katze sitzt wieder auf meinem Balkon. Darf ich sie füttern?|Your cat is on my balcony again. May I feed her?|Ваша кішка знову на моєму балконі. Можна її погодувати?|Ваша кошка опять на моём балконе. Можно её покормить?
+A Lieber nicht, sie ist schon rund genug.|Better not, she's round enough already.|Краще ні, вона й так кругленька.|Лучше нет, она и так кругленькая.
+A Ein kleines Stück Käse, das liebt sie.|A little piece of cheese. She loves that.|Маленький шматочок сиру, вона його обожнює.|Маленький кусочек сыра, она его обожает.
+A Oh, ich hole sie sofort!|Oh, I'll come get her right away!|Ой, зараз її заберу!|Ой, сейчас её заберу!
+T m@11|Wer hat denn hier die Vase umgeworfen?|Now who knocked over this vase?|А хто це перекинув вазу?|А кто это опрокинул вазу?
+A Schau dir die Pfoten der Katze an!|Take a look at the cat's paws!|Подивися на лапи кішки!|Посмотри на лапы кошки!
+A Niemand, sie ist ganz von allein gefallen.|Nobody. It fell all by itself.|Ніхто, вона сама впала.|Никто, она сама упала.
+A Egal, sie war sowieso hässlich.|Never mind, it was ugly anyway.|Байдуже, вона все одно була негарна.|Неважно, она всё равно была некрасивая.
+B a|allein
+T f@42|Wie war dein Tag? Du siehst müde aus.|How was your day? You look tired.|Як минув день? Ти маєш утомлений вигляд.|Как прошёл день? У тебя усталый вид.
+A Lang, aber ich habe viel geschafft.|Long, but I got a lot done.|Довгий, зате багато зроблено.|Длинный, зато много сделано.
+A Schön! Ich habe neue Leute kennengelernt.|Great! I met some new people.|Чудовий! У мене нові знайомі.|Прекрасный! У меня новые знакомые.
+A Reden wir morgen, heute will ich nur schlafen.|Let's talk tomorrow. Today I just want to sleep.|Поговорімо завтра, сьогодні хочу лише спати.|Поговорим завтра, сегодня хочу только спать.
+T m@42|Ich habe zu viel Suppe gekocht. Magst du einen Teller?|I made too much soup. Would you like a bowl?|Я наварив забагато супу. Хочеш тарілку?|Я наварил слишком много супа. Хочешь тарелку?
+A Sehr gern, ich bringe das Brot mit!|I'd love some! I'll bring the bread.|Залюбки, а з мене хліб!|С удовольствием, а с меня хлеб!
+A Danke, aber ich habe schon gegessen.|Thanks, but I already ate.|Дякую, але в мене вже була вечеря.|Спасибо, но у меня уже был ужин.
+A Was ist denn drin?|What's in it?|А що в ньому?|А что в нём?
+B a|partnerf
+T f@27|Endlich Feierabend! Erzähl, was war heute das Beste?|Finally done for the day! Tell me, what was the best part?|Нарешті вечір! Розкажи, що сьогодні було найкраще?|Наконец-то вечер! Расскажи, что сегодня было самое лучшее?
+A Der Moment, als ich die Tür aufgemacht habe.|The moment I opened our door.|Мить, коли відчинилися наші двері.|Миг, когда открылась наша дверь.
+A Ein Gespräch, ich habe alles verstanden!|A conversation. I understood everything!|Одна розмова: мені все було зрозуміло!|Один разговор: мне всё было понятно!
+A Ehrlich gesagt das Mittagessen.|Honestly, lunch.|Чесно кажучи, обід.|Честно говоря, обед.
+T f@11|Wollen wir noch eine Runde spazieren gehen?|Shall we go for a walk?|Може, ще трохи прогуляємося?|Может, ещё немного прогуляемся?
+A Ja, ich hole nur meinen Schal.|Yes, let me just get my scarf.|Так, тільки візьму шарф.|Да, только возьму шарф.
+A Nur bis zur Brücke, es ist kalt.|Just to the bridge. It's cold.|Лише до мосту, бо холодно.|Только до моста, а то холодно.
+A Heute nicht, die Füße tun mir weh.|Not tonight, my feet hurt.|Не сьогодні, болять ноги.|Не сегодня, болят ноги.
+B a|partnerm
+T m@38|Ich habe gekocht! Es ist nur ein bisschen angebrannt. Probierst du?|I cooked! It's only a little burnt. Will you try it?|Я приготував вечерю! Тільки трохи пригоріло. Скуштуєш?|Я приготовил ужин! Только немного пригорело. Попробуешь?
+A Mmh, das schmeckt nach Abenteuer.|Mmm, it tastes like an adventure.|Ммм, смакує пригодою.|Ммм, на вкус как приключение.
+A Wirklich lecker, das musst du öfter machen!|Really tasty. You should do this more often!|Справді смачно, готуй так частіше!|Правда вкусно, готовь так чаще!
+A Ich mache schon mal das Fenster auf.|I'll go ahead and open the window.|Відчиню-но я вікно.|Открою-ка я окно.
+T m@27|Serie, Buch oder früh ins Bett?|A show, a book or an early night?|Серіал, книжка чи раніше спати?|Сериал, книга или пораньше спать?
+A Eine Folge, und dann schlafen.|One episode, and then sleep.|Одна серія, а тоді спати.|Одна серия, а потом спать.
+A Buch, der Bildschirm reicht mir für heute.|A book. I've had enough screens for today.|Книжка, екранів на сьогодні досить.|Книга, экранов на сегодня хватит.
+A Sofort ins Bett!|Straight to bed!|Негайно спати!|Немедленно спать!
+B a|kind
+T f@27|Erzählst du mir noch eine Geschichte?|Will you tell me one more story?|Розкажеш мені ще одну історію?|Расскажешь мне ещё одну историю?
+A Eine kurze, von einem mutigen Hasen.|A short one, about a brave rabbit.|Коротку, про хороброго зайця.|Короткую, про храброго зайца.
+A Heute erzählst du mir eine!|Tonight you tell me one!|Сьогодні розповідаєш ти!|Сегодня рассказываешь ты!
+A Es ist spät. Morgen dafür zwei.|It's late. Two tomorrow instead.|Уже пізно. Зате завтра дві.|Уже поздно. Зато завтра две.
+T f@38|Ich habe heute eine Eins bekommen! Rate mal, in welchem Fach!|I got an A today! Guess what subject!|У мене сьогодні найвища оцінка! Вгадай, з якого предмета!|У меня сегодня высшая оценка! Угадай, по какому предмету!
+A In Mathe? Das gibt es doch nicht!|Math? No way!|З математики? Не може бути!|По математике? Не может быть!
+A Super! Das hängen wir an den Kühlschrank.|Awesome! That's going on the fridge.|Супер! Почепимо на холодильник.|Супер! Повесим на холодильник.
+A Sport! Niemand rennt so schnell wie du.|Gym! Nobody runs as fast as you.|Фізкультура! Ти ж бігаєш швидше за всіх.|Физкультура! Ты же бегаешь быстрее всех.
+T f@16|Kann ich noch zehn Minuten spielen?|Can I play for ten more minutes?|Можна ще десять хвилин пограти?|Можно ещё десять минут поиграть?
+A Fünf, und dann Zähne putzen.|Five, and then brush your teeth.|П’ять, а потім чистити зуби.|Пять, а потом чистить зубы.
+A Sind die Hausaufgaben fertig?|Is your homework done?|А уроки зроблено?|А уроки сделаны?
+A Nein, das haben wir so abgemacht.|No, we had a deal.|Ні, ми ж домовлялися.|Нет, мы же договаривались.
+B e|alle
+T f@42|Im Briefkasten liegt ein gelber Brief vom Amt. Machst du ihn auf?|-|У скриньці жовтий лист із відомства. Відкриєш його?|В ящике жёлтое письмо из ведомства. Откроешь его?
+A Lieber gleich, dann weiß ich Bescheid.|-|Краще одразу, тоді знатиму.|Лучше сразу, тогда буду знать.
+A Oh nein, habe ich etwas vergessen?|-|Ой ні, невже щось забуто?|Ой нет, неужели что-то забыто?
+A Hilfst du mir, ihn zu verstehen?|-|Допоможеш мені його зрозуміти?|Поможешь мне его понять?
+T m@42|Heute ist Sonntag. Warum bohren Sie? Es ist Ruhetag!|-|Сьогодні неділя. Чому ви свердлите? День тиші!|Сегодня воскресенье. Почему вы сверлите? День тишины!
+A Entschuldigung, das wusste ich nicht!|-|Вибачте, мені це було невідомо!|Извините, мне это было неизвестно!
+A Ich höre sofort auf, versprochen.|-|Негайно припиняю, обіцяю.|Сразу прекращаю, обещаю.
+A Es war nur ein einziges Loch!|-|Це був лише один-єдиний отвір!|Это было всего одно отверстие!
+T f@42|Sie sind diese Woche mit der Treppe dran. Haben Sie den Plan gesehen?|-|Цього тижня ваша черга мити сходи. Ви бачили графік?|На этой неделе ваша очередь мыть лестницу. Вы видели график?
+A Ja, ich putze am Samstag.|-|Так, помию в суботу.|Да, помою в субботу.
+A Welcher Plan? Wo hängt der?|-|Який графік? Де він висить?|Какой график? Где он висит?
+A Können wir tauschen? Ich bin verreist.|-|Можемо помінятися? Мене не буде в місті.|Можем поменяться? Меня не будет в городе.
+T m@41|Das Glas gehört in den Glascontainer, nicht in den Restmüll. Wissen Sie das?|-|Скло треба кидати в контейнер для скла, а не до решти сміття. Ви знаєте?|Стекло нужно бросать в контейнер для стекла, а не к остальному мусору. Вы знаете?
+A Danke für den Tipp! Und wohin kommt der Deckel?|-|Дякую за підказку! А куди кришку?|Спасибо за подсказку! А куда крышку?
+A Das war nicht mein Müll.|-|Це не моє сміття.|Это не мой мусор.
+A Stimmt, ich hole es wieder heraus.|-|Справді, зараз витягну.|Правда, сейчас вытащу.
+T f@76|Die Heizkosten sind höher als letztes Jahr. Sie müssen 240 Euro nachzahlen.|-|Опалення дорожче, ніж торік. Вам треба доплатити 240 євро.|Отопление дороже, чем в прошлом году. Вам нужно доплатить 240 евро.
+A Darf ich die Abrechnung genau sehen?|-|Можна мені докладно подивитися розрахунок?|Можно мне подробно посмотреть расчёт?
+A Kann ich das in Raten zahlen?|-|Можна заплатити частинами?|Можно заплатить частями?
+A Das kann nicht stimmen, ich war zwei Monate weg.|-|Цього не може бути, мене два місяці не було.|Этого не может быть, меня два месяца не было.
+T m@92|Am Freitag ist Straßenfest. Bringst du einen Salat oder einen Kuchen mit?|-|У п’ятницю свято нашої вулиці. Принесеш салат чи пиріг?|В пятницу праздник нашей улицы. Принесёшь салат или пирог?
+A Einen Salat, nach dem Rezept meiner Oma.|-|Салат за рецептом бабусі.|Салат по рецепту бабушки.
+A Kuchen! Aber einen gekauften.|-|Пиріг! Але куплений.|Пирог! Но купленный.
+A Ich helfe lieber beim Aufbauen.|-|Краще допоможу все розставити.|Лучше помогу всё расставить.
+T f@11|-|There's a letter from the insurance company. They don't want to pay the doctor's bill. What will you do?|Лист від страхової: вони не хочуть оплачувати рахунок лікаря. Що робитимеш?|Письмо от страховой: они не хотят оплачивать счёт врача. Что будешь делать?
+A -|I'll call them and ask why.|Зателефоную й запитаю чому.|Позвоню и спрошу почему.
+A -|First, I'll read the small print.|Спершу прочитаю дрібний шрифт.|Сначала прочитаю мелкий шрифт.
+A -|Maybe the doctor used the wrong code.|Може, лікар указав не той код.|Может, врач указал не тот код.
+T m@92|-|Hey neighbor! Your grass is getting pretty long. Need to borrow my mower?|Привіт сусідам! Трава у вас уже висока. Позичити косарку?|Привет соседям! Трава у вас уже высокая. Одолжить косилку?
+A -|That would be great, thanks!|Було б чудово, дякую!|Было бы здорово, спасибо!
+A -|Mine works. I just need the time.|Моя працює, бракує лише часу.|Моя работает, не хватает только времени.
+A -|The bees like it that way.|Бджолам так подобається.|Пчёлам так нравится.
+T f@42|-|We're having a potluck on Friday. What can you bring?|У п’ятницю вечеря, на яку кожен щось приносить. Що принесеш ти?|В пятницу ужин, на который каждый что-то приносит. Что принесёшь ты?
+A -|A big salad, my grandma's recipe.|Великий салат за рецептом бабусі.|Большой салат по рецепту бабушки.
+A -|I'll bring drinks and ice.|Принесу напої та лід.|Принесу напитки и лёд.
+A -|What's a potluck, exactly?|А що це, власне, таке?|А что это, собственно, такое?
+T m@39|-|The check comes to forty-two dollars. How much should we tip?|Рахунок — сорок два долари. Скільки залишимо чайових?|Счёт — сорок два доллара. Сколько оставим чаевых?
+A -|Twenty percent. She was really nice.|Двадцять відсотків, вона була дуже привітна.|Двадцать процентов, она была очень приветливая.
+A -|Let's make it fifty even.|Нехай буде рівно п’ятдесят.|Пусть будет ровно пятьдесят.
+A -|Is the tip already included?|А чайові вже враховано?|А чаевые уже включены?
+T f@87|-|Your driver's license expires next week. Did you make an appointment at the DMV?|Твої права закінчуються наступного тижня. Ти вже маєш запис до служби водіїв?|Твои права истекают на следующей неделе. У тебя уже есть запись в службу для водителей?
+A -|Yes, on Tuesday at eight. Wish me luck!|Так, у вівторок о восьмій. Побажай успіху!|Да, во вторник в восемь. Пожелай удачи!
+A -|Oh no, I completely forgot!|Ой ні, зовсім вилетіло з голови!|Ой нет, совсем вылетело из головы!
+A -|Can I just renew it online?|А можна просто подовжити онлайн?|А можно просто продлить онлайн?
+T m@42|-|We're having a garage sale on Saturday. Do you have anything to sell?|У суботу продаємо зайві речі просто з гаража. Маєш що продати?|В субботу продаём лишние вещи прямо из гаража. Есть что продать?
+A -|Two chairs and a box of books.|Два стільці й коробку книжок.|Два стула и коробку книг.
+A -|Everything in my basement!|Усе з мого підвалу!|Всё из моего подвала!
+A -|I'd rather buy something. Do you have a lamp?|Краще щось куплю. Є лампа?|Лучше что-нибудь куплю. Есть лампа?
+T f@42|Ich glaube, ich habe Fieber. Kannst du mir etwas aus der Apotheke mitbringen?|I think I have a fever. Can you get me something from the drugstore?|Здається, у мене температура. Принесеш мені щось з аптеки?|Кажется, у меня температура. Принесёшь мне что-нибудь из аптеки?
+A Natürlich, bleib im Bett!|Of course, stay in bed!|Звісно, лежи в ліжку!|Конечно, лежи в кровати!
+A Wie hoch ist es denn?|How high is it?|А яка саме?|А какая именно?
+A Ich bringe dir auch Suppe mit.|I'll bring you some soup, too.|І супу тобі принесу.|И супа тебе принесу.
+T m@42|Ich ziehe im Januar aus. Hilfst du mir mit den Möbeln? Es gibt Pizza!|I'm moving out in January. Will you help me with the furniture? There'll be pizza!|У січні я виїжджаю. Допоможеш із меблями? Буде піца!|В январе я съезжаю. Поможешь с мебелью? Будет пицца!
+A Für Pizza trage ich sogar das Klavier.|For pizza, I'll even carry the piano.|За піцу понесу навіть піаніно.|За пиццу понесу даже пианино.
+A Wie schade! Wohin ziehst du denn?|That's too bad! Where are you moving?|Як шкода! А куди?|Как жаль! А куда?
+A Samstags habe ich Zeit, unter der Woche nicht.|I have time on Saturdays, but not during the week.|У суботу маю час, у будні — ні.|В субботу есть время, в будни — нет.
