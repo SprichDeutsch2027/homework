@@ -3,7 +3,7 @@
 const EP='https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec',TK='61319aa1a62c';
 const G=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},P=(s,d)=>{try{return s?JSON.parse(s)??d:d}catch(e){return d}};
 export const wer=()=>{const a=P(G('sd_acc'),null);return a&&a.nick&&a.tok?a:null};
-const KEYS=['sd_stadt','sd_taler','sd_bahn','sd_stadt_r'],leer=()=>KEYS.every(k=>!G(k));
+const KEYS=['sd_stadt','sd_taler','sd_bahn','sd_stadt_r','sd_stadt_g'],leer=()=>KEYS.every(k=>!G(k));
 // ── слияние
 const mW=(a={},b={})=>{const o={...a};for(const k in b){const x=o[k],y=b[k];if(!x){o[k]=y;continue}const n=(y[4]||0)>(x[4]||0)||(y[4]||0)===(x[4]||0)&&y[0]>x[0]?y:x,r=[n[0],n[1],(x[2]|y[2]),x[3]||y[3]?1:0,n[4]||0];o[k]=r}return o};
 const mT=(a={},b={})=>{const o={...a};for(const k in b)o[k]=o[k]?[0,1,2].map(i=>Math.max(o[k][i]||0,b[k][i]||0)):b[k];return o};
@@ -13,11 +13,13 @@ export const mG=(a,b)=>{if(!a||!b)return a||b||null;const v={};for(const q of[a.
 export const rechne=a=>{let p=0,m=0;for(const k in a.v){p+=a.v[k][0];m+=a.v[k][1]}a.s=p;a.g=Math.max(0,10+p-m);return a};
 const mB=(a={},b={})=>{const o={...a};for(const k in b){const x=o[k],y=b[k];o[k]=x?{...x,...y,n:Math.max(x.n||0,y.n||0),p:Math.max(x.p||0,y.p||0),s:[...new Set([...(x.s||[]),...(y.s||[])])]}:y}return o};
 const auf=()=>Object.fromEntries(Object.keys(localStorage).filter(k=>/^st_auf\d+$/.test(k)).map(k=>[k,1]));
-const lokal=()=>({v:1,s:P(G('sd_stadt'),{}),g:P(G('sd_taler'),null),b:P(G('sd_bahn'),{}),a:auf(),r:P(G('sd_stadt_r'),{})});
-const misch=(a,b)=>({v:1,s:mS(a.s,b.s),g:mG(a.g,b.g),b:mB(a.b,b.b),a:{...a.a,...b.a},r:mR(a.r,b.r)});
+const lokal=()=>({v:1,s:P(G('sd_stadt'),{}),g:P(G('sd_taler'),null),b:P(G('sd_bahn'),{}),a:auf(),r:P(G('sd_stadt_r'),{}),h:P(G('sd_stadt_g'),{})});
+const misch=(a,b)=>({v:1,s:mS(a.s,b.s),g:mG(a.g,b.g),b:mB(a.b,b.b),a:{...a.a,...b.a},r:mR(a.r,b.r),h:mH(a.h,b.h)});
+// сюжет: дальше пройденное, выборы и слова складываются
+const mH=(a={},b={})=>{const o={},u=(x,y)=>[...new Set([...(x||[]),...(y||[])])];for(const l of['de','en']){const x=a[l],y=b[l];if(x||y)o[l]={s:Math.max(x?.s||0,y?.s||0),f:u(x?.f,y?.f),g:u(x?.g,y?.g),z:u(x?.z,y?.z),v:u(x?.v,y?.v)}}return o};
 // маршрут дня: сегодняшний важнее, из двух сегодняшних — который дальше; счётчик не теряется
 const mR=(a={},b={})=>{const o={};for(const l of['de','en']){const x=a[l],y=b[l];if(!x||!y){if(x||y)o[l]=x||y;continue}const n=y.t>x.t||y.t===x.t&&y.i>x.i?y:x;o[l]={...n,n:Math.max(x.n||0,y.n||0)}}return o};
-const setz=o=>{S('sd_stadt',JSON.stringify(o.s));if(o.g)S('sd_taler',JSON.stringify(o.g));if(Object.keys(o.b).length)S('sd_bahn',JSON.stringify(o.b));for(const k in o.a)S(k,'1');if(o.r&&Object.keys(o.r).length)S('sd_stadt_r',JSON.stringify(o.r))};
+const setz=o=>{S('sd_stadt',JSON.stringify(o.s));if(o.g)S('sd_taler',JSON.stringify(o.g));if(Object.keys(o.b).length)S('sd_bahn',JSON.stringify(o.b));for(const k in o.a)S(k,'1');if(o.r&&Object.keys(o.r).length)S('sd_stadt_r',JSON.stringify(o.r));if(o.h&&Object.keys(o.h).length)S('sd_stadt_g',JSON.stringify(o.h))};
 // ── чей прогресс лежит в браузере
 export function besitzer(){const a=wer(),n=a?a.nick.toLowerCase():'',o=G('sd_stadt_o')||'';if(o&&o!==n){if(!leer())S('sd_keepst:'+o,JSON.stringify(lokal()));KEYS.forEach(k=>S(k,null));Object.keys(auf()).forEach(k=>S(k,null));S('sd_stadt_o',null)}
   if(n&&o!==n){const k=P(G('sd_keepst:'+n),null);if(k){setz(misch(lokal(),k));S('sd_keepst:'+n,null)}S('sd_stadt_o',n)}return n}
