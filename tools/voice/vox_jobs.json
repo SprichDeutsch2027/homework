@@ -1,62 +1,52 @@
 [
-{
-"name": "r2_v5_prompt_f",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/v5 prompt 2"
-},
-{
-"name": "r2_v5_mood_f",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/v5 mood 2"
-},
-{
-"name": "r2_v5_prompt_m",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/v5 prompt 2"
-},
-{
-"name": "r2_v5_mood_m",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/v5 mood 2"
-},
-{
-"name": "r2_vxa_prompt_f",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxa prompt 2"
-},
-{
-"name": "r2_vxa_mood_f",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxa mood 2"
-},
-{
-"name": "r2_vxa_prompt_m",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxa prompt 2"
-},
-{
-"name": "r2_vxa_mood_m",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxa mood 2"
-},
-{
-"name": "r2_vxb_prompt_f",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxb prompt 2"
-},
-{
-"name": "r2_vxb_mood_f",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxb mood 2"
-},
-{
-"name": "r2_vxb_prompt_m",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxb prompt 2"
-},
-{
-"name": "r2_vxb_mood_m",
-"steps": "25",
-"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxb mood 2"
-}
+ {
+  "name": "r3_v5_pmood_f",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/v5 pmood 2"
+ },
+ {
+  "name": "r3_v5_pmood_m",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/v5 pmood 2"
+ },
+ {
+  "name": "r3_vxa_pmood_f",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxa pmood 2"
+ },
+ {
+  "name": "r3_vxa_pmood_m",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxa pmood 2"
+ },
+ {
+  "name": "r3_vxb_pmood_f",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxb pmood 2"
+ },
+ {
+  "name": "r3_vxb_pmood_m",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxb pmood 2"
+ },
+ {
+  "name": "r3_vxbsym_prompt_f",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_lb_f.json /tmp/out tools/voice/g3_ref/vxbsym prompt 2"
+ },
+ {
+  "name": "r3_vxbs85_prompt_f",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxbs85 prompt 2"
+ },
+ {
+  "name": "r3_vxbsym_prompt_m",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_lb_m.json /tmp/out tools/voice/g3_ref/vxbsym prompt 2"
+ },
+ {
+  "name": "r3_vxbs85_prompt_m",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxbs85 prompt 2"
+ }
 ]

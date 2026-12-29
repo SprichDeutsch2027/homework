@@ -1,5 +1,5 @@
 # Sprich-Stimme (29.12, «мне нужен идеал»): проба другой основы — VoxCPM2 (openbmb/VoxCPM2, 2B, Apache 2.0, карточка сверена 29.12; немецкий есть; 48 кГц; манера речи — указанием в скобках). Actions, процессор.
-#   python3 g3_vox.py say LIST.json OUT REFDIR STYLE TAKES     реплики голосом сайта (образец REFDIR/ref_<язык>_<f|m>.wav, наш голос по описанию, не человек); STYLE: none | mood (la — радость, lb — сочувствие) | prompt (образец + его текст: точнее голос, без указаний)
+#   python3 g3_vox.py say LIST.json OUT REFDIR STYLE TAKES     реплики голосом сайта (образец REFDIR/ref_<язык>_<f|m>.wav, наш голос по описанию, не человек); STYLE: none | mood (la — радость, lb — сочувствие) | prompt (образец + его текст: точнее голос, без указаний) | pmood (образец + текст + указание чувства, круг 3)
 #   python3 g3_vox.py design OUT f|m                          новые голоса по описанию — длинная реплика; лучшие станут образцами
 import json, os, sys, time
 import soundfile as sf, torch
@@ -17,8 +17,8 @@ if sys.argv[1] == "say":
     L, out, refs, style, takes = json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4], sys.argv[5], int(sys.argv[6]); meta = {}
     for n in range(takes):
         for k, text, g, *_ in L:
-            tl = k[:2]; pre = MOOD.get(k[3:5], "") if style == "mood" else ""
-            try: r = f"{refs}/ref_{tl}_{g}.wav"; gen(f"{out}/{k}__{n}.wav", pre + text, reference_wav_path=r, **(dict(prompt_wav_path=r, prompt_text=open(r[:-3] + "txt").read().strip()) if style == "prompt" else {}))
+            tl = k[:2]; pre = MOOD.get(k[3:5], "") if style in ("mood", "pmood") else ""
+            try: r = f"{refs}/ref_{tl}_{g}.wav"; gen(f"{out}/{k}__{n}.wav", pre + text, reference_wav_path=r, **(dict(prompt_wav_path=r, prompt_text=open(r[:-3] + "txt").read().strip()) if style in ("prompt", "pmood") else {}))
             except Exception as e: print("сбой", k, repr(e)[:300], flush=True)
             meta[k] = {"text": text, "voice": g, "style": pre}; json.dump(meta, open(f"{out}/meta_{tl}.json", "w"), ensure_ascii=False, indent=0)
 else:
