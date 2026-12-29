@@ -103,7 +103,7 @@ def build(wd, out):
         if miss: continue
         w = np.concatenate(seg); mp = f"{out}/{H}.new.mp3"
         with tempfile.TemporaryDirectory() as t:
-            sf.write(f"{t}/a.wav", w, sr); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{t}/a.wav", "-af", "adelay=150,loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.3", "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "96k", *text_tag(it, lang, "sdv5"), mp], check=True)
+            sf.write(f"{t}/a.wav", w, sr); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{t}/a.wav", "-af", "adelay=150,loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.3", "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "128k", *text_tag(it, lang, "sdv5"), mp], check=True)
         a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
         wm = wm or WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("THREADS", "4")))
         heard = " ".join(s.text.strip() for s in wm.transcribe(a, language=lang, beam_size=5, condition_on_previous_text=False)[0]); text = " ".join(tts_text(ln["t"], lang) for ln in it["lines"])

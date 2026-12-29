@@ -88,7 +88,7 @@ def main():
         with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
             sf.write(tmp.name, best[1], best[2])
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000",
-                            "-c:a", "libmp3lame", "-b:a", "40k", os.path.join(out, cyrb53(k) + ".mp3")], check=True)
+                            "-c:a", "libmp3lame", "-b:a", "128k", os.path.join(out, cyrb53(k) + ".mp3")], check=True)
         if (i + 1) % 50 == 0: print(tl, shard, i + 1, "/", len(items), round(time.time() - t0), "с", flush=True)
     print(tl, shard, "готово за", round(time.time() - t0), "с; сомнительные (Whisper не узнал):", len(bad), bad[:40], flush=True)
 

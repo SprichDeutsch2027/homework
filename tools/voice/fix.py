@@ -24,7 +24,7 @@ def load(p):
 def encode(a, sr, p):
     with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
         sf.write(tmp.name, a, sr)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", build.FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", p], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", build.FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "128k", p], check=True)
 if __name__ == "__main__":
     fixed = checked = 0; still = []
     for k, text in T.items():

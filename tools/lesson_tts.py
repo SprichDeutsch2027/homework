@@ -35,7 +35,7 @@ import argparse, base64, difflib, hashlib, json, os, re, subprocess, sys, tempfi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERSION = "lesson-tts-2"
-BITRATE = "96k"   # 22.12: было 48k — запас голоса над шумом сжатия на 4–11 кГц ≈7 дБ, при 96k ≈19 дБ
+BITRATE = "128k"   # 29.12: было 96k (решение преподавателя: качество звука не экономить; сходство с исходником PESQ 4,53 → 4,63 из 4,64). 22.12: было 48k — запас голоса над шумом сжатия на 4–11 кГц ≈7 дБ, при 96k ≈19 дБ
 TRIES, GOOD = 4, 0.86
 ABBR = {"de": [(r"\bz\.\s?B\.", "zum Beispiel"), (r"\bca\.", "circa"), (r"\bNr\.", "Nummer"), (r"\bStr\.", "Straße"), (r"\bbzw\.", "beziehungsweise"),
                (r"€", " Euro"), (r"%", " Prozent"), (r"\bTel\.", "Telefon")],

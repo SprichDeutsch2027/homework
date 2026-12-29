@@ -39,7 +39,7 @@ def main():
                         if nz(h) == nz(w): good = a; break
                     if good is None: ok = False; bad.append((pr, w, v, h)); break
                     good = good / max(1e-6, np.abs(good).max()) * .82; t = tempfile.mktemp(".wav"); sf.write(t, good, m.sample_rate)
-                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t, "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "24000", "-ac", "1", "-b:a", "56k", f], check=True); os.remove(t)
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t, "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "24000", "-ac", "1", "-b:a", "128k", f], check=True); os.remove(t)
                 if ok: good_v.append(v)
                 elif len(VS) - VS.index(v) - 1 + len(good_v) < 3: break      # трёх голосов уже не набрать
             if len(good_v) >= 3: D[pr] = n if len(good_v) == 4 else [n, good_v]
