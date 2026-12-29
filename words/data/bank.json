@@ -2152,6 +2152,17 @@
 "s": "gemini"
 }
 ],
+"auslastung": [
+{
+"w": "die Auslastung",
+"t": [
+"заван",
+"загру"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/auslastung.webp",
+"s": "lesson"
+}
+],
 "ausleihen": [
 {
 "w": "ausleihen",
@@ -2816,6 +2827,16 @@
 ],
 "i": "img/bank/de/bedanken.webp",
 "s": "gemini"
+}
+],
+"bedarf": [
+{
+"w": "der Bedarf",
+"t": [
+"потре"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/bedarf.webp",
+"s": "lesson"
 }
 ],
 "begeistert": [
@@ -7994,6 +8015,19 @@
 "фігур"
 ],
 "i": "img/lx/de54_U8_B1_2026-12-16/figur.webp",
+"s": "lesson"
+}
+],
+"filiale": [
+{
+"w": "die Filiale",
+"t": [
+"відді",
+"отдел",
+"филиа",
+"філія"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/filiale.webp",
 "s": "lesson"
 }
 ],
@@ -13912,6 +13946,16 @@
 "s": "lesson"
 }
 ],
+"konkret": [
+{
+"w": "konkret",
+"t": [
+"конкр"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/konkret.webp",
+"s": "lesson"
+}
+],
 "konkurrenz": [
 {
 "w": "die Konkurrenz",
@@ -17449,6 +17493,17 @@
 "s": "chalk"
 }
 ],
+"nutzen": [
+{
+"w": "nutzen",
+"t": [
+"викор",
+"испол"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/nutzen.webp",
+"s": "lesson"
+}
+],
 "näherin": [
 {
 "w": "die Näherin",
@@ -18107,6 +18162,29 @@
 "s": "gemini"
 }
 ],
+"personal": [
+{
+"w": "das Personal",
+"t": [
+"персо"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/personal.webp",
+"s": "lesson"
+}
+],
+"personalbedarfsplanung": [
+{
+"w": "die Personalbedarfsplanung",
+"t": [
+"персо",
+"плани",
+"плану",
+"потре"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/personalbedarfsplanung.webp",
+"s": "lesson"
+}
+],
 "personalleiter": [
 {
 "w": "der Personalleiter",
@@ -18708,6 +18786,17 @@
 "s": "lesson"
 }
 ],
+"produktivität": [
+{
+"w": "die Produktivität",
+"t": [
+"проду",
+"произ"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/produktivitaet.webp",
+"s": "lesson"
+}
+],
 "prokrastination": [
 {
 "w": "die Prokrastination",
@@ -18748,6 +18837,17 @@
 ],
 "i": "img/bank/de/protzen.webp",
 "s": "gemini"
+}
+],
+"prozessoptimierung": [
+{
+"w": "die Prozessoptimierung",
+"t": [
+"оптим",
+"проце"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/prozessoptimierung.webp",
+"s": "lesson"
 }
 ],
 "präsentation": [
@@ -19510,6 +19610,16 @@
 "броню"
 ],
 "i": "img/lx/de46_U6_B1_2026-12-16/reservierung.webp",
+"s": "lesson"
+}
+],
+"ressource": [
+{
+"w": "die Ressource",
+"t": [
+"ресур"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/ressource.webp",
 "s": "lesson"
 }
 ],
@@ -22573,6 +22683,22 @@
 "s": "lesson"
 }
 ],
+"standort": [
+{
+"w": "der Standort",
+"t": [
+"место",
+"місце",
+"розта",
+"филиа",
+"фирмы",
+"філія",
+"фірми"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/standort.webp",
+"s": "lesson"
+}
+],
 "startschuss": [
 {
 "w": "der Startschuss",
@@ -25038,6 +25164,17 @@
 "s": "lesson"
 }
 ],
+"unterschiedlich": [
+{
+"w": "unterschiedlich",
+"t": [
+"разны",
+"різни"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/unterschiedlich.webp",
+"s": "lesson"
+}
+],
 "unterschriften sammeln": [
 {
 "w": "Unterschriften sammeln",
@@ -26354,6 +26491,19 @@
 "радіс"
 ],
 "i": "img/lx/de26_U5_B1_2026-12-03/vorfreude.webp",
+"s": "lesson"
+}
+],
+"vorgehen": [
+{
+"w": "vorgehen",
+"t": [
+"дейст",
+"діяти",
+"плано",
+"плану"
+],
+"i": "img/lx/de904_U4_B1_2026-12-29/vorgehen.webp",
 "s": "lesson"
 }
 ],

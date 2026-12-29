@@ -318,5 +318,16 @@
    "uk": "план",
    "ru": "план"
   }
- ]
+ ],
+ "read": {
+  "t": "Die Schlange um zehn",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Anruf aus der Schlange",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de904_U4_B1_2026-12-29.html"
 }
