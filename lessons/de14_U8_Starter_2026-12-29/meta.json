@@ -204,7 +204,8 @@
  "talk": {
   "t": "Erna geht einkaufen",
   "a": 0,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de14_U8_Starter_2026-12-29.html"
 }
