@@ -1,0 +1,385 @@
+# Поручения и встречи маршрута дня сразу на двух языках. bau.py разворачивает: немецкое N, английское N+100. Номера 51–70 — встречи (одна остановка, в конце подарок).
+# ! N|тема:предмет (значок)|uk|ru|награда   G провожатый-id:имя|EN имя   ? > H + Z P  de|en|uk|ru   - de|почему uk|ru   ~ en|почему uk|ru   S место|id:имя|EN имя
+# B тема:предмет|полуширина — вырезать картинку вещи   F de|en|uk|ru|предмет[|u|v] — найти (место берётся из сцены)   N предмет   W de|en|uk|ru|предмет — отдать   K предмет|цена|de|en|uk|ru — купить   P — подарок
+# V f/m|de|en|uk|ru — приветствие на второй остановке маршрута   M de|en|uk|ru — слова Мии перед остановкой 2 и 3
+V f|Guten Tag! Mir fehlen heute die Wörter!|Hello! I just can't find the words today!|Добрий день! Сьогодні мені бракує слів!|Добрый день! Сегодня мне не хватает слов!
+V f|Hallo! Wie heißt das alles noch mal?|Hi! What are all these things called again?|Привіт! Як же це все називається?|Привет! Как же всё это называется?
+V f|Hallo! Ich suche die richtigen Wörter. Hilfe!|Hi! I'm looking for the right words. Help!|Привіт! Шукаю правильні слова. Рятуйте!|Привет! Ищу правильные слова. Спасайте!
+V m|Oh, hallo! Mein Kopf ist heute ganz leer!|Oh, hi! My head is completely empty today!|О, вітаю! Голова сьогодні зовсім порожня!|О, привет! Голова сегодня совсем пустая!
+V m|Hallo! Heute vergesse ich jedes zweite Wort!|Hello! I keep forgetting every other word today!|Привіт! Сьогодні забуваю кожне друге слово!|Привет! Сегодня забываю каждое второе слово!
+V m|Guten Tag! Wie heißt das doch gleich?|Hello! What's that called again?|Добрий день! Як же воно називається?|Добрый день! Как же это называется?
+M Weiter geht's! Die zweite Station wartet schon.|Let's keep going! The second stop is waiting.|Ходімо далі! Друга зупинка вже чекає.|Идём дальше! Вторая остановка уже ждёт.
+M Und jetzt kommt eine Überraschung!|And now there's a surprise!|А тепер — сюрприз!|А теперь — сюрприз!
+B 13:das Brot|.05
+B 12:der Stuhl|.07
+B 7:der Kuchen|.05
+B 24:die Orange|.026
+B 21:das Medikament|.026
+B 34:das Heft|.03
+! 2|29:die Torte|Гості ввечері|Гости вечером|15
+G female-adult-11:Mia|Mia
+? Hallo! Teresa hat heute Abend Gäste und ist ganz nervös. Helfen wir ihr?|Hi! Teresa is having guests tonight and she's really nervous. Shall we help her?|Привіт! У Терези сьогодні ввечері гості, вона дуже хвилюється. Допоможемо?|Привет! У Терезы сегодня вечером гости, она очень волнуется. Поможем?
+S kueche|female-adult-17:Teresa|Teresa
+> Da seid ihr ja! In drei Stunden kommen acht Leute!|There you are! Eight people are coming in three hours!|Ось і ви! За три години прийде восьмеро людей!|Вот и вы! Через три часа придут восемь человек!
+H Die Suppe kocht schon. Aber ein Brot ist zu wenig!|The soup is already cooking. But one loaf of bread isn't enough!|Суп уже вариться. Але однієї хлібини замало!|Суп уже варится. Но одной буханки мало!
++ Kein Problem, wir gehen einkaufen.|No problem, we'll go shopping.|Не біда, ми сходимо по покупки.|Не беда, мы сходим за покупками.
+- Kein Problem, wir einkaufen gehen.|Дієслово на другому місці: wir gehen|Глагол на втором месте: wir gehen
+- Kein Problem, wir gehen schlafen.|Потрібен хліб → einkaufen|Нужен хлеб → einkaufen
+~ No problem, we'll going shopping.|will + go|will + go
+~ No problem, we'll go to bed.|Потрібен хліб → shopping|Нужен хлеб → shopping
+H Danke! Und schau mal, wie viele Stühle ich habe!|Thank you! And look how many chairs I have!|Дякую! І глянь, скільки в мене стільців!|Спасибо! И глянь, сколько у меня стульев!
++ Nur sieben! Da fehlt noch einer.|Only seven! We need one more.|Лише сім! Бракує ще одного.|Только семь! Не хватает ещё одного.
+- Nur sieben! Da fehlt noch eine.|der Stuhl → einer|der Stuhl → einer
+- Schon neun! Da fehlt noch einer.|Гостей вісім, а стільців сім|Гостей восемь, а стульев семь
+~ Only seven! We need one many.|ще один → one more|ещё один → one more
+~ Already nine! We need one more.|Гостей вісім, а стільців сім|Гостей восемь, а стульев семь
+Z Ihr seid super! Bis gleich!|You're great! See you soon!|Ви чудові! До скорого!|Вы чудесные! До скорого!
+S supermarkt|male-adult-12:Herr Mensah|Mr. Mensah
+> Guten Tag! Wir schließen bald.|Hello! We're closing soon.|Добрий день! Ми скоро зачиняємося.|Добрый день! Мы скоро закрываемся.
+H Was darf es sein?|What can I get you?|Що бажаєте?|Что желаете?
++ Ich brauche ein großes Brot für acht Personen.|I need a big loaf of bread for eight people.|Мені потрібен великий хліб на вісьмох.|Мне нужен большой хлеб на восьмерых.
+- Ich brauche einen großen Brot für acht Personen.|das Brot → ein großes|das Brot → ein großes
+- Ich brauche ein großes Brot für acht Person.|acht → Personen|acht → Personen
+~ I need a big loaf of bread for eight person.|eight → people|eight → people
+~ I need big a loaf of bread for eight people.|a big loaf|a big loaf
+F Es ist ganz frisch! Sehen Sie es?|It's very fresh! Do you see it?|Він зовсім свіжий! Бачите?|Он совсем свежий! Видите?|das Brot
+H Möchten Sie es geschnitten?|Would you like it sliced?|Вам порізати?|Вам нарезать?
++ Ja, bitte, in dünne Scheiben.|Yes, please, in thin slices.|Так, прошу, тонкими скибками.|Да, пожалуйста, тонкими ломтиками.
+- Ja, bitte, in dünne Scheibe.|багато → Scheiben|много → Scheiben
+- Ja, bitte, in dünn Scheiben.|які? → dünne Scheiben|какие? → dünne Scheiben
+~ Yes, please, in thin slice.|багато → slices|много → slices
+~ Yes, please, in thinly slices.|які? → thin slices|какие? → thin slices
+N das Brot
+Z Guten Appetit heute Abend!|Enjoy your dinner tonight!|Смачного ввечері!|Приятного аппетита вечером!
+S moebelhaus|business-male-01:Herr Falk|Mr. Falk
+> Willkommen! Heute ist alles zehn Prozent billiger.|Welcome! Everything is ten percent off today.|Вітаю! Сьогодні все на десять відсотків дешевше.|Добро пожаловать! Сегодня всё на десять процентов дешевле.
+H Suchen Sie ein neues Sofa?|Are you looking for a new sofa?|Шукаєте новий диван?|Ищете новый диван?
++ Nein, wir brauchen nur einen Stuhl.|No, we only need a chair.|Ні, нам потрібен лише стілець.|Нет, нам нужен только стул.
+- Nein, wir brauchen nur ein Stuhl.|brauchen + кого/що: einen Stuhl|brauchen + кого/что: einen Stuhl
+- Ja, wir brauchen nur einen Stuhl.|Не диван, а стілець → Nein|Не диван, а стул → Nein
+~ No, we only needs a chair.|we need|we need
+~ Yes, we only need a chair.|Не диван, а стілець → No|Не диван, а стул → No
+F Dann schauen Sie hier! Der ist leicht und bequem.|Then look here! It's light and comfortable.|Тоді гляньте сюди! Він легкий і зручний.|Тогда взгляните сюда! Он лёгкий и удобный.|der Stuhl
+H Gefällt er Ihnen?|Do you like it?|Подобається?|Нравится?
++ Ja, er passt gut in die Küche.|Yes, it will look good in the kitchen.|Так, він добре пасує до кухні.|Да, он хорошо подходит к кухне.
+- Ja, er passt gut in der Küche.|куди? → in die Küche|куда? → in die Küche
+- Ja, es passt gut in die Küche.|der Stuhl → er|der Stuhl → er
+~ Yes, it will looks good in the kitchen.|will + look|will + look
+~ Yes, he will look good in the kitchen.|a chair → it|a chair → it
+N der Stuhl
+Z Können Sie ihn tragen? Sehr gut! Auf Wiedersehen!|Can you carry it? Very good! Goodbye!|Донесете? Чудово! До побачення!|Донесёте? Отлично! До свидания!
+S esszimmer|female-adult-17:Teresa|Teresa
+> Schnell! Die ersten Gäste sitzen schon!|Quick! The first guests are already sitting down!|Швидше! Перші гості вже сидять!|Скорее! Первые гости уже сидят!
+W Die Suppe ist heiß. Und was essen wir dazu?|The soup is hot. And what do we eat with it?|Суп гарячий. А що до нього?|Суп горячий. А что к нему?|das Brot
+W Oh nein, Karim steht noch!|Oh no, Karim is still standing!|Ой, Карім досі стоїть!|Ой, Карим всё ещё стоит!|der Stuhl
+H Jetzt haben alle einen Platz. Wollt ihr nicht bleiben?|Now everyone has a seat. Won't you stay?|Тепер місце є в усіх. Може, залишитеся?|Теперь место есть у всех. Может, останетесь?
++ Sehr gern! Es riecht so gut hier.|We'd love to! It smells so good in here.|Залюбки! Тут так смачно пахне.|С удовольствием! Здесь так вкусно пахнет.
+- Sehr gern! Es riecht so guter hier.|як? → gut|как? → gut
+- Sehr gern! Es hört so gut hier.|запах → riechen|запах → riechen
+~ We'd love to! It smells so well in here.|smell + good|smell + good
+~ We'd love to! It sounds so good in here.|запах → smell|запах → smell
+Z Auf euch! Ohne euch gibt es kein Fest! Und das ist für die Hilfe.|Here's to you! No party without you! And this is for your help.|За вас! Без вас немає свята! А це — за допомогу.|За вас! Без вас нет праздника! А это — за помощь.
+! 3|4:die Teekanne|Подарунок для Карін|Подарок для Карин|15
+G female-adult-14:Lea|Leah
+? Hi! Tante Karin wird heute siebzig und ich habe noch kein Geschenk! Kommst du mit?|Hi! Aunt Karin is turning seventy today and I don't have a present yet! Will you come with me?|Привіт! Тітоньці Карін сьогодні сімдесят, а в мене ще немає подарунка! Підеш зі мною?|Привет! Тёте Карин сегодня семьдесят, а у меня ещё нет подарка! Пойдёшь со мной?
+S flohmarkt|male-adult-05:Herr Krause|Mr. Krause
+> Alte Sachen, schöne Sachen! Alles muss weg!|Old things, beautiful things! Everything must go!|Старі речі, гарні речі! Усе на розпродаж!|Старые вещи, красивые вещи! Всё на распродажу!
+H Für wen ist das Geschenk?|Who is the present for?|Для кого подарунок?|Для кого подарок?
++ Für meine Tante. Sie trinkt gern Tee.|For my aunt. She likes tea.|Для моєї тітки. Вона любить чай.|Для моей тёти. Она любит чай.
+- Für meiner Tante. Sie trinkt gern Tee.|für + Akkusativ: meine|für + Akkusativ: meine
+- Für meine Tante. Sie trinken gern Tee.|sie (вона) trinkt|sie (она) trinkt
+~ For my aunt. She like tea.|she likes|she likes
+~ For my aunt. He likes tea.|aunt → she|aunt → she
+F Dann habe ich genau das Richtige! Es ist aus England.|Then I have just the thing! It's from England.|Тоді маю саме те, що треба! Це з Англії.|Тогда у меня есть именно то, что нужно! Это из Англии.|die Teekanne
+H Sie kostet nur neun Euro.|It's only nine dollars.|Лише дев’ять.|Всего девять.
++ Geht es auch ein bisschen billiger?|Could you make it a little cheaper?|А трохи дешевше можна?|А чуть дешевле можно?
+- Geht es auch ein bisschen billig?|порівняння → billiger|сравнение → billiger
+- Geht es auch ein bisschen teurer?|торгуються → billiger|торгуются → billiger
+~ Could you make it a little cheap?|порівняння → cheaper|сравнение → cheaper
+~ Could you make it a little more expensive?|торгуються → cheaper|торгуются → cheaper
+N die Teekanne
+Z Na gut, sieben! Alles Gute für die Tante!|All right, seven! All the best to your aunt!|Гаразд, сім! Найкращі побажання тітці!|Ладно, семь! Всего самого лучшего тёте!
+S cafe|business-male-04:Herr Lang|Mr. Lang
+> Guten Tag! Der Kuchen kommt frisch aus dem Ofen.|Hello! The cake is fresh from the oven.|Добрий день! Пиріг щойно з печі.|Добрый день! Пирог только из печи.
+H Möchten Sie hier essen oder mitnehmen?|For here or to go?|Їстимете тут чи з собою?|Здесь или с собой?
++ Zum Mitnehmen, bitte. Es ist für einen Geburtstag.|To go, please. It's for a birthday.|З собою, будь ласка. Це на день народження.|С собой, пожалуйста. Это на день рождения.
+- Zum Mitnehmen, bitte. Es ist für ein Geburtstag.|der Geburtstag → einen|der Geburtstag → einen
+- Hier, bitte. Es ist für einen Geburtstag.|Карін удома → Mitnehmen|Карин дома → Mitnehmen
+~ To going, please. It's for a birthday.|to go|to go
+~ For here, please. It's for a birthday.|Карін удома → to go|Карин дома → to go
+F Schön! Suchen Sie sich einen aus!|How nice! Choose one!|Чудово! Обирайте!|Прекрасно! Выбирайте!|der Kuchen
+H Soll ich siebzig Kerzen daraufstellen?|Should I put seventy candles on it?|Поставити на нього сімдесят свічок?|Поставить на него семьдесят свечей?
++ Lieber nur sieben, sonst brennt es!|Seven are enough, or it will catch fire!|Краще тільки сім, а то загориться!|Лучше только семь, а то загорится!
+- Lieber nur sieben, sonst brennen es!|es brennt|es brennt
+- Lieber siebenhundert, sonst brennt es!|Менше свічок → sieben|Меньше свечей → sieben
+~ Seven are enough, or it will catches fire!|will + catch|will + catch
+~ Seven hundred are enough, or it will catch fire!|Менше свічок → seven|Меньше свечей → seven
+N der Kuchen
+Z Vorsicht, die Schachtel ist noch warm!|Careful, the box is still warm!|Обережно, коробка ще тепла!|Осторожно, коробка ещё тёплая!
+S oma|female-adult-07:Tante Karin|Aunt Karin
+> Lea! Und du hast Besuch mitgebracht! Kommt herein!|Leah! And you brought a friend! Come in!|Леє! І ти з гостем! Заходьте!|Лея! И ты с гостем! Заходите!
+H Wisst ihr, was heute für ein Tag ist?|Do you know what day it is today?|Знаєте, який сьогодні день?|Знаете, какой сегодня день?
++ Natürlich! Alles Gute zum Geburtstag!|Of course! Happy birthday!|Звісно! З днем народження!|Конечно! С днём рождения!
+- Natürlich! Alles Gute am Geburtstag!|вітання → zum Geburtstag|поздравление → zum Geburtstag
+- Natürlich! Heute ist Dienstag, glaube ich.|Її день народження — привітай|Её день рождения — поздравь
+~ Of course! Happy day of birth!|Happy birthday!|Happy birthday!
+~ Of course! I think it's Tuesday.|Її день народження — привітай|Её день рождения — поздравь
+W Setzt euch! Aber meine alte ist kaputt, ich kann keinen Tee machen.|Sit down! But my old one is broken, I can't make tea.|Сідайте! Але моя стара розбилася, чаю не заварити.|Садитесь! Но моя старая разбилась, чай не заварить.|die Teekanne
+W Wie schön! Jetzt fehlt nur noch etwas Süßes.|How beautiful! Now all we need is something sweet.|Яка краса! Тепер бракує тільки чогось солодкого.|Какая красота! Теперь не хватает только чего-то сладкого.|der Kuchen
+H Ihr verwöhnt mich! Wollt ihr meine Fotos sehen?|You're spoiling me! Would you like to see my photos?|Ви мене балуєте! Хочете подивитися мої фото?|Вы меня балуете! Хотите посмотреть мои фото?
++ Ja, zeig uns die alten Bilder!|Yes, show us the old pictures!|Так, покажи нам старі фотографії!|Да, покажи нам старые фотографии!
+- Ja, zeig wir die alten Bilder!|кому? → uns|кому? → uns
+- Ja, zeig uns die alte Bilder!|множина → die alten Bilder|множественное → die alten Bilder
+~ Yes, show we the old pictures!|кому? → us|кому? → us
+~ Yes, show us the olds pictures!|old pictures|old pictures
+Z Das ist mein schönster Geburtstag! Und das ist für euch.|This is my best birthday ever! And this is for you.|Це мій найкращий день народження! А це вам.|Это мой лучший день рождения! А это вам.
+! 4|24:die Orange|Лукас захворів|Лукас заболел|15
+G female-adult-02:Olena|Olena
+? Hallo! Lukas war heute nicht im Kurs. Er ist krank! Besuchen wir ihn?|Hi! Lucas wasn't in class today. He's sick! Shall we visit him?|Привіт! Лукаса сьогодні не було на курсі. Він захворів! Провідаємо?|Привет! Лукаса сегодня не было на курсе. Он заболел! Навестим?
+S schule|business-female-04:Frau Peters|Mrs. Peters
+> Ach, ihr besucht Lukas? Das ist nett!|Oh, you're visiting Lucas? That's nice!|О, ви йдете до Лукаса? Як мило!|О, вы идёте к Лукасу? Как мило!
+H Wie geht es ihm denn?|How is he?|Як він почувається?|Как он себя чувствует?
++ Nicht gut. Er hat Halsschmerzen.|Not well. He has a sore throat.|Не дуже. У нього болить горло.|Не очень. У него болит горло.
+- Nicht gut. Er ist Halsschmerzen.|haben → hat Schmerzen|haben → hat Schmerzen
+- Nicht gut. Ihm hat Halsschmerzen.|хто? → er hat|кто? → er hat
+~ Not well. He is a sore throat.|have → has a sore throat|have → has a sore throat
+~ Not well. Him has a sore throat.|хто? → he|кто? → he
+F Oje! Nehmt ihm das mit. Da stehen die Hausaufgaben drin.|Oh dear! Take this to him. His homework is in there.|Ой! Візьміть йому оце. Там домашнє завдання.|Ой! Возьмите ему это. Там домашнее задание.|das Heft
+H Bis Montag soll er Seite zwölf machen.|He should do page twelve by Monday.|До понеділка нехай зробить сторінку дванадцять.|До понедельника пусть сделает страницу двенадцать.
++ Gut, ich sage es ihm.|OK, I'll tell him.|Добре, я йому передам.|Хорошо, я ему передам.
+- Gut, ich sage es ihn.|кому? → ihm|кому? → ihm
+- Gut, ich sagen es ihm.|ich sage|ich sage
+~ OK, I'll tell he.|кому? → him|кому? → him
+~ OK, I'll told him.|will + tell|will + tell
+N das Heft
+Z Gute Besserung an Lukas!|Tell Lucas to get well soon!|Хай Лукас одужує!|Пусть Лукас выздоравливает!
+S markt|female-adult-01:Frau Keller|Mrs. Keller
+> Frisches Obst! Gut gegen Schnupfen!|Fresh fruit! Good for a cold!|Свіжі фрукти! Помагають від нежитю!|Свежие фрукты! Помогают от насморка!
+H Ihr Freund ist krank? Was isst er gern?|Your friend is sick? What does he like to eat?|Ваш друг хворий? Що він любить їсти?|Ваш друг болеет? Что он любит есть?
++ Er mag Obst mit viel Saft.|He likes juicy fruit.|Він любить соковиті фрукти.|Он любит сочные фрукты.
+- Er mögen Obst mit viel Saft.|er mag|er mag
+- Er magt Obst mit viel Saft.|mögen → er mag (без -t)|mögen → er mag (без -t)
+~ He like juicy fruit.|he likes|he likes
+~ He's likes juicy fruit.|he likes (без is)|he likes (без is)
+F Dann nehmen Sie die hier! Rund, süß und voller Vitamine.|Then take this one! Round, sweet and full of vitamins.|Тоді беріть оце! Кругле, солодке й повне вітамінів.|Тогда берите вот это! Круглое, сладкое и полное витаминов.|die Orange
+H Wie viele möchten Sie?|How many would you like?|Скільки вам?|Сколько вам?
++ Ein Kilo, bitte. Und eine Tüte.|Two pounds, please. And a bag.|Кілограм, будь ласка. І пакет.|Килограмм, пожалуйста. И пакет.
+- Ein Kilo, bitte. Und ein Tüte.|die Tüte → eine|die Tüte → eine
+- Ein Liter, bitte. Und eine Tüte.|фрукти → Kilo|фрукты → Kilo
+~ Two pound, please. And a bag.|two → pounds|two → pounds
+~ Two bottles, please. And a bag.|фрукти → pounds|фрукты → pounds
+N die Orange
+Z Bitte schön! Und viel Tee trinken!|Here you are! And he should drink lots of tea!|Прошу! І хай п’є багато чаю!|Пожалуйста! И пусть пьёт много чая!
+S praxis|medical-male-01:Dr. Weber|Dr. Weber
+> Guten Tag! Sie sehen aber gesund aus!|Hello! You look healthy to me!|Добрий день! А ви на вигляд здорові!|Добрый день! А вы на вид здоровы!
+H Was kann ich für Sie tun?|What can I do for you?|Чим можу допомогти?|Чем могу помочь?
++ Unser Freund ist krank. Er liegt im Bett.|Our friend is sick. He's in bed.|Наш друг захворів. Він лежить у ліжку.|Наш друг заболел. Он лежит в постели.
+- Unser Freund ist krank. Er liegt ins Bett.|де? → im Bett|где? → im Bett
+- Unsere Freund ist krank. Er liegt im Bett.|der Freund → unser|der Freund → unser
+~ Our friend is sick. He's into bed.|де? → in bed|где? → in bed
+~ Our friend is sick. He's at bed.|де? → in bed|где? → in bed
+F Ach, Lukas! Er hat angerufen. Das hier ist für ihn.|Oh, Lucas! He called. This is for him.|А, Лукас! Він телефонував. Ось це для нього.|А, Лукас! Он звонил. Вот это для него.|das Medikament
+H Eine Tablette am Morgen und eine am Abend. Alles klar?|One pill in the morning and one in the evening. OK?|Одна таблетка вранці, одна ввечері. Зрозуміло?|Одна таблетка утром, одна вечером. Понятно?
++ Ja, also zwei am Tag.|Yes, so two a day.|Так, отже дві на день.|Да, значит две в день.
+- Ja, also zwei im Tag.|на день → am Tag|в день → am Tag
+- Ja, also drei am Tag.|1 + 1 = 2|1 + 1 = 2
+~ Yes, so two in day.|на день → a day|в день → a day
+~ Yes, so three a day.|1 + 1 = 2|1 + 1 = 2
+N das Medikament
+Z Genau. Und er soll viel schlafen!|Exactly. And he should sleep a lot!|Саме так. І хай багато спить!|Именно. И пусть много спит!
+S abendsofa|male-adult-07:Lukas|Lucas
+> Hatschi! Oh, Besuch! Kommt nicht zu nah!|Achoo! Oh, visitors! Don't come too close!|Апчхи! О, гості! Не підходьте близько!|Апчхи! О, гости! Не подходите близко!
+W Mein Hals tut so weh! Was sagt der Arzt?|My throat hurts so much! What does the doctor say?|Горло так болить! Що каже лікар?|Горло так болит! Что говорит врач?|das Medikament
+W Danke! Habt ihr auch etwas Süßes für mich?|Thanks! Do you have something sweet for me, too?|Дякую! А щось солодке теж є?|Спасибо! А что-то сладкое тоже есть?|die Orange
+W Mmh, lecker! Und was habt ihr heute im Kurs gemacht?|Mmm, yummy! And what did you do in class today?|Ммм, смачно! А що сьогодні було на курсі?|Ммм, вкусно! А что сегодня было на курсе?|das Heft
+H Oh nein, Hausaufgaben! Muss ich die wirklich machen?|Oh no, homework! Do I really have to do it?|О ні, домашнє! Це справді треба робити?|О нет, домашка! Это правда нужно делать?
++ Erst schlafen, dann lernen!|Sleep first, then study!|Спершу спати, потім учитися!|Сначала спать, потом учиться!
+- Erst schläfst, dann lernen!|Порада → Infinitiv: schlafen|Совет → Infinitiv: schlafen
+- Erst tanzen, dann lernen!|Він хворий → schlafen|Он болен → schlafen
+~ Sleeping first, then study!|Порада: sleep … study|Совет: sleep … study
+~ Dance first, then study!|Він хворий → sleep|Он болен → sleep
+Z Ihr seid echte Freunde! Mir geht es schon besser.|You're real friends! I feel better already.|Ви справжні друзі! Мені вже краще.|Вы настоящие друзья! Мне уже лучше.
+! 51||Зустріч|Встреча|0
+S bruecke|male-adult-03:Viktor|Victor
+> Entschuldigung! Hast du kurz Zeit?|Excuse me! Do you have a minute?|Перепрошую! Маєш хвилинку?|Извини! Есть минутка?
+H Kannst du ein Foto von uns machen? Meine Frau kommt gleich!|Can you take a picture of us? My wife will be here in a minute!|Можеш нас сфотографувати? Дружина зараз прийде!|Можешь нас сфотографировать? Жена сейчас придёт!
++ Klar! Wo ist deine Kamera?|Sure! Where's your camera?|Звісно! Де твій фотоапарат?|Конечно! Где твой фотоаппарат?
+- Klar! Wo ist dein Kamera?|die Kamera → deine|die Kamera → deine
+- Klar! Wer ist deine Kamera?|де? → wo|где? → wo
+~ Sure! Where's you camera?|твій → your|твой → your
+~ Sure! Who's your camera?|де? → where|где? → where
+H Oh nein, sie schreibt: Sie kommt eine Stunde später!|Oh no, she says she'll be an hour late!|О ні, вона пише, що буде на годину пізніше!|О нет, она пишет, что будет на час позже!
++ Dann trinken wir zusammen einen Tee!|Then let's have some tea together!|Тоді випиймо разом чаю!|Тогда выпьем вместе чаю!
+- Dann trinken wir zusammen ein Tee!|der Tee → einen|der Tee → einen
+- Dann wir trinken zusammen einen Tee!|Дієслово на другому місці|Глагол на втором месте
+~ Then let's to have some tea together!|let's + have|let's + have
+~ Then let us having some tea together!|let's + have|let's + have
+H Gute Idee! Ist dir auch so kalt?|Good idea! Are you cold, too?|Гарна думка! Тобі теж холодно?|Хорошая мысль! Тебе тоже холодно?
++ Ja, mir ist sehr kalt!|Yes, I'm very cold!|Так, мені дуже холодно!|Да, мне очень холодно!
+- Ja, ich habe sehr kalt!|мені холодно → mir ist kalt|мне холодно → mir ist kalt
+- Ja, mich ist sehr kalt!|кому? → mir|кому? → mir
+~ Yes, I have very cold!|be: I'm cold|be: I'm cold
+~ Yes, me is very cold!|be: I'm cold|be: I'm cold
+P Du bist nett! Das hier ist für dich.|You're so nice! This is for you.|З тобою так приємно! Це тобі.|С тобой так приятно! Это тебе.
+Z Bis bald auf der Brücke!|See you soon on the bridge!|До зустрічі на мосту!|До встречи на мосту!
+! 52||Зустріч|Встреча|0
+S park|female-adult-05:Vera|Vera
+> Bello! Bello, wo bist du?|Buddy! Buddy, where are you?|Белло! Белло, де ти?|Белло! Белло, ты где?
+H Hallo! Hast du einen kleinen Hund gesehen?|Hi! Did you see a small dog?|Привіт! Тут не пробігав маленький пес?|Привет! Здесь не пробегала маленькая собака?
++ Nein. Wie sieht er aus?|No. What does he look like?|Ні. Який він на вигляд?|Нет. Как он выглядит?
+- Nein. Wie aussieht er?|aussehen → sieht … aus|aussehen → sieht … aus
+- Nein. Wie sieht es aus?|der Hund → er|der Hund → er
+~ No. What does he looks like?|does + look|does + look
+~ No. What does he like?|like — любити, look like — мати вигляд|like — любить, look like — выглядеть
+H Er ist braun und hat ganz kurze Beine.|He's brown and has very short legs.|Він коричневий, з дуже короткими лапами.|Он коричневый, с очень короткими лапами.
++ Schau mal, da hinten sitzt er!|Look, he's sitting over there!|Глянь, он він сидить!|Смотри, вон он сидит!
+- Schau mal, da hinten sitzen er!|er sitzt|er sitzt
+- Schau mal, da hinten er sitzt!|Дієслово раніше: sitzt er|Глагол раньше: sitzt er
+~ Look, he sitting over there!|he's sitting|he's sitting
+~ Look, his sitting over there!|he's = he is|he's = he is
+H Bello! Da bist du ja! Magst du auch Tiere?|Buddy! There you are! Do you like animals, too?|Белло! Ось ти де! Ти теж любиш тварин?|Белло! Вот ты где! Ты тоже любишь животных?
++ Ja, ich habe eine Katze.|Yes, I have a cat.|Так, у мене є кішка.|Да, у меня есть кошка.
+- Ja, ich habe einen Katze.|die Katze → eine|die Katze → eine
+- Ja, ich bin eine Katze.|мати → haben|иметь → haben
+~ Yes, I has a cat.|I have|I have
+~ Yes, I'm a cat.|мати → have|иметь → have
+P Vielen Dank! Ich habe eine kleine Überraschung für dich.|Thank you so much! I have a little surprise for you.|Щиро дякую! У мене для тебе маленький сюрприз.|Большое спасибо! У меня для тебя маленький сюрприз.
+Z Komm, Bello, wir gehen nach Hause!|Come on, Buddy, let's go home!|Ходімо, Белло, додому!|Пошли, Белло, домой!
+! 53||Зустріч|Встреча|0
+S platz|business-male-03:Herr Fuchs|Mr. Fuchs
+> Entschuldigung! Ich bin nicht von hier.|Excuse me! I'm not from here.|Перепрошую! Я не місцевий.|Извините! Я не местный.
+H Wie komme ich zum Bahnhof?|How do I get to the train station?|Як дійти до вокзалу?|Как дойти до вокзала?
++ Geradeaus und dann links.|Go straight and then turn left.|Прямо, а потім ліворуч.|Прямо, а потом налево.
+- Geradeaus und dann linke.|куди? → links|куда? → links
+- Gerade jetzt und dann links.|прямо → geradeaus|прямо → geradeaus
+~ Go straight and then turn leave.|left — ліворуч, leave — іти|left — налево, leave — уходить
+~ Go street and then turn left.|прямо → straight|прямо → straight
+H Ist es weit? Mein Zug fährt in zwanzig Minuten!|Is it far? My train leaves in twenty minutes!|Це далеко? Мій поїзд за двадцять хвилин!|Это далеко? Мой поезд через двадцать минут!
++ Nein, nur zehn Minuten zu Fuß.|No, only ten minutes on foot.|Ні, лише десять хвилин пішки.|Нет, всего десять минут пешком.
+- Nein, nur zehn Minuten mit Fuß.|пішки → zu Fuß|пешком → zu Fuß
+- Nein, nur zwei Stunden zu Fuß.|Тоді він не встигне|Тогда он не успеет
+~ No, only ten minutes with foot.|пішки → on foot|пешком → on foot
+~ No, only two hours on foot.|Тоді він не встигне|Тогда он не успеет
+H Sehr gut! Gibt es dort auch einen Kiosk?|Very good! Is there a newsstand there, too?|Чудово! А кіоск там є?|Отлично! А киоск там есть?
++ Ja, direkt neben dem Eingang.|Yes, right next to the entrance.|Так, просто біля входу.|Да, прямо у входа.
+- Ja, direkt neben der Eingang.|neben + Dativ: dem|neben + Dativ: dem
+- Ja, direkt neben den Eingang.|де? → neben dem|где? → neben dem
+~ Yes, right next the entrance.|next to|next to
+~ Yes, right next of the entrance.|next to|next to
+P Danke! Mein Koffer ist zu voll. Nehmen Sie das, bitte!|Thank you! My suitcase is too full. Please take this!|Дякую! Валіза вже повна. Візьміть, будь ласка, оце!|Спасибо! Чемодан уже полный. Возьмите, пожалуйста, это!
+Z Auf Wiedersehen! Ihre Stadt ist wunderschön!|Goodbye! Your city is beautiful!|До побачення! Ваше місто чудове!|До свидания! Ваш город прекрасен!
+! 54||Зустріч|Встреча|0
+S eisbahn|female-party-02:Lilli|Lilly
+> Hilfe! Ich stehe zum ersten Mal auf dem Eis!|Help! This is my first time on the ice!|Рятуйте! Я вперше на льоду!|Спасите! Я впервые на льду!
+H Kannst du gut Schlittschuh laufen?|Are you good at ice skating?|Ти добре катаєшся на ковзанах?|Ты хорошо катаешься на коньках?
++ Ein bisschen. Gib mir deine Hand!|A little. Give me your hand!|Трохи. Дай руку!|Немного. Дай руку!
+- Ein bisschen. Gib mich deine Hand!|кому? → mir|кому? → mir
+- Ein bisschen. Gib mir dein Hand!|die Hand → deine|die Hand → deine
+~ A little. Give I your hand!|кому? → me|кому? → me
+~ A little. Give me you hand!|твоя → your|твоя → your
+H Nicht so schnell! Ich habe Angst!|Not so fast! I'm scared!|Не так швидко! Мені страшно!|Не так быстро! Мне страшно!
++ Keine Angst, wir fahren ganz langsam.|Don't worry, we'll go very slowly.|Не бійся, поїдемо зовсім повільно.|Не бойся, поедем совсем медленно.
+- Kein Angst, wir fahren ganz langsam.|die Angst → keine|die Angst → keine
+- Keine Angst, wir fahren noch schneller.|Їй страшно → langsam|Ей страшно → langsam
+~ Don't to worry, we'll go very slowly.|don't + worry|don't + worry
+~ Don't worry, we'll go even faster.|Їй страшно → slowly|Ей страшно → slowly
+H Es klappt! Wollen wir danach etwas trinken?|It's working! Shall we get a drink afterwards?|Виходить! Вип’ємо потім чогось?|Получается! Выпьем потом чего-нибудь?
++ Gern! Ich nehme einen heißen Kakao.|I'd love to! I'll have a hot chocolate.|Залюбки! Мені гаряче какао.|С удовольствием! Мне горячее какао.
+- Gern! Ich nehme ein heißen Kakao.|der Kakao → einen|der Kakao → einen
+- Gern! Ich nehme einen heiße Kakao.|einen heißen Kakao|einen heißen Kakao
+~ I'd love to! I'll has a hot chocolate.|will + have|will + have
+~ I'd love to! I'll have a chocolate hot.|a hot chocolate|a hot chocolate
+P Das hat Spaß gemacht! Schau mal, was ich für dich habe!|That was fun! Look what I have for you!|Було весело! Глянь, що в мене для тебе!|Было весело! Смотри, что у меня для тебя!
+Z Nächste Woche fahre ich allein!|Next week I'll skate on my own!|Наступного тижня поїду сама!|На следующей неделе поеду сама!
+! 55||Зустріч|Встреча|0
+S markt|male-adult-14:Herr Demir|Mr. Demir
+> Hallo! Probieren Sie mal! Das kostet nichts!|Hello! Try some! It's free!|Вітаю! Скуштуйте! Це безкоштовно!|Здравствуйте! Попробуйте! Это бесплатно!
+H Süß oder sauer? Was mögen Sie lieber?|Sweet or sour? Which do you like better?|Солодке чи кисле? Що вам більше до смаку?|Сладкое или кислое? Что вам больше по вкусу?
++ Ich mag lieber süßes Obst.|I like sweet fruit better.|Мені більше подобаються солодкі фрукти.|Мне больше нравятся сладкие фрукты.
+- Ich mag gern als süßes Obst.|порівняння → lieber|сравнение → lieber
+- Ich mag lieber süßen Obst.|das Obst → süßes|das Obst → süßes
+~ I like sweet fruit gooder.|good → better|good → better
+~ I like more better sweet fruit.|лише better|только better
+H Dann nehmen Sie eine Birne! Schmeckt sie?|Then have a pear! Do you like it?|Тоді візьміть грушу! Смачна?|Тогда возьмите грушу! Вкусная?
++ Sehr lecker! Was kostet ein Kilo?|Delicious! How much is a pound?|Дуже смачно! Скільки коштує кілограм?|Очень вкусно! Сколько стоит килограмм?
+- Sehr lecker! Was kosten ein Kilo?|ein Kilo → kostet|ein Kilo → kostet
+- Sehr lecker! Wie viel ist ein Kilo schwer?|Ціна → was kostet|Цена → was kostet
+~ Delicious! How much are a pound?|a pound → is|a pound → is
+~ Delicious! How many is a pound?|Ціна → how much|Цена → how much
+H Drei Euro. Möchten Sie noch etwas?|Three dollars. Anything else?|Три. Ще щось?|Три. Что-нибудь ещё?
++ Nein danke, das ist alles.|No thanks, that's all.|Ні, дякую, це все.|Нет, спасибо, это всё.
+- Nein danke, das ist alle.|усе → alles|всё → alles
+- Ja danke, das ist alles.|більше нічого → Nein|больше ничего → Nein
+~ No thanks, that's every.|усе → all|всё → all
+~ Yes please, that's all.|більше нічого → No|больше ничего → No
+P Für nette Kunden habe ich heute ein Geschenk!|I have a present for nice customers today!|Для приємних покупців сьогодні є подарунок!|Для приятных покупателей сегодня есть подарок!
+Z Kommen Sie bald wieder!|Come back soon!|Приходьте ще!|Приходите ещё!
+! 56||Зустріч|Встреча|0
+S hafen|pilot-female-01:Frau Wolf|Ms. Wolf
+> Ahoi! Heute ist viel Wind auf dem Wasser.|Ahoy! It's very windy on the water today.|Агой! Сьогодні на воді сильний вітер.|Эй! Сегодня на воде сильный ветер.
+H Möchten Sie morgen mitfahren?|Would you like to come along tomorrow?|Хочете завтра поплисти з нами?|Хотите завтра поплыть с нами?
++ Ja, gern! Wann fährt das Schiff ab?|Yes, I'd love to! What time does the ship leave?|Так, залюбки! О котрій відходить корабель?|Да, с удовольствием! Во сколько отходит корабль?
+- Ja, gern! Wann abfährt das Schiff?|abfahren → fährt … ab|abfahren → fährt … ab
+- Ja, gern! Wann fährt der Schiff ab?|das Schiff|das Schiff
+~ Yes, I'd love to! What time does the ship leaves?|does + leave|does + leave
+~ Yes, I'd love to! What time the ship leaves?|Питання: does the ship leave|Вопрос: does the ship leave
+H Um neun Uhr. Aber es wird sehr kalt!|At nine. But it's going to be very cold!|О дев’ятій. Але буде дуже холодно!|В девять. Но будет очень холодно!
++ Kein Problem, ich ziehe eine warme Jacke an.|No problem, I'll wear a warm jacket.|Не біда, вдягну теплу куртку.|Не беда, надену тёплую куртку.
+- Kein Problem, ich anziehe eine warme Jacke.|anziehen → ziehe … an|anziehen → ziehe … an
+- Kein Problem, ich ziehe eine warme Jacke aus.|anziehen — вдягнути, ausziehen — зняти|anziehen — надеть, ausziehen — снять
+~ No problem, I'll to wear a warm jacket.|will + wear|will + wear
+~ No problem, I'll take off my warm jacket.|wear — носити, take off — зняти|wear — носить, take off — снять
+H Sehr gut! Kommen Sie allein?|Very good! Are you coming alone?|Чудово! Прийдете самі?|Отлично! Придёте одни?
++ Nein, mit meinem Bruder.|No, with my brother.|Ні, з братом.|Нет, с братом.
+- Nein, mit meinen Bruder.|mit + Dativ: meinem|mit + Dativ: meinem
+- Ja, mit meinem Bruder.|удвох → nein|вдвоём → nein
+~ No, with mine brother.|мій + іменник → my|мой + существительное → my
+~ Yes, with my brother.|удвох → no|вдвоём → no
+P Das habe ich im Hafen gefunden. Es gehört jetzt Ihnen!|I found this in the harbor. It's yours now!|Ось що знайшлося в порту. Тепер це ваше!|Вот что нашлось в порту. Теперь это ваше!
+Z Bis morgen! Und schlafen Sie gut!|See you tomorrow! Sleep well!|До завтра! Добраніч!|До завтра! Спокойной ночи!
+! 57||Зустріч|Встреча|0
+S treppenhaus|business-female-02:Frau Schulz|Mrs. Schulz
+> Puh! Der Aufzug ist schon wieder kaputt!|Phew! The elevator is broken again!|Ху! Ліфт знову зламаний!|Уф! Лифт опять сломан!
+H Ich muss in den vierten Stock. Können Sie mir helfen?|I have to go up to the fourth floor. Can you help me?|Мені на п’ятий поверх. Допоможете?|Мне на пятый этаж. Поможете?
++ Natürlich! Ich nehme die schwere Tasche.|Of course! I'll take the heavy bag.|Звісно! Візьму важку сумку.|Конечно! Возьму тяжёлую сумку.
+- Natürlich! Ich nehme der schweren Tasche.|nehmen + кого/що: die schwere|nehmen + кого/что: die schwere
+- Natürlich! Ich nehme den Aufzug.|Ліфт зламаний|Лифт сломан
+~ Of course! I'll taking the heavy bag.|will + take|will + take
+~ Of course! I'll take the elevator.|Ліфт зламаний|Лифт сломан
+H Danke! Wohnen Sie auch hier im Haus?|Thank you! Do you live in this building, too?|Дякую! Ви теж тут мешкаєте?|Спасибо! Вы тоже здесь живёте?
++ Ja, seit drei Monaten.|Yes, I've lived here for three months.|Так, уже три місяці.|Да, уже три месяца.
+- Ja, seit drei Monate.|seit + Dativ: Monaten|seit + Dativ: Monaten
+- Ja, vor drei Monaten.|досі → seit|до сих пор → seit
+~ Yes, I've lived here since three months.|як довго → for|как долго → for
+~ Yes, I've live here for three months.|have + lived|have + lived
+H Dann sind wir Nachbarn! Trinken Sie lieber Kaffee oder Tee?|Then we're neighbors! Do you prefer coffee or tea?|Тоді ми сусіди! Ви більше любите каву чи чай?|Тогда мы соседи! Вы больше любите кофе или чай?
++ Am liebsten Kaffee mit Milch.|Coffee with milk is my favorite.|Найбільше — каву з молоком.|Больше всего — кофе с молоком.
+- Am lieber Kaffee mit Milch.|найбільше → am liebsten|больше всего → am liebsten
+- Am liebsten Kaffee mit die Milch.|mit + Dativ (або без артикля)|mit + Dativ (или без артикля)
+~ Coffee with milk is mine favorite.|мій + іменник → my|мой + существительное → my
+~ Coffee with milk is me favorite.|мій → my|мой → my
+P Warten Sie kurz, ich hole etwas für Sie!|Wait a second, I'll get something for you!|Зачекайте хвилинку, я вам дещо принесу!|Подождите минутку, я вам кое-что принесу!
+Z Kommen Sie doch am Sonntag zum Kaffee!|Why don't you come over for coffee on Sunday?|Приходьте в неділю на каву!|Приходите в воскресенье на кофе!
+! 58||Зустріч|Встреча|0
+S haltestelle|male-adult-13:Paul|Paul
+> Mist! Da fährt sie weg!|Darn! There it goes!|От халепа! Поїхав!|Вот досада! Уехал!
+H War das die letzte Bahn?|Was that the last tram?|Це був останній трамвай?|Это был последний трамвай?
++ Nein, die nächste kommt in zehn Minuten.|No, the next one comes in ten minutes.|Ні, наступний за десять хвилин.|Нет, следующий через десять минут.
+- Nein, die nächste kommt vor zehn Minuten.|за (майбутнє) → in|через (будущее) → in
+- Nein, der nächste kommt in zehn Minuten.|die Bahn → die nächste|die Bahn → die nächste
+~ No, the next one came in ten minutes.|майбутнє → comes|будущее → comes
+~ No, the next one comes ten minutes ago.|майбутнє → in|будущее → in
+H Puh! Trotzdem komme ich zu spät zur Arbeit.|Phew! But I'm still going to be late for work.|Ху! Та однаково запізнюся на роботу.|Уф! Но всё равно опоздаю на работу.
++ Ruf doch deinen Chef an!|Why don't you call your boss?|То подзвони шефу!|Так позвони шефу!
+- Ruf doch dein Chef an!|anrufen + кого: deinen|anrufen + кого: deinen
+- Anruf doch deinen Chef!|anrufen → ruf … an|anrufen → ruf … an
+~ Why don't you calling your boss?|don't + call|don't + call
+~ Why don't you call you boss?|твій → your|твой → your
+H Das mache ich. Und wohin fährst du?|I will. And where are you going?|Так і зроблю. А ти куди їдеш?|Так и сделаю. А ты куда едешь?
++ In die Stadt, zum Einkaufen.|Downtown, to go shopping.|У центр, по покупки.|В центр, за покупками.
+- In der Stadt, zum Einkaufen.|куди? → in die Stadt|куда? → in die Stadt
+- In die Stadt, zum Einkauft.|zum + Einkaufen|zum + Einkaufen
+~ Downtown, for go shopping.|мета → to go|цель → to go
+~ Downtown, to went shopping.|to + go|to + go
+P Danke für den Tipp! Hier, das schenke ich dir.|Thanks for the tip! Here, this is for you.|Дякую за пораду! Ось, дарую тобі.|Спасибо за совет! Вот, дарю тебе.
+Z Da kommt die nächste! Tschüss!|Here comes the next one! Bye!|А ось і наступний! Бувай!|А вот и следующий! Пока!

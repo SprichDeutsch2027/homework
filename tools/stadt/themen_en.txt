@@ -184,7 +184,7 @@ D the radio|Grandpa listens to the radio every morning.
 D the piano|My cousin plays the piano very well.
 D the vase|The vase is a present from the grandchildren.
 D the dresser|There are old letters in the dresser.
-D the sofa|My uncle always falls asleep on the sofa.
+D the sofa|My uncle always falls asleep on the sofa.|На дивані завжди засинає дядько.|На диване всегда засыпает дядя.
 D the pillow|My aunt made this pillow.
 D the cake|Grandma always bakes the cake.
 D the armchair|Grandpa usually sits in the armchair.
