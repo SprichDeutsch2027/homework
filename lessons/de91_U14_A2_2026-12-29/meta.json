@@ -316,8 +316,9 @@
  ],
  "read": {
   "t": "Der Geist in der Küche",
-  "a": 0,
-  "v": 1
+  "a": 2,
+  "v": 2,
+  "n": 0
  },
  "talk": {
   "t": "Das WG-Casting",

@@ -321,14 +321,15 @@
  ],
  "read": {
   "t": "Die Schlange um zehn",
-  "a": 2,
-  "v": 2,
-  "n": 0
+  "a": 6,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Anruf aus der Schlange",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de904_U4_B1_2026-12-29.html"
 }
