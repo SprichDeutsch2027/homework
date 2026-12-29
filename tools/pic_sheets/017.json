@@ -1,0 +1,172 @@
+{
+ "n": 17,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "en",
+   "key": "guest°",
+   "w": "a guest°",
+   "tr": {
+    "uk": "гість",
+    "ru": "гость"
+   },
+   "ex": "We have a guest today.",
+   "scene": "eine Familie öffnet die Haustür und begrüßt einen Mann mit Blumen und Kuchen"
+  },
+  {
+   "tl": "de",
+   "key": "briefkasten",
+   "w": "der Briefkasten",
+   "tr": {
+    "uk": "поштова скринька",
+    "ru": "почтовый ящик"
+   },
+   "ex": "Im Briefkasten liegt eine Karte.",
+   "scene": "ein gelber Briefkasten am Gartenzaun, die Klappe ist offen, eine bunte Postkarte liegt darin"
+  },
+  {
+   "tl": "de",
+   "key": "verboten",
+   "w": "verboten",
+   "tr": {
+    "uk": "заборонено",
+    "ru": "запрещено"
+   },
+   "ex": "Rauchen ist hier verboten.",
+   "scene": "ein runder roter Schildkreis mit durchgestrichener Zigarette, ein Mann steckt seine Zigarette wieder ein"
+  },
+  {
+   "tl": "en",
+   "key": "skip breakfast°",
+   "w": "skip breakfast° /skɪp/ (skipped)",
+   "tr": {
+    "ru": "пропускать завтрак",
+    "uk": "пропускати сніданок"
+   },
+   "ex": "Don't skip breakfast!",
+   "scene": "ein Junge rennt mit Schulranzen am gedeckten Frühstückstisch vorbei, Müsli und Toast bleiben unberührt"
+  },
+  {
+   "tl": "en",
+   "key": "leave the house°",
+   "w": "leave the house° /liːv/ (leave – left – left; без from)",
+   "tr": {
+    "ru": "выходить из дома",
+    "uk": "виходити з будинку"
+   },
+   "ex": "We leave the house at nine.",
+   "scene": "eine Frau mit Tasche tritt morgens aus ihrer Haustür und schließt sie hinter sich ab"
+  },
+  {
+   "tl": "en",
+   "key": "everyday°",
+   "w": "everyday° /ˈevrideɪ/ (одно слово — прилагательное; every day — каждый день)",
+   "tr": {
+    "ru": "повседневный",
+    "uk": "повсякденний"
+   },
+   "ex": "These are my everyday jeans.",
+   "scene": "eine Frau in einfacher bequemer Jeans und T-Shirt im Alltag, das festliche Kleid hängt im Schrank"
+  },
+  {
+   "tl": "en",
+   "key": "catch the bus°",
+   "w": "catch the bus° /kætʃ/ (catch – caught – caught)",
+   "tr": {
+    "ru": "успеть на автобус, сесть на автобус",
+    "uk": "встигнути на автобус, сісти на автобус"
+   },
+   "ex": "I catch the bus here.",
+   "scene": "ein Mann läuft mit wehender Krawatte und springt gerade noch in den offenen Bus"
+  },
+  {
+   "tl": "en",
+   "key": "routine°",
+   "w": "a routine° /ruːˈtiːn/",
+   "tr": {
+    "ru": "распорядок, привычный порядок дел",
+    "uk": "розпорядок, звичний порядок справ"
+   },
+   "ex": "I like my routine.",
+   "scene": "ein Kreis aus vier kleinen Tagesszenen: Zähneputzen, Kaffee, Arbeit, Schlafen, mit Pfeilen verbunden"
+  },
+  {
+   "tl": "en",
+   "key": "regularly°",
+   "w": "regularly° /ˈreɡjələrli/ (regular → regularly)",
+   "tr": {
+    "ru": "регулярно",
+    "uk": "регулярно"
+   },
+   "ex": "She calls me regularly.",
+   "scene": "eine Großmutter telefoniert lächelnd, hinter ihr ein leerer Wandkalender mit Telefonsymbolen in gleichen Abständen"
+  },
+  {
+   "tl": "de",
+   "key": "daten aufbereiten",
+   "w": "Daten aufbereiten",
+   "tr": {
+    "uk": "готувати, опрацьовувати дані",
+    "ru": "подготавливать, обрабатывать данные"
+   },
+   "ex": "Wer bereitet die Daten für die Sitzung auf?",
+   "scene": "eine Analystin sortiert am Computer ein Durcheinander bunter Würfel zu ordentlichen Reihen"
+  },
+  {
+   "tl": "de",
+   "key": "konsolidieren",
+   "w": "konsolidieren",
+   "tr": {
+    "uk": "зводити, об’єднувати (дані)",
+    "ru": "сводить, объединять (данные)"
+   },
+   "ex": "Wir konsolidieren alles in einer Datei.",
+   "scene": "mehrere Aktenordner und Tabellenblätter fließen durch einen Trichter in einen einzigen Ordner"
+  },
+  {
+   "tl": "de",
+   "key": "vorstandsvorsitzende",
+   "w": "der Vorstandsvorsitzende",
+   "tr": {
+    "uk": "голова правління",
+    "ru": "председатель правления"
+   },
+   "ex": "Der Vorstandsvorsitzende hat wenig Zeit.",
+   "scene": "ein Mann im Anzug sitzt am Kopfende eines langen Konferenztisches, alle Vorstandsmitglieder schauen zu ihm"
+  },
+  {
+   "tl": "de",
+   "key": "visualisierungsform",
+   "w": "die Visualisierungsform",
+   "tr": {
+    "uk": "форма візуалізації",
+    "ru": "форма визуализации"
+   },
+   "ex": "Eine Karte ist auch eine Visualisierungsform.",
+   "scene": "auf einer Tafel nebeneinander Kreisdiagramm, Balkendiagramm, Liniendiagramm und farbige Landkarte, alles ohne Beschriftung"
+  },
+  {
+   "tl": "de",
+   "key": "top-management",
+   "w": "das Top-Management (nur Singular)",
+   "tr": {
+    "uk": "вище керівництво",
+    "ru": "высшее руководство"
+   },
+   "ex": "Das Top-Management will kurze Antworten.",
+   "scene": "vier Führungskräfte in der obersten Etage eines Hochhauses schauen durch die Glaswand auf die Stadt"
+  },
+  {
+   "tl": "de",
+   "key": "unternehmensstrategie",
+   "w": "die Unternehmensstrategie",
+   "tr": {
+    "uk": "стратегія підприємства",
+    "ru": "стратегия предприятия"
+   },
+   "ex": "Die Unternehmensstrategie steht auf einer Seite.",
+   "scene": "ein Team beugt sich über ein großes Schachbrett mit kleinem Firmengebäude, Pfeilen und einer Zielfahne"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "n": 15,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "treu",
+   "w": "treu",
+   "tr": {
+    "uk": "вірний",
+    "ru": "верный"
+   },
+   "ex": "Mein Hund ist sehr treu.",
+   "scene": "ein Hund wartet geduldig im Regen vor der Tür auf seinen Besitzer"
+  },
+  {
+   "tl": "de",
+   "key": "fernbeziehung",
+   "w": "die Fernbeziehung",
+   "tr": {
+    "uk": "стосунки на відстані",
+    "ru": "отношения на расстоянии"
+   },
+   "ex": "Sie haben eine Fernbeziehung.",
+   "scene": "zwei Verliebte sprechen per Videoanruf, zwischen ihnen eine Weltkugel mit gestrichelter Linie von Land zu Land"
+  },
+  {
+   "tl": "de",
+   "key": "beziehung",
+   "w": "die Beziehung",
+   "tr": {
+    "uk": "стосунки",
+    "ru": "отношения"
+   },
+   "ex": "Er ist in einer Beziehung.",
+   "scene": "ein Paar sitzt Hand in Hand auf einer Parkbank, über ihnen ein gemeinsames Herz"
+  },
+  {
+   "tl": "de",
+   "key": "vertrauen",
+   "w": "das Vertrauen",
+   "tr": {
+    "uk": "довіра",
+    "ru": "доверять"
+   },
+   "ex": "Vertrauen ist sehr wichtig.",
+   "scene": "ein Mädchen lässt sich mit geschlossenen Augen rückwärts fallen, Freunde halten schon die Arme bereit"
+  },
+  {
+   "tl": "de",
+   "key": "allein",
+   "w": "allein",
+   "tr": {
+    "uk": "сам, сама, на самоті",
+    "ru": "один, одинокий"
+   },
+   "ex": "Sie fährt allein in den Urlaub.",
+   "scene": "eine Frau mit einem Rucksack wandert als einzige Person über einen weiten leeren Strand"
+  },
+  {
+   "tl": "de",
+   "key": "kuss",
+   "w": "der Kuss",
+   "tr": {
+    "ru": "поцелуй",
+    "uk": "поцілунок"
+   },
+   "ex": "Er gibt ihr einen Kuss.",
+   "scene": "ein Mann küsst eine Frau zärtlich auf die Wange"
+  },
+  {
+   "tl": "de",
+   "key": "schluss machen",
+   "w": "Schluss machen (mit + D)",
+   "tr": {
+    "ru": "расстаться, порвать",
+    "uk": "закінчувати (роботу)"
+   },
+   "ex": "Sie hat Schluss gemacht.",
+   "scene": "eine Frau gibt einem Mann den Ring zurück und geht, zwischen ihnen ein zerbrochenes Herz"
+  },
+  {
+   "tl": "de",
+   "key": "liebeskummer",
+   "w": "der Liebeskummer",
+   "tr": {
+    "uk": "душевний біль через кохання",
+    "ru": "страдания из-за любви"
+   },
+   "ex": "Tom hat Liebeskummer.",
+   "scene": "ein trauriger junger Mann liegt mit Taschentüchern und Eisbecher auf dem Sofa, Regenwolke über ihm"
+  },
+  {
+   "tl": "de",
+   "key": "zusammenkommen",
+   "w": "zusammenkommen",
+   "tr": {
+    "uk": "почати зустрічатися",
+    "ru": "начать встречаться, стать парой"
+   },
+   "ex": "Sie sind im Sommer zusammengekommen.",
+   "scene": "ein Junge und ein Mädchen halten sich auf einem Sommerfest zum ersten Mal schüchtern an den Händen"
+  },
+  {
+   "tl": "de",
+   "key": "schmetterlinge im bauch haben",
+   "w": "Schmetterlinge im Bauch haben",
+   "tr": {
+    "uk": "мати метеликів у животі",
+    "ru": "чувствовать бабочек в животе"
+   },
+   "ex": "Ich habe Schmetterlinge im Bauch!",
+   "scene": "eine verliebte junge Frau, um ihren Bauch flattern viele bunte Schmetterlinge"
+  },
+  {
+   "tl": "de",
+   "key": "hals über kopf",
+   "w": "Hals über Kopf",
+   "tr": {
+    "uk": "без пам’яті, стрімголов",
+    "ru": "без памяти, сломя голову"
+   },
+   "ex": "Er hat sich Hals über Kopf verliebt.",
+   "scene": "ein Mann stolpert kopfüber die Treppe hinunter, Herzen in den Augen, Blumenstrauß fliegt durch die Luft"
+  },
+  {
+   "tl": "de",
+   "key": "rosarote brille",
+   "w": "die rosarote Brille",
+   "tr": {
+    "uk": "рожеві окуляри",
+    "ru": "розовые очки"
+   },
+   "ex": "Sie sieht alles durch die rosarote Brille.",
+   "scene": "eine Frau trägt eine Brille mit rosa Gläsern, durch die Gläser wird die graue Straße rosa und blumig"
+  },
+  {
+   "tl": "de",
+   "key": "auseinanderleben",
+   "w": "sich auseinanderleben",
+   "tr": {
+    "uk": "віддалитися одне від одного",
+    "ru": "отдалиться друг от друга"
+   },
+   "ex": "Sie haben sich auseinandergelebt.",
+   "scene": "ein Ehepaar sitzt Rücken an Rücken am Tisch, zwischen ihnen verläuft ein breiter Riss im Boden"
+  },
+  {
+   "tl": "de",
+   "key": "eifersüchtig",
+   "w": "eifersüchtig (auf + A)",
+   "tr": {
+    "uk": "ревнивий",
+    "ru": "ревнивый"
+   },
+   "ex": "Er ist nie eifersüchtig.",
+   "scene": "ein Mann beobachtet mit verschränkten Armen und grünem Gesicht, wie seine Freundin mit einem anderen lacht"
+  },
+  {
+   "tl": "de",
+   "key": "dienstplan",
+   "w": "der Dienstplan",
+   "tr": {
+    "uk": "графік змін",
+    "ru": "график смен"
+   },
+   "ex": "Der Dienstplan für Mai ist fertig.",
+   "scene": "in einem Krankenhausflur hängt eine große Wochentafel mit bunten Feldern, Sonne- und Mondsymbolen und kleinen Personenfotos"
+  }
+ ]
+}

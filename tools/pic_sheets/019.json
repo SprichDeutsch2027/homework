@@ -1,0 +1,172 @@
+{
+ "n": 19,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "karenz",
+   "w": "die Karenz",
+   "tr": {
+    "uk": "відпустка для догляду за дитиною",
+    "ru": "отпуск по уходу за ребёнком (Австрия)"
+   },
+   "ex": "Mein Bruder geht im März in Karenz.",
+   "scene": "ein Vater mit Baby im Tragetuch schiebt den Kinderwagen, sein leerer Büroschreibtisch in einer Gedankenwolke"
+  },
+  {
+   "tl": "de",
+   "key": "gleichberechtigung",
+   "w": "die Gleichberechtigung",
+   "tr": {
+    "uk": "рівноправність",
+    "ru": "равноправие"
+   },
+   "ex": "Gleichberechtigung steht im Gesetz.",
+   "scene": "eine Frau und ein Mann stehen auf gleicher Höhe auf einer ausgeglichenen Waage"
+  },
+  {
+   "tl": "de",
+   "key": "scheidung",
+   "w": "die Scheidung",
+   "tr": {
+    "uk": "розлучення",
+    "ru": "развод"
+   },
+   "ex": "Nach der Scheidung blieben sie Freunde.",
+   "scene": "ein Paar geht nach verschiedenen Seiten auseinander, zwischen ihnen zwei abgelegte Eheringe und ein geteiltes Haus"
+  },
+  {
+   "tl": "de",
+   "key": "engagieren",
+   "w": "sich engagieren",
+   "tr": {
+    "uk": "активно виступати за щось",
+    "ru": "вовлекаться, быть активным ради чего-то"
+   },
+   "ex": "Er engagiert sich für den Tierschutz.",
+   "scene": "ein junger Mann sammelt auf der Straße mit einer Spendendose, neben ihm ein Plakat mit Hundebild"
+  },
+  {
+   "tl": "de",
+   "key": "verlassen",
+   "w": "sich verlassen",
+   "tr": {
+    "uk": "покладатися",
+    "ru": "полагаться"
+   },
+   "ex": "Verlass dich auf mich!",
+   "scene": "ein Kletterer hängt am Seil, seine Partnerin unten sichert ihn ruhig und fest"
+  },
+  {
+   "tl": "de",
+   "key": "kümmern",
+   "w": "sich kümmern",
+   "tr": {
+    "uk": "піклуватися",
+    "ru": "заботиться, заниматься"
+   },
+   "ex": "Wer kümmert sich um das Essen?",
+   "scene": "ein Mann rührt am Herd in einem großen Topf und deckt nebenbei den Tisch für alle"
+  },
+  {
+   "tl": "de",
+   "key": "verantwortung übernehmen",
+   "w": "Verantwortung übernehmen",
+   "tr": {
+    "uk": "брати на себе відповідальність",
+    "ru": "брать на себя ответственность"
+   },
+   "ex": "Im Urlaub übernimmt Eva die Verantwortung.",
+   "scene": "eine Frau mit Landkarte führt eine Reisegruppe an, alle Reisepässe steckt sie in ihre Tasche"
+  },
+  {
+   "tl": "de",
+   "key": "anstoßen auf",
+   "w": "anstoßen (hat angestoßen) auf + Akk.",
+   "tr": {
+    "ru": "чокаться, поднимать бокалы",
+    "uk": "цокатися, піднімати келихи"
+   },
+   "ex": "Wir stoßen auf das Paar an.",
+   "scene": "Hochzeitsgäste stoßen mit Sektgläsern an, die Gläser berühren sich in der Mitte, dahinter das Brautpaar"
+  },
+  {
+   "tl": "de",
+   "key": "elegant",
+   "w": "elegant",
+   "tr": {
+    "ru": "элегантный",
+    "uk": "елегантний"
+   },
+   "ex": "Das Kleid ist elegant.",
+   "scene": "eine Frau in langem schwarzem Abendkleid mit Perlenkette geht eine breite Marmortreppe hinunter"
+  },
+  {
+   "tl": "de",
+   "key": "eine rede halten",
+   "w": "eine Rede halten (hat … gehalten)",
+   "tr": {
+    "ru": "произнести речь",
+    "uk": "виголошувати промову"
+   },
+   "ex": "Tom hält eine Rede.",
+   "scene": "ein Mann mit Mikrofon und Notizzettel spricht stehend vor den aufmerksamen Gästen an der Festtafel"
+  },
+  {
+   "tl": "de",
+   "key": "fotograf",
+   "w": "der Fotograf",
+   "tr": {
+    "ru": "фотограф",
+    "uk": "фотограф"
+   },
+   "ex": "Der Fotograf macht ein Foto.",
+   "scene": "ein Mann mit großer Kamera auf Stativ schaut durch den Sucher, Blitzlicht leuchtet"
+  },
+  {
+   "tl": "de",
+   "key": "schick machen",
+   "w": "sich schick machen (hat sich … gemacht)",
+   "tr": {
+    "ru": "нарядиться",
+    "uk": "причепуритися"
+   },
+   "ex": "Ich mache mich schick.",
+   "scene": "eine Frau steht vor dem Spiegel, legt Ohrringe an, neben ihr Lippenstift und hohe Schuhe"
+  },
+  {
+   "tl": "de",
+   "key": "hochzeitstanz",
+   "w": "der Hochzeitstanz",
+   "tr": {
+    "uk": "весільний танець",
+    "ru": "свадебный танец"
+   },
+   "ex": "Der Hochzeitstanz war schön.",
+   "scene": "Braut und Bräutigam tanzen Walzer allein in der Mitte der Tanzfläche, Lichterketten über ihnen"
+  },
+  {
+   "tl": "de",
+   "key": "hochzeitsfeier",
+   "w": "die Hochzeitsfeier",
+   "tr": {
+    "uk": "весілля, весільне свято",
+    "ru": "свадьба, свадебный праздник"
+   },
+   "ex": "Die Hochzeitsfeier dauert bis drei.",
+   "scene": "ein großes Fest im Garten: lange Tische, viele Gäste, Hochzeitstorte und Brautpaar unter einem Blumenbogen"
+  },
+  {
+   "tl": "de",
+   "key": "golden°",
+   "w": "golden°",
+   "tr": {
+    "ru": "золотой",
+    "uk": "золотий"
+   },
+   "ex": "Die goldene Hochzeit ist nach 50 Jahren.",
+   "scene": "zwei glänzende goldene Ringe auf einem Samtkissen, daneben die Hände eines alten Ehepaars"
+  }
+ ]
+}

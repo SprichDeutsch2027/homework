@@ -1,0 +1,172 @@
+{
+ "n": 18,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "seite",
+   "w": "die Seite",
+   "tr": {
+    "uk": "сторінка",
+    "ru": "страница"
+   },
+   "ex": "Die Seite lädt sehr langsam.",
+   "scene": "ein Laptop zeigt eine halb leere Internetseite mit drehendem Ladekreis, eine Frau stützt gelangweilt den Kopf"
+  },
+  {
+   "tl": "en",
+   "key": "barcode",
+   "w": "a barcode /ˈbɑːrkoʊd/",
+   "tr": {
+    "ru": "штрихкод",
+    "uk": "штрих-код"
+   },
+   "ex": "The barcode is on the box.",
+   "scene": "Nahaufnahme eines Pappkartons mit schwarzen Strichen als Strichcode, ein roter Laserstrahl gleitet darüber"
+  },
+  {
+   "tl": "en",
+   "key": "screen",
+   "w": "a screen /skriːn/",
+   "tr": {
+    "ru": "экран",
+    "uk": "екран"
+   },
+   "ex": "Touch the screen.",
+   "scene": "ein Finger berührt einen großen leuchtenden Bildschirm an einem Selbstbedienungsterminal mit bunten Symbolen"
+  },
+  {
+   "tl": "en",
+   "key": "item",
+   "w": "an item /ˈaɪtəm/",
+   "tr": {
+    "ru": "товар, позиция",
+    "uk": "товар, позиція"
+   },
+   "ex": "I have one item.",
+   "scene": "auf dem Kassenband liegt nur ein einziger Apfel, die Kassiererin nimmt ihn"
+  },
+  {
+   "tl": "en",
+   "key": "id",
+   "w": "ID /ˌaɪˈdiː/",
+   "tr": {
+    "ru": "удостоверение личности",
+    "uk": "посвідчення особистості"
+   },
+   "ex": "Can I see your ID?",
+   "scene": "eine junge Frau zeigt dem Türsteher eine Ausweiskarte mit ihrem Foto"
+  },
+  {
+   "tl": "en",
+   "key": "contactless",
+   "w": "contactless /ˈkɑːntæktləs/",
+   "tr": {
+    "ru": "бесконтактный",
+    "uk": "безшумний"
+   },
+   "ex": "I pay contactless.",
+   "scene": "eine Hand hält eine Bankkarte über das Kassenterminal, Funkwellen dazwischen, keine Berührung"
+  },
+  {
+   "tl": "en",
+   "key": "empty",
+   "w": "empty",
+   "tr": {
+    "uk": "порожній",
+    "ru": "пустой"
+   },
+   "ex": "The store is empty.",
+   "scene": "ein Laden mit völlig kahlen Regalen, eine Kundin schaut sich verwundert um"
+  },
+  {
+   "tl": "en",
+   "key": "full",
+   "w": "full",
+   "tr": {
+    "uk": "повний",
+    "ru": "полный"
+   },
+   "ex": "The cart is full.",
+   "scene": "ein Einkaufswagen ist hoch beladen mit Lebensmitteln, oben fällt fast ein Brot herunter"
+  },
+  {
+   "tl": "de",
+   "key": "ehrenamt",
+   "w": "das Ehrenamt",
+   "tr": {
+    "uk": "волонтерство, громадська робота",
+    "ru": "работа на общественных началах, волонтёрство"
+   },
+   "ex": "Meine Tante hat ein Ehrenamt im Altersheim.",
+   "scene": "eine Frau in Freizeitkleidung liest im Altersheim einer alten Dame im Rollstuhl vor"
+  },
+  {
+   "tl": "de",
+   "key": "freiwillige",
+   "w": "der Freiwillige",
+   "tr": {
+    "uk": "волонтер, доброволець",
+    "ru": "волонтёр, доброволец"
+   },
+   "ex": "Der Verein sucht einen Freiwilligen für den Samstag.",
+   "scene": "ein junger Mann hebt als Erster die Hand, eine Vereinsleiterin reicht ihm eine bunte Weste"
+  },
+  {
+   "tl": "de",
+   "key": "zusammenhalt",
+   "w": "der Zusammenhalt",
+   "tr": {
+    "uk": "згуртованість",
+    "ru": "сплочённость"
+   },
+   "ex": "Im Team herrscht ein guter Zusammenhalt.",
+   "scene": "ein Team steht im engen Kreis, die Arme um die Schultern gelegt, von oben gesehen"
+  },
+  {
+   "tl": "de",
+   "key": "einsamkeit",
+   "w": "die Einsamkeit",
+   "tr": {
+    "uk": "самотність",
+    "ru": "одиночество"
+   },
+   "ex": "Viele ältere Menschen leiden unter Einsamkeit.",
+   "scene": "ein alter Mann sitzt allein am Tisch, der zweite Stuhl ist leer, draußen feiern andere Menschen"
+  },
+  {
+   "tl": "de",
+   "key": "wertschätzung",
+   "w": "die Wertschätzung",
+   "tr": {
+    "uk": "визнання, повага",
+    "ru": "признание, уважение"
+   },
+   "ex": "Mitarbeiter brauchen Wertschätzung, nicht nur Geld.",
+   "scene": "eine Chefin schüttelt einem Mitarbeiter dankbar die Hand, die Kollegen applaudieren, er strahlt"
+  },
+  {
+   "tl": "de",
+   "key": "kinderbetreuung",
+   "w": "die Kinderbetreuung",
+   "tr": {
+    "uk": "догляд за дітьми",
+    "ru": "присмотр за детьми"
+   },
+   "ex": "Die Firma bietet eine eigene Kinderbetreuung an.",
+   "scene": "eine Erzieherin spielt mit kleinen Kindern auf einem Teppich mit Bauklötzen, Eltern winken an der Tür"
+  },
+  {
+   "tl": "de",
+   "key": "hausarbeit",
+   "w": "die Hausarbeit",
+   "tr": {
+    "uk": "хатня робота",
+    "ru": "работа по дому"
+   },
+   "ex": "Die Hausarbeit machen wir samstags zusammen.",
+   "scene": "eine Familie putzt gemeinsam: Vater saugt Staub, Mutter wischt das Fenster, Kind faltet Wäsche"
+  }
+ ]
+}

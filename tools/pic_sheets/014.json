@@ -1,0 +1,172 @@
+{
+ "n": 14,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "amüsieren",
+   "w": "sich amüsieren",
+   "tr": {
+    "uk": "веселитися",
+    "ru": "веселиться"
+   },
+   "ex": "Die Gäste amüsieren sich.",
+   "scene": "Partygäste lachen, tanzen und werfen Konfetti, alle haben großen Spaß"
+  },
+  {
+   "tl": "de",
+   "key": "profil",
+   "w": "das Profil",
+   "tr": {
+    "uk": "профіль",
+    "ru": "профиль"
+   },
+   "ex": "Jeder hat sein eigenes Profil.",
+   "scene": "Startbild eines Fernsehers mit vier runden Avataren, eine Hand mit Fernbedienung wählt einen davon aus"
+  },
+  {
+   "tl": "de",
+   "key": "zappen",
+   "w": "zappen (hat gezappt)",
+   "tr": {
+    "uk": "клацати каналами",
+    "ru": "переключать каналы"
+   },
+   "ex": "Hör auf zu zappen!",
+   "scene": "ein Mann auf dem Sofa drückt gelangweilt die Fernbedienung, viele verschiedene Fernsehbilder fliegen vorbei"
+  },
+  {
+   "tl": "de",
+   "key": "weiterschauen",
+   "w": "weiterschauen (schaut weiter",
+   "tr": {
+    "uk": "дивитися далі",
+    "ru": "дивитися далі"
+   },
+   "ex": "Wollen wir weiterschauen?",
+   "scene": "ein Paar unter einer Decke schaut spätabends gespannt fern, auf dem Bildschirm ein großes Abspielsymbol"
+  },
+  {
+   "tl": "de",
+   "key": "staffel",
+   "w": "die Staffel",
+   "tr": {
+    "uk": "сезон (серіалу)",
+    "ru": "сезон (сериала)"
+   },
+   "ex": "Die zweite Staffel kommt im Mai.",
+   "scene": "ein Regal mit mehreren gleich gestalteten Serienboxen, eine Hand zieht die zweite Box heraus"
+  },
+  {
+   "tl": "de",
+   "key": "serienmarathon",
+   "w": "der Serienmarathon",
+   "tr": {
+    "uk": "серіальний марафон",
+    "ru": "сериальный марафон"
+   },
+   "ex": "Am Sonntag mache ich einen Serienmarathon.",
+   "scene": "eine Frau im Schlafanzug vor dem Fernseher, ringsum Pizzakartons und Popcorn, draußen wird es schon hell"
+  },
+  {
+   "tl": "de",
+   "key": "cliffhanger",
+   "w": "der Cliffhanger",
+   "tr": {
+    "uk": "кліфгенгер",
+    "ru": "клиффхэнгер"
+   },
+   "ex": "Die Folge endet mit einem Cliffhanger.",
+   "scene": "auf dem Fernsehbildschirm hängt ein Held mit einer Hand an einer Felskante, Zuschauer reißen die Augen auf"
+  },
+  {
+   "tl": "de",
+   "key": "süchtig machen",
+   "w": "süchtig machen (hat süchtig gemacht)",
+   "tr": {
+    "uk": "викликати залежність",
+    "ru": "вызывать зависимость"
+   },
+   "ex": "Diese Show macht süchtig.",
+   "scene": "ein Handy zieht mit leuchtenden Magnetwellen einen Jungen an, er kann den Blick nicht lösen"
+  },
+  {
+   "tl": "de",
+   "key": "verraten",
+   "w": "verraten",
+   "tr": {
+    "uk": "видати (таємницю), розкрити",
+    "ru": "выдать (тайну), раскрыть"
+   },
+   "ex": "Er verrät mein Geheimnis nicht.",
+   "scene": "ein Junge flüstert einer Freundin etwas ins Ohr, hinter ihnen schaut ein Mädchen entsetzt, eine Schatztruhe steht offen"
+  },
+  {
+   "tl": "de",
+   "key": "süchtig",
+   "w": "süchtig",
+   "tr": {
+    "uk": "залежний",
+    "ru": "зависимый"
+   },
+   "ex": "Ich bin süchtig nach Schokolade.",
+   "scene": "eine Frau sitzt mit gierigem Blick zwischen vielen leeren Schokoladenverpackungen und greift nach der nächsten Tafel"
+  },
+  {
+   "tl": "de",
+   "key": "live",
+   "w": "live",
+   "tr": {
+    "uk": "наживо, у прямому ефірі",
+    "ru": "в прямом эфире"
+   },
+   "ex": "Das Konzert läuft live.",
+   "scene": "eine Fernsehkamera filmt eine Band auf der Bühne, daneben sieht eine Familie dasselbe Konzert zu Hause"
+  },
+  {
+   "tl": "de",
+   "key": "ausmachen",
+   "w": "ausmachen",
+   "tr": {
+    "uk": "вимкнути",
+    "ru": "выключить"
+   },
+   "ex": "Mach bitte die Musik aus!",
+   "scene": "ein Finger drückt den Knopf an einer Musikanlage, die Musiknoten zerfallen und verblassen"
+  },
+  {
+   "tl": "de",
+   "key": "es geht um",
+   "w": "es geht um",
+   "tr": {
+    "uk": "ідеться про",
+    "ru": "речь идёт о"
+   },
+   "ex": "In dem Buch geht es um einen Hund.",
+   "scene": "ein Mädchen liest ein Buch, aus den offenen Seiten steigt eine große Gedankenwolke mit einem Hund"
+  },
+  {
+   "tl": "de",
+   "key": "einen antrag machen",
+   "w": "einen Antrag machen",
+   "tr": {
+    "uk": "зробити пропозицію (руки)",
+    "ru": "сделать предложение"
+   },
+   "ex": "Er hat ihr einen Antrag gemacht.",
+   "scene": "ein Mann kniet im Park vor seiner Freundin und hält eine offene Schachtel mit Ring hoch"
+  },
+  {
+   "tl": "de",
+   "key": "vermissen",
+   "w": "vermissen",
+   "tr": {
+    "uk": "сумувати (за кимось)",
+    "ru": "скучать (по кому-то)"
+   },
+   "ex": "Ich vermisse dich.",
+   "scene": "eine Frau am Fenster hält das gerahmte Foto ihres Freundes ans Herz und schaut traurig hinaus"
+  }
+ ]
+}
