@@ -1,0 +1,110 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de18_U16_part1_part2_part3_0",
+   "s": "Meine Straße ist klein. — Ist sie alt? — Ja, sehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_1",
+   "s": "Herr WeberMax, wo ist die Post?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_2",
+   "s": "Ich habe nur eine .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_3",
+   "s": "Ist die noch rot?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_4",
+   "s": "Aber das ist so klein!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_5",
+   "s": "MaxGehen Sie bitte nach !",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_6",
+   "s": "Der Bus ist dort.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_7",
+   "s": "Max✍️ Dann kommt die .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_8",
+   "s": "Wie alt ist ?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_9",
+   "s": "Max, was ist hier links?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_10",
+   "s": "Es ist neu!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_11",
+   "s": "Aber er ist alt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_12",
+   "s": "Max, sie sind so schön!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_13",
+   "s": "Warten Sie bitte!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_14",
+   "s": "Es gibt zwei Wege.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_15",
+   "s": "Links ist der Park, rechts die Straße.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_16",
+   "s": "In der Stadt brauche ich keine Karte.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_17",
+   "s": "Was hast du immer da?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_18",
+   "s": "Was siehst du in der Stadt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_19",
+   "s": "Und wie gehst du zurück?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de18_U16_part1_part2_part3_20",
+   "s": "Das finde ich gut.",
+   "src": "part3.html"
+  }
+ ]
+}
