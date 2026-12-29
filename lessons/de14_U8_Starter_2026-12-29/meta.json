@@ -195,5 +195,16 @@
    "uk": "гроші",
    "ru": "деньги"
   }
- ]
+ ],
+ "read": {
+  "t": "Zwölf Flaschen",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Erna geht einkaufen",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de14_U8_Starter_2026-12-29.html"
 }
