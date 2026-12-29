@@ -162,5 +162,11 @@
  "nparts": 3,
  "sec": "goethe",
  "part2": true,
- "part3": true
+ "part3": true,
+ "talk": {
+  "t": "Lena ruft an",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/a2_U2b_hw_A2.html"
 }
