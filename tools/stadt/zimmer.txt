@@ -1,0 +1,57 @@
+# Комната ученика: предметы, которые Мия просит переставить. bau.py → stadt/t/<язык>/zimmer.json (готовые фразы на трёх языках и реплики для записи)
+# D имя|глагол s=stellen l=legen z=setzen|мн.ч. 1|en|uk кого/що|uk біля кого|ru кого/что|ru возле кого|uk де: стоїть/лежить/сидить берётся из глагола
+D lampe|die Lampe|s||lamp|лампу|лампи|лампу|лампы
+D tasse|die Tasse|s||cup|чашку|чашки|чашку|чашки
+D buch|das Buch|l||book|книжку|книжки|книгу|книги
+D wecker|der Wecker|s||alarm clock|будильник|будильника|будильник|будильника
+D teddy|der Teddybär|z||teddy bear|ведмедика|ведмедика|медвежонка|медвежонка
+D vase|die Vase|s||vase|вазу|вази|вазу|вазы
+D kamera|die Kamera|l||camera|фотоапарат|фотоапарата|фотоаппарат|фотоаппарата
+D foto|das Foto|s||photo|фото|фото|фото|фото
+D teekanne|die Teekanne|s||teapot|чайник|чайника|чайник|чайника
+D radio|das Radio|s||radio|радіо|радіо|радио|радио
+D kerze|die Kerze|s||candle|свічку|свічки|свечу|свечи
+D hut|der Hut|l||hat|капелюх|капелюха|шляпу|шляпы
+D geschenk|das Geschenk|s||present|подарунок|подарунка|подарок|подарка
+D rucksack|der Rucksack|s||backpack|рюкзак|рюкзака|рюкзак|рюкзака
+D katze|die Katze|z||cat|кішку|кішки|кошку|кошки
+D gitarre|die Gitarre|s||guitar|гітару|гітари|гитару|гитары
+D sessel|der Sessel|s||armchair|крісло|крісла|кресло|кресла
+D stuhl|der Stuhl|s||chair|стілець|стільця|стул|стула
+D stehlampe|die Stehlampe|s||floor lamp|торшер|торшера|торшер|торшера
+D koffer|der Koffer|s||suitcase|валізу|валізи|чемодан|чемодана
+D stiefel|die Stiefel|s|1|boots|чоботи|чобіт|сапоги|сапог
+D kissen|das Kissen|l||pillow|подушку|подушки|подушку|подушки
+D korb|der Korb|s||basket|кошик|кошика|корзину|корзины
+D buecher|die Bücher|l|1|books|книжки|книжок|книги|книг
+# O место|fl = опора, ort = точка на полу|de куда|de где|de с ошибкой 1|2|en|en с ошибкой 1|2|uk куди|uk де|ru куда|ru где
+O tisch|fl:tisch|auf den Tisch|auf dem Tisch|auf den Tisch|auf der Tisch|on the table|in the table|to the table|на стіл|на столі|на стол|на столе
+O fenster|fl:fenster|auf die Fensterbank|auf der Fensterbank|auf die Fensterbank|auf dem Fensterbank|on the windowsill|in the windowsill|to the windowsill|на підвіконня|на підвіконні|на подоконник|на подоконнике
+O kommode|fl:kommode|auf die Kommode|auf der Kommode|auf die Kommode|auf dem Kommode|on the dresser|at the dresser|to the dresser|на комод|на комоді|на комод|на комоде
+O regal|fl:fach1,fach2,fach3,fach4|ins Regal|im Regal|ins Regal|in der Regal|on the shelf|to the shelf|at the shelf|на полицю|на полиці|на полку|на полке
+O bett|fl:bett|aufs Bett|auf dem Bett|aufs Bett|auf der Bett|on the bed|in bed|to the bed|на ліжко|на ліжку|на кровать|на кровати
+O boden|fl:boden,unter|auf den Boden|auf dem Boden|auf den Boden|auf der Boden|on the floor|in the floor|to the floor|на підлогу|на підлозі|на пол|на полу
+O unter|fl:unter|unter den Tisch|unter dem Tisch|unter den Tisch|unter der Tisch|under the table|behind the table|below of the table|під стіл|під столом|под стол|под столом
+O antisch|ort:-.45,-3.3,.62|an den Tisch|am Tisch|an den Tisch|an der Tisch|at the table|on the table|to table|до столу|біля столу|к столу|у стола
+O nebenbett|ort:.72,-5.1,.72|neben das Bett|neben dem Bett|neben das Bett|neben der Bett|next to the bed|next the bed|next of the bed|біля ліжка|біля ліжка|к кровати|рядом с кроватью
+O vorbett|ort:.55,-4.25,.62|vor das Bett|vor dem Bett|vor das Bett|vor der Bett|in front of the bed|in front the bed|before the bed|перед ліжком|перед ліжком|перед кроватью|перед кроватью
+O vorkomm|ort:.78,-3.05,.55|vor die Kommode|vor der Kommode|vor die Kommode|vor dem Kommode|in front of the dresser|in front the dresser|before the dresser|перед комодом|перед комодом|перед комодом|перед комодом
+# V визит: новые предметы | просьбы Мии: предмет>место или предмет>отношение:предмет[+предмет]; * — после просьбы вопрос «Wo …?» | ученик командует сам
+V koffer,lampe,tasse|koffer>nebenbett*;lampe>tisch*;tasse>neben:lampe|lampe>fenster
+V buch,radio,stuhl|stuhl>antisch*;radio>kommode*;buch>neben:tasse|buch>regal
+V kissen,teddy,foto|kissen>bett*;teddy>neben:kissen*;foto>fenster|teddy>auf:stuhl
+V sessel,stehlampe,katze|sessel>vorbett*;stehlampe>hinter:sessel*;katze>auf:sessel|katze>bett
+V teekanne,kerze,vase|teekanne>tisch;kerze>neben:teekanne*;vase>hinter:kerze*|kerze>fenster
+V kamera,hut,buecher|buecher>kommode*;hut>auf:buecher*;kamera>vor:radio|buecher>regal
+V rucksack,stiefel,korb|stiefel>unter*;rucksack>neben:stuhl*;korb>vorkomm|korb>regal
+V gitarre,geschenk,wecker|gitarre>neben:sessel*;geschenk>auf:sessel*;wecker>vor:lampe|geschenk>bett
+# M реплики Мии: вид|de|en|uk|ru
+M hallo|Na, wie gefällt dir dein Zimmer? Hilf mir mal kurz!|So, how do you like your room? Give me a hand!|Ну, як тобі твоя кімната? Допоможи мені трохи!|Ну, как тебе твоя комната? Помоги мне немного!
+M hallo|Hallo! Ich habe dir etwas mitgebracht. Räumen wir auf?|Hi! I brought you something. Should we tidy up?|Привіт! Я дещо принесла. Приберемо?|Привет! Я кое-что принесла. Приберёмся?
+M gut|Super, genau da!|Great, right there!|Супер, саме там!|Супер, именно там!
+M gut|Ja, perfekt!|Yes, perfect!|Так, ідеально!|Да, идеально!
+M gut|Schön, da passt es hin!|Nice, it fits there!|Гарно, тут йому місце!|Красиво, тут ему место!
+M nein|Nein, nicht da! Schau noch mal.|No, not there! Take another look.|Ні, не туди! Подивися ще раз.|Нет, не туда! Посмотри ещё раз.
+M nein|Fast! Hör noch mal gut zu.|Almost! Listen again carefully.|Майже! Послухай ще раз уважно.|Почти! Послушай ещё раз внимательно.
+M jetzt|Und jetzt sag du mir, wohin damit!|And now you tell me where to put it!|А тепер ти скажи мені, куди це!|А теперь ты скажи мне, куда это!
+M ende|So ein schönes Zimmer! Jetzt kannst du alles stellen, wie du willst.|What a lovely room! Now you can put everything where you like.|Яка гарна кімната! Тепер став усе, як тобі подобається.|Какая красивая комната! Теперь ставь всё, как тебе нравится.

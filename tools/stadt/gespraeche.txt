@@ -1,0 +1,341 @@
+# Разговоры в пути и на улице — сразу на двух языках. bau.py → stadt/t/<язык>/plausch.json
+# = N — спутник по дороге в тему N; = f / = m — любой знакомый (женский или мужской голос)
+# H реплика de|en|uk|ru   + верный ответ de|en|uk|ru   - немецкий с ошибкой|почему uk|ru   ~ английский с ошибкой|почему uk|ru   R — что скажет человек в ответ de|en|uk|ru
+= 1
+H Hier im Haus sagen alle Hallo. Wie geht's dir heute?|Everybody says hello in this building. How are you today?|Тут у будинку всі вітаються. Як ти сьогодні?|Здесь в доме все здороваются. Как ты сегодня?
++ Mir geht's gut, danke. Und dir?|I'm good, thanks. And you?|Добре, дякую. А ти?|Хорошо, спасибо. А ты?
+- Ich gehe gut, danke. Und dir?|mir geht's gut|mir geht's gut
+- Mir geht's gut, danke. Und du?|wie geht's dir → und dir|wie geht's dir → und dir
+~ I'm good, thanks. And your?|and you? (your — твій)|and you? (your — твой)
+~ I have good, thanks. And you?|про самопочуття → I'm|о самочувствии → I'm
+R Super! Ich freue mich, dass du hier bist.|Great! I'm glad you're here.|Супер! Я радію, що ти тут.|Супер! Я рада, что ты здесь.
+H Frau Sommer wohnt seit zwanzig Jahren hier. Kennst du sie schon?|Mrs. Summer has lived here for twenty years. Do you know her yet?|Пані Зоммер живе тут двадцять років. Ти вже знаєш її?|Госпожа Зоммер живёт здесь двадцать лет. Ты уже знаешь её?
++ Nein, ich kenne sie noch nicht.|No, I don't know her yet.|Ні, я її ще не знаю.|Нет, я её ещё не знаю.
+- Nein, ich kenne ihr noch nicht.|kennen + кого: sie|kennen + кого: sie
+- Nein, ich weiß sie noch nicht.|людину → kennen|человека → kennen
+~ No, I don't know she yet.|know + her|know + her
+~ No, I not know her yet.|I don't know|I don't know
+R Dann stelle ich euch gleich vor.|Then I'll introduce you two right away.|Тоді зараз вас познайомлю.|Тогда сейчас вас познакомлю.
+= 2
+H Ich lerne hier auch Deutsch. Woher kommst du?|I'm taking classes here too. Where are you from?|Я теж учуся тут. Звідки ти?|Я тоже учусь здесь. Откуда ты?
++ Ich komme aus der Ukraine.|I'm from Ukraine.|Я з України.|Я из Украины.
+- Ich komme aus die Ukraine.|aus + Dativ: aus der|aus + Dativ: aus der
+- Ich komme von der Ukraine.|країна → aus|страна → aus
+~ I'm from the Ukraine.|Ukraine — без the|Ukraine — без the
+~ I from Ukraine.|потрібне am: I'm|нужно am: I'm
+R Schön! Wir haben viele Leute aus der Ukraine im Kurs.|Nice! We have a lot of people from Ukraine in our class.|Гарно! У нас на курсі багато людей з України.|Здорово! У нас на курсе много людей из Украины.
+H Und welche Sprachen sprichst du?|And what languages do you speak?|А якими мовами ти говориш?|А на каких языках ты говоришь?
++ Ich spreche Ukrainisch und ein bisschen Deutsch.|I speak Ukrainian and a little English.|Українською і трохи німецькою.|На украинском и немного на немецком.
+- Ich spreche auf Ukrainisch und ein bisschen Deutsch.|мову → без auf|язык → без auf
+- Ich spricht Ukrainisch und ein bisschen Deutsch.|ich → spreche|ich → spreche
+~ I speak on Ukrainian and a little English.|speak без on|speak без on
+~ I'm speak Ukrainian and a little English.|I speak (без am)|I speak (без am)
+R Ein bisschen? Ich verstehe dich sehr gut!|A little? I understand you very well!|Трохи? Я тебе чудово розумію!|Немного? Я тебя прекрасно понимаю!
+= 3
+H In die Bibliothek darf man keinen Kaffee mitnehmen. Hast du noch welchen?|You can't bring coffee into the library. Do you still have any?|До бібліотеки не можна з кавою. У тебе ще є?|В библиотеку нельзя с кофе. У тебя ещё есть?
++ Nein, ich habe keinen Kaffee mehr.|No, I don't have any coffee left.|Ні, кави в мене вже немає.|Нет, кофе у меня уже нет.
+- Nein, ich habe kein Kaffee mehr.|der Kaffee → keinen|der Kaffee → keinen
+- Nein, ich habe nicht Kaffee mehr.|іменник → keinen|существительное → keinen
+~ No, I don't have some coffee left.|заперечення → any|отрицание → any
+~ No, I haven't got no coffee left.|одне заперечення → any|одно отрицание → any
+R Perfekt, dann können wir rein.|Perfect, then we can go in.|Чудово, тоді можна заходити.|Отлично, тогда можно заходить.
+H Er fragt immer nach dem Namen. Wie schreibt man deinen?|He always asks for your name. How do you spell yours?|Він завжди питає ім’я. Як пишеться твоє?|Он всегда спрашивает имя. Как пишется твоё?
++ Warte, ich buchstabiere ihn langsam.|Wait, I'll spell it slowly.|Чекай, я продиктую повільно по літерах.|Подожди, я медленно продиктую по буквам.
+- Warte, ich buchstabiere es langsam.|der Name → ihn|der Name → ihn
+- Warte, ich buchstabiere ihn langsame.|як? → langsam|как? → langsam
+~ Wait, I'll spell he slowly.|a name → it|a name → it
+~ Wait, I'll to spell it slowly.|will без to|will без to
+R Gute Idee, dann versteht er alles.|Good idea, then he'll understand everything.|Гарна думка, тоді він усе зрозуміє.|Хорошая мысль, тогда он всё поймёт.
+= 4
+H Sonntags ist hier immer Flohmarkt. Was suchst du denn?|There's always a flea market here on Sundays. What are you looking for?|Щонеділі тут блошиний ринок. А ти що шукаєш?|Каждое воскресенье тут блошиный рынок. А ты что ищешь?
++ Ich suche einen warmen Mantel.|I'm looking for a warm coat.|Я шукаю тепле пальто.|Я ищу тёплое пальто.
+- Ich suche ein warmer Mantel.|suchen + кого/що: einen warmen|suchen + кого/что: einen warmen
+- Ich suche nach einen warmen Mantel.|suchen einen … (без nach)|suchen einen … (без nach)
+~ I'm looking a warm coat.|look for|look for
+~ I looking for a warm coat.|I'm looking|I'm looking
+R Dann schauen wir hinten, dort hängen viele.|Let's look in the back, there are lots of them there.|Тоді гляньмо позаду, там їх багато.|Тогда посмотрим сзади, там их много.
+H Mein kleiner Bruder will auch etwas. Wie alt ist dein Bruder?|My little brother wants something too. How old is your brother?|Мій молодший брат теж щось хоче. Скільки років твоєму братові?|Мой младший брат тоже что-то хочет. Сколько лет твоему брату?
++ Er ist zwölf Jahre alt.|He's twelve years old.|Йому дванадцять років.|Ему двенадцать лет.
+- Er hat zwölf Jahre alt.|вік → ist|возраст → ist
+- Ihm ist zwölf Jahre alt.|er ist … alt|er ist … alt
+~ He has twelve years old.|вік → is|возраст → is
+~ He's twelve year old.|twelve → years|twelve → years
+R Genau wie meiner! Die zwei müssen sich kennenlernen.|Just like mine! Those two have to meet.|Точнісінько як мій! Їм треба познайомитися.|Точно как мой! Им надо познакомиться.
+= 5
+H Oje, meine Uhr ist stehen geblieben. Wie spät ist es?|Oh no, my watch stopped. What time is it?|Ой, мій годинник зупинився. Котра година?|Ой, мои часы остановились. Который час?
++ Es ist halb sechs.|It's five thirty.|Пів на шосту.|Половина шестого.
+- Es ist halb nach fünf.|5:30 → halb sechs|5:30 → halb sechs
+- Das ist halb sechs.|час → es ist|время → es ist
+~ This is five thirty.|час → it's|время → it's
+~ It's thirty five.|5:30 → five thirty|5:30 → five thirty
+R Dann haben wir noch eine halbe Stunde.|Then we still have half an hour.|Тоді маємо ще пів години.|Тогда у нас ещё полчаса.
+H Herr Stern ist komisch: Von der einen Uhr spricht er nie. Hast du am Freitag Zeit?|Mr. Stern is odd: there's one watch he never talks about. Are you free on Friday?|Пан Штерн дивний: про один годинник він ніколи не говорить. Маєш час у п’ятницю?|Господин Штерн странный: об одних часах он никогда не говорит. Есть время в пятницу?
++ Ja, am Freitag habe ich Zeit.|Yes, I'm free on Friday.|Так, у п’ятницю маю час.|Да, в пятницу время есть.
+- Ja, in Freitag habe ich Zeit.|день → am|день → am
+- Ja, am Freitag ich habe Zeit.|дієслово друге: am Freitag habe ich|глагол второй: am Freitag habe ich
+~ Yes, I'm free in Friday.|день → on|день → on
+~ Yes, I free on Friday.|I'm free|I'm free
+R Gut, dann holen wir meine Uhr zusammen ab.|Good, then let's pick up my watch together.|Добре, тоді разом заберемо мій годинник.|Хорошо, тогда вместе заберём мои часы.
+= 6
+H Meine Tante backt den besten Kuchen der Stadt. Hast du auch eine große Familie?|My aunt bakes the best cake in town. Do you have a big family too?|Моя тітка пече найкращий пиріг у місті. У тебе теж велика родина?|Моя тётя печёт лучший пирог в городе. У тебя тоже большая семья?
++ Ja, ich habe einen Bruder und zwei Schwestern.|Yes, I have a brother and two sisters.|Так, у мене брат і дві сестри.|Да, у меня брат и две сестры.
+- Ja, ich habe ein Bruder und zwei Schwestern.|haben + кого: einen Bruder|haben + кого: einen Bruder
+- Ja, ich habe einen Bruder und zwei Schwester.|zwei → Schwestern|zwei → Schwestern
+~ Yes, I have a brother and two sister.|two → sisters|two → sisters
+~ Yes, I has a brother and two sisters.|I have|I have
+R Dann ist es bei euch bestimmt nie langweilig!|I bet it's never boring at your place!|Мабуть, у вас ніколи не нудно!|Наверное, у вас никогда не скучно!
+H Sie wohnt allein, aber ich besuche sie oft. Wohnen deine Eltern auch hier?|She lives alone, but I visit her a lot. Do your parents live here too?|Вона живе сама, але я часто буваю в неї. Твої батьки теж тут?|Она живёт одна, но я часто бываю у неё. Твои родители тоже здесь?
++ Nein, sie wohnen noch in der Ukraine.|No, they still live in Ukraine.|Ні, вони ще в Україні.|Нет, они ещё в Украине.
+- Nein, sie wohnt noch in der Ukraine.|вони → wohnen|они → wohnen
+- Nein, sie wohnen noch in die Ukraine.|де? → in der|где? → in der
+~ No, they still lives in Ukraine.|they live|they live
+~ No, they live still in Ukraine.|still live|still live
+R Rufst du sie oft an? Meine Tante sagt: zu wenig!|Do you call them a lot? My aunt always says: not enough!|Часто дзвониш їм? Моя тітка завжди каже: замало!|Часто звонишь им? Моя тётя всегда говорит: мало!
+= 7
+H Mir ist so kalt! Trinken wir etwas Warmes?|I'm so cold! Should we get something warm to drink?|Мені так холодно! Вип’ємо чогось теплого?|Мне так холодно! Выпьем чего-нибудь тёплого?
++ Gern! Ich möchte einen Tee mit Zitrone.|Sure! I'd like some tea with lemon.|Залюбки! Я хочу чай із лимоном.|С удовольствием! Я хочу чай с лимоном.
+- Gern! Ich möchte ein Tee mit Zitrone.|der Tee → einen|der Tee → einen
+- Gern! Ich möchte einen Tee mit eine Zitrone.|mit Zitrone — без артикля|mit Zitrone — без артикля
+~ Sure! I'd like some tea to lemon.|with lemon|with lemon
+~ Sure! I like some tea with lemon.|хочу зараз → I'd like|хочу сейчас → I'd like
+R Und ich nehme eine heiße Schokolade.|And I'll have a hot chocolate.|А я візьму гарячий шоколад.|А я возьму горячий шоколад.
+H Das Café am Bahnhof gab es schon vor vierzig Jahren. Warst du schon mal dort?|The station café was already there forty years ago. Have you ever been there?|Кафе на вокзалі існувало вже сорок років тому. Доводилося там бувати?|Кафе на вокзале было уже сорок лет назад. Случалось там бывать?
++ Nein, ich war noch nie dort.|No, I've never been there.|Ні, ще ніколи.|Нет, ещё никогда.
+- Nein, ich habe noch nie dort.|sein → ich war|sein → ich war
+- Nein, ich war noch nicht nie dort.|одне заперечення: noch nie|одно отрицание: noch nie
+~ No, I've never was there.|have been|have been
+~ No, I haven't never been there.|одне заперечення: never|одно отрицание: never
+R Dann wird es Zeit! Herr Lang kennt dort jede Geschichte.|Then it's about time! Mr. Lang knows every story there.|Тоді саме час! Пан Ланг знає там кожну історію.|Тогда самое время! Господин Ланг знает там каждую историю.
+= 8
+H Ich habe gestern meinen Rucksack verloren! Hast du ihn gesehen?|I lost my backpack yesterday! Have you seen it?|Учора я загубив рюкзак! Він тобі не траплявся?|Вчера я потерял рюкзак! Он тебе не попадался?
++ Leider nicht. Welche Farbe hat er?|I'm afraid not. What color is it?|На жаль, ні. Якого він кольору?|К сожалению, нет. Какого он цвета?
+- Leider nicht. Welche Farbe hat es?|der Rucksack → er|der Rucksack → er
+- Leider nicht. Welcher Farbe hat er?|die Farbe → welche|die Farbe → welche
+~ I'm afraid not. What color has it?|What color is it?|What color is it?
+~ I'm afraid not. What color is he?|річ → it|вещь → it
+R Rot, mit einer blauen Tasche vorne.|Red, with a blue pocket in front.|Червоний, із синьою кишенею спереду.|Красный, с синим карманом спереди.
+H Im Rucksack ist auch mein Schlüssel. Wem gehört eigentlich der Schirm da?|My key is in the backpack too. Whose umbrella is that, by the way?|У рюкзаку ще й мій ключ. А чия це парасолька?|В рюкзаке ещё и мой ключ. А чей это зонт?
++ Das ist mein Regenschirm.|That's my umbrella.|Це моя парасолька.|Это мой зонт.
+- Das ist meine Regenschirm.|der Regenschirm → mein|der Regenschirm → mein
+- Das ist mir Regenschirm.|чий? → mein|чей? → mein
+~ That's mine umbrella.|перед іменником → my|перед существительным → my
+~ That's me umbrella.|чия? → my|чей? → my
+R Pass gut auf ihn auf, sonst sind wir morgen wieder hier!|Take good care of it, or we'll be back here tomorrow!|Бережи її, бо завтра знову прийдемо сюди!|Береги его, а то завтра снова придём сюда!
+= 9
+H Felix wird heute dreißig und weiß nichts von der Feier! Wann hast du Geburtstag?|Felix is turning thirty today and doesn't know about the party! When's your birthday?|Феліксові сьогодні тридцять, і він не знає про свято! Коли твій день народження?|Феликсу сегодня тридцать, и он не знает о празднике! Когда твой день рождения?
++ Am dritten Mai. Es ist noch lange hin.|On May third. It's a long way off.|Третього травня. Ще довго.|Третьего мая. Ещё долго.
+- Im dritten Mai. Es ist noch lange hin.|число → am|число → am
+- Am drei Mai. Es ist noch lange hin.|am dritten|am dritten
+~ In May third. It's a long way off.|число → on|число → on
+~ On May three. It's a long way off.|third|third
+R Den Tag merke ich mir!|I'll remember that day!|Я запам’ятаю цей день!|Я запомню этот день!
+H Ich habe eine Torte gekauft. Was hast du für ihn?|I bought a cake. What do you have for him?|Я купила торт. А що в тебе для нього?|Я купила торт. А что у тебя для него?
++ Ich schenke ihm ein Buch.|I'm giving him a book.|Я подарую йому книжку.|Я подарю ему книгу.
+- Ich schenke ihn ein Buch.|кому? → ihm|кому? → ihm
+- Ich schenke für ihn ein Buch.|schenken + кому: ihm|schenken + кому: ihm
+~ I'm giving to him a book.|give him a book|give him a book
+~ I'm giving he a book.|кому? → him|кому? → him
+R Perfekt, er liest jeden Abend.|Perfect, he reads every night.|Ідеально, він читає щовечора.|Идеально, он читает каждый вечер.
+= 10
+H Brr! Gestern war es noch warm. Wie ist das Wetter bei euch zu Hause?|Brr! It was still warm yesterday. What's the weather like back home?|Брр! Ще вчора було тепло. А яка погода у вас удома?|Брр! Ещё вчера было тепло. А какая погода у вас дома?
++ Im Winter schneit es viel.|It snows a lot in winter.|Узимку йде багато снігу.|Зимой идёт много снега.
+- Im Winter es schneit viel.|дієслово друге: schneit es|глагол второй: schneit es
+- In Winter schneit es viel.|пора року → im|время года → im
+~ In winter snows a lot.|It snows|It snows
+~ It's snow a lot in winter.|щозими → it snows|каждую зиму → it snows
+R Dann bist du an Kälte gewöhnt. Ich nicht!|Then you're used to the cold. I'm not!|Тоді холод тобі не страшний. А мені — ще й як!|Тогда холод тебе не страшен. А мне — ещё как!
+H Schau, dunkle Wolken! Haben wir alles dabei?|Look, dark clouds! Do we have everything?|Дивись, темні хмари! Усе взяли?|Смотри, тёмные тучи! Всё взяли?
++ Ja, ich habe einen Regenschirm mitgenommen.|Yes, I brought an umbrella.|Так, я маю з собою парасольку.|Да, у меня с собой зонт.
+- Ja, ich bin einen Regenschirm mitgenommen.|nehmen → habe|nehmen → habe
+- Ja, ich habe einen Regenschirm mitgenehmt.|mitgenommen|mitgenommen
+~ Yes, I bringed an umbrella.|bring → brought|bring → brought
+~ Yes, I brought a umbrella.|an umbrella|an umbrella
+R Zum Glück! Meiner liegt zu Hause.|Thank goodness! Mine's at home.|На щастя! Моя лежить удома.|К счастью! Мой лежит дома.
+= 11
+H Ich suche schon seit drei Monaten eine Wohnung. Wo wohnst du jetzt?|I've been looking for an apartment for three months. Where do you live now?|Я вже три місяці шукаю квартиру. Де ти зараз живеш?|Я уже три месяца ищу квартиру. Где ты сейчас живёшь?
++ Ich wohne im dritten Stock bei Frau Schulz.|I live on the third floor at Mrs. Schulz's.|На четвертому поверсі в пані Шульц.|На четвёртом этаже у госпожи Шульц.
+- Ich wohne in dritten Stock bei Frau Schulz.|der Stock → im|der Stock → im
+- Ich wohne im dritten Stock mit Frau Schulz.|у когось удома → bei|у кого-то дома → bei
+~ I live in the third floor at Mrs. Schulz's.|поверх → on|этаж → on
+~ I'm live on the third floor at Mrs. Schulz's.|I live|I live
+R Ach, in dem Haus mit den alten Briefkästen!|Oh, in the building with the old mailboxes!|А, в тому будинку зі старими скриньками!|А, в том доме со старыми ящиками!
+H Diese Wohnung ist hell und hat einen Balkon. Was ist dir wichtig?|This apartment is bright and has a balcony. What matters to you?|Ця квартира світла і з балконом. Що важливо для тебе?|Эта квартира светлая и с балконом. Что важно для тебя?
++ Ich brauche eine große Küche.|I need a big kitchen.|Мені потрібна велика кухня.|Мне нужна большая кухня.
+- Mir braucht eine große Küche.|ich brauche|ich brauche
+- Ich brauche ein große Küche.|die Küche → eine|die Küche → eine
+~ Me need a big kitchen.|I need|I need
+~ I need big a kitchen.|a big kitchen|a big kitchen
+R Dann kochst du bestimmt gern!|Then you must like cooking!|Тоді ти, мабуть, любиш готувати!|Тогда ты, наверное, любишь готовить!
+= 12
+H Meine neue Wohnung ist noch ganz leer. Was brauche ich zuerst?|My new apartment is still completely empty. What do I need first?|Моя нова квартира ще зовсім порожня. Що мені треба передусім?|Моя новая квартира ещё совсем пустая. Что мне нужно прежде всего?
++ Zuerst brauchst du ein Bett.|First you need a bed.|Передусім тобі потрібне ліжко.|Прежде всего тебе нужна кровать.
+- Zuerst du brauchst ein Bett.|дієслово друге: brauchst du|глагол второй: brauchst du
+- Zuerst brauchst du einen Bett.|das Bett → ein|das Bett → ein
+~ First you need bed.|a bed|a bed
+~ First you needs a bed.|you need|you need
+R Stimmt, ich schlafe seit einer Woche auf dem Boden.|True, I've been sleeping on the floor for a week.|Так, я вже тиждень сплю на підлозі.|Точно, я уже неделю сплю на полу.
+H Und das Sofa? Wohin soll ich es stellen?|And the sofa? Where should I put it?|А диван? Куди його поставити?|А диван? Куда его поставить?
++ Stell es doch ans Fenster!|Just put it by the window!|Та постав його біля вікна!|Да поставь его к окну!
+- Stell es doch am Fenster!|куди? → ans|куда? → ans
+- Stellst es doch ans Fenster!|наказ: stell|приказ: stell
+~ Just put it to the window!|by the window|by the window
+~ Just puts it by the window!|наказ: put|приказ: put
+R Gute Idee, da ist es schön hell.|Good idea, it's nice and bright there.|Гарна думка, там світло.|Хорошая идея, там светло.
+= 13
+H Heute Abend kommen Freunde zu mir. Was soll ich kochen?|Some friends are coming over tonight. What should I cook?|Сьогодні ввечері до мене прийдуть друзі. Що приготувати?|Сегодня вечером ко мне придут друзья. Что приготовить?
++ Mach doch einen Borschtsch!|Why don't you make borscht!|Приготуй борщ!|Приготовь борщ!
+- Mach doch ein Borschtsch!|der Borschtsch → einen|der Borschtsch → einen
+- Machst doch einen Borschtsch!|наказ: mach|приказ: mach
+~ Why you don't make borscht!|Why don't you …|Why don't you …
+~ Why don't you to make borscht!|don't you make|don't you make
+R Dann brauchen wir Rote Bete und Fleisch.|Then we need beets and meat.|Тоді нам треба буряк і м’ясо.|Тогда нам нужны свёкла и мясо.
+H Haben wir noch Milch zu Hause?|Do we still have milk at home?|У нас ще є молоко вдома?|У нас ещё есть молоко дома?
++ Nein, wir haben keine Milch mehr.|No, we're out of milk.|Ні, молока вже немає.|Нет, молока уже нет.
+- Nein, wir haben kein Milch mehr.|die Milch → keine|die Milch → keine
+- Nein, wir haben nicht Milch mehr.|іменник → keine|существительное → keine
+~ No, we're out from milk.|out of|out of
+~ No, we out of milk.|we're out of|we're out of
+R Dann kaufen wir zwei Flaschen.|Then let's buy two bottles.|Тоді купимо дві пляшки.|Тогда купим две бутылки.
+= 14
+H Puh, die Tasche ist schwer. Hilfst du mir?|Phew, this bag is heavy. Can you help me?|Ох, яка важка сумка. Допоможеш мені?|Ох, какая тяжёлая сумка. Поможешь мне?
++ Klar, ich helfe dir gern!|Sure, I'm happy to help you!|Звісно, я залюбки допоможу!|Конечно, я с удовольствием помогу!
+- Klar, ich helfe dich gern!|helfen + кому: dir|helfen + кому: dir
+- Klar, ich hilfe dir gern!|ich helfe|ich helfe
+~ Sure, I'm happy to helping you!|happy to help|happy to help
+~ Sure, I'm happy help you!|happy to help|happy to help
+R Danke! Da sind zehn leere Flaschen drin.|Thanks! There are ten empty bottles in there.|Дякую! Там десять порожніх пляшок.|Спасибо! Там десять пустых бутылок.
+H Für jede Flasche bekommt man Geld zurück. Gibt es das bei euch auch?|You get money back for every bottle. Do you have that back home too?|За кожну пляшку повертають гроші. У вас теж так?|За каждую бутылку возвращают деньги. У вас тоже так?
++ Nein, das gibt es bei uns nicht.|No, we don't have that.|Ні, у нас такого немає.|Нет, у нас такого нет.
+- Nein, das gibt bei uns nicht.|потрібне es: gibt es|нужно es: gibt es
+- Nein, das gibt es bei uns kein.|кінець фрази → nicht|конец фразы → nicht
+~ No, we doesn't have that.|we don't|we don't
+~ No, we not have that.|we don't have|we don't have
+R Dann zeige ich dir jetzt den Automaten.|Then I'll show you the machine now.|Тоді зараз покажу тобі автомат.|Тогда сейчас покажу тебе автомат.
+= f
+H Hallo! Du siehst müde aus. Hast du gut geschlafen?|Hi! You look tired. Did you sleep well?|Привіт! У тебе втомлений вигляд. Добре спалося?|Привет! У тебя усталый вид. Хорошо спалось?
++ Nein, ich habe nur fünf Stunden geschlafen.|No, I only slept five hours.|Ні, лише п’ять годин.|Нет, всего пять часов.
+- Nein, ich bin nur fünf Stunden geschlafen.|schlafen → habe|schlafen → habe
+- Nein, ich habe nur fünf Stunden geschlaft.|geschlafen|geschlafen
+~ No, I only sleeped five hours.|sleep → slept|sleep → slept
+~ No, I only sleep five hours.|минуле → slept|прошлое → slept
+R Oje! Dann trink erst mal einen Kaffee.|Oh dear! Get yourself a coffee first.|Ой! Тоді спершу випий кави.|Ой! Тогда сначала выпей кофе.
+= f
+H Schön, dich zu sehen! Was machst du heute Abend?|Good to see you! What are you doing tonight?|Рада тебе бачити! Що робиш сьогодні ввечері?|Рада тебя видеть! Что делаешь сегодня вечером?
++ Ich gehe mit Freunden ins Kino.|I'm going to the movies with friends.|Іду з друзями в кіно.|Иду с друзьями в кино.
+- Ich gehe mit Freunde ins Kino.|mit + Dativ: Freunden|mit + Dativ: Freunden
+- Ich gehe mit Freunden im Kino.|куди? → ins|куда? → ins
+~ I going to the movies with friends.|I'm going|I'm going
+~ I'm going at the movies with friends.|куди? → to|куда? → to
+R Viel Spaß! Erzähl mir morgen, wie der Film war.|Have fun! Tell me tomorrow how the movie was.|Гарно провести час! Завтра розкажеш, як фільм.|Хорошо провести время! Завтра расскажешь, как фильм.
+= f
+H Entschuldigung, weißt du, wo die Post ist?|Excuse me, do you know where the post office is?|Перепрошую, знаєш, де пошта?|Извини, знаешь, где почта?
++ Ja, sie ist gleich neben der Bank.|Yes, it's right next to the bank.|Так, вона одразу біля банку.|Да, она сразу рядом с банком.
+- Ja, sie ist gleich neben die Bank.|де? → neben der|где? → neben der
+- Ja, er ist gleich neben der Bank.|die Post → sie|die Post → sie
+~ Yes, it's right next the bank.|next to|next to
+~ Yes, he's right next to the bank.|річ → it|вещь → it
+R Danke dir! Du kennst dich hier ja schon gut aus.|Thank you! You already know your way around.|Дякую! Ти вже добре тут орієнтуєшся.|Спасибо! Ты уже хорошо здесь ориентируешься.
+= f
+H Was für ein Schnee! Magst du den Winter?|What a snowfall! Do you like winter?|Оце сніг! Любиш зиму?|Вот это снег! Любишь зиму?
++ Ja, aber der Sommer gefällt mir besser.|Yes, but I like summer better.|Так, але літо мені більше до вподоби.|Да, но лето мне нравится больше.
+- Ja, aber der Sommer gefällt mich besser.|gefallen + кому: mir|gefallen + кому: mir
+- Ja, aber der Sommer gefällt mir mehr gut.|gut → besser|gut → besser
+~ Yes, but I like summer more better.|better (без more)|better (без more)
+~ Yes, but I like summer gooder.|good → better|good → better
+R Mir auch! Noch sechs Monate …|Me too! Only six more months …|Мені теж! Ще пів року …|Мне тоже! Ещё полгода …
+= f
+H Ich lerne gerade kochen. Was isst du am liebsten?|I'm learning to cook. What's your favorite food?|Я саме вчуся готувати. Що ти любиш їсти найбільше?|Я как раз учусь готовить. Что ты любишь есть больше всего?
++ Am liebsten esse ich Suppe.|My favorite is soup.|Найбільше люблю суп.|Больше всего люблю суп.
+- Am liebsten ich esse Suppe.|дієслово друге: esse ich|глагол второй: esse ich
+- Am lieben esse ich Suppe.|gern → am liebsten|gern → am liebsten
+~ My favoritest is soup.|favorite|favorite
+~ My favorite are soup.|soup → is|soup → is
+R Suppe kann ich! Komm am Samstag vorbei.|Soup I can do! Come by on Saturday.|Суп я вмію! Приходь у суботу.|Суп я умею! Приходи в субботу.
+= f
+H Mein Handy ist leer! Kann ich kurz deins haben?|My phone is dead! Can I use yours for a second?|Мій телефон сів! Можна на хвилинку твій?|Мой телефон сел! Можно на минутку твой?
++ Natürlich, hier ist es.|Of course, here it is.|Звісно, ось він.|Конечно, вот он.
+- Natürlich, hier ist er.|das Handy → es|das Handy → es
+- Natürlich, hier es ist.|hier ist es|hier ist es
+~ Of course, here is it.|here it is|here it is
+~ Of course, here they are.|a phone → it is|a phone → it is
+R Du bist ein Schatz! Ich rufe nur schnell meine Mutter an.|You're a lifesaver! I'm just calling my mom real quick.|Ти просто скарб! Я лише швидко подзвоню мамі.|Ты просто клад! Я только быстро позвоню маме.
+= f
+H Warst du am Wochenende hier in der Stadt?|Were you here in town on the weekend?|Вихідні минули тут, у місті?|Выходные прошли здесь, в городе?
++ Nein, ich bin aufs Land gefahren.|No, I went to the country.|Ні, за містом.|Нет, за городом.
+- Nein, ich habe aufs Land gefahren.|рух → bin gefahren|движение → bin gefahren
+- Nein, ich bin aufs Land gefahrt.|gefahren|gefahren
+~ No, I goed to the country.|go → went|go → went
+~ No, I did went to the country.|went (без did)|went (без did)
+R Schön! Dort liegt bestimmt noch mehr Schnee.|Nice! I bet there's even more snow there.|Гарно! Там, мабуть, ще більше снігу.|Здорово! Там, наверное, ещё больше снега.
+= f
+H Warum lernst du eigentlich Deutsch?|So why are you learning English?|А чому ти, власне, вчиш німецьку?|А почему ты, собственно, учишь немецкий?
++ Weil ich hier arbeiten möchte.|Because I want to work here.|Бо хочу тут працювати.|Потому что хочу здесь работать.
+- Weil ich möchte hier arbeiten.|після weil дієслово в кінці|после weil глагол в конце
+- Weil ich hier zu arbeiten möchte.|möchte + arbeiten (без zu)|möchte + arbeiten (без zu)
+~ Because I want work here.|want to work|want to work
+~ Because of I want to work here.|because (без of)|because (без of)
+R Das schaffst du! Du sprichst jeden Tag besser.|You'll make it! You speak better every day.|Тобі вдасться! Ти говориш щодня краще.|У тебя получится! Ты говоришь каждый день лучше.
+= m
+H Hallo! Gehst du zu Fuß? Der Bus kommt gleich.|Hi! Are you walking? The bus is coming any minute.|Привіт! Ти пішки? Зараз буде автобус.|Привет! Ты пешком? Сейчас будет автобус.
++ Danke, ich gehe lieber zu Fuß.|Thanks, I'd rather walk.|Дякую, мені краще пішки.|Спасибо, мне лучше пешком.
+- Danke, ich lieber gehe zu Fuß.|дієслово друге: ich gehe|глагол второй: ich gehe
+- Danke, ich gehe lieber mit Fuß.|zu Fuß|zu Fuß
+~ Thanks, I'd rather to walk.|rather + walk (без to)|rather + walk (без to)
+~ Thanks, I'd rather walking.|rather + walk|rather + walk
+R Recht hast du. Bei Schnee ist es am schönsten.|You're right. It's at its best in the snow.|Правда твоя. Коли сніг, найгарніше.|И правильно. Когда снег, красивее всего.
+= m
+H Du, ich brauche ein Geschenk für meine Mutter. Hast du eine Idee?|Hey, I need a present for my mom. Any ideas?|Слухай, мені треба подарунок для мами. Маєш ідею?|Слушай, мне нужен подарок для мамы. Есть идея?
++ Schenk ihr doch einen Schal!|Give her a scarf!|Подаруй їй шарф!|Подари ей шарф!
+- Schenk sie doch einen Schal!|кому? → ihr|кому? → ihr
+- Schenk ihr doch ein Schal!|der Schal → einen|der Schal → einen
+~ Give to her a scarf!|give her|give her
+~ Give she a scarf!|кому? → her|кому? → her
+R Stimmt, sie friert immer. Danke!|True, she's always cold. Thanks!|Точно, вона завжди мерзне. Дякую!|Точно, она всегда мёрзнет. Спасибо!
+= m
+H Ich habe morgen frei. Musst du arbeiten?|I have the day off tomorrow. Do you have to work?|Завтра в мене вихідний. А тобі треба працювати?|Завтра у меня выходной. А тебе надо работать?
++ Nein, morgen muss ich nicht arbeiten.|No, I don't have to work tomorrow.|Ні, завтра мені не треба працювати.|Нет, завтра мне не надо работать.
+- Nein, morgen ich muss nicht arbeiten.|дієслово друге: muss ich|глагол второй: muss ich
+- Nein, morgen muss ich nicht zu arbeiten.|müssen без zu|müssen без zu
+~ No, I haven't to work tomorrow.|don't have to|don't have to
+~ No, I mustn't work tomorrow.|не треба → don't have to|не надо → don't have to
+R Super, dann gehen wir auf die Eisbahn!|Great, then let's go ice skating!|Супер, тоді йдемо на ковзанку!|Супер, тогда идём на каток!
+= m
+H Riechst du das? Beim Bäcker gibt es frische Brezeln.|Do you smell that? The bakery has fresh pretzels.|Відчуваєш запах? У пекарні свіжі брецелі.|Чувствуешь запах? В пекарне свежие брецели.
++ Ich nehme zwei. Eine ist für dich.|I'll take two. One is for you.|Я візьму два. Один — для тебе.|Я возьму два. Один — для тебя.
+- Ich nehme zwei. Ein ist für dich.|die Brezel → eine|die Brezel → eine
+- Ich nehme zwei. Eine ist für dir.|für + кого: dich|für + кого: dich
+~ I'll take two. One is for your.|for you|for you
+~ I'll take two. One are for you.|one is|one is
+R Du bist ein echter Freund! Ich zahle den Kaffee.|You're a real friend! Coffee's on me.|Оце друг! Кава з мене.|Вот это друг! Кофе с меня.
+= m
+H Mein Fahrrad ist kaputt. Kannst du so etwas reparieren?|My bike is broken. Can you fix something like that?|Мій велосипед зламався. Ти вмієш таке ремонтувати?|Мой велосипед сломался. Ты умеешь такое чинить?
++ Nein, das kann ich leider nicht.|No, I'm afraid I can't.|Ні, на жаль, не вмію.|Нет, к сожалению, не умею.
+- Nein, das ich kann leider nicht.|дієслово друге: das kann ich|глагол второй: das kann ich
+- Nein, das weiß ich leider nicht.|вміти → können|уметь → können
+~ No, I'm afraid I don't can.|I can't|I can't
+~ No, I'm afraid I not can.|I can't|I can't
+R Kein Problem, am Markt ist eine Werkstatt.|No problem, there's a repair shop by the market.|Не біда, біля ринку є майстерня.|Не беда, возле рынка есть мастерская.
+= m
+H Wir haben uns lange nicht gesehen! Was gibt es Neues?|Long time no see! What's new?|Давно не бачилися! Що нового?|Давно не виделись! Что нового?
++ Ich bin umgezogen und habe neue Nachbarn.|I moved, and I have new neighbors.|У мене переїзд і нові сусіди.|У меня переезд и новые соседи.
+- Ich habe umgezogen und habe neue Nachbarn.|переїзд → bin umgezogen|переезд → bin umgezogen
+- Ich bin umgezogen und habe neuen Nachbarn.|кого? → neue Nachbarn|кого? → neue Nachbarn
+~ I moved, and I have new neighbor.|new neighbors|new neighbors
+~ I was moved, and I have new neighbors.|I moved|I moved
+R Wirklich? Sind sie nett?|Really? Are they nice?|Справді? Вони приємні?|Правда? Они приятные?
+= m
+H Wie lange lernst du schon Deutsch?|How long have you been learning English?|Як довго ти вже вчиш німецьку?|Как долго ты уже учишь немецкий?
++ Seit einem Jahr. Es macht mir Spaß!|For a year. I enjoy it!|Уже рік. Мені подобається!|Уже год. Мне нравится!
+- Seit ein Jahr. Es macht mir Spaß!|seit + Dativ: einem|seit + Dativ: einem
+- Für einem Jahr. Es macht mir Spaß!|досі триває → seit|длится до сих пор → seit
+~ Since a year. I enjoy it!|скільки часу → for|сколько времени → for
+~ For a year. I enjoy!|enjoy it|enjoy it
+R Erst ein Jahr? Respekt!|Only a year? Respect!|Лише рік? Поважаю!|Всего год? Уважаю!
+= m
+H Achtung, hier ist es glatt! Bist du schon mal hingefallen?|Careful, it's slippery here! Have you ever fallen?|Обережно, тут слизько! Доводилося падати?|Осторожно, здесь скользко! Случалось падать?
++ Ja, gestern bin ich im Park hingefallen.|Yes, I fell in the park yesterday.|Так, учора в парку.|Да, вчера в парке.
+- Ja, gestern habe ich im Park hingefallen.|fallen → bin|fallen → bin
+- Ja, gestern ich bin im Park hingefallen.|дієслово друге: gestern bin ich|глагол второй: gestern bin ich
+~ Yes, I falled in the park yesterday.|fall → fell|fall → fell
+~ Yes, I have fallen in the park yesterday.|yesterday → fell|yesterday → fell
+R Autsch! Zum Glück ist nichts passiert.|Ouch! Good thing nothing happened.|Ой! Добре, що обійшлося.|Ой! Хорошо, что обошлось.

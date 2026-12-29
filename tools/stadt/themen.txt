@@ -71,7 +71,7 @@ A Wie viel wiegen Sie? Stellen Sie sich mal drauf!|Скільки ви важи�
 A Ich möchte mir die Hände waschen. Wo mache ich das?|Я хочу помити руки. Де я це роблю?|Я хочу помыть руки. Где я это делаю?|das Waschbecken
 A Legen Sie sich bitte hin.|Приляжте, будь ласка.|Прилягте, пожалуйста.|die Liege
 Z Gute Besserung! Kommen Sie in einer Woche wieder.|Одужуйте! Приходьте знову за тиждень.|Выздоравливайте! Приходите снова через неделю.
-@ 007|de|cafe|fuss|female-adult-15:Anna|business-male-04:Herr Lang
+@ 007|de|cafe|fuss|female-adult-15:Anna|business-male-06:Herr Lang
 ? Hi! Mir ist kalt. Gehen wir einen Kaffee trinken?|Привіт! Мені холодно. Ходімо вип’ємо кави?|Привет! Мне холодно. Пойдём выпьем кофе?
 > Schön warm hier! Bestellst du?|Як тут тепло! Замовиш?|Как тут тепло! Закажешь?
 H Guten Tag! Was bekommen Sie?|Добрий день! Що вам подати?|Добрый день! Что вам подать?
@@ -1227,7 +1227,7 @@ A Wohin schreiben Sie die Hausaufgaben?|Куди запишете домашнє
 A Lukas hat keinen Kuli dabei. Leihen Sie ihm etwas!|Лукас не має ручки. Позичте йому!|У Лукаса нет ручки. Одолжите ему!|der Stift
 A Draußen sind null Grad. Vergessen Sie nicht, etwas anzuziehen!|Надворі нуль градусів. Не забудьте вдягтися!|На улице ноль градусов. Не забудьте одеться!|die Jacke
 Z Für heute ist Schluss. Bis morgen, und üben Sie schön!|На сьогодні все. До завтра, і вправляйтеся!|На сегодня всё. До завтра, и упражняйтесь!
-@ 035|de|werkstatt|tram|business-male-04:Herr Lang|construction-male-02:Herr Baumann
+@ 035|de|werkstatt|tram|business-male-06:Herr Lang|construction-male-02:Herr Baumann
 ? Guten Tag! Ich zeige heute unseren Betrieb. Möchten Sie mitkommen?|Добрий день! Сьогодні я показую наше підприємство. Хочете зі мною?|Добрый день! Сегодня я показываю наше предприятие. Хотите со мной?
 > Hier ist unsere Werkstatt. Herr Baumann arbeitet seit zwanzig Jahren bei uns.|Це наша майстерня. Пан Бауман працює в нас двадцять років.|Это наша мастерская. Господин Бауман работает у нас двадцать лет.
 H Hallo! Was machen Sie beruflich?|Вітаю! Ким ви працюєте?|Здравствуйте! Кем вы работаете?

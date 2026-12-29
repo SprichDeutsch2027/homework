@@ -1,0 +1,24 @@
+# Короткие реплики разговора: вид+голос|de|en|uk|ru. Запись одна на текст, поэтому у женских и мужских голосов тексты разные. Без «ты/вы» — подходят всем жителям. bau.py → index.json fl; ich — говорит ученик
+wie f|Wie bitte?|Sorry?|Перепрошую?|Простите?
+wie f|Wie bitte? Noch einmal, bitte!|Sorry? One more time, please!|Перепрошую? Ще раз, будь ласка!|Простите? Ещё раз, пожалуйста!
+wie m|Das habe ich nicht verstanden.|I didn't get that.|Не розумію.|Не понимаю.
+wie m|Hm? Das verstehe ich nicht ganz.|Hm? I don't quite understand.|Гм? Не зовсім розумію.|Гм? Не совсем понимаю.
+hilf f|Wie heißt das Wort noch mal?|What's that word again?|Як же це слово?|Как же это слово?
+hilf f|Ach, mir fällt das Wort nicht ein!|Oh, I can't think of the word!|Ой, не можу згадати слово!|Ой, не могу вспомнить слово!
+hilf m|Moment, wie sagt man das?|Hold on, how do you say that?|Хвилинку, як це сказати?|Минутку, как это сказать?
+hilf m|Mir fehlt gerade ein Wort.|I'm missing a word here.|Мені бракує одного слова.|Мне не хватает одного слова.
+gut f|Genau, danke!|Exactly, thanks!|Саме так, дякую!|Именно, спасибо!
+gut f|Ja, das war es!|Yes, that's it!|Так, воно!|Да, оно!
+gut m|Stimmt genau!|That's right!|Точно!|Точно!
+gut m|Richtig, danke!|Right, thank you!|Правильно, дякую!|Правильно, спасибо!
+und f|Und was ist das?|And what's this?|А що це?|А что это?
+und m|Und wie heißt das?|And what's this called?|А як це називається?|А как это называется?
+sag f|Und wie sagt man das auf Deutsch?|And how do you say that in English?|А як це сказати німецькою?|А как это сказать по-немецки?
+sag m|Und jetzt auf Deutsch, bitte!|And now in English, please!|А тепер німецькою, будь ласка!|А теперь по-немецки, пожалуйста!
+noch f|Moment, eine Frage noch!|Wait, one more question!|Хвилинку, ще одне запитання!|Минутку, ещё один вопрос!
+noch m|Ach ja, noch eine Frage!|Oh, and another question!|Ах так, ще запитання!|Ах да, ещё вопрос!
+ich f|Was ist das?|What's this?|Що це?|Что это?
+ich f|Hier ist er!|Here it is!|Ось він!|Вот он!
+ich f|Hier ist sie!|Here they are!|Ось вона!|Вот она!
+ich f|Hier ist es!|Here it is!|Ось воно!|Вот оно!
+ich f|Hier sind sie!|Here they are!|Ось вони!|Вот они!

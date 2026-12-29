@@ -103,7 +103,7 @@ H Sie kostet nur neun Euro.|It's only nine dollars.|Лише дев’ять.|В
 ~ Could you make it a little more expensive?|торгуються → cheaper|торгуются → cheaper
 N die Teekanne
 Z Na gut, sieben! Alles Gute für die Tante!|All right, seven! All the best to your aunt!|Гаразд, сім! Найкращі побажання тітці!|Ладно, семь! Всего самого лучшего тёте!
-S cafe|business-male-04:Herr Lang|Mr. Lang
+S cafe|business-male-06:Herr Lang|Mr. Lang
 > Guten Tag! Der Kuchen kommt frisch aus dem Ofen.|Hello! The cake is fresh from the oven.|Добрий день! Пиріг щойно з печі.|Добрый день! Пирог только из печи.
 H Möchten Sie hier essen oder mitnehmen?|For here or to go?|Їстимете тут чи з собою?|Здесь или с собой?
 + Zum Mitnehmen, bitte. Es ist für einen Geburtstag.|To go, please. It's for a birthday.|З собою, будь ласка. Це на день народження.|С собой, пожалуйста. Это на день рождения.

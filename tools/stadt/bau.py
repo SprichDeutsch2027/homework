@@ -135,7 +135,7 @@ BRIEF={'de':[],'en':[]}
 for n,l in enumerate(open(R+'tools/stadt/auftraege2.txt',encoding='utf8').read().split('\n')+open(R+'tools/stadt/geschichte.txt',encoding='utf8').read().split('\n'),1):
     l=l.rstrip('\n')
     if not l.strip() or l[0]=='#': continue
-    k,r=l[0],l[2:].split('|');soll={'J':[1],'X':[2],'L':[1],'R':[1],'Q':[4],'O':[9],'T':[5],'!':[5],'G':[2],'S':[3],'?':[4],'>':[4],'H':[4],'Z':[4],'P':[4],'+':[4],'-':[3],'~':[3],'F':[5,7],'N':[1],'W':[5],'K':[6],'B':[2],'V':[5],'U':[5],'M':[4]}[k]
+    k,r=l[0],l[2:].split('|');soll={'J':[1],'E':[5],'X':[2],'L':[1],'R':[1],'Q':[4],'O':[9],'T':[5],'!':[5],'G':[2],'S':[3],'?':[4],'>':[4],'H':[4],'Z':[4],'P':[4],'+':[4],'-':[3],'~':[3],'F':[5,7],'N':[1],'W':[5],'K':[6],'B':[2],'V':[5],'U':[5],'M':[4]}[k]
     if len(r) not in soll: raise SystemExit(f'auftraege2 {n}: {len(r)} полей: {l[:80]}')
     D_=lambda r:[r[0],*r[2:4]];E_=lambda r:r[1:4]
     if k=='B': BILD.append(r)
@@ -161,6 +161,7 @@ for n,l in enumerate(open(R+'tools/stadt/auftraege2.txt',encoding='utf8').read()
     elif k=='P': hd['s'].append(['P',D_(r)]);he['s'].append(['P',E_(r)])
     elif k=='J': d['nach']=e['nach']=[int(q) for q in r[0].split(',') if q.strip()]
     elif k=='X': xx=r
+    elif k=='E': hd['s'].append(['E',D_(r[1:]),r[0]]);he['s'].append(['E',E_(r[1:]),r[0]])
     elif k=='L':
         for h_ in(hd,he): h_['s'].append(['L',int(r[0]) if r[0].strip() else 0,xx])
         xx=None
@@ -173,6 +174,24 @@ for a in A:
     for h in a['halt']:
         assert h.get('da') and h.get('ende'),(a['id'],h['ort'])
         for q in h['s']: assert q[0]!='H' or (len(q[2])==3 and len({z[1] for z in q[2]})==3),(a['id'],q[1])
+# разговоры в пути и на улице
+PL={'de':{'w':{},'f':[],'m':[]},'en':{'w':{},'f':[],'m':[]}};PT=[];z_=None
+for n,l in enumerate(open(R+'tools/stadt/gespraeche.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|')
+    if k=='=': z_=r[0].strip();continue
+    if len(r)!=(3 if k in '-~' else 4): raise SystemExit(f'gespraeche {n}: {len(r)} полей: {l[:80]}')
+    if k=='H':
+        x_={tl:[f(r),[],None] for tl,f in(('de',D_),('en',E_))}
+        for tl in PL: (PL[tl][z_] if z_ in 'fm' else PL[tl]['w'].setdefault(z_,[])).append(x_[tl])
+        g_=z_ if z_ in 'fm' else None;PT.append((z_,x_))
+    elif k=='+': x_['de'][1].append([1,*D_(r)]);x_['en'][1].append([1,*E_(r)])
+    elif k in '-~': x_['de' if k=='-' else 'en'][1].append([0,r[0],'','',*r[1:]])
+    elif k=='R': x_['de'][2]=D_(r);x_['en'][2]=E_(r)
+for z_,x_ in PT:
+    for tl in x_: assert x_[tl][2] and len(x_[tl][1])==3 and len({q[1] for q in x_[tl][1]})==3 and sum(q[0] for q in x_[tl][1])==1,(z_,x_[tl][0])
+for tl in PL: json.dump(PL[tl],open(R+f'stadt/t/{tl}/plausch.json','w'),ensure_ascii=False,separators=(',',':'))
 os.makedirs(R+'stadt/w',exist_ok=True);DD={(c['id'],d[0]):(c['ort'],d) for c in X2 if c['tl']=='de' for d in c['d']}
 def schnitt(name,ort,u,v,b):
     im=cv2.imread(R+f'stadt/o/{ort}.webp');H,W=im.shape[:2];q=int(b*W);x,y=int(u*W),int(v*H);x=min(max(x,q),W-q);y=min(max(y,q),H-q);cv2.imwrite(R+f'stadt/w/{name}.webp',cv2.resize(im[y-q:y+q,x-q:x+q],(220,220),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,80])
@@ -195,19 +214,71 @@ for a in A:
                 if q[0] in 'FW': q[2]=en(q[2])
                 elif q[0] in 'KN': q[1]=en(q[1])
     json.dump(a,open(R+f"stadt/t/{tl}/{'g' if a['id']>200 else 'a'}{a['id']%100:02d}.json",'w'),ensure_ascii=False,separators=(',',':'));v=lambda i:'f' if 'female' in i else 'm'
-    T+=([[tl,v(a['guide'][0]),a['ein'][0]]] if 'guide' in a else [])+[[tl,v(h['wer'][0]),t] for h in a['halt'] for t in [h['da'][0],h['ende'][0]]+[s[1][0] for s in h['s'] if s[0] in 'HFWPQ']+[o[2][0] for s in h['s'] if s[0]=='Q' for o in s[2]]+[s[3][0] for s in h['s'] if s[0]=='K']]+[[tl,'f',q[1]] for h in a['halt'] for s in h['s'] if s[0]=='H' for q in s[2] if q[0]]+[[tl,'f',o[1][0]] for h in a['halt'] for s in h['s'] if s[0]=='Q' for o in s[2]]
-I=json.load(open(R+'stadt/t/index.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if a['id']<50];I['auf_en']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if 100<a['id']<150];I['ueb']=[[a['id'],a['halt'][0]['ort']] for a in A if 50<a['id']<100];I['weg']=WEGW;I['gesch']=[[a['id'],a['titel'],a['halt'][-1]['ort'],a['nach']] for a in A if 200<a['id']<300];I['waren']=WA;json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
+    T+=([[tl,v(a['guide'][0]),a['ein'][0]]] if 'guide' in a else [])+[[tl,v(h['wer'][0]),t] for h in a['halt'] for t in [h['da'][0],h['ende'][0]]+[s[1][0] for s in h['s'] if s[0] in 'HFWPQE']+[o[2][0] for s in h['s'] if s[0]=='Q' for o in s[2]]+[s[3][0] for s in h['s'] if s[0]=='K']]+[[tl,'f',q[1]] for h in a['halt'] for s in h['s'] if s[0]=='H' for q in s[2] if q[0]]+[[tl,'f',o[1][0]] for h in a['halt'] for s in h['s'] if s[0]=='Q' for o in s[2]]
+I=json.load(open(R+'stadt/t/index.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if a['id']<50];I['auf_en']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if 100<a['id']<150];I['ueb']=[[a['id'],a['halt'][0]['ort']] for a in A if 50<a['id']<100];I['weg']=WEGW;I['gesch']=[[a['id'],a['titel'],a['halt'][0 if a['halt'][-1]['ort']=='zimmer' else -1]['ort'],a['nach']] for a in A if 200<a['id']<300];I['waren']=WA;json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
 for tl in WEGW: T+=[[tl,q[0] if q!='M' else 'f',x[0]] for q,L in WEGW[tl].items() for x in L]
 AK=lambda w:'den'+w[3:] if w[:4]=='der ' else w
 T+=[z for x in WA if x[4]<=20 for z in(['de','f',f'Danke für {AK(x[1])}!'],['en','f',f'Wow, {x[7]}!'])]
 json.dump({tl:{c['id']:[d[0] for d in c['d']] for c in X if c['tl']==tl} for tl in('de','en')},open(R+'stadt/t/dw.json','w'),ensure_ascii=False,separators=(',',':'))
 # письмо
 for tl,L in BRIEF.items():
-    wo={}
-    for c in sorted((c for c in X2 if c['tl']==tl and c['id']<=6),key=lambda c:-c['id']):
-        for q in c['d']: wo[q[0]]=[c['id'],q[1],q[2]]
-    for x in L: x['t']=[q if isinstance(q,str) else [*q,*wo[q[1]]] for q in x['t']]
+    for kap,(v_,b_) in {1:(1,6),2:(7,12)}.items():
+        wo={}
+        for c in sorted((c for c in X2 if c['tl']==tl and v_<=c['id']<=b_),key=lambda c:-c['id']):
+            for q in c['d']: wo[q[0]]=[c['id'],q[1],q[2]]
+        for x in L:
+            if x['k']==kap: x['t']=[q if isinstance(q,str) else [*q,*wo[q[1]]] for q in x['t']]
     json.dump(L,open(R+f'stadt/t/{tl}/brief.json','w'),ensure_ascii=False,separators=(',',':'));T+=[[tl,'f',''.join(q if isinstance(q,str) else q[0] for q in x['t'])] for x in L]
+# разговоры и короткие реплики: голос говорящего
+GU={tl:{x[0]:'f' if 'female' in x[3][0] else 'm' for x in json.load(open(R+'stadt/t/index.json'))[tl]} for tl in('de','en')}
+T+=[z for z_,x_ in PT for tl in x_ for g in [z_ if z_ in 'fm' else GU[tl][int(z_)]] for z in([tl,g,x_[tl][0][0]],[tl,'f',next(q[1] for q in x_[tl][1] if q[0])],[tl,g,x_[tl][2][0]])]
+FL={'de':{},'en':{}}
+for l in open(R+'tools/stadt/floskeln.txt',encoding='utf8'):
+    if l[0]=='#' or not l.strip(): continue
+    k,*r=l.rstrip('\n').split('|');assert len(r)==4,l
+    for tl,x in(('de',D_(r)),('en',E_(r))): FL[tl].setdefault(k[:-2]+k[-1],[]).append(x);T.append([tl,k[-1],x[0]])
+I=json.load(open(R+'stadt/t/index.json'));I['fl']=FL;json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
+# комната ученика (zimmer.txt)
+ZD,ZO,ZV,ZM={},{},[],{'de':{},'en':{}}
+for n,l in enumerate(open(R+'tools/stadt/zimmer.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'D':9,'O':13,'V':3,'M':5}[k],(n,len(r),l[:60])
+    if k=='D': ZD[r[0]]=r
+    elif k=='O': ZO[r[0]]=r
+    elif k=='V': ZV.append(r)
+    else:
+        for tl,x in(('de',D_(r[1:])),('en',E_(r[1:]))): ZM[tl].setdefault(r[0],[]).append(x);T.append([tl,'f',x[0]])
+AR=lambda w,f:{'a':{'der':'den','die':'die','das':'das'},'d':{'der':'dem','die':'der','das':'dem'}}[f][w[:3]]+w[3:]
+DP={'die Stiefel':'den Stiefeln','die Bücher':'den Büchern'};DA=lambda w:DP.get(w) or AR(w,'d')
+FD=lambda w:{'der':'der','die':'dem','das':'der'}[w[:3]]+w[3:] if w not in DP else 'den'+w[3:]      # ошибка в роде
+PR={'neben':('neben','next to','біля','возле',('next','next of')),'vor':('vor','in front of','перед','перед',('in front','before of')),'hinter':('hinter','behind','за','за',('behind of','back of')),'auf':('auf','on','на','на',('in','to'))}
+INS={'kerze':('свічкою','свечой'),'sessel':('кріслом','креслом'),'radio':('радіо','радио'),'lampe':('лампою','лампой')};LOK={'sessel':('кріслі','кресле'),'stuhl':('стільці','стуле'),'buecher':('книжках','книгах')}
+def ziel(q,x):
+    """→ {rel, z, hin/wo/ошибки на обоих языках}"""
+    if ':' not in x:
+        o=ZO[x];return {'r':o[1].split(':')[0],'z':o[1].split(':')[1],'de':[o[2],o[3],o[4],o[5]],'en':[o[6],o[6],o[7],o[8]],'uk':[o[9],o[10]],'ru':[o[11],o[12]]}
+    r,z=x.split(':');w=ZD[z];p=PR[r];uk=(p[2]+' '+(w[5] if r=='auf' else w[6] if r=='neben' else INS[z][0]));ru=(p[3]+' '+(w[7] if r=='auf' else w[8] if r=='neben' else INS[z][1]))
+    return {'r':r,'z':z,'de':[f"{p[0]} {AR(w[1],'a') if not w[3] else w[1]}",f"{p[0]} {DA(w[1])}",f"{p[0]} {AR(w[1],'a') if not w[3] else w[1]}",f"{p[0]} {FD(w[1])}"],'en':[f"{p[1]} the {w[4]}"]*2+[f"{q_} the {w[4]}" for q_ in p[4]],'uk':[uk,'на '+LOK[z][0] if r=='auf' else uk],'ru':[ru,'на '+LOK[z][1] if r=='auf' else ru]}
+VB={'s':('Stell','steht','stehen','Постав','Поставь','стоїть','стоит','стоять','стоят'),'l':('Leg','liegt','liegen','Поклади','Положи','лежить','лежит','лежать','лежат'),'z':('Setz','sitzt','sitzen','Посади','Посади','сидить','сидит','сидять','сидят')}
+gr=lambda s:s[0].upper()+s[1:]
+def bitte(n,x,frage):
+    w,v,z=ZD[n],VB[ZD[n][2]],ziel(n,x);ak=AR(w[1],'a') if not w[3] else w[1];o={}
+    for tl in('de','en'):
+        if tl=='de': c=f"{v[0]} {ak} {z['de'][0]}!";fr=f"Wo {v[2] if w[3] else v[1]} {w[1]} jetzt?";A=[[1,gr(z['de'][1])+'.'],[0,gr(z['de'][2])+'.','де? → '+z['de'][1],'где? → '+z['de'][1]],[0,gr(z['de'][3])+'.','→ '+z['de'][1],'→ '+z['de'][1]]];S=[[1,c],[0,f"{v[0]} {ak} {z['de'][1]}!",'куди? → '+z['de'][0],'куда? → '+z['de'][0]],[0,f"{v[0]} {w[1] if w[1]!=ak else DA(w[1])} {z['de'][0]}!",'кого/що? → '+ak,'кого/что? → '+ak]]
+        else: c=f"Put the {w[4]} {z['en'][0]}!";fr=f"Where {'are' if w[3] else 'is'} the {w[4]} now?";A=[[1,gr(z['en'][0])+'.'],*[[0,gr(q)+'.','→ '+z['en'][0],'→ '+z['en'][0]] for q in z['en'][2:]]];S=[[1,c],[0,f"Put {w[4]} {z['en'][0]}!",f'the {w[4]}',f'the {w[4]}'],[0,f"Put the {w[4]} {z['en'][2]}!",'→ '+z['en'][0],'→ '+z['en'][0]]]
+        ub=[f"{v[3]} {w[5]} {z['uk'][0]}!",f"{v[4]} {w[7]} {z['ru'][0]}!"];o[tl]={'n':n,'r':z['r'],'z':z['z'],'t':[c,*ub]}
+        if frage: o[tl]['f']=[fr,'Де це тепер?','Где это теперь?'];o[tl]['a']=[[q[0],q[1],gr(z['uk'][1])+'.' if q[0] else '',gr(z['ru'][1])+'.' if q[0] else '',*q[2:]] for q in A]
+        o[tl]['s']=[[q[0],q[1],ub[0] if q[0] else '',ub[1] if q[0] else '',*q[2:]] for q in S]
+    return o
+DJ={j['n']:j for j in json.load(open(R+'stadt/d/dinge.json'))};ZI={tl:{'m':ZM[tl],'w':{n:[r[1] if tl=='de' else ('' if r[3] else 'an ' if r[4][0] in 'aeiou' else 'a ')+r[4],DJ[n]['uk'],DJ[n]['ru']] for n,r in ZD.items()},'v':[]} for tl in('de','en')}
+for neu,bi,ich in ZV:
+    B1=[bitte(*x.rstrip('*').split('>'),x.endswith('*')) for x in bi.split(';')];I1=bitte(*ich.split('>'),False)
+    for tl in ZI:
+        for q in B1+[I1]:
+            for L_ in(q[tl]['s'],q[tl].get('a') or [[0,1],[0,2]]): assert len({z[1] for z in L_})==len(L_),(tl,L_)
+        ZI[tl]['v'].append({'neu':neu.split(','),'b':[{k:v for k,v in q[tl].items() if k!='s'} for q in B1],'i':{k:v for k,v in I1[tl].items() if k!='t'}});T+=[[tl,'f',q[tl]['t'][0]] for q in B1]+[[tl,'f',q[tl]['f'][0]] for q in B1 if 'f' in q[tl]]+[[tl,'f',q[tl]['a'][0][1]] for q in B1 if 'a' in q[tl]]+[[tl,'f',I1[tl]['s'][0][1]]]
+for tl in ZI: json.dump(ZI[tl],open(R+f'stadt/t/{tl}/zimmer.json','w'),ensure_ascii=False,separators=(',',':'))
 # второй слой: действия (taten.txt)
 E2={'de':{},'en':{}};c=None
 for n,l in enumerate(open(R+'tools/stadt/taten.txt',encoding='utf8'),1):
