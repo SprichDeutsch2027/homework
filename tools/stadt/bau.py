@@ -279,6 +279,69 @@ for neu,bi,ich in ZV:
             for L_ in(q[tl]['s'],q[tl].get('a') or [[0,1],[0,2]]): assert len({z[1] for z in L_})==len(L_),(tl,L_)
         ZI[tl]['v'].append({'neu':neu.split(','),'b':[{k:v for k,v in q[tl].items() if k!='s'} for q in B1],'i':{k:v for k,v in I1[tl].items() if k!='t'}});T+=[[tl,'f',q[tl]['t'][0]] for q in B1]+[[tl,'f',q[tl]['f'][0]] for q in B1 if 'f' in q[tl]]+[[tl,'f',q[tl]['a'][0][1]] for q in B1 if 'a' in q[tl]]+[[tl,'f',I1[tl]['s'][0][1]]]
 for tl in ZI: json.dump(ZI[tl],open(R+f'stadt/t/{tl}/zimmer.json','w'),ensure_ascii=False,separators=(',',':'))
+# улица: что говорят о вещах по дороге (strasse.txt)
+SR={'de':{},'en':{}};n_=v_=None
+for n,l in enumerate(open(R+'tools/stadt/strasse.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'=':2,'H':4,'+':4,'-':3,'~':3}[k],(n,l)
+    if k=='=':
+        n_,v_=r
+        for tl in SR: SR[tl][n_]=[v_,None,[]]
+    elif k=='H':
+        for tl,x in(('de',D_(r)),('en',E_(r))): SR[tl][n_][1]=x;T.append([tl,v_,x[0]])
+    elif k=='+': SR['de'][n_][2].append([1,*D_(r)]);SR['en'][n_][2].append([1,*E_(r)]);T+=[['de','f',r[0]],['en','f',r[1]]]
+    else: SR['de' if k=='-' else 'en'][n_][2].append([0,r[0],'','',*r[1:]])
+for tl in SR:
+    assert all(len(x[2])==3 for x in SR[tl].values());json.dump(SR[tl],open(R+f'stadt/t/{tl}/strasse.json','w'),ensure_ascii=False,separators=(',',':'))
+q=open(R+'stadt/viertel.js',encoding='utf8').read();q=q[q.index('export const WORT='):];q=q[:q.index('};')]
+for w in re.findall(r"\w+:\['([^\n]*?)',[\d.]+\]",q):
+    f=w.split("','");T+=[['de','f',f[0]],['en','f',f[1]],['de','f',f[4]],['en','f',f[5]]]
+# сюжет места: хозяин рассказывает о вещах, потом ученик помогает (rundgang.txt)
+RG={};c=None
+for n,l in enumerate(open(R+'tools/stadt/rundgang.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'@':3,'G':4,'Z':5,'F':5,'E':4}[k],(n,l[:70])
+    if k=='@': c=int(r[0]);RG[c]={'c':r[1:],'G':None,'z':[],'f':[],'E':None}
+    elif k in 'GE': RG[c][k]=r
+    else: RG[c][k.lower()].append([[d[0] for d in DE[c]['d']].index(r[0]),r[1:]])
+for c,x in RG.items():
+    assert len(x['z'])==5 and len(x['f'])==3 and x['G'] and x['E'],c;v='f' if 'female' in DE[c]['wirt'][0] else 'm'
+    for tl,f in(('de',D_),('en',E_)):
+        p=R+f'stadt/t/{tl}/{c:03d}.json';j=json.load(open(p));j['g']={'c':x['c'],'G':f(x['G']),'z':[[i,f(q)] for i,q in x['z']],'f':[[i,f(q)] for i,q in x['f']],'E':f(x['E'])};json.dump(j,open(p,'w'),ensure_ascii=False,separators=(',',':'));T+=[[tl,v,q[0]] for q in[j['g']['G'],j['g']['E'],*[q[1] for q in j['g']['z']+j['g']['f']]]]
+# «Das ist ein Hut.» — так житель называет вещь, на которую показали по ошибке (dasIst в stadt.js)
+# дела на улице (freizeit.txt)
+FZ={tl:{'s':{},'k':[],'m':[],'w':[]} for tl in('de','en')}
+for n,l in enumerate(open(R+'tools/stadt/freizeit.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'S':5,'K':13,'M':6,'W':4,'X':4,'+':2,'-':2}[k],(n,len(r),l[:80])
+    if k=='S':
+        kk,v=r[0].split()
+        for tl,x in(('de',D_(r[1:])),('en',E_(r[1:]))): FZ[tl]['s'][kk+v]=x;T.append([tl,v,x[0]])
+    elif k=='K':
+        FZ['de']['k'].append({'n':r[0],'t':D_(r[1:5]),'a':[[1,r[5],r[11],r[12]],[0,r[7],'','','де? → '+r[5].rstrip('.'),'где? → '+r[5].rstrip('.')],[0,r[8],'','','хибний артикль: '+r[5].rstrip('.'),'неверный артикль: '+r[5].rstrip('.')]]})
+        FZ['en']['k'].append({'n':r[0],'t':E_(r[1:5]),'a':[[1,r[6],r[11],r[12]],[0,r[9],'','',r[6].rstrip('.').lower(),r[6].rstrip('.').lower()],[0,r[10],'','',r[6].rstrip('.').lower(),r[6].rstrip('.').lower()]]});T+=[['de','m',r[1]],['en','m',r[2]],['de','f',r[5]],['en','f',r[6]]]
+    elif k=='M':
+        w=next(w for w in WA if w[1]==r[0]);art,_,nn=r[0].partition(' ');pl=nn=='Stiefel';en=w[7];eb=re.sub(r'^an? ','',en)
+        ih={'der':'Ihr','das':'Ihr','die':'Ihre'}[art];fa='Ihr' if ih=='Ihre' else 'Ihre'
+        for tl,x in(('de',D_(r[2:])),('en',E_(r[2:]))): T.append([tl,r[1],x[0]])
+        d1=f"Hier {'sind' if pl else 'ist'} {ih} {nn}!";d2=[f"Hier {'sind' if pl else 'ist'} {fa} {nn}!",f"Hier {'ist' if pl else 'sind'} {ih} {nn}!"];e1=f"Here {'are' if pl else 'is'} your {eb}!";e2=[f"Here {'is' if pl else 'are'} your {eb}!",f"Here {'are' if pl else 'is'} you {eb}!"]
+        FZ['de']['m'].append([w[5],r[1],D_(r[2:]),[[1,d1,'',''],[0,d2[0],'','',f'{r[0]} → {ih}',f'{r[0]} → {ih}'],[0,d2[1],'','',('багато → sind' if pl else 'одна річ → ist'),('много → sind' if pl else 'одна вещь → ist')]],w[4],r[0]])
+        FZ['en']['m'].append([w[5],r[1],E_(r[2:]),[[1,e1,'',''],[0,e2[0],'','',('багато → are' if pl else 'одна річ → is'),('много → are' if pl else 'одна вещь → is')],[0,e2[1],'','','твій, ваш → your','твой, ваш → your']],w[4],en]);T+=[['de','f',d1],['en','f',e1]]
+    elif k=='W':
+        for tl,x in(('de',D_(r)),('en',E_(r))): FZ[tl]['w'].append({'w':x,'a':[]});T.append([tl,'f',x[0]])
+    elif k=='X':
+        for tl,x in(('de',D_(r)),('en',E_(r))): FZ[tl]['w'][-1]['x']=x;T.append([tl,'f',x[0]])
+    else:
+        for i,tl in enumerate(('de','en')): FZ[tl]['w'][-1]['a'].append([int(k=='+'),r[i]])
+ZW={'de':{6:'sechs',8:'acht',9:'neun',10:'zehn',15:'fünfzehn',20:'zwanzig',25:'fünfundzwanzig',28:'achtundzwanzig',30:'dreißig',35:'fünfunddreißig',40:'vierzig',50:'fünfzig'},'en':{6:'six',8:'eight',9:'nine',10:'ten',15:'fifteen',20:'twenty',25:'twenty-five',28:'twenty-eight',30:'thirty',35:'thirty-five',40:'forty',50:'fifty'}}
+for tl in FZ:
+    for m in FZ[tl]['m']:
+        z=ZW[tl][m[4]];q=[[1,f'Das kostet {z} Euro.','',''],[0,f'Das kosten {z} Euro.','','','das → kostet','das → kostet'],[0,f'Das kostet {z} Euros.','','','Euro — без -s','Euro — без -s']] if tl=='de' else [[1,f"That's {z} euros.",'',''],[0,f"That's {z} euro.",'','',f'{z} → euros',f'{z} → euros'],[0,f'That are {z} euros.','','',"that → that's","that → that's"]]
+        m.append(q);T.append([tl,'f',q[0][1]])
+    assert all(len(w['a'])==3 and 'x' in w for w in FZ[tl]['w']);json.dump(FZ[tl],open(R+f'stadt/t/{tl}/freizeit.json','w'),ensure_ascii=False,separators=(',',':'))
 # второй слой: действия (taten.txt)
 E2={'de':{},'en':{}};c=None
 for n,l in enumerate(open(R+'tools/stadt/taten.txt',encoding='utf8'),1):

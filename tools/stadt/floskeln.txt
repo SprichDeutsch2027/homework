@@ -22,3 +22,61 @@ ich f|Hier ist er!|Here it is!|Ось він!|Вот он!
 ich f|Hier ist sie!|Here they are!|Ось вона!|Вот она!
 ich f|Hier ist es!|Here it is!|Ось воно!|Вот оно!
 ich f|Hier sind sie!|Here they are!|Ось вони!|Вот они!
+# x_… — житель объясняет ошибку (stadt/fehler.js): вид ошибки → короткая фраза. Дальше он говорит верную фразу целиком
+x_wo f|Fast! Wo? Da brauchen wir den Dativ.|Almost! Listen, where is it?|Майже! Де? Тут потрібен Dativ.|Почти! Где? Здесь нужен Dativ.
+x_wo m|Nicht ganz. Man fragt „wo“, also kommt der Dativ.|Not quite. Think about where it is.|Не зовсім. Питаємо «де», тож тут Dativ.|Не совсем. Вопрос «где», значит, здесь Dativ.
+x_wohin f|Fast! Wohin? Da brauchen wir den Akkusativ.|Almost! Listen, where to?|Майже! Куди? Тут потрібен Akkusativ.|Почти! Куда? Здесь нужен Akkusativ.
+x_wohin m|Nicht ganz. Man fragt „wohin“, also kommt der Akkusativ.|Not quite. Think about where it goes.|Не зовсім. Питаємо «куди», тож тут Akkusativ.|Не совсем. Вопрос «куда», значит, здесь Akkusativ.
+x_wem f|Fast! Die Frage ist: wem? Also Dativ.|Almost! After the verb we need a different form.|Майже! Питання: кому? Тобто Dativ.|Почти! Вопрос: кому? Значит, Dativ.
+x_wem m|Nicht ganz. Wem? Hier steht der Dativ.|Not quite. This little word changes here.|Не зовсім. Кому? Тут стоїть Dativ.|Не совсем. Кому? Здесь стоит Dativ.
+x_wen f|Fast! Die Frage ist: wen oder was? Also Akkusativ.|Almost! After this verb we need a different form.|Майже! Питання: кого або що? Тобто Akkusativ.|Почти! Вопрос: кого или что? Значит, Akkusativ.
+x_wen m|Nicht ganz. Wen oder was? Hier steht der Akkusativ.|Not quite. The word after the verb changes here.|Не зовсім. Кого або що? Тут стоїть Akkusativ.|Не совсем. Кого или что? Здесь стоит Akkusativ.
+x_dat f|Vorsicht! Nach diesem kleinen Wort kommt immer der Dativ.|Careful! After this little word we need another form.|Обережно! Після цього слівця завжди Dativ.|Осторожно! После этого словечка всегда Dativ.
+x_dat m|Fast! Dieses kleine Wort mag nur den Dativ.|Almost! This little word needs another form after it.|Майже! Це слівце любить лише Dativ.|Почти! Это словечко любит только Dativ.
+x_akk f|Vorsicht! Hier kommt danach immer der Akkusativ.|Careful! What comes next has another form.|Обережно! Далі тут завжди Akkusativ.|Осторожно! Дальше здесь всегда Akkusativ.
+x_akk m|Fast! Danach kommt hier immer der Akkusativ.|Almost! What comes after it changes.|Майже! Після цього тут завжди Akkusativ.|Почти! После этого здесь всегда Akkusativ.
+x_art f|Achtung, der Artikel passt nicht zum Wort!|Careful, that's the wrong little word in front!|Увага, артикль не підходить до слова!|Внимание, артикль не подходит к слову!
+x_art m|Fast! Nur der Artikel ist anders.|Almost! Only the little word in front is different.|Майже! Лише артикль інший.|Почти! Только артикль другой.
+x_zwei f|Die Wörter sind richtig, aber das Verb steht an zweiter Stelle.|The words are right, but the order is different.|Слова правильні, але дієслово стоїть на другому місці.|Слова верные, но глагол стоит на втором месте.
+x_zwei m|Fast! Das Verb möchte immer auf Platz zwei.|Almost! The words go in a different order.|Майже! Дієслово завжди хоче на друге місце.|Почти! Глагол всегда хочет на второе место.
+x_ende f|Fast! Hier wartet das Verb bis zum Ende.|Almost! Listen to where the verb goes.|Майже! Тут дієслово чекає аж до кінця.|Почти! Здесь глагол ждёт до самого конца.
+x_ende m|Die Wörter stimmen, aber das Verb steht hier ganz am Ende.|The words are right, but the verb goes somewhere else.|Слова правильні, але дієслово тут у самому кінці.|Слова верные, но глагол здесь в самом конце.
+x_frage f|Bei der Frage ist die Reihenfolge anders.|In a question the order is different.|У питанні порядок слів інший.|В вопросе порядок слов другой.
+x_frage m|Eine Frage? Dann tauschen zwei Wörter den Platz.|A question? Then two words change places.|Питання? Тоді два слова міняються місцями.|Вопрос? Тогда два слова меняются местами.
+x_trenn f|Dieses Verb hat zwei Teile. Der kleine Teil kommt ans Ende.|This verb has two parts. Listen!|Це дієслово має дві частини. Мала частина йде в кінець.|У этого глагола две части. Маленькая часть идёт в конец.
+x_trenn m|Fast! Das Verb geht hier auseinander.|Almost! The verb comes apart here.|Майже! Дієслово тут розділяється.|Почти! Глагол здесь разделяется.
+x_hilfs f|Haben oder sein? Hier ist es genau umgekehrt.|Have or be? Here it's the other one.|Haben чи sein? Тут якраз навпаки.|Haben или sein? Здесь как раз наоборот.
+x_hilfs m|Fast! Haben und sein sind hier vertauscht.|Almost! Have and be are mixed up here.|Майже! Haben і sein тут переплутані.|Почти! Haben и sein здесь перепутаны.
+x_inf f|Fast! Hier bleibt das Verb in der Grundform.|Almost! Here we just need the simple verb.|Майже! Тут дієслово лишається в початковій формі.|Почти! Здесь глагол остаётся в начальной форме.
+x_inf m|Nicht ganz. Das zweite Verb verändert sich nicht.|Not quite. The second verb doesn't change.|Не зовсім. Друге дієслово не змінюється.|Не совсем. Второй глагол не меняется.
+x_form f|Fast richtig! Nur ein Wort hat eine andere Form.|Almost right! Just one word is different.|Майже правильно! Лише одне слово має іншу форму.|Почти верно! Только у одного слова другая форма.
+x_form m|Ich verstehe es, aber man sagt es ein bisschen anders.|I get it, but we say it a little differently.|Зрозуміло, але кажуть трохи інакше.|Понятно, но говорят немного иначе.
+x_prae f|Hier passt ein anderes kleines Wort.|We need a different little word here.|Тут підходить інше слівце.|Здесь подходит другое словечко.
+x_prae m|Fast! Nur das kleine Wort ist anders.|Almost! Only the little word is different.|Майже! Лише слівце інше.|Почти! Только словечко другое.
+x_ohne f|Ein Wort ist zu viel!|There's one word too many!|Одне слово зайве!|Одно слово лишнее!
+x_ohne m|Fast! Ein Wort brauchen wir hier gar nicht.|Almost! We don't need one of those words.|Майже! Одне слово тут зовсім не потрібне.|Почти! Одно слово здесь совсем не нужно.
+x_zahl f|Eins oder viele? Hören wir noch einmal genau hin!|One or many? Let's listen again!|Одне чи багато? Послухаймо ще раз уважно!|Одно или много? Послушаем ещё раз внимательно!
+x_zahl m|Moment, wie viele sind das denn?|Wait, how many are there?|Хвилинку, а скільки ж їх?|Минутку, а сколько же их?
+x_platz f|Alle Wörter sind da, nur die Reihenfolge ist anders.|All the words are there, only the order is different.|Усі слова є, лише порядок інший.|Все слова есть, только порядок другой.
+x_platz m|Gute Wörter, falsche Reihenfolge!|Good words, wrong order!|Гарні слова, хибний порядок!|Хорошие слова, неверный порядок!
+x_wort f|Oh, das Wort bedeutet etwas anderes!|Oh, that word means something else!|Ой, це слово означає інше!|Ой, это слово значит другое!
+x_wort m|Vorsicht, zwei ähnliche Wörter! Das hier heißt etwas anderes.|Careful, two similar words! This one means something else.|Обережно, два схожі слова! Це означає інше.|Осторожно, два похожих слова! Это значит другое.
+x_sinn f|Hm, das passt hier nicht ganz.|Hm, that doesn't quite fit here.|Гм, це тут не зовсім підходить.|Гм, это здесь не совсем подходит.
+x_sinn m|Moment, das passt nicht zusammen.|Wait, that doesn't add up.|Хвилинку, це не сходиться.|Минутку, это не сходится.
+x_rest f|Fast! Hören wir noch einmal genau hin.|Almost! Let's listen again carefully.|Майже! Послухаймо ще раз уважно.|Почти! Послушаем ещё раз внимательно.
+x_rest m|Beinahe! Es klingt ein bisschen anders.|So close! It sounds a little different.|Майже! Це звучить трохи інакше.|Почти! Это звучит немного иначе.
+x_ding f|Nein, das ist etwas anderes.|No, that's something else.|Ні, це щось інше.|Нет, это что-то другое.
+x_ding m|Nein, das meine ich nicht.|No, that's not what I mean.|Ні, я не про це.|Нет, я не об этом.
+x_jetzt f|Und jetzt noch einmal!|And now once more!|А тепер ще раз!|А теперь ещё раз!
+x_jetzt m|Und noch ein Versuch!|Give it another try!|Ще одна спроба!|Ещё одна попытка!
+# дорога (gang.js)
+los f|Gehen wir! Es ist nicht weit.|Let's go! It's not far.|Ходімо! Це недалеко.|Идём! Это недалеко.
+los m|Also los! Hier entlang.|All right, this way!|Тож ходімо! Сюди.|Ну, пойдём! Сюда.
+fern f|Das ist ein Stück. Da vorne fährt die Bahn!|It's quite a way. The tram stops right over there!|Це далеченько. Он там ходить трамвай!|Это далековато. Вон там ходит трамвай!
+fern m|Zu Fuß ist es weit. Nehmen wir die Bahn?|It's a long walk. Should we take the tram?|Пішки далеко. Сядемо на трамвай?|Пешком далеко. Сядем на трамвай?
+wart f|Hier bin ich! Alles gut?|I'm over here! Everything okay?|Я тут! Усе гаразд?|Я здесь! Всё в порядке?
+wart m|Hier geht es weiter!|It's this way!|Нам сюди!|Нам сюда!
+da f|So, da sind wir!|Here we are!|Ну ось, ми на місці!|Ну вот, мы на месте!
+da m|Hier ist es schon!|This is it!|Ось ми й прийшли!|Вот мы и пришли!
+karte f|Moment, wir brauchen noch Fahrkarten!|Wait, we still need tickets!|Хвилинку, нам ще потрібні квитки!|Минутку, нам ещё нужны билеты!
+karte m|Fahrkarten nicht vergessen!|Don't forget the tickets!|Не забудьмо про квитки!|Не забудем про билеты!

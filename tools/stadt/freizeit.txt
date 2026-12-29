@@ -1,0 +1,95 @@
+# Дела на улице (stadt/freizeit.js). bau.py → stadt/t/<язык>/freizeit.json
+# S ключ голос|de|en|uk|ru — реплики   K вещь улицы|de куда|en куда|uk|ru|de где|en где|de ошибка1|de ошибка2|en ошибка1|en ошибка2|uk где|ru где|почему uk|почему ru
+S k0 m|Hallo! Heute sind es viel zu viele Pakete. Bringst du drei davon weg?|Hi! There are way too many packages today. Will you deliver three of them?|Привіт! Сьогодні забагато пакунків. Віднесеш три з них?|Привет! Сегодня слишком много посылок. Отнесёшь три из них?
+S kwo m|Angekommen? Wo ist das Paket jetzt?|Did it get there? Where's the package now?|Уже на місці? Де тепер пакунок?|Уже на месте? Где теперь посылка?
+S knein m|Hm, das ist der falsche Ort. Hör noch einmal genau zu!|Hm, that's the wrong place. Listen carefully again!|Гм, це не те місце. Послухай ще раз уважно!|Гм, это не то место. Послушай ещё раз внимательно!
+S kgut m|Super, genau da!|Great, right there!|Супер, саме там!|Супер, именно там!
+S kende m|Alle drei sind da! Hier ist dein Lohn.|All three are there! Here's your pay.|Усі три на місці! Ось твоя платня.|Все три на месте! Вот твоя плата.
+S m0 f|Ich muss kurz weg! Passt du auf meinen Stand auf?|I have to go for a minute! Will you watch my stall?|Мені треба ненадовго відійти! Приглянеш за моєю яткою?|Мне нужно ненадолго отойти! Присмотришь за моим прилавком?
+S mpreis f|Genau das habe ich gesucht! Was kostet das?|That's exactly what I was looking for! How much is it?|Саме це я й шукаю! Скільки це коштує?|Именно это я и ищу! Сколько это стоит?
+S mpreis m|Perfekt, das nehme ich! Wie teuer ist das?|Perfect, I'll take it! What does it cost?|Чудово, беру! Яка ціна?|Отлично, беру! Какая цена?
+S mende f|Du hast ja alles verkauft! Danke, das ist für dich.|You sold everything! Thanks, this is for you.|Та ти все розпродаєш! Дякую, це тобі.|Да ты всё распродаёшь! Спасибо, это тебе.
+K brunnen|Stell das Paket bitte neben den Brunnen!|Put the package next to the fountain, please!|Постав пакунок біля фонтана!|Поставь посылку возле фонтана!|Neben dem Brunnen.|Next to the fountain.|Neben den Brunnen.|Neben der Brunnen.|Next the fountain.|Next of the fountain.|Біля фонтана.|Возле фонтана.
+K tanne|Stell das Paket bitte unter den Weihnachtsbaum!|Put the package under the Christmas tree, please!|Постав пакунок під ялинку!|Поставь посылку под ёлку!|Unter dem Weihnachtsbaum.|Under the Christmas tree.|Unter den Weihnachtsbaum.|Unter der Weihnachtsbaum.|Under of the Christmas tree.|Down the Christmas tree.|Під ялинкою.|Под ёлкой.
+K halt|Stell das Paket bitte an die Haltestelle!|Put the package at the tram stop, please!|Постав пакунок на зупинці!|Поставь посылку на остановке!|An der Haltestelle.|At the tram stop.|An die Haltestelle.|An dem Haltestelle.|On the tram stop.|At tram stop.|На зупинці.|На остановке.
+K mann|Stell das Paket bitte neben den Schneemann!|Put the package next to the snowman, please!|Постав пакунок біля сніговика!|Поставь посылку возле снеговика!|Neben dem Schneemann.|Next to the snowman.|Neben den Schneemann.|Neben der Schneemann.|Next the snowman.|Next from the snowman.|Біля сніговика.|Возле снеговика.
+K rad|Stell das Paket bitte neben das rote Fahrrad!|Put the package next to the red bike, please!|Постав пакунок біля червоного велосипеда!|Поставь посылку возле красного велосипеда!|Neben dem roten Fahrrad.|Next to the red bike.|Neben das rote Fahrrad.|Neben der roten Fahrrad.|Next the red bike.|Next to the bike red.|Біля червоного велосипеда.|Возле красного велосипеда.
+K rh|Stell das Paket bitte vor das Rathaus!|Put the package in front of the city hall, please!|Постав пакунок перед ратушею!|Поставь посылку перед ратушей!|Vor dem Rathaus.|In front of the city hall.|Vor das Rathaus.|Vor der Rathaus.|In front the city hall.|Before of the city hall.|Перед ратушею.|Перед ратушей.
+K bh|Stell das Paket bitte vor den Bahnhof!|Put the package in front of the train station, please!|Постав пакунок перед вокзалом!|Поставь посылку перед вокзалом!|Vor dem Bahnhof.|In front of the train station.|Vor den Bahnhof.|Vor der Bahnhof.|In front the train station.|Front of the train station.|Перед вокзалом.|Перед вокзалом.
+K taxi|Stell das Paket bitte neben das Taxi!|Put the package next to the taxi, please!|Постав пакунок біля таксі!|Поставь посылку возле такси!|Neben dem Taxi.|Next to the taxi.|Neben das Taxi.|Neben der Taxi.|Next the taxi.|Next at the taxi.|Біля таксі.|Возле такси.
+K bank|Leg das Paket bitte auf die Bank!|Put the package on the bench, please!|Поклади пакунок на лавку!|Положи посылку на скамейку!|Auf der Bank.|On the bench.|Auf die Bank.|Auf dem Bank.|In the bench.|On bench.|На лавці.|На скамейке.
+K stand|Stell das Paket bitte vor den Stand mit dem Lebkuchen!|Put the package in front of the gingerbread stall, please!|Постав пакунок перед яткою з пряниками!|Поставь посылку перед прилавком с пряниками!|Vor dem Stand mit dem Lebkuchen.|In front of the gingerbread stall.|Vor den Stand mit dem Lebkuchen.|Vor der Stand mit dem Lebkuchen.|In front the gingerbread stall.|Front of the gingerbread stall.|Перед яткою з пряниками.|Перед прилавком с пряниками.
+# M товар|голос|de чего хочет|en|uk|ru — покупатель не называет вещь
+M der Teddybär|f|Mein Enkel kann nicht schlafen. Er braucht etwas Weiches zum Kuscheln.|My grandson can't sleep. He needs something soft to cuddle.|Мій онук не може заснути. Йому потрібне щось м’яке, щоб обіймати.|Мой внук не может заснуть. Ему нужно что-то мягкое, чтобы обнимать.
+M die Teekanne|m|Bei mir gibt es jeden Tag um fünf Tee. Aber meine ist gestern kaputtgegangen!|I have tea every day at five. But mine broke yesterday!|У мене щодня о п’ятій чай. Але мій учора розбився!|У меня каждый день в пять чай. Но мой вчера разбился!
+M die Kamera|f|Morgen fliege ich nach Italien. Ich möchte alles fotografieren!|I'm flying to Italy tomorrow. I want to take pictures of everything!|Завтра я лечу до Італії. Хочу все фотографувати!|Завтра я лечу в Италию. Хочу всё фотографировать!
+M der Wecker|m|Ich komme jeden Morgen zu spät zur Arbeit. Mein Chef ist schon böse!|I'm late for work every morning. My boss is already angry!|Я щоранку запізнююся на роботу. Шеф уже сердиться!|Я каждое утро опаздываю на работу. Шеф уже сердится!
+M der Spiegel|f|Ich habe einen neuen Mantel. Zu Hause kann ich nicht sehen, wie er aussieht!|I have a new coat. At home I can't see what it looks like!|У мене нове пальто. Удома я не бачу, який у нього вигляд!|У меня новое пальто. Дома я не вижу, как оно смотрится!
+M die Stehlampe|m|Abends möchte ich im Sessel lesen, aber es ist zu dunkel.|In the evening I'd like to read in my armchair, but it's too dark.|Увечері хочу читати в кріслі, але там затемно.|Вечером хочу читать в кресле, но там слишком темно.
+M das Regal|f|Meine Bücher liegen überall auf dem Boden. So geht das nicht weiter!|My books are all over the floor. It can't go on like this!|Мої книжки лежать по всій підлозі. Так далі не можна!|Мои книги лежат по всему полу. Так дальше нельзя!
+M der Teppich|m|Morgens steige ich aus dem Bett, und der Boden ist eiskalt!|In the morning I get out of bed and the floor is freezing!|Уранці я встаю з ліжка, а підлога крижана!|Утром я встаю с кровати, а пол ледяной!
+M die Gitarre|f|Meine Tochter möchte Musik machen, aber ein Klavier ist zu groß für uns.|My daughter wants to make music, but a piano is too big for us.|Донька хоче грати музику, але піаніно для нас завелике.|Дочка хочет играть музыку, но пианино для нас слишком большое.
+M der Hut|m|Mein Großvater geht nie ohne etwas auf dem Kopf aus dem Haus.|My grandfather never leaves the house without something on his head.|Мій дідусь ніколи не виходить із дому без чогось на голові.|Мой дедушка никогда не выходит из дома без чего-нибудь на голове.
+M die Stiefel|f|So viel Schnee! Und ich habe nur Turnschuhe an.|So much snow! And I'm only wearing sneakers.|Стільки снігу! А я в самих кросівках.|Столько снега! А я в одних кроссовках.
+M der Helm|m|Mein Sohn lernt gerade Rad fahren. Ich möchte, dass ihm nichts passiert.|My son is just learning to ride a bike. I don't want anything to happen to him.|Син якраз вчиться кататися на велосипеді. Хочу, щоб із ним нічого не сталося.|Сын как раз учится кататься на велосипеде. Хочу, чтобы с ним ничего не случилось.
+# W выражение de|en|значение uk|ru   X пример   + когда так говорят   - нет
+W Ich drücke dir die Daumen!|Fingers crossed!|Тримаю за тебе кулаки!|Держу за тебя кулаки!
+X Morgen ist deine Prüfung? Ich drücke dir die Daumen!|Your exam is tomorrow? Fingers crossed!|Завтра твій іспит? Тримаю кулаки!|Завтра твой экзамен? Держу кулаки!
++ Jemand hat morgen eine Prüfung.|Someone has an exam tomorrow.
+- Jemand hat sich am Finger verletzt.|Someone hurt their finger.
+- Jemand hat seinen Schlüssel verloren.|Someone lost their key.
+W Das ist mir wurst!|I don't care either way!|Мені байдуже!|Мне всё равно!
+X Rot oder blau? Das ist mir wurst!|Red or blue? I don't care either way!|Червоне чи синє? Мені байдуже!|Красное или синее? Мне всё равно!
++ Beide Farben sind okay.|Both colors are okay.
+- Jemand hat großen Hunger.|Someone is really hungry.
+- Jemand ist sehr böse.|Someone is very angry.
+W Da haben wir den Salat!|Now we're in trouble!|Оце так халепа!|Вот так неприятность!
+X Der letzte Bus ist weg. Da haben wir den Salat!|The last bus is gone. Now we're in trouble!|Останній автобус поїхав. Оце халепа!|Последний автобус ушёл. Вот неприятность!
++ Der letzte Bus ist weg.|The last bus is gone.
+- Das Essen ist fertig.|Dinner is ready.
+- Jemand kauft Gemüse.|Someone is buying vegetables.
+W Ich verstehe nur Bahnhof.|It's all Greek to me.|Нічого не розумію.|Ничего не понимаю.
+X Diese Formel? Ich verstehe nur Bahnhof.|This formula? It's all Greek to me.|Ця формула? Нічого не розумію.|Эта формула? Ничего не понимаю.
++ Der Text ist viel zu schwer.|The text is much too difficult.
+- Jemand sucht seinen Zug.|Someone is looking for their train.
+- Jemand plant eine Reise.|Someone is planning a trip.
+W Schwein gehabt!|That was lucky!|Пощастило!|Повезло!
+X Das Glas ist gefallen, aber nicht kaputt. Schwein gehabt!|The glass fell but didn't break. That was lucky!|Склянка впала, але не розбилася. Пощастило!|Стакан упал, но не разбился. Повезло!
++ Das Handy ist gefallen und funktioniert noch.|The phone fell and still works.
+- Jemand hat ein Tier gekauft.|Someone bought an animal.
+- Jemand hat sein Geld verloren.|Someone lost their money.
+W Das ist nur ein Katzensprung.|It's just a stone's throw away.|Це зовсім близько.|Это совсем близко.
+X Zum Bahnhof? Das ist nur ein Katzensprung.|To the station? It's just a stone's throw away.|До вокзалу? Це зовсім близько.|До вокзала? Это совсем близко.
++ Der Weg dauert zwei Minuten.|It takes two minutes to get there.
+- Die Reise dauert drei Tage.|The trip takes three days.
+- Die Katze ist weggelaufen.|The cat ran away.
+W Abwarten und Tee trinken!|Just wait and see!|Поживемо — побачимо!|Поживём — увидим!
+X Die Antwort kommt nächste Woche. Abwarten und Tee trinken!|The answer comes next week. Just wait and see!|Відповідь буде наступного тижня. Поживемо — побачимо!|Ответ будет на следующей неделе. Поживём — увидим!
++ Die Antwort kommt erst nächste Woche.|The answer won't come until next week.
+- In der Küche brennt es!|There's a fire in the kitchen!
+- Der Kellner bringt den Tee.|The waiter is bringing the tea.
+W Ich habe die Nase voll!|I'm fed up!|Мені це набридло!|Мне это надоело!
+X Schon wieder Lärm beim Nachbarn! Ich habe die Nase voll!|Noise at the neighbor's again! I'm fed up!|Знову шум у сусіда! Мені це набридло!|Опять шум у соседа! Мне это надоело!
++ Der Nachbar bohrt schon den dritten Tag.|The neighbor has been drilling for three days.
+- Jemand ist erkältet.|Someone has a cold.
+- Das Essen riecht so gut.|The food smells so good.
+W Das ist Schnee von gestern.|That's old news.|Це вже давно не новина.|Это давно не новость.
+X Sie ziehen um? Das ist doch Schnee von gestern.|They're moving? That's old news.|Вони переїжджають? Це давно не новина.|Они переезжают? Это давно не новость.
++ Das weiß doch schon jeder.|Everybody knows that already.
+- Es hat die ganze Nacht geschneit.|It snowed all night.
+- Morgen wird es kalt.|It'll be cold tomorrow.
+W Jetzt geht's um die Wurst!|It's now or never!|Зараз або ніколи!|Сейчас или никогда!
+X Noch eine Minute! Jetzt geht's um die Wurst!|One minute left! It's now or never!|Ще хвилина! Зараз або ніколи!|Ещё минута! Сейчас или никогда!
++ Das Spiel ist in einer Minute zu Ende.|The game ends in one minute.
+- Der Laden macht gleich zu.|The store is about to close.
+- Niemand hat Hunger.|Nobody is hungry.
+W Hast du Tomaten auf den Augen?|Are you blind?|Ти що, не бачиш?|Ты что, не видишь?
+X Der Schlüssel liegt doch da! Hast du Tomaten auf den Augen?|The key is right there! Are you blind?|Ключ же он там! Ти що, не бачиш?|Ключ же вон там! Ты что, не видишь?
++ Er steht direkt davor und sieht es nicht.|He's standing right in front of it and doesn't see it.
+- Jemand kocht Tomatensuppe.|Someone is making tomato soup.
+- Jemand kauft eine Sonnenbrille.|Someone is buying sunglasses.
+W Du nimmst mir das Wort aus dem Mund!|You took the words right out of my mouth!|Ти кажеш саме те, що я хочу сказати!|Ты говоришь именно то, что я хочу сказать!
+X Pause? Du nimmst mir das Wort aus dem Mund!|A break? You took the words right out of my mouth!|Перерва? Саме це я й хочу сказати!|Перерыв? Именно это я и хочу сказать!
++ Zwei Leute denken genau das Gleiche.|Two people are thinking exactly the same thing.
+- Jemand hat ein Wort vergessen.|Someone forgot a word.
+- Zwei Leute streiten sich.|Two people are arguing.

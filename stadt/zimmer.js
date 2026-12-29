@@ -4,7 +4,7 @@ import{Dinge,TRAG}from'./ding.js?v=13';
 const K='sd_stadt_z',lies=()=>{try{return JSON.parse(localStorage.getItem(K)||'')||{}}catch(e){return{}}};
 export const besuche=tl=>(lies().v||{})[tl]||0;
 export async function zimmer(X){
-  const{B,TL,ui,tr,W,G,St,Ko,SIT,TEST,el,esc,satz,redet,wahl,leer,pause,warte,ping,wieBitte,mensch,kopf,fort,einst,schw,alleWeg,klang,ist,karte,IX,hoch}=X,ue=a=>a[ui==='ru'?2:1];
+  const{B,TL,ui,tr,W,G,St,Ko,SIT,TEST,el,esc,satz,redet,wahl,leer,pause,warte,ping,mensch,kopf,fort,einst,schw,alleWeg,klang,ist,karte,IX,hoch}=X,ue=a=>a[ui==='ru'?2:1];
   St.still();klang(0);leer();document.querySelector('#punkte').innerHTML='';await schw(1);alleWeg();const[o,Z]=await Promise.all([B.zeig('zimmer'),fetch(`stadt/t/${TL}/zimmer.json?v=13`).then(r=>r.json())]);if(!ist())return;
   einst(0);document.body.classList.add('zm');const S=lies();S.v=S.v||{};const nr=S.v[TL]||0,V_=Z.v[nr],D=new Dinge(B,o);window.DD=D;const N=V_?V_.b.length*1+1:0;kopf(tr('Моя кімната','Моя комната'),V_?`${nr+1}/${Z.v.length}`:'',N,0);
   const weg=()=>{document.body.classList.remove('zm');D.weg();document.querySelector('#nm')?.remove()},sag=k=>{const L=Z.m[k];return L[Math.random()*L.length|0]};
@@ -23,7 +23,7 @@ export async function zimmer(X){
   const blick=(x,y,z)=>{const p=B.proj(D.L[0].p.clone().set(x,y,z)),rand=Math.min(90,innerWidth*.2);if(p.x>rand&&p.x<innerWidth-rand||B.rand<.02)return;const a=B.schau,e=Math.max(-B.rand,Math.min(B.rand,a+(p.x-innerWidth/2)/innerWidth*2));let t=0;const f=d=>{if(D.h){B.tick=B.tick.filter(x=>x!==f);return}t=Math.min(1,t+d*1.8);B.schau=a+(e-a)*t*t*(3-2*t);if(t>=1)B.tick=B.tick.filter(x=>x!==f)};B.tick.push(f)};
   const stimmt=b=>{const t=D.finde(b.n);if(!t)return false;if(b.r==='fl')return!t.trag&&b.z.split(',').includes(t.fl.id);if(b.r==='ort'){const[x,z,r]=b.z.split(',').map(Number);return!t.trag&&t.fl.id==='boden'&&Math.hypot(t.z.x-x,(t.z.z-z)*.8)<r}const q=D.finde(b.z);return!!q&&(b.r==='auf'?t.trag===q:D.bei(t,q)[b.r])};
   const tipp=b=>{const t=D.finde(b.n),q=orte(b);D.tipp={x:q.x,y:q.y,z:q.z,b:t.rx,t:t.rz};t.zeig=1;blick(q.x,q.y,q.z)},ruhig=b=>{D.tipp=null;const t=D.finde(b.n);if(t)t.zeig=0};
-  const antw=(L,ok_)=>new Promise(ok=>{let f=0;const b=wahl(X.misch(L).map(a=>({ok:a[0],h:`<span lang="${TL}">${esc(a[1])}</span>`,f:k=>{if(b.classList.contains('fest'))return;if(a[0]){k.className='ja';k.innerHTML+=`<small>${esc(ui==='ru'?a[3]:a[2])}</small>`;b.classList.add('fest');ping();St.sprich(TL,a[1]).fertig.then(()=>ok(f))}else if(!k.className){f++;k.className='nein';k.innerHTML+=`<small>${esc(ui==='ru'?a[5]:a[4])}</small>`;wieBitte(m)}}})))});
+  const antw=(L,ok_)=>new Promise(ok=>{let f=0;const b=wahl(X.misch(L).map(a=>({ok:a[0],h:`<span lang="${TL}">${esc(a[1])}</span>`,f:k=>{if(b.classList.contains('fest'))return;if(a[0]){k.className='ja';k.innerHTML+=`<small>${esc(ui==='ru'?a[3]:a[2])}</small>`;b.classList.add('fest');ping();St.sprich(TL,a[1]).fertig.then(()=>ok(f))}else if(!k.className){f++;X.erklaer(m,b,k,a[1],L.find(x=>x[0])[1],ui==='ru'?a[5]:a[4])}}})))});
   let na=null;D.beiNimm=t=>{na=name(t,0);m.schau(t.p)};D.beiTipp=t=>{name(t);W.merk(wort(t.n)[0],1,SIT.ding);const e=document.querySelector('#nm');setTimeout(()=>e?.remove(),2200)};
   let warteAb=null;D.beiAb=(t,ok)=>{setTimeout(()=>{if(na)na.remove()},700);m.schau('du');sichern();if(ok&&warteAb)setTimeout(()=>warteAb&&warteAb(t),TEST?120:520)};
   await schw(0);if(!ist())return weg();m.laune=.9;await redet(m,sag('hallo'));if(!ist())return weg();
