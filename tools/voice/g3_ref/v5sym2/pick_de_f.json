@@ -1,0 +1,37 @@
+{
+ "all": {
+  "tempo": 4.94,
+  "f0": 203.12,
+  "rng": 10.53,
+  "end": -5.19
+ },
+ "pick": [
+  {
+   "k": "de_esym00f",
+   "text": "Oh nein, das tut mir wirklich leid.",
+   "tempo": 4.97,
+   "f0": 181.7,
+   "rng": 9.19,
+   "end": -3.17,
+   "score": 1.38
+  },
+  {
+   "k": "de_esym05f",
+   "text": "Ruh dich aus. Morgen sieht alles besser aus.",
+   "tempo": 4.18,
+   "f0": 206.17,
+   "rng": 8.52,
+   "end": -5.17,
+   "score": 1.31
+  },
+  {
+   "k": "de_esym03f",
+   "text": "Ich verstehe dich gut. Du bist nicht allein.",
+   "tempo": 4.56,
+   "f0": 196.8,
+   "rng": 10.92,
+   "end": -5.22,
+   "score": 0.52
+  }
+ ]
+}

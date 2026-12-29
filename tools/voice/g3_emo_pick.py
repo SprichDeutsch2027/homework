@@ -27,7 +27,7 @@ for r in rows:
 rows.sort(key=lambda r: -r["score"]); chosen, used = [], set()
 for r in rows:
     if r["k"] in used or len(chosen) >= 3: continue
-    if not (-4 <= r["f0st"] <= 3.5 and r["rng"] <= 18 and abs(r["end"]) <= 9): continue      # без сбоев высоты и «другого человека» (25.12: голос выше — почти другой)
+    if not (float(__import__("os").environ.get("F0MIN", -4)) <= r["f0st"] <= 3.5 and r["rng"] <= 18 and abs(r["end"]) <= 9): continue      # без сбоев высоты и «другого человека» (25.12: голос выше — почти другой)
     a, sr = sf.read(r["f"], dtype="float32")
     segs, _ = m.transcribe(resample_poly(a, 16000, sr).astype(np.float32), language="de", beam_size=5, without_timestamps=True)
     h = " ".join(s.text for s in segs)
