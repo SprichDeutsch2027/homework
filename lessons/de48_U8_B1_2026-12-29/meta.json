@@ -317,8 +317,9 @@
  ],
  "read": {
   "t": "Kaffee im vierten Stock",
-  "a": 0,
-  "v": 1
+  "a": 3,
+  "v": 2,
+  "n": 0
  },
  "talk": {
   "t": "Anruf von Herrn Krause",
