@@ -1,0 +1,30 @@
+[
+{
+"name": "t46",
+"cmd": "say tools/voice/g3_lists/de_vox_t46.json /tmp/out tools/voice/g3_ref/v5 none 2"
+},
+{
+"name": "ref_f",
+"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/v5 none 2"
+},
+{
+"name": "mood_f",
+"cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/v5 mood 2"
+},
+{
+"name": "design_f",
+"cmd": "design /tmp/out f"
+},
+{
+"name": "ref_m",
+"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/v5 none 2"
+},
+{
+"name": "mood_m",
+"cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/v5 mood 2"
+},
+{
+"name": "design_m",
+"cmd": "design /tmp/out m"
+}
+]
