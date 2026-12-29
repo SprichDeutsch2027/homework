@@ -1,0 +1,331 @@
+{
+ "slug": "de96_U17_B1_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de96_U17",
+ "level": "B1",
+ "title": "Schwimmbad & See · урок 17",
+ "stufe": "B1",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "der Bademeister",
+   "f": "die Bademeister",
+   "tr": "рятувальник у басейні",
+   "ex": "Der Bademeister sitzt am Becken.",
+   "ext": "Рятувальник сидить біля басейну.",
+   "k": "c"
+  },
+  {
+   "w": "der Sprungturm",
+   "f": "die Sprungtürme (springen)",
+   "tr": "вишка для стрибків",
+   "ex": "Der Sprungturm ist fünf Meter hoch.",
+   "ext": "Вишка заввишки п’ять метрів.",
+   "k": "c"
+  },
+  {
+   "w": "der Steg",
+   "f": "die Stege",
+   "tr": "місток, причал",
+   "ex": "Der Steg ist aus Holz.",
+   "ext": "Місток із дерева.",
+   "k": "c"
+  },
+  {
+   "w": "der Chip",
+   "f": "die Chips",
+   "tr": "жетон (для шафки)",
+   "ex": "Der Chip kostet zwei Euro.",
+   "ext": "Жетон коштує два євро.",
+   "k": "c"
+  },
+  {
+   "w": "das Hallenbad",
+   "f": "die Hallenbäder (die Halle)",
+   "tr": "критий басейн",
+   "ex": "Das Hallenbad öffnet um sechs.",
+   "ext": "Критий басейн відчиняється о шостій.",
+   "k": "c"
+  },
+  {
+   "w": "springen",
+   "f": "ist gesprungen (der Sprung)",
+   "tr": "стрибати",
+   "ex": "Der Hund springt ins Wasser.",
+   "ext": "Собака стрибає у воду.",
+   "k": "c"
+  },
+  {
+   "w": "tauchen",
+   "f": "ist / hat getaucht",
+   "tr": "пірнати",
+   "ex": "Meine Schwester taucht sehr gut.",
+   "ext": "Моя сестра дуже добре пірнає.",
+   "k": "c"
+  },
+  {
+   "w": "rennen",
+   "f": "ist gerannt",
+   "tr": "бігти, мчати",
+   "ex": "Er rennt zum Bus.",
+   "ext": "Він біжить до автобуса.",
+   "k": "c"
+  },
+  {
+   "w": "planschen",
+   "f": "hat geplanscht",
+   "tr": "хлюпатися",
+   "ex": "Die Kinder planschen im See.",
+   "ext": "Діти хлюпаються в озері.",
+   "k": "c"
+  },
+  {
+   "w": "sich trauen",
+   "f": "hat sich getraut",
+   "tr": "наважитися, посміти",
+   "ex": "Ich traue mich nicht.",
+   "ext": "Я не наважуюся.",
+   "k": "c"
+  },
+  {
+   "w": "flach",
+   "f": "flacher, am flachsten",
+   "tr": "мілкий; плоский",
+   "ex": "Am Ufer ist der See flach.",
+   "ext": "Біля берега озеро мілке.",
+   "k": "c"
+  },
+  {
+   "w": "der Schatten",
+   "f": "die Schatten (schattig)",
+   "tr": "тінь, затінок",
+   "ex": "Im Schatten ist es kühl.",
+   "ext": "У затінку прохолодно.",
+   "k": "c"
+  },
+  {
+   "w": "der Sonnenbrand",
+   "f": "die Sonnenbrände (brennen)",
+   "tr": "сонячний опік",
+   "ex": "Der Sonnenbrand tut weh.",
+   "ext": "Сонячний опік болить.",
+   "k": "c"
+  },
+  {
+   "w": "die Strömung",
+   "f": "die Strömungen (strömen)",
+   "tr": "течія",
+   "ex": "Die Strömung im Fluss ist stark.",
+   "ext": "Течія в річці сильна.",
+   "k": "c"
+  },
+  {
+   "w": "die Schwimmflügel",
+   "f": "Plural (der Schwimmflügel)",
+   "tr": "нарукавники для плавання",
+   "ex": "Die Schwimmflügel sind orange.",
+   "ext": "Нарукавники оранжеві.",
+   "k": "c"
+  },
+  {
+   "w": "Bahnen ziehen",
+   "f": "hat Bahnen gezogen",
+   "tr": "плавати доріжками туди й назад",
+   "ex": "Abends zieht sie ihre Bahnen.",
+   "ext": "Увечері вона плаває свої доріжки.",
+   "k": "s"
+  },
+  {
+   "w": "die Boje",
+   "f": "die Bojen",
+   "tr": "буй",
+   "ex": "Die Boje ist rot.",
+   "ext": "Буй червоний.",
+   "k": "s"
+  },
+  {
+   "w": "die Algen",
+   "f": "Plural (die Alge)",
+   "tr": "водорості",
+   "ex": "Im See gibt es Algen.",
+   "ext": "В озері є водорості.",
+   "k": "s"
+  },
+  {
+   "w": "die Wasserrutsche",
+   "f": "die Wasserrutschen (rutschen)",
+   "tr": "водна гірка",
+   "ex": "Die Wasserrutsche ist neu.",
+   "ext": "Водна гірка нова.",
+   "k": "s"
+  },
+  {
+   "w": "das Nichtschwimmerbecken",
+   "f": "die Nichtschwimmerbecken",
+   "tr": "басейн для тих, хто не вміє плавати",
+   "ex": "Das Nichtschwimmerbecken ist einen Meter tief.",
+   "ext": "Цей басейн завглибшки один метр.",
+   "k": "s"
+  },
+  {
+   "w": "das Seepferdchen",
+   "f": "die Seepferdchen",
+   "tr": "«морський коник» (перший знак плавця); морський коник",
+   "ex": "Mein Bruder hat das Seepferdchen geschafft.",
+   "ext": "Мій брат склав на «морського коника».",
+   "k": "s"
+  },
+  {
+   "w": "sich eincremen",
+   "f": "hat sich eingecremt",
+   "tr": "намаститися кремом",
+   "ex": "Creme dich gut ein!",
+   "ext": "Добре намастися!",
+   "k": "s"
+  },
+  {
+   "w": "das Ufer",
+   "f": "die Ufer",
+   "tr": "берег",
+   "ex": "Am Ufer wachsen Bäume.",
+   "ext": "На березі ростуть дерева.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "der Bademeister",
+   "uk": "рятувальник у басейні",
+   "ru": "спасатель в бассейне"
+  },
+  {
+   "w": "der Sprungturm",
+   "uk": "вишка для стрибків",
+   "ru": "вышка для прыжков"
+  },
+  {
+   "w": "der Steg",
+   "uk": "місток, причал",
+   "ru": "мостки, причал"
+  },
+  {
+   "w": "der Chip",
+   "uk": "жетон (для шафки)",
+   "ru": "жетон (для шкафчика)"
+  },
+  {
+   "w": "das Hallenbad",
+   "uk": "критий басейн",
+   "ru": "крытый бассейн"
+  },
+  {
+   "w": "springen",
+   "uk": "стрибати",
+   "ru": "прыгать"
+  },
+  {
+   "w": "tauchen",
+   "uk": "пірнати",
+   "ru": "нырять"
+  },
+  {
+   "w": "rennen",
+   "uk": "бігти, мчати",
+   "ru": "бежать, мчаться"
+  },
+  {
+   "w": "planschen",
+   "uk": "хлюпатися",
+   "ru": "плескаться"
+  },
+  {
+   "w": "sich trauen",
+   "uk": "наважитися, посміти",
+   "ru": "решиться, осмелиться"
+  },
+  {
+   "w": "flach",
+   "uk": "мілкий; плоский",
+   "ru": "мелкий; плоский"
+  },
+  {
+   "w": "der Schatten",
+   "uk": "тінь, затінок",
+   "ru": "тень"
+  },
+  {
+   "w": "der Sonnenbrand",
+   "uk": "сонячний опік",
+   "ru": "солнечный ожог"
+  },
+  {
+   "w": "die Strömung",
+   "uk": "течія",
+   "ru": "течение"
+  },
+  {
+   "w": "die Schwimmflügel",
+   "uk": "нарукавники для плавання",
+   "ru": "нарукавники для плавания"
+  },
+  {
+   "w": "Bahnen ziehen",
+   "uk": "плавати доріжками туди й назад",
+   "ru": "плавать дорожки туда и обратно"
+  },
+  {
+   "w": "die Boje",
+   "uk": "буй",
+   "ru": "буй"
+  },
+  {
+   "w": "die Algen",
+   "uk": "водорості",
+   "ru": "водоросли"
+  },
+  {
+   "w": "die Wasserrutsche",
+   "uk": "водна гірка",
+   "ru": "водная горка"
+  },
+  {
+   "w": "das Nichtschwimmerbecken",
+   "uk": "басейн для тих, хто не вміє плавати",
+   "ru": "бассейн для не умеющих плавать"
+  },
+  {
+   "w": "das Seepferdchen",
+   "uk": "«морський коник» (перший знак плавця); морський коник",
+   "ru": "«морской конёк» (первый знак пловца); морской конёк"
+  },
+  {
+   "w": "sich eincremen",
+   "uk": "намаститися кремом",
+   "ru": "намазаться кремом"
+  },
+  {
+   "w": "das Ufer",
+   "uk": "берег",
+   "ru": "берег"
+  }
+ ],
+ "read": {
+  "t": "Kapitän Quak",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Dennis plant einen Seetag",
+  "a": 0,
+  "v": 2,
+  "n": 0
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de96_U17_B1_2026-12-29.html"
+}

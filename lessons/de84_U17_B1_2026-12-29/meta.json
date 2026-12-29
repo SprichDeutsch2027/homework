@@ -1,0 +1,331 @@
+{
+ "slug": "de84_U17_B1_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de84_U17",
+ "level": "B1",
+ "title": "Hochzeit & große Feste · урок 17",
+ "stufe": "B1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "zusagen",
+   "f": "hat zugesagt (+ D)",
+   "tr": "согласиться прийти, подтвердить",
+   "ex": "Fast alle haben zugesagt.",
+   "ext": "Почти все подтвердили, что придут.",
+   "k": "c"
+  },
+  {
+   "w": "absagen",
+   "f": "hat abgesagt (+ D)",
+   "tr": "отказаться прийти, отменить",
+   "ex": "Tim ist krank und muss absagen.",
+   "ext": "Тим болен, и ему придётся отказаться.",
+   "k": "c"
+  },
+  {
+   "w": "die Trauung",
+   "f": "die Trauungen (sich trauen lassen)",
+   "tr": "церемония бракосочетания",
+   "ex": "Die Trauung beginnt um elf.",
+   "ext": "Церемония начинается в одиннадцать.",
+   "k": "c"
+  },
+  {
+   "w": "Ja sagen",
+   "f": "hat Ja gesagt",
+   "tr": "сказать «да» (на свадьбе)",
+   "ex": "Beide haben Ja gesagt.",
+   "ext": "Оба сказали «да».",
+   "k": "c"
+  },
+  {
+   "w": "gerührt",
+   "f": "sein + gerührt",
+   "tr": "растроганный",
+   "ex": "Der Vater ist ganz gerührt.",
+   "ext": "Отец очень растроган.",
+   "k": "c"
+  },
+  {
+   "w": "sich schick machen",
+   "f": "hat sich schick gemacht",
+   "tr": "нарядиться, принарядиться",
+   "ex": "Ich mache mich heute schick.",
+   "ext": "Я сегодня наряжусь.",
+   "k": "c"
+  },
+  {
+   "w": "eine Rede halten",
+   "f": "hat eine Rede gehalten",
+   "tr": "произнести речь",
+   "ex": "Mein Onkel hält eine Rede.",
+   "ext": "Мой дядя произносит речь.",
+   "k": "c"
+  },
+  {
+   "w": "der Aufwand",
+   "f": "nur Singular (aufwendig)",
+   "tr": "хлопоты, затраты сил и денег",
+   "ex": "So viel Aufwand ist nicht nötig.",
+   "ext": "Столько хлопот не нужно.",
+   "k": "c"
+  },
+  {
+   "w": "übertreiben",
+   "f": "hat übertrieben (die Übertreibung)",
+   "tr": "перестараться, преувеличивать",
+   "ex": "Übertreib es bitte nicht!",
+   "ext": "Пожалуйста, не перестарайся!",
+   "k": "c"
+  },
+  {
+   "w": "der Trauzeuge",
+   "f": "die Trauzeugen",
+   "tr": "свидетель (на свадьбе)",
+   "ex": "Der Trauzeuge hat die Ringe.",
+   "ext": "Кольца у свидетеля.",
+   "k": "c"
+  },
+  {
+   "w": "der Dresscode",
+   "f": "die Dresscodes",
+   "tr": "дресс-код",
+   "ex": "Der Dresscode ist elegant.",
+   "ext": "Дресс-код — элегантный.",
+   "k": "c"
+  },
+  {
+   "w": "der Sektempfang",
+   "f": "die Sektempfänge",
+   "tr": "приём с шампанским",
+   "ex": "Der Sektempfang ist im Hof.",
+   "ext": "Приём с шампанским — во дворе.",
+   "k": "c"
+  },
+  {
+   "w": "die Dekoration",
+   "f": "die Dekorationen (dekorieren)",
+   "tr": "украшение, оформление",
+   "ex": "Die Dekoration ist sehr einfach.",
+   "ext": "Украшение очень простое.",
+   "k": "c"
+  },
+  {
+   "w": "der Junggesellenabschied",
+   "f": "die Junggesellenabschiede",
+   "tr": "мальчишник",
+   "ex": "Der Junggesellenabschied war lustig.",
+   "ext": "Мальчишник был весёлым.",
+   "k": "c"
+  },
+  {
+   "w": "unvergesslich",
+   "f": "(vergessen)",
+   "tr": "незабываемый",
+   "ex": "Dieser Abend ist unvergesslich.",
+   "ext": "Этот вечер незабываем.",
+   "k": "c"
+  },
+  {
+   "w": "der Polterabend",
+   "f": "die Polterabende",
+   "tr": "вечер перед свадьбой, когда бьют посуду",
+   "ex": "Am Polterabend ist es laut.",
+   "ext": "На вечере перед свадьбой шумно.",
+   "k": "s"
+  },
+  {
+   "w": "die Tischordnung",
+   "f": "die Tischordnungen",
+   "tr": "рассадка гостей",
+   "ex": "Die Tischordnung ist noch nicht fertig.",
+   "ext": "Рассадка гостей ещё не готова.",
+   "k": "s"
+  },
+  {
+   "w": "der Gutschein",
+   "f": "die Gutscheine",
+   "tr": "подарочный сертификат",
+   "ex": "Der Gutschein ist für ein Konzert.",
+   "ext": "Сертификат — на концерт.",
+   "k": "s"
+  },
+  {
+   "w": "die Flitterwochen",
+   "f": "nur Plural",
+   "tr": "медовый месяц",
+   "ex": "Die Flitterwochen dauern nur drei Tage.",
+   "ext": "Медовый месяц длится всего три дня.",
+   "k": "s"
+  },
+  {
+   "w": "kirchlich heiraten",
+   "f": "hat kirchlich geheiratet",
+   "tr": "венчаться",
+   "ex": "Sie wollen auch kirchlich heiraten.",
+   "ext": "Они хотят ещё и обвенчаться.",
+   "k": "s"
+  },
+  {
+   "w": "festlich gekleidet",
+   "f": "sein + festlich gekleidet",
+   "tr": "празднично одетый",
+   "ex": "Alle Gäste sind festlich gekleidet.",
+   "ext": "Все гости празднично одеты.",
+   "k": "s"
+  },
+  {
+   "w": "anstoßen",
+   "f": "hat angestoßen (auf + A)",
+   "tr": "чокаться, выпить за что-то",
+   "ex": "Wir stoßen auf das Paar an.",
+   "ext": "Мы пьём за пару.",
+   "k": "s"
+  },
+  {
+   "w": "die goldene Hochzeit",
+   "f": "nach 50 Jahren",
+   "tr": "золотая свадьба",
+   "ex": "Oma und Opa feiern goldene Hochzeit.",
+   "ext": "Бабушка и дедушка празднуют золотую свадьбу.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "zusagen",
+   "uk": "погодитися прийти",
+   "ru": "согласиться прийти, подтвердить"
+  },
+  {
+   "w": "absagen",
+   "uk": "відмовитися, скасувати",
+   "ru": "отказаться прийти, отменить"
+  },
+  {
+   "w": "die Trauung",
+   "uk": "церемонія одруження",
+   "ru": "церемония бракосочетания"
+  },
+  {
+   "w": "Ja sagen",
+   "uk": "сказати «так»",
+   "ru": "сказать «да» (на свадьбе)"
+  },
+  {
+   "w": "gerührt",
+   "uk": "зворушений",
+   "ru": "растроганный"
+  },
+  {
+   "w": "sich schick machen",
+   "uk": "причепуритися, гарно вбратися",
+   "ru": "нарядиться, принарядиться"
+  },
+  {
+   "w": "eine Rede halten",
+   "uk": "виголосити промову",
+   "ru": "произнести речь"
+  },
+  {
+   "w": "der Aufwand",
+   "uk": "зусилля та витрати, клопіт",
+   "ru": "хлопоты, затраты сил и денег"
+  },
+  {
+   "w": "übertreiben",
+   "uk": "перебільшувати, перестаратися",
+   "ru": "перестараться, преувеличивать"
+  },
+  {
+   "w": "der Trauzeuge",
+   "uk": "свідок (на весіллі)",
+   "ru": "свидетель (на свадьбе)"
+  },
+  {
+   "w": "der Dresscode",
+   "uk": "дрес-код",
+   "ru": "дресс-код"
+  },
+  {
+   "w": "der Sektempfang",
+   "uk": "прийом із шампанським",
+   "ru": "приём с шампанским"
+  },
+  {
+   "w": "die Dekoration",
+   "uk": "прикраса, декорації",
+   "ru": "украшение, оформление"
+  },
+  {
+   "w": "der Junggesellenabschied",
+   "uk": "парубочий вечір",
+   "ru": "мальчишник"
+  },
+  {
+   "w": "unvergesslich",
+   "uk": "незабутній",
+   "ru": "незабываемый"
+  },
+  {
+   "w": "der Polterabend",
+   "uk": "вечір перед весіллям, коли б'ють посуд",
+   "ru": "вечер перед свадьбой, когда бьют посуду"
+  },
+  {
+   "w": "die Tischordnung",
+   "uk": "розсадка гостей",
+   "ru": "рассадка гостей"
+  },
+  {
+   "w": "der Gutschein",
+   "uk": "подарунковий сертифікат",
+   "ru": "подарочный сертификат"
+  },
+  {
+   "w": "die Flitterwochen",
+   "uk": "медовий місяць",
+   "ru": "медовый месяц"
+  },
+  {
+   "w": "kirchlich heiraten",
+   "uk": "вінчатися",
+   "ru": "венчаться"
+  },
+  {
+   "w": "festlich gekleidet",
+   "uk": "святково вбраний",
+   "ru": "празднично одетый"
+  },
+  {
+   "w": "anstoßen",
+   "uk": "цокатися келихами",
+   "ru": "чокаться, выпить за что-то"
+  },
+  {
+   "w": "die goldene Hochzeit",
+   "uk": "золоте весілля",
+   "ru": "золотая свадьба"
+  }
+ ],
+ "read": {
+  "t": "Elf Flaschen Milch",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Lena braucht dich",
+  "a": 0,
+  "v": 2,
+  "n": 0
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de84_U17_B1_2026-12-29.html"
+}

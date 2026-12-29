@@ -18,6 +18,7 @@
     const w = QA(".mi-st.ring .mi-b")[0], root = w || card, P = []; if (!root) return P;
     const S = root.querySelectorAll("*"), bank = !w && QA(".sd-fx-bank .ia-chip").filter(c => !c.classList.contains("ia-used"));
     for (const e of [...S, ...(bank || [])]) { if (e.closest(SKIP) || (e.parentElement && e.parentElement.closest(".fx-3d,.sd-gm-fc")) || !vis(e)) continue;
+      if (!(window.sdRing || {}).on && e.closest(".gm-bkt .ia-bank,.gm-hwt .box.bank")) continue;      // 29.12: без круга рамка слов прилипает к низу экрана поверх текста — так задумано
       if (e.matches(BOX)) { let r = e.getBoundingClientRect();
         if (e.matches(".sd-fx-bank .ia-chip")) { const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, z = e.currentCSSZoom || 1, w = e.offsetWidth * z / 2 - 2, h = e.offsetHeight * z / 2 - 2; r = { left: cx - w, right: cx + w, top: cy - h, bottom: cy + h, width: 2 * w, height: 2 * h } }      // слово наклонено по дуге: берём саму плашку, а не рамку вокруг неё
         if (r.width > 4 && r.height > 4) P.push({ e, k: e.matches(".ia-chip") ? "chip" : e.matches(".ia-build") ? "build" : e.matches("img,.mi-pic,.fx-3d,.sd-gm-fc") ? "img" : e.matches(".gap.ia-w,.ia-slot,input,textarea") ? "gap" : "box", l: r.left, t: r.top, r: r.right, b: r.bottom, f: parseFloat(getComputedStyle(e).fontSize) * (e.currentCSSZoom || 1) }); continue }

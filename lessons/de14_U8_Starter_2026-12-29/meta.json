@@ -1,0 +1,211 @@
+{
+ "slug": "de14_U8_Starter_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de14_U8",
+ "level": "Starter",
+ "title": "Kasse, Pfand & Kassenbon · урок 8",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Kasse",
+   "f": "die Kassen",
+   "tr": "касса",
+   "ex": "Die Kasse ist dort.",
+   "ext": "Касса там.",
+   "k": "c"
+  },
+  {
+   "w": "die Karte",
+   "f": "die Karten",
+   "tr": "карта",
+   "ex": "Meine Karte ist neu.",
+   "ext": "Моя карта новая.",
+   "k": "c"
+  },
+  {
+   "w": "die Tüte",
+   "f": "die Tüten",
+   "tr": "пакет",
+   "ex": "Die Tüte kostet wenig.",
+   "ext": "Пакет стоит мало.",
+   "k": "c"
+  },
+  {
+   "w": "die Flasche",
+   "f": "die Flaschen",
+   "tr": "бутылка",
+   "ex": "Die Flasche ist groß.",
+   "ext": "Бутылка большая.",
+   "k": "c"
+  },
+  {
+   "w": "das Pfand",
+   "f": "nur Singular",
+   "tr": "залог (за бутылку)",
+   "ex": "Das Pfand ist 25 Cent.",
+   "ext": "Залог — 25 центов.",
+   "k": "c"
+  },
+  {
+   "w": "der Kassenbon",
+   "f": "die Kassenbons",
+   "tr": "чек",
+   "ex": "Der Kassenbon ist lang.",
+   "ext": "Чек длинный.",
+   "k": "c"
+  },
+  {
+   "w": "zahlen",
+   "f": "er zahlt",
+   "tr": "платить",
+   "ex": "Wer zahlt heute?",
+   "ext": "Кто сегодня платит?",
+   "k": "c"
+  },
+  {
+   "w": "bar",
+   "tr": "наличными",
+   "ex": "Sie zahlt immer bar.",
+   "ext": "Она всегда платит наличными.",
+   "k": "c"
+  },
+  {
+   "w": "warten",
+   "f": "er wartet",
+   "tr": "ждать",
+   "ex": "Wir warten im Bus.",
+   "ext": "Мы ждём в автобусе.",
+   "k": "c"
+  },
+  {
+   "w": "der Warentrenner",
+   "f": "die Warentrenner",
+   "tr": "разделитель на кассе",
+   "ex": "Hier liegt ein Warentrenner.",
+   "ext": "Здесь лежит разделитель.",
+   "k": "c"
+  },
+  {
+   "w": "leer",
+   "tr": "пустой",
+   "ex": "Das Glas ist leer.",
+   "ext": "Стакан пустой.",
+   "k": "s"
+  },
+  {
+   "w": "die Schlange",
+   "f": "die Schlangen",
+   "tr": "очередь",
+   "ex": "Die Schlange ist heute lang.",
+   "ext": "Очередь сегодня длинная.",
+   "k": "s"
+  },
+  {
+   "w": "voll",
+   "tr": "полный",
+   "ex": "Der Bus ist voll.",
+   "ext": "Автобус полный.",
+   "k": "s"
+  },
+  {
+   "w": "das Geld",
+   "f": "nur Singular",
+   "tr": "деньги",
+   "ex": "Wo ist mein Geld?",
+   "ext": "Где мои деньги?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "die Kasse",
+   "uk": "каса",
+   "ru": "касса"
+  },
+  {
+   "w": "die Karte",
+   "uk": "картка",
+   "ru": "карта"
+  },
+  {
+   "w": "die Tüte",
+   "uk": "пакет",
+   "ru": "пакет"
+  },
+  {
+   "w": "die Flasche",
+   "uk": "пляшка",
+   "ru": "бутылка"
+  },
+  {
+   "w": "das Pfand",
+   "uk": "застава (за пляшку)",
+   "ru": "залог (за бутылку)"
+  },
+  {
+   "w": "der Kassenbon",
+   "uk": "чек",
+   "ru": "чек"
+  },
+  {
+   "w": "zahlen",
+   "uk": "платити",
+   "ru": "платить"
+  },
+  {
+   "w": "bar",
+   "uk": "готівкою",
+   "ru": "наличными"
+  },
+  {
+   "w": "warten",
+   "uk": "чекати",
+   "ru": "ждать"
+  },
+  {
+   "w": "der Warentrenner",
+   "uk": "роздільник на касі",
+   "ru": "разделитель на кассе"
+  },
+  {
+   "w": "leer",
+   "uk": "порожній",
+   "ru": "пустой"
+  },
+  {
+   "w": "die Schlange",
+   "uk": "черга",
+   "ru": "очередь"
+  },
+  {
+   "w": "voll",
+   "uk": "повний",
+   "ru": "полный"
+  },
+  {
+   "w": "das Geld",
+   "uk": "гроші",
+   "ru": "деньги"
+  }
+ ],
+ "read": {
+  "t": "Zwölf Flaschen",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Erna geht einkaufen",
+  "a": 0,
+  "v": 2,
+  "n": 0
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de14_U8_Starter_2026-12-29.html"
+}

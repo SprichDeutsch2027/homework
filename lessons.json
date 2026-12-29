@@ -1,5 +1,206 @@
 [
 {
+"slug": "de48_U8_B1_2026-12-29",
+"title": "Notfall: Hilfe rufen · урок 8",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de48_U8_B1_2026-12-29.html",
+"read": {
+"t": "Kaffee im vierten Stock",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Anruf von Herrn Krause",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de96_U17_B1_2026-12-29",
+"title": "Schwimmbad & See · урок 17",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de96_U17_B1_2026-12-29.html",
+"read": {
+"t": "Kapitän Quak",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Dennis plant einen Seetag",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de84_U17_B1_2026-12-29",
+"title": "Hochzeit & große Feste · урок 17",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de84_U17_B1_2026-12-29.html",
+"read": {
+"t": "Elf Flaschen Milch",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Lena braucht dich",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de99_U17_A2_2026-12-29",
+"title": "Drogerie & Körperpflege · урок 17",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de99_U17_A2_2026-12-29.html",
+"read": {
+"t": "Ein Paket für Markus",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Tipps für Frau Schmidt",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de904_U4_B1_2026-12-29",
+"title": "Interview 4 · Projekt 2: Filialproduktivität und Personalbedarf",
+"stufe": "Interview 4/8 · B1→B2",
+"level": "B1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de904_U4_B1_2026-12-29.html",
+"for": [
+"47cb24d432fe"
+],
+"read": {
+"t": "Die Schlange um zehn",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Anruf aus der Schlange",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de91_U14_A2_2026-12-29",
+"title": "WG-Leben & Putzplan · урок 14",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de91_U14_A2_2026-12-29.html",
+"read": {
+"t": "Der Geist in der Küche",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Das WG-Casting",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de18_U16_Starter_2026-12-29",
+"title": "Nach dem Weg fragen & Richtungen · урок 16",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de18_U16_Starter_2026-12-29.html",
+"for": [
+"211df91615de"
+],
+"read": {
+"t": "Wo ist der Bahnhof?",
+"a": 0,
+"v": 2
+},
+"talk": {
+"t": "Wo bin ich?",
+"a": 0,
+"v": 2
+}
+},
+{
+"slug": "de14_U8_Starter_2026-12-29",
+"title": "Kasse, Pfand & Kassenbon · урок 8",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de14_U8_Starter_2026-12-29.html",
+"read": {
+"t": "Zwölf Flaschen",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Erna geht einkaufen",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "rsa7_B2_2026-12-29",
+"title": "RSA Deutsch · Übungsarbeit 7",
+"stufe": "RSA Sachsen",
+"level": "B2",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "en11_U7_A1_2026-12-29",
 "title": "My Apartment: Rooms · lesson 7",
 "stufe": "A1",

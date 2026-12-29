@@ -49,7 +49,7 @@ def run(tl, sx):
         with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
             sf.write(tmp.name, a, sr)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000",
-                            "-c:a", "libmp3lame", "-b:a", "48k", p], check=True)
+                            "-c:a", "libmp3lame", "-b:a", "128k", p], check=True)
         n += 1
         if n % 50 == 0: print(tl, sx, n, "/", len(T), round(time.time() - t0), "с", flush=True)
     idx = {k: vid(k) for k in T if all(os.path.exists(os.path.join(W, "audio", tl, s, vid(k) + ".mp3")) for s in ("f", "m") if os.path.isdir(os.path.join(W, "audio", tl, s)))}

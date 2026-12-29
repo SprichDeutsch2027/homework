@@ -1,0 +1,331 @@
+{
+ "slug": "de99_U17_A2_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de99_U17",
+ "level": "A2",
+ "title": "Drogerie & Körperpflege · урок 17",
+ "stufe": "A2",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Drogerie",
+   "f": "die Drogerien (≠ die Apotheke)",
+   "tr": "магазин косметики та побутової хімії",
+   "ex": "Die Drogerie ist gleich um die Ecke.",
+   "ext": "Магазин косметики одразу за рогом.",
+   "k": "c"
+  },
+  {
+   "w": "das Shampoo",
+   "f": "die Shampoos",
+   "tr": "шампунь",
+   "ex": "Das Shampoo steht in der Dusche.",
+   "ext": "Шампунь стоїть у душі.",
+   "k": "c"
+  },
+  {
+   "w": "fettig",
+   "f": "↔ trocken",
+   "tr": "жирний (про волосся, шкіру)",
+   "ex": "Die Pommes sind mir zu fettig.",
+   "ext": "Ця картопля фрі для мене надто жирна.",
+   "k": "c"
+  },
+  {
+   "w": "der Kamm",
+   "f": "die Kämme (→ sich kämmen)",
+   "tr": "гребінець",
+   "ex": "Wem gehört der rote Kamm?",
+   "ext": "Чий це червоний гребінець?",
+   "k": "c"
+  },
+  {
+   "w": "föhnen",
+   "f": "hat geföhnt (→ der Föhn)",
+   "tr": "сушити феном",
+   "ex": "Föhnst du den Hund auch?",
+   "ext": "Собаку ти теж сушиш феном?",
+   "k": "c"
+  },
+  {
+   "w": "sich die Zähne putzen",
+   "f": "hat sich die Zähne geputzt (→ die Zahnbürste)",
+   "tr": "чистити зуби",
+   "ex": "Die Kinder putzen sich die Zähne.",
+   "ext": "Діти чистять зуби.",
+   "k": "c"
+  },
+  {
+   "w": "die Zahnpasta",
+   "f": "die Zahnpasten",
+   "tr": "зубна паста",
+   "ex": "Die Zahnpasta schmeckt nach Erdbeere.",
+   "ext": "Зубна паста смакує полуницею.",
+   "k": "c"
+  },
+  {
+   "w": "das Gesicht",
+   "f": "die Gesichter",
+   "tr": "обличчя",
+   "ex": "Er hat ein freundliches Gesicht.",
+   "ext": "У нього приязне обличчя.",
+   "k": "c"
+  },
+  {
+   "w": "sich rasieren",
+   "f": "hat sich rasiert (→ der Rasierer)",
+   "tr": "голитися",
+   "ex": "Mein Opa rasiert sich nur sonntags.",
+   "ext": "Мій дідусь голиться лише в неділю.",
+   "k": "c"
+  },
+  {
+   "w": "das Deo",
+   "f": "die Deos",
+   "tr": "дезодорант",
+   "ex": "Das Deo passt in jede Tasche.",
+   "ext": "Дезодорант влізе в будь-яку сумку.",
+   "k": "c"
+  },
+  {
+   "w": "die Probe",
+   "f": "die Proben (→ ausprobieren)",
+   "tr": "пробник",
+   "ex": "Die Probe reicht für drei Tage.",
+   "ext": "Пробника вистачить на три дні.",
+   "k": "c"
+  },
+  {
+   "w": "ausprobieren",
+   "f": "hat ausprobiert",
+   "tr": "спробувати, випробувати",
+   "ex": "Wir probieren das neue Rezept aus.",
+   "ext": "Ми пробуємо новий рецепт.",
+   "k": "c"
+  },
+  {
+   "w": "das Parfüm",
+   "f": "die Parfüms",
+   "tr": "парфуми",
+   "ex": "Das Parfüm ist von meiner Tante.",
+   "ext": "Ці парфуми від моєї тітки.",
+   "k": "c"
+  },
+  {
+   "w": "die Creme",
+   "f": "die Cremes (→ sich eincremen)",
+   "tr": "крем",
+   "ex": "Die Creme liegt im Kühlschrank.",
+   "ext": "Крем лежить у холодильнику.",
+   "k": "c"
+  },
+  {
+   "w": "trocken",
+   "f": "↔ nass / fettig",
+   "tr": "сухий",
+   "ex": "Der Pullover ist noch nicht trocken.",
+   "ext": "Светр ще не сухий.",
+   "k": "c"
+  },
+  {
+   "w": "empfindlich",
+   "f": "empfindliche Haut",
+   "tr": "чутливий",
+   "ex": "Meine Augen sind sehr empfindlich.",
+   "ext": "У мене дуже чутливі очі.",
+   "k": "s"
+  },
+  {
+   "w": "vertragen",
+   "f": "verträgt, hat vertragen",
+   "tr": "переносити (крем, їжу)",
+   "ex": "Sie verträgt keine Milch.",
+   "ext": "Вона не переносить молока.",
+   "k": "s"
+  },
+  {
+   "w": "pflegen",
+   "f": "hat gepflegt",
+   "tr": "доглядати",
+   "ex": "Opa pflegt seinen Garten.",
+   "ext": "Дідусь доглядає свій сад.",
+   "k": "s"
+  },
+  {
+   "w": "die Packung",
+   "f": "die Packungen",
+   "tr": "упаковка",
+   "ex": "Wie viele Kekse sind in der Packung?",
+   "ext": "Скільки печива в упаковці?",
+   "k": "s"
+  },
+  {
+   "w": "im Angebot",
+   "f": "das Angebot, die Angebote",
+   "tr": "за акцією",
+   "ex": "Heute ist der Käse im Angebot.",
+   "ext": "Сьогодні сир за акцією.",
+   "k": "s"
+  },
+  {
+   "w": "der Rasierer",
+   "f": "die Rasierer",
+   "tr": "бритва",
+   "ex": "Der Rasierer ist schon alt.",
+   "ext": "Бритва вже стара.",
+   "k": "s"
+  },
+  {
+   "w": "duschen",
+   "f": "hat geduscht (→ die Dusche)",
+   "tr": "приймати душ",
+   "ex": "Nach dem Training duschen alle.",
+   "ext": "Після тренування всі приймають душ.",
+   "k": "s"
+  },
+  {
+   "w": "die Seife",
+   "f": "die Seifen",
+   "tr": "мило",
+   "ex": "Die Seife riecht nach Zitrone.",
+   "ext": "Мило пахне лимоном.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "die Drogerie",
+   "uk": "магазин косметики та побутової хімії",
+   "ru": "магазин косметики и бытовой химии"
+  },
+  {
+   "w": "das Shampoo",
+   "uk": "шампунь",
+   "ru": "шампунь"
+  },
+  {
+   "w": "fettig",
+   "uk": "жирний (про волосся, шкіру)",
+   "ru": "жирный (о волосах, коже)"
+  },
+  {
+   "w": "der Kamm",
+   "uk": "гребінець",
+   "ru": "расчёска"
+  },
+  {
+   "w": "föhnen",
+   "uk": "сушити феном",
+   "ru": "сушить феном"
+  },
+  {
+   "w": "sich die Zähne putzen",
+   "uk": "чистити зуби",
+   "ru": "чистить зубы"
+  },
+  {
+   "w": "die Zahnpasta",
+   "uk": "зубна паста",
+   "ru": "зубная паста"
+  },
+  {
+   "w": "das Gesicht",
+   "uk": "обличчя",
+   "ru": "лицо"
+  },
+  {
+   "w": "sich rasieren",
+   "uk": "голитися",
+   "ru": "бриться"
+  },
+  {
+   "w": "das Deo",
+   "uk": "дезодорант",
+   "ru": "дезодорант"
+  },
+  {
+   "w": "die Probe",
+   "uk": "пробник",
+   "ru": "пробник"
+  },
+  {
+   "w": "ausprobieren",
+   "uk": "спробувати, випробувати",
+   "ru": "попробовать, испытать"
+  },
+  {
+   "w": "das Parfüm",
+   "uk": "парфуми",
+   "ru": "духи"
+  },
+  {
+   "w": "die Creme",
+   "uk": "крем",
+   "ru": "крем"
+  },
+  {
+   "w": "trocken",
+   "uk": "сухий",
+   "ru": "сухой"
+  },
+  {
+   "w": "empfindlich",
+   "uk": "чутливий",
+   "ru": "чувствительный"
+  },
+  {
+   "w": "vertragen",
+   "uk": "переносити (крем, їжу)",
+   "ru": "переносить (крем, еду)"
+  },
+  {
+   "w": "pflegen",
+   "uk": "доглядати",
+   "ru": "ухаживать"
+  },
+  {
+   "w": "die Packung",
+   "uk": "упаковка",
+   "ru": "упаковка"
+  },
+  {
+   "w": "im Angebot",
+   "uk": "за акцією",
+   "ru": "по акции"
+  },
+  {
+   "w": "der Rasierer",
+   "uk": "бритва",
+   "ru": "бритва"
+  },
+  {
+   "w": "duschen",
+   "uk": "приймати душ",
+   "ru": "принимать душ"
+  },
+  {
+   "w": "die Seife",
+   "uk": "мило",
+   "ru": "мыло"
+  }
+ ],
+ "read": {
+  "t": "Ein Paket für Markus",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Tipps für Frau Schmidt",
+  "a": 0,
+  "v": 2,
+  "n": 0
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de99_U17_A2_2026-12-29.html"
+}

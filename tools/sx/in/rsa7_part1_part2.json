@@ -1,0 +1,790 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "rsa7_part1_part2_0",
+   "s": "Die Übungsarbeit besteht aus zwei Teilen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_1",
+   "s": "Vor der Arbeitszeit haben Sie 15 Minuten Zeit, sich mit den Themen vertraut zu machen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_2",
+   "s": "Bearbeiten Sie beide Teile.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_3",
+   "s": "Die Arbeitszeit für beide Teile beträgt 240 Minuten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_4",
+   "s": "Im Teil II stehen Ihnen drei Themen zur Auswahl.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_5",
+   "s": "Entscheiden Sie sich für ein Thema und bearbeiten Sie nur dieses.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_6",
+   "s": "Werden mehrere Themen bearbeitet, wird nur das Thema mit der höchsten Anzahl an Bewertungseinheiten (BE) gewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_7",
+   "s": "Für das Thema 1 des Wahlteils steht Ihnen der Roman „Bis die Sterne zittern“ von Johannes Herwig zur Verfügung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_8",
+   "s": "Für Verstöße gegen die äußere Form kann Ihnen im Teil I eine Bewertungseinheit abgezogen werden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_9",
+   "s": "Erlaubt ist ein Wörterbuch der deutschen Rechtschreibung in gedruckter Form.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_10",
+   "s": "Wenn Ihre Herkunftssprache nicht oder nicht ausschließlich Deutsch ist, dürfen Sie zusätzlich ein zweisprachiges Wörterbuch in gedruckter Form benutzen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_11",
+   "s": "Schreiben Sie Ihre Lösungen auf gesondertes Papier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_12",
+   "s": "Lesen Sie den Text.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_13",
+   "s": "Bearbeiten Sie anschließend die vorgegebenen Aufgaben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_14",
+   "s": "Deniz Aydın ist 26 Jahre alt, in Chemnitz geboren und von Beruf Grafikdesigner.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_15",
+   "s": "Fassaden und Mauern gestaltet, alle mit Genehmigung1.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_16",
+   "s": "Ein Mittwochmorgen im Mai, Projektwoche.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_17",
+   "s": "„Bitte noch nicht sprühen“, ruft Deniz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_18",
+   "s": "Faust gegen den Beton.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_19",
+   "s": "„Diese Mauer ist stumm.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_20",
+   "s": "Wenn ihr etwas Eigenes darauf malt, bleiben die Leute stehen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_21",
+   "s": "Und sie erfahren, wer hier lebt und was euch beschäftigt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_22",
+   "s": "Er selbst hat das auf die harte Tour2 gelernt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_23",
+   "s": "„In der Schule war ich der Unauffällige, den keiner kannte.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_24",
+   "s": "Wand, und Hunderte liefen daran vorbei“, erinnert er sich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_25",
+   "s": "„Ich wollte Spuren hinterlassen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_26",
+   "s": "Polizei vor einem frisch gestrichenen Wohnhaus, die Dose noch in der Hand.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_27",
+   "s": "Die Strafe selbst habe ihn kaum beeindruckt, sagt Deniz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_28",
+   "s": "Er musste sein eigenes Kürzel von der Fassade schrubben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_29",
+   "s": "Sie erzählte ihm nur, dass sie vier Jahre lang für den neuen Anstrich gespart hatte.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_30",
+   "s": "Mit dem Sprayen aufhören wollte er trotzdem nicht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_31",
+   "s": "Mappe6 mit fünfzig eigenen Entwürfen zusammen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_32",
+   "s": "Mit 23 kehrte er nach Chemnitz zurück und machte sich selbstständig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_33",
+   "s": "Ganz ohne Streit geht es auch heute nicht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_34",
+   "s": "Ausweis“, sagt Deniz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_35",
+   "s": "Der zweite Konflikt entsteht mit den Auftraggebern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_36",
+   "s": "Logo seiner Firma.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_37",
+   "s": "Deniz lehnte ab und verlor damit den größten Auftrag des Jahres.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_38",
+   "s": "Am Anfang steht immer das Gespräch mit dem Eigentümer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_39",
+   "s": "Mutter fürchtete, ihr kleiner Sohn könnte sich erschrecken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_40",
+   "s": "Am Donnerstag wird es ernst.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_41",
+   "s": "Deniz kennt diesen Moment aus vielen Workshops.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_42",
+   "s": "„Und wenn ich es versaue?“, murmelt er.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_43",
+   "s": "Umriss der Lokomotive über sechs Meter Beton.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_44",
+   "s": "Die anderen klatschen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_45",
+   "s": "„In Stein gemeißelt ist hier nichts“, sagt er ruhig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_46",
+   "s": "In der Pause wird diskutiert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_47",
+   "s": "„So einfach ist es nicht“, antwortet er dann.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_48",
+   "s": "„Dasselbe Bild kann beides sein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_49",
+   "s": "Auf dieser Mauer ist euer Zug Kunst, weil wir gefragt haben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_50",
+   "s": "„Stimmt“, sagt Deniz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_51",
+   "s": "Der Zug hinter der Turnhalle ist fertig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_52",
+   "s": "Vogel, heute 84, brachte Kuchen mit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_53",
+   "s": "Justin hat sie gemalt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_54",
+   "s": "Text: Originaltext für Übungszwecke.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_55",
+   "s": "Personen, Einrichtungen und Zitate sind frei erfunden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_56",
+   "s": "Hinweis: Orthografie und Grammatik werden mit 2 BE bewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_57",
+   "s": "Notieren Sie aus den Zeilen 1 – 5 vier Informationen über Deniz Aydın.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_58",
+   "s": "Erklären Sie dieses sprachliche Bild im Textzusammenhang.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_59",
+   "s": "Der Text beschreibt wichtige Stationen im Leben von Deniz Aydın (Zeilen 13 – 32).",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_60",
+   "s": "Vervollständigen Sie die Tabelle.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_61",
+   "s": "Die Polizei erwischt ihn beim Sprayen, und er muss Sozialstunden leisten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_62",
+   "s": "Er kehrt nach Chemnitz zurück und macht sich selbstständig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_63",
+   "s": "Geben Sie an, was Deniz Aydın dazu veranlasst hat, nie wieder ohne Erlaubnis zu sprayen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_64",
+   "s": "Nennen und erläutern Sie die beiden Konflikte, mit denen Deniz Aydın bei seiner legalen Arbeit leben muss.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_65",
+   "s": "Nutzen Sie dafür die Zeilen 33 – 43.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_66",
+   "s": "Erläutern Sie mit eigenen Worten, was mit dieser Aussage gemeint ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_67",
+   "s": "Kreuzen Sie an, ob die folgenden Aussagen nach den Angaben im Text richtig oder falsch sind.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_68",
+   "s": "Für seine Bewerbung an der Hochschule stellte Deniz eigene Entwürfe zusammen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_69",
+   "s": "Der erste Auftrag nach dem Studium kam von einem Investor.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_70",
+   "s": "Das Motiv für die Mauer hinter der Turnhalle hat Deniz allein ausgesucht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_71",
+   "s": "Die Farben für den Workshop hat der Förderverein der Schule bezahlt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_72",
+   "s": "Erläutern Sie diese Aussage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_73",
+   "s": "Nutzen Sie dafür unter anderem die Informationen im Textabschnitt Zeilen 57 – 62.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_74",
+   "s": "Beurteilen Sie diese Aussage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_75",
+   "s": "Inwiefern halten Sie diese Meinung für nachvollziehbar?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_76",
+   "s": "Welche Grenzen sollte es für Graffiti im öffentlichen Raum geben?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_77",
+   "s": "In Johannes Herwigs Roman „Bis die Sterne zittern“ veröffentlicht die Clique anonyme Flugblätter, die die Regierung lächerlich machen sollen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_78",
+   "s": "Auch Harro ist daran beteiligt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_79",
+   "s": "Stellen Sie sich vor, Harro liegt in der Nacht nach der Aktion wach.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_80",
+   "s": "Gestalten Sie seine Gedanken in diesem Moment als inneren Monolog.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_81",
+   "s": "Darin denkt er darüber nach, was ihn an der Aktion stolz macht, welche Folgen eine Entdeckung haben könnte und welche Verantwortung er für seine Freunde trägt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_82",
+   "s": "Schreiben Sie diesen inneren Monolog.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_83",
+   "s": "Die wollten nach Australien reisen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_84",
+   "s": "Dann auf den letzten Teil der Reise.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_85",
+   "s": "Erfassen Sie den Inhalt des vorliegenden Gedichts.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_86",
+   "s": "Erzählen Sie über eine Situation, in der eine Person oder eine Gruppe einen großen Plan schon nach kurzer Zeit aufgibt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_87",
+   "s": "Aus Ihrer Erzählung soll hervorgehen, ob dieser Verzicht klug oder nur bequem ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_88",
+   "s": "Die Erzählung soll in der heutigen Zeit spielen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_89",
+   "s": "Schreiben Sie diese Erzählung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_90",
+   "s": "Die einen träumen von der Großstadt mit Kinos, Clubs und kurzen Wegen, die anderen möchten Wald, Ruhe und Nachbarn, die sie kennen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_91",
+   "s": "Wo wachsen Jugendliche besser auf – in der Stadt oder auf dem Land?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_92",
+   "s": "Erörtern Sie Vor- und Nachteile des Lebens in der Stadt und auf dem Land aus der Sicht Jugendlicher.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_93",
+   "s": "Beziehen Sie Ergebnisse der Umfrage ein und nehmen Sie begründet Stellung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_94",
+   "s": "Schreiben Sie diese Erörterung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa7_part1_part2_95",
+   "s": "Für das Thema 1 des Wahlteils steht Ihnen der Roman „Taras Augen“ von Katharina Bendixen zur Verfügung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_96",
+   "s": "Unsere Reporterin ist mitgelaufen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_97",
+   "s": "Kurz nach neun am Elbufer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_98",
+   "s": "Lehrerin den Umschlag zu, und alle unterschreiben quer über die Klebestelle.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_99",
+   "s": "„Und wie machen wir Fotos?“, fragt Romy.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_100",
+   "s": "Die Idee hatte sie auf der letzten Klassenfahrt nach Berlin.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_101",
+   "s": "Aufenthaltsraum der Jugendherberge so still, dass sie dachte, alle seien schon im Bett.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_102",
+   "s": "Bildschirm vor der Nase.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_103",
+   "s": "Nachrichten“, erzählt sie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_104",
+   "s": "Geführt wird die Gruppe von Jakob Hille, einem Wanderführer mit grauem Bart und ruhiger Stimme.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_105",
+   "s": "„Alles andere ist Gewicht“, meint er.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_106",
+   "s": "Am Abend wird er in der Hütte stutzen: Es gibt dort gar keine Steckdose.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_107",
+   "s": "Bevor es losgeht, versammelt Hille alle im Kreis.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_108",
+   "s": "„Bei mir gelten vier Regeln“, sagt er.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_109",
+   "s": "„Erstens: Der Langsamste bestimmt das Tempo.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_110",
+   "s": "Letzte da ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_111",
+   "s": "Die 9b steht daneben und weiß nicht, wohin mit den Händen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_112",
+   "s": "An den nächsten beiden Tagen stellen zwei Schwierigkeiten die Gruppe auf die Probe.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_113",
+   "s": "Nele hat ihre Wanderstiefel erst am Tag vor der Abfahrt gekauft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_114",
+   "s": "„Ich gehe keinen Meter mehr“, sagt sie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_115",
+   "s": "Tarek und Finn teilen sich ihr Gepäck, und die Klasse kommt zwei Stunden später an als geplant.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_116",
+   "s": "Am nächsten Morgen geht Nele in Turnschuhen weiter, langsam, aber ohne ein Wort der Klage.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_117",
+   "s": "Schrammsteine7 ist der Nebel so dicht, dass man den nächsten Wegweiser nicht sieht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_118",
+   "s": "Erst nach einer halben Stunde mit Karte und Kompass finden sie gemeinsam den Weg.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_119",
+   "s": "Dazwischen liegt der schönste Abend der Tour.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_120",
+   "s": "Feuerstelle ein Lagerfeuer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_121",
+   "s": "„Dieses Tal ist ein Funkloch8“, sagt Hille.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_122",
+   "s": "Kein Klingelton unterbricht die Geschichten, niemand schaut nach unten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_123",
+   "s": "Am Freitagnachmittag öffnet Frau Lorenz am kleinen Bahnhof bei Schmilka den Umschlag.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_124",
+   "s": "Tarek hat 412 neue Nachrichten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_125",
+   "s": "Als die S-Bahn kommt, spielen elf Jugendliche mit, und fünf schauen zu.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_126",
+   "s": "Auf der Rückfahrt fällt ein Satz, über den die Klasse bis Leipzig streitet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_127",
+   "s": "Romy ist anderer Meinung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_128",
+   "s": "Beispiel hat ihre Stiefel nicht in den Müll geworfen, sondern geputzt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_129",
+   "s": "Niemand muss sein Handy hineinlegen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_130",
+   "s": "Notieren Sie aus den Zeilen 1 – 5 vier Informationen über die Wanderung der Klasse 9b.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_131",
+   "s": "Geben Sie an, was Birgit Lorenz dazu veranlasst hat, eine Klassenfahrt ohne Smartphones zu planen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_132",
+   "s": "Im Text werden vier Gegenstände genannt, die nach der Liste des Wanderführers in jeden Rucksack gehörten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_133",
+   "s": "Markieren Sie diese.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_134",
+   "s": "Jakob Hille nennt vor dem Start vier Regeln (Zeilen 22 – 25).",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_135",
+   "s": "Geben Sie diese Regeln mit eigenen Worten wieder.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_136",
+   "s": "Nennen und erläutern Sie die beiden Schwierigkeiten, die die Gruppe unterwegs auf die Probe stellen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_137",
+   "s": "Nutzen Sie dafür die Zeilen 32 – 42.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_138",
+   "s": "Erklären Sie die Metapher im Textzusammenhang.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_139",
+   "s": "Fassen Sie den Textabschnitt Zeilen 50 – 54 in zwei bis drei Sätzen mit eigenen Worten zusammen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_140",
+   "s": "Was spricht dafür, mit einer Klasse in eine Stadt zu fahren?",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_141",
+   "s": "In Katharina Bendixens Roman „Taras Augen“ engagiert sich Alúns Schwester Liva bei der Aktivistengruppe „Eyes Open“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_142",
+   "s": "Die Eltern der beiden sind Ärzte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_143",
+   "s": "Stellen Sie sich vor, Alún und Liva sprechen allein miteinander über Livas Engagement.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_144",
+   "s": "Gestalten Sie dieses Gespräch als Dialog.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_145",
+   "s": "Darin erklärt Liva, warum sie protestiert, und Alún legt dar, welche Sorgen er sich um sie und die Familie macht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_146",
+   "s": "Beide suchen nach einer Antwort auf die Frage, wie viel Risiko man für eine Überzeugung eingehen darf.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_147",
+   "s": "Schreiben Sie diesen Dialog.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_148",
+   "s": "Er lockt mich stumm.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_149",
+   "s": "Ich habe ja die Wahl.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_150",
+   "s": "Ich steh und spür des Rucksacks ganze Schwere.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_151",
+   "s": "Erzählen Sie über eine Situation, in der sich eine Person zwischen einem sicheren und einem unbekannten Weg entscheiden muss.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_152",
+   "s": "Aus Ihrer Erzählung soll hervorgehen, was für und was gegen jede Möglichkeit spricht und wie die Person zu ihrer Entscheidung kommt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_153",
+   "s": "Bücher kann man heute gedruckt, als E-Book oder als Hörbuch lesen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_154",
+   "s": "Manche lieben den Geruch von Papier, andere tragen eine ganze Bibliothek in der Jackentasche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_155",
+   "s": "Setzen Sie sich erörternd mit der Frage auseinander, ob das gedruckte Buch eine Zukunft hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa7_part1_part2_156",
+   "s": "Beziehen Sie Aspekte der Mindmap ein und ergänzen Sie diese durch eigene Überlegungen.",
+   "src": "part2.html"
+  }
+ ]
+}

@@ -305,13 +305,15 @@
  ],
  "read": {
   "t": "The Yellow Key",
-  "a": 0,
-  "v": 1
+  "a": 5,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "A Shelf for You",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/en11_U7_A1_2026-12-29.html"
 }

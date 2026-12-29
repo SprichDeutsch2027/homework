@@ -240,7 +240,7 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             sf.write(f"{d}/a.wav", w, sr)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/a.wav", "-af", "loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.3",
-                            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", os.path.join(a.out, tx["id"] + ".mp3")], check=True)
+                            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "128k", os.path.join(a.out, tx["id"] + ".mp3")], check=True)
         open(os.path.join(a.out, tx["id"] + ".hash"), "w").write(h)
         print(f"[{i}/{len(todo)}] {tx['id']}: {len(w) / sr:.1f} с", flush=True)
     if todo: print("Готово:", len(todo), "записей в", a.out, f"· перезаписано дублей кусков: {stats['retake']}")

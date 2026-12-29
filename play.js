@@ -239,6 +239,24 @@
   /* ---------- куски упражнения ---------- */
   /* 26.12 (ученик: «задания для письма не отображались»): на ноутбуке поле для текста уезжало на последнюю подстраницу, уже без плана. Одно поле в упражнении — не делим */
   const hwWrite = el => el.querySelectorAll("textarea:not(.out)").length === 1 && !el.querySelector(".opts,.match,input:not([type=hidden])");
+  /* 29.12 (преподаватель: «слова для вставки — под текстом, текст необязательно весь, шрифт крупнее, слова всегда перед глазами»; epd6 1.3): связный текст с пропусками и рамкой слов.
+     Рамка — в круге под текстом (не под 💡) и стоит на одном месте на всех страницах; текст — по 2–3 предложения (span.gm-sn: одним абзацем он раньше не делился), шрифт на всех страницах один.
+     Без круга (телефон, стандартный вид) рамка прилипает к низу экрана, пока текст на экране. Тест ДЗ — рамка тоже под предложениями (CSS gm-hwt) */
+  const bkTxt = g => !!(g && !HWT && !g.sheet && g.el.querySelector(".reading .gap") && g.el.querySelector(".box.bank,.box.ia-bank"));
+  const BK_ABB = /(?:^|[\s(„"«])(?:z\.\s?B|d\.\s?h|u\.\s?a|bzw|ca|Dr|Prof|Hr|Fr|Nr|St|Str|usw|etc|inkl|Mr|Mrs|Ms|vs|\d{1,2}|\p{Lu})\.$/u;
+  function snWrap(p) {                     // абзац → предложения; сами пропуски не пересоздаются (на них держатся ответы и синхронизация)
+    if (p.querySelector(":scope>.gm-sn")) return; const cut = [];
+    [...p.childNodes].forEach(n => { if (n.nodeType !== 3) return; let m; const pv = n.previousSibling, re = /[.!?…][“”"»)]*\s+(?=[„“"«(–—]*\s*[\p{Lu}\d])/gu;
+      const m0 = pv && pv.nodeType === 1 && /[.!?…][“”"»)]*$/.test(pv.textContent) && n.data.match(/^\s+(?=[„“"«(–—]*\s*[\p{Lu}\d])/u); if (m0) cut.push([n, m0[0].length]);
+      while ((m = re.exec(n.data))) if (!BK_ABB.test(n.data.slice(0, m.index + 1))) cut.push([n, m.index + m[0].length]) });
+    if (!cut.length) return; const first = new Set();
+    for (let i = cut.length - 1; i >= 0; i--) { const [n, at] = cut[i]; first.add(at < n.data.length ? n.splitText(at) : n.nextSibling) }
+    let sp = null; [...p.childNodes].forEach(n => { if (!sp || first.has(n)) { sp = document.createElement("span"); sp.className = "gm-sn"; p.insertBefore(sp, n) } sp.appendChild(n) });
+  }
+  function bkUnits(g) {
+    const U = []; g.el.querySelectorAll(".reading p:not(.hint)").forEach(p => { if (txt(p).length > 160) snWrap(p); const S_ = [...p.querySelectorAll(":scope>.gm-sn")]; S_.length ? U.push(...S_) : U.push(p) });
+    return U.length >= 2 ? { kind: "read", bk: 1, U } : null;
+  }
   function ckUnits(g) {                    // { kind, U } — что делить; null — упражнение целиком
     const el = g.el, fg = el.querySelector(".sd-gm-fg");
     if (fg) { const U = [...fg.children].filter(x => x.classList.contains("sd-gm-fc")); return U.length > 4 ? { kind: "fc", U } : null }
@@ -248,6 +266,7 @@
     if (m && m.querySelector(":scope>.cb,:scope>.cb1")) { const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), rows = [];
       for (let i = 0; i + 2 < cells.length; i += 3) rows.push([cells[i], cells[i + 1], cells[i + 2]]);
       if (rows.length > 4) return { kind: "match", U: rows, m } }
+    if (bkTxt(g)) return bkUnits(g);
     const lt = ltPlan(g); if (lt) return { kind: "list", U: lt.U, lt: 1 };      // 24.12: 🎧 «Лото змісту» — по одной записи (см. «Лото по шагам»)
     if (el.querySelector("img.collage,table.loto,.sd-gm-deck") || /^3\.11$/.test(g.num)) return null;
     if (g.kind === "memo") { const U = [...el.children].filter(c => !/^(SCRIPT|STYLE|svg|H2|H3)$/i.test(c.tagName) && !c.matches(".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side")); return U.length >= 3 ? { kind: "memo", U } : null }
@@ -294,6 +313,7 @@
       return ks.map(evB) }
     if (K.lt) return g.fx ? [even(1)] : [null];      // лото: по одной записи; ☰ «списком» — всё целиком, как раньше
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
+    if (K.bk) return bkPages(U);
     if (ckText_(g, K)) return ckEven(U);
     /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
     const blank = U.map(u => !txt(u).trim()), len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
@@ -304,6 +324,14 @@
      Раньше набирали абзацы подряд до бюджета 420 / 300 / 200 знаков: на ноутбуке ученика не влезало 300 — сразу «по 200», одна фраза на странице, и то же у преподавателя.
      Теперь варианты — k, k + 1, k + 2 … страниц (k — сколько нужно, чтобы страница была не длиннее ≈ 450–500 знаков); границы — где самая длинная страница короче всего.
      Вес абзаца — без вписанного в пропуски (иначе у двух экранов деление разошлось бы) */
+  function bkPages(U) {                    // 29.12: текст с рамкой слов — от 1 страницы на ≈ 420 знаков (обычно 2–4, тесный экран — до 6), поровну; на каждой есть пропуск
+    const n = U.length, gp = U.map(u => u.querySelectorAll(".gap").length), w = U.map(u => { const G_ = [...u.querySelectorAll(".gap")]; return Math.max(30, txt(u).length - G_.reduce((a, x) => a + txt(x).length, 0) + G_.length * 12) });
+    const W_ = [0], N_ = [0]; w.forEach((x, i) => { W_.push(W_[i] + x); N_.push(N_[i] + gp[i]) });
+    const cut = k => { let best = null; const go = (i, left, acc, mx) => { if (best && mx >= best[0]) return; if (left === 1) { if (N_[n] > N_[i]) { const v = Math.max(mx, W_[n] - W_[i]); if (!best || v < best[0]) best = [v, acc.concat(n)] } return }
+      for (let j = i + 1; j <= n - left + 1; j++) if (N_[j] > N_[i]) go(j, left - 1, acc.concat(j), Math.max(mx, W_[j] - W_[i])) }; go(0, k, [], 0); return best && best[1].map((j, x, a) => U.slice(x ? a[x - 1] : 0, j)) };
+    const k0 = Math.max(1, Math.min(3, Math.ceil(W_[n] / 420))), out = []; for (let k = k0; k <= Math.min(6, n); k++) { const P = cut(k); if (P) out.push(P) }
+    return out.length ? out : [[U]];
+  }
   const ckText_ = (g, K) => !!(K && K.kind === "read" && K.U.length > 2 && K.U.every(u => u.tagName === "P" && u.closest(".reading") && !u.closest(".it")));
   function ckEven(U) {
     const n = U.length, w = U.map(u => { const gp = [...u.querySelectorAll(".gap")]; return Math.max(50, txt(u).length - gp.reduce((a, x) => a + txt(x).length, 0) + gp.length * 12) + 25 }), blank = U.map(u => !txt(u).trim() && !u.querySelector(".gap"));
@@ -422,7 +450,10 @@
     L.show[k].filter(c => c !== L.ans[k] && ltOn(L.cells[c]) && !L.cells[c]._ltW).forEach(c => { const td = L.cells[c]; td._ltW = 1;
       setTimeout(() => { td._ltW = 0; if (td.isConnected && ltOn(td)) td.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })) }, 1400) });
   }
-  document.addEventListener("lx:ready", () => setTimeout(() => { const g = G[cur]; if (ON && g && g.ckK === null && ltPlan(g)) { ckReset(g); g.pi = null; ringFit(true) } else upd() }, 0));      // ключ пришёл позже круга
+  /* 29.12 (преподаватель: «шрифт мелковат», a2_2 3.1): пары — первое упражнение части — открывались раньше ключа: без ключа деления нет, и все 8 пар навсегда оставались одной страницей шрифтом 13–15 px */
+  const mLate = g => !!(g.ckK && g.ckK.kind === "match" && g.ckO && g.ckO.length === 1 && !g.ckO[0] && mKeyOk(g, g.ckK.U));
+  document.addEventListener("lx:ready", () => setTimeout(() => { const g = G[cur]; if (ON && g && (g.ckK === null && ltPlan(g) || mLate(g))) { if (mLate(g)) { g.vidOut = g.noRing = g.apK = null; g.vk = g.nrTry = 0 }      // то, что круг решил про 8 пар одной страницей (окна вынести, круг убрать), больше не в силе
+      ckReset(g); g.pi = null; ringFit(true) } else upd() }, 0));      // ключ пришёл позже круга
   function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
     g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
     g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
@@ -489,7 +520,7 @@
   /* 13.12: место в упражнении — номер первой единицы текущего куска (не номер куска): так два экрана с разным делением
      (сцена / список, 3 или 2 пункта на страницу) и упражнение, перестроенное после правки собеседника, остаются на том же месте */
   const ukU = u => Array.isArray(u) ? u[0] : u;
-  const ckReset = g => { if (g.ckK) g.ckPrev = g.ckK; g.ckK = undefined };
+  const ckReset = g => { if (g.ckK) g.ckPrev = g.ckK; g.ckK = undefined; if (g.bkt) g.apK = null };      // 29.12: ↺ у текста с рамкой слов — деление и шрифт подобрать заново
   const unitAt = g => (g && g.ckK && g.cks && g.cks[g.ck]) ? g.ckK.U.findIndex(u => ukU(u) === ukU(g.cks[g.ck][0])) : -1;
   const ckOfUnit = (g, i) => { const u = g && g.ckK && g.ckK.U[i]; return u && g.cks ? g.cks.findIndex(ch => ch.some(x => ukU(x) === ukU(u))) : -1 };
   /* ---------- номера упражнений — на ободке слева ---------- */
@@ -834,16 +865,34 @@
     .observe(page, { subtree: true, childList: true });
   setTimeout(bkPaint, 400);
   /* 15.12 (просьба преподавателя): «new (1) (квартира) [   ]» → «new [квартира]»: номер пропуска (.sn) убран, подсказка на родном языке (.hint) —
-     полупрозрачным шрифтом внутри самой ячейки, пока ячейка пуста. Только подсказки кириллицей (значение слова); «(kaufen)» и т. п. остаются как были.
+     полупрозрачным шрифтом внутри самой ячейки, пока ячейка пуста. Подсказки кириллицей (значение слова).
+     29.12 (просьба преподавателя, Мини-ралли): начальная форма после номера — «(1) (anrufen) [   ]» → «[anrufen]» — тоже внутри; у второй части глагола номер убран, ячейка пустая.
+     Длинная подсказка (> 26 знаков) — в две строки. «в скобках» и «после номера» в задании → «в прямоугольнике» (phTask; в печати — как в файле: там скобки и номера остаются).
      Номер и подсказку прячет CSS по data-ph у ячейки; слой interact.py при синхронизации перестраивает упражнение — phSet ставит data-ph заново. */
   function phSet() {
     page.querySelectorAll(".gap").forEach(gp => {
       if (gp.dataset.ph == null) { let h = gp.previousSibling; while (h && h.nodeType === 3 && !h.data.trim()) h = h.previousSibling;
         const t = h && h.nodeType === 1 && h.classList.contains("hint") ? txt(h).replace(/^\(\s*|\s*\)$/g, "").trim() : "";
-        if (!t || !/[а-яёіїєґ]/i.test(t) || /[a-zäöüß]/i.test(t)) return; gp.dataset.ph = t; gp.style.setProperty("--phw", Math.min(16, t.length * .62 + 1.6).toFixed(2) + "em") }
+        if (!t) return; const lat = /[a-zäöüß]/i.test(t), cyr = /[а-яёіїєґ]/i.test(t);
+        if (lat) { let n = h.previousSibling; while (n && n.nodeType === 3 && !n.data.trim()) n = n.previousSibling; if (!n || n.nodeType !== 1 || !n.classList.contains("sn")) return }      // без номера латиница — это реплика или задание, не начальная форма
+        else if (!cyr) return;
+        const two = lat && t.length > 26; gp.dataset.ph = t; gp.classList.toggle("gm-ph2", two);
+        gp.style.setProperty("--phw", (two ? Math.min(16, t.length * .27 + 3) : Math.min(16, t.length * (lat ? .52 : .62) + 1.6)).toFixed(2) + "em") }
       gp.classList.toggle("gm-phe", !txt(gp).trim());
     });
+    phTask(false);
   }
+  const PH_T = [[/из скобок/g, "из прямоугольника"], [/([Вв]) скобках/g, "$1 прямоугольнике"], [/([УуВв]) дужках/g, "$1 прямокутнику"], [/з дужок/g, "з прямокутника"],
+    [/слов([оа]) после номера/g, "слов$1 в прямоугольнике"], [/После номера/g, "В прямоугольнике"], [/серым после номера/g, "серым в прямоугольнике"], [/Після номера/g, "У прямокутнику"],
+    [/на две линейки с одним номером/g, "в два прямоугольника"], [/обе части под одним номером/g, "два прямоугольника"], [/ з тим самим номером/g, ""], [/\s*Записуй (?:форму|слово) з номером пропуску\./g, ""]];
+  const phOrig = new WeakMap();
+  function phTask(print) {
+    page.querySelectorAll(".ex").forEach(ex => { if (!ex.querySelector(".gap[data-ph]") || [...ex.querySelectorAll(".hint")].some(h => !(h.nextElementSibling && h.nextElementSibling.matches(".gap[data-ph]")))) return;
+      ex.querySelectorAll(".task").forEach(k => { const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT); let n;
+        while ((n = w.nextNode())) { if (print) { if (phOrig.has(n)) n.data = phOrig.get(n); continue }
+          const v = PH_T.reduce((a, [x, y]) => a.replace(x, y), n.data); if (v !== n.data) { phOrig.set(n, n.data); n.data = v } } }) });
+  }
+  addEventListener("beforeprint", () => { clearTimeout(phT); phTask(true) }); addEventListener("afterprint", () => phTask(false));
   let phT = 0; new MutationObserver(() => { clearTimeout(phT); phT = setTimeout(phSet, 60) }).observe(page, { subtree: true, childList: true, characterData: true });
   page.addEventListener("input", e => { const gp = e.target.closest && e.target.closest(".gap[data-ph]"); if (gp) gp.classList.toggle("gm-phe", !txt(gp).trim()) }, true);
   phSet();
@@ -1251,8 +1300,8 @@
     const notes = [...g.el.querySelectorAll(".goal,.subt,.note,.tip,.intro,.meta,.lead,.sd-gm-dh,.sd-gm-fbar>span")].filter(x => txt(x).trim());       // пояснения внутри упражнения — тоже под ℹ️, не в круге
     if (!STD && (h || task || notes.length)) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     if (INFO.length) tools.push({ ico: "🎯", t: RTX.goal, fn: rb => popShow(rb, INFO.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
-    const bank = STD ? null : g.el.querySelector(".box.ia-bank");      // в стандартном виде рамка слов, условие и картинка — на листе
-    const H2 = STD ? [] : (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
+    const bkR = !!(g.bkt && RG.on), bank = STD || bkR ? null : g.el.querySelector(".box.ia-bank");      // в стандартном виде рамка слов, условие и картинка — на листе
+    const H2 = STD ? [] : (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (bkR ? !x.querySelector(".ia-bank") && !x.matches(".ia-bank") : !bank || !x.contains(bank)) return x.innerHTML; if (x.matches(".ia-bank")) return ""; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
     const pX = g.el.classList.contains("gm-picx") && RG.on, pics = pX || STD ? [] : g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));
     let qH = "";      // 18.12: картинка — в круге, наводящие вопросы — под 💡 (первыми)
     if (pX) { const q = g.el.querySelector(".it"); if (q && txt(q).trim()) { const k = q.cloneNode(true);
@@ -1432,10 +1481,10 @@
   }
   /* блоки «линзы»: пункты, абзацы, пары, карточки — каждый получает ширину хорды круга на своей высоте */
   function lensBlocks(g) {
-    const out = [], skip = ".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side,.sd-gm-head,.dc-layer,h2,h3,.sd-gm-rec,script,style";
-    const walk = box => [...box.children].forEach(c => { if ((c.matches(skip) && !(HWT && c.matches(".box.bank,.task"))) || c.offsetParent === null) return;      // 14.12: рамка слов теста ДЗ — в круге, мерится
+    const BT = !!g.bkt, out = [], skip = ".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side,.sd-gm-head,.dc-layer,h2,h3,.sd-gm-rec,script,style";
+    const walk = box => [...box.children].forEach(c => { if ((c.matches(skip) && !(HWT && c.matches(".box.bank,.task")) && !(BT && c.matches(".side,.box.ia-bank"))) || c.offsetParent === null) return;      // 14.12: рамка слов теста ДЗ — в круге, мерится
       if (c.matches(".reading") && secShort(g) === RTX.speak && c.nextElementSibling && c.nextElementSibling.matches(".it") && c.nextElementSibling.querySelector(".n")) { c.classList.add("gm-sit"); out.push(c); return }
-      if (c.matches(".it,.reading") || (c.tagName === "DIV" && !c.className && c.children.length && ![...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) walk(c); else out.push(c) });
+      if (c.matches(".it,.reading" + (BT ? ",.side" : "")) || (c.tagName === "DIV" && !c.className && c.children.length && ![...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) walk(c); else out.push(c) });
     walk(g.el); return out;
   }
   /* 25.12: низ фразы над словами рамки — как можно ниже (крупнее шрифт), но так, чтобы ВСЕ слова поместились под ней: не поместились (fxChips, g.bkBad) — граница выше, потом окна видео меньше */
@@ -1509,11 +1558,12 @@
     if (g) {
       const uk = ukU; let anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null; const ck0 = g.ck || 0;
       if (!keepPlan || g.ckK === undefined) { const pU = (g.ckK || g.ckPrev || {}).U, ai = pU && anchor ? pU.findIndex(u => uk(u) === anchor) : -1;
-        g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null; g.fxZ = undefined;
+        g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.bkt = bkTxt(g); g.el.classList.toggle("gm-bkt", g.bkt); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null; g.fxZ = undefined;
         /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx); R_.classList.toggle("gm-tight", g.tight === W + "x" + H);
       const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [2, 1.88, 1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.6, 1.48, 1.34, 1.24, 1.14, 1.04, .95];      /* 14.12: шрифт крупнее, где есть место */      /* 13.12: где есть место — крупнее */
+      if (g.ckK && g.ckK.kind === "match") Zs.splice(0, Zs.length, 1.6, 1.54, 1.48, 1.41, 1.34, 1.29, 1.24, 1.19, 1.14, 1.09, 1.04, .99, .95);      /* 29.12: у пар шаг мельче — не терять полступени */
       if (g.fx && g.layZ && g.layZ[2] !== ck0) g.layZ = null;      /* 25.12: в сцене «мельче» — только для того пункта, где не поместилось; ушли с него — снова крупно */
       if (!g.fx && g.layZ && g.layZ[0] === W + "x" + H) { const c = g.layZ[1]; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= c)); if (!Zs.length) Zs.push(Math.max(.78, c)) }      /* 25.12: контролёр раскладки (lay.js) попросил мельче */
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
@@ -1531,33 +1581,43 @@
       if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ, g.layZ && g.layZ[0] === W + "x" + H && g.layZ[2] === g.ck ? g.layZ[1] : 9); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
       /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
          «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
-      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
+      /* 29.12: у собеседника пары делятся мельче (piMin) — шрифт подбираем для ЭТОГО деления; раньше по 2 пары показывались шрифтом, рассчитанным на 4 */
+      const WH = W + "x" + H, mMin = g.ckK && g.ckK.kind === "match" ? pMin : 0;
+      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0) + "|" + mMin;
       if (!g.fx && O.length > 1 && g.apK !== apK) { g.apK = apK; g.apPi = O.length - 1; g.apZ = null;
-        plans: for (let pi = 0; pi < O.length; pi++) { const P = O[pi]; if (!P) continue; let zm = Zs[0];
+        /* 29.12: у пар шрифт не мельче 1,14 (≈ 19 px), если есть чем заплатить. Порядок: окна видео меньше (пока не 1,24 ≈ 20 px) → 3 пары вместо 4 → мельче, до 1,04 (≈ 17 px) → и только потом по 2, если это даёт хотя бы +0,1 (17.12: «снова по 2, а не по 4») */
+        const mt = !!(g.ckK && g.ckK.kind === "match"), vMore = vidK() >= 0 && vidK() < vidL() && g.vkPin !== WH, zOk = Math.min(Zs[0], vMore ? 1.24 : 1.14); let mB = null;
+        /* 29.12: текст с рамкой слов — сначала деление, при котором шрифт крупный (≥ 1,24 ≈ 20 px, потом 1,14, 1,04), и только потом любое */
+        const ix = O.map((_, i) => i).filter(i => i >= mMin), few = ix.filter(i => O[i] && O[i].length <= 4), PL = g.bkt ? [1.24, 1.14, 1.04].flatMap(m => few.map(i => [i, m])).concat(ix.map(i => [i, 1.04]), ix.map(i => [i, 0])) : ix.map(i => [i, 0]); if (g.bkt) g.el.style.removeProperty("--bkh");
+        plans: for (const [pi, zLow] of PL) { const P = O[pi]; if (!P) continue; let zm = Zs[0], hm = 0;
           const ord = P.map((ch, k) => [k, ch.reduce((a, u) => a + txt(ukU(u)).length + (Array.isArray(u) ? txt(u[2]).length : 0), 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);      // самые длинные страницы — первыми: неподходящее деление отсеивается сразу
           for (const k of ord) { g.ck = k; ckApply(g, 0, P); RG.Rx = R; let ok = false;
-            for (const z of Zs) { if (z > zm) continue; if (lensFit(g, 1, z)) { zm = z; ok = true; break } }
+            for (const z of Zs) { if (z > zm || z < zLow) continue; if (lensFit(g, 1, z)) { zm = z; ok = true; break } }
             if (!ok) continue plans }
-          g.apPi = pi; g.apZ = zm; break }
+          if (g.bkt) { const rd = g.el.querySelector(".reading"), all = f => P.every((_, k) => { g.ck = k; ckApply(g, 0, P); RG.Rx = R; return f() }); let ok = false;      // рамка — на одном месте на всех страницах: высота текста — по самой длинной
+            for (const z of Zs) { if (z > zm || z < zLow) continue; g.el.style.removeProperty("--bkh"); hm = 0; all(() => { lensFit(g, 1, z); hm = Math.max(hm, rd.offsetHeight); return true }); g.el.style.setProperty("--bkh", hm + "px"); if (all(() => lensFit(g, 1, z))) { zm = z; ok = true; break } }
+            if (!ok) { g.el.style.removeProperty("--bkh"); continue plans } }
+          if (mt && zm < zOk) { if (!mB || zm > mB.z + (P[0].length < 3 ? .09 : 0)) mB = { pi, z: zm }; if (vMore || O[pi + 1] && O[pi + 1][0].length < 3 && mB.z >= 1.04) break; continue }
+          mB = null; g.apPi = pi; g.apZ = zm; break }
+        if (mB) { g.apPi = mB.pi; g.apZ = mB.z }
         /* 17.12 (преподаватель: «снова по 2, а не по 4»): у пар число пар на странице важнее размера окон видео — если с этими окнами
            не влезает самое крупное деление (4 пары), сначала окна видео на ступень меньше, и только с самыми маленькими окнами — по 3 и по 2 */
-        if (g.ckK && g.ckK.kind === "match" && g.apPi > 0 && vidK() >= 0 && vidK() < vidL()) {
+        if (g.ckK && g.ckK.kind === "match" && (g.apPi > mMin || mB && vMore) && vidK() >= 0 && vidK() < vidL()) {
           AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = vidK() + 1; g.apK = null; rgBusy = false; return ringFit(true, false) }
         g.ck = ckFor(O[g.apPi]); ckApply(g, 0, O[g.apPi]); g.pi = null }
       /* 17.12 (жалоба преподавателя, de87_U10 ч.1, 1.3): текст с крупными окнами видео делился по одному предложению на страницу (бюджет ≤ 200 знаков) при самом крупном шрифте.
          Для текста кусок важнее размера окон: окна на ступень меньше, пока текст не встанет кусками (деление 0–1); не помогло и с самыми маленькими — вернуть прежние окна */
-      const WH = W + "x" + H;
-      if (!g.fx && O.length > 2 && g.apPi >= 2 && g.el.querySelector(".reading") && vidK() >= 0) {
+      if (!g.fx && (g.bkt ? (g.apZ || 0) < 1.24 : O.length > 2 && g.apPi >= 2) && g.el.querySelector(".reading") && vidK() >= 0) {      // 29.12: с рамкой слов — окна меньше, пока шрифт не станет крупным
         const V = g.vkRd && g.vkRd.k === WH ? g.vkRd : (g.vkRd = { k: WH, from: vidK(), done: false });
-        if (!V.best || g.apPi < V.best.pi) V.best = { vk: vidK(), pi: g.apPi };      // 22.12: не «вернуть самые большие окна», а окна, с которыми страниц меньше всего
+        const sc = g.bkt ? -(g.apZ || 0) * 100 + g.apPi : g.apPi; if (!V.best || sc < V.best.pi) V.best = { vk: vidK(), pi: sc };      // 22.12: не «вернуть самые большие окна», а окна, с которыми страниц меньше всего
         if (!V.done && vidK() < vidL()) { AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false) }
         if (!V.done && vidK() !== V.best.vk) { V.done = true; AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = V.best.vk; rgBusy = false; return ringFit(true, false) }
       }
       const pAll = g.fx ? 0 : Math.min(O.length - 1, g.apPi || 0);
-      if (g.ckK && g.ckK.kind === "match" && g.apZ) { const zf = g.apZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf) }
+      if (g.ckK && (g.ckK.kind === "match" || g.ckK.bk) && g.apZ) { const zf = g.apZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf) }
       if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;
       /* 15.12: та же страница не влезла — сначала тот же план мельче шрифтом, и никогда не крупнее деление (иначе страница «уезжала» к другим пунктам) */
       if (!pick && keepPlan && g.pi != null) for (const z of Zs) { if (z >= rgZ) continue; pick = tryOne(g.pi, 1, z); if (pick) break }
@@ -1861,6 +1921,7 @@
   function mech(g) {
     const ex = g.el, n = g.num;
     try { glue(ex) } catch (e) { }
+    g.bkt = bkTxt(g); ex.classList.toggle("gm-bkt", g.bkt);
     try {
       if (ex.querySelector("img.collage")) mCollage(g);
       if (ex.querySelector(".match")) mMatch(g);
@@ -3156,7 +3217,7 @@
       let how = "fit"; if (n > 1) how = n % 2 === 0 ? (win() ? "win" : font() && "font") : (font(), "font"); g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, how !== "fit"); return how },
     undo: () => { const g = G[cur]; if (!g || !RG.on) return; g.layZ = g.layP || null; g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, true) },      // мельче не помогло — вернуть прежний шрифт
     cmd: k => { const g = G[cur]; if (!g) return; const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
-  ["lay.js?v=2", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
+  ["lay.js?v=3", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;
@@ -3484,6 +3545,29 @@ html.gm-ring .page{position:fixed!important;left:var(--rx)!important;top:var(--r
 html.gm-ring .page>.chap,html.gm-ring .page .lk-stkrow,html.gm-ring .page .lk-stks,html.gm-ring .page .sd-gm-head,html.gm-ring .page .dc-layer,html.gm-ring .page>.pic,
 html.gm-ring .page .gm-show h2,html.gm-ring .page .gm-show h3,html.gm-ring .page .gm-show .task:not(.sd-gm-msg),html.gm-ring .page .gm-show .pic,html.gm-ring .page .gm-show .box,html.gm-ring .page .gm-show .side,
 html.gm-ring .page .gm-show .sd-va-b,html.gm-ring .page .gm-show .sd-gm-dmic,html.gm-ring .page .gm-show .sd-gm-fbar,html.gm-ring .page .gm-show .sd-gm-rec,html.gm-ring .page .gm-show .lx-ihint{display:none!important}
+/* 29.12: текст с рамкой слов (g.bkt) — рамка под текстом */
+html.gm-ring .page .gm-show.gm-bkt .side{display:block!important;margin:0 auto!important}
+html.gm-ring .page .gm-show.gm-bkt .side>:not(.ia-bank){display:none!important}
+html.gm-ring .page .gm-show.gm-bkt .box.ia-bank{display:flex!important;flex-wrap:wrap;justify-content:center;gap:5px 6px;background:none!important;border:0!important;border-top:1.5px solid #DCE4EE!important;border-radius:0!important;box-shadow:none!important;margin:10px auto 0!important;padding:12px 4px 7px!important;transform:none!important;overflow:visible!important}
+html.gm .page .gm-bkt .box.ia-bank::before,html.gm .page .gm-bkt .box.ia-bank::after,html.gm-ring.gm-hwt .page .gm-show .box.bank::before,html.gm-ring.gm-hwt .page .gm-show .box.bank::after{display:none!important}
+html.gm-ring .page .gm-show.gm-bkt .reading{min-height:var(--bkh,0)}
+html.gm-ring .page .gm-show.gm-bkt .reading>p.hint,html:is(.gm-ring,.gm-mir) .gm-bkt .reading p:has(>.gm-sn):not(:has(>.gm-sn:not(.gm-ck-off))){display:none!important}
+html.gm-ring .page .gm-show.gm-bkt .reading p{margin-top:0!important;margin-bottom:0!important;line-height:1.66!important}
+html.gm .page .gm-bkt .gap.ia-w{min-width:5.2em}
+@media(max-height:680px){html.gm-ring .page .gm-show.gm-bkt .reading p{line-height:1.5!important}html.gm-ring .page .gm-show.gm-bkt .box.ia-bank{margin-top:5px!important;padding:6px 2px 4px!important;gap:3px 5px}html.gm-ring .page .gm-bkt .ia-bank .ia-chip{line-height:1.45;padding:0 8px;font-size:14.5px}html.gm-ring .page .gm-bkt .gap.ia-w{min-width:4em}}
+html.gm .page .gm-bkt .ia-bank .ia-chip{font-size:14.8px;margin:0;transform:none}
+html.gm:not(.gm-ring) .page:has(.gm-bkt.gm-show){overflow:clip!important}
+html.gm:not(.gm-ring) .page>.ex.gm-bkt.gm-show{display:block!important}
+html.gm:not(.gm-ring) .page .gm-bkt.gm-show>.side{display:contents}
+html.gm:not(.gm-ring) .page .gm-bkt.gm-show .box.ia-bank{position:sticky;bottom:calc(var(--bkb,96px) + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 14px!important;padding:9px 8px;background:rgba(255,255,255,.97)!important;border:1.5px solid #C9D6E4!important;border-radius:16px;box-shadow:0 -6px 18px -8px rgba(40,60,90,.28)!important;transform:none!important}
+html.gm-ring.gm-hwt .page .gm-show div:has(>.box.bank){display:flex;flex-direction:column}
+html.gm-ring.gm-hwt .page .gm-show div:has(>.box.bank)>.box.bank{order:1;margin:14px auto 0!important}
+html.gm-ring.gm-hwt .page .gm-show div:has(>.box.bank)>.box.bank~p.it:has(button){order:2}
+html.gm.gm-hwt:not(.gm-ring) .page:has(.gm-show .box.bank){overflow:clip!important}
+html.gm.gm-hwt:not(.gm-ring) .page .gm-show div:has(>.box.bank){display:flex;flex-direction:column}
+html.gm.gm-hwt:not(.gm-ring) .page .gm-show div:has(>.box.bank)>.box.bank{order:1;position:sticky;bottom:calc(var(--bkb,96px) + env(safe-area-inset-bottom,0px));z-index:5;margin:12px 0!important;padding:7px 6px!important;gap:4px!important;font-size:15px;line-height:1.35;background:rgba(255,255,255,.97)!important;box-shadow:0 -6px 18px -8px rgba(40,60,90,.28)!important;transform:none!important}
+html.gm.gm-hwt:not(.gm-ring) .page .gm-show .box.bank::before,html.gm.gm-hwt:not(.gm-ring) .page .gm-show .box.bank::after{display:none!important}
+html.gm.gm-hwt:not(.gm-ring) .page .gm-show div:has(>.box.bank)>.box.bank~p.it:has(button){order:2}
 html.gm-ring.gm-hwt .page .gm-show .box.bank{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;margin:0 auto 14px!important;max-width:620px}
 html.gm-ring.gm-hwt .page .gm-show .task:not(.sd-gm-msg){display:block!important;text-align:center;font-size:14px;line-height:1.4;font-weight:600;color:#4A5876;margin:0 auto 10px!important;max-width:560px}
 html.gm-ring.gm-hwt .page .gm-show .task .hwx-more{display:none}
@@ -3517,8 +3601,11 @@ html.gm-ring .match.gm-m{grid-auto-flow:row dense}
 html.gm-ring .gm-show .match{margin-left:auto!important;margin-right:auto!important}
 html.gm-ring .gm-show .match:not(:has(>.cb,>.cb1)){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;column-gap:22px!important;width:auto!important}
 html.gm-ring .gm-show .match:not(:has(>.cb,>.cb1)) p{white-space:normal!important}
-html.gm-ring .gm-show .match:has(>.cb,>.cb1){grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important}
-html.gm-ring .gm-show .match.lx-mline{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr)!important}
+html.gm-ring .gm-show .match:has(>.cb,>.cb1){grid-template-columns:minmax(min-content,max-content) 34px minmax(min-content,max-content)!important;justify-content:center}
+html.gm-ring .page .ex.gm-show .match :is(.ia-ml,.ia-mr,.lx-ml,.lx-mr).gm-mok{box-shadow:inset 0 0 0 3px #2FA35A!important}      /* зелёная рамка — внутрь: снаружи её срезал край страницы у первой и последней строки */
+/* 29.12: колонки — по тексту: короткие концы занимают свою ширину, остальное — длинным началам (раньше поровну: начала ломались на 2–3 строки рядом с пустой колонкой, и шрифт падал); слово не рвётся */
+html.gm-ring .gm-show .match:has(>.cb,>.cb1)>:is(.gm-mL,.gm-mR,.ia-ml,.ia-mr){text-wrap:balance;overflow-wrap:normal!important;word-break:normal!important}
+html.gm-ring .gm-show .match.lx-mline{grid-template-columns:minmax(min-content,max-content) 104px minmax(min-content,max-content)!important;justify-content:center}
 /* ситуация (описание) отличается от вопросов и пунктов: курсив, своя подложка и полоска */
 html.gm-ring .gm-show .reading.gm-sit{background:linear-gradient(180deg,rgba(226,236,247,.72),rgba(236,242,249,.55))!important;border:0!important;border-left:4px solid #8FA9C6!important;border-radius:4px 14px 14px 4px!important;
  padding:10px 18px!important;font-family:"Lora","Georgia",serif!important;font-style:italic;color:#34506F!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
@@ -3633,11 +3720,12 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 .gap.ia-w.fx-shake{animation:fxShake .5s}
 /* 15.12: подсказка перевода — внутри пустой ячейки; номер и подсказка в скобках рядом — спрятаны */
 @media screen{
-.page .hint:has(+ .gap[data-ph]),.page .sn:has(+ .hint + .gap[data-ph]){display:none!important}
+.page .hint:has(+ .gap[data-ph]),.page .sn:has(+ .hint + .gap[data-ph]),.page .ex:has(.gap[data-ph]) .sn:has(+ .gap){display:none!important}
 .page .gap[data-ph]{position:relative;min-width:max(4.6em,var(--phw,0em))!important}
 .page .gap[data-ph].gm-phe::before{content:attr(data-ph);position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font:italic 400 .8em/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:rgba(70,92,125,.42);pointer-events:none;padding:0 .3em}
 .page .gap[data-ph].gm-phe:focus::before{color:rgba(70,92,125,.26)}
+.page .gap[data-ph].gm-ph2{max-width:100%;min-height:2.5em!important}.page .gap[data-ph].gm-ph2.gm-phe::before{white-space:normal}
 }
 /* 15.12: 📖 чтение вслух — место чтения, «изморозь» по краю круга с бликом солнца */
 .sd-gm-hv{display:none!important}

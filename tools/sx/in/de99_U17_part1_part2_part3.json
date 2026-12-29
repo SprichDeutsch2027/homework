@@ -1,0 +1,400 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de99_U17_part1_part2_part3_0",
+   "s": "Bastian zeigt heute Kunden eine Wohnung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_1",
+   "s": "Du riechst ja wie ein Blumenladen!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_2",
+   "s": "Ich wollte nur die Preise vergleichen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_3",
+   "s": "Und was hast du da im Haar?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_4",
+   "s": "Heute Morgen hatte ich keine Zeit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_5",
+   "s": "Ich habe mich schnell rasiert und mir die Zähne geputzt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_6",
+   "s": "Also habe ich mir gleich die Haare eingecremt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_7",
+   "s": "Außerdem ist sie schon ganz hart.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_8",
+   "s": "Wo kann ich mir jetzt die Haare waschen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_9",
+   "s": "Im Café nebenan, dort kennen sie mich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_10",
+   "s": "Gut, aber verrat das bitte keinem!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_11",
+   "s": "Zwei Stunden später schreibt Bastian: „Alles in Ordnung!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_12",
+   "s": "MarkusKlar kannst du bei mir wohnen!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_13",
+   "s": "Aber ich habe nur Seife.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_14",
+   "s": "Für deine Haare brauchst du ein eigenes .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_15",
+   "s": "BastianHier stehen zwanzig!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_16",
+   "s": "Ich nehme eins für Haare, denn nach einem Tag glänzen sie schon wieder.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_17",
+   "s": "MarkusFrag die Verkäuferin!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_18",
+   "s": "BastianNie wieder! 🙈 Seit dem Karneval ist die Haut im sehr empfindlich, ich war ja ein Clown.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_19",
+   "s": "MarkusUnd nimm ein mit!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_20",
+   "s": "Nach dem Sport riecht dein Hemd nicht wie eine Blume.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_21",
+   "s": "Mein Rasierer liegt noch zu Hause, ich habe mich seit vier Tagen nicht .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_22",
+   "s": "Und wer steht vor mir an der Kasse?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_23",
+   "s": "Vergleich lieber noch die Preise!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_24",
+   "s": "Warum ist von deinem Bruder heute so rot?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_25",
+   "s": "Psst! kommt erst um sechs, also sag bitte nichts!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_26",
+   "s": "Im Winter pflege ich meine trockene Haut, deshalb ist fast leer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_27",
+   "s": "Alle haben schon etwas geschrieben, nur du nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_28",
+   "s": "Ich wasche mich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_29",
+   "s": "Ich wasche mir die Füße.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_30",
+   "s": "Du wäschst dich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_31",
+   "s": "Du wäschst dir die Füße.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_32",
+   "s": "Er wäscht sich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_33",
+   "s": "Er wäscht sich die Füße.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_34",
+   "s": "Wir waschen uns.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_35",
+   "s": "Wir waschen uns die Füße.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_36",
+   "s": "Ihr wascht euch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_37",
+   "s": "Ihr wascht euch die Füße.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_38",
+   "s": "Sie hat sich die Nase geputzt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_39",
+   "s": "Putz dir die Nase! · Putzen Sie sich die Nase!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_40",
+   "s": "Ich habe mir den Arm gebrochen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_41",
+   "s": "Ich wasche dem Kind die Füße.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_42",
+   "s": "Wann ist das Bad endlich frei?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_43",
+   "s": "Aber geduscht hast du noch nicht, oder?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_44",
+   "s": "Dein Bad hat einen Nachteil: Morgens kommt kein Wasser!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_45",
+   "s": "Lena hat Bescheid gesagt: Sie kommt gleich mit den Kindern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_46",
+   "s": "Bens Haare sind noch nass, aber der Föhn ist ihm zu schwer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_47",
+   "s": "Dein Deo ist leer, und meins bleibt im Schrank!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_48",
+   "s": "Markus ruft anWas hörst du?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_49",
+   "s": "Du machst eine Reise, aber deine Sachen fürs Bad liegen zu Hause.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_50",
+   "s": "Am Bahnhof ist eine Drogerie.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_51",
+   "s": "Clara arbeitet dort.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_52",
+   "s": "Ich bin Clara und lerne hier noch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_53",
+   "s": "Was fehlt Ihnen denn?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_54",
+   "s": "Kein Problem, wir haben alles!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_55",
+   "s": "Und wie sind Ihre Haare: eher trocken oder eher fettig?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_56",
+   "s": "Dieses Shampoo ist milder als das andere, aber es riecht stark nach Rosen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_57",
+   "s": "Ist das in Ordnung?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_58",
+   "s": "Das grüne Shampoo ist heute im Angebot, alle mögen es.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_59",
+   "s": "Wie oft waschen Sie sich die Haare?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_60",
+   "s": "Und ich habe noch ein kleines Geschenk für Sie: eine Probe von unserer neuen Creme.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_61",
+   "s": "Ja, und auch empfindliche Haut verträgt sie gut.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_62",
+   "s": "Möchten Sie sie gleich auf der Hand ausprobieren?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_63",
+   "s": "Dort hinten ist ein Waschbecken.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_64",
+   "s": "Aber in fünf Minuten fährt ein Zug!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_65",
+   "s": "Wohin möchten Sie denn?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_66",
+   "s": "Dann schnell zur Kasse!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_67",
+   "s": "Wie riecht das Shampoo?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_68",
+   "s": "Was ist an dem grünen Shampoo gut?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_69",
+   "s": "Arbeitet Clara schon lange dort?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_70",
+   "s": "Was musst du für die Creme bezahlen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_71",
+   "s": "Wie viel Zeit hast du noch bis zur Abfahrt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_72",
+   "s": "Erzähl einem Freund alles!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_73",
+   "s": "„Ich vertrage mein neues Shampoo nicht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_74",
+   "s": "Wo sind die beiden Männer, und was siehst du im Fenster?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_75",
+   "s": "Warum hält sich der Mann mit dem Bart die Nase zu?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_76",
+   "s": "Was machst du abends im Bad?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_77",
+   "s": "Was steht bei dir zu Hause im Regal?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de99_U17_part1_part2_part3_78",
+   "s": "Sind teure Cremes wirklich besser?",
+   "src": "part3.html"
+  }
+ ]
+}

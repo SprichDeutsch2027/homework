@@ -1,0 +1,333 @@
+{
+ "slug": "de904_U4_B1_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de904_U4",
+ "level": "B1",
+ "title": "Interview 4 · Projekt 2: Filialproduktivität und Personalbedarf",
+ "stufe": "Interview 4/8 · B1→B2",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Filiale",
+   "f": "die Filialen",
+   "tr": "відділення, філія",
+   "ex": "Die Filiale im Dorf schließt um vier.",
+   "ext": "Відділення в селі зачиняється о четвертій.",
+   "k": "c"
+  },
+  {
+   "w": "vergleichen",
+   "f": "vergleicht, hat verglichen → der Vergleich",
+   "tr": "порівнювати",
+   "ex": "Vergleich zuerst die Preise!",
+   "ext": "Спершу порівняй ціни!",
+   "k": "c"
+  },
+  {
+   "w": "der Standort",
+   "f": "die Standorte",
+   "tr": "місце розташування; філія фірми",
+   "ex": "Der neue Standort liegt direkt am Bahnhof.",
+   "ext": "Нова філія розташована просто біля вокзалу.",
+   "k": "c"
+  },
+  {
+   "w": "die Auslastung",
+   "f": "nur Singular",
+   "tr": "завантаженість",
+   "ex": "Montags ist die Auslastung am höchsten.",
+   "ext": "У понеділок завантаженість найвища.",
+   "k": "c"
+  },
+  {
+   "w": "das Personal",
+   "f": "nur Singular",
+   "tr": "персонал",
+   "ex": "Das Personal trägt blaue Hemden.",
+   "ext": "Персонал носить сині сорочки.",
+   "k": "c"
+  },
+  {
+   "w": "die Produktivität",
+   "f": "nur Singular → produktiv",
+   "tr": "продуктивність",
+   "ex": "Eine Pause ist gut für die Produktivität.",
+   "ext": "Перерва корисна для продуктивності.",
+   "k": "c"
+  },
+  {
+   "w": "vorgehen",
+   "f": "geht vor, ist vorgegangen",
+   "tr": "діяти (за планом)",
+   "ex": "Wir gehen nach Plan vor.",
+   "ext": "Ми діємо за планом.",
+   "k": "c"
+  },
+  {
+   "w": "die Empfehlung",
+   "f": "die Empfehlungen → empfehlen",
+   "tr": "рекомендація",
+   "ex": "Danke für die Empfehlung, das Buch ist toll!",
+   "ext": "Дякую за рекомендацію, книжка чудова!",
+   "k": "c"
+  },
+  {
+   "w": "konkret",
+   "f": "konkreter, am konkretesten",
+   "tr": "конкретний",
+   "ex": "Kannst du das konkreter sagen?",
+   "ext": "Можеш сказати це конкретніше?",
+   "k": "c"
+  },
+  {
+   "w": "nutzen",
+   "f": "nutzt, hat genutzt",
+   "tr": "використовувати",
+   "ex": "Nutzt du oft Excel?",
+   "ext": "Ти часто користуєшся Excel?",
+   "k": "c"
+  },
+  {
+   "w": "der Bedarf",
+   "f": "nur Singular",
+   "tr": "потреба",
+   "ex": "Der Bedarf an Pflegekräften ist groß.",
+   "ext": "Потреба в доглядальниках велика.",
+   "k": "c"
+  },
+  {
+   "w": "unterschiedlich",
+   "f": "der Unterschied",
+   "tr": "різний",
+   "ex": "Meine Schwestern sind sehr unterschiedlich.",
+   "ext": "Мої сестри дуже різні.",
+   "k": "c"
+  },
+  {
+   "w": "die Ressource",
+   "f": "die Ressourcen",
+   "tr": "ресурс",
+   "ex": "Zeit ist unsere wichtigste Ressource.",
+   "ext": "Час — наш найважливіший ресурс.",
+   "k": "c"
+  },
+  {
+   "w": "die Personalbedarfsplanung",
+   "f": "der Bedarf + die Planung",
+   "tr": "планування потреби в персоналі",
+   "ex": "Die Personalbedarfsplanung macht bei uns die HR.",
+   "ext": "Планує потребу в персоналі в нас відділ кадрів.",
+   "k": "c"
+  },
+  {
+   "w": "die Prozessoptimierung",
+   "f": "die Prozessoptimierungen",
+   "tr": "оптимізація процесів",
+   "ex": "Prozessoptimierung heißt: weniger Schritte, weniger Fehler.",
+   "ext": "Оптимізація процесів — це менше кроків і менше помилок.",
+   "k": "c"
+  },
+  {
+   "w": "Empfehlungen ableiten",
+   "f": "leitet ab, hat abgeleitet",
+   "tr": "виводити рекомендації",
+   "ex": "Aus der Umfrage kann man gute Empfehlungen ableiten.",
+   "ext": "З опитування можна вивести хороші рекомендації.",
+   "k": "s"
+  },
+  {
+   "w": "die Überkapazität",
+   "f": "die Überkapazitäten",
+   "tr": "надлишок потужностей (персоналу)",
+   "ex": "Drei Köche für zwei Gäste: Das ist Überkapazität.",
+   "ext": "Три кухарі на двох гостей — це надлишок.",
+   "k": "s"
+  },
+  {
+   "w": "die Unterkapazität",
+   "f": "die Unterkapazitäten",
+   "tr": "нестача потужностей (персоналу)",
+   "ex": "Bei Unterkapazität bleibt Arbeit liegen.",
+   "ext": "Коли людей бракує, робота стоїть.",
+   "k": "s"
+  },
+  {
+   "w": "die Managemententscheidung",
+   "f": "die Managemententscheidungen",
+   "tr": "управлінське рішення",
+   "ex": "Das war eine schwere Managemententscheidung.",
+   "ext": "Це було важке управлінське рішення.",
+   "k": "s"
+  },
+  {
+   "w": "datenbasiert",
+   "f": "auf Daten basiert",
+   "tr": "на основі даних",
+   "ex": "Unser Trainer arbeitet datenbasiert.",
+   "ext": "Наш тренер працює на основі даних.",
+   "k": "s"
+  },
+  {
+   "w": "das Benchmarking",
+   "f": "nur Singular",
+   "tr": "бенчмаркінг, порівняння з найкращими",
+   "ex": "Beim Benchmarking schaut man auf die Besten.",
+   "ext": "У бенчмаркінгу дивляться на найкращих.",
+   "k": "s"
+  },
+  {
+   "w": "das Beispiel",
+   "f": "die Beispiele",
+   "tr": "приклад",
+   "ex": "Hast du ein Beispiel für mich?",
+   "ext": "Маєш для мене приклад?",
+   "k": "s"
+  },
+  {
+   "w": "der Plan",
+   "f": "die Pläne → planen",
+   "tr": "план",
+   "ex": "Der Plan hängt an der Tür.",
+   "ext": "План висить на дверях.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "for": [
+  "47cb24d432fe"
+ ],
+ "words2": [
+  {
+   "w": "die Filiale",
+   "uk": "відділення, філія",
+   "ru": "отделение, филиал"
+  },
+  {
+   "w": "vergleichen",
+   "uk": "порівнювати",
+   "ru": "сравнивать"
+  },
+  {
+   "w": "der Standort",
+   "uk": "місце розташування; філія фірми",
+   "ru": "местоположение; филиал фирмы"
+  },
+  {
+   "w": "die Auslastung",
+   "uk": "завантаженість",
+   "ru": "загруженность"
+  },
+  {
+   "w": "das Personal",
+   "uk": "персонал",
+   "ru": "персонал"
+  },
+  {
+   "w": "die Produktivität",
+   "uk": "продуктивність",
+   "ru": "производительность"
+  },
+  {
+   "w": "vorgehen",
+   "uk": "діяти (за планом)",
+   "ru": "действовать (по плану)"
+  },
+  {
+   "w": "die Empfehlung",
+   "uk": "рекомендація",
+   "ru": "рекомендация"
+  },
+  {
+   "w": "konkret",
+   "uk": "конкретний",
+   "ru": "конкретный"
+  },
+  {
+   "w": "nutzen",
+   "uk": "використовувати",
+   "ru": "использовать"
+  },
+  {
+   "w": "der Bedarf",
+   "uk": "потреба",
+   "ru": "потребность"
+  },
+  {
+   "w": "unterschiedlich",
+   "uk": "різний",
+   "ru": "разный"
+  },
+  {
+   "w": "die Ressource",
+   "uk": "ресурс",
+   "ru": "ресурс"
+  },
+  {
+   "w": "die Personalbedarfsplanung",
+   "uk": "планування потреби в персоналі",
+   "ru": "планирование потребности в персонале"
+  },
+  {
+   "w": "die Prozessoptimierung",
+   "uk": "оптимізація процесів",
+   "ru": "оптимизация процессов"
+  },
+  {
+   "w": "Empfehlungen ableiten",
+   "uk": "виводити рекомендації",
+   "ru": "выводить рекомендации"
+  },
+  {
+   "w": "die Überkapazität",
+   "uk": "надлишок потужностей (персоналу)",
+   "ru": "избыток мощностей (персонала)"
+  },
+  {
+   "w": "die Unterkapazität",
+   "uk": "нестача потужностей (персоналу)",
+   "ru": "нехватка мощностей (персонала)"
+  },
+  {
+   "w": "die Managemententscheidung",
+   "uk": "управлінське рішення",
+   "ru": "управленческое решение"
+  },
+  {
+   "w": "datenbasiert",
+   "uk": "на основі даних",
+   "ru": "на основе данных"
+  },
+  {
+   "w": "das Benchmarking",
+   "uk": "бенчмаркінг, порівняння з найкращими",
+   "ru": "бенчмаркинг, сравнение с лучшими"
+  },
+  {
+   "w": "das Beispiel",
+   "uk": "приклад",
+   "ru": "пример"
+  },
+  {
+   "w": "der Plan",
+   "uk": "план",
+   "ru": "план"
+  }
+ ],
+ "read": {
+  "t": "Die Schlange um zehn",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Anruf aus der Schlange",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de904_U4_B1_2026-12-29.html"
+}
