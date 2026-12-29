@@ -1,0 +1,44 @@
+{
+ "1": {
+  "id": "la",
+  "А": "vox",
+  "Б": "qwen"
+ },
+ "2": {
+  "id": "lb",
+  "А": "vox",
+  "Б": "qwen"
+ },
+ "3": {
+  "id": "la",
+  "А": "qwen",
+  "Б": "vox"
+ },
+ "4": {
+  "id": "lb",
+  "А": "qwen",
+  "Б": "vox"
+ },
+ "pick": {
+  "de_la00f": "de_la00f__1.wav",
+  "de_la01m": "de_la01m__0.wav",
+  "de_la02f": "de_la02f__1.wav",
+  "de_la03m": "de_la03m__0.wav",
+  "de_la04f": "de_la04f__0.wav",
+  "de_la05m": "de_la05m__1.wav",
+  "de_la06f": "de_la06f__1.wav",
+  "de_la07m": "de_la07m__1.wav",
+  "de_la08f": "de_la08f__0.wav",
+  "de_la09m": "de_la09m__0.wav",
+  "de_lb00f": "de_lb00f__0.wav",
+  "de_lb01m": "de_lb01m__1.wav",
+  "de_lb02f": "de_lb02f__1.wav",
+  "de_lb03m": "de_lb03m__1.wav",
+  "de_lb04f": "de_lb04f__1.wav",
+  "de_lb05m": "de_lb05m__0.wav",
+  "de_lb06f": "de_lb06f__1.wav",
+  "de_lb07m": "de_lb07m__0.wav",
+  "de_lb08f": "de_lb08f__0.wav",
+  "de_lb09m": "de_lb09m__1.wav"
+ }
+}
