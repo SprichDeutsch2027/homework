@@ -147,8 +147,8 @@ R Dann bist du an Kälte gewöhnt. Ich nicht!|Then you're used to the cold. I'm 
 H Schau, dunkle Wolken! Haben wir alles dabei?|Look, dark clouds! Do we have everything?|Дивись, темні хмари! Усе взяли?|Смотри, тёмные тучи! Всё взяли?
 + Ja, ich habe einen Regenschirm mitgenommen.|Yes, I brought an umbrella.|Так, я маю з собою парасольку.|Да, у меня с собой зонт.
 - Ja, ich bin einen Regenschirm mitgenommen.|nehmen → habe|nehmen → habe
-- Ja, ich habe einen Regenschirm mitgenehmt.|mitgenommen|mitgenommen
-~ Yes, I bringed an umbrella.|bring → brought|bring → brought
+- Ja, ich habe einen Regenschirm mitnehmen.|mitgenommen|mitgenommen
+~ Yes, I bring an umbrella.|bring → brought|bring → brought
 ~ Yes, I brought a umbrella.|an umbrella|an umbrella
 R Zum Glück! Meiner liegt zu Hause.|Thank goodness! Mine's at home.|На щастя! Моя лежить удома.|К счастью! Мой лежит дома.
 = 11
@@ -215,8 +215,8 @@ R Dann zeige ich dir jetzt den Automaten.|Then I'll show you the machine now.|Т
 H Hallo! Du siehst müde aus. Hast du gut geschlafen?|Hi! You look tired. Did you sleep well?|Привіт! У тебе втомлений вигляд. Добре спалося?|Привет! У тебя усталый вид. Хорошо спалось?
 + Nein, ich habe nur fünf Stunden geschlafen.|No, I only slept five hours.|Ні, лише п’ять годин.|Нет, всего пять часов.
 - Nein, ich bin nur fünf Stunden geschlafen.|schlafen → habe|schlafen → habe
-- Nein, ich habe nur fünf Stunden geschlaft.|geschlafen|geschlafen
-~ No, I only sleeped five hours.|sleep → slept|sleep → slept
+- Nein, ich habe nur fünf Stunden schlafen.|geschlafen|geschlafen
+~ No, I only slept five hour.|five → hours|five → hours
 ~ No, I only sleep five hours.|минуле → slept|прошлое → slept
 R Oje! Dann trink erst mal einen Kaffee.|Oh dear! Get yourself a coffee first.|Ой! Тоді спершу випий кави.|Ой! Тогда сначала выпей кофе.
 = f
@@ -241,14 +241,14 @@ H Was für ein Schnee! Magst du den Winter?|What a snowfall! Do you like winter?
 - Ja, aber der Sommer gefällt mich besser.|gefallen + кому: mir|gefallen + кому: mir
 - Ja, aber der Sommer gefällt mir mehr gut.|gut → besser|gut → besser
 ~ Yes, but I like summer more better.|better (без more)|better (без more)
-~ Yes, but I like summer gooder.|good → better|good → better
+~ Yes, but I like summer more good.|good → better|good → better
 R Mir auch! Noch sechs Monate …|Me too! Only six more months …|Мені теж! Ще пів року …|Мне тоже! Ещё полгода …
 = f
 H Ich lerne gerade kochen. Was isst du am liebsten?|I'm learning to cook. What's your favorite food?|Я саме вчуся готувати. Що ти любиш їсти найбільше?|Я как раз учусь готовить. Что ты любишь есть больше всего?
 + Am liebsten esse ich Suppe.|My favorite is soup.|Найбільше люблю суп.|Больше всего люблю суп.
 - Am liebsten ich esse Suppe.|дієслово друге: esse ich|глагол второй: esse ich
 - Am lieben esse ich Suppe.|gern → am liebsten|gern → am liebsten
-~ My favoritest is soup.|favorite|favorite
+~ My favorites is soup.|favorite|favorite
 ~ My favorite are soup.|soup → is|soup → is
 R Suppe kann ich! Komm am Samstag vorbei.|Soup I can do! Come by on Saturday.|Суп я вмію! Приходь у суботу.|Суп я умею! Приходи в субботу.
 = f
@@ -263,8 +263,8 @@ R Du bist ein Schatz! Ich rufe nur schnell meine Mutter an.|You're a lifesaver! 
 H Warst du am Wochenende hier in der Stadt?|Were you here in town on the weekend?|Вихідні минули тут, у місті?|Выходные прошли здесь, в городе?
 + Nein, ich bin aufs Land gefahren.|No, I went to the country.|Ні, за містом.|Нет, за городом.
 - Nein, ich habe aufs Land gefahren.|рух → bin gefahren|движение → bin gefahren
-- Nein, ich bin aufs Land gefahrt.|gefahren|gefahren
-~ No, I goed to the country.|go → went|go → went
+- Nein, ich bin aufs Land fahren.|gefahren|gefahren
+~ No, I gone to the country.|go → went|go → went
 ~ No, I did went to the country.|went (без did)|went (без did)
 R Schön! Dort liegt bestimmt noch mehr Schnee.|Nice! I bet there's even more snow there.|Гарно! Там, мабуть, ще більше снігу.|Здорово! Там, наверное, ещё больше снега.
 = f
@@ -336,6 +336,6 @@ H Achtung, hier ist es glatt! Bist du schon mal hingefallen?|Careful, it's slipp
 + Ja, gestern bin ich im Park hingefallen.|Yes, I fell in the park yesterday.|Так, учора в парку.|Да, вчера в парке.
 - Ja, gestern habe ich im Park hingefallen.|fallen → bin|fallen → bin
 - Ja, gestern ich bin im Park hingefallen.|дієслово друге: gestern bin ich|глагол второй: gestern bin ich
-~ Yes, I falled in the park yesterday.|fall → fell|fall → fell
+~ Yes, I fall in the park yesterday.|fall → fell|fall → fell
 ~ Yes, I have fallen in the park yesterday.|yesterday → fell|yesterday → fell
 R Autsch! Zum Glück ist nichts passiert.|Ouch! Good thing nothing happened.|Ой! Добре, що обійшлося.|Ой! Хорошо, что обошлось.

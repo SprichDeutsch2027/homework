@@ -32,8 +32,8 @@ H Man wirft eine Münze in den Brunnen und wünscht sich etwas. Was wünschst du
 H So ein lustiger Schneemann! Wer hat den wohl gebaut?|What a funny snowman! Who built it, I wonder?|Який кумедний сніговик! Хто ж його зліпив?|Какой забавный снеговик! Кто же его слепил?
 + Bestimmt die Kinder aus diesem Haus.|Probably the kids from this house.|Напевно, діти з цього будинку.|Наверное, дети из этого дома.
 - Bestimmt die Kinder aus dieses Haus.|aus + Dativ: diesem Haus|aus + Dativ: diesem Haus
-- Bestimmt die Kinde aus diesem Haus.|das Kind → die Kinder|das Kind → die Kinder
-~ Probably the childs from this house.|child → children / kids|child → children / kids
+- Bestimmt die Kind aus diesem Haus.|das Kind → die Kinder|das Kind → die Kinder
+~ Probably the kid's from this house.|child → children / kids|child → children / kids
 ~ Probably the kids from these house.|один будинок → this|один дом → this
 = stand|m
 H Mmh, hier riecht es nach Lebkuchen! Nehmen wir einen?|Mmm, it smells like gingerbread here! Should we get one?|Ммм, тут пахне пряниками! Візьмемо один?|Ммм, здесь пахнет пряниками! Возьмём один?

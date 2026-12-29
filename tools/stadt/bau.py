@@ -41,6 +41,31 @@ X+=[x for x in A2 if x['tl']=='de']
 # английские сцены: тот же номер, место и координаты — из немецкой сцены (themen_en.txt)
 DE={c['id']:c for c in X if c['tl']=='de'};NAME={t['id']:t['name'] for t in json.load(open(R+'words/data_en/meta.json'))['topics']};EN=[];c=None
 # слова английской темы: уроки сайта (data_lx_en) + предметы сцены; формат — как у немецких станций
+NAME.update({int(k):v for k,v in (x.split('=') for x in '''76=Utilities & electricity
+77=Daycare & playground
+78=School: types & grades
+79=Train: delays & rebooking
+80=At the airport
+81=Phone: plans & settings
+82=Wi-Fi & computer at home
+83=Relationships: dating, engaged, married
+84=Weddings & big celebrations
+85=Vacation rentals & camping
+86=City trips & museums
+87=First day at work & colleagues
+88=Insurance: health & liability
+89=Movies, theater & concerts
+90=TV & streaming
+91=Shared apartments & chores
+92=House rules & quiet hours
+93=Farmers' market & organic food
+94=Flea markets & thrift stores
+95=Repairs at home
+96=Swimming pool & lake
+97=Holidays: Easter, carnival & more
+98=Birthdays & parties
+99=Drugstore & personal care
+100=Library & reading'''.split('\n'))})
 LXE={}
 import glob
 for f in glob.glob(R+'words/data_lx_en/topics/T*.json'):
@@ -54,12 +79,12 @@ def WEN(c):
     for d in c['d']: add(d[0],d[1],d[2],d[5],d[6],d[7],c['lv'])
     for x in LXE.get(c['id'],[]): add(x['w'],(x.get('tr') or {}).get('uk'),(x.get('tr') or {}).get('ru'),re.sub('<[^>]+>','',(x.get('ex') or {}).get('en','')),(x.get('ex') or {}).get('uk'),(x.get('ex') or {}).get('ru'),x.get('lvl') or c['lv'])
     return W
-STOFF=set("grass soup shampoo tape paper ketchup mayonnaise falafel garlic oil wine water coffee juice tea water milk cheese meat bread butter jam fruit fabric chess rain fog snow hay smoke wood pet food tape sunscreen gum chocolate popcorn candy hot chocolate mulled wine fall heating toothpaste soap medicine".split())|{'bubble wrap','cough syrup','hot chocolate','mulled wine','pet food'}
+STOFF=set("grass soup shampoo tape paper ketchup mayonnaise falafel garlic oil wine water coffee juice tea water milk cheese meat bread butter jam fruit fabric chess rain fog snow hay smoke wood honey pasta garlic hairspray armor bunting punch paint snow pet food tape sunscreen gum chocolate popcorn candy hot chocolate mulled wine fall heating toothpaste soap medicine".split())|{'bubble wrap','cough syrup','hot chocolate','mulled wine','pet food'}
 def art_en(w):
     b=re.sub(r'^the ','',w)
     if b=='sky': return 'the sky'
     if b in STOFF or b in ('fish','string lights','stairs') or (b.endswith('s') and not b.endswith('ss') and b not in ('bus','thermos')): return b if b!='fish' else 'a fish'
-    return ('an ' if re.match(r'[aeiouA]|hour',b) and not re.match(r'uni|eu',b) else 'a ')+b
+    return ('an ' if re.match(r'[aeiouAE]|hour',b) and not re.match(r'uni|eu',b) else 'a ')+b
 def feld(r,o,n): return r if len(r)==3 else [r[0],*o[1:3]] if len(r)==1 else (_ for _ in ()).throw(SystemExit(f'en {n}: полей {len(r)}: {r}'))
 for n,l in enumerate(open(R+'tools/stadt/themen_en.txt',encoding='utf8'),1):
     l=l.rstrip('\n')
@@ -222,7 +247,7 @@ T+=[z for x in WA if x[4]<=20 for z in(['de','f',f'Danke für {AK(x[1])}!'],['en
 json.dump({tl:{c['id']:[d[0] for d in c['d']] for c in X if c['tl']==tl} for tl in('de','en')},open(R+'stadt/t/dw.json','w'),ensure_ascii=False,separators=(',',':'))
 # письмо
 for tl,L in BRIEF.items():
-    for kap,(v_,b_) in {1:(1,6),2:(7,12)}.items():
+    for kap,(v_,b_) in {1:(1,6),2:(7,12),3:(13,20),4:(21,30),5:(31,40),6:(41,50),7:(51,62),8:(63,75)}.items():
         wo={}
         for c in sorted((c for c in X2 if c['tl']==tl and v_<=c['id']<=b_),key=lambda c:-c['id']):
             for q in c['d']: wo[q[0]]=[c['id'],q[1],q[2]]

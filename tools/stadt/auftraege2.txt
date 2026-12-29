@@ -84,7 +84,7 @@ H Jetzt haben alle einen Platz. Wollt ihr nicht bleiben?|Now everyone has a seat
 ~ We'd love to! It sounds so good in here.|запах → smell|запах → smell
 Z Auf euch! Ohne euch gibt es kein Fest! Und das ist für die Hilfe.|Here's to you! No party without you! And this is for your help.|За вас! Без вас немає свята! А це — за допомогу.|За вас! Без вас нет праздника! А это — за помощь.
 ! 3|4:die Teekanne|Подарунок для Карін|Подарок для Карин|15
-G female-adult-14:Lea|Leah
+G female-adult-08:Lea|Leah
 ? Hi! Tante Karin wird heute siebzig und ich habe noch kein Geschenk! Kommst du mit?|Hi! Aunt Karin is turning seventy today and I don't have a present yet! Will you come with me?|Привіт! Тітоньці Карін сьогодні сімдесят, а в мене ще немає подарунка! Підеш зі мною?|Привет! Тёте Карин сегодня семьдесят, а у меня ещё нет подарка! Пойдёшь со мной?
 S flohmarkt|male-adult-05:Herr Krause|Mr. Krause
 > Alte Sachen, schöne Sachen! Alles muss weg!|Old things, beautiful things! Everything must go!|Старі речі, гарні речі! Усе на розпродаж!|Старые вещи, красивые вещи! Всё на распродажу!
@@ -120,7 +120,7 @@ H Soll ich siebzig Kerzen daraufstellen?|Should I put seventy candles on it?|П�
 ~ Seven hundred are enough, or it will catch fire!|Менше свічок → seven|Меньше свечей → seven
 N der Kuchen
 Z Vorsicht, die Schachtel ist noch warm!|Careful, the box is still warm!|Обережно, коробка ще тепла!|Осторожно, коробка ещё тёплая!
-S oma|female-adult-07:Tante Karin|Aunt Karin
+S oma|female-alt-02:Tante Karin|Aunt Karin
 > Lea! Und du hast Besuch mitgebracht! Kommt herein!|Leah! And you brought a friend! Come in!|Леє! І ти з гостем! Заходьте!|Лея! И ты с гостем! Заходите!
 H Wisst ihr, was heute für ein Tag ist?|Do you know what day it is today?|Знаєте, який сьогодні день?|Знаете, какой сегодня день?
 + Natürlich! Alles Gute zum Geburtstag!|Of course! Happy birthday!|Звісно! З днем народження!|Конечно! С днём рождения!
@@ -135,7 +135,7 @@ H Ihr verwöhnt mich! Wollt ihr meine Fotos sehen?|You're spoiling me! Would you
 - Ja, zeig wir die alten Bilder!|кому? → uns|кому? → uns
 - Ja, zeig uns die alte Bilder!|множина → die alten Bilder|множественное → die alten Bilder
 ~ Yes, show we the old pictures!|кому? → us|кому? → us
-~ Yes, show us the olds pictures!|old pictures|old pictures
+~ Yes, show us the old picture!|кілька фото → pictures|несколько фото → pictures
 Z Das ist mein schönster Geburtstag! Und das ist für euch.|This is my best birthday ever! And this is for you.|Це мій найкращий день народження! А це вам.|Это мой лучший день рождения! А это вам.
 ! 4|24:die Orange|Лукас захворів|Лукас заболел|15
 G female-adult-02:Olena|Olena
@@ -162,7 +162,7 @@ S markt|female-adult-01:Frau Keller|Mrs. Keller
 H Ihr Freund ist krank? Was isst er gern?|Your friend is sick? What does he like to eat?|Ваш друг хворий? Що він любить їсти?|Ваш друг болеет? Что он любит есть?
 + Er mag Obst mit viel Saft.|He likes juicy fruit.|Він любить соковиті фрукти.|Он любит сочные фрукты.
 - Er mögen Obst mit viel Saft.|er mag|er mag
-- Er magt Obst mit viel Saft.|mögen → er mag (без -t)|mögen → er mag (без -t)
+- Er mag Obst mit vielen Saft.|der Saft → viel Saft|der Saft → viel Saft
 ~ He like juicy fruit.|he likes|he likes
 ~ He's likes juicy fruit.|he likes (без is)|he likes (без is)
 F Dann nehmen Sie die hier! Rund, süß und voller Vitamine.|Then take this one! Round, sweet and full of vitamins.|Тоді беріть оце! Кругле, солодке й повне вітамінів.|Тогда берите вот это! Круглое, сладкое и полное витаминов.|die Orange
@@ -302,7 +302,7 @@ H Süß oder sauer? Was mögen Sie lieber?|Sweet or sour? Which do you like bett
 + Ich mag lieber süßes Obst.|I like sweet fruit better.|Мені більше подобаються солодкі фрукти.|Мне больше нравятся сладкие фрукты.
 - Ich mag gern als süßes Obst.|порівняння → lieber|сравнение → lieber
 - Ich mag lieber süßen Obst.|das Obst → süßes|das Obst → süßes
-~ I like sweet fruit gooder.|good → better|good → better
+~ I like sweet fruit more good.|good → better|good → better
 ~ I like more better sweet fruit.|лише better|только better
 H Dann nehmen Sie eine Birne! Schmeckt sie?|Then have a pear! Do you like it?|Тоді візьміть грушу! Смачна?|Тогда возьмите грушу! Вкусная?
 + Sehr lecker! Was kostet ein Kilo?|Delicious! How much is a pound?|Дуже смачно! Скільки коштує кілограм?|Очень вкусно! Сколько стоит килограмм?
@@ -342,7 +342,7 @@ H Sehr gut! Kommen Sie allein?|Very good! Are you coming alone?|Чудово! П
 P Das habe ich im Hafen gefunden. Es gehört jetzt Ihnen!|I found this in the harbor. It's yours now!|Ось що знайшлося в порту. Тепер це ваше!|Вот что нашлось в порту. Теперь это ваше!
 Z Bis morgen! Und schlafen Sie gut!|See you tomorrow! Sleep well!|До завтра! Добраніч!|До завтра! Спокойной ночи!
 ! 57||Зустріч|Встреча|0
-S treppenhaus|business-female-02:Frau Schulz|Mrs. Schulz
+S treppenhaus|female-alt-03:Frau Schulz|Mrs. Schulz
 > Puh! Der Aufzug ist schon wieder kaputt!|Phew! The elevator is broken again!|Ху! Ліфт знову зламаний!|Уф! Лифт опять сломан!
 H Ich muss in den vierten Stock. Können Sie mir helfen?|I have to go up to the fourth floor. Can you help me?|Мені на п’ятий поверх. Допоможете?|Мне на пятый этаж. Поможете?
 + Natürlich! Ich nehme die schwere Tasche.|Of course! I'll take the heavy bag.|Звісно! Візьму важку сумку.|Конечно! Возьму тяжёлую сумку.

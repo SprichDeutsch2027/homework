@@ -107,7 +107,7 @@ A Noch zwei Espresso! Wo mache ich die?|Ще два еспресо! Де я їх
 A Der Gast hat Durst. Bring ihm etwas Wasser!|Гість хоче пити. Принеси йому води!|Гость хочет пить. Принеси ему воды!|das Glas
 A Und zum Geburtstag? Natürlich etwas Süßes!|А на день народження? Звісно, щось солодке!|А на день рождения? Конечно, что-то сладкое!|der Kuchen
 Z Vielen Dank und bis zum nächsten Mal!|Дуже дякую і до наступного разу!|Большое спасибо и до следующего раза!
-@ 023|de|bahnhof|tram|male-adult-06:Jonas|female-adult-07:Frau Brandt
+@ 023|de|bahnhof|tram|male-adult-06:Jonas|female-adult-13:Frau Brandt
 ? Hallo! Ich hole meine Schwester vom Bahnhof ab. Fährst du mit?|Привіт! Я зустрічаю сестру на вокзалі. Поїдеш зі мною?|Привет! Я встречаю сестру на вокзале. Поедешь со мной?
 > So, Gleis drei. Fragen wir mal die Dame dort.|Так, третя колія. Спитаймо он ту пані.|Так, третий путь. Спросим вон ту даму.
 H Kann ich Ihnen helfen?|Можу вам допомогти?|Могу вам помочь?
@@ -259,7 +259,7 @@ A Wo liegt eigentlich Lwiw? Zeigen Sie mal!|А де, власне, Львів? �
 A Damit alle wissen, wie Sie heißen: Was brauchen Sie?|Щоб усі знали, як вас звати: що вам потрібно?|Чтобы все знали, как вас зовут: что вам нужно?|das Namensschild
 A Welcher Kurs passt zu Ihnen? Lesen Sie in Ruhe nach.|Який курс вам підходить? Почитайте спокійно.|Какой курс вам подходит? Почитайте спокойно.|der Prospekt
 Z Herzlich willkommen im Kurs! Wir sehen uns am Montag.|Ласкаво просимо на курс! Побачимося в понеділок.|Добро пожаловать на курс! Увидимся в понедельник.
-@ 003|de|bibliothek|fuss|female-adult-14:Lea|male-adult-02:Herr Engel
+@ 003|de|bibliothek|fuss|female-adult-08:Lea|male-adult-02:Herr Engel
 ? Hi! Ich brauche einen Bibliotheksausweis. Kommst du mit?|Привіт! Мені потрібен читацький квиток. Підеш зі мною?|Привет! Мне нужен читательский билет. Пойдёшь со мной?
 > Pst, hier ist es ganz leise. Frag den Herrn dort.|Тс-с, тут дуже тихо. Запитай он того пана.|Тс-с, здесь очень тихо. Спроси вон того господина.
 H Guten Tag. Wie schreibt man Ihren Namen?|Добрий день. Як пишеться ваше прізвище?|Добрый день. Как пишется ваша фамилия?
@@ -322,7 +322,7 @@ A Das Teil ist winzig, ich sehe es kaum.|Деталь крихітна, я її 
 A Punkt zwölf ruft ein kleiner Vogel. Welche Uhr ist das?|Рівно о дванадцятій кує пташка. Який це годинник?|Ровно в двенадцать кукует птичка. Какие это часы?|die Kuckucksuhr
 A Und was tragen Sie am Arm?|А що ви носите на руці?|А что вы носите на руке?|die Armbanduhr
 Z Dann bis Freitag, pünktlich um halb fünf!|Тоді до п’ятниці, рівно о пів на п’яту!|Тогда до пятницы, ровно в половине пятого!
-@ 006|de|oma|tram|female-adult-15:Anna|female-adult-07:Tante Karin
+@ 006|de|oma|tram|female-adult-15:Anna|female-alt-02:Tante Karin
 ? Hallo! Meine Oma hat Geburtstag, die ganze Familie kommt. Bist du dabei?|Привіт! У бабусі день народження, приїде вся родина. Ти з нами?|Привет! У бабушки день рождения, приедет вся семья. Ты с нами?
 > Das ist meine Tante Karin. Oma ist noch in der Küche.|Це моя тітка Карін. Бабуся ще на кухні.|Это моя тётя Карин. Бабушка ещё на кухне.
 H Hallo! Hast du auch Geschwister?|Привіт! У тебе теж є брати чи сестри?|Привет! У тебя тоже есть братья или сёстры?
@@ -600,7 +600,7 @@ A Welcher Tag ist heute eigentlich? Schau nach!|А яке сьогодні чи�
 A Alle lächeln, bitte! Was brauchen wir?|Усі усміхаємось! Що нам потрібно?|Все улыбаемся! Что нам нужно?|die Kamera
 A Welche Jahreszeit siehst du draußen?|Яку пору року бачиш надворі?|Какое время года видишь на улице?|der Herbst
 Z Das war mein schönster Geburtstag. Im Mai feiern wir deinen!|Це був мій найкращий день народження. У травні святкуємо твій!|Это был мой лучший день рождения. В мае празднуем твой!
-@ 010|de|wetter|tram|female-adult-11:Mia|male-adult-02:Herr Alpers
+@ 010|de|wetter|tram|female-adult-11:Mia|male-adult-03:Herr Alpers
 ? Hallo! Ich fahre auf den Berg. Weißt du, wie das Wetter wird?|Привіт! Я їду в гори. Знаєш, яка буде погода?|Привет! Я еду в горы. Знаешь, какая будет погода?
 > Links Sonne, rechts Regen! Der Herr misst hier jeden Tag die Temperatur.|Ліворуч сонце, праворуч дощ! Цей пан щодня вимірює тут температуру.|Слева солнце, справа дождь! Этот господин каждый день измеряет здесь температуру.
 H Grüß Gott! Ganz schön frisch heute, oder?|Вітаю! Свіжо сьогодні, правда?|Здравствуйте! Свежо сегодня, правда?
@@ -739,7 +739,7 @@ A Wir haben noch kein Brot fürs Frühstück.|У нас ще немає хліб
 A Ich möchte den Bürgermeister sprechen.|Я хочу поговорити з мером.|Я хочу поговорить с мэром.|das Rathaus
 A Wo fährt der Bus zum Bahnhof ab?|Звідки відходить автобус до вокзалу?|Откуда отходит автобус до вокзала?|die Haltestelle
 Z Sie kennen sich ja gut aus! Vielen Dank für die Tour.|Ви чудово знаєте місто! Дуже дякую за екскурсію.|Вы отлично знаете город! Большое спасибо за экскурсию.
-@ 018|de|kreuzung|fuss|female-adult-14:Lea|male-adult-05:Herr Winter
+@ 018|de|kreuzung|fuss|female-adult-08:Lea|male-alt-01:Herr Winter
 ? Hi! Mein Handy ist leer und ich suche den Weg zum Museum. Hilfst du mir?|Привіт! Мій телефон сів, а я шукаю дорогу до музею. Допоможеш?|Привет! Мой телефон сел, а я ищу дорогу к музею. Поможешь?
 > Hier waren wir doch schon! Frag bitte den Herrn da.|Ми ж тут уже були! Спитай, будь ласка, того пана.|Мы же здесь уже были! Спроси, пожалуйста, того господина.
 H Na, haben Sie sich verlaufen?|Що, заблукали?|Что, заблудились?
@@ -854,7 +854,7 @@ A Mit fünf Fingern: Was ist das?|З п’ятьма пальцями: що це
 A Setzen Sie sich bitte auf das große, runde Ding!|Сядьте, будь ласка, на велику круглу річ!|Сядьте, пожалуйста, на большую круглую вещь!|der Ball
 A Hatschi! Oh, danke …|Апчхи! Ой, дякую…|Апчхи! Ой, спасибо…|das Taschentuch
 Z Gute Besserung! Und nicht zu schnell die Treppe runter!|Одужуйте! І не надто швидко сходами!|Выздоравливайте! И не слишком быстро по лестнице!
-@ 022|de|haltestelle|fuss|male-adult-07:Lukas|business-female-02:Frau Lorenz
+@ 022|de|haltestelle|fuss|male-adult-07:Lukas|female-alt-04:Frau Lorenz
 ? Hey! Ich muss zum Hauptbahnhof und kenne mich nicht aus. Kommst du mit zur Haltestelle?|Гей! Мені на головний вокзал, а я тут не орієнтуюся. Підеш зі мною на зупинку?|Эй! Мне на главный вокзал, а я здесь не ориентируюсь. Пойдёшь со мной на остановку?
 > Bus oder Bahn? Die Dame wartet hier jeden Tag.|Автобус чи трамвай? Ця пані чекає тут щодня.|Автобус или трамвай? Эта дама ждёт здесь каждый день.
 H Suchen Sie etwas?|Щось шукаєте?|Что-то ищете?
@@ -1027,7 +1027,7 @@ A Welches Tier trägt sein Haus auf dem Rücken?|Яка тваринка нос�
 A Mein Kater hat Hunger, und die Packung ist leer.|Мій кіт голодний, а пачка порожня.|Мой кот голодный, а пачка пустая.|das Futter
 A Es kann fliegen und singt morgens.|Літає і співає зранку.|Летает и поёт по утрам.|der Vogel
 Z Grüßen Sie Ihren Hund von mir!|Передайте від мене вітання вашому собаці!|Передайте от меня привет вашей собаке!
-@ 029|de|festsaal|tram|male-adult-04:Samuel|female-adult-07:Tante Karin
+@ 029|de|festsaal|tram|male-adult-04:Samuel|female-alt-02:Tante Karin
 ? Hey! Meine Großeltern feiern goldene Hochzeit. Kommst du als mein Gast mit?|Гей! Мої бабуся й дідусь святкують золоте весілля. Підеш як мій гість?|Эй! Мои бабушка и дедушка празднуют золотую свадьбу. Пойдёшь моим гостем?
 > Neunzig Verwandte, und ich kenne nicht einmal alle! Das ist Tante Karin.|Дев’яносто родичів, і я навіть не всіх знаю! Це тітка Карін.|Девяносто родственников, и я даже не всех знаю! Это тётя Карин.
 H Herzlich willkommen! Und wie seid ihr verwandt?|Ласкаво просимо! А ким ви одне одному доводитеся?|Добро пожаловать! А кем вы друг другу приходитесь?
@@ -1060,7 +1060,7 @@ A Die Schwiegermutter hat Hunger.|Свекруха зголодніла.|Све�
 A Jetzt spielen sie einen Walzer!|Зараз гратимуть вальс!|Сейчас сыграют вальс!|die Tanzfläche
 A Oma und Opa schneiden sie gemeinsam an.|Бабуся з дідусем розріжуть його разом.|Бабушка с дедушкой разрежут его вместе.|die Torte
 Z Jetzt gehörst du auch dazu! Bis zum nächsten Familientreffen!|Тепер ти теж наш! До наступної родинної зустрічі!|Теперь ты тоже наш! До следующей семейной встречи!
-@ 030|de|kino|fuss|female-adult-14:Lea|male-adult-02:Moritz
+@ 030|de|kino|fuss|female-adult-08:Lea|male-adult-02:Moritz
 ? Hi! Ich treffe mich um sieben mit Moritz am Kino. Willst du auch kommen?|Привіт! Я зустрічаюся о сьомій з Моріцем біля кіно. Хочеш із нами?|Привет! Я встречаюсь в семь с Морицем у кино. Хочешь с нами?
 > Schon Viertel nach sieben … Moritz ist noch nie pünktlich gewesen!|Уже чверть на восьму… Моріц ніколи не приходить вчасно!|Уже четверть восьмого… Мориц никогда не приходит вовремя!
 H Hey, da bist du ja! Entschuldige die Verspätung!|Гей, ось і ти! Вибач за запізнення!|Эй, вот и ты! Извини за опоздание!
@@ -1360,7 +1360,7 @@ A Die Butter wird weich! Räum sie schnell weg!|Масло тане! Швидк�
 A Wir haben die Tomaten gewaschen. Worauf schneiden wir sie?|Помідори помиті. На чому їх різати?|Помидоры помыты. На чём их резать?|das Schneidebrett
 A Für den Tee brauchen wir heißes Wasser.|Для чаю потрібен окріп.|Для чая нужен кипяток.|der Wasserkocher
 Z Guten Appetit! Das Rezept schicke ich dir später.|Смачного! Рецепт надішлю тобі згодом.|Приятного аппетита! Рецепт пришлю тебе позже.
-@ 039|de|restaurant|fuss|male-adult-17:Karim|business-male-06:Herr Berger
+@ 039|de|restaurant|fuss|male-adult-17:Karim|male-alt-03:Herr Berger
 ? Guten Abend! Ich habe einen Tisch für zwei, aber mein Freund ist krank. Kommst du mit?|Добрий вечір! У мене столик на двох, але друг захворів. Підеш зі мною?|Добрый вечер! У меня столик на двоих, но друг заболел. Пойдёшь со мной?
 > Hier riecht es nach Schnitzel! Der Kellner kommt schon.|Тут пахне шніцелем! Офіціант уже йде.|Здесь пахнет шницелем! Официант уже идёт.
 H Guten Abend! Haben Sie reserviert?|Добрий вечір! У вас заброньовано?|Добрый вечер! У вас забронировано?
@@ -1466,7 +1466,7 @@ A Das Marmeladenglas ist leer und ohne Pfand.|Банка від варення �
 A Diese Jacke passt mir nicht mehr, aber sie ist noch gut.|Ця куртка вже замала, але ще добра.|Эта куртка уже мала, но ещё хорошая.|der Altkleidercontainer
 A Und diese Plastikverpackung?|А це пластикове пакування?|А эта пластиковая упаковка?|die Gelbe Tonne
 Z Jetzt sind Sie Profi! Schönen Tag noch, Frau Nachbarin!|Тепер ви профі! Гарного дня, сусідко!|Теперь вы профи! Хорошего дня, соседка!
-@ 042|de|treppenhaus|fuss|male-adult-02:Oskar|business-female-02:Frau Schulz
+@ 042|de|treppenhaus|fuss|male-adult-02:Oskar|female-alt-03:Frau Schulz
 ? Hallo! Ich bin der neue Nachbar von oben. Kommst du kurz mit ins Haus?|Привіт! Я новий сусід згори. Зайдеш на хвилинку в будинок?|Привет! Я новый сосед сверху. Зайдёшь на минутку в дом?
 > Ich wollte mich allen vorstellen. Da ist schon Frau Schulz aus dem Erdgeschoss.|Хочу з усіма познайомитися. А ось пані Шульц із першого поверху.|Хочу со всеми познакомиться. А вот госпожа Шульц с первого этажа.
 H Ah, Sie sind neu hier! In welchem Stock wohnen Sie?|А, ви тут новенькі! На якому поверсі живете?|А, вы здесь новенькие! На каком этаже живёте?
@@ -1640,7 +1640,7 @@ A Vor uns laufen Leute auf dem Radweg.|Перед нами люди йдуть �
 A Mir hat schon jemand ein Rad gestohlen. Nie wieder!|У мене вже раз украли велосипед. Більше ніколи!|У меня уже раз украли велосипед. Больше никогда!|das Schloss
 A Es wird dunkel, und die Autos sehen mich nicht.|Темніє, і машини мене не бачать.|Темнеет, и машины меня не видят.|das Licht
 Z Gute Fahrt! Und immer schön an der roten Ampel halten!|Щасливої дороги! І завжди зупиняйтеся на червоне!|Счастливого пути! И всегда останавливайтесь на красный!
-@ 047|de|weihnacht|tram|female-party-02:Lilli|female-adult-07:Tante Karin
+@ 047|de|weihnacht|tram|female-party-02:Lilli|female-alt-02:Tante Karin
 ? Frohe Weihnachten! Bei uns ist noch ein Platz am Tisch frei. Feierst du mit?|З Різдвом! У нас за столом є ще місце. Святкуватимеш із нами?|С Рождеством! У нас за столом ещё есть место. Отпразднуешь с нами?
 > Riechst du die Plätzchen? Tante Karin hat den ganzen Tag gebacken.|Чуєш, як пахне печиво? Тітка Карін пекла цілий день.|Чувствуешь, как пахнет печенье? Тётя Карин пекла весь день.
 H Schön, dass du da bist! Feiert ihr zu Hause auch am 24. Dezember?|Добре, що ти тут! А вдома ви теж святкуєте 24 грудня?|Хорошо, что ты здесь! А дома вы тоже празднуете 24 декабря?
@@ -1705,7 +1705,7 @@ A Er kann nicht laufen. Wie bringen wir ihn zum Wagen?|Він не може йт
 A Die anderen Autos müssen langsamer fahren!|Інші машини мають їхати повільніше!|Другие машины должны ехать медленнее!|das Warndreieck
 A Wir brauchen Wasser, sofort!|Нам потрібна вода, негайно!|Нам нужна вода, немедленно!|der Hydrant
 Z Danke für Ihre Hilfe! Sie haben alles richtig gemacht.|Дякую за допомогу! Усе зроблено правильно.|Спасибо за помощь! Всё сделано правильно.
-@ 049|de|see|tram|female-adult-14:Lea|male-adult-09:Jan
+@ 049|de|see|tram|female-adult-08:Lea|male-adult-09:Jan
 ? Hey, du siehst ein bisschen traurig aus. Fahren wir an den See?|Гей, у тебе трохи сумний вигляд. Поїдемо до озера?|Эй, у тебя немного грустный вид. Поедем к озеру?
 > Hier wird es mir immer gleich besser. Jan sitzt schon am Feuer.|Тут мені завжди одразу легше. Ян уже біля вогнища.|Здесь мне всегда сразу легче. Ян уже у костра.
 H Hallo ihr zwei! Wie geht es dir denn heute wirklich?|Привіт вам обом! То як ти насправді сьогодні?|Привет вам обоим! Так как ты на самом деле сегодня?

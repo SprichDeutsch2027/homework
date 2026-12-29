@@ -31,7 +31,7 @@ H Dein Zimmer ist im dritten Stock. Hast du den Schlüssel?|Your room is on the 
 ~ Yes, here is it.|here it is|here it is
 ~ Yes, here he is.|a key → it|a key → it
 Z Super! Komm, ich zeige dir das Haus!|Great! Come on, I'll show you the building!|Супер! Ходімо, покажу тобі будинок!|Супер! Пойдём, покажу тебе дом!
-S treppenhaus|business-female-02:Frau Schulz|Mrs. Schulz
+S treppenhaus|female-alt-03:Frau Schulz|Mrs. Schulz
 > Guten Abend! Vorsicht, wir bekommen heute neue Briefkästen.|Good evening! Careful, we're getting new mailboxes today.|Добрий вечір! Обережно, сьогодні нам міняють поштові скриньки.|Добрый вечер! Осторожно, сегодня нам меняют почтовые ящики.
 H Ich bin Frau Schulz. Wohnen Sie jetzt hier im Haus?|I'm Mrs. Schulz. Do you live here now?|Я пані Шульц. Ви тепер живете тут?|Я госпожа Шульц. Вы теперь живёте здесь?
 + Ja, ich ziehe heute ein.|Yes, I'm moving in today.|Так, сьогодні мій переїзд.|Да, сегодня мой переезд.
@@ -67,7 +67,7 @@ H Der Stempel ist vom achtundzwanzigsten Dezember neunzehnhundertsiebenundachtzi
 + Dann ist der Brief fast vierzig Jahre alt!|Then the letter is almost forty years old!|Тоді листові майже сорок років!|Тогда письму почти сорок лет!
 - Dann der Brief ist fast vierzig Jahre alt!|Дієслово на другому місці: dann ist|Глагол на втором месте: dann ist
 - Dann ist der Brief fast vierzig Jahr alt!|vierzig → Jahre|vierzig → Jahre
-~ Then the letter is almost forty years olds!|years old|years old
+~ Then the letter is almost forty year old!|years old|years old
 ~ Then the letter has almost forty years!|вік → is … old|возраст → is … old
 L
 H Er ist nie angekommen. Vielleicht wartet noch jemand darauf.|It never arrived. Maybe someone is still waiting for it.|Він так і не дійшов. Може, на нього й досі хтось чекає.|Оно так и не дошло. Может, его до сих пор кто-то ждёт.
@@ -127,7 +127,7 @@ H Von wem ist dieser Brief? Sagen Sie es mir!|Who is this letter from? Tell me!|
 Z Das … das ist nicht möglich. Bitte gehen Sie. Das Geschäft ist jetzt geschlossen.|That … that's not possible. Please go. The shop is closed now.|Це… це неможливо. Ідіть, будь ласка. Крамницю зачинено.|Это… это невозможно. Уходите, пожалуйста. Магазин закрыт.
 ! 205||Старе фото|Старое фото|30
 J 6
-S oma|female-adult-07:Tante Karin|Aunt Karin
+S oma|female-alt-02:Tante Karin|Aunt Karin
 > Na, wie siehst du denn aus? Setz dich und erzähl!|Well, look at you! Sit down and tell me everything!|Ой, що це з тобою? Сідай і розказуй!|Ой, что это с тобой? Садись и рассказывай!
 H Du warst bei Anton Stern? Und was hat er gesagt?|You went to see Anton Stern? And what did he say?|Ти від Антона Штерна? І що він сказав?|Ты от Антона Штерна? И что он сказал?
 + Nicht viel. Er hat sofort den Laden zugemacht.|Not much. He closed the shop right away.|Небагато. Він одразу зачинив крамницю.|Немного. Он сразу закрыл магазин.
@@ -188,8 +188,8 @@ F Zwei Kellnerinnen: Helga und Elsa! Aus so einer hat Elsa immer ihren Kaffee ge
 H Elsa mit dem roten Schal … Mein Vater hat oft von ihr erzählt. Warum fragen Sie?|Elsa with the red scarf … My father often talked about her. Why do you ask?|Ельза з червоним шарфом… Батько часто про неї розповідав. Чому ви питаєте?|Эльза с красным шарфом… Отец часто о ней рассказывал. Почему вы спрашиваете?
 + Sie hat einen Brief geschrieben.|She wrote a letter.|Вона написала листа.|Она написала письмо.
 - Sie ist einen Brief geschrieben.|schreiben → hat|schreiben → hat
-- Sie hat einen Brief geschreibt.|geschrieben|geschrieben
-~ She writed a letter.|write → wrote|write → wrote
+- Sie hat einen Brief schreiben.|geschrieben|geschrieben
+~ She written a letter.|write → wrote|write → wrote
 ~ She has wrote a letter.|she wrote|she wrote
 E *|Ihr Notizbuch liegt seit damals unter der Theke. Nehmen Sie es mit!|Her notebook has been under the counter ever since. Take it with you!|Її записник відтоді лежить під стійкою. Візьміть його!|Её записная книжка с тех пор лежит под стойкой. Возьмите её!
 X Записник Ельзи, остання сторінка. Її відкриють слова нових тем.|Записная книжка Эльзы, последняя страница. Её откроют слова новых тем.
@@ -223,7 +223,7 @@ E lesen|Erst lesen, dann suchen: So macht man das!|Read first, then search: that
 Z Herr Alpers schreibt jeden Tag das Wetter auf, seit fünfzig Jahren. Vielleicht weiß er mehr über diese Nacht!|Mr. Alpers has been writing down the weather every day for fifty years. Maybe he knows more about that night!|Пан Альперс п’ятдесят років щодня записує погоду. Може, він знає більше про ту ніч!|Господин Альперс пятьдесят лет каждый день записывает погоду. Может, он знает больше о той ночи!
 ! 208||Ніч у снігу|Ночь в снегу|5
 J 9,10
-S wetter|male-adult-02:Herr Alpers|Mr. Alpers
+S wetter|male-adult-03:Herr Alpers|Mr. Alpers
 > Grüß Gott! Sie kommen wegen der alten Geschichte, oder?|Hello there! You're here about the old story, aren't you?|Вітаю! Ви через ту давню історію, так?|Здравствуйте! Вы из-за той давней истории, да?
 H In meinen Büchern steht jeder Tag. Welchen suchen Sie?|Every single day is in my books. Which one are you looking for?|У моїх книгах є кожен день. Який вам потрібен?|В моих книгах есть каждый день. Какой вам нужен?
 + Den letzten Tag im Dezember.|The last day of December.|Останній день грудня.|Последний день декабря.
@@ -280,7 +280,7 @@ S moebelhaus|business-male-01:Herr Falk|Mr. Falk
 H Ach, das Zimmer bei Familie Schulz! Ich habe damals nicht alles mitgenommen.|Ah, the room at the Schulz family's! I didn't take everything back then.|А, кімната в родини Шульц! Тоді я забрав не все.|А, комната у семьи Шульц! Тогда я забрал не всё.
 + Was ist im Zimmer geblieben?|What stayed in the room?|Що лишилося в кімнаті?|Что осталось в комнате?
 - Was hat im Zimmer geblieben?|bleiben → ist|bleiben → ist
-- Was ist im Zimmer gebleibt?|geblieben|geblieben
+- Was ist im Zimmer bleiben?|geblieben|geblieben
 ~ What did stayed in the room?|what stayed (без did)|what stayed (без did)
 ~ What stay in the room?|минуле → stayed|прошлое → stayed
 F Der Tisch, das Bett und so eine hier. Die war einfach zu schwer!|The table, the bed, and one of these. It was just too heavy!|Стіл, ліжко й ось такий. Він був просто заважкий!|Стол, кровать и вот такой. Он был просто слишком тяжёлый!|die Kommode
@@ -315,3 +315,911 @@ Q Vielleicht wohnt sie immer noch in Hamburg. Was soll ich nur tun?|Maybe she st
 O schreiben|Schreiben Sie ihr einen Brief!|Write her a letter!|Напишіть їй листа!|Напишите ей письмо!|Einen Brief … Ja. Aber Sie müssen mir helfen, ich finde keine Worte.|A letter … Yes. But you have to help me, I can't find the words.|Листа… Так. Але допоможіть мені, я не знаходжу слів.|Письмо… Да. Но помогите мне, я не нахожу слов.
 O fahren|Fahren Sie nach Hamburg!|Go to Hamburg!|Їдьте до Гамбурга!|Поезжайте в Гамбург!|Nach Hamburg? In meinem Alter? … Warum eigentlich nicht!|To Hamburg? At my age? … Well, why not!|До Гамбурга? У моєму віці?.. А чому б і ні!|В Гамбург? В моём возрасте?.. А почему бы и нет!
 Z Danke. Sie wissen gar nicht, was Sie für mich getan haben.|Thank you. You have no idea what you've done for me.|Дякую. Ви навіть не уявляєте, що ви для мене зробили.|Спасибо. Вы даже не представляете, что вы для меня сделали.
+# ── глава 3 «Гамбург» (темы 13–20): первое письмо Эльзы из Гамбурга, 10 января 1988 ──
+T 3|Hamburg ist groß und laut, und ich kenne hier niemanden.|Hamburg is big and loud, and I don't know anyone here.|Гамбург великий і гучний, і я тут нікого не знаю.|Гамбург большой и шумный, и я здесь никого не знаю.
+T 3|Um fünf klingelt der [Wecker=der Wecker], und zum Frühstück gibt es nur [Brot=das Brot] und einen [Apfel=der Apfel].|The [alarm clock=an alarm clock] rings at five, and for breakfast there's only [bread=bread] and an [apple=an apple].|О п’ятій дзвонить будильник, а на сніданок лише хліб і яблуко.|В пять звонит будильник, а на завтрак только хлеб и яблоко.
+T 3|In meinem Zimmer steht ein altes [Klavier=das Klavier]. Abends singe ich ganz leise.|There's an old [piano=a piano] in my room. In the evening I sing very quietly.|У моїй кімнаті стоїть старе піаніно. Увечері я тихенько співаю.|В моей комнате стоит старое пианино. Вечером я тихонько пою.
+T 3|Vom Fenster sehe ich eine [Kirche=die Kirche] und eine [Brücke=die Brücke].|From the window I can see a [church=a church] and a [bridge=a bridge].|З вікна я бачу церкву й міст.|Из окна я вижу церковь и мост.
+T 3|Dann denke ich an unsere Nacht. Ich habe bis ein Uhr gewartet!|Then I think of our night. I waited until one o'clock!|Тоді я згадую нашу ніч. Я чекала до першої!|Тогда я вспоминаю нашу ночь. Я ждала до часу!
+T 3|Meine [Hände=die Hand] waren eiskalt, und mein [Mantel=der Mantel] war ganz weiß.|My [hands=a hand] were ice-cold, and my [coat=a coat] was all white.|Мої руки були крижані, а пальто — зовсім біле.|Мои руки были ледяные, а пальто — совсем белое.
+T 3|Im Zug habe ich nur das kleine [Bild=das Bild] von dir angesehen.|On the train I just looked at the little [picture=a picture] of you.|У поїзді я дивилася лише на твоє маленьке фото.|В поезде я смотрела только на твою маленькую фотографию.
+T 3|An der [Haltestelle=die Haltestelle] steht oft ein Mann mit deinem [Hut=der Hut], und jedes Mal klopft mein Herz.|There's often a man with your [hat=a hat] at the [bus stop=a bus stop], and every time my heart beats faster.|На зупинці часто стоїть чоловік у такому капелюсі, як у тебе, і щоразу моє серце калатає.|На остановке часто стоит мужчина в такой шляпе, как у тебя, и каждый раз моё сердце колотится.
+T 3|Vor dem [Spiegel=der Spiegel] übe ich jeden Morgen: Ich bin nicht traurig.|In front of the [mirror=a mirror] I practice every morning: I'm not sad.|Перед дзеркалом я щоранку тренуюся: «Мені не сумно».|Перед зеркалом я каждое утро тренируюсь: «Мне не грустно».
+T 3|Hast du meinen Brief nicht bekommen? Schreib mir bitte, nur ein Wort!|Didn't you get my letter? Please write to me, just one word!|Ти не отримав мого листа? Напиши мені, будь ласка, хоч слово!|Ты не получил моё письмо? Напиши мне, пожалуйста, хоть слово!
+! 211||Пакунок із Гамбурга|Посылка из Гамбурга|5
+J 13,14
+S post|female-adult-09:Frau Nowak|Mrs. Nowak
+> Endlich! Ich rufe Sie schon den ganzen Morgen an.|Finally! I've been calling you all morning.|Нарешті! Я телефоную вам від самого ранку.|Наконец-то! Я звоню вам с самого утра.
+E schreiben|Auf den Brief von Herrn Stern ist eine Antwort da. Aber nicht von Elsa!|There's an answer to Mr. Stern's letter. But it's not from Elsa!|На лист пана Штерна прийшла відповідь. Але не від Ельзи!|На письмо господина Штерна пришёл ответ. Но не от Эльзы!
+E fahren|Herr Stern war ja in Hamburg. Elsa wohnt nicht mehr dort, aber jemand hat ihm etwas geschickt!|Mr. Stern went to Hamburg. Elsa doesn't live there anymore, but someone sent him something!|Пан Штерн таки був у Гамбурзі. Ельза там уже не живе, але дехто йому дещо надіслав!|Господин Штерн всё-таки был в Гамбурге. Эльза там больше не живёт, но кое-кто ему кое-что прислал!
+H Das Paket kommt von Frau Petersen. Bei ihr hat Elsa damals gewohnt.|The package is from Mrs. Petersen. Elsa lived at her place back then.|Пакунок від пані Петерсен. Колись Ельза жила в неї.|Посылка от госпожи Петерсен. Когда-то Эльза жила у неё.
++ Und wo wohnt Elsa jetzt?|And where does Elsa live now?|А де Ельза живе тепер?|А где Эльза живёт сейчас?
+- Und wo wohnen Elsa jetzt?|Elsa → wohnt|Elsa → wohnt
+- Und wohin wohnt Elsa jetzt?|де? → wo|где? → wo
+~ And where lives Elsa now?|питання: where does Elsa live|вопрос: where does Elsa live
+~ And where do Elsa live now?|Elsa → does|Elsa → does
+H Das weiß Frau Petersen leider nicht. Aber sie hat etwas für Herrn Stern aufgehoben, fast vierzig Jahre lang.|Unfortunately, Mrs. Petersen doesn't know. But she kept something for Mr. Stern for almost forty years.|На жаль, пані Петерсен не знає. Але вона майже сорок років дещо берегла для пана Штерна.|К сожалению, госпожа Петерсен не знает. Но она почти сорок лет кое-что хранила для господина Штерна.
++ Dürfen wir es öffnen?|May we open it?|Можна нам його відкрити?|Можно нам её открыть?
+- Dürfen wir es zu öffnen?|після dürfen — без zu|после dürfen — без zu
+- Darf wir es öffnen?|wir → dürfen|wir → dürfen
+~ May we to open it?|may без to|may без to
+~ May we opening it?|may + open|may + open
+F Herr Stern hat am Telefon gesagt: Ja, aber bitte vorsichtig! Womit schneiden wir es auf?|Mr. Stern said on the phone: yes, but please be careful! What do we cut it open with?|Пан Штерн сказав телефоном: «Так, але обережно!» Чим ми його розріжемо?|Господин Штерн сказал по телефону: «Да, но осторожно!» Чем мы её разрежем?|die Schere
+H Du meine Güte! Lauter Briefe, und kein einziger ist offen!|Oh my goodness! Nothing but letters, and not a single one has been opened!|Боже мій! Самі листи, і жоден не відкритий!|Боже мой! Одни письма, и ни одно не открыто!
++ Es sind zwölf, und alle sind für Anton.|There are twelve, and they're all for Anton.|Їх дванадцять, і всі для Антона.|Их двенадцать, и все для Антона.
+- Es ist zwölf, und alle sind für Anton.|багато → es sind|много → es sind
+- Es sind zwölf, und alles sind für Anton.|усі (листи) → alle|все (письма) → alle
+~ There is twelve, and they're all for Anton.|багато → there are|много → there are
+~ They're are twelve, and they're all for Anton.|there are|there are
+Z Nehmen Sie sie mit nach Hause und sehen Sie sie in Ruhe an. Und trinken Sie etwas Warmes!|Take them home and have a good look at them. And drink something warm!|Візьміть їх додому й спокійно роздивіться. І випийте чогось теплого!|Возьмите их домой и спокойно рассмотрите. И выпейте чего-нибудь тёплого!
+! 212||Два слова червоним|Два слова красным|5
+J 15,16
+S zimmer|female-adult-11:Mia|Mia
+> Zwölf Briefe! Zeig mal her! Ich habe extra Kakao gemacht.|Twelve letters! Let me see! I made hot chocolate just for this.|Дванадцять листів! Покажи! Я для цього навіть какао зварила.|Двенадцать писем! Покажи! Я для этого даже какао сварила.
+H Komisch. Auf jedem Umschlag steht etwas in roter Schrift. Kannst du das lesen?|Strange. There's something written in red on every envelope. Can you read it?|Дивно. На кожному конверті щось написано червоним. Можеш прочитати?|Странно. На каждом конверте что-то написано красным. Можешь прочитать?
++ Ja, da steht: „Annahme verweigert.“|Yes, it says: "Refused."|Так, там написано: «Відмова від отримання».|Да, там написано: «Отказ от получения».
+- Ja, da steht es: „Annahme verweigert.“|da steht (без es)|da steht (без es)
+- Ja, da schreibt: „Annahme verweigert.“|написано → da steht|написано → da steht
+~ Yes, it say: "Refused."|it → says|it → says
+~ Yes, it is saying: "Refused."|напис → it says|надпись → it says
+H Das heißt, jemand wollte die Briefe nicht haben. Und die Post hat sie zurückgeschickt.|That means someone didn't want the letters. And the post office sent them back.|Тобто хтось не захотів їх брати. І пошта відіслала їх назад.|То есть кто-то не захотел их брать. И почта отправила их обратно.
++ Anton hat also doch Briefe bekommen?|So Anton did get letters after all?|То Антон таки отримував листи?|Так Антон всё-таки получал письма?
+- Anton hat also doch Briefe bekommt?|Perfekt → bekommen|Perfekt → bekommen
+- Anton ist also doch Briefe bekommen?|bekommen → hat|bekommen → hat
+~ So Anton did got letters after all?|did + get|did + get
+~ So Anton does get letters after all?|минуле → did get|прошлое → did get
+H Und er hat sie nicht gelesen? Das passt gar nicht zu ihm!|And he didn't read them? That's not like him at all!|І не прочитав? Це зовсім на нього не схоже!|И не прочитал? Это совсем на него не похоже!
++ Vielleicht hat das jemand anders geschrieben.|Maybe someone else wrote that.|Може, це написав хтось інший.|Может, это написал кто-то другой.
+- Vielleicht jemand anders hat das geschrieben.|Дієслово на другому місці: vielleicht hat|Глагол на втором месте: vielleicht hat
+- Vielleicht hat das jemand anders schreiben.|Perfekt → geschrieben|Perfekt → geschrieben
+~ Maybe someone else written that.|write → wrote|write → wrote
+~ Maybe else someone wrote that.|someone else|someone else
+E *|Moment … Auf der Rückseite klebt ein Foto. Diese Frau mit dem Schal … das ist … ach, nichts.|Wait … There's a photo stuck to the back. This woman with the scarf … that's … oh, nothing.|Стривай… Ззаду приклеєне фото. Ця жінка з шарфом… це ж… ой, нічого.|Погоди… Сзади приклеено фото. Эта женщина с шарфом… это же… ой, ничего.
+H Sag mal, wie hieß Elsa mit Nachnamen?|Tell me, what was Elsa's last name?|Слухай, а як було Ельзине прізвище?|Слушай, а какая была у Эльзы фамилия?
++ Sie hieß Winter. Warum fragst du?|Her name was Winter. Why do you ask?|Вінтер. А що?|Винтер. А что?
+- Sie hieße Winter. Warum fragst du?|heißen → hieß|heißen → hieß
+- Sie hieß Winter. Warum fragt du?|du → fragst|du → fragst
+~ Her name were Winter. Why do you ask?|name → was|name → was
+~ Her name was Winter. Why you ask?|питання: why do you|вопрос: why do you
+Z Nur so. Ich muss los, ich habe ganz vergessen, dass … egal! Bis später!|No reason. I have to go, I totally forgot that … never mind! See you later!|Просто так. Мені треба бігти, я геть забула, що… неважливо! Бувай!|Просто так. Мне надо бежать, я совсем забыла, что… неважно! Пока!
+! 213||Брат|Брат|5
+J 17,18
+S kreuzung|male-alt-01:Herr Winter|Mr. Winter
+> Guten Tag! Brauchen Sie wieder einen Stadtplan?|Hello! Do you need a city map again?|Добрий день! Знову потрібен план міста?|Добрый день! Опять нужен план города?
+H Nein? Dann fragen Sie mich etwas anderes. Ich weiß fast alles über diese Stadt!|No? Then ask me something else. I know almost everything about this city!|Ні? Тоді питайте щось інше. Я знаю про це місто майже все!|Нет? Тогда спросите что-нибудь другое. Я знаю об этом городе почти всё!
++ Kennen Sie eine Elsa Winter?|Do you know an Elsa Winter?|Ви знаєте таку Ельзу Вінтер?|Вы знаете такую Эльзу Винтер?
+- Wissen Sie eine Elsa Winter?|людину → kennen|человека → kennen
+- Kennen Sie einen Elsa Winter?|жінка → eine|женщина → eine
+~ Do you knowing an Elsa Winter?|do you know|do you know
+~ Are you know an Elsa Winter?|do you know|do you know
+H Elsa … Diesen Namen hat hier lange niemand mehr gesagt. Sie ist meine kleine Schwester.|Elsa … Nobody's said that name here for a long time. She's my little sister.|Ельза… Цього імені тут давно ніхто не вимовляв. Вона моя молодша сестра.|Эльза… Это имя здесь давно никто не произносил. Она моя младшая сестра.
++ Wann haben Sie sie zuletzt gesehen?|When did you last see her?|Коли ви востаннє її бачили?|Когда вы её видели в последний раз?
+- Wann sind Sie sie zuletzt gesehen?|sehen → haben|sehen → haben
+- Wann haben Sie ihr zuletzt gesehen?|кого? → sie|кого? → sie
+~ When did you last saw her?|did + see|did + see
+~ When you did last see her?|питання: when did you|вопрос: when did you
+F Am letzten Tag im Dezember, neunzehnhundertsiebenundachtzig. Sie ist mit ihrem Koffer in diese Richtung gegangen. Wohin wohl?|On the last day of December, nineteen eighty-seven. She walked that way with her suitcase. Where to, do you think?|Останнього дня грудня тисяча дев’ятсот вісімдесят сьомого. Вона пішла з валізою он туди. Куди, як гадаєте?|В последний день декабря тысяча девятьсот восемьдесят седьмого. Она ушла с чемоданом вон туда. Куда, как думаете?|die Brücke
+H Unser Vater war dagegen. Sie wollte in Hamburg singen, auf einer richtigen Bühne!|Our father was against it. She wanted to sing in Hamburg, on a real stage!|Батько був проти. Вона хотіла співати в Гамбурзі, на справжній сцені!|Отец был против. Она хотела петь в Гамбурге, на настоящей сцене!
++ Und Anton sollte mitkommen?|And Anton was supposed to come with her?|І Антон мав їхати з нею?|И Антон должен был ехать с ней?
+- Und Anton soll mitkommen?|минуле → sollte|прошлое → sollte
+- Und Anton sollte kommen mit?|дієслово в кінці разом: mitkommen|глагол в конце слитно: mitkommen
+~ And Anton was suppose to come with her?|was supposed to|was supposed to
+~ And Anton was supposed come with her?|supposed to come|supposed to come
+Z Sie hatte zwei Fahrkarten gekauft. Zwei! Und ich habe ihr nicht einmal „Alles Gute“ gesagt. Bitte finden Sie sie!|She'd bought two tickets. Two! And I didn't even say "good luck" to her. Please find her!|Вона купила два квитки. Два! А я навіть не побажав їй щастя. Знайдіть її, прошу!|Она купила два билета. Два! А я даже не пожелал ей счастья. Найдите её, прошу!
+! 214||Я цього не писав|Я этого не писал|5
+J 19
+S uhrmacher|business-male-04:Herr Stern|Mr. Stern
+> Kommen Sie herein! Ich habe die ganze Nacht nicht geschlafen.|Come in! I didn't sleep all night.|Заходьте! Я всю ніч не спав.|Заходите! Я всю ночь не спал.
+H Sind das wirklich ihre Briefe? Warum ist da rote Schrift?|Are those really her letters? Why is there red writing on them?|Це справді її листи? Чому тут червоні написи?|Это правда её письма? Почему здесь красные надписи?
++ Jemand hat sie nach Hamburg zurückgeschickt.|Someone sent them back to Hamburg.|Хтось відіслав їх назад до Гамбурга.|Кто-то отправил их обратно в Гамбург.
+- Jemand hat sie nach Hamburg zurückschicken.|Perfekt → zurückgeschickt|Perfekt → zurückgeschickt
+- Jemand hat sie in Hamburg zurückgeschickt.|куди? місто → nach|куда? город → nach
+~ Someone send them back to Hamburg.|send → sent|send → sent
+~ Someone sent they back to Hamburg.|sent + them|sent + them
+H Aber ich habe nie einen Brief abgelehnt! Ich habe nie einen gesehen!|But I never refused a letter! I never even saw one!|Але я ніколи не відмовлявся від листів! Я жодного не бачив!|Но я никогда не отказывался от писем! Я ни одного не видел!
++ Ich glaube Ihnen. Das ist nicht Ihre Schrift.|I believe you. That's not your handwriting.|Я вам вірю. Це не ваш почерк.|Я вам верю. Это не ваш почерк.
+- Ich glaube Sie. Das ist nicht Ihre Schrift.|glauben + кому: Ihnen|glauben + кому: Ihnen
+- Ich glaube Ihnen. Das ist nicht Ihr Schrift.|die Schrift → Ihre|die Schrift → Ihre
+~ I believe to you. That's not your handwriting.|believe you (без to)|believe you (без to)
+~ I believe you. That's not you handwriting.|чий? → your|чей? → your
+F Warten Sie! Hier schreibe ich jeden Tag etwas hinein, seit vierzig Jahren. Vergleichen Sie mal!|Wait! I write something in here every day, I've done it for forty years. Compare them!|Чекайте! Сюди я щодня щось записую, вже сорок років. Порівняйте!|Подождите! Сюда я каждый день что-то записываю, уже сорок лет. Сравните!|der Kalender
+H Sehen Sie? Meine Buchstaben sind eckig. Diese hier sind rund, wie gemalt.|You see? My letters are square. These here are round, as if someone drew them.|Бачите? Мої літери гострі. А ці круглі, мов намальовані.|Видите? Мои буквы острые. А эти круглые, словно нарисованные.
++ Dann müssen wir herausfinden, wer das war.|Then we have to find out who it was.|Тоді треба з’ясувати, хто це був.|Тогда надо выяснить, кто это был.
+- Dann müssen wir herausfinden, wer war das.|непряме питання: wer das war|косвенный вопрос: wer das war
+- Dann müssen wir finden heraus, wer das war.|після müssen — herausfinden в кінці|после müssen — herausfinden в конце
+~ Then we have to find out who was it.|непряме питання: who it was|косвенный вопрос: who it was
+~ Then we has to find out who it was.|we → have|we → have
+X Перший лист із Гамбурга. Його відкриють слова тем 13–20.|Первое письмо из Гамбурга. Его откроют слова тем 13–20.
+L
+Z Ich traue mich nicht, weiterzulesen. Fragen Sie Frau Nowak: Wer hat damals bei uns die Post gebracht?|I'm afraid to read on. Ask Mrs. Nowak: who delivered our mail back then?|Мені страшно читати далі. Спитайте пані Новак: хто тоді розносив у нас пошту?|Мне страшно читать дальше. Спросите госпожу Новак: кто тогда разносил у нас почту?
+! 215||Буква «К»|Буква «К»|30
+J 20
+S post|female-adult-09:Frau Nowak|Mrs. Nowak
+> Pst! Kommen Sie nach hinten, das ist geheim.|Shh! Come to the back, this is secret.|Тсс! Ходіть сюди, це таємниця.|Тсс! Идите сюда, это секрет.
+H Ich habe das alte Dienstbuch gefunden. Darin steht, wer wo gearbeitet hat.|I found the old staff book. It says who worked where.|Я знайшла стару книгу змін. Там записано, хто де працював.|Я нашла старую книгу смен. Там записано, кто где работал.
++ Wer hat neunzehnhundertachtundachtzig die Briefe gebracht?|Who delivered the letters in nineteen eighty-eight?|Хто розносив листи в тисяча дев’ятсот вісімдесят восьмому?|Кто разносил письма в тысяча девятьсот восемьдесят восьмом?
+- Wer hat neunzehnhundertachtundachtzig die Briefe bringen?|bringen → gebracht|bringen → gebracht
+- Wer hat in neunzehnhundertachtundachtzig die Briefe gebracht?|рік — без in|год — без in
+~ Who did deliver the letters in nineteen eighty-eight?|who delivered (без did)|who delivered (без did)
+~ Who delivered the letters on nineteen eighty-eight?|рік → in|год → in
+H Eine junge Frau, nur anderthalb Jahre lang. Aber auf dem Namen ist ein Kaffeefleck! Man sieht nur ein K.|A young woman, only for a year and a half. But there's a coffee stain on the name! All you can see is a K.|Молода жінка, лише півтора року. Але на імені пляма від кави! Видно лише «К».|Молодая женщина, всего полтора года. Но на имени пятно от кофе! Видно только «К».
++ Weiß jemand, wie sie hieß?|Does anyone know what her name was?|Хтось знає, як її звали?|Кто-нибудь знает, как её звали?
+- Weiß jemand, wie hieß sie?|непряме питання: wie sie hieß|косвенный вопрос: wie sie hieß
+- Kennt jemand, wie sie hieß?|знати факт → weiß|знать факт → weiß
+~ Does anyone knows what her name was?|does + know|does + know
+~ Does anyone know what was her name?|непряме питання: what her name was|косвенный вопрос: what her name was
+F Meine alte Chefin vielleicht! Sie ist neunzig, aber ihr Kopf ist besser als mein Computer. Womit erreiche ich sie?|My old boss, maybe! She's ninety, but her head works better than my computer. How do I reach her?|Може, моя колишня начальниця! Їй дев’яносто, але пам’ять краща за мій комп’ютер. Чим мені з нею зв’язатися?|Может, моя бывшая начальница! Ей девяносто, но память лучше моего компьютера. Чем мне с ней связаться?|das Telefon
+Z Sie sagt: Diese Frau hat bei jedem Wetter Lakritz gegessen und sehr schön gesungen. An den Namen erinnert sie sich nicht.|She says: this woman ate licorice in all weather and sang beautifully. She doesn't remember the name.|Каже: та жінка за будь-якої погоди їла лакрицю й дуже гарно співала. Імені не пам’ятає.|Говорит: та женщина в любую погоду ела лакрицу и очень красиво пела. Имени не помнит.
+S uhrmacher|business-male-04:Herr Stern|Mr. Stern
+> Ein K … Das können hundert Leute sein. Setzen Sie sich, ich habe Tee gemacht.|A K … That could be a hundred people. Sit down, I made some tea.|«К»… Це може бути хто завгодно. Сідайте, я заварив чаю.|«К»… Это может быть кто угодно. Садитесь, я заварил чай.
+H Ich möchte den ersten Brief jetzt lesen. Aber nicht allein.|I'd like to read the first letter now. But not alone.|Я хочу прочитати перший лист зараз. Але не сам.|Я хочу прочитать первое письмо сейчас. Но не один.
++ Ich bleibe bei Ihnen.|I'll stay with you.|Я побуду з вами.|Я побуду с вами.
+- Ich bleibe bei Sie.|bei + Dativ: Ihnen|bei + Dativ: Ihnen
+- Ich bleibe zu Ihnen.|поруч із кимось → bei|рядом с кем-то → bei
+~ I'll staying with you.|will + stay|will + stay
+~ I'll stay by you side.|with you|with you
+R
+H „Nur ein Wort“, schreibt sie. Und ich habe ihr nie geantwortet!|"Just one word," she writes. And I never answered her!|«Хоч слово», — пише вона. А я їй так і не відповів!|«Хоть слово», — пишет она. А я ей так и не ответил!
++ Sie konnten es nicht wissen.|You couldn't have known.|Ви не могли цього знати.|Вы не могли этого знать.
+- Sie konnten es nicht gewusst.|після konnten — wissen|после konnten — wissen
+- Sie konnten es nicht zu wissen.|після konnten — без zu|после konnten — без zu
+~ You couldn't have knew.|have + known|have + known
+~ You couldn't to have known.|couldn't без to|couldn't без to
+Q Elf Briefe liegen noch hier. Soll ich sie alle heute lesen?|There are eleven more letters. Should I read them all today?|Лишилося ще одинадцять листів. Прочитати їх усі сьогодні?|Осталось ещё одиннадцать писем. Прочитать их все сегодня?
+O alle|Ja, lesen Sie alle! Sie haben lange genug gewartet.|Yes, read them all! You've waited long enough.|Так, читайте всі! Ви досить чекали.|Да, читайте все! Вы достаточно ждали.|Stimmt. Vierzig Jahre sind genug. Heute Nacht bleibt das Licht an.|True. Forty years is enough. The light's staying on tonight.|Правда. Сорок років — досить. Сьогодні вночі світло не гаситиму.|Правда. Сорок лет — достаточно. Сегодня ночью свет гасить не буду.
+O einen|Lesen Sie jeden Tag einen. Wie echte Post!|Read one a day. Like real mail!|Читайте по одному на день. Як справжню пошту!|Читайте по одному в день. Как настоящую почту!|Jeden Morgen ein Brief von Elsa … Darauf habe ich mich seit damals gefreut.|A letter from Elsa every morning … I've been looking forward to that ever since.|Щоранку лист від Ельзи… Я мріяв про це відтоді.|Каждое утро письмо от Эльзы… Я мечтал об этом с тех пор.
+Z Und Sie finden dieses K. Ich muss wissen, warum.|And you find this K. I have to know why.|А ви знайдіть цю «К». Я мушу знати чому.|А вы найдите эту «К». Я должен знать почему.
+# ── глава 4 «Двенадцать писем» (темы 21–30): письмо Эльзы от 20 августа 1988 ──
+T 4|Im Juli saß ich noch beim Arzt, auf einem harten [Stuhl=der Stuhl].|In July I was still sitting on a hard [chair=a chair] at the doctor's.|У липні я ще сиділа в лікаря на твердому стільці.|В июле я ещё сидела у врача на жёстком стуле.
+T 4|Er hat gelächelt und gesagt: Bald sind Sie zu zweit!|He smiled and said: soon there'll be two of you!|Він усміхнувся й сказав: «Скоро вас буде двоє!»|Он улыбнулся и сказал: «Скоро вас будет двое!»
+T 4|Jetzt liegt sie neben mir unter der blauen [Decke=die Decke].|Now she's lying next to me under the blue [blanket=a blanket].|Тепер вона лежить біля мене під синьою ковдрою.|Теперь она лежит рядом со мной под синим одеялом.
+T 4|Auf ihrem [Kissen=das Kissen] sitzt ein kleines [Kaninchen=das Kaninchen] aus Stoff.|A little cloth [rabbit=a rabbit] is sitting on her [pillow=a pillow].|На її подушці сидить маленький кролик із тканини.|На её подушке сидит маленький кролик из ткани.
+T 4|Wenn sie weint, singe ich, und die [Katze=die Katze] singt mit.|When she cries, I sing, and the [cat=a cat] sings along.|Коли вона плаче, я співаю, а кішка підспівує.|Когда она плачет, я пою, а кошка подпевает.
+T 4|Mein [Tee=der Tee] wird jeden Tag kalt, aber ich bin glücklich.|My [tea=tea] gets cold every day, but I'm happy.|Мій чай щодня холоне, але я щаслива.|Мой чай каждый день остывает, но я счастлива.
+T 4|Im [Zug=der Zug] hat sie die ganze Zeit aus dem [Fenster=das Fenster] geschaut.|On the [train=a train] she looked out the [window=a window] the whole time.|У поїзді вона весь час дивилася у вікно.|В поезде она всё время смотрела в окно.
+T 4|Eine alte Frau hat ihr eine [Blume=die Blume] geschenkt und gefragt: Wo ist denn der Papa?|An old woman gave her a [flower=a flower] and asked: where's her daddy?|Літня жінка подарувала їй квітку й спитала: «А де ж тато?»|Пожилая женщина подарила ей цветок и спросила: «А где же папа?»
+T 4|Ich habe auf meine [Uhr=die Uhr] gesehen und nichts gesagt.|I looked at my [watch=a clock] and said nothing.|Я глянула на годинник і нічого не сказала.|Я посмотрела на часы и ничего не сказала.
+T 4|Morgen ist sie einen Monat alt. Es gibt eine kleine [Torte=die Torte] mit einer [Kerze=die Kerze].|Tomorrow she'll be one month old. There'll be a small [cake=a cake] with one [candle=a candle].|Завтра їй місяць. Буде маленький торт з однією свічкою.|Завтра ей месяц. Будет маленький торт с одной свечой.
+T 4|Sie hat deine Augen, Anton. Und sie heißt fast wie du: Antonia.|She has your eyes, Anton. And her name is almost like yours: Antonia.|У неї твої очі, Антоне. І звати її майже як тебе: Антонія.|У неё твои глаза, Антон. И зовут её почти как тебя: Антония.
+! 216||Лакриця|Лакрица|5
+J 21,22
+S haltestelle|female-alt-04:Frau Lorenz|Mrs. Lorenz
+> Guten Morgen! Der Bus hat wieder Verspätung. Zeit für ein Gespräch!|Good morning! The bus is late again. Time for a chat!|Доброго ранку! Автобус знову запізнюється. Є час поговорити!|Доброе утро! Автобус опять опаздывает. Есть время поговорить!
+H Ich bin hier vierzig Jahre lang jeden Tag mitgefahren. Was wollen Sie wissen?|I rode this line every day for forty years. What would you like to know?|Я сорок років щодня їздила цим маршрутом. Що ви хочете знати?|Я сорок лет каждый день ездила этим маршрутом. Что вы хотите знать?
++ Erinnern Sie sich an eine Frau von der Post?|Do you remember a woman from the post office?|Ви пам’ятаєте жінку з пошти?|Вы помните женщину с почты?
+- Erinnern Sie an eine Frau von der Post?|sich erinnern an|sich erinnern an
+- Erinnern Sie sich auf eine Frau von der Post?|sich erinnern → an|sich erinnern → an
+~ Do you remember about a woman from the post office?|remember (без about)|remember (без about)
+~ Are you remember a woman from the post office?|do you remember|do you remember
+H Eine Junge, die immer gesungen hat? Natürlich! Sie saß jeden Morgen hinter dem Fahrer.|A young one who was always singing? Of course! She sat behind the driver every morning.|Молода, що завжди співала? Звісно! Вона щоранку сиділа за водієм.|Молодая, которая всегда пела? Конечно! Она каждое утро сидела за водителем.
++ Wie sah sie aus?|What did she look like?|Який вона мала вигляд?|Как она выглядела?
+- Wie aussah sie?|aussehen → sah … aus|aussehen → sah … aus
+- Wie hat sie aus?|aussehen → sah sie aus|aussehen → sah sie aus
+~ What did she looked like?|did + look|did + look
+~ How did she look like?|what … look like|what … look like
+F Klein, mit einem dicken Zopf. Und in jeder Pause hat sie Papier von ihrem Lakritz hier hineingeworfen.|Small, with a thick braid. And on every break she threw her licorice wrappers in here.|Невисока, з товстою косою. А обгортки від лакриці щоразу кидала сюди.|Невысокая, с толстой косой. А обёртки от лакрицы каждый раз бросала сюда.|der Mülleimer
+H Einmal hat sie geweint. Auf ihrem Schoß lag ein Brief, und sie hat ihn die ganze Fahrt angesehen.|Once she was crying. There was a letter in her lap, and she looked at it the whole ride.|Якось вона плакала. На колінах у неї лежав лист, і вона всю дорогу на нього дивилася.|Однажды она плакала. На коленях у неё лежало письмо, и она всю дорогу на него смотрела.
++ Hat sie Ihnen gesagt, warum?|Did she tell you why?|Вона сказала вам чому?|Она сказала вам почему?
+- Hat sie Sie gesagt, warum?|кому? → Ihnen|кому? → Ihnen
+- Ist sie Ihnen gesagt, warum?|sagen → hat|sagen → hat
+~ Did she said you why?|did + tell you|did + tell you
+~ Did she tell to you why?|tell you (без to)|tell you (без to)
+Z Nur einen Satz: „Ich liebe jemanden, der eine andere liebt.“ Da kommt mein Bus!|Just one sentence: "I love someone who loves someone else." Here's my bus!|Лише одне речення: «Я кохаю того, хто кохає іншу». О, мій автобус!|Всего одну фразу: «Я люблю того, кто любит другую». О, мой автобус!
+! 217||Два квитки|Два билета|5
+J 23,24
+S bahnhof|female-adult-13:Frau Brandt|Mrs. Brandt
+> Willkommen am Bahnhof! Wohin möchten Sie heute?|Welcome to the station! Where would you like to go today?|Вітаю на вокзалі! Куди сьогодні їдемо?|Добро пожаловать на вокзал! Куда сегодня едем?
+H Ach so, Sie möchten in die Vergangenheit! Welcher Zug war es denn?|Oh, I see, you want to go to the past! Which train was it?|А, вам у минуле! І який це був поїзд?|А, вам в прошлое! И какой это был поезд?
++ Der letzte Zug nach Hamburg, am ersten Januar.|The last train to Hamburg, on January first.|Останній поїзд до Гамбурга, першого січня.|Последний поезд в Гамбург, первого января.
+- Der letzte Zug zu Hamburg, am ersten Januar.|куди? місто → nach|куда? город → nach
+- Der letzte Zug nach Hamburg, am erste Januar.|am + ersten|am + ersten
+~ The last train to Hamburg, in January first.|дата → on|дата → on
+~ The latest train to Hamburg, on January first.|останній → last|последний → last
+F Der Nachtzug um ein Uhr zwanzig! Mein Großvater hatte Dienst. Er hat genau hier gestanden.|The night train at one twenty! My grandfather was on duty. He was standing right here.|Нічний, о першій двадцять! Чергував мій дідусь. Він стояв саме тут.|Ночной, в час двадцать! Дежурил мой дедушка. Он стоял именно здесь.|der Bahnsteig
+H Er hat oft davon erzählt: Eine Frau stieg ein, und auf dem Platz neben ihr lag ein Blumenstrauß.|He often told the story: a woman got on, and there was a bouquet on the seat next to her.|Він часто про це розповідав: жінка сіла в поїзд, а на місці поруч лежав букет.|Он часто об этом рассказывал: женщина села в поезд, а на месте рядом лежал букет.
++ Sie hatte zwei Fahrkarten, nicht wahr?|She had two tickets, didn't she?|У неї було два квитки, правда?|У неё было два билета, правда?
+- Sie hatte zwei Fahrkarte, nicht wahr?|zwei → Fahrkarten|zwei → Fahrkarten
+- Sie hattet zwei Fahrkarten, nicht wahr?|sie (вона) → hatte|sie (она) → hatte
+~ She had two tickets, wasn't she?|had → didn't she|had → didn't she
+~ She had two ticket, didn't she?|two → tickets|two → tickets
+H Ja, und eine davon blieb leer. Aber das ist noch nicht alles.|Yes, and one of them was never used. But that's not all.|Так, і один лишився невикористаним. Але це ще не все.|Да, и один остался неиспользованным. Но это ещё не всё.
++ Was ist noch passiert?|What else happened?|Що ще сталося?|Что ещё случилось?
+- Was hat noch passiert?|passieren → ist|passieren → ist
+- Was ist noch passieren?|Perfekt → passiert|Perfekt → passiert
+~ What else did happened?|what else happened|what else happened
+~ What happened more?|ще → what else|ещё → what else
+Z Anderthalb Jahre später kam sie zurück, mit einem Kinderwagen! Sie wollte zur Pension von Frau Huber.|A year and a half later she came back, with a stroller! She was looking for Mrs. Huber's guesthouse.|За півтора року вона повернулася, з дитячим візочком! Їй потрібен був пансіон пані Губер.|Через полтора года она вернулась, с детской коляской! Ей нужен был пансион госпожи Хубер.
+! 218||Книга гостей|Книга гостей|5
+J 25,26
+S fruehstueck|chef-female-01:Frau Huber|Mrs. Huber
+> Guten Morgen! Setzen Sie sich, der Kaffee ist frisch.|Good morning! Sit down, the coffee is fresh.|Доброго ранку! Сідайте, кава свіжа.|Доброе утро! Садитесь, кофе свежий.
+H Meine Mutter hat alle Gästebücher aufgehoben. Welches Jahr brauchen Sie?|My mother kept all the guest books. Which year do you need?|Мама зберегла всі книги гостей. Який рік вам потрібен?|Мама сохранила все книги гостей. Какой год вам нужен?
++ Den Sommer neunzehnhundertneunundachtzig, bitte.|The summer of nineteen eighty-nine, please.|Літо тисяча дев’ятсот вісімдесят дев’ятого, будь ласка.|Лето тысяча девятьсот восемьдесят девятого, пожалуйста.
+- Der Sommer neunzehnhundertneunundachtzig, bitte.|brauchen + кого/що: den|brauchen + кого/что: den
+- Dem Sommer neunzehnhundertneunundachtzig, bitte.|brauchen + кого/що: den|brauchen + кого/что: den
+~ The summer at nineteen eighty-nine, please.|summer of|summer of
+~ A summer nineteen eighty-nine, please.|the summer of|the summer of
+F Hier, der zehnte Juli! Elsa Winter mit Kind, eine Nacht. Und auf der Seite ist ein roter Fleck. Wovon wohl?|Here, July tenth! Elsa Winter with a child, one night. And there's a red stain on the page. What from, do you think?|Ось, десяте липня! Ельза Вінтер із дитиною, одна ніч. А на сторінці червона пляма. Від чого, як гадаєте?|Вот, десятое июля! Эльза Винтер с ребёнком, одна ночь. А на странице красное пятно. От чего, как думаете?|die Marmelade
+H Meine Mutter hat das kleine Mädchen auf dem Arm gehabt. Elsa wollte nur schnell zu einer Adresse in der Altstadt.|My mother held the little girl. Elsa just wanted to run over to an address in the old town.|Мама тримала дівчинку на руках. Ельза хотіла лише збігати за одною адресою в старому місті.|Мама держала девочку на руках. Эльза хотела только сбегать по одному адресу в старом городе.
++ Zu Anton! Hat sie ihn getroffen?|To Anton! Did she meet him?|До Антона! Вона зустріла його?|К Антону! Она встретила его?
+- Zu Anton! Hat sie ihm getroffen?|кого? → ihn|кого? → ihn
+- Zu Anton! Hat sie ihn treffen?|treffen → getroffen|treffen → getroffen
+~ To Anton! Did she met him?|did + meet|did + meet
+~ To Anton! Has she meet him?|did she meet|did she meet
+H Nein. Eine Frau hat die Tür aufgemacht. Nach zehn Minuten war Elsa wieder hier und hat nur noch geweint.|No. A woman opened the door. After ten minutes Elsa was back here, and all she did was cry.|Ні. Двері відчинила якась жінка. За десять хвилин Ельза повернулася й тільки плакала.|Нет. Дверь открыла какая-то женщина. Через десять минут Эльза вернулась и только плакала.
++ Was hat diese Frau zu ihr gesagt?|What did that woman say to her?|Що та жінка їй сказала?|Что та женщина ей сказала?
+- Was hat diese Frau zu sie gesagt?|zu + Dativ: ihr|zu + Dativ: ihr
+- Was hat dieser Frau zu ihr gesagt?|die Frau → diese|die Frau → diese
+~ What did that woman said to her?|did + say|did + say
+~ What did that woman say her?|say to her|say to her
+Z „Ich bin Antons Frau.“ Dabei war Herr Stern doch nie verheiratet!|"I'm Anton's wife." But Mr. Stern was never married!|«Я Антонова дружина». Але ж пан Штерн ніколи не був одружений!|«Я жена Антона». Но ведь господин Штерн никогда не был женат!
+! 219||Звідки вона знає?|Откуда она знает?|5
+J 27,28
+S oma|female-alt-02:Tante Karin|Aunt Karin
+> Da bist du ja! Nimm dir einen Keks und erzähl mir alles.|There you are! Have a cookie and tell me everything.|Ось і ти! Бери печиво й розказуй усе.|Вот и ты! Бери печенье и рассказывай всё.
+E alle|Anton hat alle Briefe in einer Nacht gelesen? Das sieht ihm ähnlich.|Anton read all the letters in one night? That's just like him.|Антон прочитав усі листи за одну ніч? Це на нього схоже.|Антон прочитал все письма за одну ночь? Это на него похоже.
+E einen|Er liest jeden Tag nur einen Brief? So geduldig war er früher nicht!|He only reads one letter a day? He wasn't that patient before!|Він читає лише по одному листу на день? Раніше він таким терплячим не був!|Он читает только по одному письму в день? Раньше он таким терпеливым не был!
+H Du siehst so ernst aus. Was ist los?|You look so serious. What's going on?|У тебе такий серйозний вигляд. Що сталося?|У тебя такой серьёзный вид. Что случилось?
++ Jemand hat Elsa angelogen, an Antons Tür.|Someone lied to Elsa at Anton's door.|Хтось збрехав Ельзі біля Антонових дверей.|Кто-то солгал Эльзе у двери Антона.
+- Jemand hat Elsa anlügen, an Antons Tür.|anlügen → angelogen|anlügen → angelogen
+- Jemand hat Elsa angelogen, an Anton Tür.|чиї? → Antons|чьей? → Antons
+~ Someone lied Elsa at Anton's door.|lie to someone|lie to someone
+~ Someone lied to Elsa at Anton door.|чиї? → Anton's|чьей? → Anton's
+F Ach … wie traurig. Mir ist auf einmal ganz schwach. Gib mir bitte etwas Weiches für den Rücken!|Oh … how sad. I suddenly feel weak. Please hand me something soft for my back!|Ох… як сумно. Мені раптом стало зле. Подай, будь ласка, щось м’яке під спину!|Ох… как грустно. Мне вдруг стало нехорошо. Подай, пожалуйста, что-нибудь мягкое под спину!|das Kissen
+H Die arme Elsa! Zwölf Briefe hat sie geschrieben, und alle kamen zurück.|Poor Elsa! She wrote twelve letters, and they all came back.|Бідна Ельза! Написала дванадцять листів, і всі повернулися.|Бедная Эльза! Написала двенадцать писем, и все вернулись.
++ Woher weißt du, dass es zwölf waren?|How do you know there were twelve?|Звідки ти знаєш, що їх було дванадцять?|Откуда ты знаешь, что их было двенадцать?
+- Woher weißt du, dass es waren zwölf?|dass → дієслово в кінці|dass → глагол в конце
+- Wo weißt du, dass es zwölf waren?|звідки? → woher|откуда? → woher
+~ How do you know there was twelve?|twelve → there were|twelve → there were
+~ How you know there were twelve?|питання: how do you know|вопрос: how do you know
+E *|Das … das hat mir bestimmt jemand erzählt. Oh, schon so spät! Ich muss noch die Karten für mein Fest schreiben.|That … someone must have told me that. Oh, is it that late already! I still have to write the cards for my party.|Це… це мені, мабуть, хтось розповів. Ой, уже так пізно! Мені ще писати картки для свята.|Это… это мне, наверное, кто-то рассказал. Ой, уже так поздно! Мне ещё писать карточки для праздника.
+H Du kommst doch am Samstag? Die ganze Familie ist da!|You're coming on Saturday, aren't you? The whole family will be there!|Ти ж прийдеш у суботу? Буде вся родина!|Ты же придёшь в субботу? Будет вся семья!
++ Ja, ich komme bestimmt.|Yes, I'll definitely come.|Так, приходжу неодмінно.|Да, приду обязательно.
+- Ja, ich bekomme bestimmt.|прийти → kommen|прийти → kommen
+- Ja, ich komme gewiss nicht wahr.|зайве: nicht wahr|лишнее: nicht wahr
+~ Yes, I'll definitely coming.|will + come|will + come
+~ Yes, I definite come.|I'll definitely|I'll definitely
+Z Schön. Und nimm dir ein Lakritz mit auf den Weg. Ich esse es schon mein Leben lang.|Good. And take some licorice for the road. I've been eating it all my life.|Гарно. І візьми на дорогу лакрицю. Я їм її все життя.|Хорошо. И возьми на дорогу лакрицу. Я ем её всю жизнь.
+! 220||Круглі літери|Круглые буквы|30
+J 29,30
+S festsaal|female-alt-02:Tante Karin|Aunt Karin
+> Herzlich willkommen! Such dir einen Platz, überall stehen Namen.|Welcome! Find your seat, there are names everywhere.|Ласкаво просимо! Шукай своє місце, всюди стоять імена.|Добро пожаловать! Ищи своё место, везде стоят имена.
+F Ich habe jede Karte selbst geschrieben, mit rotem Stift. Deine hängt dort hinten, an der bunten Schachtel!|I wrote every card myself, with a red pen. Yours is over there, on the colorful box!|Кожну картку я писала сама, червоною ручкою. Твоя он там, на яскравій коробці!|Каждую карточку я писала сама, красной ручкой. Твоя вон там, на яркой коробке!|das Geschenk
+H Gefällt dir meine Schrift? Alle sagen, sie ist wie gemalt.|Do you like my handwriting? Everyone says it looks like a drawing.|Подобається мій почерк? Усі кажуть, що він мов намальований.|Нравится мой почерк? Все говорят, что он словно нарисованный.
++ Diese runden Buchstaben kenne ich.|I know these round letters.|Я знаю ці круглі літери.|Я знаю эти круглые буквы.
+- Dieser runden Buchstaben kenne ich.|багато → diese|много → diese
+- Diese runde Buchstaben kenne ich.|diese → runden|diese → runden
+~ I know this round letters.|letters → these|letters → these
+~ I am knowing these round letters.|I know|I know
+H Du bist ganz blass. Was hast du denn da in der Hand?|You're very pale. What's that in your hand?|На тобі лиця нема. Що це в тебе в руці?|На тебе лица нет. Что это у тебя в руке?
++ Einen Brief von Elsa. Das hast du geschrieben, nicht Anton.|A letter from Elsa. You wrote this, not Anton.|Лист від Ельзи. Це написала ти, а не Антон.|Письмо от Эльзы. Это написала ты, а не Антон.
+- Ein Brief von Elsa. Das hast du geschrieben, nicht Anton.|що маєш? → einen Brief|что есть? → einen Brief
+- Einen Brief von Elsa. Das hast du schreiben, nicht Anton.|schreiben → geschrieben|schreiben → geschrieben
+~ A letter from Elsa. You written this, not Anton.|write → wrote|write → wrote
+~ A letter from Elsa. You has written this, not Anton.|you → have|you → have
+H Nicht hier! Nicht vor allen Leuten. Bitte.|Not here! Not in front of everyone. Please.|Не тут! Не при всіх. Прошу.|Не здесь! Не при всех. Прошу.
++ Warum hast du das getan?|Why did you do that?|Навіщо ти це зробила?|Зачем ты это сделала?
+- Warum hast du das tun?|tun → getan|tun → getan
+- Warum du hast das getan?|Питання: warum hast du|Вопрос: warum hast du
+~ Why did you did that?|did + do|did + do
+~ Why you did that?|Питання: why did you|Вопрос: why did you
+E *|Damals hieß ich noch Karin Vogt. Ich war dreißig und habe die Post gebracht … Lies erst diesen Brief. Den fünften. Dann weißt du, warum ich nicht mehr schlafen kann.|Back then my name was still Karin Vogt. I was thirty, and I delivered the mail … Read this letter first. The fifth one. Then you'll know why I can't sleep anymore.|Тоді я ще була Карін Фоґт. Мені було тридцять, і я розносила пошту… Спершу прочитай цей лист. П’ятий. Тоді зрозумієш, чому я вже не можу спати.|Тогда я ещё была Карин Фогт. Мне было тридцать, и я разносила почту… Сначала прочитай это письмо. Пятое. Тогда поймёшь, почему я больше не могу спать.
+R
+H Ich habe ihn damals aufgemacht. Nur diesen einen. Anton hat eine Tochter, und ich habe geschwiegen.|I opened it back then. Only this one. Anton has a daughter, and I kept quiet.|Тоді я його відкрила. Лише цей. В Антона є донька, а я мовчала.|Тогда я его открыла. Только это. У Антона есть дочь, а я молчала.
++ Er hat ein Recht auf die Wahrheit.|He has a right to the truth.|Він має право на правду.|Он имеет право на правду.
+- Er hat ein Recht für die Wahrheit.|Recht auf|Recht auf
+- Er hat eine Recht auf die Wahrheit.|das Recht → ein|das Recht → ein
+~ He has a right for the truth.|right to|right to
+~ He have a right to the truth.|he → has|he → has
+Q Ich weiß. Aber gib mir bitte einen Tag! Ich möchte es ihm selbst sagen.|I know. But please give me one day! I want to tell him myself.|Знаю. Але дай мені, прошу, один день! Я хочу сказати йому сама.|Знаю. Но дай мне, прошу, один день! Я хочу сказать ему сама.
+O zeit|Gut, einen Tag. Aber keinen mehr!|All right, one day. But not one more!|Добре, один день. Але не більше!|Хорошо, один день. Но не больше!|Danke. Ich habe neununddreißig Jahre lang Angst vor diesem Tag gehabt.|Thank you. I've been afraid of this day for thirty-nine years.|Дякую. Тридцять дев’ять років я боялася цього дня.|Спасибо. Тридцать девять лет я боялась этого дня.
+O sagen|Nein. Er hat lange genug gewartet. Wir gehen jetzt!|No. He's waited long enough. We're going now!|Ні. Він досить чекав. Ідемо зараз!|Нет. Он достаточно ждал. Идём сейчас!|Jetzt? Mitten im Fest? … Du hast recht. Hol meinen Mantel.|Now? In the middle of the party? … You're right. Get my coat.|Зараз? Посеред свята?.. Твоя правда. Подай моє пальто.|Сейчас? Посреди праздника?.. Ты дело говоришь. Подай моё пальто.
+Z Und bitte: Hass mich nicht.|And please: don't hate me.|І прошу: не треба мене ненавидіти.|И прошу: не надо меня ненавидеть.
+# ── глава 5 «Правда» (темы 31–40): дневник Карин, 3 февраля 1988 ──
+T 5|Heute war schon wieder ein [Umschlag=der Umschlag] aus Hamburg in meiner Tasche.|Today there was another [envelope=an envelope] from Hamburg in my bag.|Сьогодні в моїй сумці знову був конверт із Гамбурга.|Сегодня в моей сумке снова был конверт из Гамбурга.
+T 5|Ich stand vor seinem [Briefkasten=der Briefkasten] und konnte ihn nicht einwerfen.|I stood in front of his [mailbox=a mailbox] and couldn't put it in.|Я стояла перед його скринькою й не могла його кинути.|Я стояла у его почтового ящика и не могла его бросить.
+T 5|Mit einem roten [Stift=der Stift] habe ich zwei Wörter darauf geschrieben: Annahme verweigert.|With a red [pen=a pen] I wrote one word on it: refused.|Червоною ручкою я написала на ньому: «Відмова від отримання».|Красной ручкой я написала на нём: «Отказ от получения».
+T 5|Zu Hause lag noch das [Brot=das Brot] von gestern auf dem [Tisch=der Tisch], aber ich konnte nichts essen.|At home, yesterday's [bread=bread] was still on the [table=a table], but I couldn't eat anything.|Удома на столі ще лежав учорашній хліб, але я не могла їсти.|Дома на столе ещё лежал вчерашний хлеб, но я не могла есть.
+T 5|Das [Telefon=das Telefon] klingelt. Ich gehe nicht ran.|The [phone=a phone] is ringing. I'm not answering.|Дзвонить телефон. Я не беру слухавку.|Звонит телефон. Я не беру трубку.
+T 5|Er sitzt jeden Abend allein im Restaurant, gleich neben der [Garderobe=die Garderobe], und isst nur [Suppe=die Suppe].|He sits alone in the restaurant every night, right next to the [coat rack=a coat rack], and only eats [soup=soup].|Він щовечора сидить сам у ресторані, біля самого вішака, і їсть лише суп.|Он каждый вечер сидит один в ресторане, у самой вешалки, и ест только суп.
+T 5|Gestern hat er mir seine [Jacke=die Jacke] gegeben, weil mir kalt war. Wenn er wüsste!|Yesterday he gave me his [jacket=a jacket] because I was cold. If he only knew!|Учора він дав мені свою куртку, бо мені було холодно. Якби ж він знав!|Вчера он дал мне свою куртку, потому что мне было холодно. Если бы он знал!
+T 5|Ich habe eine [Münze=die Münze] geworfen: Bei Kopf sage ich es ihm. Es war Zahl.|I tossed a [coin=a coin]: heads, I tell him. It was tails.|Я кинула монету: орел — скажу йому. Випала решка.|Я бросила монету: орёл — скажу ему. Выпала решка.
+T 5|Dieses [Heft=das Heft] darf niemand finden.|Nobody must ever find this [notebook=a notebook].|Цього зошита ніхто не має знайти.|Эту тетрадь никто не должен найти.
+T 5|Den nächsten Brief gebe ich ihm. Ganz bestimmt. Den nächsten.|I'll give him the next letter. I really will. The next one.|Наступний лист я йому віддам. Неодмінно. Наступний.|Следующее письмо я ему отдам. Обязательно. Следующее.
+! 221||Червона ручка|Красная ручка|5
+J 31,32
+S oma|female-alt-02:Tante Karin|Aunt Karin
+> Komm rein. Heute gibt es keine Kekse.|Come in. There are no cookies today.|Заходь. Сьогодні печива не буде.|Заходи. Сегодня печенья не будет.
+E zeit|Der Tag ist um. Ich habe zweimal vor seiner Tür gestanden und bin wieder umgekehrt.|The day is over. I stood in front of his door twice and turned back.|День минув. Я двічі стояла під його дверима й поверталася.|День прошёл. Я дважды стояла у его двери и возвращалась.
+E sagen|Gestern Abend konnte ich kaum sprechen. Er hat mich nur angesehen und die Tür zugemacht.|Last night I could hardly speak. He just looked at me and closed the door.|Учора я ледве могла говорити. Він лише глянув на мене й зачинив двері.|Вчера я едва могла говорить. Он только посмотрел на меня и закрыл дверь.
+H Ich habe Anton geliebt. Aber er hat immer nur Elsa gesehen.|I loved Anton. But all he ever saw was Elsa.|Я кохала Антона. А він бачив лише Ельзу.|Я любила Антона. А он видел только Эльзу.
++ Und deshalb hast du ihre Briefe zurückgeschickt?|And that's why you sent her letters back?|І тому ти відсилала її листи назад?|И поэтому ты отправляла её письма обратно?
+- Und deshalb du hast ihre Briefe zurückgeschickt?|deshalb + дієслово: deshalb hast du|deshalb + глагол: deshalb hast du
+- Und weil hast du ihre Briefe zurückgeschickt?|тому → deshalb|поэтому → deshalb
+~ And because you sent her letters back?|тому → that's why|поэтому → that's why
+~ And that's why did you sent her letters back?|that's why + you sent|that's why + you sent
+F Mein altes Tagebuch liegt seit damals in der untersten Schublade. Hol es bitte, ich will es nicht anfassen.|My old diary has been in the bottom drawer ever since. Please get it, I don't want to touch it.|Мій старий щоденник відтоді лежить у нижній шухляді. Дістань його, я не хочу торкатися.|Мой старый дневник с тех пор лежит в нижнем ящике. Достань его, я не хочу к нему прикасаться.|die Kommode
+X Щоденник Карін. Його відкриють слова тем 31–40.|Дневник Карин. Его откроют слова тем 31–40.
+L
+H Ich habe mir gesagt: nur dieser eine Brief. Dann noch einer. Und irgendwann waren es zwölf.|I told myself: just this one letter. Then another one. And at some point there were twelve.|Я казала собі: лише цей лист. Потім ще один. А згодом їх стало дванадцять.|Я говорила себе: только это письмо. Потом ещё одно. А потом их стало двенадцать.
++ Und als Elsa mit dem Kind kam, hast du gelogen.|And when Elsa came with the child, you lied.|А коли Ельза прийшла з дитиною, ти збрехала.|А когда Эльза пришла с ребёнком, ты солгала.
+- Und wenn Elsa mit dem Kind kam, hast du gelogen.|один раз у минулому → als|один раз в прошлом → als
+- Und als Elsa kam mit dem Kind, hast du gelogen.|als → дієслово в кінці: kam|als → глагол в конце: kam
+~ And when Elsa came with the child, you lie.|lie → lied|lie → lied
+~ And when Elsa did came with the child, you lied.|when Elsa came|when Elsa came
+H Er war einkaufen, und ich habe seine Blumen gegossen. Da hat es geklingelt. Eine Minute, und ich habe drei Leben kaputt gemacht.|He was out shopping, and I was watering his plants. Then the doorbell rang. One minute, and I ruined three lives.|Він пішов по покупки, а я поливала його квіти. І тут подзвонили. Одна хвилина — і я зламала три життя.|Он ушёл за покупками, а я поливала его цветы. И тут позвонили. Одна минута — и я сломала три жизни.
++ Warum hast du es ihm nie erzählt?|Why did you never tell him?|Чому ти йому так і не розповіла?|Почему ты ему так и не рассказала?
+- Warum hast du es ihn nie erzählt?|кому? → ihm|кому? → ihm
+- Warum hast du es ihm nie erzählen?|Perfekt → erzählt|Perfekt → erzählt
+~ Why did you never told him?|did + tell|did + tell
+~ Why did you never tell to him?|tell him (без to)|tell him (без to)
+Z Weil er mein bester Freund geworden ist. Und weil jeder Tag Schweigen den nächsten schwerer macht.|Because he became my best friend. And because every day of silence makes the next one harder.|Бо він став моїм найкращим другом. І бо кожен день мовчання робить наступний важчим.|Потому что он стал моим лучшим другом. И потому что каждый день молчания делает следующий тяжелее.
+! 222||Тридцять вісім років|Тридцать восемь лет|5
+J 33,34
+S uhrmacher|business-male-04:Herr Stern|Mr. Stern
+> Leise bitte. Mir ist heute alles zu laut.|Quiet, please. Everything's too loud for me today.|Тихіше, прошу. Сьогодні мені все загучне.|Тише, прошу. Сегодня мне всё слишком громко.
+E sagen|Sie sind sofort zu mir gekommen. Das vergesse ich Ihnen nie.|You came to me right away. I'll never forget that.|Ви одразу прийшли до мене. Я цього ніколи не забуду.|Вы сразу пришли ко мне. Я этого никогда не забуду.
+E zeit|Karin war heute früh da. Ich habe kein einziges Wort gesagt. Mir ist keins eingefallen.|Karin was here this morning. I didn't say a single word. I couldn't think of any.|Карін була тут уранці. Я не сказав жодного слова. Не знайшов.|Карин была здесь утром. Я не сказал ни слова. Не нашёл.
+H Eine Tochter! Sie ist achtunddreißig, und ich weiß nicht einmal, wie ihre Stimme klingt.|A daughter! She's thirty-eight, and I don't even know what her voice sounds like.|Донька! Їй тридцять вісім, а я навіть не знаю, який у неї голос.|Дочь! Ей тридцать восемь, а я даже не знаю, какой у неё голос.
++ Aber Sie wissen, dass sie Ihre Augen hat.|But you know that she has your eyes.|Але ви знаєте, що в неї ваші очі.|Но вы знаете, что у неё ваши глаза.
+- Aber Sie wissen, dass sie hat Ihre Augen.|dass → дієслово в кінці|dass → глагол в конце
+- Aber Sie kennen, dass sie Ihre Augen hat.|знати, що → wissen|знать, что → wissen
+~ But you know that she have your eyes.|she → has|she → has
+~ But you know what she has your eyes.|що (сполучник) → that|что (союз) → that
+F Bitte halten Sie das Pendel an! Ich kann dieses Ticken nicht mehr hören.|Please stop the pendulum! I can't listen to that ticking anymore.|Зупиніть, прошу, маятник! Я вже не можу чути цього цокання.|Остановите, прошу, маятник! Я больше не могу слышать это тиканье.|die Standuhr
+H Mein Leben lang habe ich fremde Uhren repariert. Und meine eigene Zeit hat mir jemand gestohlen.|All my life I've been fixing other people's clocks. And someone stole my own time.|Усе життя я лагодив чужі годинники. А мій власний час хтось украв.|Всю жизнь я чинил чужие часы. А моё собственное время кто-то украл.
++ Es ist noch nicht zu spät!|It's not too late yet!|Ще не пізно!|Ещё не поздно!
+- Es ist noch keine zu spät!|прикметник, прислівник → nicht|прилагательное, наречие → nicht
+- Es ist nicht noch zu spät!|ще не → noch nicht|ещё не → noch nicht
+~ It's not to late yet!|занадто → too|слишком → too
+~ It's not too late already!|ще не → not … yet|ещё не → not … yet
+H Und was sage ich ihr? Guten Tag, ich bin Ihr Vater?|And what do I say to her? Hello, I'm your father?|І що я їй скажу? «Добрий день, я ваш батько»?|И что я ей скажу? «Добрый день, я ваш отец»?
++ Fangen Sie mit einem einfachen Satz an.|Start with a simple sentence.|Почніть із простого речення.|Начните с простой фразы.
+- Fangen Sie mit einen einfachen Satz an.|mit + Dativ: einem|mit + Dativ: einem
+- Anfangen Sie mit einem einfachen Satz.|anfangen → fangen … an|anfangen → fangen … an
+~ Start by a simple sentence.|start with|start with
+~ Starting with a simple sentence.|порада → start|совет → start
+Z Morgen bleibt der Laden zu. Und übermorgen auch. Bitte gehen Sie jetzt.|The shop stays closed tomorrow. And the day after. Please go now.|Завтра крамниця зачинена. І післязавтра теж. Ідіть, прошу.|Завтра магазин закрыт. И послезавтра тоже. Идите, прошу.
+! 223||Місто без часу|Город без времени|5
+J 35,36
+S werkstatt|construction-male-02:Herr Baumann|Mr. Baumann
+> Gut, dass du kommst! In dieser Stadt stimmt keine Uhr mehr.|Good thing you're here! Not one clock in this city is right anymore.|Добре, що ти тут! У місті жоден годинник уже не йде правильно.|Хорошо, что ты здесь! В городе ни одни часы больше не идут правильно.
+H Anton zieht jeden Montag die Kirchturmuhr auf. Jetzt steht sie seit drei Tagen auf fünf vor zwölf.|Anton winds up the church clock every Monday. Now it's been stuck at five to twelve for three days.|Антон щопонеділка заводить годинник на церкві. А тепер він уже три дні стоїть на без п’яти дванадцятій.|Антон каждый понедельник заводит часы на церкви. А теперь они уже три дня стоят на без пяти двенадцать.
++ Hat ihn seitdem jemand gesehen?|Has anyone seen him since then?|Хтось його відтоді бачив?|Кто-нибудь его с тех пор видел?
+- Hat er seitdem jemand gesehen?|кого? → ihn|кого? → ihn
+- Hat ihn seitdem jemand sehen?|Perfekt → gesehen|Perfekt → gesehen
+~ Has anyone saw him since then?|has + seen|has + seen
+~ Did anyone seen him since then?|has … seen|has … seen
+H Niemand! Er macht nicht auf, und das Telefon ist aus. Ich mache mir Sorgen um ihn.|Nobody! He won't open the door, and his phone is off. I'm worried about him.|Ніхто! Він не відчиняє, і телефон вимкнено. Я за нього хвилююся.|Никто! Он не открывает, и телефон выключен. Я за него волнуюсь.
++ Ich mache mir auch Sorgen.|I'm worried too.|Я теж хвилююся.|Я тоже волнуюсь.
+- Ich mache mich auch Sorgen.|sich (кому) Sorgen machen → mir|sich (кому) Sorgen machen → mir
+- Ich mache mir Sorgen auch.|auch — перед Sorgen|auch — перед Sorgen
+~ I'm worry too.|I'm worried|I'm worried
+~ I worried am too.|I'm worried too|I'm worried too
+F Hinten steht ein Fenster offen, im ersten Stock. Was nehmen wir mit?|There's an open window around the back, on the second floor. What do we take with us?|Ззаду на другому поверсі відчинене вікно. Що візьмемо із собою?|Сзади на втором этаже открыто окно. Что возьмём с собой?|die Leiter
+Z Dann los! Ich halte sie fest, und du kletterst.|Let's go, then! I'll hold it, and you climb.|То гайда! Я триматиму, а ти лізь.|Тогда вперёд! Я держу, а ты лезь.
+S uhrmacher|business-male-04:Herr Stern|Mr. Stern
+> Durchs Fenster! Früher hat Elsa das auch so gemacht.|Through the window! Elsa used to do that too.|Через вікно! Колись і Ельза так робила.|Через окно! Когда-то и Эльза так делала.
+H Ich bin nicht krank. Ich habe gearbeitet, drei Tage und drei Nächte. Sehen Sie, was hier liegt!|I'm not sick. I've been working, three days and three nights. Look what's here!|Я не хворий. Я працював, три дні й три ночі. Гляньте, що тут лежить!|Я не болен. Я работал, три дня и три ночи. Посмотрите, что здесь лежит!
++ Was für eine kleine Uhr! Für wen ist sie?|What a small watch! Who is it for?|Який маленький годинник! Для кого він?|Какие маленькие часы! Для кого они?
+- Was für ein kleiner Uhr! Für wen ist sie?|die Uhr → eine kleine|die Uhr → eine kleine
+- Was für eine kleine Uhr! Für wer ist sie?|für + кого: wen|für + кого: wen
+~ What a small watch! Who it is for?|питання: who is it for|вопрос: who is it for
+~ What small watch! Who is it for?|what a + іменник|what a + существительное
+H Für Antonia. Sie hat achtunddreißig Zähne an diesem Rad, für jedes Jahr einen.|For Antonia. This wheel has thirty-eight teeth, one for each year.|Для Антонії. На цьому коліщаті тридцять вісім зубців, по одному за кожен рік.|Для Антонии. На этом колёсике тридцать восемь зубцов, по одному за каждый год.
++ Dann bringen Sie sie ihr selbst!|Then take it to her yourself!|То віднесіть його їй самі!|Так отнесите их ей сами!
+- Dann bringen Sie ihr sie selbst!|спершу sie, потім ihr|сначала sie, потом ihr
+- Dann bringen Sie sie sie selbst!|кому? → ihr|кому? → ihr
+~ Then take it to she yourself!|to her|to her
+~ Then take her it yourself!|take it to her|take it to her
+Z Wenn ich nur wüsste, wohin! Aber zuerst ziehe ich die Kirchturmuhr auf. Die Leute sollen nicht zu spät kommen, nur weil ich traurig bin.|If only I knew where! But first I'll wind up the church clock. People shouldn't be late just because I'm sad.|Якби ж я знав куди! Але спершу заведу годинник на церкві. Люди не мають запізнюватися лише через мій смуток.|Если бы я знал куда! Но сначала заведу часы на церкви. Люди не должны опаздывать только из-за моей грусти.
+! 224||Сейф номер сім|Сейф номер семь|5
+J 37,38
+S bank|business-male-02:Herr Albrecht|Mr. Albrecht
+> Guten Tag! Frau Karin hat Sie angemeldet. Hier ist ihre Vollmacht.|Hello! Ms. Karin told me you were coming. Here's her authorization.|Добрий день! Пані Карін попередила про вас. Ось її доручення.|Добрый день! Госпожа Карин предупредила о вас. Вот её доверенность.
+H Sie möchte, dass Sie etwas abholen. Sie selbst schafft es nicht mehr.|She'd like you to pick something up. She can't do it herself anymore.|Вона хоче, щоб ви дещо забрали. Самій їй уже несила.|Она хочет, чтобы вы кое-что забрали. Самой ей уже не под силу.
++ Muss ich dafür etwas unterschreiben?|Do I have to sign anything for that?|Мені треба щось підписати?|Мне нужно что-то подписать?
+- Muss ich dafür etwas zu unterschreiben?|після muss — без zu|после muss — без zu
+- Müssen ich dafür etwas unterschreiben?|ich → muss|ich → muss
+~ Do I must sign anything for that?|do I have to|do I have to
+~ Have I to sign anything for that?|do I have to|do I have to
+F Ja, bitte hier. Und jetzt kommen Sie mit nach hinten! Wo liegt das Wertvollste in diesem Haus?|Yes, right here, please. And now come to the back with me! Where's the most valuable thing in this building?|Так, ось тут. А тепер ходімо всередину! Де лежить найцінніше в цьому домі?|Да, вот здесь. А теперь пойдёмте внутрь! Где лежит самое ценное в этом доме?|der Tresor
+H Seit neunzehnhundertfünfundneunzig liegt hier nur eine einzige Postkarte. Kein Schmuck, kein Geld.|Since nineteen ninety-five there's been just one single postcard in here. No jewelry, no money.|Від тисяча дев’ятсот дев’яносто п’ятого тут лежить одна-єдина листівка. Ні прикрас, ні грошей.|С тысяча девятьсот девяносто пятого здесь лежит одна-единственная открытка. Ни украшений, ни денег.
++ Darf ich lesen, was darauf steht?|May I read what it says?|Можна прочитати, що там написано?|Можно прочитать, что там написано?
+- Darf ich lesen, was steht darauf?|непряме питання: was darauf steht|косвенный вопрос: was darauf steht
+- Darf ich lesen, das darauf steht?|що саме → was|что именно → was
+~ May I read what does it say?|непряме питання: what it says|косвенный вопрос: what it says
+~ May I read that it says?|що саме → what|что именно → what
+E *|„Das ist Antonia. Sie ist heute sieben geworden. Falls du es dir anders überlegst: Theater am Hafen. E.“|"This is Antonia. She turned seven today. In case you change your mind: Harbor Theater. E."|«Це Антонія. Сьогодні їй сім. Якщо ти передумаєш: Театр у порту. Е.»|«Это Антония. Сегодня ей семь. Если ты передумаешь: Театр в порту. Э.»
+H Jedes Jahr am letzten Dezembertag kam Frau Karin hierher und hat das Foto angesehen. Ich habe nie gefragt.|Every year on the last day of December Ms. Karin came here and looked at the photo. I never asked.|Щороку останнього дня грудня пані Карін приходила сюди й дивилася на фото. Я ніколи не питав.|Каждый год в последний день декабря госпожа Карин приходила сюда и смотрела на фото. Я никогда не спрашивал.
++ Danke, dass Sie es mir gegeben haben.|Thank you for giving it to me.|Дякую, що віддали його мені.|Спасибо, что отдали его мне.
+- Danke, dass Sie es mir haben gegeben.|dass → haben в кінці|dass → haben в конце
+- Danke, dass Sie es mich gegeben haben.|кому? → mir|кому? → mir
+~ Thank you for give it to me.|for + giving|for + giving
+~ Thank you to giving it to me.|thank you for|thank you for
+Z Ich bin nur ein Bankmann. Aber ich glaube: Manche Schulden bezahlt man nicht mit Geld.|I'm just a banker. But I think some debts can't be paid with money.|Я лише банкір. Але гадаю: деякі борги не сплачують грошима.|Я всего лишь банкир. Но думаю: некоторые долги деньгами не отдают.
+! 225||За одним столом|За одним столом|30
+J 39,40
+S restaurant|male-alt-03:Herr Berger|Mr. Berger
+> Guten Abend! Der Tisch für zwei ist gedeckt. Und einer für Sie, ganz in der Nähe.|Good evening! The table for two is set. And one for you, close by.|Добрий вечір! Стіл на двох накрито. І ще один для вас, зовсім поруч.|Добрый вечер! Стол на двоих накрыт. И ещё один для вас, совсем рядом.
+H Diese zwei haben zwanzig Jahre lang jeden Freitag hier gegessen. Heute zittern beiden die Hände.|Those two have eaten here every Friday for twenty years. Tonight both of them have trembling hands.|Ці двоє двадцять років щоп’ятниці вечеряли тут. А сьогодні в обох тремтять руки.|Эти двое двадцать лет каждую пятницу ужинали здесь. А сегодня у обоих дрожат руки.
++ Sie müssen heute über etwas Schweres sprechen.|They have to talk about something difficult today.|Сьогодні в них важка розмова.|Сегодня у них тяжёлый разговор.
+- Sie müssen heute von etwas Schweres sprechen.|sprechen über + Akkusativ|sprechen über + Akkusativ
+- Sie müssen heute über etwas Schweres zu sprechen.|після müssen — без zu|после müssen — без zu
+~ They have to talk something difficult today.|talk about|talk about
+~ They has to talk about something difficult today.|they → have|they → have
+F Dann mache ich heute etwas an. Eigentlich nur für Geburtstage. Aber dieses Licht hilft beim Reden.|Then I'll light something tonight. It's really just for birthdays. But this light makes it easier to talk.|Тоді я дещо запалю. Узагалі це лише для днів народження. Але при такому світлі легше говорити.|Тогда я кое-что зажгу. Вообще это только для дней рождения. Но при таком свете легче говорить.|die Kerze
+Z Ich bringe zweimal Suppe. Wer isst, der läuft nicht weg.|I'll bring two soups. People who are eating don't run away.|Принесу два супи. Хто їсть, той не тікає.|Принесу два супа. Кто ест, тот не убегает.
+S restaurant|female-alt-02:Tante Karin|Aunt Karin
+> Bleib bitte neben mir. Ich lese ihm jetzt alles vor.|Please stay next to me. I'm going to read him everything now.|Побудь, прошу, біля мене. Зараз я йому все прочитаю.|Побудь, прошу, рядом со мной. Сейчас я ему всё прочитаю.
+H Meine Augen sind voller Tränen. Hilfst du mir mit den Wörtern, die ich nicht sehe?|My eyes are full of tears. Will you help me with the words I can't see?|У мене повні очі сліз. Допоможеш зі словами, яких я не бачу?|У меня полные глаза слёз. Поможешь со словами, которых я не вижу?
++ Ja, wir lesen es zusammen.|Yes, we'll read it together.|Так, прочитаємо разом.|Да, прочитаем вместе.
+- Ja, wir liest es zusammen.|wir → lesen|wir → lesen
+- Ja, wir lesen ihn zusammen.|das Tagebuch → es|das Tagebuch → es
+~ Yes, we'll reading it together.|will + read|will + read
+~ Yes, we'll read him together.|a diary → it|a diary → it
+R
+Z So. Jetzt weißt du alles, Anton. Ich erwarte nichts. Ich wollte nur nicht mehr lügen.|There. Now you know everything, Anton. I don't expect anything. I just didn't want to lie anymore.|Ось. Тепер ти знаєш усе, Антоне. Я нічого не чекаю. Я просто не хотіла більше брехати.|Вот. Теперь ты знаешь всё, Антон. Я ничего не жду. Я просто не хотела больше лгать.
+S restaurant|business-male-04:Herr Stern|Mr. Stern
+> Setzen Sie sich zu mir. Karin ist kurz an die frische Luft gegangen.|Sit down with me. Karin went out for some fresh air.|Сядьте біля мене. Карін вийшла на повітря.|Сядьте рядом со мной. Карин вышла на воздух.
+H Das ist also meine Antonia. Sieben Jahre alt, mit einer Zahnlücke!|So this is my Antonia. Seven years old, with a gap in her teeth!|То ось моя Антонія. Сім років, і зуба бракує!|Так вот моя Антония. Семь лет, и зуба не хватает!
++ Moment … Dieses Gesicht kenne ich!|Wait … I know this face!|Стривайте… Я знаю це обличчя!|Погодите… Я знаю это лицо!
+- Moment … Diesen Gesicht kenne ich!|das Gesicht → dieses|das Gesicht → dieses
+- Moment … Dieses Gesicht weiß ich!|людину, обличчя → kennen|человека, лицо → kennen
+~ Wait … I knows this face!|I know|I know
+~ Wait … I know this faces!|одне → this face|одно → this face
+H Wirklich? Woher denn?|Really? Where from?|Справді? Звідки?|Правда? Откуда?
++ Sie sieht genauso aus wie Mia, meine Nachbarin!|She looks just like Mia, my neighbor!|Вона точнісінько як Мія, моя сусідка!|Она точь-в-точь как Мия, моя соседка!
+- Sie sieht genauso aus als Mia, meine Nachbarin!|genauso … wie|genauso … wie
+- Sie aussieht genauso wie Mia, meine Nachbarin!|aussehen → sieht … aus|aussehen → sieht … aus
+~ She looks just as Mia, my neighbor!|look like|look like
+~ She look just like Mia, my neighbor!|she → looks|she → looks
+Q Mia, mit dem lauten Lachen? … Eins nach dem anderen. Karin hat mich um Verzeihung gebeten. Was würden Sie tun?|Mia with the loud laugh? … One thing at a time. Karin asked me to forgive her. What would you do?|Мія, що так гучно сміється?.. По черзі. Карін просить вибачення. Що б ви зробили?|Мия, которая так громко смеётся?.. По порядку. Карин просит прощения. Что бы вы сделали?
+O zuhoeren|Ich würde ihr noch einmal zuhören.|I'd listen to her one more time.|Ще раз її вислухати.|Ещё раз её выслушать.|Zuhören. Ja, das kann ich. Verzeihen dauert vielleicht länger.|Listen. Yes, I can do that. Forgiving might take longer.|Вислухати. Так, це я зможу. Пробачити — то, може, довше.|Выслушать. Да, это я смогу. Простить — может, дольше.
+O lassen|Sie müssen ihr nicht sofort verzeihen.|You don't have to forgive her right away.|Не треба пробачати одразу.|Не нужно прощать сразу.|Danke. Alle sagen immer, man muss. Aber manche Uhren brauchen Zeit, bis sie wieder gehen.|Thank you. Everyone always says you have to. But some clocks need time before they run again.|Дякую. Усі завжди кажуть, що треба. Але деяким годинникам потрібен час, щоб піти знову.|Спасибо. Все всегда говорят, что надо. Но некоторым часам нужно время, чтобы снова пойти.
+Z Und jetzt gehen Sie bitte nach Hause und klingeln bei dieser Mia!|And now please go home and ring this Mia's doorbell!|А тепер ідіть додому й подзвоніть у двері до цієї Мії!|А теперь идите домой и позвоните в дверь к этой Мие!
+# ── глава 6 «Мия» (темы 41–50): письмо Эльзы внучке ──
+T 6|Du fragst immer, warum ich am letzten Tag im Jahr allein wegfahre.|You always ask why I go away alone on the last day of the year.|Ти завжди питаєш, чому останнього дня року я їду сама.|Ты всегда спрашиваешь, почему в последний день года я уезжаю одна.
+T 6|Ich packe einen kleinen [Koffer=der Koffer] und schließe leise die [Wohnungstür=die Wohnungstür].|I pack a small [suitcase=a suitcase] and quietly close the [apartment door=an apartment door].|Я пакую маленьку валізу й тихо зачиняю двері квартири.|Я собираю маленький чемодан и тихо закрываю дверь квартиры.
+T 6|Im Hotel bekomme ich immer denselben [Schlüssel=der Schlüssel]: Zimmer zwölf.|At the hotel I always get the same [key=a key]: room twelve.|У готелі я завжди отримую той самий ключ: номер дванадцять.|В отеле я всегда получаю один и тот же ключ: номер двенадцать.
+T 6|Dann gehe ich die [Treppe=die Treppe] hinunter und durch den Schnee zum Fluss.|Then I go down the [stairs=stairs] and through the snow to the river.|Тоді спускаюся сходами й іду снігом до річки.|Потом спускаюсь по лестнице и иду по снегу к реке.
+T 6|In seinem Laden brennt noch [Licht=das Licht], wenn ich vorbeigehe.|There's still a [light=a light] on in his shop when I walk past.|Коли я минаю його крамницю, там іще світиться.|Когда я прохожу мимо его магазина, там ещё горит свет.
+T 6|Um Mitternacht schauen alle das [Feuerwerk=das Feuerwerk] an. Ich schaue auf den Weg.|At midnight everyone watches the [fireworks=fireworks]. I watch the path.|Опівночі всі дивляться на феєрверк. А я — на дорогу.|В полночь все смотрят на фейерверк. А я — на дорогу.
+T 6|Über der Brücke steht ein heller [Stern=der Stern], jedes Jahr an derselben Stelle.|There's a bright [star=a star] above the bridge, in the same spot every year.|Над мостом стоїть ясна зірка, щороку на тому самому місці.|Над мостом стоит яркая звезда, каждый год на одном и том же месте.
+T 6|Ich lege [Blumen=die Blumen] auf das [Geländer=das Geländer] und warte bis ein Uhr.|I put [flowers=flowers] on the [railing=a railing] and wait until one o'clock.|Я кладу квіти на поруччя й чекаю до першої.|Я кладу цветы на перила и жду до часу.
+T 6|Dreißigmal habe ich dort gestanden. Er ist nie gekommen.|I've stood there thirty times. He never came.|Тридцять разів я там стояла. Він так і не прийшов.|Тридцать раз я там стояла. Он так и не пришёл.
+T 6|In meinem [Album=das Album] gibt es nur ein [Foto=das Foto] von ihm. Du hast seine Nase.|There's only one [photo=a photo] of him in my [album=an album]. You have his nose.|У моєму альбомі лише одне його фото. У тебе його ніс.|В моём альбоме только одна его фотография. У тебя его нос.
+T 6|Wenn du nach Winterstadt ziehst, sieh ihn dir an. Aber versprich mir, dass du nichts sagst!|If you move to Winterstadt, take a look at him. But promise me you won't say anything!|Якщо переїдеш до Вінтерштадта, глянь на нього. Але пообіцяй, що нічого не скажеш!|Если переедешь в Винтерштадт, посмотри на него. Но пообещай, что ничего не скажешь!
+T 6|Mein [Herz=das Herz] ist alt, aber neugierig ist es immer noch.|My [heart=a heart] is old, but it's still curious.|Моє серце старе, але й досі цікаве.|Моё сердце старое, но всё ещё любопытное.
+! 226||Прізвище під наліпкою|Фамилия под наклейкой|5
+J 41,42
+S treppenhaus|female-alt-03:Frau Schulz|Mrs. Schulz
+> Da sind Sie ja! Haben Sie auch schon bei Mia geklingelt?|There you are! Did you ring Mia's doorbell too?|Ось і ви! Теж дзвонили до Мії?|Вот и вы! Тоже звонили Мие?
+H Seit drei Tagen ist es bei ihr ganz still. Keine Musik, kein Lachen, nichts!|It's been completely quiet at her place for three days. No music, no laughing, nothing!|Уже три дні в неї зовсім тихо. Ні музики, ні сміху, нічого!|Уже три дня у неё совсем тихо. Ни музыки, ни смеха, ничего!
++ Hat sie gesagt, wohin sie geht?|Did she say where she was going?|Вона сказала, куди йде?|Она сказала, куда уходит?
+- Hat sie gesagt, wo sie geht?|куди? → wohin|куда? → wohin
+- Hat sie gesagt, wohin geht sie?|непряме питання: wohin sie geht|косвенный вопрос: wohin sie geht
+~ Did she say where was she going?|непряме питання: where she was going|косвенный вопрос: where she was going
+~ Did she said where she was going?|did + say|did + say
+F Nein. Aber auf dem Schild klebt „Mia W.“, und darunter steht noch etwas. Kratzen Sie es mal ab!|No. But the label says "Mia W.," and there's something underneath. Scratch it off!|Ні. Але на наліпці «Mia W.», а під нею ще щось. Ану зішкребіть!|Нет. Но на наклейке «Mia W.», а под ней ещё что-то. Ну-ка соскребите!|der Briefkasten
+H Was steht denn da? Ich habe meine Brille nicht dabei.|What does it say? I don't have my glasses with me.|То що там написано? Я без окулярів.|Так что там написано? Я без очков.
++ Winter! Sie heißt Mia Winter.|Winter! Her name is Mia Winter.|Вінтер! Її звати Мія Вінтер.|Винтер! Её зовут Мия Винтер.
+- Winter! Sie heiße Mia Winter.|sie → heißt|sie → heißt
+- Winter! Ihr heißt Mia Winter.|вона → sie|она → sie
+~ Winter! She name is Mia Winter.|її → her name|её → her name
+~ Winter! Her name are Mia Winter.|name → is|name → is
+H Wie Elsa! Und wissen Sie was? Mia wollte unbedingt Ihr Zimmer mieten. Aber Sie waren schneller.|Like Elsa! And you know what? Mia really wanted to rent your room. But you were faster.|Як Ельза! А знаєте що? Мія дуже хотіла винайняти саме вашу кімнату. Але ви були швидші.|Как Эльза! А знаете что? Мия очень хотела снять именно вашу комнату. Но вы были быстрее.
++ Das hat sie mir nie erzählt!|She never told me that!|Вона мені цього не казала!|Она мне этого не говорила!
+- Das hat sie mich nie erzählt!|кому? → mir|кому? → mir
+- Das sie hat mir nie erzählt!|Дієслово на другому місці: das hat|Глагол на втором месте: das hat
+~ She never tell me that!|tell → told|tell → told
+~ She never did told me that!|she never told|she never told
+Z Ihr Fahrrad ist auch weg. Fragen Sie im Radladen, dort kennt man jeden Reifen in der Stadt!|Her bike is gone too. Ask at the bike shop, they know every tire in the city!|Її велосипеда теж нема. Спитайте у веломагазині, там знають кожну шину в місті!|Её велосипеда тоже нет. Спросите в веломагазине, там знают каждую шину в городе!
+! 227||Слід на снігу|След на снегу|5
+J 43,44
+S radladen|female-adult-12:Franzi|Franzi
+> Hi! Mia? Klar kenne ich Mia, sie war vor drei Tagen hier.|Hi! Mia? Sure I know Mia, she was here three days ago.|Привіт! Мія? Звісно, знаю, вона була тут три дні тому.|Привет! Мия? Конечно, знаю, она была здесь три дня назад.
+H Sie war so komisch. Sonst redet sie ohne Pause, aber diesmal hat sie fast nichts gesagt.|She was so strange. Usually she talks nonstop, but this time she hardly said anything.|Вона була якась дивна. Зазвичай говорить без упину, а тут майже мовчала.|Она была какая-то странная. Обычно говорит без остановки, а тут почти молчала.
++ Hat sie geweint?|Had she been crying?|Вона плакала?|Она плакала?
+- Hat sie weinen?|Perfekt → geweint|Perfekt → geweint
+- Ist sie geweint?|weinen → hat|weinen → hat
+~ Did she been crying?|had she been|had she been
+~ Had she been cry?|been + crying|been + crying
+F Ihre Augen waren rot. Sie hat nur eine Sache gekauft, weil sie erst im Dunkeln zurückfahren wollte. Was wohl?|Her eyes were red. She only bought one thing because she wanted to ride back after dark. What do you think?|Очі були червоні. Вона купила лише одну річ, бо хотіла повертатися вже в темряві. Що, як гадаєш?|Глаза были красные. Она купила только одну вещь, потому что хотела возвращаться уже в темноте. Что, как думаешь?|das Licht
+H Dann hat sie gefragt, ob man im Winter am See wohnen kann. Mein Onkel hat dort eine Hütte.|Then she asked if you can stay at the lake in winter. My uncle has a cabin there.|Потім спитала, чи можна взимку жити біля озера. У мого дядька там хатина.|Потом спросила, можно ли зимой жить у озера. У моего дяди там домик.
++ Glaubst du, dass sie noch dort ist?|Do you think she's still there?|Гадаєш, вона ще там?|Думаешь, она ещё там?
+- Glaubst du, dass sie ist noch dort?|dass → дієслово в кінці|dass → глагол в конце
+- Glaubst du, ob sie noch dort ist?|glauben → dass|glauben → dass
+~ Do you think is she still there?|do you think she's|do you think she's
+~ Do you think she still there?|she's still there|she's still there
+Z Bestimmt! Aber fahr zuerst zum Hotel. Sie hat dort angerufen, als sie hier stand, wegen einer Reservierung.|I'm sure! But go to the hotel first. She called them while she was standing here, about a reservation.|Напевно! Але спершу зазирни в готель. Стоячи тут, вона туди телефонувала щодо бронювання.|Наверняка! Но сначала загляни в отель. Стоя здесь, она туда звонила насчёт брони.
+! 228||Номер дванадцять|Номер двенадцать|5
+J 45,46
+S hotel|business-female-03:Frau Sommer|Mrs. Sommer
+> Guten Abend! Möchten Sie einchecken?|Good evening! Would you like to check in?|Добрий вечір! Бажаєте заселитися?|Добрый вечер! Хотите заселиться?
+H Eine Reservierung auf den Namen Winter? Ja, die gibt es. Jedes Jahr am einunddreißigsten Dezember, immer Zimmer zwölf.|A reservation under the name Winter? Yes, there is one. Every year on December thirty-first, always room twelve.|Бронювання на прізвище Вінтер? Так, є. Щороку тридцять першого грудня, завжди номер дванадцять.|Бронь на фамилию Винтер? Да, есть. Каждый год тридцать первого декабря, всегда номер двенадцать.
++ Seit wann kommt diese Dame zu Ihnen?|How long has this lady been coming here?|Відколи ця пані до вас приїздить?|С каких пор эта дама к вам приезжает?
+- Seit wann ist diese Dame zu Ihnen gekommen?|дія триває → Präsens: kommt|действие продолжается → Präsens: kommt
+- Seit wann kommt dieser Dame zu Ihnen?|die Dame → diese|die Dame → diese
+~ How long does this lady come here?|досі триває → has … been coming|до сих пор → has … been coming
+~ How long has this lady been come here?|been + coming|been + coming
+H Seit neunzehnhundertsechsundneunzig! Sie bleibt nur eine Nacht und spricht mit niemandem.|Since nineteen ninety-six! She only stays one night and doesn't talk to anyone.|Від тисяча дев’ятсот дев’яносто шостого! Лишається на одну ніч і ні з ким не говорить.|С тысяча девятьсот девяносто шестого! Остаётся на одну ночь и ни с кем не говорит.
++ Dann war Elsa jedes Jahr in dieser Stadt!|Then Elsa was in this city every year!|То Ельза щороку була в цьому місті!|Значит, Эльза каждый год была в этом городе!
+- Dann war Elsa jeder Jahr in dieser Stadt!|das Jahr → jedes|das Jahr → jedes
+- Dann war Elsa jedes Jahr in diese Stadt!|де? → in dieser|где? → in dieser
+~ Then Elsa was in this city every years!|every + year|every + year
+~ Then Elsa were in this city every year!|Elsa was|Elsa was
+F Und kurz vor Mitternacht nimmt sie immer diese hier mit nach draußen. Zurück kommt sie ohne.|And just before midnight she always takes these outside with her. She comes back without them.|А перед самою північчю вона завжди виносить надвір оці. А повертається без них.|А перед самой полночью она всегда берёт с собой на улицу вот эти. А возвращается без них.|die Blumen
+H Aber dieses Jahr kommt sie nicht. Vor drei Tagen hat eine junge Frau alles abgesagt.|But she isn't coming this year. Three days ago a young woman canceled everything.|Але цього року вона не приїде. Три дні тому молода жінка все скасувала.|Но в этом году она не приедет. Три дня назад молодая женщина всё отменила.
++ Hat sie einen Grund genannt?|Did she give a reason?|Вона назвала причину?|Она назвала причину?
+- Hat sie ein Grund genannt?|der Grund → einen|der Grund → einen
+- Hat sie einen Grund nennen?|nennen → genannt|nennen → genannt
+~ Did she gave a reason?|did + give|did + give
+~ Did she give reason?|a reason|a reason
+Z Sie hat gesagt: „Meine Oma kann das nicht noch einmal ertragen.“|She said: "My grandma can't go through that one more time."|Вона сказала: «Моя бабуся не витримає цього ще раз».|Она сказала: «Моя бабушка не выдержит этого ещё раз».
+! 229||Обхідна дорога|Обходная дорога|5
+J 47,48
+S unfall|medical-male-02:Herr Brandt|Mr. Brandt
+> Sie fragen nach der Frau auf der Brücke? Die vergesse ich nie!|You're asking about the woman on the bridge? I'll never forget her!|Ви про жінку на мосту? Її я ніколи не забуду!|Вы о женщине на мосту? Её я никогда не забуду!
+H Letztes Silvester ist sie auf dem Eis ausgerutscht. Das Knie war ganz dick!|Last New Year's Eve she slipped on the ice. Her knee was all swollen!|Минулого Нового року вона послизнулася на льоду. Коліно геть напухло!|В прошлый Новый год она поскользнулась на льду. Колено совсем распухло!
++ Haben Sie sie ins Krankenhaus gebracht?|Did you take her to the hospital?|Ви відвезли її до лікарні?|Вы отвезли её в больницу?
+- Haben Sie sie im Krankenhaus gebracht?|куди? → ins|куда? → ins
+- Haben Sie ihr ins Krankenhaus gebracht?|кого? → sie|кого? → sie
+~ Did you took her to the hospital?|did + take|did + take
+~ Did you take her in the hospital?|куди? → to|куда? → to
+F Das wollte ich! Aber sie hat gesagt: „Erst nach ein Uhr.“ Also habe ich ihr das Knie gleich dort verbunden. Womit?|I wanted to! But she said: "Not until after one." So I bandaged her knee right there. What with?|Я хотів! Але вона сказала: «Лише після першої». Тож я перев’язав коліно просто там. Чим?|Я хотел! Но она сказала: «Только после часа». Поэтому я перевязал колено прямо там. Чем?|der Erste-Hilfe-Koffer
+Z Ich habe mit ihr gewartet, bei minus zehn Grad. Sie hat die ganze Zeit leise gesungen. Und Punkt eins ist sie aufgestanden.|I waited with her, at minus ten degrees. She sang quietly the whole time. And at one o'clock sharp she got up.|Я чекав із нею, при мінус десяти. Вона весь час тихо співала. А рівно о першій підвелася.|Я ждал с ней, при минус десяти. Она всё время тихо пела. А ровно в час встала.
+S uhrmacher|business-male-04:Herr Stern|Mr. Stern
+> Und? Haben Sie diese Mia gefunden?|So? Did you find this Mia?|Ну? Знайшлася та Мія?|Ну? Нашлась та Мия?
+E zuhoeren|Karin war gestern wieder hier. Ich habe zugehört, eine ganze Stunde. Wir haben beide geweint.|Karin was here again yesterday. I listened for a whole hour. We both cried.|Учора знову приходила Карін. Я слухав цілу годину. Плакали обоє.|Вчера снова приходила Карин. Я слушал целый час. Плакали оба.
+E lassen|Karin stellt mir jeden Morgen Suppe vor die Tür. Ich mache noch nicht auf. Aber ich esse sie.|Karin leaves soup outside my door every morning. I don't open yet. But I eat it.|Карін щоранку ставить мені під двері суп. Я ще не відчиняю. Але суп їм.|Карин каждое утро ставит мне под дверь суп. Я пока не открываю. Но суп ем.
+H Sie sehen aus, als hätten Sie einen Geist gesehen.|You look as if you'd seen a ghost.|У вас такий вигляд, наче ви привида побачили.|У вас такой вид, будто вы призрака увидели.
++ Elsa war jedes Jahr hier, an Silvester, auf der Brücke.|Elsa was here every year, on New Year's Eve, on the bridge.|Ельза щороку була тут, на Новий рік, на мосту.|Эльза каждый год была здесь, в Новый год, на мосту.
+- Elsa war jedes Jahr hier, zu Silvester, auf die Brücke.|де? → auf der Brücke|где? → auf der Brücke
+- Elsa ist jedes Jahr hier gewesen haben, an Silvester, auf der Brücke.|ist … gewesen (без haben)|ist … gewesen (без haben)
+~ Elsa was here every year, in New Year's Eve, on the bridge.|день → on|день → on
+~ Elsa was here every year, on New Year's Eve, at the bridge over.|на мосту → on the bridge|на мосту → on the bridge
+H Nein … Seit damals gehe ich nie über diese Brücke. Neununddreißig Jahre lang habe ich einen Umweg gemacht!|No … I haven't crossed that bridge since. For thirty-nine years I've taken a detour!|Ні… Відтоді я ніколи не ходжу тим мостом. Тридцять дев’ять років я йшов в обхід!|Нет… С тех пор я никогда не хожу по этому мосту. Тридцать девять лет я шёл в обход!
++ Sie hat dreißigmal auf Sie gewartet.|She waited for you thirty times.|Вона чекала на вас тридцять разів.|Она ждала вас тридцать раз.
+- Sie hat dreißigmal auf Ihnen gewartet.|warten auf + Akkusativ: Sie|warten auf + Akkusativ: Sie
+- Sie ist dreißigmal auf Sie gewartet.|warten → hat|warten → hat
+~ She waited you thirty times.|wait for|wait for
+~ She waited for you thirty time.|thirty → times|thirty → times
+Z Dreihundert Meter. Mein Laden ist dreihundert Meter von dieser Brücke entfernt … Bitte holen Sie Mia. Bitte!|Three hundred meters. My shop is three hundred meters from that bridge … Please get Mia. Please!|Триста метрів. Від моєї крамниці до того мосту триста метрів… Приведіть Мію. Прошу!|Триста метров. От моего магазина до того моста триста метров… Приведите Мию. Прошу!
+! 230||Обіцянка|Обещание|30
+J 49,50
+S see|female-adult-11:Mia|Mia
+> Du hast mich gefunden. Ich habe es irgendwie gehofft.|You found me. I was kind of hoping you would.|Ось і зустрілися. Я чомусь на це сподівалася.|Вот и встретились. Я почему-то на это надеялась.
+H Setz dich ans Feuer, du bist ja ganz nass!|Sit by the fire, you're all wet!|Сідай до вогню, з тебе ж вода тече!|Садись к огню, с тебя же вода течёт!
++ Warum bist du einfach weggelaufen?|Why did you just run away?|Навіщо було просто тікати?|Зачем было просто убегать?
+- Warum hast du einfach weggelaufen?|weglaufen → bist|weglaufen → bist
+- Warum bist du einfach weglaufen?|Perfekt → weggelaufen|Perfekt → weggelaufen
+~ Why did you just ran away?|did + run|did + run
+~ Why you just ran away?|питання: why did you|вопрос: why did you
+H Weil ich dich angelogen habe. Von Anfang an. Als wir das Foto gefunden haben, wusste ich sofort, wer das ist.|Because I lied to you. From the very beginning. When we found the photo, I knew right away who it was.|Бо я тобі брехала. Від самого початку. Коли ми знайшли фото, я одразу знала, хто це.|Потому что я тебе врала. С самого начала. Когда мы нашли фото, я сразу знала, кто это.
++ Elsa ist deine Oma, stimmt’s?|Elsa is your grandma, right?|Ельза — твоя бабуся, правда?|Эльза — твоя бабушка, правда?
+- Elsa ist dein Oma, stimmt’s?|die Oma → deine|die Oma → deine
+- Elsa sind deine Oma, stimmt’s?|Elsa → ist|Elsa → ist
+~ Elsa is you grandma, right?|чия? → your|чья? → your
+~ Elsa are your grandma, right?|Elsa → is|Elsa → is
+F Ja. Und ich habe ihr etwas versprochen. Gib mir erst mal was Heißes, sonst kann ich nicht reden.|Yes. And I promised her something. Give me something hot first, or I won't be able to talk.|Так. І я їй дещо пообіцяла. Дай спершу гарячого, бо не зможу говорити.|Да. И я ей кое-что пообещала. Дай сначала горячего, иначе не смогу говорить.|die Thermoskanne
+H Diesen Brief hat sie mir geschrieben, bevor ich hierhergezogen bin. Lies ihn mit mir!|She wrote me this letter before I moved here. Read it with me!|Цей лист вона написала мені перед переїздом. Прочитай його зі мною!|Это письмо она написала мне перед переездом. Прочитай его со мной!
++ Bist du sicher, dass ich das darf?|Are you sure I'm allowed to?|А мені точно можна?|А мне точно можно?
+- Bist du sicher, dass ich darf das?|dass → дієслово в кінці|dass → глагол в конце
+- Bist du sicher, ob ich das darf?|sicher → dass|sicher → dass
+~ Are you sure I allowed to?|I'm allowed|I'm allowed
+~ Are you sure am I allowed to?|Are you sure I'm|Are you sure I'm
+R
+H Verstehst du jetzt? Sie glaubt, dass er sie dreißigmal allein gelassen hat.|Do you understand now? She thinks he left her alone thirty times.|Тепер розумієш? Вона думає, що він тридцять разів лишив її саму.|Теперь понимаешь? Она думает, что он тридцать раз оставил её одну.
++ Aber er wusste nicht, dass sie da war!|But he didn't know she was there!|Але ж він не знав, що вона там!|Но ведь он не знал, что она там!
+- Aber er wusste nicht, dass sie war da!|dass → дієслово в кінці|dass → глагол в конце
+- Aber er wüsste nicht, dass sie da war!|wissen → wusste|wissen → wusste
+~ But he didn't knew she was there!|didn't + know|didn't + know
+~ But he not knew she was there!|he didn't know|he didn't know
+Q Ich habe es ihr versprochen. Aber wenn ich weiter schweige, bin ich wie Karin. Was soll ich machen?|I promised her. But if I keep quiet, I'm just like Karin. What should I do?|Я їй пообіцяла. Але якщо далі мовчатиму, буду як Карін. Що мені робити?|Я ей пообещала. Но если буду дальше молчать, буду как Карин. Что мне делать?
+O anrufen|Ruf sie an. Heute noch!|Call her. Today!|Подзвони їй. Сьогодні ж!|Позвони ей. Сегодня же!|Okay. Aber du bleibst neben mir sitzen. Meine Hände zittern schon.|Okay. But you're staying right next to me. My hands are already shaking.|Гаразд. Але посидь поруч. У мене вже руки тремтять.|Ладно. Но посиди рядом. У меня уже руки дрожат.
+O mama|Sprich zuerst mit deiner Mutter.|Talk to your mother first.|Спершу поговори з мамою.|Сначала поговори с мамой.|Mama? Die wird furchtbar wütend sein … Aber es geht ja auch um ihren Vater.|Mom? She'll be terribly angry … But it's about her father too.|З мамою? Вона страшенно розсердиться… Але ж ідеться і про її батька.|С мамой? Она страшно рассердится… Но ведь речь и о её отце.
+Z Und Opa … Wie das klingt! Glaubst du, er mag mich?|And Grandpa … Listen to how that sounds! Do you think he'll like me?|А дідусь… Як це звучить! Гадаєш, я йому сподобаюся?|А дедушка… Как это звучит! Думаешь, я ему понравлюсь?
+# ── глава 7 «Голос» (темы 51–62): ответ Эльзы, 27 декабря ──
+T 7|Unsere Enkelin hat mir alles vorgelesen, und ich habe meine [Brille=die Brille] dreimal geputzt.|Our granddaughter read everything to me, and I cleaned my [glasses=glasses] three times.|Наша онука все мені прочитала, а я тричі протирала окуляри.|Наша внучка всё мне прочитала, а я трижды протирала очки.
+T 7|Zwölf Briefe, Anton! Ich dachte, sie liegen bei dir in einer [Schublade=die Schublade].|Twelve letters, Anton! I thought they were in a [drawer=a drawer] at your place.|Дванадцять листів, Антоне! Я гадала, вони лежать у тебе в шухляді.|Двенадцать писем, Антон! Я думала, они лежат у тебя в ящике.
+T 7|Ich war so wütend auf dich, dass ich viel [Papier=das Papier] zerrissen habe. Und zwei Teller zerschlagen.|I was so angry with you that I tore up a lot of [paper=paper]. And smashed two plates.|Я так на тебе злилася, що порвала купу паперу. І розбила дві тарілки.|Я так на тебя злилась, что порвала кучу бумаги. И разбила две тарелки.
+T 7|Wohin jetzt mit der ganzen Wut? Vielleicht in einen [Eimer=der Eimer]!|What do I do with all that anger now? Put it in a [bucket=a bucket], maybe!|Куди тепер подіти всю цю злість? Хіба що у відро!|Куда теперь девать всю эту злость? Разве что в ведро!
+T 7|Ich bin nicht mehr die Frau mit dem roten Schal. Der [Spiegel=der Spiegel] ist ehrlich, sei du es bitte auch.|I'm not the woman with the red scarf anymore. The [mirror=a mirror] is honest, so please be honest too.|Я вже не та жінка з червоним шарфом. Дзеркало чесне, будь чесним і ти.|Я уже не та женщина с красным шарфом. Зеркало честное, будь честным и ты.
+T 7|Auf der [Bühne=die Bühne] stehe ich auch nicht mehr. Aber in der Küche singe ich noch jeden Tag.|I'm not on the [stage=a stage] anymore either. But I still sing in the kitchen every day.|На сцену я теж уже не виходжу. Але на кухні співаю щодня.|На сцену я тоже больше не выхожу. Но на кухне пою каждый день.
+T 7|Ruf mich nicht an! Am [Telefon=das Telefon] verstehe ich vor Aufregung kein Wort.|Don't call me! On the [phone=a phone] I'm so excited I can't understand a word.|Не дзвони мені! По телефону я від хвилювання не розумію ні слова.|Не звони мне! По телефону я от волнения не понимаю ни слова.
+T 7|Im [Kalender=der Kalender] habe ich wieder einen Tag rot markiert.|I marked one day in red on the [calendar=a calendar] again.|У календарі я знову позначила один день червоним.|В календаре я снова отметила один день красным.
+T 7|Meine alten [Stiefel=die Stiefel] stehen schon neben der [Tür=die Tür].|My old [boots=boots] are already next to the [door=a door].|Мої старі чоботи вже стоять біля дверей.|Мои старые сапоги уже стоят у двери.
+T 7|Ich bringe einen [Regenschirm=der Regenschirm] mit, falls du wieder zu spät kommst.|I'm bringing an [umbrella=an umbrella] in case you're late again.|Я візьму парасолю, якщо ти знову запізнишся.|Я возьму зонт на случай, если ты снова опоздаешь.
+T 7|Um Mitternacht. Du weißt, wo.|At midnight. You know where.|Опівночі. Ти знаєш де.|В полночь. Ты знаешь где.
+! 231||Вона поклала слухавку|Она положила трубку|5
+J 51,52
+S zimmer|female-adult-11:Mia|Mia
+> Setz dich lieber hin. Es ist nicht gut gelaufen.|You'd better sit down. It didn't go well.|Краще сядь. Усе пішло не дуже.|Лучше сядь. Всё прошло не очень.
+E anrufen|Ich habe nur seinen Namen gesagt. Da hat Oma aufgelegt. Einfach so!|I just said his name. And Grandma hung up. Just like that!|Я лише назвала його ім’я. І бабуся поклала слухавку. Просто так!|Я только назвала его имя. И бабушка положила трубку. Просто так!
+E mama|Mama war zuerst still, dann laut, dann hat sie Oma angerufen. Und Oma hat sofort aufgelegt!|Mom was quiet at first, then loud, then she called Grandma. And Grandma hung up right away!|Мама спершу мовчала, потім кричала, потім подзвонила бабусі. А бабуся одразу поклала слухавку!|Мама сначала молчала, потом кричала, потом позвонила бабушке. А бабушка сразу положила трубку!
+H Sie glaubt, dass er die Briefe selbst zurückgeschickt hat.|She believes that he sent the letters back himself.|Вона думає, що він сам відіслав листи назад.|Она думает, что он сам отправил письма обратно.
++ Wir müssen ihr zeigen, dass das nicht stimmt.|We have to show her that it's not true.|Треба показати їй, що це неправда.|Надо показать ей, что это неправда.
+- Wir müssen ihr zeigen, dass das stimmt nicht.|dass → дієслово в кінці|dass → глагол в конце
+- Wir müssen sie zeigen, dass das nicht stimmt.|кому? → ihr|кому? → ihr
+~ We have to show to her that it's not true.|show her (без to)|show her (без to)
+~ We have to show her that it not true.|it's not|it's not
+H Und sie glaubt, dass er damals schon verheiratet war!|And she believes that he was already married back then!|І думає, що він тоді вже був одружений!|И думает, что он тогда уже был женат!
++ Das hat Karin erfunden, weil sie eifersüchtig war.|Karin made that up because she was jealous.|Це вигадала Карін, бо ревнувала.|Это придумала Карин, потому что ревновала.
+- Das hat Karin erfunden, weil sie war eifersüchtig.|weil → дієслово в кінці|weil → глагол в конце
+- Das hat Karin erfunden, denn sie eifersüchtig war.|denn + звичайний порядок|denn + обычный порядок
+~ Karin made that up because of she was jealous.|because + she|because + she
+~ Karin make that up because she was jealous.|make → made|make → made
+H Aber wie beweist man so etwas? Ich kann ihr viel erzählen, sie hört ja nicht zu!|But how do you prove something like that? I can say whatever I want, she won't listen!|Але як таке довести? Я можу казати що завгодно, вона ж не слухає!|Но как такое доказать? Я могу говорить что угодно, она же не слушает!
++ Dann soll sie Karins Stimme hören.|Then she should hear Karin's voice.|Тоді хай почує голос Карін.|Тогда пусть услышит голос Карин.
+- Dann soll sie Karins Stimme gehört.|після soll — hören|после soll — hören
+- Dann soll sie Karin Stimme hören.|чий? → Karins|чей? → Karins
+~ Then she should hears Karin's voice.|should + hear|should + hear
+~ Then she should to hear Karin's voice.|should без to|should без to
+Z Ihre Stimme … Oma war Sängerin. Einer Stimme glaubt sie mehr als jedem Papier. Das ist es!|Her voice … Grandma was a singer. She trusts a voice more than any piece of paper. That's it!|Голос… Бабуся була співачкою. Голосу вона вірить більше, ніж папірцям. Це воно!|Голос… Бабушка была певицей. Голосу она верит больше, чем бумагам. Точно!
+! 232||Пісня з радіо|Песня из радио|5
+J 53,54
+S atelier|female-adult-15:Clara|Clara
+> Komm rein! Ich habe das ganze Archiv vom Theater am Hafen angefragt.|Come in! I asked for the entire archive of the Harbor Theater.|Заходь! Я замовила весь архів Театру в порту.|Заходи! Я запросила весь архив Театра в порту.
+H Elsa Winter war dort zwanzig Jahre lang auf der Bühne. Wusstest du, dass sie auch selbst Lieder geschrieben hat?|Elsa Winter was on stage there for twenty years. Did you know that she also wrote songs herself?|Ельза Вінтер двадцять років виступала там на сцені. Ти знаєш, що вона й сама писала пісні?|Эльза Винтер двадцать лет выступала там на сцене. Ты знаешь, что она и сама писала песни?
++ Nein! Gibt es eine Aufnahme davon?|No! Is there a recording of them?|Ні! Є якийсь запис?|Нет! Есть какая-нибудь запись?
+- Nein! Gibt es einen Aufnahme davon?|die Aufnahme → eine|die Aufnahme → eine
+- Nein! Ist es eine Aufnahme davon?|чи існує? → gibt es|существует ли? → gibt es
+~ No! Are there a recording of them?|a recording → is there|a recording → is there
+~ No! Is a recording of them?|is there a|is there a
+F Noch besser: Ich habe die Noten! Hör zu, ich spiele es dir vor.|Even better: I have the sheet music! Listen, I'll play it for you.|Навіть краще: в мене є ноти! Слухай, зараз зіграю.|Даже лучше: у меня есть ноты! Слушай, сейчас сыграю.|das Klavier
+H Es heißt „Fünf Minuten vor“. Es geht um einen Mann, dessen Uhr immer falsch geht.|It's called "Five Minutes Fast." It's about a man whose watch is always wrong.|Вона зветься «На п’ять хвилин уперед». Про чоловіка, чий годинник завжди поспішає.|Она называется «На пять минут вперёд». О мужчине, чьи часы всегда спешат.
++ Dieses Lied kenne ich! Es läuft jeden Winter im Radio.|I know this song! It's on the radio every winter.|Я знаю цю пісню! Щозими вона звучить по радіо.|Я знаю эту песню! Каждую зиму она звучит по радио.
+- Dieses Lied kenne ich! Es läuft jeder Winter im Radio.|коли? → jeden Winter|когда? → jeden Winter
+- Diese Lied kenne ich! Es läuft jeden Winter im Radio.|das Lied → dieses|das Lied → dieses
+~ I know this song! It's in the radio every winter.|on the radio|on the radio
+~ I know this song! It's on the radio every winters.|every + winter|every + winter
+Z Und niemand hat gewusst, von wem es ist. Unten steht nur: E. W., für A.|And nobody knew who it was by. At the bottom it just says: E. W., for A.|І ніхто не знав, чия вона. Унизу лише: «Е. В., для А.»|И никто не знал, чья она. Внизу только: «Э. В., для А.»
+S uhrmacher|business-male-04:Herr Stern|Mr. Stern
+> Warum summen Sie das? Das ist mein Lieblingslied.|Why are you humming that? That's my favorite song.|Чому ви це наспівуєте? Це ж моя улюблена пісня.|Почему вы это напеваете? Это же моя любимая песня.
+H Wenn es im Radio kommt, höre ich immer auf zu arbeiten. Ich weiß selbst nicht, warum.|When it comes on the radio, I always stop working. I don't know why myself.|Коли вона звучить по радіо, я завжди кидаю роботу. Сам не знаю чому.|Когда она звучит по радио, я всегда бросаю работу. Сам не знаю почему.
++ Elsa hat es für Sie geschrieben.|Elsa wrote it for you.|Ельза написала її для вас.|Эльза написала её для вас.
+- Elsa hat es für Ihnen geschrieben.|für + Akkusativ: Sie|für + Akkusativ: Sie
+- Elsa hat es für Sie schreiben.|schreiben → geschrieben|schreiben → geschrieben
+~ Elsa wrote it for your.|for you|for you
+~ Elsa writing it for you.|минуле → wrote|прошлое → wrote
+Z … Sie hat mir also doch jedes Jahr geschrieben. Und ich habe jedes Jahr zugehört.|… So she did write to me every year. And I listened every year.|…То вона таки писала мені щороку. А я щороку слухав.|…Значит, она всё-таки писала мне каждый год. А я каждый год слушал.
+! 233||Запис без помилок|Запись без ошибок|5
+J 55,56
+S cowork|female-alt-02:Tante Karin|Aunt Karin
+> So viele Lampen! Muss ich etwa in die Kamera schauen?|So many lights! Do I have to look into the camera?|Скільки ламп! Мені що, дивитися в камеру?|Сколько ламп! Мне что, смотреть в камеру?
+F Nur die Stimme? Gut. Wo soll ich hineinsprechen?|Just my voice? Good. What do I speak into?|Лише голос? Добре. Куди говорити?|Только голос? Хорошо. Куда говорить?|das Mikrofon
+H „Es tut mir leid“ … Das ist zu wenig. Das sagt man, wenn man jemandem auf den Fuß tritt!|"I'm sorry" … That's not enough. You say that when you step on someone's foot!|«Мені шкода»… Цього замало. Так кажуть, коли наступлять на ногу!|«Мне жаль»… Этого мало. Так говорят, когда наступят на ногу!
++ Erzähl einfach, was wirklich passiert ist.|Just tell her what really happened.|Просто розкажи, що сталося насправді.|Просто расскажи, что случилось на самом деле.
+- Erzähl einfach, was ist wirklich passiert.|непряме питання: was … passiert ist|косвенный вопрос: was … passiert ist
+- Erzähl einfach, was wirklich passiert hat.|passieren → ist|passieren → ist
+~ Just tell her what did really happen.|what really happened|what really happened
+~ Just say her what really happened.|tell her|tell her
+H Und wenn sie mir niemals verzeiht?|And what if she never forgives me?|А якщо вона мені ніколи не пробачить?|А если она мне никогда не простит?
++ Dann kennt sie wenigstens die Wahrheit.|Then at least she'll know the truth.|Тоді вона принаймні знатиме правду.|Тогда она хотя бы будет знать правду.
+- Dann weiß sie wenigstens an die Wahrheit.|знати щось → kennen|знать что-то → kennen
+- Dann sie kennt wenigstens die Wahrheit.|Дієслово на другому місці: dann kennt|Глагол на втором месте: dann kennt
+~ Then at least she'll knows the truth.|will + know|will + know
+~ Then at last she'll know the truth.|принаймні → at least|хотя бы → at least
+E *|„Elsa, hier ist Karin. Du hast damals vor Antons Tür gestanden, und ich habe dich belogen. Er war nie verheiratet. Er hat keinen einzigen Brief gesehen. Ich war es.“|"Elsa, this is Karin. You were standing at Anton's door back then, and I lied to you. He was never married. He never saw a single letter. It was me."|«Ельзо, це Карін. Ти стояла тоді під дверима Антона, а я тобі збрехала. Він ніколи не був одружений. Він не бачив жодного листа. Це все я».|«Эльза, это Карин. Ты стояла тогда у двери Антона, а я тебе солгала. Он никогда не был женат. Он не видел ни одного письма. Это всё я».
+H War das zu kurz? Soll ich noch erklären, wie jung ich war?|Was that too short? Should I explain how young I was?|Це закоротко? Може, пояснити, яка я була молода?|Это слишком коротко? Может, объяснить, какой я была молодой?
++ Nein, genau so ist es ehrlich.|No, it's honest just the way it is.|Ні, саме так — чесно.|Нет, именно так — честно.
+- Nein, genau so ist er ehrlich.|це → es|это → es
+- Nein, genau so es ist ehrlich.|genau so + ist es|genau so + ist es
+~ No, it's honest just the way is it.|the way it is|the way it is
+~ No, it honest just the way it is.|it's honest|it's honest
+Z Dann schick es ab, bevor ich Angst bekomme. Und Danke, dass du mich nicht geschont hast.|Then send it before I get scared. And thank you for not going easy on me.|Тоді надсилай, поки я не злякалася. І дякую за чесність.|Тогда отправляй, пока я не испугалась. И спасибо за честность.
+! 234||Донька з порту|Дочь из порта|5
+J 57,58,59
+S zug|female-adult-11:Mia|Mia
+> Noch eine Stunde bis Hamburg! Hast du die kleine Uhr dabei?|One more hour to Hamburg! Do you have the little watch with you?|Ще година до Гамбурга! Маленький годинник із тобою?|Ещё час до Гамбурга! Маленькие часы с тобой?
+H Mama holt uns am Hafen ab. Ich warne dich: Sie ist wütend auf die ganze Welt.|Mom is picking us up at the harbor. I'm warning you: she's angry with the whole world.|Мама зустріне нас у порту. Попереджаю: вона зла на весь світ.|Мама встретит нас в порту. Предупреждаю: она зла на весь мир.
++ Worüber ärgert sie sich am meisten?|What is she most angry about?|Що її злить найбільше?|Что её злит больше всего?
+- Worüber ärgert sie am meisten?|sich ärgern über|sich ärgern über
+- Über was sie ärgert sich am meisten?|worüber ärgert sie sich|worüber ärgert sie sich
+~ What is she most angry on?|angry about|angry about
+~ What she is most angry about?|питання: what is she|вопрос: what is she
+Z Dass alle so lange geschwiegen haben. Oma, ich … Komm, wir sind gleich da!|That everyone kept quiet for so long. Grandma, me … Come on, we're almost there!|Що всі так довго мовчали. Бабуся, я… Ходімо, вже приїздимо!|Что все так долго молчали. Бабушка, я… Пойдём, уже подъезжаем!
+S hafen|female-adult-14:Antonia|Antonia
+> Sie sind das also. Ich habe genau zehn Minuten Zeit.|So it's you. I have exactly ten minutes.|То це ви. Маю рівно десять хвилин.|Так это вы. У меня ровно десять минут.
+H Meine Mutter hat dreißigmal im Schnee gestanden. Und er saß im Warmen, dreihundert Meter weiter!|My mother stood in the snow thirty times. And he sat in the warmth, three hundred meters away!|Моя мама тридцять разів стояла на снігу. А він сидів у теплі, за триста метрів!|Моя мама тридцать раз стояла на снегу. А он сидел в тепле, в трёхстах метрах!
++ Er hat erst vor Kurzem erfahren, dass es Sie gibt.|He only recently found out that you exist.|Він лише нещодавно дізнався, що ви є.|Он только недавно узнал, что вы есть.
+- Er hat erst vor Kurzem erfahren, dass es gibt Sie.|dass → дієслово в кінці|dass → глагол в конце
+- Er hat nur vor Kurzem erfahren, dass es Sie gibt.|лише (про час) → erst|только (о времени) → erst
+~ He only recently find out that you exist.|find → found|find → found
+~ He only recently found out that you exists.|you exist|you exist
+H Und warum sollte ich Ihnen das glauben?|And why should I believe you?|І чому я маю вам вірити?|И почему я должна вам верить?
++ Weil er diese Uhr für Sie gebaut hat.|Because he built this watch for you.|Бо він зробив цей годинник для вас.|Потому что он сделал эти часы для вас.
+- Weil er hat diese Uhr für Sie gebaut.|weil → дієслово в кінці|weil → глагол в конце
+- Weil er diesen Uhr für Sie gebaut hat.|die Uhr → diese|die Uhr → diese
+~ Because he build this watch for you.|build → built|build → built
+~ Because he built these watch for you.|a watch → this|a watch → this
+H Achtunddreißig Zähne … und sie geht falsch. Fünf Minuten vor!|Thirty-eight teeth … and it's wrong. Five minutes fast!|Тридцять вісім зубців… і він неправильний. Поспішає на п’ять хвилин!|Тридцать восемь зубцов… и они идут неправильно. Спешат на пять минут!
++ Das ist kein Fehler. Das ist ein Familienerbe.|That's not a mistake. It's a family tradition.|Це не помилка. Це родинна традиція.|Это не ошибка. Это семейная традиция.
+- Das ist nicht Fehler. Das ist ein Familienerbe.|іменник → kein|существительное → kein
+- Das ist keine Fehler. Das ist ein Familienerbe.|der Fehler → kein|der Fehler → kein
+~ That's not mistake. It's a family tradition.|a mistake|a mistake
+~ That isn't no mistake. It's a family tradition.|одне заперечення: isn't a|одно отрицание: isn't a
+Z Jetzt muss ich lachen, dabei wollte ich böse bleiben! … Kommen Sie. Sie hat die Nachricht gehört, und seitdem singt sie nicht mehr.|Now you've made me laugh, and I wanted to stay angry! … Come on. She listened to the message, and she hasn't sung since.|Тепер мені смішно, а я ж хотіла сердитися!.. Ходімо. Вона прослухала запис і відтоді не співає.|Теперь мне смешно, а я ведь хотела сердиться!.. Пойдёмте. Она прослушала запись и с тех пор не поёт.
+! 235||Жінка з червоним шарфом|Женщина с красным шарфом|30
+J 60,61,62
+S elsa|female-alt-01:Elsa|Elsa
+> Kommen Sie ans Fenster, hier ist es wärmer. Ich bin Elsa.|Come to the window, it's warmer here. I'm Elsa.|Ходіть до вікна, тут тепліше. Я Ельза.|Идите к окну, здесь теплее. Я Эльза.
+H Mia sagt, Sie schlafen in meinem alten Zimmer. Klemmt das Fenster immer noch?|Mia says you sleep in my old room. Does the window still stick?|Мія каже, ви спите в моїй старій кімнаті. Вікно й досі заїдає?|Мия говорит, вы спите в моей старой комнате. Окно всё ещё заедает?
++ Ja, man muss es ein bisschen anheben.|Yes, you have to lift it a little.|Так, треба трохи підняти.|Да, надо немного приподнять.
+- Ja, man müssen es ein bisschen anheben.|man → muss|man → muss
+- Ja, man muss ihn ein bisschen anheben.|das Fenster → es|das Fenster → es
+~ Yes, you have lift it a little.|have to|have to
+~ Yes, you have to lift him a little.|a window → it|a window → it
+H Neununddreißig Jahre lang habe ich mir nur eine Frage gestellt. Wissen Sie, welche?|For thirty-nine years I've asked myself just one question. Do you know which one?|Тридцять дев’ять років я ставила собі лише одне запитання. Знаєте яке?|Тридцать девять лет я задавала себе только один вопрос. Знаете какой?
++ Warum er damals nicht gekommen ist.|Why he didn't come that night.|Чому він тоді не прийшов.|Почему он тогда не пришёл.
+- Warum ist er damals nicht gekommen.|непряме питання: warum er … ist|косвенный вопрос: warum er … ist
+- Warum er damals nicht gekommen hat.|kommen → ist|kommen → ist
+~ Why didn't he come that night.|непряме питання: why he didn't|косвенный вопрос: why he didn't
+~ Why he didn't came that night.|didn't + come|didn't + come
+H Und die Antwort lag die ganze Zeit hinter einem Briefkasten! Das ist so dumm, dass ich lachen muss.|And the answer was behind a mailbox the whole time! That's so silly that I have to laugh.|А відповідь увесь час лежала за поштовою скринькою! Це так безглуздо, що мені аж смішно.|А ответ всё время лежал за почтовым ящиком! Это так нелепо, что мне даже смешно.
++ Wenn er ihn bekommen hätte, wäre er gekommen.|If he'd gotten it, he would have come.|Якби він його отримав, то прийшов би.|Если бы он его получил, то пришёл бы.
+- Wenn er ihn bekommen hat, wäre er gekommen.|нереальне минуле → hätte|нереальное прошлое → hätte
+- Wenn er ihn bekommen hätte, würde er kommen.|про минуле → wäre … gekommen|о прошлом → wäre … gekommen
+~ If he would have gotten it, he would have come.|if + had: if he'd gotten|if + had: if he'd gotten
+~ If he'd gotten it, he will have come.|would have come|would have come
+E *|Ich habe die ganze Nacht geschrieben. Zwölf Entwürfe, wie damals. Lesen Sie ihn mit mir, bevor ich ihn wieder zerreiße!|I wrote all night. Twelve drafts, like back then. Read it with me before I tear it up again!|Я писала всю ніч. Дванадцять чернеток, як тоді. Прочитайте зі мною, поки я знову не порвала!|Я писала всю ночь. Двенадцать черновиков, как тогда. Прочитайте со мной, пока я снова не порвала!
+R
+H Ist das zu frech, das mit dem Regenschirm?|Is that too cheeky, the part about the umbrella?|А про парасолю — це не занадто зухвало?|А про зонт — это не слишком дерзко?
++ Nein, darüber wird er sich freuen.|No, he'll be happy about that.|Ні, він цьому зрадіє.|Нет, он этому обрадуется.
+- Nein, darauf wird er sich freuen.|радіти з того, що вже є → darüber|радоваться тому, что уже есть → darüber
+- Nein, darüber wird er freuen.|sich freuen|sich freuen
+~ No, he'll be happy about those.|про це → that|об этом → that
+~ No, he'll happy about that.|will be happy|will be happy
+Q Soll er den Brief vorher bekommen? Oder steht er einfach da, und ich komme?|Should he get the letter beforehand? Or will he just be standing there, and I come?|Віддати йому листа заздалегідь? Чи хай просто стоїть, а я прийду?|Отдать ему письмо заранее? Или пусть просто стоит, а я приду?
+O ehrlich|Geben Sie ihm den Brief. Keine Geheimnisse mehr!|Give him the letter. No more secrets!|Віддайте йому листа. Годі таємниць!|Отдайте ему письмо. Хватит тайн!|Sie haben recht. Geheimnisse hatten wir genug. Nehmen Sie ihn mit!|You're right. We've had enough secrets. Take it with you!|Ваша правда. Таємниць уже досить. Візьміть його із собою!|Ваша правда. Тайн уже достаточно. Возьмите его с собой!
+O ueberraschung|Überraschen Sie ihn!|Surprise him!|Зробіть йому сюрприз!|Сделайте ему сюрприз!|Hm! Dann sagen Sie ihm nur: Er soll um Mitternacht auf der Brücke sein. Diesmal wirklich!|Hm! Then just tell him to be on the bridge at midnight. For real this time!|Гм! Тоді скажіть лише: хай опівночі буде на мосту. Цього разу справді!|Гм! Тогда скажите только: пусть в полночь будет на мосту. В этот раз по-настоящему!
+Z Und jetzt lassen Sie mich allein. Ich muss üben: Ich habe seit Jahren nicht mehr „unser Lied“ gesungen.|And now leave me alone. I have to practice: I haven't sung "our song" in years.|А тепер лишіть мене саму. Треба потренуватися: я роками не співала «нашу пісню».|А теперь оставьте меня одну. Надо потренироваться: я годами не пела «нашу песню».
+# ── глава 8 «Полночь» (темы 63–75): письмо Антона, 31 декабря ──
+T 8|Neununddreißig Jahre lang habe ich fremde [Uhren=die Uhr] repariert und bin selbst stehen geblieben.|For thirty-nine years I've fixed other people's [clocks=a clock], and I'd stopped running myself.|Тридцять дев’ять років я лагодив чужі годинники, а сам зупинився.|Тридцать девять лет я чинил чужие часы, а сам остановился.
+T 8|Heute habe ich deinen ersten [Brief=der Brief] wieder gelesen. Ich kann ihn auswendig.|Today I read your first [letter=a letter] again. I know it by heart.|Сьогодні я знову читав твій перший лист. Я знаю його напам’ять.|Сегодня я снова читал твоё первое письмо. Я знаю его наизусть.
+T 8|Einen [Kalender=der Kalender] brauche ich nicht mehr. Dieses Datum vergesse ich nie.|I don't need a [calendar=a calendar] anymore. I'll never forget this date.|Календар мені вже не потрібен. Цю дату я не забуду ніколи.|Календарь мне больше не нужен. Эту дату я не забуду никогда.
+T 8|Ich habe die [Schuhe=die Schuhe] geputzt, eine [Kerze=die Kerze] angezündet und die [Suppe=die Suppe] versalzen.|I polished my [shoes=shoes], lit a [candle=a candle] and put too much salt in the [soup=soup].|Я начистив черевики, запалив свічку й пересолив суп.|Я начистил ботинки, зажёг свечу и пересолил суп.
+T 8|Auf der [Treppe=die Treppe] saß unsere Enkelin und hat gelacht.|Our granddaughter was sitting on the [stairs=stairs], laughing.|На сходах сиділа наша онука й сміялася.|На лестнице сидела наша внучка и смеялась.
+T 8|Das Wort „unsere“ schreibe ich heute zum ersten Mal.|Today I'm writing the word "our" for the first time.|Слово «наша» я сьогодні пишу вперше.|Слово «наша» я сегодня пишу впервые.
+T 8|Vor dem [Fenster=das Fenster] fällt Schnee, und der [Himmel=der Himmel] ist ganz schwarz, wie damals.|Snow is falling outside the [window=a window], and [the sky=the sky] is completely black, just like back then.|За вікном падає сніг, а небо зовсім чорне, як тоді.|За окном падает снег, а небо совсем чёрное, как тогда.
+T 8|Die halbe [Stadt=die Stadt] hat geholfen, damit dieser Abend hell wird.|Half the [city=a city] helped to make this night bright.|Пів міста допомагало, щоб цей вечір був світлий.|Полгорода помогало, чтобы этот вечер был светлым.
+T 8|Den [Schlüssel=der Schlüssel] lasse ich in der Tür stecken. Wer kommen will, soll kommen.|I'm leaving the [key=a key] in the door. Whoever wants to come should come.|Ключ я лишаю у дверях. Хто хоче прийти, хай приходить.|Ключ я оставляю в двери. Кто хочет прийти, пусть приходит.
+T 8|Reden konnte ich nie gut. Darum bringe ich [Blumen=die Blumen] mit.|I was never good at talking. That's why I'm bringing [flowers=flowers].|Говорити я ніколи не вмів. Тому несу квіти.|Говорить я никогда не умел. Поэтому несу цветы.
+T 8|Meine Uhr geht fünf Minuten vor. Zum Glück: So bin ich diesmal zuerst da.|My watch is five minutes fast. Luckily, that means I'll be there first this time.|Мій годинник поспішає на п’ять хвилин. На щастя: цього разу я прийду перший.|Мои часы спешат на пять минут. К счастью: в этот раз я приду первым.
+! 236||Міст зачинено|Мост закрыт|5
+J 63,64,65
+S buergeramt|business-female-03:Frau Sommer|Mrs. Sommer
+> Heute noch? Es ist der dreißigste Dezember, kurz vor Feierabend!|Today? It's December thirtieth, almost closing time!|Ще сьогодні? Тридцяте грудня, кінець робочого дня!|Ещё сегодня? Тридцатое декабря, конец рабочего дня!
+H Die Brücke ist über Silvester gesperrt. Alle Laternen sind kaputt, das ist im Dunkeln zu gefährlich.|The bridge is closed over New Year's. All the lamps are broken, it's too dangerous in the dark.|Міст на Новий рік зачинено. Усі ліхтарі зламані, у темряві це занебезпечно.|Мост на Новый год закрыт. Все фонари сломаны, в темноте это слишком опасно.
++ Und wenn wir selbst für Licht sorgen?|What if we take care of the light ourselves?|А якщо ми самі подбаємо про світло?|А если мы сами позаботимся о свете?
+- Und wenn wir selbst um Licht sorgen?|sorgen für|sorgen für
+- Und wenn wir sorgen selbst für Licht?|wenn → дієслово в кінці|wenn → глагол в конце
+~ What if we take care about the light ourselves?|take care of|take care of
+~ What if we take care of the light ourself?|we → ourselves|we → ourselves
+F Dann brauche ich einen Antrag, zwei Unterschriften und … ach was! Geben Sie mir, was hier alles gültig macht!|Then I need an application, two signatures and … oh, forget it! Hand me the thing that makes everything valid here!|Тоді мені потрібна заява, два підписи й… та нехай! Дайте те, що тут робить усе дійсним!|Тогда мне нужно заявление, две подписи и… да ладно! Дайте то, что здесь делает всё действительным!|der Stempel
+Z Genehmigt! Ich habe die Dame aus Zimmer zwölf dreißig Jahre lang allein hinausgehen sehen. Das reicht.|Approved! For thirty years I've watched the lady from room twelve walk out alone. That's enough.|Дозволено! Тридцять років я бачила, як пані з дванадцятого номера виходить сама. Досить.|Разрешено! Тридцать лет я видела, как дама из двенадцатого номера выходит одна. Хватит.
+S fussballplatz|gardener-male-01:Herr Pohl|Mr. Pohl
+> Licht für die Brücke? Da bist du hier genau richtig!|Light for the bridge? You've come to the right place!|Світла для мосту? Це саме до мене!|Света для моста? Это как раз ко мне!
+F Womit spielen wir hier auch abends um zehn? Zwei Stück davon können wir abbauen.|What lets us play here at ten at night? We can take down two of those.|Завдяки чому ми граємо тут і о десятій вечора? Дві штуки можна зняти.|Благодаря чему мы играем здесь и в десять вечера? Две штуки можно снять.|das Flutlicht
+H Aber die wiegen zusammen zweihundert Kilo! Wer soll die tragen?|But together they weigh two hundred kilos! Who's going to carry them?|Але разом вони важать двісті кілограмів! Хто їх понесе?|Но вместе они весят двести килограммов! Кто их понесёт?
++ Wir fragen einfach die ganze Mannschaft.|We'll just ask the whole team.|Просто попросимо всю команду.|Просто попросим всю команду.
+- Wir fragen einfach die ganzen Mannschaft.|die → ganze Mannschaft|die → ganze Mannschaft
+- Wir fragen einfach der ganzen Mannschaft.|fragen + кого: die|fragen + кого: die
+~ We'll just ask to the whole team.|ask (без to)|ask (без to)
+~ We'll just asking the whole team.|will + ask|will + ask
+Z Elf Spieler, drei Schlitten, eine Trommel! Morgen um sechs geht es los. Das lässt sich meine Mutter nicht entgehen!|Eleven players, three sleds, one drum! We start tomorrow at six. My mother won't miss this!|Одинадцять гравців, троє санчат, один барабан! Завтра о шостій починаємо. Моя мама такого не пропустить!|Одиннадцать игроков, трое санок, один барабан! Завтра в шесть начинаем. Моя мама такого не пропустит!
+! 237||Краватка|Галстук|5
+J 66,67
+S umkleide|business-male-04:Herr Stern|Mr. Stern
+> Ich war seit zwanzig Jahren in keinem Kleidergeschäft mehr!|I haven't been in a clothing store for twenty years!|Я двадцять років не був у магазині одягу!|Я двадцать лет не был в магазине одежды!
+E ehrlich|„Falls du wieder zu spät kommst“, schreibt sie! Ich habe so gelacht, dass der Nachbar geklopft hat.|"In case you're late again," she writes! I laughed so hard that the neighbor knocked.|«Якщо знову запізнишся», — пише вона! Я так сміявся, що сусід постукав.|«Если снова опоздаешь», — пишет она! Я так смеялся, что сосед постучал.
+E ueberraschung|Um Mitternacht auf die Brücke … Sie verschweigen mir etwas! Nein, sagen Sie nichts. Ich will es hoffen.|On the bridge at midnight … You're hiding something from me! No, don't tell me. Let me hope.|Опівночі на мосту… Ви щось приховуєте! Ні, мовчіть. Дайте мені сподіватися.|В полночь на мосту… Вы что-то скрываете! Нет, молчите. Дайте мне надеяться.
+F Elsa mochte Dunkelblau. Was ziehe ich über das Hemd?|Elsa liked dark blue. What do I put on over my shirt?|Ельза любила темно-синій. Що мені вдягти поверх сорочки?|Эльза любила тёмно-синий. Что мне надеть поверх рубашки?|das Sakko
+H Sehen Sie mich ehrlich an! Bin ich nicht zu alt für so etwas?|Look at me and be honest! Aren't I too old for something like this?|Гляньте на мене чесно! Я не застарий для такого?|Посмотрите на меня честно! Я не слишком стар для такого?
++ Dafür ist man nie zu alt.|You're never too old for that.|Для цього ніколи не застарий.|Для этого никто не слишком стар.
+- Für das ist man nie zu alt.|für + das → dafür|für + das → dafür
+- Dafür ist man nie alt zu.|zu alt|zu alt
+~ You're never to old for that.|занадто → too|слишком → too
+~ You never are too old for that.|you're never|you're never
+H Und wenn sie enttäuscht ist? Sie erinnert sich an einen Mann mit Haaren!|And what if she's disappointed? She remembers a man with hair!|А якщо вона розчарується? Вона ж пам’ятає чоловіка з волоссям!|А если она разочаруется? Она же помнит мужчину с волосами!
++ Je länger man wartet, desto weniger achtet man darauf.|The longer you wait, the less you care about that.|Що довше чекаєш, то менше на це зважаєш.|Чем дольше ждёшь, тем меньше на это обращаешь внимание.
+- Je länger man wartet, desto weniger man achtet darauf.|desto weniger achtet man|desto weniger achtet man
+- Je lang man wartet, desto weniger achtet man darauf.|je + länger|je + länger
+~ The longer you wait, the little you care about that.|less|less
+~ Longer you wait, less you care about that.|the … the|the … the
+Z Gut. Dann nehme ich auch die Krawatte. Und Ihnen kaufe ich einen Schal. Keine Widerrede!|All right. Then I'll take the tie too. And I'm buying you a scarf. No arguing!|Гаразд. Тоді беру й краватку. А вам куплю шарф. І не сперечайтеся!|Хорошо. Тогда беру и галстук. А вам куплю шарф. И не спорьте!
+! 238||Поїзд стоїть|Поезд стоит|5
+J 68,69,70
+S bahnhof|female-adult-13:Frau Brandt|Mrs. Brandt
+> Endlich sind Sie da! Haben Sie die Nachrichten gehört?|There you are at last! Have you heard the news?|Нарешті! Ви чули новини?|Наконец-то! Вы слышали новости?
+H Schneesturm im ganzen Norden. Der Zug aus Hamburg steht vierzig Kilometer vor der Stadt, mitten im Wald.|There's a snowstorm all over the north. The train from Hamburg is stuck forty kilometers outside the city, in the middle of the woods.|Завірюха на всій півночі. Поїзд із Гамбурга став за сорок кілометрів від міста, посеред лісу.|Метель на всём севере. Поезд из Гамбурга встал в сорока километрах от города, посреди леса.
++ Wann fährt er denn weiter?|When will it continue?|А коли він рушить далі?|А когда он поедет дальше?
+- Wann weiterfährt er denn?|weiterfahren → fährt … weiter|weiterfahren → fährt … weiter
+- Wenn fährt er denn weiter?|питання → wann|вопрос → wann
+~ When it will continue?|питання: when will it|вопрос: when will it
+~ When will continues it?|when will it continue|when will it continue
+F Morgen früh, wenn wir Glück haben. Und jetzt ist es schon zehn nach neun! Sehen Sie selbst.|Tomorrow morning, if we're lucky. And it's already ten past nine! See for yourself.|Завтра вранці, якщо пощастить. А вже десять по дев’ятій! Гляньте самі.|Завтра утром, если повезёт. А уже десять минут десятого! Посмотрите сами.|die Uhr
+H Achtunddreißig Fahrgäste sitzen im Dunkeln. Und in Wagen drei singt eine ältere Dame für alle.|Thirty-eight passengers are sitting in the dark. And in car three an older lady is singing for everyone.|Тридцять вісім пасажирів сидять у темряві. А в третьому вагоні літня пані співає для всіх.|Тридцать восемь пассажиров сидят в темноте. А в третьем вагоне пожилая дама поёт для всех.
++ Das ist Elsa! Wir müssen sie dort abholen.|That's Elsa! We have to pick her up there.|Це Ельза! Треба її звідти забрати.|Это Эльза! Надо её оттуда забрать.
+- Das ist Elsa! Wir müssen sie dort abgeholt.|після müssen — abholen|после müssen — abholen
+- Das ist Elsa! Wir müssen ihr dort abholen.|кого? → sie|кого? → sie
+~ That's Elsa! We have to pick up her there.|pick her up|pick her up
+~ That's Elsa! We must to pick her up there.|must без to|must без to
+Z Dort ist eine kleine Straße neben den Gleisen. Fragen Sie an der Tankstelle nach Herrn Seidel, der kennt sie im Schlaf!|There's a small road next to the tracks. Ask for Mr. Seidel at the gas station, he knows it in his sleep!|Біля колій є вузька дорога. Спитайте на заправці пана Зайделя, він її знає навіть уві сні!|Возле путей есть узкая дорога. Спросите на заправке господина Зайделя, он её знает даже во сне!
+S tankstelle|male-adult-01:Herr Seidel|Mr. Seidel
+> Heute Nacht fährt keiner mehr. Außer mir natürlich!|Nobody's driving tonight. Except me, of course!|Сьогодні вночі ніхто не їздить. Крім мене, звісно!|Сегодня ночью никто не ездит. Кроме меня, конечно!
+H Vierzig Kilometer durch den Wald, bei diesem Wetter? Wofür denn?|Forty kilometers through the woods in this weather? What for?|Сорок кілометрів лісом, за такої погоди? І заради чого?|Сорок километров лесом, в такую погоду? И ради чего?
++ Damit zwei Menschen sich nach neununddreißig Jahren wiedersehen.|So that two people can see each other again after thirty-nine years.|Щоб двоє людей зустрілися через тридцять дев’ять років.|Чтобы два человека встретились через тридцать девять лет.
+- Um zwei Menschen sich nach neununddreißig Jahren wiedersehen.|інший підмет → damit|другое подлежащее → damit
+- Damit zwei Menschen wiedersehen sich nach neununddreißig Jahren.|damit → дієслово в кінці|damit → глагол в конце
+~ For two people can see each other again after thirty-nine years.|щоб → so that|чтобы → so that
+~ So that two people can see themselves again after thirty-nine years.|одне одного → each other|друг друга → each other
+F Warum sagen Sie das nicht gleich! Reichen Sie mir den Schlüssel, wir nehmen …|Why didn't you say so! Hand me the key, we're taking …|То чого ж ви мовчали! Подайте ключа, ми беремо…|Так чего же вы молчали! Подайте ключ, мы берём…|das Auto
+Z Mit Schneeketten schaffen wir es in einer Stunde hin. Und zurück … beten Sie!|With snow chains we'll get there in an hour. And back … pray!|З ланцюгами на колесах доїдемо за годину. А назад… моліться!|С цепями на колёсах доедем за час. А назад… молитесь!
+! 239||Двадцять до дванадцятої|Без двадцати двенадцать|5
+J 71,72,73
+S tankstelle|female-alt-01:Elsa|Elsa
+> Nur eine Minute, bitte. Mir ist schwindlig vor Aufregung.|Just one minute, please. I'm so excited I'm dizzy.|Хвилинку, прошу. Мені паморочиться від хвилювання.|Минутку, прошу. У меня кружится голова от волнения.
+F Meine Hände sind Eis. Gibt es hier nachts irgendetwas Heißes?|My hands are ice. Is there anything hot here at night?|Руки як лід. Тут уночі є щось гаряче?|Руки как лёд. Здесь ночью есть что-нибудь горячее?|der Kaffeeautomat
+H Dort hinten im Auto sitzt noch jemand und steigt nicht aus. Ist sie das? Die Frau mit dem roten Stift?|There's someone still sitting in the car back there, and she's not getting out. Is that her? The woman with the red pen?|Там у машині ще хтось сидить і не виходить. Це вона? Жінка з червоною ручкою?|Там в машине ещё кто-то сидит и не выходит. Это она? Женщина с красной ручкой?
++ Ja. Sie traut sich nicht, Sie anzusehen.|Yes. She doesn't dare to look at you.|Так. Вона не наважується на вас глянути.|Да. Она не решается на вас посмотреть.
+- Ja. Sie traut sich nicht, Sie zu ansehen.|ansehen → anzusehen|ansehen → anzusehen
+- Ja. Sie traut nicht, Sie anzusehen.|sich trauen|sich trauen
+~ Yes. She doesn't dares to look at you.|doesn't + dare|doesn't + dare
+~ Yes. She doesn't dare to look on you.|look at|look at
+H Neununddreißig Jahre … Wissen Sie, was das Schlimmste ist? Ich kann sie sogar verstehen.|Thirty-nine years … Do you know what the worst part is? I can even understand her.|Тридцять дев’ять років… Знаєте, що найгірше? Я навіть можу її зрозуміти.|Тридцать девять лет… Знаете, что хуже всего? Я даже могу её понять.
++ Verstehen heißt nicht, dass alles gut ist.|Understanding doesn't mean that everything's fine.|Зрозуміти — не означає, що все гаразд.|Понять — не значит, что всё хорошо.
+- Verstehen heißt nicht, dass alles ist gut.|dass → дієслово в кінці|dass → глагол в конце
+- Verstehen heißt kein, dass alles gut ist.|дієслово → nicht|глагол → nicht
+~ Understanding doesn't means that everything's fine.|doesn't + mean|doesn't + mean
+~ Understand doesn't mean that everything's fine.|підмет → understanding|подлежащее → understanding
+E *|Sagen Sie ihr: Ich habe ihre Nachricht bis zum Ende gehört. Mehr kann ich heute nicht. Aber sie soll nicht im Auto sitzen bleiben, dort ist es kalt.|Tell her I listened to her message to the end. I can't do more than that tonight. But she shouldn't stay in the car, it's cold in there.|Скажіть їй: я дослухала її запис до кінця. На більше сьогодні не здатна. Але хай не сидить у машині, там холодно.|Скажите ей: я дослушала её запись до конца. На большее сегодня не способна. Но пусть не сидит в машине, там холодно.
+H Und jetzt die Wahrheit: Ich habe furchtbare Angst. Was, wenn er wieder nicht da ist?|And now the truth: I'm terribly scared. What if he's not there again?|А тепер правда: мені страшенно лячно. А що, як його знову не буде?|А теперь правда: мне ужасно страшно. А что, если его опять не будет?
++ Er steht bestimmt schon dort, seine Uhr geht ja vor.|I'm sure he's already there, his watch is fast.|Він точно вже там, його годинник же поспішає.|Он точно уже там, его часы ведь спешат.
+- Er steht bestimmt schon dort, seine Uhr vorgeht ja.|vorgehen → geht … vor|vorgehen → geht … vor
+- Er stellt bestimmt schon dort, seine Uhr geht ja vor.|стояти → stehen|стоять → stehen
+~ I'm sure he's already there, his watch is quickly.|поспішає → fast|спешат → fast
+~ I'm sure he's yet there, his watch is fast.|вже → already|уже → already
+Z Zwanzig vor zwölf! Worauf warten wir? Fahren Sie, junger Mann!|Twenty to twelve! What are we waiting for? Drive, young man!|За двадцять дванадцята! Чого ми чекаємо? Їдьмо, юначе!|Без двадцати двенадцать! Чего мы ждём? Поехали, молодой человек!
+! 240||Опівночі|В полночь|50
+J 74,75
+S brueckenacht|business-male-04:Herr Stern|Mr. Stern
+> Es ist Mitternacht, und sie ist nicht da.|It's midnight, and she's not here.|Північ, а її немає.|Полночь, а её нет.
+H Sehen Sie auf meine Uhr: Punkt zwölf! Ich bin wieder allein.|Look at my watch: twelve o'clock sharp! I'm alone again.|Гляньте на мій годинник: рівно дванадцята! Я знову сам.|Посмотрите на мои часы: ровно двенадцать! Я снова один.
++ Ihre Uhr geht doch fünf Minuten vor!|But your watch is five minutes fast!|Але ж ваш годинник поспішає на п’ять хвилин!|Но ведь ваши часы спешат на пять минут!
+- Ihre Uhr geht doch fünf Minuten nach!|поспішає → vor, відстає → nach|спешат → vor, отстают → nach
+- Ihr Uhr geht doch fünf Minuten vor!|die Uhr → Ihre|die Uhr → Ihre
+~ But your watch is five minutes slow!|поспішає → fast, відстає → slow|спешат → fast, отстают → slow
+~ But your watch is five minute fast!|five → minutes|five → minutes
+H Ha! Dann habe ich ja noch Zeit. Helfen Sie mir, meinen Brief zu Ende zu lesen? Meine Brille ist beschlagen.|Ha! Then I still have time. Will you help me read my letter to the end? My glasses are fogged up.|Ха! То я ще маю час. Допоможете дочитати мого листа? Окуляри запітніли.|Ха! Значит, у меня ещё есть время. Поможете дочитать моё письмо? Очки запотели.
++ Gern. Lesen Sie laut, ich höre zu.|Sure. Read it out loud, I'm listening.|Залюбки. Читайте вголос, я слухаю.|С удовольствием. Читайте вслух, я слушаю.
+- Gern. Lesen Sie laut, ich zuhöre.|zuhören → höre … zu|zuhören → höre … zu
+- Gern. Lies Sie laut, ich höre zu.|Sie → lesen Sie|Sie → lesen Sie
+~ Sure. Read it out loud, I listening.|I'm listening|I'm listening
+~ Sure. Reading it out loud, I'm listening.|прохання → read|просьба → read
+R
+Z Pst! Hören Sie das? Jemand singt …|Shh! Do you hear that? Someone's singing …|Тсс! Чуєте? Хтось співає…|Тсс! Слышите? Кто-то поёт…
+S brueckenacht|female-alt-01:Elsa|Elsa
+> Du bist zu früh, Anton Stern.|You're early, Anton Stern.|Ти зарано, Антоне Штерне.|Ты слишком рано, Антон Штерн.
+E *|Er bringt kein Wort heraus! Neununddreißig Jahre, und er hält mir einfach Blumen hin. Genau wie damals.|He can't get a word out! Thirty-nine years, and he just holds out flowers to me. Exactly like back then.|Він і слова не вимовить! Тридцять дев’ять років, а він просто простягає квіти. Точнісінько як тоді.|Он и слова не может сказать! Тридцать девять лет, а он просто протягивает цветы. Точь-в-точь как тогда.
+H Der Schal! Wo haben Sie denn den gefunden?|The scarf! Where did you find it?|Шарф! Де ви його знайшли?|Шарф! Где вы его нашли?
++ Hier auf der Brücke. Er hat auch auf Sie gewartet.|Here on the bridge. It's been waiting for you too.|Тут, на мосту. Він теж на вас чекав.|Здесь, на мосту. Он тоже вас ждал.
+- Hier auf der Brücke. Es hat auch auf Sie gewartet.|der Schal → er|der Schal → er
+- Hier auf der Brücke. Er hat auch auf Ihnen gewartet.|warten auf + Akkusativ: Sie|warten auf + Akkusativ: Sie
+~ Here on the bridge. It's been wait for you too.|been + waiting|been + waiting
+~ Here on the bridge. He's been waiting for you too.|a scarf → it|a scarf → it
+H Sie haben ein ganzes Jahr Deutsch gelernt, nur um uns zu verstehen. Was nehmen Sie davon mit?|You learned a whole language just to understand us. What will you take away from it?|Ви вивчили цілу мову, лише щоб нас зрозуміти. Що ви з цього винесете?|Вы выучили целый язык, только чтобы нас понять. Что вы из этого вынесете?
++ Dass man wichtige Dinge sofort sagen muss.|That you have to say important things right away.|Що важливе треба казати одразу.|Что важное надо говорить сразу.
+- Dass man muss wichtige Dinge sofort sagen.|dass → дієслово в кінці|dass → глагол в конце
+- Dass man wichtigen Dinge sofort sagen muss.|без артикля → wichtige|без артикля → wichtige
+~ That you have to say important things on right away.|right away|right away
+~ That you has to say important things right away.|you have|you have
+Z Dann sage ich es sofort: Danke. Und jetzt entschuldigen Sie uns, wir haben neununddreißig Tänze nachzuholen.|Then I'll say it right away: thank you. And now excuse us, we have thirty-nine dances to catch up on.|То я скажу одразу: дякую. А тепер вибачте, нам треба надолужити тридцять дев’ять танців.|Тогда я скажу сразу: спасибо. А теперь извините, нам надо наверстать тридцать девять танцев.
+S brueckenacht|female-adult-11:Mia|Mia
+> Frohes neues Jahr! Schau mal nach oben!|Happy New Year! Look up!|З Новим роком! Глянь угору!|С Новым годом! Посмотри вверх!
+E *|Mama hat ihm die Hand gegeben, und er hat ihre Uhr gestellt. Und Karin steht dort hinten bei Opas Nachbarn und verteilt Tee. Niemand hat sie weggeschickt.|Mom shook his hand, and he set her watch. And Karin's standing back there with the neighbors, handing out tea. Nobody sent her away.|Мама подала йому руку, а він налаштував її годинник. А Карін он там біля сусідів роздає чай. Ніхто її не прогнав.|Мама подала ему руку, а он настроил её часы. А Карин вон там у соседей раздаёт чай. Никто её не прогнал.
+Q Und du? Dein Zimmer ist noch frei. Bleibst du in Winterstadt?|And you? Your room is still free. Will you stay in Winterstadt?|А ти? Твоя кімната й далі твоя. Лишаєшся у Вінтерштадті?|А ты? Твоя комната по-прежнему твоя. Остаёшься в Винтерштадте?
+O bleiben|Ja, ich bleibe. Hier kenne ich jetzt jeden!|Yes, I'm staying. I know everyone here now!|Так, лишаюся. Тут я вже всіх знаю!|Да, остаюсь. Я здесь уже всех знаю!|Super! Dann üben wir morgen weiter. In dieser Stadt gibt es noch viele Geschichten.|Great! Then we'll keep practicing tomorrow. There are still a lot of stories in this city.|Супер! Тоді завтра продовжимо. У цьому місті ще багато історій.|Супер! Тогда завтра продолжим. В этом городе ещё много историй.
+O reisen|Zuerst reise ich weiter. Aber ich schreibe dir!|First I'm traveling on. But I'll write to you!|Спершу мандрую далі. Але писатиму тобі!|Сначала еду дальше. Но буду тебе писать!|Aber wirf den Brief bitte selbst in den Kasten! Und sieh nach, ob er nicht dahinterfällt.|But please put the letter in the mailbox yourself! And check that it doesn't fall behind it.|Тільки кинь листа у скриньку власноруч! І глянь, щоб він не впав за неї.|Только брось письмо в ящик своими руками! И проверь, чтобы оно не упало за него.
+Z Hier, das ist von Oma: ein leerer Umschlag. Sie sagt, jetzt bist du an der Reihe.|Here, this is from Grandma: an empty envelope. She says it's your turn now.|Ось, це від бабусі: порожній конверт. Каже, тепер твоя черга.|Вот, это от бабушки: пустой конверт. Говорит, теперь твоя очередь.

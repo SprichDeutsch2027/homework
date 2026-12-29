@@ -1109,8 +1109,8 @@ H Very good! What do you say if you don't understand something?
 - Could you pick that up again, please?|say again — повторити, pick up — підняти|say again — повторить, pick up — поднять
 H Exactly. And what's the plural of "child"?|Саме так. А як буде множина від «child»?|Именно. А какое множественное число у «child»?
 + One child, two children.|Одна дитина, двоє дітей.|Один ребёнок, двое детей.
-- One child, two childs.|Особлива множина: children|Особое множественное: children
-- One child, two childrens.|children — вже множина|children — уже множественное
+- One child, two child.|Особлива множина: children|Особое множественное: children
+- One child, two children's.|множина — без апострофа: children|множественное — без апострофа: children
 H Great! Please open your book to page ten!
 + Just a moment, I'm looking for my glasses.
 - No thanks, ten books are too many.|page ten — десята сторінка|page ten — десятая страница
@@ -1143,7 +1143,7 @@ H Hi! What do you do for a living?
 - I'm doing fine, thank you.|What do you do? — професія|What do you do? — профессия
 H Have you ever worked with wood?
 + Yes, I built a bookcase at home.
-- Yes, I builded a bookcase at home.|build → built|build → built
+- Yes, I build a bookcase at home.|build → built|build → built
 - Yes, I bought a bookcase at home.|built — змайструвати, bought — купити|built — смастерить, bought — купить
 H Not bad! We start at six o'clock here. Is that a problem?
 + Not at all, I always get up early.
@@ -1585,7 +1585,7 @@ Z Merry Christmas and a happy new year!
 > Luckily, help is already here. The paramedic wants to talk to us.
 H Did you call 911? What exactly happened?|Ви телефонували 911? Що саме сталося?|Вы звонили 911? Что именно случилось?
 + Yes. A car braked and the cyclist fell.
-- Yes. A car braked and the cyclist falled.|fall → fell|fall → fell
+- Yes. A car braked and the cyclist fall.|fall → fell|fall → fell
 - Yes. A car will brake and the cyclist will fall.|Уже сталося → braked, fell|Уже случилось → braked, fell
 H Was the man conscious?
 + Yes, he could speak, but his leg was bleeding.

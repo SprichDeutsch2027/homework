@@ -258,14 +258,14 @@ E den Schlüssel_verlieren|lose_the key|загубити ключ|потерят
 + Ich habe meinen Schlüssel verloren.|I lost my key.|Загубився мій ключ.|Потерялся мой ключ.
 - Ich habe meinen Schlüssel verliert.|verlieren → verloren|verlieren → verloren
 - Ich habe mein Schlüssel verloren.|кого/що: meinen|кого/что: meinen
-~ I losed my key.|lose → lost|lose → lost
+~ I lose my key.|lose → lost|lose → lost
 ~ I have lose my key.|lose → lost|lose → lost
 E den Rucksack_vergessen|forget_the backpack|забути рюкзак|забыть рюкзак|der Rucksack
 ? Was ist denn im Bus passiert?|What happened on the bus?|А що трапилося в автобусі?|А что случилось в автобусе?|35
 + Ich habe dort meinen Rucksack vergessen.|I forgot my backpack there.|Там забувся мій рюкзак.|Там остался мой рюкзак.
 - Ich bin dort meinen Rucksack vergessen.|vergessen → habe|vergessen → habe
-- Ich habe dort meinen Rucksack gevergessen.|vergessen, без ge-|vergessen, без ge-
-~ I forgetted my backpack there.|forget → forgot|forget → forgot
+- Ich habe dort meinen Rucksack vergisst.|Perfekt → vergessen|Perfekt → vergessen
+~ I forgotten my backpack there.|forget → forgot|forget → forgot
 ~ I did forgot my backpack there.|forgot, без did|forgot, без did
 E auf die Klingel_drücken|ring_the bell|подзвонити у дзвінок|позвонить в звонок|die Klingel
 ? Manchmal bin ich hinten im Lager.|Sometimes I'm in the back room.|Іноді я ззаду на складі.|Иногда я сзади на складе.|12
@@ -299,7 +299,7 @@ E die Kerzen_ausblasen|blow out_the candles|задути свічки|задут
 E das Geschenk_auspacken|open_the present|розгорнути подарунок|развернуть подарок|das Geschenk
 ? Ist das große da für mich?|Is that big one for me?|Оцей великий — мені?|Вон тот большой — мне?|15
 + Ja, pack das Geschenk aus!|Yes, open the present!|Так, розгортай подарунок!|Да, разворачивай подарок!
-- Ja, auspack das Geschenk!|auspacken → pack … aus|auspacken → pack … aus
+- Ja, packt das Geschenk aus!|одна людина → pack … aus|один человек → pack … aus
 - Ja, pack der Geschenk aus!|das Geschenk|das Geschenk
 ~ Yes, opens the present!|Наказ: open|Приказ: open
 ~ Yes, open the presence!|подарунок → present|подарок → present

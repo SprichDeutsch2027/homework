@@ -16,7 +16,7 @@ S fundbuero|business-female-01:Ms. Diallo
 H Or did you find something?|Чи ви щось знайшли?|Или вы что-то нашли?
 + Yes, I found this scarf.|Так, ось знайдений шарф.|Да, вот найденный шарф.
 - Yes, I lost this scarf.|Так, цей шарф загублено мною.|Да, этот шарф потерян мной.|found — знайти, lost — загубити|found — найти, lost — потерять
-- Yes, I finded this scarf.|Так, ось знайдений шарф.|Да, вот найденный шарф.|find → found|find → found
+- Yes, I founded this scarf.|Так, ось знайдений шарф.|Да, вот найденный шарф.|find → found|find → found
 H Just a moment, I'll write that down. What does it look like?|Хвилинку, запишу. Який він на вигляд?|Минутку, запишу. Как он выглядит?
 + It's long, colorful and made of wool.|Він довгий, строкатий і вовняний.|Он длинный, пёстрый и шерстяной.
 - It's long, colorful and made of wood.|Він довгий, строкатий і дерев’яний.|Он длинный, пёстрый и деревянный.|wool — вовна, wood — дерево|wool — шерсть, wood — дерево
@@ -24,7 +24,7 @@ H Just a moment, I'll write that down. What does it look like?|Хвилинку,
 H A man asked about it this morning! He was wearing a blue denim jacket.|Зранку про нього питав один чоловік! На ньому була синя джинсова куртка.|Утром о нём спрашивал один мужчина! На нём была синяя джинсовая куртка.
 + Do you know where he went?|Знаєте, куди він пішов?|Знаете, куда он ушёл?
 - Do you know where did he go?|Знаєте, куди він пішов?|Знаете, куда он ушёл?|Непряме питання без did: where he went|Косвенный вопрос без did: where he went
-- Do you know where he goed?|Знаєте, куди він пішов?|Знаете, куда он ушёл?|go → went|go → went
+- Do you know where he gone?|Знаєте, куди він пішов?|Знаете, куда он ушёл?|go → went|go → went
 Z To the clothing store by the river. Maybe he's buying a new one right now!|До крамниці одягу біля річки. Може, саме купує новий!|В магазин одежды у реки. Может, как раз покупает новый!
 S mode|female-adult-07:Mrs. Roth
 > Hello! Feel free to look around.|Добрий день! Роздивляйтеся спокійно.|Добрый день! Спокойно осматривайтесь.

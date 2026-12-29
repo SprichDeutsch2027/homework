@@ -2,7 +2,7 @@
 """Свет людей под фото: licht.py ID… — /tmp/rb/ort/ID.{json,png,webp} → stadt/o + sonne [x,y,z,цвет] по самым светлым местам картинки."""
 import sys,json,cv2,numpy as np,shutil,os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../stadt/o/'
-SCHNEE=set('markt eisbahn kreuzung platz haltestelle weihnacht'.split())
+SCHNEE=set('markt eisbahn kreuzung platz haltestelle weihnacht brueckenacht schloss camping hof'.split())
 for ID in sys.argv[1:]:
     d=json.load(open(f'/tmp/rb/ort/{ID}.json'));im=cv2.resize(cv2.imread(f'/tmp/rb/ort/{ID}.webp'),(160,90),interpolation=cv2.INTER_AREA).astype('f4')/255
     L=im@np.array([.07,.72,.21],'f4');t=L[:60];m=t>np.quantile(t,.93);u=np.nonzero(m)[1].mean()/160;c=im[:60][m].mean(0);c=c/c.max();c=.55+.45*c;f='#%02x%02x%02x'%tuple(int(x*255) for x in c[::-1])
