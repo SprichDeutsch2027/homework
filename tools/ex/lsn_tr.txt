@@ -904,3 +904,11 @@ Then Jessica meets them at the front door. | Потім Джессіка зус�
 open the door with my key | відчинити двері своїм ключем | открыть дверь своим ключом
 turn on the light | увімкнути світло | включить свет
 look out the window | дивитися у вікно | смотреть в окно
+den Putzplan für die WG schreiben | написати графік прибирання для спільної квартири | написать график уборки для квартиры
+heute mit dem Putzen dran sein | сьогодні черга прибирати | сегодня очередь убирать
+samstags die Küche aufräumen | щосуботи прибирати кухню | по субботам убирать кухню
+den Müll in den Hof rausbringen | виносити сміття у двір | выносить мусор во двор
+sich zu dritt die Miete teilen | ділити оренду на трьох | делить аренду на троих
+Socken mitten im Flur liegen lassen | залишити шкарпетки посеред коридору | оставить носки посреди коридора
+sich beim Abwasch abwechseln | мити посуд по черзі | мыть посуду по очереди
+alle Joghurts mit Namen beschriften | підписати всі йогурти іменами | подписать все йогурты именами

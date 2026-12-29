@@ -1,5 +1,28 @@
 [
 {
+"slug": "de91_U14_A2_2026-12-29",
+"title": "WG-Leben & Putzplan · урок 14",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de91_U14_A2_2026-12-29.html",
+"read": {
+"t": "Der Geist in der Küche",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Das WG-Casting",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "de84_U17_B1_2026-12-29",
 "title": "Hochzeit & große Feste · урок 17",
 "stufe": "B1",
@@ -85,18 +108,6 @@
 "a": 0,
 "v": 1
 }
-},
-{
-"slug": "de91_U14_A2_2026-12-29",
-"title": "WG-Leben & Putzplan · урок 14",
-"stufe": "A2",
-"level": "A2",
-"date": "2026-12-29",
-"date_h": "29.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "rsa7_B2_2026-12-29",
