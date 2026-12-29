@@ -1,0 +1,291 @@
+{
+ "slug": "de12_U9_A1_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de12_U9",
+ "level": "A1",
+ "title": "Möbel & Einrichtung · урок 9",
+ "stufe": "A1",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Möbel",
+   "f": "nur Plural (→ das Möbelhaus)",
+   "tr": "мебель",
+   "ex": "Die Möbel sind neu.",
+   "ext": "Мебель новая.",
+   "k": "c"
+  },
+  {
+   "w": "der Tisch",
+   "f": "die Tische",
+   "tr": "стол",
+   "ex": "Der Tisch ist frei.",
+   "ext": "Стол свободен.",
+   "k": "c"
+  },
+  {
+   "w": "der Stuhl",
+   "f": "die Stühle",
+   "tr": "стул",
+   "ex": "Der Stuhl ist hart.",
+   "ext": "Стул жёсткий.",
+   "k": "c"
+  },
+  {
+   "w": "das Bett",
+   "f": "die Betten (→ das Kinderbett)",
+   "tr": "кровать",
+   "ex": "Mein Bett steht am Fenster.",
+   "ext": "Моя кровать стоит у окна.",
+   "k": "c"
+  },
+  {
+   "w": "das Sofa",
+   "f": "die Sofas",
+   "tr": "диван",
+   "ex": "Die Katze schläft auf dem Sofa.",
+   "ext": "Кошка спит на диване.",
+   "k": "c"
+  },
+  {
+   "w": "der Schrank",
+   "f": "die Schränke (→ der Kühlschrank)",
+   "tr": "шкаф",
+   "ex": "Im Schrank hängen Jacken.",
+   "ext": "В шкафу висят куртки.",
+   "k": "c"
+  },
+  {
+   "w": "der Teppich",
+   "f": "die Teppiche",
+   "tr": "ковёр",
+   "ex": "Der Teppich ist bunt.",
+   "ext": "Ковёр пёстрый.",
+   "k": "c"
+  },
+  {
+   "w": "das Bild",
+   "f": "die Bilder",
+   "tr": "картина",
+   "ex": "Das Bild ist von meiner Tochter.",
+   "ext": "Картину нарисовала моя дочь.",
+   "k": "c"
+  },
+  {
+   "w": "die Lampe",
+   "f": "die Lampen",
+   "tr": "лампа",
+   "ex": "Die Lampe ist aus.",
+   "ext": "Лампа выключена.",
+   "k": "c"
+  },
+  {
+   "w": "bequem",
+   "f": "↔ unbequem",
+   "tr": "удобный",
+   "ex": "Die Schuhe sind bequem.",
+   "ext": "Туфли удобные.",
+   "k": "c"
+  },
+  {
+   "w": "brauchen",
+   "f": "braucht (+ Akkusativ)",
+   "tr": "нуждаться, быть нужным",
+   "ex": "Wir brauchen Milch.",
+   "ext": "Нам нужно молоко.",
+   "k": "c"
+  },
+  {
+   "w": "stellen",
+   "f": "stellt",
+   "tr": "ставить",
+   "ex": "Sie stellt die Vase ans Fenster.",
+   "ext": "Она ставит вазу к окну.",
+   "k": "c"
+  },
+  {
+   "w": "hängen",
+   "f": "hängt",
+   "tr": "вешать, висеть",
+   "ex": "Die Jacke hängt an der Tür.",
+   "ext": "Куртка висит на двери.",
+   "k": "c"
+  },
+  {
+   "w": "breit",
+   "f": "↔ schmal",
+   "tr": "широкий",
+   "ex": "Die Straße ist breit.",
+   "ext": "Улица широкая.",
+   "k": "c"
+  },
+  {
+   "w": "Platz haben",
+   "f": "hat Platz",
+   "tr": "иметь место",
+   "ex": "Im Auto haben wir Platz.",
+   "ext": "В машине у нас есть место.",
+   "k": "c"
+  },
+  {
+   "w": "das Regal",
+   "f": "die Regale",
+   "tr": "стеллаж, полка",
+   "ex": "Im Regal stehen Bücher.",
+   "ext": "На полке стоят книги.",
+   "k": "s"
+  },
+  {
+   "w": "weich",
+   "tr": "мягкий",
+   "ex": "Das Brot ist weich.",
+   "ext": "Хлеб мягкий.",
+   "k": "s"
+  },
+  {
+   "w": "passen",
+   "f": "passt",
+   "tr": "подходить, помещаться",
+   "ex": "Die Jacke passt gut.",
+   "ext": "Куртка хорошо подходит.",
+   "k": "s"
+  },
+  {
+   "w": "praktisch",
+   "tr": "практичный",
+   "ex": "Der Rucksack ist praktisch.",
+   "ext": "Рюкзак практичный.",
+   "k": "s"
+  },
+  {
+   "w": "aufbauen",
+   "f": "baut auf",
+   "tr": "собирать (мебель)",
+   "ex": "Wir bauen das Bett auf.",
+   "ext": "Мы собираем кровать.",
+   "k": "s"
+  },
+  {
+   "w": "die Kiste",
+   "f": "die Kisten",
+   "tr": "ящик, коробка",
+   "ex": "Die Kiste ist voll.",
+   "ext": "Ящик полный.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "die Möbel",
+   "uk": "меблі",
+   "ru": "мебель"
+  },
+  {
+   "w": "der Tisch",
+   "uk": "стіл",
+   "ru": "стол"
+  },
+  {
+   "w": "der Stuhl",
+   "uk": "стілець",
+   "ru": "стул"
+  },
+  {
+   "w": "das Bett",
+   "uk": "ліжко",
+   "ru": "кровать"
+  },
+  {
+   "w": "das Sofa",
+   "uk": "диван",
+   "ru": "диван"
+  },
+  {
+   "w": "der Schrank",
+   "uk": "шафа",
+   "ru": "шкаф"
+  },
+  {
+   "w": "der Teppich",
+   "uk": "килим",
+   "ru": "ковёр"
+  },
+  {
+   "w": "das Bild",
+   "uk": "картина",
+   "ru": "картина"
+  },
+  {
+   "w": "die Lampe",
+   "uk": "лампа",
+   "ru": "лампа"
+  },
+  {
+   "w": "bequem",
+   "uk": "зручний",
+   "ru": "удобный"
+  },
+  {
+   "w": "brauchen",
+   "uk": "потребувати",
+   "ru": "нуждаться, быть нужным"
+  },
+  {
+   "w": "stellen",
+   "uk": "ставити",
+   "ru": "ставить"
+  },
+  {
+   "w": "hängen",
+   "uk": "вішати, висіти",
+   "ru": "вешать, висеть"
+  },
+  {
+   "w": "breit",
+   "uk": "широкий",
+   "ru": "широкий"
+  },
+  {
+   "w": "Platz haben",
+   "uk": "мати місце",
+   "ru": "иметь место"
+  },
+  {
+   "w": "das Regal",
+   "uk": "стелаж, полиця",
+   "ru": "стеллаж, полка"
+  },
+  {
+   "w": "weich",
+   "uk": "м'який",
+   "ru": "мягкий"
+  },
+  {
+   "w": "passen",
+   "uk": "підходити, вміщатися",
+   "ru": "подходить, помещаться"
+  },
+  {
+   "w": "praktisch",
+   "uk": "практичний",
+   "ru": "практичный"
+  },
+  {
+   "w": "aufbauen",
+   "uk": "збирати (меблі)",
+   "ru": "собирать (мебель)"
+  },
+  {
+   "w": "die Kiste",
+   "uk": "ящик, коробка",
+   "ru": "ящик, коробка"
+  }
+ ]
+}
