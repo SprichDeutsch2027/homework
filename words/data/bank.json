@@ -3940,6 +3940,18 @@
 "s": "lesson"
 }
 ],
+"brauchen": [
+{
+"w": "brauchen",
+"t": [
+"нужда",
+"нужны",
+"потре"
+],
+"i": "img/lx/de12_U9_A1_2026-12-29/brauchen.webp",
+"s": "lesson"
+}
+],
 "braut": [
 {
 "w": "die Braut",
@@ -12255,6 +12267,17 @@
 ],
 "i": "img/bank/de/haengen.webp",
 "s": "gemini"
+},
+{
+"w": "hängen",
+"t": [
+"вешат",
+"висет",
+"висіт",
+"вішат"
+],
+"i": "img/lx/de12_U9_A1_2026-12-29/haengen.webp",
+"s": "lesson"
 }
 ],
 "höflich": [
@@ -22661,6 +22684,14 @@
 ],
 "i": "img/bank/de/stellen.webp",
 "s": "gemini"
+},
+{
+"w": "stellen",
+"t": [
+"стави"
+],
+"i": "img/lx/de12_U9_A1_2026-12-29/stellen.webp",
+"s": "lesson"
 }
 ],
 "stellenanzeige": [
@@ -23688,6 +23719,17 @@
 "темп"
 ],
 "i": "img/lx/gb2t7_B2_2026-12-11/tempo.webp",
+"s": "lesson"
+}
+],
+"teppich": [
+{
+"w": "der Teppich",
+"t": [
+"килим",
+"ковёр"
+],
+"i": "img/lx/de12_U9_A1_2026-12-29/teppich.webp",
 "s": "lesson"
 }
 ],
