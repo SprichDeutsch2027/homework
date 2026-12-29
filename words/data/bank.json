@@ -1993,6 +1993,23 @@
 "s": "chalk"
 }
 ],
+"aufwand": [
+{
+"w": "der Aufwand",
+"t": [
+"витра",
+"денег",
+"затра",
+"зусил",
+"клопі",
+"сил",
+"та",
+"хлопо"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/aufwand.webp",
+"s": "lesson"
+}
+],
 "aufwärmen": [
 {
 "w": "aufwärmen",
@@ -4850,6 +4867,19 @@
 "s": "gemini"
 }
 ],
+"dekoration": [
+{
+"w": "die Dekoration",
+"t": [
+"декор",
+"оформ",
+"прикр",
+"украш"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/dekoration.webp",
+"s": "lesson"
+}
+],
 "demo": [
 {
 "w": "die Demo",
@@ -5390,6 +5420,18 @@
 ],
 "i": "img/bank/de/drei_zimmer_wohnung.webp",
 "s": "gemini"
+}
+],
+"dresscode": [
+{
+"w": "der Dresscode",
+"t": [
+"дрес",
+"дресс",
+"код"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/dresscode.webp",
+"s": "lesson"
 }
 ],
 "dringend": [
@@ -9672,6 +9714,17 @@
 "s": "gemini"
 }
 ],
+"gerührt": [
+{
+"w": "gerührt",
+"t": [
+"звору",
+"растр"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/geruehrt.webp",
+"s": "lesson"
+}
+],
 "gesamtpräsentation": [
 {
 "w": "die Gesamtpräsentation",
@@ -12739,6 +12792,19 @@
 "s": "gemini"
 }
 ],
+"ja sagen": [
+{
+"w": "Ja sagen",
+"t": [
+"да",
+"свадь",
+"сказа",
+"так"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/ja_sagen.webp",
+"s": "lesson"
+}
+],
 "jacke": [
 {
 "w": "die Jacke",
@@ -12874,6 +12940,18 @@
 ],
 "i": "img/bank/de/jugendherberge.webp",
 "s": "gemini"
+}
+],
+"junggesellenabschied": [
+{
+"w": "der Junggesellenabschied",
+"t": [
+"вечір",
+"мальч",
+"паруб"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/junggesellenabschied.webp",
+"s": "lesson"
 }
 ],
 "juwelier": [
@@ -21429,6 +21507,19 @@
 "s": "lesson"
 }
 ],
+"sektempfang": [
+{
+"w": "der Sektempfang",
+"t": [
+"прийо",
+"приём",
+"шампа",
+"із"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/sektempfang.webp",
+"s": "lesson"
+}
+],
 "sekunde": [
 {
 "w": "die Sekunde",
@@ -24360,6 +24451,31 @@
 "s": "gemini"
 }
 ],
+"trauung": [
+{
+"w": "die Trauung",
+"t": [
+"брако",
+"одруж",
+"церем"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/trauung.webp",
+"s": "lesson"
+}
+],
+"trauzeuge": [
+{
+"w": "der Trauzeuge",
+"t": [
+"весіл",
+"свадь",
+"свиде",
+"свідо"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/trauzeuge.webp",
+"s": "lesson"
+}
+],
 "treffen": [
 {
 "w": "sich treffen",
@@ -25254,6 +25370,16 @@
 "субти"
 ],
 "i": "img/lx/de89_U11_B1_2026-12-10/untertitel.webp",
+"s": "lesson"
+}
+],
+"unvergesslich": [
+{
+"w": "unvergesslich",
+"t": [
+"незаб"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/unvergesslich.webp",
 "s": "lesson"
 }
 ],
@@ -29652,6 +29778,18 @@
 ],
 "i": "img/T004/a_ueberteuert.webp",
 "s": "chalk"
+}
+],
+"übertreiben": [
+{
+"w": "übertreiben",
+"t": [
+"переб",
+"перес",
+"преув"
+],
+"i": "img/lx/de84_U17_B1_2026-12-29/uebertreiben.webp",
+"s": "lesson"
 }
 ],
 "überweisen": [

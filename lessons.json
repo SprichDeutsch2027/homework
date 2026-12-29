@@ -1,5 +1,28 @@
 [
 {
+"slug": "de84_U17_B1_2026-12-29",
+"title": "Hochzeit & große Feste · урок 17",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de84_U17_B1_2026-12-29.html",
+"read": {
+"t": "Elf Flaschen Milch",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Lena braucht dich",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "de99_U17_A2_2026-12-29",
 "title": "Drogerie & Körperpflege · урок 17",
 "stufe": "A2",
@@ -71,18 +94,6 @@
 "a": 0,
 "v": 1
 }
-},
-{
-"slug": "de84_U17_B1_2026-12-29",
-"title": "Hochzeit & große Feste · урок 17",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-29",
-"date_h": "29.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "de18_U16_Starter_2026-12-29",

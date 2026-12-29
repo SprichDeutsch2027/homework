@@ -315,5 +315,16 @@
    "uk": "золоте весілля",
    "ru": "золотая свадьба"
   }
- ]
+ ],
+ "read": {
+  "t": "Elf Flaschen Milch",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Lena braucht dich",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de84_U17_B1_2026-12-29.html"
 }
