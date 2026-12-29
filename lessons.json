@@ -10,7 +10,18 @@
 "part1": true,
 "part2": true,
 "part3": true,
-"sec": "goethe"
+"hw": "https://sprichdeutsch2027.github.io/homework/a2_U7_hw_A2.html",
+"sec": "goethe",
+"read": {
+"t": "Der letzte Karton",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Paul und deine Wohnung",
+"a": 0,
+"v": 1
+}
 },
 {
 "slug": "a2_2_A2_2026-12-29",
