@@ -242,14 +242,15 @@
  ],
  "read": {
   "t": "Der letzte Karton",
-  "a": 1,
-  "v": 2,
-  "n": 0
+  "a": 4,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Paul und deine Wohnung",
   "a": 0,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/a2_U7_hw_A2.html"
 }
