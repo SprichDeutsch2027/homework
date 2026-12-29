@@ -1,0 +1,317 @@
+{
+ "slug": "de91_U14_A2_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de91_U14",
+ "level": "A2",
+ "title": "WG-Leben & Putzplan · урок 14",
+ "stufe": "A2",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "der Putzplan",
+   "f": "die Putzpläne",
+   "tr": "графік прибирання",
+   "ex": "Der Putzplan hängt an der Tür.",
+   "ext": "Графік прибирання висить на дверях.",
+   "k": "c"
+  },
+  {
+   "w": "putzen",
+   "f": "hat geputzt",
+   "tr": "мити, чистити, прибирати",
+   "ex": "Ich putze heute die Fenster.",
+   "ext": "Я сьогодні мию вікна.",
+   "k": "c"
+  },
+  {
+   "w": "aufräumen",
+   "f": "hat aufgeräumt",
+   "tr": "наводити лад, прибирати",
+   "ex": "Räum bitte deinen Tisch auf!",
+   "ext": "Прибери, будь ласка, на своєму столі!",
+   "k": "c"
+  },
+  {
+   "w": "den Müll rausbringen",
+   "f": "hat rausgebracht",
+   "tr": "виносити сміття",
+   "ex": "Wer bringt den Müll raus?",
+   "ext": "Хто винесе сміття?",
+   "k": "c"
+  },
+  {
+   "w": "einziehen",
+   "f": "ist eingezogen (→ der Einzug)",
+   "tr": "в’їжджати (у житло)",
+   "ex": "Meine Tante zieht im Mai ein.",
+   "ext": "Моя тітка в’їжджає у травні.",
+   "k": "c"
+  },
+  {
+   "w": "teilen",
+   "f": "hat geteilt",
+   "tr": "ділити, ділитися",
+   "ex": "Wir teilen uns ein Taxi.",
+   "ext": "Ми беремо одне таксі на двох.",
+   "k": "c"
+  },
+  {
+   "w": "sauber",
+   "tr": "чистий",
+   "ex": "Das Glas ist sauber.",
+   "ext": "Склянка чиста.",
+   "k": "c"
+  },
+  {
+   "w": "liegen lassen",
+   "f": "lässt liegen, hat liegen lassen",
+   "tr": "залишити лежати, забути",
+   "ex": "Er lässt immer alles liegen.",
+   "ext": "Він завжди все розкидає.",
+   "k": "c"
+  },
+  {
+   "w": "sich abwechseln",
+   "f": "hat sich abgewechselt (→ die Abwechslung)",
+   "tr": "чергуватися",
+   "ex": "Beim Kochen wechseln wir uns ab.",
+   "ext": "Ми готуємо по черзі.",
+   "k": "c"
+  },
+  {
+   "w": "der Abwasch",
+   "f": "nur Singular",
+   "tr": "миття посуду, брудний посуд",
+   "ex": "Der Abwasch dauert zehn Minuten.",
+   "ext": "Миття посуду триває десять хвилин.",
+   "k": "c"
+  },
+  {
+   "w": "beschriften",
+   "f": "hat beschriftet (→ die Schrift)",
+   "tr": "підписати (річ)",
+   "ex": "Beschrifte bitte deine Flasche!",
+   "ext": "Підпиши, будь ласка, свою пляшку!",
+   "k": "c"
+  },
+  {
+   "w": "das Klopapier",
+   "f": "nur Singular",
+   "tr": "туалетний папір",
+   "ex": "Wir brauchen neues Klopapier.",
+   "ext": "Нам потрібен новий туалетний папір.",
+   "k": "c"
+  },
+  {
+   "w": "das freie Zimmer",
+   "f": "die freien Zimmer",
+   "tr": "вільна кімната",
+   "ex": "Das freie Zimmer ist klein, aber hell.",
+   "ext": "Вільна кімната маленька, але світла.",
+   "k": "c"
+  },
+  {
+   "w": "dreckig",
+   "tr": "брудний",
+   "ex": "Deine Schuhe sind ganz dreckig!",
+   "ext": "Твої черевики геть брудні!",
+   "k": "c"
+  },
+  {
+   "w": "wegräumen",
+   "f": "hat weggeräumt",
+   "tr": "прибрати на місце",
+   "ex": "Räum bitte die Bücher weg!",
+   "ext": "Прибери, будь ласка, книжки!",
+   "k": "c"
+  },
+  {
+   "w": "die WG",
+   "f": "die WGs",
+   "tr": "спільна квартира, житло на кількох",
+   "ex": "Meine Cousine wohnt in einer WG.",
+   "ext": "Моя двоюрідна сестра живе в спільній квартирі.",
+   "k": "s"
+  },
+  {
+   "w": "dran sein",
+   "f": "ist dran gewesen",
+   "tr": "бути на черзі",
+   "ex": "Jetzt bist du dran!",
+   "ext": "Тепер твоя черга!",
+   "k": "s"
+  },
+  {
+   "w": "die Spülmaschine",
+   "f": "die Spülmaschinen",
+   "tr": "посудомийна машина",
+   "ex": "Die Spülmaschine ist wieder voll.",
+   "ext": "Посудомийка знову повна.",
+   "k": "s"
+  },
+  {
+   "w": "ausleihen",
+   "f": "hat ausgeliehen",
+   "tr": "позичити (річ)",
+   "ex": "Ich leihe mir ein Buch aus.",
+   "ext": "Я позичаю собі книжку.",
+   "k": "s"
+  },
+  {
+   "w": "sich ärgern über",
+   "f": "hat sich geärgert (+ Akk)",
+   "tr": "сердитися через",
+   "ex": "Ich ärgere mich über den Lärm.",
+   "ext": "Я серджуся через шум.",
+   "k": "s"
+  },
+  {
+   "w": "die Einkaufsliste",
+   "f": "die Einkaufslisten",
+   "tr": "список покупок",
+   "ex": "Milch steht auf der Einkaufsliste.",
+   "ext": "Молоко є у списку покупок.",
+   "k": "s"
+  },
+  {
+   "w": "der Kühlschrank",
+   "f": "die Kühlschränke",
+   "tr": "холодильник",
+   "ex": "Im Kühlschrank ist noch Käse.",
+   "ext": "У холодильнику ще є сир.",
+   "k": "s"
+  },
+  {
+   "w": "die Mitbewohnerin",
+   "f": "die Mitbewohnerinnen",
+   "tr": "сусідка по квартирі",
+   "ex": "Meine Mitbewohnerin kocht gut.",
+   "ext": "Моя сусідка по квартирі добре готує.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "der Putzplan",
+   "uk": "графік прибирання",
+   "ru": "график уборки"
+  },
+  {
+   "w": "putzen",
+   "uk": "мити, чистити, прибирати",
+   "ru": "мыть, чистить, убирать"
+  },
+  {
+   "w": "aufräumen",
+   "uk": "наводити лад, прибирати",
+   "ru": "наводить порядок, убирать"
+  },
+  {
+   "w": "den Müll rausbringen",
+   "uk": "виносити сміття",
+   "ru": "выносить мусор"
+  },
+  {
+   "w": "einziehen",
+   "uk": "в’їжджати (у житло)",
+   "ru": "въезжать (в жильё)"
+  },
+  {
+   "w": "teilen",
+   "uk": "ділити, ділитися",
+   "ru": "делить, делиться"
+  },
+  {
+   "w": "sauber",
+   "uk": "чистий",
+   "ru": "чистый"
+  },
+  {
+   "w": "liegen lassen",
+   "uk": "залишити лежати, забути",
+   "ru": "оставить лежать, забыть"
+  },
+  {
+   "w": "sich abwechseln",
+   "uk": "чергуватися",
+   "ru": "чередоваться, меняться по очереди"
+  },
+  {
+   "w": "der Abwasch",
+   "uk": "миття посуду, брудний посуд",
+   "ru": "мытьё посуды, грязная посуда"
+  },
+  {
+   "w": "beschriften",
+   "uk": "підписати (річ)",
+   "ru": "подписать (вещь)"
+  },
+  {
+   "w": "das Klopapier",
+   "uk": "туалетний папір",
+   "ru": "туалетная бумага"
+  },
+  {
+   "w": "das freie Zimmer",
+   "uk": "вільна кімната",
+   "ru": "свободная комната"
+  },
+  {
+   "w": "dreckig",
+   "uk": "брудний",
+   "ru": "грязный"
+  },
+  {
+   "w": "wegräumen",
+   "uk": "прибрати на місце",
+   "ru": "убрать на место"
+  },
+  {
+   "w": "die WG",
+   "uk": "спільна квартира, житло на кількох",
+   "ru": "совместно снимаемая квартира"
+  },
+  {
+   "w": "dran sein",
+   "uk": "бути на черзі",
+   "ru": "быть на очереди"
+  },
+  {
+   "w": "die Spülmaschine",
+   "uk": "посудомийна машина",
+   "ru": "посудомоечная машина"
+  },
+  {
+   "w": "ausleihen",
+   "uk": "позичити (річ)",
+   "ru": "одолжить (вещь)"
+  },
+  {
+   "w": "sich ärgern über",
+   "uk": "сердитися через",
+   "ru": "сердиться из-за"
+  },
+  {
+   "w": "die Einkaufsliste",
+   "uk": "список покупок",
+   "ru": "список покупок"
+  },
+  {
+   "w": "der Kühlschrank",
+   "uk": "холодильник",
+   "ru": "холодильник"
+  },
+  {
+   "w": "die Mitbewohnerin",
+   "uk": "сусідка по квартирі",
+   "ru": "соседка по квартире"
+  }
+ ]
+}
