@@ -1,0 +1,172 @@
+{
+ "n": 12,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "einschränken",
+   "w": "einschränken",
+   "tr": {
+    "uk": "обмежувати",
+    "ru": "ограничивать"
+   },
+   "ex": "Die Stadt will den Verkehr einschränken.",
+   "scene": "ein Poller und eine Schranke lassen nur ein einziges Auto in die Innenstadt, die anderen müssen warten"
+  },
+  {
+   "tl": "en",
+   "key": "on the phone",
+   "w": "on the phone",
+   "tr": {
+    "uk": "(розмовляти) по телефону",
+    "ru": "по телефону (разговаривать)"
+   },
+   "ex": "Mom is on the phone.",
+   "scene": "eine Mutter sitzt am Küchentisch und hält ein Telefon am Ohr, das Kind wartet neben ihr"
+  },
+  {
+   "tl": "en",
+   "key": "signal",
+   "w": "signal",
+   "tr": {
+    "uk": "сигнал, зв'язок",
+    "ru": "сигнал, связь"
+   },
+   "ex": "The signal is bad in the elevator.",
+   "scene": "Nahaufnahme eines Handys mit großen Empfangsbalken, von einem Funkmast kommen runde Wellen"
+  },
+  {
+   "tl": "en",
+   "key": "get cut off",
+   "w": "get cut off",
+   "tr": {
+    "uk": "перервалося (про дзвінок)",
+    "ru": "прервалось (о звонке)"
+   },
+   "ex": "We got cut off in the subway.",
+   "scene": "eine Frau in der U-Bahn schaut erschrocken auf ihr dunkles Handy, die gezeichnete Verbindungslinie ist durchgeschnitten"
+  },
+  {
+   "tl": "en",
+   "key": "you're breaking up",
+   "w": "You're breaking up",
+   "tr": {
+    "uk": "тебе погано чути, зв'язок переривається",
+    "ru": "тебя плохо слышно, связь прерывается"
+   },
+   "ex": "Sorry, you're breaking up.",
+   "scene": "ein Mann hält das Handy ans Ohr und runzelt die Stirn, die Schallwellen kommen nur bruchstückhaft an"
+  },
+  {
+   "tl": "en",
+   "key": "on mute",
+   "w": "on mute",
+   "tr": {
+    "uk": "з вимкненим мікрофоном",
+    "ru": "с выключенным микрофоном"
+   },
+   "ex": "You're on mute!",
+   "scene": "eine Frau spricht in einer Videokonferenz am Laptop, daneben groß ein durchgestrichenes Mikrofon-Symbol"
+  },
+  {
+   "tl": "en",
+   "key": "keep in touch",
+   "w": "keep in touch",
+   "tr": {
+    "uk": "підтримувати зв'язок",
+    "ru": "оставаться на связи"
+   },
+   "ex": "We keep in touch by text.",
+   "scene": "zwei Freundinnen in verschiedenen Städten halten Handys, zwischen ihnen fliegen Sprechblasen mit Herzen hin und her"
+  },
+  {
+   "tl": "en",
+   "key": "loud",
+   "w": "loud",
+   "tr": {
+    "uk": "гучний, голосно",
+    "ru": "громкий, шумно"
+   },
+   "ex": "The music is too loud.",
+   "scene": "eine riesige Lautsprecherbox dröhnt, eine Nachbarin hält sich beide Ohren zu"
+  },
+  {
+   "tl": "en",
+   "key": "voice",
+   "w": "a voice",
+   "tr": {
+    "uk": "голос",
+    "ru": "голос"
+   },
+   "ex": "She has a nice voice.",
+   "scene": "eine Sängerin mit geschlossenen Augen singt, aus ihrem Mund strömen sanfte bunte Klangwellen"
+  },
+  {
+   "tl": "en",
+   "key": "lead",
+   "w": "lead",
+   "tr": {
+    "uk": "очолювати, бути першим",
+    "ru": "возглавлять, быть первым"
+   },
+   "ex": "Two salons from Spain lead the list.",
+   "scene": "eine Läuferin in Rot liegt klar vor allen anderen Läufern auf der Rennbahn"
+  },
+  {
+   "tl": "en",
+   "key": "regular",
+   "w": "regular",
+   "tr": {
+    "uk": "постійний, регулярний",
+    "ru": "постоянный, регулярный"
+   },
+   "ex": "He is a regular customer.",
+   "scene": "eine Barista begrüßt lächelnd einen Stammgast und stellt ihm schon seine übliche Tasse hin"
+  },
+  {
+   "tl": "en",
+   "key": "figure",
+   "w": "a figure",
+   "tr": {
+    "uk": "показник, цифра",
+    "ru": "показатель, цифра"
+   },
+   "ex": "These figures are from May.",
+   "scene": "eine Analystin zeigt mit dem Stift auf einen einzelnen hervorgehobenen Balken in einem Diagramm ohne Beschriftung"
+  },
+  {
+   "tl": "en",
+   "key": "profit",
+   "w": "profit",
+   "tr": {
+    "uk": "прибуток",
+    "ru": "прибыль"
+   },
+   "ex": "The profit is small this year.",
+   "scene": "eine Waage mit zwei Schalen: links kleine Ausgaben, rechts ein größerer Münzhaufen, eine Ladenbesitzerin freut sich"
+  },
+  {
+   "tl": "en",
+   "key": "growth",
+   "w": "growth",
+   "tr": {
+    "uk": "зростання",
+    "ru": "рост"
+   },
+   "ex": "We are happy with the growth.",
+   "scene": "vier Pflanzen nebeneinander, jede höher als die vorige, darüber ein aufsteigender grüner Pfeil"
+  },
+  {
+   "tl": "en",
+   "key": "account",
+   "w": "an account",
+   "tr": {
+    "uk": "клієнт компанії",
+    "ru": "клиент компании"
+   },
+   "ex": "She works with three big accounts.",
+   "scene": "eine Agenturmitarbeiterin schüttelt drei Geschäftskunden vor verschiedenen Firmengebäuden die Hand"
+  }
+ ]
+}

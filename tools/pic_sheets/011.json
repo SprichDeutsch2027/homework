@@ -1,0 +1,172 @@
+{
+ "n": 11,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "wohnungsnot",
+   "w": "die Wohnungsnot",
+   "tr": {
+    "uk": "гостра нестача житла",
+    "ru": "острая нехватка жилья"
+   },
+   "ex": "Die Wohnungsnot trifft vor allem Familien.",
+   "scene": "eine lange Schlange aus Familien mit Kindern steht vor einer einzigen kleinen Wohnungstür"
+  },
+  {
+   "tl": "de",
+   "key": "altbau",
+   "w": "der Altbau",
+   "tr": {
+    "uk": "старий будинок, старий фонд",
+    "ru": "старый дом (до 1945), старый фонд"
+   },
+   "ex": "Im Altbau ist es im Sommer angenehm kühl.",
+   "scene": "ein altes Stadthaus mit Stuck, hohen Fenstern, Holztür und verzierten Balkonen"
+  },
+  {
+   "tl": "de",
+   "key": "gemeindebau",
+   "w": "der Gemeindebau",
+   "tr": {
+    "uk": "муніципальний житловий будинок (Відень)",
+    "ru": "муниципальный жилой дом (Вена)"
+   },
+   "ex": "Mein Onkel ist in einem Gemeindebau aufgewachsen.",
+   "scene": "eine große, schlichte Wohnanlage in Rosa mit vielen gleichen Fenstern und begrüntem Innenhof mit Wäscheleinen"
+  },
+  {
+   "tl": "de",
+   "key": "wohngemeinschaft",
+   "w": "die Wohngemeinschaft",
+   "tr": {
+    "uk": "спільно орендована квартира (WG)",
+    "ru": "совместно снимаемая квартира (WG)"
+   },
+   "ex": "In unserer Wohngemeinschaft kocht jeden Tag jemand anders.",
+   "scene": "vier junge Leute kochen zusammen in einer bunten Küche, im Flur stehen viele verschiedene Schuhe"
+  },
+  {
+   "tl": "de",
+   "key": "leerstand",
+   "w": "der Leerstand",
+   "tr": {
+    "uk": "порожнє житло, простій приміщень",
+    "ru": "пустующее жильё, простой помещений"
+   },
+   "ex": "Der Leerstand in der Altstadt nimmt zu.",
+   "scene": "ein leeres Haus mit staubigen Schaufenstern und geschlossenen Rollläden zwischen belebten Häusern"
+  },
+  {
+   "tl": "de",
+   "key": "betriebskosten",
+   "w": "die Betriebskosten",
+   "tr": {
+    "uk": "комунальні витрати на будинок",
+    "ru": "коммунальные расходы по дому"
+   },
+   "ex": "Die Betriebskosten sind heuer stark gestiegen.",
+   "scene": "ein kleines Hausmodell, ringsum Symbole für Wassertropfen, Heizkörper, Mülltonne und Glühbirne, davor Münzstapel"
+  },
+  {
+   "tl": "de",
+   "key": "kurzzeitvermietung",
+   "w": "die Kurzzeitvermietung",
+   "tr": {
+    "uk": "короткострокова оренда житла",
+    "ru": "краткосрочная сдача жилья"
+   },
+   "ex": "Viele Städte wollen die Kurzzeitvermietung begrenzen.",
+   "scene": "eine Gastgeberin übergibt einem Touristenpaar mit Rollkoffern den Schlüssel an der Tür einer Ferienwohnung"
+  },
+  {
+   "tl": "de",
+   "key": "städtetrip",
+   "w": "der Städtetrip",
+   "tr": {
+    "uk": "коротка поїздка до міста",
+    "ru": "короткая поездка в город"
+   },
+   "ex": "Für einen Städtetrip genügt ein kleiner Koffer.",
+   "scene": "eine Frau mit kleinem Koffer und Kamera spaziert fröhlich durch eine Altstadt mit Dom"
+  },
+  {
+   "tl": "de",
+   "key": "massentourismus",
+   "w": "der Massentourismus",
+   "tr": {
+    "uk": "масовий туризм",
+    "ru": "массовый туризм"
+   },
+   "ex": "Der Massentourismus schadet der Umwelt.",
+   "scene": "ein kleiner Platz ist völlig überfüllt mit Touristen, Selfie-Stangen und Reisebussen, daneben ein genervter Bewohner"
+  },
+  {
+   "tl": "de",
+   "key": "erholung",
+   "w": "die Erholung",
+   "tr": {
+    "uk": "відпочинок, відновлення сил",
+    "ru": "отдых, восстановление сил"
+   },
+   "ex": "Ein Wochenende im Wald ist echte Erholung.",
+   "scene": "ein Mann liegt entspannt mit geschlossenen Augen in einer Hängematte im grünen Wald"
+  },
+  {
+   "tl": "de",
+   "key": "maßnahmen ergreifen",
+   "w": "Maßnahmen ergreifen",
+   "tr": {
+    "uk": "вживати заходів",
+    "ru": "принимать меры"
+   },
+   "ex": "Die Firma ergreift Maßnahmen gegen Stress.",
+   "scene": "eine Chefin stellt im Büro Pflanzen und einen Ruhesessel auf, neben ihr eine Liste mit Häkchen"
+  },
+  {
+   "tl": "de",
+   "key": "zur verfügung stellen",
+   "w": "zur Verfügung stellen",
+   "tr": {
+    "uk": "надавати в розпорядження",
+    "ru": "предоставлять в распоряжение"
+   },
+   "ex": "Das Hotel stellt den Gästen Räder zur Verfügung.",
+   "scene": "ein Hotelangestellter zeigt Gästen eine Reihe Fahrräder vor dem Hotel und reicht einen Fahrradhelm"
+  },
+  {
+   "tl": "de",
+   "key": "kritik üben",
+   "w": "Kritik üben",
+   "tr": {
+    "uk": "критикувати (an + D)",
+    "ru": "критиковать (an + D)"
+   },
+   "ex": "Die Mieter üben Kritik an der Hausverwaltung.",
+   "scene": "verärgerte Mieter zeigen dem Hausverwalter einen großen Riss in der Wand des Treppenhauses, Daumen nach unten"
+  },
+  {
+   "tl": "de",
+   "key": "leisten",
+   "w": "sich leisten",
+   "tr": {
+    "uk": "дозволити собі (фінансово)",
+    "ru": "позволить себе (финансово)"
+   },
+   "ex": "Diese Reise kann ich mir nicht leisten.",
+   "scene": "ein Mann schaut sehnsüchtig auf ein Strandbild im Reisebüro und zeigt seine leere Geldbörse"
+  },
+  {
+   "tl": "de",
+   "key": "verdrängen",
+   "w": "verdrängen",
+   "tr": {
+    "uk": "витісняти",
+    "ru": "вытеснять"
+   },
+   "ex": "Souvenirläden verdrängen die Bäckereien.",
+   "scene": "ein riesiger Souvenirladen schiebt eine kleine Bäckerei zur Seite, der Bäcker stemmt sich dagegen"
+  }
+ ]
+}

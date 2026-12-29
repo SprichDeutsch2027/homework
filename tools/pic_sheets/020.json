@@ -1,0 +1,172 @@
+{
+ "n": 20,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "hochzeitstag",
+   "w": "der Hochzeitstag",
+   "tr": {
+    "uk": "день весілля, річниця весілля",
+    "ru": "день свадьбы, годовщина свадьбы"
+   },
+   "ex": "Morgen ist unser Hochzeitstag.",
+   "scene": "ein Ehepaar sitzt bei Kerzenlicht, er schenkt ihr Rosen, an der Wand hängt ihr Hochzeitsfoto"
+  },
+  {
+   "tl": "de",
+   "key": "gästeliste",
+   "w": "die Gästeliste",
+   "tr": {
+    "uk": "список гостей",
+    "ru": "список гостей"
+   },
+   "ex": "Du stehst auf der Gästeliste.",
+   "scene": "ein Empfangsherr am Festeingang hakt auf einem Klemmbrett kleine Porträtbilder ab, Gäste warten"
+  },
+  {
+   "tl": "de",
+   "key": "tanzkurs",
+   "w": "der Tanzkurs",
+   "tr": {
+    "uk": "курс танців",
+    "ru": "курс танцев"
+   },
+   "ex": "Der Tanzkurs ist heute.",
+   "scene": "eine Tanzlehrerin zeigt mehreren Paaren im Spiegelsaal die Schritte, Fußabdrücke auf dem Boden"
+  },
+  {
+   "tl": "de",
+   "key": "hören",
+   "w": "hören",
+   "tr": {
+    "uk": "слухати",
+    "ru": "слушать"
+   },
+   "ex": "Ich höre gern Musik.",
+   "scene": "ein Mädchen mit großen Kopfhörern liegt mit geschlossenen Augen auf dem Teppich, Musiknoten um sie herum"
+  },
+  {
+   "tl": "de",
+   "key": "spazieren gehen",
+   "w": "spazieren gehen",
+   "tr": {
+    "uk": "гуляти",
+    "ru": "гулять"
+   },
+   "ex": "Wir gehen gern spazieren.",
+   "scene": "ein älteres Paar geht Arm in Arm gemütlich durch einen herbstlichen Park"
+  },
+  {
+   "tl": "en",
+   "key": "at the last minute",
+   "w": "at the last minute /æt ðə læst ˈmɪnət/",
+   "tr": {
+    "ru": "в последний момент",
+    "uk": "в останній момент"
+   },
+   "ex": "He called at the last minute.",
+   "scene": "eine Frau springt gerade noch durch die schließende Zugtür, der Schaffner hebt schon die Kelle"
+  },
+  {
+   "tl": "en",
+   "key": "move",
+   "w": "move /muv/ (moved; move it to Friday)",
+   "tr": {
+    "ru": "перенести (встречу)",
+    "uk": "перенести (зустріч)"
+   },
+   "ex": "Can we move it to Friday?",
+   "scene": "eine Hand schiebt auf einem leeren Kalenderblatt einen roten Magneten von einem Feld ins nächste"
+  },
+  {
+   "tl": "en",
+   "key": "put off",
+   "w": "put off /pʊt ɔf/ (put – put – put; put it off)",
+   "tr": {
+    "ru": "отложить",
+    "uk": "відкласти"
+   },
+   "ex": "Don't put off your homework.",
+   "scene": "ein Junge spielt am Computer und schiebt den Stapel Hausaufgaben weit von sich weg"
+  },
+  {
+   "tl": "en",
+   "key": "suit",
+   "w": "suit /sut/ (suits; It suits me)",
+   "tr": {
+    "ru": "подходить (о времени)",
+    "uk": "підходити (про час)"
+   },
+   "ex": "Does Monday suit you?",
+   "scene": "zwei Kolleginnen vergleichen ihre Kalender, dasselbe Feld ist bei beiden grün, beide zeigen Daumen hoch"
+  },
+  {
+   "tl": "en",
+   "key": "something's come up",
+   "w": "Something's come up /ˈsʌmθɪŋz kʌm ʌp/ (фраза)",
+   "tr": {
+    "ru": "кое-что случилось, появились дела",
+    "uk": "дещо сталося, з'явилися справи"
+   },
+   "ex": "Sorry, something's come up.",
+   "scene": "eine Frau im Restaurant bekommt einen dringenden Anruf, springt auf und greift hastig zum Mantel"
+  },
+  {
+   "tl": "en",
+   "key": "i can't make it",
+   "w": "I can't make it /aɪ kænt ˈmeɪk ɪt/ (фраза)",
+   "tr": {
+    "ru": "у меня не получится прийти",
+    "uk": "у мене не вийде прийти"
+   },
+   "ex": "I can't make it on Friday.",
+   "scene": "ein Mann mit Gipsbein auf dem Sofa sagt am Telefon bedauernd ab, seine Freunde feiern ohne ihn"
+  },
+  {
+   "tl": "de",
+   "key": "verkäufer",
+   "w": "der Verkäufer",
+   "tr": {
+    "uk": "продавець",
+    "ru": "продавец"
+   },
+   "ex": "Der Verkäufer ist sehr nett.",
+   "scene": "ein freundlicher Verkäufer mit Schürze steht hinter der Ladentheke und zeigt einer Kundin ein Hemd"
+  },
+  {
+   "tl": "de",
+   "key": "runtergehen",
+   "w": "runtergehen (mit dem Preis)",
+   "tr": {
+    "uk": "знизити ціну, поступитися",
+    "ru": "снизить цену, уступить"
+   },
+   "ex": "Er geht mit dem Preis runter.",
+   "scene": "auf dem Flohmarkt senkt ein Händler die flache Hand nach unten, daneben ein hoher und ein kleiner Münzstapel"
+  },
+  {
+   "tl": "de",
+   "key": "preisschild",
+   "w": "das Preisschild",
+   "tr": {
+    "uk": "цінник",
+    "ru": "ценник"
+   },
+   "ex": "Auf dem Preisschild steht drei Euro.",
+   "scene": "Nahaufnahme eines leeren Papieranhängers an einer Schnur an einer Vase, daneben drei Münzen"
+  },
+  {
+   "tl": "de",
+   "key": "gut erhalten",
+   "w": "gut erhalten",
+   "tr": {
+    "uk": "у доброму стані",
+    "ru": "в хорошем состоянии"
+   },
+   "ex": "Das Sofa ist gut erhalten.",
+   "scene": "ein gebrauchtes, aber sauberes und unbeschädigtes Sofa auf dem Flohmarkt, eine Käuferin prüft zufrieden den Stoff"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "n": 16,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "verdienen",
+   "w": "verdienen",
+   "tr": {
+    "uk": "заробляти",
+    "ru": "зарабатывать"
+   },
+   "ex": "Sie verdient jetzt mehr als früher.",
+   "scene": "eine Köchin bekommt vom Chef einen Umschlag mit Geldscheinen und lächelt"
+  },
+  {
+   "tl": "de",
+   "key": "eine stelle suchen",
+   "w": "eine Stelle suchen",
+   "tr": {
+    "uk": "шукати роботу",
+    "ru": "искать работу"
+   },
+   "ex": "Mein Bruder sucht eine Stelle als Fahrer.",
+   "scene": "ein Mann blättert mit Rotstift in Stellenanzeigen, auf dem Laptop Symbole von LKW, Kochmütze und Aktentasche"
+  },
+  {
+   "tl": "de",
+   "key": "überstunden machen",
+   "w": "Überstunden machen",
+   "tr": {
+    "uk": "працювати понаднормово",
+    "ru": "работать сверхурочно"
+   },
+   "ex": "Vor Weihnachten machen alle Überstunden.",
+   "scene": "ein Mann arbeitet allein am Schreibtisch, draußen dunkle Nacht, die anderen Schreibtische sind leer"
+  },
+  {
+   "tl": "de",
+   "key": "in teilzeit",
+   "w": "in Teilzeit",
+   "tr": {
+    "uk": "на неповний день",
+    "ru": "на неполный день"
+   },
+   "ex": "Sie arbeitet in Teilzeit.",
+   "scene": "eine Frau verlässt mittags fröhlich das Büro, während die Kollegen weiterarbeiten, eine Uhr ist halb eingefärbt"
+  },
+  {
+   "tl": "de",
+   "key": "krankmelden",
+   "w": "sich krankmelden",
+   "tr": {
+    "uk": "повідомити, що захворів",
+    "ru": "сообщить, что заболел"
+   },
+   "ex": "Bitte melden Sie sich bis acht krank.",
+   "scene": "ein Mann mit Fieberthermometer und Schal liegt im Bett und telefoniert mit seiner Chefin"
+  },
+  {
+   "tl": "de",
+   "key": "flexibel",
+   "w": "flexibel",
+   "tr": {
+    "uk": "гнучкий",
+    "ru": "гибкий"
+   },
+   "ex": "Meine Arbeitszeit ist flexibel.",
+   "scene": "eine Frau verschiebt auf einer großen Uhr ohne Ziffern die farbigen Arbeitsblöcke, wie es ihr passt"
+  },
+  {
+   "tl": "de",
+   "key": "bezahlt",
+   "w": "bezahlt",
+   "tr": {
+    "uk": "оплачений",
+    "ru": "оплаченный"
+   },
+   "ex": "Der Urlaub ist bezahlt.",
+   "scene": "eine Angestellte liegt am Strand im Liegestuhl, währenddessen fallen Münzen in ihr Sparschwein"
+  },
+  {
+   "tl": "en",
+   "key": "stairs",
+   "w": "the stairs /stɛrz/",
+   "tr": {
+    "ru": "лестница",
+    "uk": "сход"
+   },
+   "ex": "The stairs are very old.",
+   "scene": "eine alte knarrende Holztreppe mit abgenutzten Stufen und Geländer in einem alten Haus"
+  },
+  {
+   "tl": "en",
+   "key": "corner",
+   "w": "a corner /ˈkɔrnər/",
+   "tr": {
+    "ru": "угол",
+    "uk": "кут"
+   },
+   "ex": "The lamp is in the corner.",
+   "scene": "eine Stehlampe leuchtet genau dort, wo zwei Wände eines Zimmers zusammentreffen"
+  },
+  {
+   "tl": "en",
+   "key": "hall",
+   "w": "the hall /hɔl/",
+   "tr": {
+    "ru": "коридор, прихожая",
+    "uk": "коридор, передпокій"
+   },
+   "ex": "Leave your coat in the hall.",
+   "scene": "ein schmaler Hausflur mit Garderobe, Mantel am Haken, Schuhregal und Türen auf beiden Seiten"
+  },
+  {
+   "tl": "en",
+   "key": "on the second floor°",
+   "w": "on the second floor°",
+   "tr": {
+    "uk": "на другому поверсі",
+    "ru": "на втором этаже"
+   },
+   "ex": "We live on the second floor.",
+   "scene": "ein Haus im Querschnitt mit drei Etagen, die mittlere direkt über dem Erdgeschoss leuchtet, eine Familie winkt"
+  },
+  {
+   "tl": "en",
+   "key": "look for°",
+   "w": "look for°",
+   "tr": {
+    "uk": "шукати",
+    "ru": "искать"
+   },
+   "ex": "I'm looking for my phone.",
+   "scene": "eine Frau kniet und schaut unter das Sofa, Kissen liegen durcheinander, ihr Handy liegt hinter ihr"
+  },
+  {
+   "tl": "en",
+   "key": "cozy°",
+   "w": "cozy°",
+   "tr": {
+    "uk": "затишний",
+    "ru": "уютный"
+   },
+   "ex": "Your room is so cozy!",
+   "scene": "ein kleines Zimmer mit Kamin, Wolldecke, Kerzen, Kissen und schlafender Katze"
+  },
+  {
+   "tl": "en",
+   "key": "quiet°",
+   "w": "quiet°",
+   "tr": {
+    "uk": "тихий",
+    "ru": "тихий"
+   },
+   "ex": "It's a quiet street.",
+   "scene": "eine leere Dorfstraße mit Bäumen im Abendlicht, eine Katze schläft mitten auf dem Weg"
+  },
+  {
+   "tl": "en",
+   "key": "stairs°",
+   "w": "the stairs°",
+   "tr": {
+    "uk": "сходи",
+    "ru": "лестница"
+   },
+   "ex": "The stairs are over there.",
+   "scene": "eine Frau zeigt einem Besucher im modernen Bürogebäude mit ausgestrecktem Arm die Treppe am Ende der Halle"
+  }
+ ]
+}

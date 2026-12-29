@@ -1,0 +1,172 @@
+{
+ "n": 13,
+ "date": "2026-12-29",
+ "done": false,
+ "items": [
+  {
+   "tl": "en",
+   "key": "sell",
+   "w": "sell",
+   "tr": {
+    "uk": "продавати",
+    "ru": "продавать"
+   },
+   "ex": "They sell soap at the airport.",
+   "scene": "eine Verkäuferin an einem Flughafenstand reicht einer Reisenden Seife und nimmt Geld entgegen"
+  },
+  {
+   "tl": "de",
+   "key": "schwimmbad",
+   "w": "das Schwimmbad",
+   "tr": {
+    "uk": "басейн",
+    "ru": "бассейн"
+   },
+   "ex": "Das Schwimmbad ist heute voll.",
+   "scene": "ein großes blaues Schwimmbecken in einer Halle mit Bahnen, Startblöcken und vielen Schwimmern"
+  },
+  {
+   "tl": "de",
+   "key": "nachsehen",
+   "w": "nachsehen",
+   "tr": {
+    "uk": "перевірити, подивитися",
+    "ru": "проверить, посмотреть"
+   },
+   "ex": "Ich sehe mal nach.",
+   "scene": "eine Verkäuferin öffnet im Lager eine Schublade und schaut suchend hinein, ein Kunde wartet am Tresen"
+  },
+  {
+   "tl": "de",
+   "key": "steckdose",
+   "w": "die Steckdose",
+   "tr": {
+    "uk": "розетка",
+    "ru": "розетка"
+   },
+   "ex": "Die Steckdose ist hinter dem Sofa.",
+   "scene": "Nahaufnahme einer weißen Steckdose an der Wand hinter einem Sofa, ein Stecker liegt daneben"
+  },
+  {
+   "tl": "de",
+   "key": "undicht",
+   "w": "undicht",
+   "tr": {
+    "uk": "що протікає",
+    "ru": "протекающий, негерметичный"
+   },
+   "ex": "Das Rohr ist undicht.",
+   "scene": "ein Rohr unter dem Waschbecken hat einen Riss, Wasser tropft in einen Eimer"
+  },
+  {
+   "tl": "de",
+   "key": "foto schicken",
+   "w": "das Foto schicken",
+   "tr": {
+    "uk": "надіслати фото",
+    "ru": "отправить фото"
+   },
+   "ex": "Schick mir ein Foto!",
+   "scene": "eine Frau tippt am Handy auf Senden, ein Urlaubsfoto fliegt mit einem Pfeil zu einem anderen Handy"
+  },
+  {
+   "tl": "de",
+   "key": "wasser abstellen",
+   "w": "das Wasser abstellen",
+   "tr": {
+    "uk": "перекрити воду",
+    "ru": "перекрыть воду"
+   },
+   "ex": "Stell bitte das Wasser ab!",
+   "scene": "eine Hand dreht im Keller das rote Handrad an einer Wasserleitung zu"
+  },
+  {
+   "tl": "de",
+   "key": "dichtung",
+   "w": "die Dichtung",
+   "tr": {
+    "uk": "прокладка, ущільнювач",
+    "ru": "прокладка, уплотнитель"
+   },
+   "ex": "Die Dichtung ist alt.",
+   "scene": "Nahaufnahme: Finger halten einen kleinen schwarzen Gummiring neben einem zerlegten Wasserhahn"
+  },
+  {
+   "tl": "de",
+   "key": "den geist aufgeben",
+   "w": "den Geist aufgeben",
+   "tr": {
+    "uk": "«померти» (про техніку), зламатися",
+    "ru": "«умереть» (о технике), сломаться"
+   },
+   "ex": "Mein Toaster hat den Geist aufgegeben.",
+   "scene": "ein alter Toaster raucht und fällt auseinander, ein kleiner Geist schwebt aus ihm heraus"
+  },
+  {
+   "tl": "de",
+   "key": "zwei linke hände haben",
+   "w": "zwei linke Hände haben",
+   "tr": {
+    "uk": "бути незграбним у майструванні",
+    "ru": "иметь руки не из того места"
+   },
+   "ex": "Mein Bruder hat zwei linke Hände.",
+   "scene": "ein ungeschickter Mann hat ein Regal völlig schief aufgebaut und sich den Daumen mit dem Hammer getroffen"
+  },
+  {
+   "tl": "de",
+   "key": "anfahrtskosten",
+   "w": "die Anfahrtskosten",
+   "tr": {
+    "uk": "плата за виїзд майстра",
+    "ru": "плата за выезд мастера"
+   },
+   "ex": "Die Anfahrtskosten sind hoch.",
+   "scene": "ein Handwerker steigt aus seinem Lieferwagen, eine gestrichelte Strecke führt zum Haus, darüber Münzen"
+  },
+  {
+   "tl": "de",
+   "key": "entlüften",
+   "w": "entlüften",
+   "tr": {
+    "uk": "спустити повітря (з батареї)",
+    "ru": "спустить воздух (из батареи)"
+   },
+   "ex": "Ich entlüfte die Heizung im Herbst.",
+   "scene": "eine Hand öffnet mit einem kleinen Schlüssel das Ventil am Heizkörper, Luft zischt in einen Becher"
+  },
+  {
+   "tl": "de",
+   "key": "dekorieren",
+   "w": "dekorieren",
+   "tr": {
+    "uk": "прикрашати",
+    "ru": "украшать"
+   },
+   "ex": "Wir dekorieren das Zimmer.",
+   "scene": "Freunde hängen bunte Girlanden und Luftballons in einem Wohnzimmer auf"
+  },
+  {
+   "tl": "de",
+   "key": "playlist",
+   "w": "die Playlist",
+   "tr": {
+    "uk": "плейлист",
+    "ru": "плейлист"
+   },
+   "ex": "Deine Playlist ist super.",
+   "scene": "ein Handy mit einer Liste kleiner bunter Albumbilder, Kopfhörer daneben, Musiknoten schweben darüber"
+  },
+  {
+   "tl": "de",
+   "key": "geburtstagskind",
+   "w": "das Geburtstagskind",
+   "tr": {
+    "uk": "іменинник, іменинниця",
+    "ru": "именинник, именинница"
+   },
+   "ex": "Wo ist das Geburtstagskind?",
+   "scene": "ein lachendes Kind mit Krone sitzt vor einer Torte mit Kerzen, alle Gäste zeigen auf es"
+  }
+ ]
+}
