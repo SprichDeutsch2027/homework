@@ -1,0 +1,1255 @@
+[
+ {
+  "id": "de18_U16_part1_part2_part3_0",
+  "s": "Meine Straße ist klein. — Ist sie alt? — Ja, sehr.",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_1",
+  "s": "Herr WeberMax, wo ist die Post?",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_2",
+  "s": "Ich habe nur eine .",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_3",
+  "s": "Ist die noch rot?",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_4",
+  "s": "Aber das ist so klein!",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_5",
+  "s": "MaxGehen Sie bitte nach !",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_6",
+  "s": "Der Bus ist dort.",
+  "lv": "A1",
+  "tr": {
+   "ru": "Автобус там.",
+   "uk": "Автобус там."
+  },
+  "ch": [
+   {
+    "t": "Der Bus",
+    "r": "S"
+   },
+   {
+    "t": "ist",
+    "r": "V"
+   },
+   {
+    "t": "dort",
+    "r": "L"
+   },
+   {
+    "t": ".",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "Глагол «ist» — на 2-м месте, перед ним подлежащее «Der Bus».",
+    "Место «dort» — после глагола. По-русски «есть» пропускают, по-немецки «ist» нужен всегда."
+   ],
+   "uk": [
+    "Дієслово «ist» — на 2-му місці, перед ним підмет «Der Bus».",
+    "Місце «dort» — після дієслова. Українською «є» часто пропускають, а «ist» потрібне завжди."
+   ]
+  },
+  "var": [
+   {
+    "k": "other",
+    "s": "Dort ist der Bus.",
+    "ru": "Там автобус.",
+    "uk": "Там автобус."
+   },
+   {
+    "k": "complex",
+    "s": "Der Bus steht schon dort drüben.",
+    "ru": "Автобус уже стоит вон там.",
+    "uk": "Автобус уже стоїть он там."
+   }
+  ],
+  "gr": [
+   "sein",
+   "artikel"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Die Schule ___ hier. (sein)",
+    "a": "ist",
+    "ru": "Школа здесь.",
+    "uk": "Школа тут."
+   },
+   {
+    "t": "pick",
+    "q": "___ Taxi ist da.",
+    "o": [
+     "Das",
+     "Der",
+     "Die"
+    ],
+    "a": 0,
+    "ru": "Такси — das Taxi.",
+    "uk": "Таксі — das Taxi."
+   },
+   {
+    "t": "order",
+    "w": [
+     "heute",
+     "Der Arzt",
+     "hier",
+     "ist"
+    ],
+    "a": "Der Arzt ist heute hier.",
+    "ru": "Врач сегодня здесь.",
+    "uk": "Лікар сьогодні тут."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_7",
+  "s": "Max✍️ Dann kommt die .",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_8",
+  "s": "Wie alt ist ?",
+  "skip": "frag"
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_9",
+  "s": "Max, was ist hier links?",
+  "lv": "A1",
+  "tr": {
+   "ru": "Макс, что здесь слева?",
+   "uk": "Максе, що тут ліворуч?"
+  },
+  "ch": [
+   {
+    "t": "Max",
+    "r": "X"
+   },
+   {
+    "t": ",",
+    "r": "P"
+   },
+   {
+    "t": "was",
+    "r": "W"
+   },
+   {
+    "t": "ist",
+    "r": "V"
+   },
+   {
+    "t": "hier",
+    "r": "L"
+   },
+   {
+    "t": "links",
+    "r": "L"
+   },
+   {
+    "t": "?",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "«Max» — обращение, оно стоит отдельно, за запятой.",
+    "Вопрос начинается со слова «was», сразу за ним — глагол «ist»."
+   ],
+   "uk": [
+    "«Max» — звертання, воно стоїть окремо, за комою.",
+    "Запитання починається зі слова «was», одразу за ним — дієслово «ist»."
+   ]
+  },
+  "var": [
+   {
+    "k": "simple",
+    "s": "Was ist links?",
+    "ru": "Что слева?",
+    "uk": "Що ліворуч?"
+   },
+   {
+    "k": "complex",
+    "s": "Max, weißt du, was hier links ist?",
+    "ru": "Макс, ты знаешь, что здесь слева?",
+    "uk": "Максе, ти знаєш, що тут ліворуч?"
+   }
+  ],
+  "gr": [
+   "fragen",
+   "sein"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "___ ist das? — Das ist ein Museum.",
+    "a": "Was",
+    "ru": "Что это? — Это музей.",
+    "uk": "Що це? — Це музей."
+   },
+   {
+    "t": "pick",
+    "q": "Wo ___ die Kinder?",
+    "o": [
+     "sind",
+     "ist",
+     "seid"
+    ],
+    "a": 0,
+    "ru": "Детей много — sind.",
+    "uk": "Дітей багато — sind."
+   },
+   {
+    "t": "order",
+    "w": [
+     "heute",
+     "ist",
+     "offen",
+     "Was",
+     "?"
+    ],
+    "a": "Was ist heute offen?",
+    "ru": "Что сегодня открыто?",
+    "uk": "Що сьогодні відчинено?"
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_10",
+  "s": "Es ist neu!",
+  "lv": "A1",
+  "tr": {
+   "ru": "Оно новое!",
+   "uk": "Воно нове!"
+  },
+  "ch": [
+   {
+    "t": "Es",
+    "r": "S"
+   },
+   {
+    "t": "ist",
+    "r": "V"
+   },
+   {
+    "t": "neu",
+    "r": "O"
+   },
+   {
+    "t": "!",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "«Es» стоит вместо слова с das, например das Schild.",
+    "Глагол «ist» — на 2-м месте, признак «neu» — в конце и не меняется."
+   ],
+   "uk": [
+    "«Es» стоїть замість слова з das, наприклад das Schild.",
+    "Дієслово «ist» — на 2-му місці, ознака «neu» — у кінці й не змінюється."
+   ]
+  },
+  "var": [
+   {
+    "k": "other",
+    "s": "Das ist neu!",
+    "ru": "Это новое!",
+    "uk": "Це нове!"
+   },
+   {
+    "k": "complex",
+    "s": "Es ist ganz neu.",
+    "ru": "Оно совсем новое.",
+    "uk": "Воно зовсім нове."
+   }
+  ],
+  "gr": [
+   "sein",
+   "artikel"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Das Hotel? ___ ist teuer.",
+    "a": "Es",
+    "ru": "Отель? Он дорогой.",
+    "uk": "Готель? Він дорогий."
+   },
+   {
+    "t": "pick",
+    "q": "Die Lampe? ___ ist schön.",
+    "o": [
+     "Sie",
+     "Es",
+     "Er"
+    ],
+    "a": 0,
+    "ru": "die Lampe → sie.",
+    "uk": "die Lampe → sie."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Das Handy",
+     "sehr",
+     "ist",
+     "alt"
+    ],
+    "a": "Das Handy ist sehr alt.",
+    "ru": "Телефон очень старый.",
+    "uk": "Телефон дуже старий."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_11",
+  "s": "Aber er ist alt.",
+  "lv": "A1",
+  "tr": {
+   "ru": "Но он старый.",
+   "uk": "Але він старий."
+  },
+  "ch": [
+   {
+    "t": "Aber",
+    "r": "K"
+   },
+   {
+    "t": "er",
+    "r": "S"
+   },
+   {
+    "t": "ist",
+    "r": "V"
+   },
+   {
+    "t": "alt",
+    "r": "O"
+   },
+   {
+    "t": ".",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "«Aber» только соединяет и места не занимает: после него обычный порядок.",
+    "«er» — слово с der, глагол «ist» — сразу за ним."
+   ],
+   "uk": [
+    "«Aber» лише з’єднує й місця не займає: після нього звичайний порядок.",
+    "«er» — слово з der, дієслово «ist» — одразу за ним."
+   ]
+  },
+  "var": [
+   {
+    "k": "other",
+    "s": "Er ist aber alt.",
+    "ru": "А он старый.",
+    "uk": "А він старий."
+   },
+   {
+    "k": "complex",
+    "s": "Trotzdem ist er schön, obwohl er alt ist.",
+    "ru": "Всё равно он красивый, хотя и старый.",
+    "uk": "Усе одно він гарний, хоча й старий."
+   }
+  ],
+  "gr": [
+   "sein",
+   "artikel"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Der Kaffee ist gut, aber ___ ist kalt.",
+    "a": "er",
+    "ru": "Кофе хороший, но он холодный.",
+    "uk": "Кава добра, але вона холодна."
+   },
+   {
+    "t": "pick",
+    "q": "Ich bin müde, aber ___.",
+    "o": [
+     "ich arbeite",
+     "arbeite ich",
+     "ich arbeiten"
+    ],
+    "a": 0,
+    "ru": "После aber порядок обычный.",
+    "uk": "Після aber порядок звичайний."
+   },
+   {
+    "t": "order",
+    "w": [
+     "teuer",
+     "aber",
+     "Das Haus ist schön,",
+     "es ist"
+    ],
+    "a": "Das Haus ist schön, aber es ist teuer.",
+    "ru": "Дом красивый, но он дорогой.",
+    "uk": "Будинок гарний, але він дорогий."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_12",
+  "s": "Max, sie sind so schön!",
+  "lv": "A1",
+  "tr": {
+   "ru": "Макс, они такие красивые!",
+   "uk": "Максе, вони такі гарні!"
+  },
+  "ch": [
+   {
+    "t": "Max",
+    "r": "X"
+   },
+   {
+    "t": ",",
+    "r": "P"
+   },
+   {
+    "t": "sie",
+    "r": "S"
+   },
+   {
+    "t": "sind",
+    "r": "V"
+   },
+   {
+    "t": "so schön",
+    "r": "O"
+   },
+   {
+    "t": "!",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "«sie» с маленькой буквы и «sind» — это «они», их много.",
+    "«so» стоит прямо перед признаком и усиливает его: «so schön»."
+   ],
+   "uk": [
+    "«sie» з малої літери та «sind» — це «вони», їх багато.",
+    "«so» стоїть просто перед ознакою й підсилює її: «so schön»."
+   ]
+  },
+  "var": [
+   {
+    "k": "simple",
+    "s": "Sie sind schön!",
+    "ru": "Они красивые!",
+    "uk": "Вони гарні!"
+   },
+   {
+    "k": "complex",
+    "s": "Max, wie schön sie sind!",
+    "ru": "Макс, какие они красивые!",
+    "uk": "Максе, які вони гарні!"
+   }
+  ],
+  "gr": [
+   "sein",
+   "plural"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Die Schuhe? Sie ___ zu klein. (sein)",
+    "a": "sind",
+    "ru": "Туфли? Они слишком маленькие.",
+    "uk": "Туфлі? Вони замалі."
+   },
+   {
+    "t": "pick",
+    "q": "Die Bilder sind neu. ___ sind schön.",
+    "o": [
+     "Sie",
+     "Es",
+     "Er"
+    ],
+    "a": 0,
+    "ru": "Много → sie sind.",
+    "uk": "Багато → sie sind."
+   },
+   {
+    "t": "order",
+    "w": [
+     "sind",
+     "so",
+     "Die Straßen",
+     "lang"
+    ],
+    "a": "Die Straßen sind so lang.",
+    "ru": "Улицы такие длинные.",
+    "uk": "Вулиці такі довгі."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_13",
+  "s": "Warten Sie bitte!",
+  "lv": "A1",
+  "tr": {
+   "ru": "Подождите, пожалуйста!",
+   "uk": "Зачекайте, будь ласка!"
+  },
+  "ch": [
+   {
+    "t": "Warten",
+    "r": "V"
+   },
+   {
+    "t": "Sie",
+    "r": "S"
+   },
+   {
+    "t": "bitte",
+    "r": "X"
+   },
+   {
+    "t": "!",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "Вежливая просьба: глагол «Warten» — первый, сразу за ним «Sie».",
+    "«Sie» нельзя пропустить, хотя по-русски «Вы» здесь не говорят."
+   ],
+   "uk": [
+    "Ввічливе прохання: дієслово «Warten» — перше, одразу за ним «Sie».",
+    "«Sie» не можна пропускати, хоча українською «Ви» тут не кажуть."
+   ]
+  },
+  "var": [
+   {
+    "k": "other",
+    "s": "Bitte warten Sie!",
+    "ru": "Пожалуйста, подождите!",
+    "uk": "Будь ласка, зачекайте!"
+   },
+   {
+    "k": "complex",
+    "s": "Könnten Sie bitte kurz warten?",
+    "ru": "Не могли бы Вы немного подождать?",
+    "uk": "Чи не могли б Ви трохи зачекати?"
+   }
+  ],
+  "gr": [
+   "imperativ"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "___ Sie bitte hier! (bleiben)",
+    "a": "Bleiben",
+    "ru": "Оставайтесь, пожалуйста, здесь!",
+    "uk": "Залишайтеся, будь ласка, тут!"
+   },
+   {
+    "t": "pick",
+    "q": "___ bitte langsam!",
+    "o": [
+     "Sprechen Sie",
+     "Sie sprechen",
+     "Sprechen"
+    ],
+    "a": 0,
+    "ru": "Сначала глагол, потом Sie.",
+    "uk": "Спочатку дієслово, потім Sie."
+   },
+   {
+    "t": "order",
+    "w": [
+     "bitte",
+     "Sie",
+     "das Fenster",
+     "Öffnen",
+     "!"
+    ],
+    "a": "Öffnen Sie bitte das Fenster!",
+    "ru": "Откройте, пожалуйста, окно!",
+    "uk": "Відчиніть, будь ласка, вікно!"
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_14",
+  "s": "Es gibt zwei Wege.",
+  "lv": "A1",
+  "tr": {
+   "ru": "Есть два пути.",
+   "uk": "Є два шляхи."
+  },
+  "ch": [
+   {
+    "t": "Es",
+    "r": "S"
+   },
+   {
+    "t": "gibt",
+    "r": "V"
+   },
+   {
+    "t": "zwei Wege",
+    "r": "O"
+   },
+   {
+    "t": ".",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "«Es gibt» — готовое начало «есть, имеется»; «gibt» не меняется, даже если вещей две.",
+    "Что есть — «zwei Wege» — стоит после глагола."
+   ],
+   "uk": [
+    "«Es gibt» — готовий початок «є, існує»; «gibt» не змінюється, навіть якщо речей дві.",
+    "Що є — «zwei Wege» — стоїть після дієслова."
+   ]
+  },
+  "var": [
+   {
+    "k": "other",
+    "s": "Hier gibt es zwei Wege.",
+    "ru": "Здесь есть два пути.",
+    "uk": "Тут є два шляхи."
+   },
+   {
+    "k": "complex",
+    "s": "Es gibt zwei Möglichkeiten, dorthin zu kommen.",
+    "ru": "Есть две возможности туда добраться.",
+    "uk": "Є дві можливості туди дістатися."
+   }
+  ],
+  "gr": [
+   "akkusativ",
+   "plural"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Hier ___ es drei Cafés. (geben)",
+    "a": "gibt",
+    "ru": "Здесь есть три кафе.",
+    "uk": "Тут є три кафе."
+   },
+   {
+    "t": "pick",
+    "q": "Es gibt hier ___ Park.",
+    "o": [
+     "einen",
+     "ein",
+     "eine"
+    ],
+    "a": 0,
+    "ru": "der Park → einen Park.",
+    "uk": "der Park → einen Park."
+   },
+   {
+    "t": "order",
+    "w": [
+     "gibt",
+     "In der Stadt",
+     "es",
+     "zwei Kinos"
+    ],
+    "a": "In der Stadt gibt es zwei Kinos.",
+    "ru": "В городе есть два кинотеатра.",
+    "uk": "У місті є два кінотеатри."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_15",
+  "s": "Links ist der Park, rechts die Straße.",
+  "lv": "A1",
+  "tr": {
+   "ru": "Слева парк, справа улица.",
+   "uk": "Ліворуч парк, праворуч вулиця."
+  },
+  "ch": [
+   {
+    "t": "Links",
+    "r": "L"
+   },
+   {
+    "t": "ist",
+    "r": "V"
+   },
+   {
+    "t": "der Park",
+    "r": "S"
+   },
+   {
+    "t": ",",
+    "r": "P"
+   },
+   {
+    "t": "rechts",
+    "r": "L"
+   },
+   {
+    "t": "die Straße",
+    "r": "S"
+   },
+   {
+    "t": ".",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "Первым стоит место «Links», поэтому глагол «ist» — вторым, а «der Park» — после него.",
+    "Во второй части «ist» не повторяют: «rechts die Straße»."
+   ],
+   "uk": [
+    "Першим стоїть місце «Links», тому дієслово «ist» — друге, а «der Park» — після нього.",
+    "У другій частині «ist» не повторюють: «rechts die Straße»."
+   ]
+  },
+  "var": [
+   {
+    "k": "simple",
+    "s": "Der Park ist links.",
+    "ru": "Парк слева.",
+    "uk": "Парк ліворуч."
+   },
+   {
+    "k": "complex",
+    "s": "Auf der linken Seite ist der Park, auf der rechten die Straße.",
+    "ru": "С левой стороны парк, с правой — улица.",
+    "uk": "З лівого боку парк, з правого — вулиця."
+   }
+  ],
+  "gr": [
+   "artikel",
+   "sein"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Rechts ist ___ Bäckerei. (der/die/das)",
+    "a": "die",
+    "ru": "Справа пекарня.",
+    "uk": "Праворуч пекарня."
+   },
+   {
+    "t": "pick",
+    "q": "Links ___.",
+    "o": [
+     "ist das Hotel",
+     "das Hotel ist",
+     "das ist Hotel"
+    ],
+    "a": 0,
+    "ru": "Место первым — глагол вторым.",
+    "uk": "Місце перше — дієслово друге."
+   },
+   {
+    "t": "order",
+    "w": [
+     "ist",
+     "Dort",
+     "schon",
+     "die Schule"
+    ],
+    "a": "Dort ist schon die Schule.",
+    "ru": "Там уже школа.",
+    "uk": "Там уже школа."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_16",
+  "s": "In der Stadt brauche ich keine Karte.",
+  "lv": "A1",
+  "tr": {
+   "ru": "В городе мне не нужна карта.",
+   "uk": "У місті мені не потрібна карта."
+  },
+  "ch": [
+   {
+    "t": "In der Stadt",
+    "r": "L"
+   },
+   {
+    "t": "brauche",
+    "r": "V"
+   },
+   {
+    "t": "ich",
+    "r": "S"
+   },
+   {
+    "t": "keine Karte",
+    "r": "O"
+   },
+   {
+    "t": ".",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "Начинаем с места «In der Stadt», поэтому глагол «brauche» — вторым, а «ich» — третьим.",
+    "Перед предметом «не» — это «keine»: die Karte → keine Karte."
+   ],
+   "uk": [
+    "Починаємо з місця «In der Stadt», тому дієслово «brauche» — друге, а «ich» — третє.",
+    "Перед предметом «не» — це «keine»: die Karte → keine Karte."
+   ]
+  },
+  "var": [
+   {
+    "k": "simple",
+    "s": "Ich brauche keine Karte.",
+    "ru": "Мне не нужна карта.",
+    "uk": "Мені не потрібна карта."
+   },
+   {
+    "k": "complex",
+    "s": "In der Stadt komme ich auch ohne Karte zurecht.",
+    "ru": "В городе я обхожусь и без карты.",
+    "uk": "У місті я обходжуся й без карти."
+   }
+  ],
+  "gr": [
+   "negation",
+   "praesens",
+   "akkusativ"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Ich habe heute ___ Zeit. (kein)",
+    "a": "keine",
+    "ru": "У меня сегодня нет времени.",
+    "uk": "У мене сьогодні немає часу."
+   },
+   {
+    "t": "pick",
+    "q": "Heute ___ Auto.",
+    "o": [
+     "brauche ich kein",
+     "ich brauche kein",
+     "brauche ich keine"
+    ],
+    "a": 0,
+    "ru": "Heute первым — глагол вторым.",
+    "uk": "Heute перше — дієслово друге."
+   },
+   {
+    "t": "order",
+    "w": [
+     "trinke",
+     "Am Abend",
+     "keinen Kaffee",
+     "ich"
+    ],
+    "a": "Am Abend trinke ich keinen Kaffee.",
+    "ru": "Вечером я не пью кофе.",
+    "uk": "Увечері я не п’ю кави."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_17",
+  "s": "Was hast du immer da?",
+  "lv": "A1",
+  "tr": {
+   "ru": "Что у тебя всегда с собой?",
+   "uk": "Що в тебе завжди із собою?"
+  },
+  "ch": [
+   {
+    "t": "Was",
+    "r": "W"
+   },
+   {
+    "t": "hast",
+    "r": "V"
+   },
+   {
+    "t": "du",
+    "r": "S"
+   },
+   {
+    "t": "immer",
+    "r": "T"
+   },
+   {
+    "t": "da",
+    "r": "L"
+   },
+   {
+    "t": "?",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "Вопрос начинается с «Was», за ним глагол «hast», потом «du».",
+    "«immer» — как часто — стоит перед «da»."
+   ],
+   "uk": [
+    "Запитання починається з «Was», за ним дієслово «hast», потім «du».",
+    "«immer» — як часто — стоїть перед «da»."
+   ]
+  },
+  "var": [
+   {
+    "k": "simple",
+    "s": "Was hast du da?",
+    "ru": "Что у тебя там?",
+    "uk": "Що в тебе там?"
+   },
+   {
+    "k": "complex",
+    "s": "Was hast du immer dabei, wenn du unterwegs bist?",
+    "ru": "Что у тебя всегда с собой, когда ты в пути?",
+    "uk": "Що в тебе завжди із собою, коли ти в дорозі?"
+   }
+  ],
+  "gr": [
+   "fragen",
+   "haben"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Was ___ du heute? (haben)",
+    "a": "hast",
+    "ru": "Что у тебя сегодня?",
+    "uk": "Що в тебе сьогодні?"
+   },
+   {
+    "t": "pick",
+    "q": "Wann ___ Zeit?",
+    "o": [
+     "hast du",
+     "du hast",
+     "hat du"
+    ],
+    "a": 0,
+    "ru": "Глагол сразу после вопроса.",
+    "uk": "Дієслово одразу після питального слова."
+   },
+   {
+    "t": "order",
+    "w": [
+     "du",
+     "am Montag",
+     "Was",
+     "machst",
+     "?"
+    ],
+    "a": "Was machst du am Montag?",
+    "ru": "Что ты делаешь в понедельник?",
+    "uk": "Що ти робиш у понеділок?"
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_18",
+  "s": "Was siehst du in der Stadt?",
+  "lv": "A1",
+  "tr": {
+   "ru": "Что ты видишь в городе?",
+   "uk": "Що ти бачиш у місті?"
+  },
+  "ch": [
+   {
+    "t": "Was",
+    "r": "W"
+   },
+   {
+    "t": "siehst",
+    "r": "V"
+   },
+   {
+    "t": "du",
+    "r": "S"
+   },
+   {
+    "t": "in der Stadt",
+    "r": "L"
+   },
+   {
+    "t": "?",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "«Was» — первое, глагол «siehst» — сразу за ним.",
+    "У «sehen» с du меняется гласная: ich sehe, но du siehst.",
+    "Место «in der Stadt» — в конце."
+   ],
+   "uk": [
+    "«Was» — перше, дієслово «siehst» — одразу за ним.",
+    "У «sehen» з du змінюється голосна: ich sehe, але du siehst.",
+    "Місце «in der Stadt» — у кінці."
+   ]
+  },
+  "var": [
+   {
+    "k": "simple",
+    "s": "Was siehst du dort?",
+    "ru": "Что ты там видишь?",
+    "uk": "Що ти там бачиш?"
+   },
+   {
+    "k": "complex",
+    "s": "Was kann man in der Stadt alles sehen?",
+    "ru": "Что вообще можно увидеть в городе?",
+    "uk": "Що взагалі можна побачити в місті?"
+   }
+  ],
+  "gr": [
+   "fragen",
+   "vokalwechsel"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Was ___ du gern? (lesen)",
+    "a": "liest",
+    "ru": "Что ты любишь читать?",
+    "uk": "Що ти любиш читати?"
+   },
+   {
+    "t": "pick",
+    "q": "Wen ___ du dort?",
+    "o": [
+     "siehst",
+     "sehst",
+     "sieht"
+    ],
+    "a": 0,
+    "ru": "du siehst: e → ie.",
+    "uk": "du siehst: e → ie."
+   },
+   {
+    "t": "order",
+    "w": [
+     "im Restaurant",
+     "isst",
+     "du",
+     "Was",
+     "?"
+    ],
+    "a": "Was isst du im Restaurant?",
+    "ru": "Что ты ешь в ресторане?",
+    "uk": "Що ти їси в ресторані?"
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_19",
+  "s": "Und wie gehst du zurück?",
+  "lv": "A2",
+  "tr": {
+   "ru": "А как ты идёшь обратно?",
+   "uk": "А як ти йдеш назад?"
+  },
+  "ch": [
+   {
+    "t": "Und",
+    "r": "K"
+   },
+   {
+    "t": "wie",
+    "r": "W"
+   },
+   {
+    "t": "gehst",
+    "r": "V"
+   },
+   {
+    "t": "du",
+    "r": "S"
+   },
+   {
+    "t": "zurück",
+    "r": "E"
+   },
+   {
+    "t": "?",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "«Und» только соединяет; вопрос начинается с «wie», потом глагол «gehst».",
+    "«zurück» — часть глагола zurückgehen, она уходит в конец."
+   ],
+   "uk": [
+    "«Und» лише з’єднує; запитання починається з «wie», потім дієслово «gehst».",
+    "«zurück» — частина дієслова zurückgehen, вона йде в кінець."
+   ]
+  },
+  "var": [
+   {
+    "k": "other",
+    "s": "Und wie kommst du zurück?",
+    "ru": "А как ты вернёшься?",
+    "uk": "А як ти повернешся?"
+   },
+   {
+    "k": "complex",
+    "s": "Und wie kommst du danach wieder nach Hause?",
+    "ru": "А как ты потом доберёшься домой?",
+    "uk": "А як ти потім дістанешся додому?"
+   }
+  ],
+  "gr": [
+   "fragen",
+   "trennbar"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Wann kommst du ___? (zurückkommen)",
+    "a": "zurück",
+    "ru": "Когда ты вернёшься?",
+    "uk": "Коли ти повернешся?"
+   },
+   {
+    "t": "pick",
+    "q": "Wir ___ heute ___.",
+    "o": [
+     "gehen … zurück",
+     "zurückgehen … —",
+     "gehen … zurückgehen"
+    ],
+    "a": 0,
+    "ru": "Приставка — в конец.",
+    "uk": "Префікс — у кінець."
+   },
+   {
+    "t": "order",
+    "w": [
+     "zurück",
+     "fährt",
+     "um acht",
+     "Der Bus"
+    ],
+    "a": "Der Bus fährt um acht zurück.",
+    "ru": "Автобус едет обратно в восемь.",
+    "uk": "Автобус їде назад о восьмій."
+   }
+  ]
+ },
+ {
+  "id": "de18_U16_part1_part2_part3_20",
+  "s": "Das finde ich gut.",
+  "lv": "A1",
+  "tr": {
+   "ru": "По-моему, это хорошо.",
+   "uk": "Як на мене, це добре."
+  },
+  "ch": [
+   {
+    "t": "Das",
+    "r": "O"
+   },
+   {
+    "t": "finde",
+    "r": "V"
+   },
+   {
+    "t": "ich",
+    "r": "S"
+   },
+   {
+    "t": "gut",
+    "r": "M"
+   },
+   {
+    "t": ".",
+    "r": "P"
+   }
+  ],
+  "why": {
+   "ru": [
+    "Первым стоит «Das» — о чём мнение, поэтому «ich» уходит за глагол.",
+    "«finde» — на 2-м месте, оценка «gut» — в конце."
+   ],
+   "uk": [
+    "Першим стоїть «Das» — про що думка, тому «ich» іде за дієслово.",
+    "«finde» — на 2-му місці, оцінка «gut» — у кінці."
+   ]
+  },
+  "var": [
+   {
+    "k": "other",
+    "s": "Ich finde das gut.",
+    "ru": "Я считаю, что это хорошо.",
+    "uk": "Я вважаю, що це добре."
+   },
+   {
+    "k": "complex",
+    "s": "Ich finde, dass das eine gute Idee ist.",
+    "ru": "Я считаю, что это хорошая идея.",
+    "uk": "Я вважаю, що це гарна ідея."
+   }
+  ],
+  "gr": [
+   "praesens"
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Wie ___ du die Musik? (finden)",
+    "a": "findest",
+    "ru": "Как тебе музыка?",
+    "uk": "Як тобі музика?"
+   },
+   {
+    "t": "pick",
+    "q": "Das ___ nicht schön.",
+    "o": [
+     "finde ich",
+     "ich finde",
+     "finden ich"
+    ],
+    "a": 0,
+    "ru": "Das первым — глагол вторым.",
+    "uk": "Das перше — дієслово друге."
+   },
+   {
+    "t": "order",
+    "w": [
+     "die Stadt",
+     "Wir",
+     "sehr schön",
+     "finden"
+    ],
+    "a": "Wir finden die Stadt sehr schön.",
+    "ru": "Нам город очень нравится.",
+    "uk": "Нам місто дуже подобається."
+   }
+  ]
+ }
+]
