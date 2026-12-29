@@ -4714,6 +4714,14 @@
 ],
 "i": "img/bank/de/creme.webp",
 "s": "gemini"
+},
+{
+"w": "die Creme",
+"t": [
+"крем"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/creme.webp",
+"s": "lesson"
 }
 ],
 "currywurst": [
@@ -5005,6 +5013,14 @@
 ],
 "i": "img/bank/de/deo.webp",
 "s": "gemini"
+},
+{
+"w": "das Deo",
+"t": [
+"дезод"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/deo.webp",
+"s": "lesson"
 }
 ],
 "der reihe sein": [
@@ -5121,6 +5137,18 @@
 ],
 "i": "img/bank/de/dichter.webp",
 "s": "gemini"
+}
+],
+"die zähne putzen": [
+{
+"w": "sich die Zähne putzen",
+"t": [
+"зуби",
+"зубы",
+"чисти"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/sich_die_zaehne_putzen.webp",
+"s": "lesson"
 }
 ],
 "dieb": [
@@ -5470,6 +5498,20 @@
 ],
 "i": "img/bank/de/drogerie.webp",
 "s": "gemini"
+},
+{
+"w": "die Drogerie",
+"t": [
+"бытов",
+"косме",
+"магаз",
+"побут",
+"та",
+"химии",
+"хімії"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/drogerie.webp",
+"s": "lesson"
 }
 ],
 "drohne": [
@@ -7998,6 +8040,19 @@
 ],
 "i": "img/bank/de/fettig.webp",
 "s": "gemini"
+},
+{
+"w": "fettig",
+"t": [
+"волос",
+"жирни",
+"жирны",
+"коже",
+"про",
+"шкіру"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/fettig.webp",
+"s": "lesson"
 }
 ],
 "feucht": [
@@ -8897,6 +8952,17 @@
 "умінн"
 ],
 "i": "img/lx/de901_U1_B1_2026-12-12/faehigkeit.webp",
+"s": "lesson"
+}
+],
+"föhnen": [
+{
+"w": "föhnen",
+"t": [
+"сушит",
+"феном"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/foehnen.webp",
 "s": "lesson"
 }
 ],
@@ -9890,6 +9956,15 @@
 ],
 "i": "img/bank/de/gesicht.webp",
 "s": "gemini"
+},
+{
+"w": "das Gesicht",
+"t": [
+"лицо",
+"облич"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/gesicht.webp",
+"s": "lesson"
 }
 ],
 "gesichtsausdruck": [
@@ -13106,6 +13181,15 @@
 ],
 "i": "img/bank/de/kamm.webp",
 "s": "gemini"
+},
+{
+"w": "der Kamm",
+"t": [
+"гребі",
+"расчё"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/kamm.webp",
+"s": "lesson"
 }
 ],
 "kanal": [
@@ -17928,6 +18012,17 @@
 "s": "gemini"
 }
 ],
+"parfüm": [
+{
+"w": "das Parfüm",
+"t": [
+"духи",
+"парфу"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/parfuem.webp",
+"s": "lesson"
+}
+],
 "park": [
 {
 "w": "der Park",
@@ -18819,6 +18914,16 @@
 "s": "chalk"
 }
 ],
+"probe": [
+{
+"w": "die Probe",
+"t": [
+"пробн"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/probe.webp",
+"s": "lesson"
+}
+],
 "probemonat": [
 {
 "w": "der Probemonat",
@@ -19220,6 +19325,17 @@
 ],
 "i": "img/bank/de/raser.webp",
 "s": "gemini"
+}
+],
+"rasieren": [
+{
+"w": "sich rasieren",
+"t": [
+"брить",
+"голит"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/sich_rasieren.webp",
+"s": "lesson"
 }
 ],
 "rathaus": [
@@ -21659,6 +21775,16 @@
 ],
 "i": "img/T001/a_servus.webp",
 "s": "chalk"
+}
+],
+"shampoo": [
+{
+"w": "das Shampoo",
+"t": [
+"шампу"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/shampoo.webp",
+"s": "lesson"
 }
 ],
 "sicherheit": [
@@ -28478,6 +28604,17 @@
 "проте"
 ],
 "i": "img/lx/de88_U10_B1_2026-12-07/zahnersatz.webp",
+"s": "lesson"
+}
+],
+"zahnpasta": [
+{
+"w": "die Zahnpasta",
+"t": [
+"зубна",
+"паста"
+],
+"i": "img/lx/de99_U17_A2_2026-12-29/zahnpasta.webp",
 "s": "lesson"
 }
 ],

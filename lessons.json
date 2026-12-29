@@ -44,7 +44,18 @@
 "lang": "uk",
 "part1": true,
 "part2": true,
-"part3": true
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de99_U17_A2_2026-12-29.html",
+"read": {
+"t": "Ein Paket für Markus",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Tipps für Frau Schmidt",
+"a": 0,
+"v": 1
+}
 },
 {
 "slug": "de96_U17_B1_2026-12-29",
