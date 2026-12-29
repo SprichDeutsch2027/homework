@@ -1,0 +1,318 @@
+{
+ "slug": "de48_U8_B1_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de48_U8",
+ "level": "B1",
+ "title": "Notfall: Hilfe rufen · урок 8",
+ "stufe": "B1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "der Notruf",
+   "f": "die Notrufe",
+   "tr": "экстренный вызов, номер 112",
+   "ex": "Der Notruf ist kostenlos.",
+   "ext": "Экстренный вызов бесплатный.",
+   "k": "c"
+  },
+  {
+   "w": "die Wunde",
+   "f": "die Wunden; verwunden → verwundet",
+   "tr": "рана",
+   "ex": "Die Wunde ist zum Glück klein.",
+   "ext": "Рана, к счастью, маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "atmen",
+   "f": "hat geatmet; der Atem",
+   "tr": "дышать",
+   "ex": "Das Baby atmet ganz ruhig.",
+   "ext": "Малыш дышит совсем спокойно.",
+   "k": "c"
+  },
+  {
+   "w": "der Krankenwagen",
+   "f": "die Krankenwagen",
+   "tr": "машина скорой помощи",
+   "ex": "Da vorn steht ein Krankenwagen.",
+   "ext": "Там впереди стоит скорая.",
+   "k": "c"
+  },
+  {
+   "w": "es brennt",
+   "f": "hat gebrannt; der Brand",
+   "tr": "горит, пожар",
+   "ex": "Es brennt im Keller!",
+   "ext": "В подвале пожар!",
+   "k": "c"
+  },
+  {
+   "w": "aufwachen",
+   "f": "ist aufgewacht",
+   "tr": "просыпаться, приходить в себя",
+   "ex": "Ich wache oft um sechs auf.",
+   "ext": "Я часто просыпаюсь в шесть.",
+   "k": "c"
+  },
+  {
+   "w": "der Verband",
+   "f": "die Verbände; verbinden",
+   "tr": "повязка, бинт",
+   "ex": "Der Verband muss trocken bleiben.",
+   "ext": "Повязка должна оставаться сухой.",
+   "k": "c"
+  },
+  {
+   "w": "der Sanitäter",
+   "f": "die Sanitäter",
+   "tr": "фельдшер, санитар скорой",
+   "ex": "Mein Cousin ist Sanitäter.",
+   "ext": "Мой двоюродный брат — фельдшер.",
+   "k": "c"
+  },
+  {
+   "w": "beruhigen",
+   "f": "hat beruhigt; ruhig, die Ruhe",
+   "tr": "успокаивать",
+   "ex": "Papa beruhigt die Kleine.",
+   "ext": "Папа успокаивает малышку.",
+   "k": "c"
+  },
+  {
+   "w": "bluten",
+   "f": "hat geblutet; das Blut",
+   "tr": "кровоточить",
+   "ex": "Mein Knie blutet ein bisschen.",
+   "ext": "Колено немного кровоточит.",
+   "k": "c"
+  },
+  {
+   "w": "der Verletzte",
+   "f": "die Verletzten; ein Verletzter",
+   "tr": "пострадавший",
+   "ex": "Der Verletzte trinkt etwas Wasser.",
+   "ext": "Пострадавший пьёт немного воды.",
+   "k": "c"
+  },
+  {
+   "w": "ansprechbar",
+   "f": "sprechen, ansprechen",
+   "tr": "в сознании, реагирует на обращение",
+   "ex": "Die Frau ist wieder ansprechbar.",
+   "ext": "Женщина снова в сознании.",
+   "k": "c"
+  },
+  {
+   "w": "Erste Hilfe leisten",
+   "f": "hat geleistet",
+   "tr": "оказывать первую помощь",
+   "ex": "Kannst du Erste Hilfe leisten?",
+   "ext": "Ты умеешь оказывать первую помощь?",
+   "k": "c"
+  },
+  {
+   "w": "bewusstlos",
+   "tr": "без сознания",
+   "ex": "Er war nur kurz bewusstlos.",
+   "ext": "Он был без сознания совсем недолго.",
+   "k": "c"
+  },
+  {
+   "w": "der Notfall",
+   "f": "die Notfälle",
+   "tr": "экстренный случай",
+   "ex": "Das ist kein Notfall.",
+   "ext": "Это не экстренный случай.",
+   "k": "c"
+  },
+  {
+   "w": "die Ruhe bewahren",
+   "f": "hat bewahrt",
+   "tr": "сохранять спокойствие",
+   "ex": "Bitte bewahren Sie die Ruhe!",
+   "ext": "Пожалуйста, сохраняйте спокойствие!",
+   "k": "s"
+  },
+  {
+   "w": "unter Schock stehen",
+   "f": "hat gestanden",
+   "tr": "быть в состоянии шока",
+   "ex": "Der Fahrer steht unter Schock.",
+   "ext": "Водитель в состоянии шока.",
+   "k": "s"
+  },
+  {
+   "w": "umfallen",
+   "f": "ist umgefallen",
+   "tr": "упасть, повалиться",
+   "ex": "Das Regal ist umgefallen.",
+   "ext": "Полка упала.",
+   "k": "s"
+  },
+  {
+   "w": "versorgen",
+   "f": "hat versorgt",
+   "tr": "оказывать помощь, обрабатывать (рану)",
+   "ex": "Der Arzt versorgt den Jungen.",
+   "ext": "Врач оказывает мальчику помощь.",
+   "k": "s"
+  },
+  {
+   "w": "die stabile Seitenlage",
+   "f": "(nur Singular)",
+   "tr": "устойчивое положение на боку",
+   "ex": "Wir üben die stabile Seitenlage.",
+   "ext": "Мы отрабатываем устойчивое положение на боку.",
+   "k": "s"
+  },
+  {
+   "w": "der Herzinfarkt",
+   "f": "die Herzinfarkte",
+   "tr": "инфаркт",
+   "ex": "Ein Herzinfarkt ist gefährlich.",
+   "ext": "Инфаркт опасен.",
+   "k": "s"
+  },
+  {
+   "w": "das Stockwerk",
+   "f": "die Stockwerke",
+   "tr": "этаж",
+   "ex": "Das Haus hat fünf Stockwerke.",
+   "ext": "В доме пять этажей.",
+   "k": "s"
+  },
+  {
+   "w": "die Feuerwehr",
+   "f": "die Feuerwehren",
+   "tr": "пожарная служба",
+   "ex": "Die Feuerwehr ist schon da.",
+   "ext": "Пожарные уже здесь.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "der Notruf",
+   "uk": "екстрений виклик, номер 112",
+   "ru": "экстренный вызов, номер 112"
+  },
+  {
+   "w": "die Wunde",
+   "uk": "рана",
+   "ru": "рана"
+  },
+  {
+   "w": "atmen",
+   "uk": "дихати",
+   "ru": "дышать"
+  },
+  {
+   "w": "der Krankenwagen",
+   "uk": "машина швидкої допомоги",
+   "ru": "машина скорой помощи"
+  },
+  {
+   "w": "es brennt",
+   "uk": "горить, пожежа",
+   "ru": "горит, пожар"
+  },
+  {
+   "w": "aufwachen",
+   "uk": "прокидатися, приходити до тями",
+   "ru": "просыпаться, приходить в себя"
+  },
+  {
+   "w": "der Verband",
+   "uk": "пов’язка, бинт",
+   "ru": "повязка, бинт"
+  },
+  {
+   "w": "der Sanitäter",
+   "uk": "фельдшер, санітар швидкої",
+   "ru": "фельдшер, санитар скорой"
+  },
+  {
+   "w": "beruhigen",
+   "uk": "заспокоювати",
+   "ru": "успокаивать"
+  },
+  {
+   "w": "bluten",
+   "uk": "кровоточити",
+   "ru": "кровоточить"
+  },
+  {
+   "w": "der Verletzte",
+   "uk": "постраждалий",
+   "ru": "пострадавший"
+  },
+  {
+   "w": "ansprechbar",
+   "uk": "притомний, реагує на звернення",
+   "ru": "в сознании, реагирует на обращение"
+  },
+  {
+   "w": "Erste Hilfe leisten",
+   "uk": "надавати першу допомогу",
+   "ru": "оказывать первую помощь"
+  },
+  {
+   "w": "bewusstlos",
+   "uk": "непритомний",
+   "ru": "без сознания"
+  },
+  {
+   "w": "der Notfall",
+   "uk": "екстрений випадок",
+   "ru": "экстренный случай"
+  },
+  {
+   "w": "die Ruhe bewahren",
+   "uk": "зберігати спокій",
+   "ru": "сохранять спокойствие"
+  },
+  {
+   "w": "unter Schock stehen",
+   "uk": "бути в шоковому стані",
+   "ru": "быть в состоянии шока"
+  },
+  {
+   "w": "umfallen",
+   "uk": "упасти, повалитися",
+   "ru": "упасть, повалиться"
+  },
+  {
+   "w": "versorgen",
+   "uk": "надавати допомогу, обробляти (рану)",
+   "ru": "оказывать помощь, обрабатывать (рану)"
+  },
+  {
+   "w": "die stabile Seitenlage",
+   "uk": "стабільне бічне положення",
+   "ru": "устойчивое положение на боку"
+  },
+  {
+   "w": "der Herzinfarkt",
+   "uk": "інфаркт",
+   "ru": "инфаркт"
+  },
+  {
+   "w": "das Stockwerk",
+   "uk": "поверх",
+   "ru": "этаж"
+  },
+  {
+   "w": "die Feuerwehr",
+   "uk": "пожежна служба",
+   "ru": "пожарная служба"
+  }
+ ]
+}
