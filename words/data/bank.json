@@ -1359,6 +1359,21 @@
 "s": "lesson"
 }
 ],
+"ansprechbar": [
+{
+"w": "ansprechbar",
+"t": [
+"зверн",
+"обращ",
+"прито",
+"реаги",
+"реагу",
+"созна"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/ansprechbar.webp",
+"s": "lesson"
+}
+],
 "ansprechen": [
 {
 "w": "ansprechen",
@@ -1711,6 +1726,17 @@
 "s": "gemini"
 }
 ],
+"atmen": [
+{
+"w": "atmen",
+"t": [
+"дихат",
+"дышат"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/atmen.webp",
+"s": "lesson"
+}
+],
 "attraktiv": [
 {
 "w": "attraktiv",
@@ -1980,6 +2006,18 @@
 ],
 "i": "img/bank/de/aufwachen.webp",
 "s": "gemini"
+},
+{
+"w": "aufwachen",
+"t": [
+"прихо",
+"проки",
+"просы",
+"себя",
+"тями"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/aufwachen.webp",
+"s": "lesson"
 }
 ],
 "aufwachsen": [
@@ -3103,6 +3141,17 @@
 "s": "lesson"
 }
 ],
+"beruhigen": [
+{
+"w": "beruhigen",
+"t": [
+"заспо",
+"успок"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/beruhigen.webp",
+"s": "lesson"
+}
+],
 "berühmt": [
 {
 "w": "berühmt",
@@ -3471,6 +3520,18 @@
 "оцінк"
 ],
 "i": "img/lx/de46_U6_B1_2026-12-16/bewertung.webp",
+"s": "lesson"
+}
+],
+"bewusstlos": [
+{
+"w": "bewusstlos",
+"t": [
+"без",
+"непри",
+"созна"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/bewusstlos.webp",
 "s": "lesson"
 }
 ],
@@ -3860,6 +3921,16 @@
 ],
 "i": "img/bank/de/blutdruck_messen.webp",
 "s": "gemini"
+}
+],
+"bluten": [
+{
+"w": "bluten",
+"t": [
+"крово"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/bluten.webp",
+"s": "lesson"
 }
 ],
 "blüte": [
@@ -7191,6 +7262,21 @@
 "s": "lesson"
 }
 ],
+"erste hilfe leisten": [
+{
+"w": "Erste Hilfe leisten",
+"t": [
+"допом",
+"надав",
+"оказы",
+"перву",
+"першу",
+"помощ"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/erste_hilfe_leisten.webp",
+"s": "lesson"
+}
+],
 "erwachsen": [
 {
 "w": "erwachsen",
@@ -7231,6 +7317,18 @@
 ],
 "i": "img/bank/de/erzaehlen.webp",
 "s": "gemini"
+}
+],
+"es brennt": [
+{
+"w": "es brennt",
+"t": [
+"горит",
+"пожар",
+"пожеж"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/es_brennt.webp",
+"s": "lesson"
 }
 ],
 "es geht so": [
@@ -14422,6 +14520,20 @@
 "s": "lesson"
 }
 ],
+"krankenwagen": [
+{
+"w": "der Krankenwagen",
+"t": [
+"допом",
+"машин",
+"помощ",
+"скоро",
+"швидк"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/krankenwagen.webp",
+"s": "lesson"
+}
+],
 "krankgeschrieben sein": [
 {
 "w": "krankgeschrieben sein",
@@ -17660,6 +17772,20 @@
 "s": "chalk"
 }
 ],
+"notruf": [
+{
+"w": "der Notruf",
+"t": [
+"викли",
+"вызов",
+"екстр",
+"номер",
+"экстр"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/notruf.webp",
+"s": "lesson"
+}
+],
 "nudeln": [
 {
 "w": "die Nudeln",
@@ -20492,6 +20618,20 @@
 ],
 "i": "img/bank/de/sandsack.webp",
 "s": "gemini"
+}
+],
+"sanitäter": [
+{
+"w": "der Sanitäter",
+"t": [
+"санит",
+"саніт",
+"скоро",
+"фельд",
+"швидк"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/sanitaeter.webp",
+"s": "lesson"
 }
 ],
 "satellit": [
@@ -25807,6 +25947,17 @@
 "s": "gemini"
 }
 ],
+"verband": [
+{
+"w": "der Verband",
+"t": [
+"бинт",
+"повяз"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/verband.webp",
+"s": "lesson"
+}
+],
 "verbandskasten": [
 {
 "w": "der Verbandskasten",
@@ -26056,6 +26207,16 @@
 "травм"
 ],
 "i": "img/lx/de20_U4_A2_2026-12-05/sich_verletzen.webp",
+"s": "lesson"
+}
+],
+"verletzte": [
+{
+"w": "der Verletzte",
+"t": [
+"постр"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/verletzte.webp",
 "s": "lesson"
 }
 ],
@@ -28534,6 +28695,16 @@
 ],
 "i": "img/T002/a_wortschatz.webp",
 "s": "chalk"
+}
+],
+"wunde": [
+{
+"w": "die Wunde",
+"t": [
+"рана"
+],
+"i": "img/lx/de48_U8_B1_2026-12-29/wunde.webp",
+"s": "lesson"
 }
 ],
 "wurzel": [
