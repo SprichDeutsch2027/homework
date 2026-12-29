@@ -1,0 +1,164 @@
+{
+ "slug": "a2_2_A2_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "a2_2",
+ "level": "A2",
+ "title": "Tagesablauf & Freizeit · Goethe A2 · урок 2",
+ "stufe": "Goethe A2 · S1",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Ausflug (die Ausflüge)",
+   "tr": "поездка на день",
+   "ex": "Am Sonntag machen wir einen Ausflug.",
+   "ext": "В воскресенье мы едем на экскурсию.",
+   "k": "c"
+  },
+  {
+   "w": "einladen (lädt ein; hat eingeladen)",
+   "tr": "приглашать",
+   "ex": "Ich lade dich zum Kaffee ein.",
+   "ext": "Я приглашаю тебя на кофе.",
+   "k": "c"
+  },
+  {
+   "w": "mitkommen (ist mitgekommen)",
+   "tr": "пойти вместе",
+   "ex": "Kommst du mit ins Kino?",
+   "ext": "Пойдёшь со мной в кино?",
+   "k": "c"
+  },
+  {
+   "w": "planen (hat geplant)",
+   "tr": "планировать",
+   "ex": "Wir planen eine Party.",
+   "ext": "Мы планируем вечеринку.",
+   "k": "c"
+  },
+  {
+   "w": "Lust haben auf + Akk.",
+   "tr": "хотеть чего-то",
+   "ex": "Ich habe Lust auf Eis.",
+   "ext": "Мне хочется мороженого.",
+   "k": "c"
+  },
+  {
+   "w": "unternehmen (unternimmt; hat unternommen)",
+   "tr": "чем-то заняться, куда-то сходить",
+   "ex": "Was unternehmt ihr am Wochenende?",
+   "ext": "Чем займётесь на выходных?",
+   "k": "c"
+  },
+  {
+   "w": "der Spaziergang (die Spaziergänge)",
+   "tr": "прогулка",
+   "ex": "Oma macht jeden Tag einen Spaziergang.",
+   "ext": "Бабушка каждый день гуляет.",
+   "k": "c"
+  },
+  {
+   "w": "die Veranstaltung (die Veranstaltungen)",
+   "tr": "мероприятие",
+   "ex": "Die Veranstaltung beginnt um acht.",
+   "ext": "Мероприятие начинается в восемь.",
+   "k": "c"
+  },
+  {
+   "w": "der Flohmarkt (die Flohmärkte)",
+   "tr": "блошиный рынок",
+   "ex": "Auf dem Flohmarkt gibt es alte Bücher.",
+   "ext": "На блошином рынке есть старые книги.",
+   "k": "c"
+  },
+  {
+   "w": "wegfahren (fährt weg; ist weggefahren)",
+   "tr": "уезжать",
+   "ex": "Im Sommer fahren wir weg.",
+   "ext": "Летом мы уезжаем.",
+   "k": "c"
+  },
+  {
+   "w": "ausgehen (ist ausgegangen)",
+   "tr": "идти куда-нибудь развлечься",
+   "ex": "Am Freitag gehe ich aus.",
+   "ext": "В пятницу я иду развлекаться.",
+   "k": "c"
+  },
+  {
+   "w": "sich beeilen (hat sich beeilt)",
+   "tr": "торопиться",
+   "ex": "Beeil dich, der Bus kommt!",
+   "ext": "Поторопись, автобус идёт!",
+   "k": "c"
+  },
+  {
+   "w": "wecken (hat geweckt)",
+   "tr": "будить",
+   "ex": "Der Vater weckt das Kind.",
+   "ext": "Папа будит ребёнка.",
+   "k": "c"
+  },
+  {
+   "w": "einschlafen (schläft ein; ist eingeschlafen)",
+   "tr": "засыпать",
+   "ex": "Ich schlafe immer schnell ein.",
+   "ext": "Я всегда быстро засыпаю.",
+   "k": "c"
+  },
+  {
+   "w": "in Ruhe frühstücken (hat gefrühstückt)",
+   "tr": "спокойно завтракать",
+   "ex": "Sonntags frühstücke ich in Ruhe.",
+   "ext": "По воскресеньям я спокойно завтракаю.",
+   "k": "c"
+  },
+  {
+   "w": "frei haben (hat frei)",
+   "tr": "иметь выходной",
+   "ex": "Am Montag habe ich frei.",
+   "ext": "В понедельник у меня выходной.",
+   "k": "s"
+  },
+  {
+   "w": "losgehen (ist losgegangen)",
+   "tr": "выходить, отправляться",
+   "ex": "Wir gehen um neun los.",
+   "ext": "Мы выходим в девять.",
+   "k": "s"
+  },
+  {
+   "w": "früh",
+   "tr": "рано",
+   "ex": "Mein Vater steht früh auf.",
+   "ext": "Мой папа рано встаёт.",
+   "k": "s"
+  },
+  {
+   "w": "das Abendessen (die Abendessen)",
+   "tr": "ужин",
+   "ex": "Das Abendessen ist fertig.",
+   "ext": "Ужин готов.",
+   "k": "s"
+  },
+  {
+   "w": "draußen",
+   "tr": "на улице, снаружи",
+   "ex": "Die Kinder spielen draußen.",
+   "ext": "Дети играют на улице.",
+   "k": "s"
+  },
+  {
+   "w": "zuerst",
+   "tr": "сначала",
+   "ex": "Zuerst dusche ich.",
+   "ext": "Сначала я принимаю душ.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe"
+}
