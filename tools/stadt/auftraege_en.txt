@@ -19,8 +19,8 @@ H Or did you find something?|Чи ви щось знайшли?|Или вы чт
 - Yes, I finded this scarf.|Так, ось знайдений шарф.|Да, вот найденный шарф.|find → found|find → found
 H Just a moment, I'll write that down. What does it look like?|Хвилинку, запишу. Який він на вигляд?|Минутку, запишу. Как он выглядит?
 + It's long, colorful and made of wool.|Він довгий, строкатий і вовняний.|Он длинный, пёстрый и шерстяной.
-- It's long, colorful and made from a sheep farm.|Він довгий, строкатий і з ферми.|Он длинный, пёстрый и с фермы.|матеріал → made of wool|материал → made of wool
-- It likes long walks, thank you.|Він любить довгі прогулянки, дякую.|Он любит долгие прогулки, спасибо.|look like — мати вигляд, like — любити|look like — выглядеть, like — любить
+- It's long, colorful and made of wood.|Він довгий, строкатий і дерев’яний.|Он длинный, пёстрый и деревянный.|wool — вовна, wood — дерево|wool — шерсть, wood — дерево
+- It looks at me every day.|Він щодня на мене дивиться.|Он каждый день на меня смотрит.|look like — мати вигляд, look at — дивитися на|look like — выглядеть, look at — смотреть на
 H A man asked about it this morning! He was wearing a blue denim jacket.|Зранку про нього питав один чоловік! На ньому була синя джинсова куртка.|Утром о нём спрашивал один мужчина! На нём была синяя джинсовая куртка.
 + Do you know where he went?|Знаєте, куди він пішов?|Знаете, куда он ушёл?
 - Do you know where did he go?|Знаєте, куди він пішов?|Знаете, куда он ушёл?|Непряме питання без did: where he went|Косвенный вопрос без did: where he went

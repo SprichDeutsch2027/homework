@@ -969,9 +969,9 @@ Z Fertig! Herzlich willkommen in unserer Stadt!|All done! Welcome to our city!|�
 H Danke, dass ihr kommt! Was wollen die denn von mir?|Thanks for coming! What do they want from me?|Дякую, що прийшли! Чого вони від мене хочуть?|Спасибо, что пришли! Чего они от меня хотят?
 + Sie sollen das Formular ausfüllen und zurückschicken.|You have to fill out the form and send it back.|Треба заповнити бланк і відправити назад.|Нужно заполнить бланк и отправить обратно.
 - Sie sollen das Formular ausgefüllt und zurückschicken.|sollen + ausfüllen|sollen + ausfüllen
-- Sie sollen das Formular wegwerfen und schlafen.|Лист від установи не викидають|Письмо из ведомства не выбрасывают
+- Sie sollen das Formular ausfüllen und wegwerfen.|Його чекають назад: zurückschicken|Его ждут обратно: zurückschicken
 ~ You have to fill out the form and sent it back.|have to + send|have to + send
-~ You have to throw away the form and go to sleep.|Лист від установи не викидають|Письмо из ведомства не выбрасывают
+~ You have to fill out the form and throw it away.|Його чекають назад: send it back|Его ждут обратно: send it back
 H Und bis wann? Ich finde das Datum nicht.|And by when? I can't find the date.|А до якого числа? Не бачу дати.|А до какого числа? Не вижу даты.
 + Hier steht: spätestens am fünfzehnten Januar.|It says here: no later than January fifteenth.|Тут написано: не пізніше п’ятнадцятого січня.|Здесь написано: не позже пятнадцатого января.
 - Hier steht: spätestens am fünfzehn Januar.|дата → am fünfzehnten|дата → am fünfzehnten
@@ -990,13 +990,12 @@ H Ach so! Und wenn ich die Frist verpasse?|Oh, I see! And what if I miss the dea
 - Dann werden Sie eine Mahnung.|отримати → bekommen|получить → bekommen
 ~ Then you'll become a reminder.|отримати → get|получить → get
 ~ Then you'll get an invitation for coffee.|missed the deadline → reminder|missed the deadline → reminder
-D der Brief|the letter|лист|письмо|.155|.6|Der Brief kommt vom Finanzamt.|The letter is from the tax office.|Лист із податкової.|Письмо из налоговой.
+D der Brief|the letter|лист|письмо|.24|.487|Der Brief kommt vom Finanzamt.|The letter is from the tax office.|Лист із податкової.|Письмо из налоговой.
 D das Formular|the form|бланк|бланк|.165|.525|Im Formular sind noch Felder leer.|There are still some empty boxes on the form.|У бланку ще є порожні поля.|В бланке ещё есть пустые поля.
 D der Umschlag|the envelope|конверт|конверт|.07|.485|Auf dem Umschlag steht der Absender.|The sender's name is on the envelope.|На конверті вказано відправника.|На конверте указан отправитель.
 D die Lupe|the magnifying glass|лупа|лупа|.13|.48|Das Kleingedruckte lese ich mit der Lupe.|I read the fine print with a magnifying glass.|Дрібний шрифт читаю з лупою.|Мелкий шрифт читаю с лупой.
 D die Brille|the glasses|окуляри|очки|.203|.435|Ohne Brille sehe ich die Zahlen nicht.|I can't see the numbers without my glasses.|Без окулярів не бачу цифр.|Без очков не вижу цифр.
 D der Stempel|the stamp|печатка|печать|.267|.42|Der Stempel vom Amt fehlt noch.|The office's stamp is still missing.|Ще бракує печатки установи.|Ещё не хватает печати ведомства.
-D der Stift|the pen|ручка|ручка|.245|.455|Unterschreiben Sie mit einem blauen Stift!|Sign with a blue pen!|Підпишіть синьою ручкою!|Подпишите синей ручкой!
 D der Briefschlitz|the mail slot|щілина для листів|щель для писем|.61|.3|Die Post fällt durch den Briefschlitz.|The mail comes through the mail slot.|Пошта падає крізь щілину.|Почта падает через щель.
 D der Kalender|the calendar|календар|календарь|.925|.23|Die Frist habe ich im Kalender markiert.|I marked the deadline on the calendar.|Строк позначено в календарі.|Срок отмечен в календаре.
 D der Drucker|the printer|принтер|принтер|.81|.47|Der Drucker macht auch Kopien.|The printer makes copies too.|Принтер робить і копії.|Принтер делает и копии.
