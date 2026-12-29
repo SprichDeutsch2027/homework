@@ -315,5 +315,16 @@
    "uk": "берег",
    "ru": "берег"
   }
- ]
+ ],
+ "read": {
+  "t": "Kapitän Quak",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Dennis plant einen Seetag",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de96_U17_B1_2026-12-29.html"
 }

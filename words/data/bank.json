@@ -4511,6 +4511,18 @@
 "s": "gemini"
 }
 ],
+"chip": [
+{
+"w": "der Chip",
+"t": [
+"жетон",
+"шафки",
+"шкафч"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/chip.webp",
+"s": "lesson"
+}
+],
 "chippen": [
 {
 "w": "chippen",
@@ -11022,6 +11034,19 @@
 ],
 "i": "img/bank/de/halle.webp",
 "s": "gemini"
+}
+],
+"hallenbad": [
+{
+"w": "das Hallenbad",
+"t": [
+"басей",
+"бассе",
+"крити",
+"крыты"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/hallenbad.webp",
+"s": "lesson"
 }
 ],
 "hallo": [
@@ -18563,6 +18588,17 @@
 "s": "gemini"
 }
 ],
+"planschen": [
+{
+"w": "planschen",
+"t": [
+"плеск",
+"хлюпа"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/planschen.webp",
+"s": "lesson"
+}
+],
 "plastiktüte": [
 {
 "w": "die Plastiktüte",
@@ -21434,6 +21470,17 @@
 "s": "gemini"
 }
 ],
+"schwimmflügel": [
+{
+"w": "die Schwimmflügel",
+"t": [
+"нарук",
+"плава"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/schwimmfluegel.webp",
+"s": "lesson"
+}
+],
 "schwindelig": [
 {
 "w": "schwindelig",
@@ -22156,6 +22203,19 @@
 "s": "lesson"
 }
 ],
+"sonnenbrand": [
+{
+"w": "der Sonnenbrand",
+"t": [
+"ожог",
+"опік",
+"солне",
+"соняч"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/sonnenbrand.webp",
+"s": "lesson"
+}
+],
 "sonnencreme": [
 {
 "w": "die Sonnencreme",
@@ -22694,6 +22754,19 @@
 "s": "gemini"
 }
 ],
+"sprungturm": [
+{
+"w": "der Sprungturm",
+"t": [
+"вишка",
+"вышка",
+"прыжк",
+"стриб"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/sprungturm.webp",
+"s": "lesson"
+}
+],
 "sprühen": [
 {
 "w": "sprühen",
@@ -22996,6 +23069,18 @@
 ],
 "i": "img/bank/de/stecknadel.webp",
 "s": "gemini"
+}
+],
+"steg": [
+{
+"w": "der Steg",
+"t": [
+"мостк",
+"місто",
+"прича"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/steg.webp",
+"s": "lesson"
 }
 ],
 "stehen": [
@@ -23496,6 +23581,17 @@
 "элект"
 ],
 "i": "img/lx/de76_U9_B1_2026-12-02/stromvertrag.webp",
+"s": "lesson"
+}
+],
+"strömung": [
+{
+"w": "die Strömung",
+"t": [
+"течен",
+"течія"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/stroemung.webp",
 "s": "lesson"
 }
 ],
@@ -24564,6 +24660,17 @@
 ],
 "i": "img/bank/de/trauen.webp",
 "s": "gemini"
+},
+{
+"w": "sich trauen",
+"t": [
+"наваж",
+"осмел",
+"посмі",
+"решит"
+],
+"i": "img/lx/de96_U17_B1_2026-12-29/sich_trauen.webp",
+"s": "lesson"
 }
 ],
 "traum": [

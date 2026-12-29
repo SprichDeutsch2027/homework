@@ -1,5 +1,28 @@
 [
 {
+"slug": "de96_U17_B1_2026-12-29",
+"title": "Schwimmbad & See · урок 17",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de96_U17_B1_2026-12-29.html",
+"read": {
+"t": "Kapitän Quak",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Dennis plant einen Seetag",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "de48_U8_B1_2026-12-29",
 "title": "Notfall: Hilfe rufen · урок 8",
 "stufe": "B1",
@@ -56,18 +79,6 @@
 "a": 0,
 "v": 1
 }
-},
-{
-"slug": "de96_U17_B1_2026-12-29",
-"title": "Schwimmbad & See · урок 17",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-29",
-"date_h": "29.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "de904_U4_B1_2026-12-29",
