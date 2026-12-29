@@ -318,8 +318,9 @@
  ],
  "read": {
   "t": "Kapitän Quak",
-  "a": 0,
-  "v": 1
+  "a": 2,
+  "v": 2,
+  "n": 0
  },
  "talk": {
   "t": "Dennis plant einen Seetag",
