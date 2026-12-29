@@ -450,7 +450,10 @@
     L.show[k].filter(c => c !== L.ans[k] && ltOn(L.cells[c]) && !L.cells[c]._ltW).forEach(c => { const td = L.cells[c]; td._ltW = 1;
       setTimeout(() => { td._ltW = 0; if (td.isConnected && ltOn(td)) td.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })) }, 1400) });
   }
-  document.addEventListener("lx:ready", () => setTimeout(() => { const g = G[cur]; if (ON && g && g.ckK === null && ltPlan(g)) { ckReset(g); g.pi = null; ringFit(true) } else upd() }, 0));      // ключ пришёл позже круга
+  /* 29.12 (преподаватель: «шрифт мелковат», a2_2 3.1): пары — первое упражнение части — открывались раньше ключа: без ключа деления нет, и все 8 пар навсегда оставались одной страницей шрифтом 13–15 px */
+  const mLate = g => !!(g.ckK && g.ckK.kind === "match" && g.ckO && g.ckO.length === 1 && !g.ckO[0] && mKeyOk(g, g.ckK.U));
+  document.addEventListener("lx:ready", () => setTimeout(() => { const g = G[cur]; if (ON && g && (g.ckK === null && ltPlan(g) || mLate(g))) { if (mLate(g)) { g.vidOut = g.noRing = g.apK = null; g.vk = g.nrTry = 0 }      // то, что круг решил про 8 пар одной страницей (окна вынести, круг убрать), больше не в силе
+      ckReset(g); g.pi = null; ringFit(true) } else upd() }, 0));      // ключ пришёл позже круга
   function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
     g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
     g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
@@ -1560,6 +1563,7 @@
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx); R_.classList.toggle("gm-tight", g.tight === W + "x" + H);
       const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [2, 1.88, 1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.6, 1.48, 1.34, 1.24, 1.14, 1.04, .95];      /* 14.12: шрифт крупнее, где есть место */      /* 13.12: где есть место — крупнее */
+      if (g.ckK && g.ckK.kind === "match") Zs.splice(0, Zs.length, 1.6, 1.54, 1.48, 1.41, 1.34, 1.29, 1.24, 1.19, 1.14, 1.09, 1.04, .99, .95);      /* 29.12: у пар шаг мельче — не терять полступени */
       if (g.fx && g.layZ && g.layZ[2] !== ck0) g.layZ = null;      /* 25.12: в сцене «мельче» — только для того пункта, где не поместилось; ушли с него — снова крупно */
       if (!g.fx && g.layZ && g.layZ[0] === W + "x" + H) { const c = g.layZ[1]; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= c)); if (!Zs.length) Zs.push(Math.max(.78, c)) }      /* 25.12: контролёр раскладки (lay.js) попросил мельче */
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
@@ -1577,10 +1581,14 @@
       if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ, g.layZ && g.layZ[0] === W + "x" + H && g.layZ[2] === g.ck ? g.layZ[1] : 9); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
       /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
          «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
-      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
+      /* 29.12: у собеседника пары делятся мельче (piMin) — шрифт подбираем для ЭТОГО деления; раньше по 2 пары показывались шрифтом, рассчитанным на 4 */
+      const WH = W + "x" + H, mMin = g.ckK && g.ckK.kind === "match" ? pMin : 0;
+      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0) + "|" + mMin;
       if (!g.fx && O.length > 1 && g.apK !== apK) { g.apK = apK; g.apPi = O.length - 1; g.apZ = null;
+        /* 29.12: у пар шрифт не мельче 1,14 (≈ 19 px), если есть чем заплатить. Порядок: окна видео меньше (пока не 1,24 ≈ 20 px) → 3 пары вместо 4 → мельче, до 1,04 (≈ 17 px) → и только потом по 2, если это даёт хотя бы +0,1 (17.12: «снова по 2, а не по 4») */
+        const mt = !!(g.ckK && g.ckK.kind === "match"), vMore = vidK() >= 0 && vidK() < vidL() && g.vkPin !== WH, zOk = Math.min(Zs[0], vMore ? 1.24 : 1.14); let mB = null;
         /* 29.12: текст с рамкой слов — сначала деление, при котором шрифт крупный (≥ 1,24 ≈ 20 px, потом 1,14, 1,04), и только потом любое */
-        const ix = O.map((_, i) => i), few = ix.filter(i => O[i] && O[i].length <= 4), PL = g.bkt ? [1.24, 1.14, 1.04].flatMap(m => few.map(i => [i, m])).concat(ix.map(i => [i, 1.04]), ix.map(i => [i, 0])) : ix.map(i => [i, 0]); if (g.bkt) g.el.style.removeProperty("--bkh");
+        const ix = O.map((_, i) => i).filter(i => i >= mMin), few = ix.filter(i => O[i] && O[i].length <= 4), PL = g.bkt ? [1.24, 1.14, 1.04].flatMap(m => few.map(i => [i, m])).concat(ix.map(i => [i, 1.04]), ix.map(i => [i, 0])) : ix.map(i => [i, 0]); if (g.bkt) g.el.style.removeProperty("--bkh");
         plans: for (const [pi, zLow] of PL) { const P = O[pi]; if (!P) continue; let zm = Zs[0], hm = 0;
           const ord = P.map((ch, k) => [k, ch.reduce((a, u) => a + txt(ukU(u)).length + (Array.isArray(u) ? txt(u[2]).length : 0), 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);      // самые длинные страницы — первыми: неподходящее деление отсеивается сразу
           for (const k of ord) { g.ck = k; ckApply(g, 0, P); RG.Rx = R; let ok = false;
@@ -1589,16 +1597,17 @@
           if (g.bkt) { const rd = g.el.querySelector(".reading"), all = f => P.every((_, k) => { g.ck = k; ckApply(g, 0, P); RG.Rx = R; return f() }); let ok = false;      // рамка — на одном месте на всех страницах: высота текста — по самой длинной
             for (const z of Zs) { if (z > zm || z < zLow) continue; g.el.style.removeProperty("--bkh"); hm = 0; all(() => { lensFit(g, 1, z); hm = Math.max(hm, rd.offsetHeight); return true }); g.el.style.setProperty("--bkh", hm + "px"); if (all(() => lensFit(g, 1, z))) { zm = z; ok = true; break } }
             if (!ok) { g.el.style.removeProperty("--bkh"); continue plans } }
-          g.apPi = pi; g.apZ = zm; break }
+          if (mt && zm < zOk) { if (!mB || zm > mB.z + (P[0].length < 3 ? .09 : 0)) mB = { pi, z: zm }; if (vMore || O[pi + 1] && O[pi + 1][0].length < 3 && mB.z >= 1.04) break; continue }
+          mB = null; g.apPi = pi; g.apZ = zm; break }
+        if (mB) { g.apPi = mB.pi; g.apZ = mB.z }
         /* 17.12 (преподаватель: «снова по 2, а не по 4»): у пар число пар на странице важнее размера окон видео — если с этими окнами
            не влезает самое крупное деление (4 пары), сначала окна видео на ступень меньше, и только с самыми маленькими окнами — по 3 и по 2 */
-        if (g.ckK && g.ckK.kind === "match" && g.apPi > 0 && vidK() >= 0 && vidK() < vidL()) {
+        if (g.ckK && g.ckK.kind === "match" && (g.apPi > mMin || mB && vMore) && vidK() >= 0 && vidK() < vidL()) {
           AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = vidK() + 1; g.apK = null; rgBusy = false; return ringFit(true, false) }
         g.ck = ckFor(O[g.apPi]); ckApply(g, 0, O[g.apPi]); g.pi = null }
       /* 17.12 (жалоба преподавателя, de87_U10 ч.1, 1.3): текст с крупными окнами видео делился по одному предложению на страницу (бюджет ≤ 200 знаков) при самом крупном шрифте.
          Для текста кусок важнее размера окон: окна на ступень меньше, пока текст не встанет кусками (деление 0–1); не помогло и с самыми маленькими — вернуть прежние окна */
-      const WH = W + "x" + H;
       if (!g.fx && (g.bkt ? (g.apZ || 0) < 1.24 : O.length > 2 && g.apPi >= 2) && g.el.querySelector(".reading") && vidK() >= 0) {      // 29.12: с рамкой слов — окна меньше, пока шрифт не станет крупным
         const V = g.vkRd && g.vkRd.k === WH ? g.vkRd : (g.vkRd = { k: WH, from: vidK(), done: false });
         const sc = g.bkt ? -(g.apZ || 0) * 100 + g.apPi : g.apPi; if (!V.best || sc < V.best.pi) V.best = { vk: vidK(), pi: sc };      // 22.12: не «вернуть самые большие окна», а окна, с которыми страниц меньше всего
@@ -3592,8 +3601,11 @@ html.gm-ring .match.gm-m{grid-auto-flow:row dense}
 html.gm-ring .gm-show .match{margin-left:auto!important;margin-right:auto!important}
 html.gm-ring .gm-show .match:not(:has(>.cb,>.cb1)){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;column-gap:22px!important;width:auto!important}
 html.gm-ring .gm-show .match:not(:has(>.cb,>.cb1)) p{white-space:normal!important}
-html.gm-ring .gm-show .match:has(>.cb,>.cb1){grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important}
-html.gm-ring .gm-show .match.lx-mline{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr)!important}
+html.gm-ring .gm-show .match:has(>.cb,>.cb1){grid-template-columns:minmax(min-content,max-content) 34px minmax(min-content,max-content)!important;justify-content:center}
+html.gm-ring .page .ex.gm-show .match :is(.ia-ml,.ia-mr,.lx-ml,.lx-mr).gm-mok{box-shadow:inset 0 0 0 3px #2FA35A!important}      /* зелёная рамка — внутрь: снаружи её срезал край страницы у первой и последней строки */
+/* 29.12: колонки — по тексту: короткие концы занимают свою ширину, остальное — длинным началам (раньше поровну: начала ломались на 2–3 строки рядом с пустой колонкой, и шрифт падал); слово не рвётся */
+html.gm-ring .gm-show .match:has(>.cb,>.cb1)>:is(.gm-mL,.gm-mR,.ia-ml,.ia-mr){text-wrap:balance;overflow-wrap:normal!important;word-break:normal!important}
+html.gm-ring .gm-show .match.lx-mline{grid-template-columns:minmax(min-content,max-content) 104px minmax(min-content,max-content)!important;justify-content:center}
 /* ситуация (описание) отличается от вопросов и пунктов: курсив, своя подложка и полоска */
 html.gm-ring .gm-show .reading.gm-sit{background:linear-gradient(180deg,rgba(226,236,247,.72),rgba(236,242,249,.55))!important;border:0!important;border-left:4px solid #8FA9C6!important;border-radius:4px 14px 14px 4px!important;
  padding:10px 18px!important;font-family:"Lora","Georgia",serif!important;font-style:italic;color:#34506F!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
