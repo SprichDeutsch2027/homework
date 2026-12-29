@@ -240,6 +240,7 @@ html.sd-lens2 .sd-l-o{animation:sd-lens-o2 .95s cubic-bezier(.3,.62,.25,1)}
 html.sd-r-fast .sd-l-r{transition-duration:.7s}
 html[data-ring=nacht] .sd-gm-rtx{fill:#DDE7F3}
 html[data-ring=nacht] :is(.sd-gm-b.cur,.arr-card.arr-ic.sel,.arr-rb.on,.arr-rb.arr-cl.nx),html.sd-orb[data-ring=nacht] .sitebar .sb-tab.on[data-gs^="o"]{background:radial-gradient(circle at 50% 32%,#FFF3D6,#E9BE62)!important;border-color:#FFF6E0!important;color:#2B2208!important;box-shadow:0 0 0 2px rgba(255,236,190,.35),0 0 14px 1px rgba(255,205,110,.45)!important}
+html[data-ring=nacht] .arr-card.arr-ic.sel *{color:#2B2208!important}
 html.sd-orb[data-ring=nacht] .sitebar .sb-tab.on[data-gs^="o"] svg{stroke:#3A2E0C!important;color:#3A2E0C!important}
 @media (prefers-reduced-motion:reduce){.sd-l-r{transition:none}}
 @media (prefers-reduced-motion:reduce){html.sd-lens .sd-l,html.sd-lens2 .sd-l{animation:none}}`;
