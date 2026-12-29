@@ -1,0 +1,202 @@
+{
+ "slug": "de18_U16_Starter_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "de18_U16",
+ "level": "Starter",
+ "title": "Nach dem Weg fragen & Richtungen · урок 16",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Straße",
+   "f": "die Straßen",
+   "tr": "улица",
+   "ex": "Die Straße ist lang.",
+   "ext": "Улица длинная.",
+   "k": "c"
+  },
+  {
+   "w": "die Ampel",
+   "f": "die Ampeln",
+   "tr": "светофор",
+   "ex": "Die Ampel ist rot.",
+   "ext": "Светофор красный.",
+   "k": "c"
+  },
+  {
+   "w": "die Brücke",
+   "f": "die Brücken",
+   "tr": "мост",
+   "ex": "Die Brücke ist alt.",
+   "ext": "Мост старый.",
+   "k": "c"
+  },
+  {
+   "w": "die Ecke",
+   "f": "die Ecken",
+   "tr": "угол",
+   "ex": "Das Café ist um die Ecke.",
+   "ext": "Кафе за углом.",
+   "k": "c"
+  },
+  {
+   "w": "der Platz",
+   "f": "die Plätze",
+   "tr": "площадь; место",
+   "ex": "Der Platz ist sehr groß.",
+   "ext": "Площадь очень большая.",
+   "k": "c"
+  },
+  {
+   "w": "das Schild",
+   "f": "die Schilder",
+   "tr": "знак, табличка",
+   "ex": "Das Schild ist neu.",
+   "ext": "Знак новый.",
+   "k": "c"
+  },
+  {
+   "w": "die Karte",
+   "f": "die Karten",
+   "tr": "карта; открытка",
+   "ex": "Ich brauche eine Karte.",
+   "ext": "Мне нужна карта.",
+   "k": "c"
+  },
+  {
+   "w": "der Bus",
+   "f": "die Busse",
+   "tr": "автобус",
+   "ex": "Der Bus kommt um neun.",
+   "ext": "Автобус приходит в девять.",
+   "k": "c"
+  },
+  {
+   "w": "links",
+   "tr": "слева, налево",
+   "ex": "Die Bank ist links.",
+   "ext": "Банк слева.",
+   "k": "c"
+  },
+  {
+   "w": "rechts",
+   "tr": "справа, направо",
+   "ex": "Das Hotel ist rechts.",
+   "ext": "Отель справа.",
+   "k": "c"
+  },
+  {
+   "w": "die Kreuzung",
+   "f": "die Kreuzungen",
+   "tr": "перекрёсток",
+   "ex": "Die Kreuzung ist groß.",
+   "ext": "Перекрёсток большой.",
+   "k": "s"
+  },
+  {
+   "w": "der Weg",
+   "f": "die Wege",
+   "tr": "путь, дорога",
+   "ex": "Der Weg ist nicht weit.",
+   "ext": "Дорога недалёкая.",
+   "k": "s"
+  },
+  {
+   "w": "die Minute",
+   "f": "die Minuten",
+   "tr": "минута",
+   "ex": "Das sind nur fünf Minuten.",
+   "ext": "Это всего пять минут.",
+   "k": "s"
+  },
+  {
+   "w": "zurück",
+   "tr": "назад, обратно",
+   "ex": "Ich gehe jetzt zurück.",
+   "ext": "Я сейчас иду обратно.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "for": [
+  "211df91615de"
+ ],
+ "words2": [
+  {
+   "w": "die Straße",
+   "uk": "вулиця",
+   "ru": "улица"
+  },
+  {
+   "w": "die Ampel",
+   "uk": "світлофор",
+   "ru": "светофор"
+  },
+  {
+   "w": "die Brücke",
+   "uk": "міст",
+   "ru": "мост"
+  },
+  {
+   "w": "die Ecke",
+   "uk": "ріг, кут",
+   "ru": "угол"
+  },
+  {
+   "w": "der Platz",
+   "uk": "площа; місце",
+   "ru": "площадь; место"
+  },
+  {
+   "w": "das Schild",
+   "uk": "знак, вивіска",
+   "ru": "знак, табличка"
+  },
+  {
+   "w": "die Karte",
+   "uk": "карта; листівка",
+   "ru": "карта; открытка"
+  },
+  {
+   "w": "der Bus",
+   "uk": "автобус",
+   "ru": "автобус"
+  },
+  {
+   "w": "links",
+   "uk": "ліворуч",
+   "ru": "слева, налево"
+  },
+  {
+   "w": "rechts",
+   "uk": "праворуч",
+   "ru": "справа, направо"
+  },
+  {
+   "w": "die Kreuzung",
+   "uk": "перехрестя",
+   "ru": "перекрёсток"
+  },
+  {
+   "w": "der Weg",
+   "uk": "шлях, дорога",
+   "ru": "путь, дорога"
+  },
+  {
+   "w": "die Minute",
+   "uk": "хвилина",
+   "ru": "минута"
+  },
+  {
+   "w": "zurück",
+   "uk": "назад",
+   "ru": "назад, обратно"
+  }
+ ]
+}
