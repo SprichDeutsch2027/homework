@@ -242,8 +242,9 @@
  ],
  "read": {
   "t": "Der letzte Karton",
-  "a": 0,
-  "v": 1
+  "a": 1,
+  "v": 2,
+  "n": 0
  },
  "talk": {
   "t": "Paul und deine Wohnung",
