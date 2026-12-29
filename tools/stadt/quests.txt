@@ -1,0 +1,512 @@
+# Квесты города: формат auftraege2.txt. S место — житель берётся из темы этого места. Y вид|уровень|о чём uk|ru — карточка в журнале (krimi, sammeln, tausch, raetsel, hilfe, reporter, abenteuer, zeit)
+B 5:die Armbanduhr|.035
+B 93:der Honig|.03
+B 50:das Foto|.05
+B 2:der Kuli|.03
+B 3:das Buch|.04
+B 91:die Gitarre|.06
+B 26:die Schlittschuhe|.05
+B 89:die Geige|.05
+B 83:der Ring|.03
+B 28:das Futter|.045
+B 83:die Rosen|.05
+! 5|5:die Armbanduhr|Блискучий злодій|Блестящий вор|20
+Y krimi|A2|У місті зникає все, що блищить. Хто це робить?|В городе пропадает всё, что блестит. Кто это делает?
+G female-adult-12:Nele|Nele
+? Hast du schon gehört? Im Viertel verschwinden Löffel, Uhren und Ringe! Wir ermitteln!|Have you heard? Spoons, watches, and rings are disappearing in the neighborhood! Let's investigate!|Чуєш? У районі зникають ложки, годинники й каблучки! Розслідуймо!|Слышишь? В районе пропадают ложки, часы и кольца! Расследуем!
+S cafe
+> Gut, dass Sie da sind! Heute fehlt schon der zwölfte Löffel!|I'm glad you're here! That's the twelfth spoon gone today!|Добре, що ви тут! Сьогодні зникла вже дванадцята ложка!|Хорошо, что вы здесь! Сегодня пропала уже двенадцатая ложка!
+H Es sind immer nur die silbernen. Aber die Tür war die ganze Zeit zu!|It's always just the silver ones. But the door was closed the whole time!|Зникають лише срібні. Але двері весь час були зачинені!|Пропадают только серебряные. Но дверь всё время была закрыта!
++ Dann ist der Dieb nicht durch die Tür gekommen.|Then the thief didn't come through the door.|Тоді злодій зайшов не через двері.|Тогда вор вошёл не через дверь.
+- Dann der Dieb ist nicht durch die Tür gekommen.|Дієслово на другому місці: dann ist|Глагол на втором месте: dann ist
+- Dann ist der Dieb nicht durch der Tür gekommen.|durch + Akkusativ: die Tür|durch + Akkusativ: die Tür
+~ Then the thief didn't came through the door.|didn't + come|didn't + come
+~ Then the thief didn't come across the door.|крізь → through|сквозь → through
+F Richtig! Wo ist er denn hereingekommen? Es zieht hier so!|Right! So where did he get in? It's so drafty in here!|Правильно! А як же він зайшов? Тут так протягом тягне!|Правильно! А как же он вошёл? Здесь так сквозит!|das Fenster
+Z Da liegt sogar eine Feder! Fragen Sie Herrn Stern, dem fehlt auch etwas.|There's even a feather here! Ask Mr. Stern, he's missing something too.|Тут навіть пір’їна! Спитайте пана Штерна, у нього теж дещо зникло.|Здесь даже перо! Спросите господина Штерна, у него тоже кое-что пропало.
+S uhrmacher
+> Meine schönste goldene Uhr ist weg! Gestern lag sie noch im Schaufenster.|My most beautiful gold watch is gone! Yesterday it was still in the window.|Зник мій найкращий золотий годинник! Учора він ще лежав у вітрині.|Пропали мои лучшие золотые часы! Вчера они ещё лежали в витрине.
+H Ich habe alles aufgeschrieben: Montag, Mittwoch, Freitag, immer mittags.|I wrote everything down: Monday, Wednesday, Friday, always at noon.|Я все записав: понеділок, середа, п’ятниця, завжди опівдні.|Я всё записал: понедельник, среда, пятница, всегда в полдень.
++ Mittags, wenn die Glocken läuten und alle nach oben schauen!|At noon, when the bells ring and everybody looks up!|Опівдні, коли б’ють дзвони й усі дивляться вгору!|В полдень, когда звонят колокола и все смотрят вверх!
+- Mittags, wenn läuten die Glocken und alle nach oben schauen!|wenn → дієслово в кінці|wenn → глагол в конце
+- Mittags, als die Glocken läuten und alle nach oben schauen!|щоразу → wenn|каждый раз → wenn
+~ At noon, when the bells rings and everybody looks up!|bells → ring|bells → ring
+~ In noon, when the bells ring and everybody looks up!|at noon|at noon
+F Sehen Sie nach! Wo habe ich die Tage angestrichen?|Take a look! Where did I mark the days?|Погляньте! Де я позначив дні?|Посмотрите! Где я отметил дни?|der Kalender
+Z Heute ist Freitag, und gleich ist es zwölf! Laufen Sie in den Hof!|Today is Friday, and it's almost twelve! Run to the courtyard!|Сьогодні п’ятниця, і вже майже дванадцята! Біжіть у двір!|Сегодня пятница, и уже почти двенадцать! Бегите во двор!
+S hof
+> Pst! Leise! Es kommt jeden Tag um zwölf.|Shh! Quiet! It comes every day at twelve.|Тсс! Тихо! Воно прилітає щодня о дванадцятій.|Тсс! Тихо! Она прилетает каждый день в двенадцать.
+F Da fliegt sie, schwarz und weiß, mit einem Löffel im Schnabel! Wohin?|There it goes, black and white, with a spoon in its beak! Where to?|Он летить, чорно-біла, з ложкою в дзьобі! Куди?|Вон летит, чёрно-белая, с ложкой в клюве! Куда?|der Schornstein
+H Eine Elster! Sie baut ein Nest aus lauter glänzenden Dingen. Was machen wir jetzt?|A magpie! It's building a nest out of shiny things. What do we do now?|Сорока! Вона мостить гніздо з усього блискучого. Що робитимемо?|Сорока! Она строит гнездо из всего блестящего. Что будем делать?
++ Wir tauschen: Sie bekommt etwas Glänzendes, und wir nehmen die Uhr zurück.|Let's trade: it gets something shiny, and we take the watch back.|Поміняймося: їй щось блискуче, а нам годинник.|Поменяемся: ей что-нибудь блестящее, а нам часы.
+- Wir tauschen: Sie bekommt etwas Glänzende, und wir nehmen die Uhr zurück.|etwas → Glänzendes|etwas → Glänzendes
+- Wir tauschen: Sie bekommt etwas Glänzendes, und wir zurücknehmen die Uhr.|zurücknehmen → nehmen … zurück|zurücknehmen → nehmen … zurück
+~ Let's trade: it gets something shiny, and we takes the watch back.|we → take|we → take
+~ Let's trade: it get something shiny, and we take the watch back.|it → gets|it → gets
+N die Armbanduhr
+Z Schau mal, im Nest lag auch mein Ring! Den suche ich seit dreißig Jahren!|Look, my ring was in the nest too! I've been looking for it for thirty years!|Глянь, у гнізді була й моя каблучка! Я шукаю її тридцять років!|Смотри, в гнезде было и моё кольцо! Я ищу его тридцать лет!
+S uhrmacher
+> Haben Sie den Dieb gefasst?|Did you catch the thief?|Злодія спіймано?|Вора поймали?
+W Eine Elster? Unglaublich! Und was haben Sie mir mitgebracht?|A magpie? Unbelievable! And what did you bring me?|Сорока? Неймовірно! І що ви мені принесли?|Сорока? Невероятно! И что вы мне принесли?|die Armbanduhr
+Z Meine Uhr! Und sie geht noch! Der Elster hänge ich morgen ein Glöckchen auf.|My watch! And it's still running! Tomorrow I'll hang up a little bell for the magpie.|Мій годинник! І він іде! А сороці завтра повішу дзвіночок.|Мои часы! И они идут! А сороке завтра повешу колокольчик.
+! 6|93:der Honig|Смак дитинства|Вкус детства|20
+Y sammeln|A2|Половину рецепта втрачено. Збери інгредієнти й згадай смак.|Половина рецепта потеряна. Собери ингредиенты и вспомни вкус.
+G female-adult-15:Anna|Anna
+? Ich möchte Omas Kuchen backen, aber die halbe Rezeptkarte fehlt! Hilfst du mir suchen?|I want to bake Grandma's cake, but half the recipe card is missing! Will you help me look?|Хочу спекти бабусин пиріг, але пів рецепта бракує! Допоможеш шукати?|Хочу испечь бабушкин пирог, но половины рецепта нет! Поможешь искать?
+S oma
+> Mutters Kuchen! Den Duft vergesse ich nie.|Mother's cake! I'll never forget that smell.|Мамин пиріг! Той аромат я не забуду ніколи.|Мамин пирог! Этот аромат я не забуду никогда.
+H Mehl, Eier, Butter, das steht hier. Aber was hat ihn so süß gemacht? Zucker gab es damals kaum!|Flour, eggs, butter, that's written here. But what made it so sweet? There was hardly any sugar back then!|Борошно, яйця, масло — це тут є. Але що робило його таким солодким? Цукру тоді майже не було!|Мука, яйца, масло — это здесь есть. Но что делало его таким сладким? Сахара тогда почти не было!
++ Vielleicht hat sie Honig statt Zucker genommen.|Maybe she used honey instead of sugar.|Може, вона брала мед замість цукру.|Может, она брала мёд вместо сахара.
+- Vielleicht hat sie Honig statt Zucker nehmen.|Perfekt → genommen|Perfekt → genommen
+- Vielleicht sie hat Honig statt Zucker genommen.|Дієслово на другому місці: vielleicht hat|Глагол на втором месте: vielleicht hat
+~ Maybe she used honey instead sugar.|instead of|instead of
+~ Maybe she use honey instead of sugar.|минуле → used|прошлое → used
+F Honig, ja! Der Nachbar hatte Bienen! Und auf welchem Bild steht sie in der Küche?|Honey, yes! The neighbor had bees! And in which picture is she standing in the kitchen?|Мед, так! У сусіда були бджоли! А на якому знімку вона стоїть у кухні?|Мёд, да! У соседа были пчёлы! А на каком снимке она стоит на кухне?|das Familienfoto
+Z Schau, neben ihr steht ein kleiner Topf! Frag auf dem Bauernhof nach echtem Honig.|Look, there's a little pot next to her! Ask for real honey at the farm store.|Дивись, біля неї горщик! Спитай справжнього меду в крамниці з ферми.|Смотри, рядом с ней горшочек! Спроси настоящего мёда в фермерской лавке.
+S bioladen
+> Guten Morgen! Womit kann ich helfen?|Good morning! What can I do for you?|Доброго ранку! Чим допомогти?|Доброе утро! Чем помочь?
+H Wir haben Blütenhonig und Waldhonig. Was soll es denn werden?|We have flower honey and forest honey. What are you making?|У нас є квітковий мед і лісовий. А що ви готуєте?|У нас есть цветочный мёд и лесной. А что вы готовите?
++ Ein Kuchen nach einem sehr alten Rezept. Welcher Honig passt besser?|A cake from a very old recipe. Which honey goes better?|Пиріг за дуже старим рецептом. Який мед пасує краще?|Пирог по очень старому рецепту. Какой мёд подходит лучше?
+- Ein Kuchen nach ein sehr altes Rezept. Welcher Honig passt besser?|nach + Dativ: einem sehr alten|nach + Dativ: einem sehr alten
+- Ein Kuchen nach einem sehr alten Rezept. Welcher Honig passt gut?|порівняння → besser|сравнение → besser
+~ A cake from a very old recipe. Which honey goes good?|порівняння → better|сравнение → better
+~ A cake from very old recipe. Which honey goes better?|a … recipe|a … recipe
+F Waldhonig, der ist kräftiger. Holen Sie ihn sich selbst?|Forest honey, it's stronger. Would you get it yourself?|Лісовий, він насиченіший. Візьмете самі?|Лесной, он насыщеннее. Возьмёте сами?|der Honig
+N der Honig
+Z Meine Oma hat immer noch etwas Geheimes dazugegeben. Fragen Sie in der alten Bibliothek!|My grandma always added something secret too. Ask at the old library!|Моя бабуся завжди додавала ще щось таємне. Спитайте в старій бібліотеці!|Моя бабушка всегда добавляла ещё что-то тайное. Спросите в старой библиотеке!
+S lesecafe
+> Alte Rezepte? Da sind Sie hier genau richtig.|Old recipes? You've come to the right place.|Старі рецепти? Ви прийшли саме туди, куди треба.|Старые рецепты? Вы пришли как раз туда, куда надо.
+F Es gibt nur ein Kochbuch aus dieser Zeit. Jemand hat es schon aufgeschlagen. Wo liegt es?|There's only one cookbook from that time. Somebody has already opened it. Where is it?|Є лише одна кулінарна книга з тих часів. Хтось її вже розгорнув. Де вона?|Есть только одна поваренная книга тех времён. Кто-то её уже раскрыл. Где она?|das Buch
+H Hier steht mit Bleistift: „Und eine Tasse von dem, was wach macht.“ Was kann das sein?|Somebody wrote here in pencil: “And a cup of what wakes you up.” What could that be?|Тут олівцем: «І чашка того, що будить». Що б це могло бути?|Здесь карандашом: «И чашка того, что будит». Что бы это могло быть?
++ Kaffee natürlich! Deshalb war der Kuchen so dunkel.|Coffee, of course! That's why the cake was so dark.|Звісно, кава! Тому пиріг був такий темний.|Конечно, кофе! Поэтому пирог был такой тёмный.
+- Kaffee natürlich! Deshalb der Kuchen war so dunkel.|Дієслово на другому місці: deshalb war|Глагол на втором месте: deshalb war
+- Kaffee natürlich! Weil war der Kuchen so dunkel.|тому → deshalb|поэтому → deshalb
+~ Coffee, of course! That's why was the cake so dark.|that's why the cake was|that's why the cake was
+~ Coffee, of course! That's because the cake was so dark.|тому → that's why|поэтому → that's why
+Z Kaffee im Kuchen! Bringen Sie mir bitte ein Stück mit!|Coffee in a cake! Please bring me a piece!|Кава в пирозі! Принесіть і мені шматочок!|Кофе в пироге! Принесите и мне кусочек!
+S esszimmer
+> Der Ofen ist heiß, der Teig ist fast fertig!|The oven is hot, and the batter is almost ready!|Піч гаряча, тісто майже готове!|Печь горячая, тесто почти готово!
+W Jetzt fehlt nur noch das Süße. Was hast du mitgebracht?|Now only the sweet part is missing. What did you bring?|Тепер бракує лише солодкого. Що ти маєш?|Теперь не хватает только сладкого. Что у тебя есть?|der Honig
+Z Probier mal! Mama weint. Sie sagt, es schmeckt wie ein Sonntag bei Oma.|Try it! Mom's crying. She says it tastes like a Sunday at Grandma's.|Скуштуй! Мама плаче. Каже, смак — як у неділю в бабусі.|Попробуй! Мама плачет. Говорит, вкус — как в воскресенье у бабушки.
+! 7|50:das Foto|Фото з 1963 року|Фото 1963 года|25
+Y zeit|B1|Старе фото, двоє дітей і один замок. Знайди їх через шістдесят років.|Старое фото, двое детей и один замок. Найди их через шестьдесят лет.
+G female-adult-15:Clara|Clara
+? In einem alten Buch lag dieses Foto: zwei Kinder, neunzehnhundertdreiundsechzig. Finden wir sie?|This photo was in an old book: two kids, nineteen sixty-three. Shall we find them?|У старій книжці було це фото: двоє дітей, тисяча дев’ятсот шістдесят третій. Знайдімо їх?|В старой книге было это фото: двое детей, тысяча девятьсот шестьдесят третий. Найдём их?
+S fotostudio
+> Was für ein schönes altes Bild! Ich mache es größer.|What a beautiful old picture! I'll make it bigger.|Яке гарне старе фото! Я його збільшу.|Какое красивое старое фото! Я его увеличу.
+H Jetzt sieht man mehr. Was erkennen Sie hinter den Kindern?|Now you can see more. What do you see behind the kids?|Тепер видно більше. Що ви бачите позаду дітей?|Теперь видно больше. Что вы видите позади детей?
++ Knochen! Riesige Knochen. Das muss ein Museum sein.|Bones! Huge bones. That must be a museum.|Кістки! Величезні кістки. Це, мабуть, музей.|Кости! Огромные кости. Это, наверное, музей.
+- Knochen! Riesige Knochen. Das muss ein Museum ist.|muss + Infinitiv: sein|muss + Infinitiv: sein
+- Knochen! Riesiger Knochen. Das muss ein Museum sein.|множина → riesige|множественное → riesige
+~ Bones! Huge bones. That must to be a museum.|must + be, без to|must + be, без to
+~ Bones! Huge bones. That must a museum be.|must be a museum|must be a museum
+F Genau! Ich drucke es Ihnen aus. Wo kommt das Bild heraus?|Exactly! I'll print it out for you. Where does the picture come out?|Саме так! Я вам його надрукую. Звідки вийде знімок?|Именно! Я вам его напечатаю. Откуда выйдет снимок?|der Drucker
+N das Foto
+Z Der Saal sieht heute noch genauso aus. Viel Glück!|The hall still looks exactly the same today. Good luck!|Та зала й досі така сама. Щасти!|Тот зал и сейчас такой же. Удачи!
+S museum
+> Neunzehnhundertdreiundsechzig? Da wurde dieser Saal eröffnet!|Nineteen sixty-three? That's when this hall opened!|Тисяча дев’ятсот шістдесят третій? Тоді відкрили цю залу!|Тысяча девятьсот шестьдесят третий? Тогда открыли этот зал!
+F Die Kinder stehen genau davor. Erkennen Sie die Stelle?|The kids are standing right in front of it. Do you recognize the spot?|Діти стоять просто перед ним. Впізнаєте місце?|Дети стоят прямо перед ним. Узнаёте место?|der Dinosaurier
+H Hier unten hat jemand zwei Namen eingeritzt: Ilse und Paul. Verboten, aber rührend!|Somebody scratched two names down here: Ilse and Paul. Not allowed, but touching!|Тут унизу хтось видряпав два імені: Ільзе й Пауль. Заборонено, але зворушливо!|Здесь внизу кто-то нацарапал два имени: Ильзе и Пауль. Запрещено, но трогательно!
++ Vielleicht findet man die Namen noch an einem anderen Ort.|Maybe the names can be found somewhere else too.|Може, ці імена є ще в якомусь місці.|Может, эти имена есть ещё в каком-то месте.
+- Vielleicht findet man die Namen noch an ein anderes Ort.|де? → an einem anderen|где? → an einem anderen
+- Vielleicht finden man die Namen noch an einem anderen Ort.|man → findet|man → findet
+~ Maybe the names can found somewhere else too.|can be found|can be found
+~ Maybe the names can be find somewhere else too.|be + found|be + found
+Z Wo ritzen Verliebte ihre Namen ein? Am See gibt es ein Geländer voller Schlösser!|Where do people in love carve their names? There's a railing full of locks by the lake!|Де закохані лишають імена? Біля озера є поруччя, повне замочків!|Где влюблённые оставляют имена? У озера есть перила, полные замочков!
+S schloss
+> Hallo! Suchst du ein bestimmtes Schloss? Hier hängen über tausend!|Hi! Are you looking for a certain lock? There are over a thousand here!|Привіт! Шукаєш якийсь певний замочок? Їх тут понад тисяча!|Привет! Ищешь какой-то определённый замочек? Их здесь больше тысячи!
+F Ilse und Paul? Warte, das älteste ist ganz rostig. Siehst du es?|Ilse and Paul? Wait, the oldest one is all rusty. Do you see it?|Ільзе й Пауль? Чекай, найстаріший зовсім іржавий. Бачиш?|Ильзе и Пауль? Подожди, самый старый совсем ржавый. Видишь?|das Liebesschloss
+H Da steht: „Ilse + Paul. Wir sehen uns wieder.“ Und eine Adresse! Kennst du die?|It says: “Ilse + Paul. We'll meet again.” And an address! Do you know it?|Тут написано: «Ільзе + Пауль. Ми ще побачимося». І адреса! Знаєш таку?|Здесь написано: «Ильзе + Пауль. Мы ещё увидимся». И адрес! Знаешь такой?
++ Ja, das ist unser Haus! Dort wohnt Frau Schulz.|Yes, that's our building! Mrs. Schulz lives there.|Так, це наш будинок! Там живе пані Шульц.|Да, это наш дом! Там живёт госпожа Шульц.
+- Ja, das ist unsere Haus! Dort wohnt Frau Schulz.|das Haus → unser|das Haus → unser
+- Ja, das ist unser Haus! Dort Frau Schulz wohnt.|Дієслово на другому місці: dort wohnt|Глагол на втором месте: dort wohnt
+~ Yes, that's our building! Mrs. Schulz live there.|she → lives|she → lives
+~ Yes, that's us building! Mrs. Schulz lives there.|чий? → our|чей? → our
+Z Frau Schulz heißt mit Vornamen Ilse! Lauf!|Mrs. Schulz's first name is Ilse! Run!|Пані Шульц звати Ільзе! Біжи!|Госпожу Шульц зовут Ильзе! Беги!
+S hof
+> Na, was hast du denn Geheimnisvolles in der Hand?|Well, what's that mysterious thing in your hand?|Ну, що це в тебе таке таємниче в руці?|Ну, что это у тебя такое таинственное в руке?
+W Zeig mal her! Was ist das?|Let me see! What is it?|Ану покажи! Що це?|Ну-ка покажи! Что это?|das Foto
+Q Das bin ja ich! Und Paul … Er ist damals nach Kanada gezogen. Ob er noch lebt?|That's me! And Paul … He moved to Canada back then. I wonder if he's still alive.|Та це ж я! І Пауль… Він тоді поїхав до Канади. Цікаво, чи він іще живий?|Да это же я! И Пауль… Он тогда уехал в Канаду. Интересно, жив ли он?
+O qpost|Schreiben Sie ihm doch einen Brief!|Why don't you write him a letter?|А напишіть йому листа!|А напишите ему письмо!|Einen richtigen Brief! Mit Tinte! Die Adresse habe ich nie weggeworfen.|A real letter! In ink! I never threw away the address.|Справжнього листа! Чорнилом! Адресу я так і не викинула.|Настоящее письмо! Чернилами! Адрес я так и не выбросила.
+O qvideo|Wir suchen ihn im Internet und rufen ihn an!|Let's look for him online and call him!|Пошукаймо його в інтернеті й подзвонімо!|Поищем его в интернете и позвоним!|Mit Bild? Dann muss ich mir erst die Haare machen!|With video? Then I have to do my hair first!|З відео? То мені спершу треба зробити зачіску!|С видео? Тогда мне сначала надо сделать причёску!
+Z Sechzig Jahre! Und das Foto stelle ich auf den Nachttisch.|Sixty years! And I'll put the photo on my nightstand.|Шістдесят років! А фото я поставлю біля ліжка.|Шестьдесят лет! А фото я поставлю у кровати.
+! 8|2:der Kuli|Від ручки до велосипеда|От ручки до велосипеда|25
+Y tausch|A2|Лукас упевнений: ручку можна поміняти на велосипед. Перевіримо?|Лукас уверен: ручку можно поменять на велосипед. Проверим?
+G male-adult-07:Lukas|Lucas
+? Wetten, dass man einen Kuli gegen ein Fahrrad tauschen kann? Ohne einen Cent!|Bet you can trade a pen for a bike? Without spending a cent!|Закладаймося, що ручку можна поміняти на велосипед? Без жодного цента!|Спорим, что ручку можно поменять на велосипед? Без единого цента!
+S anmeldung
+> Guten Tag! Wollen Sie sich anmelden?|Hello! Would you like to register?|Добрий день! Хочете записатися?|Добрый день! Хотите записаться?
+H Eine Wette? Wie lustig! Brauchen Sie etwas von mir?|A bet? How funny! Do you need something from me?|Парі? Як весело! Вам щось потрібно?|Пари? Как весело! Вам что-то нужно?
++ Ja, dürfte ich vielleicht einen Kuli haben?|Yes, could I maybe have a pen?|Так, а можна мені ручку?|Да, а можно мне ручку?
+- Ja, dürfte ich vielleicht ein Kuli haben?|der Kuli → einen|der Kuli → einen
+- Ja, dürfte ich vielleicht haben einen Kuli?|haben — у кінці|haben — в конце
+~ Yes, could I maybe having a pen?|could + have|could + have
+~ Yes, could I maybe have an pen?|приголосний звук → a|согласный звук → a
+F Bitte, wir haben genug! Wo stehen sie?|Go ahead, we have plenty! Where are they?|Прошу, у нас їх досить! Де вони?|Пожалуйста, у нас их достаточно! Где они?|der Kuli
+N der Kuli
+Z Viel Erfolg! Erzählen Sie mir, wie es ausgeht!|Good luck! Tell me how it goes!|Успіху! Розкажіть, чим закінчиться!|Успеха! Расскажите, чем закончится!
+S lesecafe
+> Ausgerechnet heute! Hundert Bücher zu signieren, und mein Stift ist leer!|Today of all days! A hundred books to sign, and my pen is out of ink!|Саме сьогодні! Сто книжок підписати, а ручка не пише!|Именно сегодня! Сто книг подписать, а ручка не пишет!
+W Haben Sie zufällig etwas zum Schreiben?|Do you happen to have something to write with?|У вас часом нема чим писати?|У вас случайно нет чем писать?|der Kuli
+H Sie retten mich! Dafür schenke ich Ihnen ein Buch. Mögen Sie Reisegeschichten?|You're saving me! I'll give you a book for it. Do you like travel stories?|Ви мене рятуєте! За це дарую вам книжку. Любите історії про подорожі?|Вы меня спасаете! За это дарю вам книгу. Любите истории о путешествиях?
++ Sehr sogar! Je länger die Reise, desto besser.|Very much! The longer the trip, the better.|Дуже! Що довша подорож, то краще.|Очень! Чем длиннее путешествие, тем лучше.
+- Sehr sogar! Je lang die Reise, desto besser.|je + порівняння: länger|je + сравнение: länger
+- Sehr sogar! Je länger die Reise, als besser.|je … desto|je … desto
+~ Very much! The longer the trip, the good.|the longer … the better|the longer … the better
+~ Very much! Longer the trip, the better.|the longer … the better|the longer … the better
+N das Buch
+Z Mit Widmung! Ein signiertes Buch ist mehr wert.|With a dedication! A signed book is worth more.|Із підписом! Підписана книжка цінніша.|С подписью! Подписанная книга ценнее.
+S wg
+> Kommt rein! Ich warte seit einer Stunde auf die Waschmaschine. So langweilig!|Come in! I've been waiting for the washing machine for an hour. So boring!|Заходьте! Уже годину чекаю на пральну машину. Нудьга!|Заходите! Уже час жду стиральную машину. Скукота!
+W Habt ihr etwas gegen Langeweile dabei?|Do you have anything for boredom?|Маєте щось від нудьги?|Есть что-нибудь от скуки?|das Buch
+H Das wollte ich schon immer lesen! Was willst du dafür? Nimm, was du möchtest!|I've always wanted to read this! What do you want for it? Take whatever you like!|Завжди хотів це прочитати! Що хочеш за неї? Бери що завгодно!|Всегда хотел это прочитать! Что хочешь за неё? Бери что угодно!
++ Spielst du noch auf der Gitarre an der Wand?|Do you still play the guitar on the wall?|А на гітарі, що на стіні, ти ще граєш?|А на гитаре, что на стене, ты ещё играешь?
+- Spielst du noch auf der Gitarre an die Wand?|де? → an der Wand|где? → an der Wand
+- Spielst du noch auf die Gitarre an der Wand?|auf der Gitarre spielen|auf der Gitarre spielen
+~ Do you still plays the guitar on the wall?|do you + play|do you + play
+~ Do you still play the guitar in the wall?|на стіні → on|на стене → on
+N die Gitarre
+Z Drei Akkorde kann ich, und die Nachbarn hassen alle drei. Nimm sie mit!|I know three chords, and the neighbors hate all three. Take it!|Я знаю три акорди, і сусіди ненавидять усі три. Забирай!|Я знаю три аккорда, и соседи ненавидят все три. Забирай!
+S eisbahn
+> Hey! Gleich singen wir alle zusammen, aber uns fehlt die Musik!|Hey! We're all about to sing together, but we don't have any music!|Привіт! Зараз усі разом співатимемо, але бракує музики!|Привет! Сейчас все вместе будем петь, но не хватает музыки!
+W Sag mal, was trägst du da auf dem Rücken?|Say, what's that on your back?|Слухай, а що це в тебе за спиною?|Слушай, а что это у тебя за спиной?|die Gitarre
+H Wahnsinn! Tauschst du sie gegen meine Schlittschuhe? Sie sind so gut wie neu.|Wow! Would you trade it for my skates? They're as good as new.|Супер! Поміняєш на мої ковзани? Вони майже нові.|Супер! Поменяешь на мои коньки? Они почти новые.
++ Einverstanden! Aber nur, wenn du ein Lied für uns spielst.|Deal! But only if you play a song for us.|Згода! Але тільки якщо зіграєш нам пісню.|Согласны! Но только если сыграешь нам песню.
+- Einverstanden! Aber nur, wenn du spielst ein Lied für uns.|wenn → дієслово в кінці|wenn → глагол в конце
+- Einverstanden! Aber nur, wann du ein Lied für uns spielst.|якщо → wenn|если → wenn
+~ Deal! But only if you will play a song for us.|if + теперішній: play|if + настоящее: play
+~ Deal! But only when you plays a song for us.|you → play|you → play
+N die Schlittschuhe
+Z Dann hört mal gut zu! Eins, zwei, drei!|Then listen up! One, two, three!|Тоді слухайте! Раз, два, три!|Тогда слушайте! Раз, два, три!
+S radladen
+> Hi! Hier ist im Winter nichts los. Alle wollen nur aufs Eis.|Hi! Nothing's going on here in winter. Everybody just wants to go on the ice.|Привіт! Узимку тут порожньо. Усі хочуть лише на лід.|Привет! Зимой здесь пусто. Все хотят только на лёд.
+W Ich würde ja auch gern, aber mir fehlt etwas. Was hast du da?|I'd like to go too, but I'm missing something. What do you have there?|Я б теж залюбки, але мені дечого бракує. Що там у тебе?|Я бы тоже с удовольствием, но мне кое-чего не хватает. Что там у тебя?|die Schlittschuhe
+F Genau meine Größe! Weißt du was? Hinten steht ein altes Rad. Nimm es! Siehst du es?|Exactly my size! You know what? There's an old bike in the back. Take it! Do you see it?|Саме мій розмір! Знаєш що? Он стоїть старий велосипед. Бери! Бачиш?|Как раз мой размер! Знаешь что? Вон стоит старый велосипед. Бери! Видишь?|das Fahrrad
+Q Vom Kuli zum Fahrrad! Und was machst du jetzt damit?|From a pen to a bike! And what are you going to do with it now?|Від ручки до велосипеда! І що ти тепер із ним робитимеш?|От ручки до велосипеда! И что ты теперь с ним будешь делать?
+O qrad1|Ich schenke es Ben. Seins ist gestern kaputtgegangen.|I'll give it to Ben. His broke yesterday.|Подарую Бенові. Його вчора зламався.|Подарю Бену. Его вчера сломался.|Das ist lieb! Dann bringt er die Pakete ab morgen doppelt so schnell.|That's so nice! Then he'll deliver packages twice as fast starting tomorrow.|Як мило! Тоді від завтра посилки приїздитимуть удвічі швидше.|Как мило! Тогда с завтрашнего дня посылки будут приезжать вдвое быстрее.
+O qrad2|Ich tausche weiter! Vielleicht wird es ein Auto.|I'll keep trading! Maybe it'll be a car.|Мінятиму далі! Може, буде автомобіль.|Буду менять дальше! Может, будет автомобиль.|Dann komm im Sommer wieder! Ich kenne jemanden mit einem alten Bus.|Then come back in the summer! I know somebody with an old van.|Тоді приходь улітку! Я знаю людину зі старим бусом.|Тогда приходи летом! Я знаю человека со старым автобусом.
+Z Lukas hat die Wette gewonnen! Jetzt muss Mia eine Woche lang abwaschen.|Lucas won the bet! Now Mia has to do the dishes for a week.|Лукас виграв парі! Тепер Мія тиждень митиме посуд.|Лукас выиграл пари! Теперь Мия неделю будет мыть посуду.
+! 9|89:die Geige|Концерт без скрипки|Концерт без скрипки|25
+Y krimi|B1|За годину концерт, а у футлярі лежить труба. Де скрипка?|Через час концерт, а в футляре лежит труба. Где скрипка?
+G female-adult-11:Mia|Mia
+? Clara hat gerade angerufen: Im Theater ist die Geige verschwunden, und in einer Stunde beginnt das Konzert!|Clara just called: the violin has disappeared at the theater, and the concert starts in an hour!|Щойно дзвонила Клара: у театрі зникла скрипка, а за годину концерт!|Только что звонила Клара: в театре пропала скрипка, а через час концерт!
+S theater
+> Endlich! Schau dir das an: Im Geigenkasten liegt eine Trompete!|Finally! Look at this: there's a trumpet in the violin case!|Нарешті! Глянь: у футлярі для скрипки — труба!|Наконец-то! Взгляни: в футляре для скрипки — труба!
+H Unsere Geigerin war den ganzen Tag unterwegs. Wo hat sie wohl den falschen Kasten mitgenommen?|Our violinist was out all day. Where do you think she took the wrong case?|Наша скрипалька цілий день була в місті. Де вона могла взяти не той футляр?|Наша скрипачка целый день была в городе. Где она могла взять не тот футляр?
++ Bestimmt dort, wo zwei Kästen nebeneinanderstanden.|Probably where two cases were standing side by side.|Мабуть, там, де поряд стояли два футляри.|Наверное, там, где рядом стояли два футляра.
+- Bestimmt dort, wo zwei Kasten nebeneinanderstanden.|zwei → Kästen|zwei → Kästen
+- Bestimmt dort, wohin zwei Kästen nebeneinanderstanden.|де? → wo|где? → wo
+~ Probably where two cases was standing side by side.|two cases → were|two cases → were
+~ Probably where two case were standing side by side.|two → cases|two → cases
+F In der Straßenbahn! Da war es so voll. Aber wie heißt sie noch mal? Wo steht ihr Name?|On the tram! It was so crowded there. But what's her name again? Where is it written?|У трамваї! Там було стільки людей. А як її звати? Де написано її ім’я?|В трамвае! Там было столько людей. А как её зовут? Где написано её имя?|das Programmheft
+Z Frau Lorenz an der Haltestelle kennt jeden Fahrgast. Schnell!|Mrs. Lorenz at the tram stop knows every passenger. Hurry!|Пані Лоренц на зупинці знає кожного пасажира. Швидше!|Госпожа Лоренц на остановке знает каждого пассажира. Скорее!
+S haltestelle
+> Ein schwarzer Kasten? Davon habe ich heute zwei gesehen!|A black case? I saw two of them today!|Чорний футляр? Я сьогодні бачила їх два!|Чёрный футляр? Я сегодня видела их два!
+H Eine junge Frau und ein älterer Herr. Sie saßen nebeneinander und haben gelacht.|A young woman and an older gentleman. They were sitting next to each other, laughing.|Молода жінка й літній пан. Вони сиділи поруч і сміялися.|Молодая женщина и пожилой господин. Они сидели рядом и смеялись.
++ Wissen Sie noch, wo der Herr ausgestiegen ist?|Do you remember where the gentleman got off?|А пам’ятаєте, де вийшов той пан?|А помните, где вышел тот господин?
+- Wissen Sie noch, wo ist der Herr ausgestiegen?|непряме питання → дієслово в кінці|косвенный вопрос → глагол в конце
+- Wissen Sie noch, wo der Herr ausgestiegen hat?|aussteigen → ist|aussteigen → ist
+~ Do you remember where did the gentleman get off?|непряме питання: where … got off|косвенный вопрос: where … got off
+~ Do you remember where the gentleman got out off?|з трамвая: got off|из трамвая: got off
+F An der dritten Station! Schauen Sie, welche das ist!|At the third stop! Check which one that is!|На третій зупинці! Гляньте, яка це!|На третьей остановке! Посмотрите, какая это!|der Fahrplan
+Z Dort gibt es nur einen Hof mit hundert Fenstern. Hören Sie genau hin!|There's only a courtyard with a hundred windows there. Listen carefully!|Там лише двір із сотнею вікон. Прислухайтеся!|Там только двор с сотней окон. Прислушайтесь!
+S hof
+> Hören Sie das? Seit einer halben Stunde quietscht es da oben schrecklich!|Do you hear that? There's been a terrible squeaking up there for half an hour!|Чуєте? Уже пів години там нагорі страшенно рипить!|Слышите? Уже полчаса там наверху ужасно скрипит!
+H Der alte Otto spielt sonst Trompete, und zwar wunderbar! Was ist denn heute los mit ihm?|Old Otto usually plays the trumpet, and wonderfully too! What's wrong with him today?|Старий Отто зазвичай грає на трубі, і то чудово! Що ж із ним сьогодні?|Старый Отто обычно играет на трубе, и притом чудесно! Что же с ним сегодня?
++ Er spielt Geige, obwohl er es gar nicht kann!|He's playing the violin, even though he can't!|Він грає на скрипці, хоч зовсім не вміє!|Он играет на скрипке, хотя совсем не умеет!
+- Er spielt Geige, obwohl er kann es gar nicht!|obwohl → дієслово в кінці|obwohl → глагол в конце
+- Er spielt Geige, trotzdem er es gar nicht kann!|хоч → obwohl|хотя → obwohl
+~ He's playing the violin, even though he can!|він не вміє → can't|он не умеет → can't
+~ He's playing the violin, despite he can't!|хоч → even though|хотя → even though
+F Ach du meine Güte! Und wo wartet seine Trompete auf ihn?|Oh my goodness! And where is his trumpet waiting for him?|О боже! А де на нього чекає його труба?|О боже! А где его ждёт его труба?|die Trompete
+N die Geige
+Z Er wirft uns die Geige herunter? Nein, zum Glück bringt er sie selbst!|Is he throwing the violin down to us? No, luckily he's bringing it himself!|Він кидає нам скрипку? Ні, на щастя, несе сам!|Он бросает нам скрипку? Нет, к счастью, несёт сам!
+S theater
+> Noch drei Minuten! Das Publikum klatscht schon!|Three more minutes! The audience is already clapping!|Ще три хвилини! Публіка вже плескає!|Ещё три минуты! Публика уже хлопает!
+W Sag, dass du sie hast! Bitte!|Tell me you have it! Please!|Скажи, що вона в тебе! Благаю!|Скажи, что она у тебя! Умоляю!|die Geige
+Q Und wer ist der Herr mit der Trompete hinter dir?|And who's the gentleman with the trumpet behind you?|А хто цей пан із трубою в тебе за спиною?|А кто этот господин с трубой у тебя за спиной?
+O qotto1|Das ist Otto. Er möchte sich entschuldigen.|This is Otto. He'd like to apologize.|Це Отто. Він хоче вибачитися.|Это Отто. Он хочет извиниться.|Entschuldigen? Er soll mitspielen! Im dritten Stück fehlt genau eine Trompete.|Apologize? He should play with us! The third piece needs exactly one trumpet.|Вибачитися? Хай грає з нами! У третій п’єсі якраз бракує труби.|Извиниться? Пусть играет с нами! В третьей пьесе как раз не хватает трубы.
+O qotto2|Das ist dein neuer Solist!|This is your new soloist!|Це твій новий соліст!|Это твой новый солист!|Du bist verrückt! Aber warum eigentlich nicht? Vorhang auf!|You're crazy! But then again, why not? Curtain up!|З глузду з’їхати! А втім, чому б і ні? Завіса!|С ума сойти! А впрочем, почему бы и нет? Занавес!
+Z Hörst du das? Das ganze Theater steht und klatscht!|Do you hear that? The whole theater is on its feet clapping!|Чуєш? Увесь театр стоїть і плескає!|Слышишь? Весь театр стоит и хлопает!
+! 10|11:der Schlüssel|Три ключі|Три ключа|25
+Y raetsel|A2|Три загадки, три ключі, одна скриня. Розгадаєш?|Три загадки, три ключа, один сундук. Разгадаешь?
+G male-adult-09:Jan|Jan
+? Hör mal! Im Secondhand-Laden steht eine Truhe mit drei Schlössern. Der erste Hinweis ist in der Bibliothek!|Listen! There's a chest with three locks at the thrift store. The first clue is in the library!|Слухай! У секонд-хенді стоїть скриня з трьома замками. Перша підказка — в бібліотеці!|Слушай! В секонд-хенде стоит сундук с тремя замками. Первая подсказка — в библиотеке!
+S bibliothek
+> Ah, die Schatzsucher! Vor Ihnen hat es noch niemand geschafft.|Ah, the treasure hunters! Nobody has ever made it before you.|А, шукачі скарбів! До вас це ще нікому не вдавалося.|А, искатели сокровищ! До вас это ещё никому не удавалось.
+H Das erste Rätsel: Ich habe viele Zähne, aber ich beiße nie. Was bin ich?|The first riddle: I have many teeth, but I never bite. What am I?|Перша загадка: зубів у мене багато, але я ніколи не кусаюся. Що я?|Первая загадка: зубов у меня много, но я никогда не кусаюсь. Что я?
++ Ein Kamm! Der ist bestimmt beim Friseur.|A comb! It must be at the hairdresser's.|Гребінець! Він, мабуть, у перукарні.|Расчёска! Она наверняка в парикмахерской.
+- Eine Kamm! Die ist bestimmt beim Friseur.|der Kamm → ein, der|der Kamm → ein, der
+- Ein Kamm! Der ist bestimmt beim Friseurin.|чоловічий рід → Friseur|мужской род → Friseur
+~ An comb! It must be at the hairdresser's.|приголосний звук → a|согласный звук → a
+~ A comb! It must being at the hairdresser's.|must + be|must + be
+Z Sehr gut! Dort hängt der erste Schlüssel. Viel Glück!|Very good! That's where the first key is hanging. Good luck!|Чудово! Там висить перший ключ. Щасти!|Отлично! Там висит первый ключ. Удачи!
+S friseur
+> Hallo! Ein Schlüssel? Hier findet man immer die seltsamsten Dinge.|Hi! A key? You always find the strangest things here.|Привіт! Ключ? Тут завжди знаходять найдивніші речі.|Привет! Ключ? Здесь всегда находят самые странные вещи.
+F Such dort, wo die Zähne sind!|Look where the teeth are!|Шукай там, де зуби!|Ищи там, где зубы!|der Kamm
+H Da hängt er ja! Und ein Zettel: Ich habe zwei Hände, aber ich kann nicht klatschen. Was ist das?|There it is! And a note: I have two hands, but I can't clap. What is it?|Он він! І записка: у мене дві руки, а плескати не вмію. Що це?|Вот он! И записка: у меня две руки, а хлопать не умею. Что это?
++ Eine Uhr! Die Hände sind die Zeiger.|A clock! The hands show the time.|Годинник! Руки — це стрілки.|Часы! Руки — это стрелки.
+- Ein Uhr! Die Hände sind die Zeiger.|die Uhr → eine|die Uhr → eine
+- Eine Uhr! Die Hände sind der Zeiger.|множина → die Zeiger|множественное → die Zeiger
+~ A clock! The hands shows the time.|hands → show|hands → show
+~ A clock! The hand show the time.|дві → hands|две → hands
+Z Dann ab zu Herrn Stern! Der hat hundert davon.|Then off to Mr. Stern! He has a hundred of them.|Тоді гайда до пана Штерна! У нього їх сотня.|Тогда вперёд к господину Штерну! У него их сотня.
+S uhrmacher
+> Sie suchen auch einen Schlüssel? Eine meiner Uhren tickt seit gestern falsch.|You're looking for a key too? One of my clocks has been ticking wrong since yesterday.|Ви теж шукаєте ключ? Один мій годинник від учора цокає не так.|Вы тоже ищете ключ? Одни мои часы со вчерашнего дня тикают не так.
+F Es ist die größte. Machen Sie ruhig die Tür auf!|It's the biggest one. Go ahead and open its door!|Це найбільший. Сміливо відчиніть дверцята!|Это самые большие. Смело откройте дверцу!|die Standuhr
+H Zwei Schlüssel! Und das letzte Rätsel: Je mehr es trocknet, desto nasser wird es.|Two keys! And the last riddle: the more it dries, the wetter it gets.|Два ключі! І остання загадка: що більше воно сушить, то мокріше стає.|Два ключа! И последняя загадка: чем больше оно сушит, тем мокрее становится.
++ Ein Handtuch! Davon gibt es im Fitnessstudio genug.|A towel! There are plenty of those at the gym.|Рушник! Їх досить у спортзалі.|Полотенце! Их достаточно в спортзале.
+- Einen Handtuch! Davon gibt es im Fitnessstudio genug.|das Handtuch → ein|das Handtuch → ein
+- Ein Handtuch! Davon es gibt im Fitnessstudio genug.|Дієслово на другому місці: davon gibt es|Глагол на втором месте: davon gibt es
+~ A towel! There is plenty of those at the gym.|plenty of those → are|plenty of those → are
+~ A towel! There are plenty of that at the gym.|множина → those|множественное → those
+Z Sie sind besser als alle vor Ihnen! Laufen Sie!|You're better than everyone before you! Run!|У вас виходить краще, ніж у всіх до вас! Біжіть!|У вас получается лучше, чем у всех до вас! Бегите!
+S gym
+> Hey! Sport oder Schatzsuche?|Hey! Working out or treasure hunting?|Гей! Спорт чи скарб?|Эй! Спорт или сокровища?
+F Heute Morgen hat jemand etwas eingewickelt und hiergelassen. Worin?|This morning somebody wrapped something up and left it here. In what?|Сьогодні вранці хтось дещо загорнув і лишив тут. У що?|Сегодня утром кто-то что-то завернул и оставил здесь. Во что?|das Handtuch
+N der Schlüssel
+Z Der dritte! Jetzt aber schnell zur Truhe!|The third one! Now hurry to the chest!|Третій! Тепер швидко до скрині!|Третий! Теперь быстро к сундуку!
+S secondhand
+> Drei Schlüssel! Meine Hände zittern.|Three keys! My hands are shaking.|Три ключі! У мене руки тремтять.|Три ключа! У меня руки дрожат.
+F Bitte, machen Sie auf!|Please, open it!|Прошу, відчиняйте!|Прошу, открывайте!|die Truhe
+Q Ein Spiegel und ein Zettel: „Der Schatz schaut dich an.“ Verstehen Sie das?|A mirror and a note: “The treasure is looking at you.” Do you get it?|Дзеркало й записка: «Скарб дивиться на тебе». Розумієте?|Зеркало и записка: «Сокровище смотрит на тебя». Понимаете?
+O qtruhe1|Ich glaube schon. Wer so viel fragt, lernt viele Menschen kennen.|I think so. If you ask that many questions, you meet a lot of people.|Здається, так. Хто багато питає, знайомиться з багатьма людьми.|Кажется, да. Кто много спрашивает, знакомится со многими людьми.|Wie schön gesagt! Und unter dem Spiegel liegen sogar noch Taler.|Beautifully said! And there are even some coins under the mirror.|Як гарно сказано! А під дзеркалом ще й талери.|Как красиво сказано! А под зеркалом ещё и талеры.
+O qtruhe2|Nein, aber der Spiegel ist hübsch!|No, but the mirror is pretty!|Ні, але дзеркало гарне!|Нет, но зеркало красивое!|Dann gehört er Ihnen! Moment, darunter klimpert etwas. Taler!|Then it's yours! Wait, something's jingling underneath. Coins!|Тоді воно ваше! Чекайте, під ним щось дзвенить. Талери!|Тогда оно ваше! Подождите, под ним что-то звенит. Талеры!
+Z Ich lege drei neue Rätsel hinein. Für die Nächsten!|I'll put three new riddles inside. For the next ones!|Я покладу туди три нові загадки. Для наступних!|Я положу туда три новые загадки. Для следующих!
+! 11|76:die Taschenlampe|Темний будинок|Тёмный дом|20
+Y abenteuer|A2|У всьому будинку немає світла, а хтось застряг у ліфті.|Во всём доме нет света, а кто-то застрял в лифте.
+G male-adult-11:Daniel|Daniel
+? Bei uns ist alles dunkel! Kein Licht, keine Heizung, und das Eis im Tiefkühlfach schmilzt!|Everything's dark at our place! No light, no heat, and the ice cream in the freezer is melting!|У нас усе темно! Ні світла, ні опалення, а морозиво в морозилці тане!|У нас всё темно! Ни света, ни отопления, а мороженое в морозилке тает!
+S wg
+> Vorsicht, hier liegt überall etwas! Ich sehe meine eigene Hand nicht.|Careful, there's stuff everywhere! I can't see my own hand.|Обережно, тут усюди щось лежить! Не бачу власної руки.|Осторожно, здесь везде что-то лежит! Не вижу собственной руки.
+F Irgendwo auf dem Tisch muss etwas stehen, das Licht macht. Findest du es?|There must be something on the table that gives light. Can you find it?|Десь на столі має стояти те, що світить. Знайдеш?|Где-то на столе должно стоять то, что светит. Найдёшь?|die Kerze
+H Super, jetzt sehe ich dich! Was machen wir zuerst?|Great, now I can see you! What do we do first?|Супер, тепер я тебе бачу! Що робимо спершу?|Супер, теперь я тебя вижу! Что делаем сначала?
++ Zuerst schauen wir nach den Nachbarn, dann gehen wir in den Keller.|First we check on the neighbors, then we go down to the basement.|Спершу подивімося, як сусіди, а тоді в підвал.|Сначала посмотрим, как соседи, а потом в подвал.
+- Zuerst wir schauen nach den Nachbarn, dann gehen wir in den Keller.|Дієслово на другому місці: zuerst schauen|Глагол на втором месте: zuerst schauen
+- Zuerst schauen wir nach den Nachbarn, dann gehen wir in dem Keller.|куди? → in den Keller|куда? → in den Keller
+~ First we check on the neighbors, then we goes down to the basement.|we → go|we → go
+~ First we check on the neighbors, then we go down at the basement.|куди? → to|куда? → to
+Z Hörst du das? Im Treppenhaus ruft jemand!|Do you hear that? Somebody's calling in the stairwell!|Чуєш? На сходах хтось кличе!|Слышишь? На лестнице кто-то зовёт!
+S treppenhaus
+> Gott sei Dank! Der kleine Max steckt fest, und er hat Angst!|Thank goodness! Little Max is stuck, and he's scared!|Слава богу! Малий Макс застряг, і йому страшно!|Слава богу! Маленький Макс застрял, и ему страшно!
+F Ohne Strom fährt er nicht weiter. Wo sitzt der Junge?|Without power it won't move. Where is the boy?|Без струму він не їде. Де сидить хлопчик?|Без электричества он не едет. Где сидит мальчик?|der Aufzug
+H Sprich mit ihm, dich kennt er! Was sagst du?|Talk to him, he knows you! What will you say?|Поговори з ним, тебе він знає! Що скажеш?|Поговори с ним, тебя он знает! Что скажешь?
++ Hab keine Angst, Max! In fünf Minuten geht das Licht wieder an.|Don't be scared, Max! The light will be back on in five minutes.|Не бійся, Максе! За п’ять хвилин світло знову буде.|Не бойся, Макс! Через пять минут свет снова будет.
+- Hast keine Angst, Max! In fünf Minuten geht das Licht wieder an.|прохання: hab|просьба: hab
+- Hab keine Angst, Max! Vor fünf Minuten geht das Licht wieder an.|за якийсь час → in|через какое-то время → in
+~ Don't scared, Max! The light will be back on in five minutes.|don't be scared|don't be scared
+~ Don't be scared, Max! The light will be back on for five minutes.|через якийсь час → in|через какое-то время → in
+Z Ich singe mit ihm, solange du unten bist. Beeil dich!|I'll sing with him while you're down there. Hurry!|Я з ним поспіваю, поки ти внизу. Поквапся!|Я с ним попою, пока ты внизу. Поторопись!
+S kellerstrom
+> Halt! Nichts anfassen! Zuerst brauchen wir Licht.|Stop! Don't touch anything! First we need some light.|Стій! Нічого не чіпати! Спершу треба світло.|Стой! Ничего не трогать! Сначала нужен свет.
+F Auf der Werkbank liegt etwas mit Batterien. Geben Sie es mir?|There's something with batteries on the workbench. Will you hand it to me?|На верстаку лежить щось на батарейках. Подасте?|На верстаке лежит что-то на батарейках. Подадите?|die Taschenlampe
+H Eine Sicherung ist heraus. Da hat wohl jemand zu viele Geräte auf einmal benutzt.|A fuse has blown. Somebody probably used too many appliances at once.|Вибило запобіжник. Мабуть, хтось увімкнув забагато приладів одразу.|Выбило предохранитель. Наверное, кто-то включил слишком много приборов сразу.
++ Die Waschmaschine, der Herd und der Fön liefen gleichzeitig!|The washer, the stove, and the hair dryer were all running at the same time!|Пралка, плита й фен працювали водночас!|Стиралка, плита и фен работали одновременно!
+- Die Waschmaschine, der Herd und der Fön lief gleichzeitig!|кілька → liefen|несколько → liefen
+- Die Waschmaschine, der Herd und die Fön liefen gleichzeitig!|der Fön|der Fön
+~ The washer, the stove, and the hair dryer was all running at the same time!|кілька → were|несколько → were
+~ The washer, the stove, and the hair dryer were all run at the same time!|were + running|were + running
+F Aha! Dann drücken wir sie wieder hinein. Wo ist sie?|Aha! Then we'll push it back in. Where is it?|Ага! То вмикаємо назад. Де він?|Ага! Тогда включаем обратно. Где он?|der Sicherungskasten
+Z Es werde Licht! Und bitte nie wieder drei Geräte auf einmal!|Let there be light! And please, never three appliances at once again!|Хай буде світло! І більше ніколи три прилади одразу!|Да будет свет! И больше никогда три прибора сразу!
+S hof
+> Max ist frei! Und schau, was Daniel gemacht hat!|Max is free! And look what Daniel did!|Макс на волі! І глянь, що зробив Даніель!|Макс на свободе! И посмотри, что сделал Даниэль!
+H Das Eis war schon weich, also essen es jetzt alle zusammen. Bei minus drei Grad!|The ice cream was already soft, so now everybody's eating it together. At twenty-seven degrees!|Морозиво вже розм’якло, тож тепер усі їдять його разом. Надворі мінус три!|Мороженое уже размякло, так что теперь все едят его вместе. На улице минус три!
++ Im Winter schmilzt es wenigstens nicht so schnell!|At least it doesn't melt so fast in winter!|Узимку воно хоч не так швидко тане!|Зимой оно хотя бы не так быстро тает!
+- Im Winter schmelzt es wenigstens nicht so schnell!|es → schmilzt|es → schmilzt
+- Am Winter schmilzt es wenigstens nicht so schnell!|пора року → im|время года → im
+~ At least it doesn't melts so fast in winter!|doesn't + melt|doesn't + melt
+~ At least it doesn't melt so fastly in winter!|швидко → fast|быстро → fast
+Z So viele Nachbarn habe ich noch nie auf einmal gesehen. Danke, Stromausfall!|I've never seen so many neighbors at once. Thank you, power outage!|Стільки сусідів разом я ще не бачила. Дякую, темрява!|Столько соседей сразу я ещё не видела. Спасибо, темнота!
+! 12|59:das Mikrofon|Репортер на день|Репортёр на день|20
+Y reporter|B1|Газеті бракує першої сторінки. Став запитання й вибери заголовок.|Газете не хватает первой полосы. Задавай вопросы и выбери заголовок.
+G male-adult-06:Tim|Tim
+? Die Reporterin ist krank, und die erste Seite ist leer! Machst du drei Interviews für uns?|Our reporter is sick, and the front page is empty! Will you do three interviews for us?|Репортерка захворіла, а перша сторінка порожня! Візьмеш для нас три інтерв’ю?|Репортёр заболела, а первая полоса пуста! Возьмёшь для нас три интервью?
+S unfall
+> Die Presse? Gut, zwei Minuten habe ich.|The press? Okay, I have two minutes.|Преса? Гаразд, дві хвилини маю.|Пресса? Ладно, две минуты есть.
+H Der Einsatz ist vorbei, und zum Glück ist niemand verletzt. Fragen Sie!|The operation's over, and luckily nobody is hurt. Go ahead and ask!|Виклик завершено, на щастя, ніхто не постраждав. Питайте!|Вызов закончен, к счастью, никто не пострадал. Спрашивайте!
++ Wann ist der Notruf eingegangen?|When did the emergency call come in?|Коли надійшов виклик?|Когда поступил вызов?
+- Wann der Notruf ist eingegangen?|питання: wann ist|вопрос: wann ist
+- Wann hat der Notruf eingegangen?|eingehen → ist|eingehen → ist
+~ When the emergency call came in?|питання: when did … come|вопрос: when did … come
+~ When did the emergency call came in?|did + come|did + come
+F Um sieben. Eine Katze saß ganz oben im Baum! Womit haben wir sie geholt? Raten Sie!|At seven. There was a cat at the very top of the tree! What did we get it down with? Guess!|О сьомій. На самій верхівці дерева сиділа кішка! Чим ми її зняли? Вгадайте!|В семь. На самой верхушке дерева сидела кошка! Чем мы её сняли? Угадайте!|die Leiter
+Z Schreiben Sie, dass sie Goethe heißt und niemandem Danke gesagt hat!|Write that her name is Goethe and that she didn't thank anybody!|Напишіть, що її звати Ґете і що вона нікому не подякувала!|Напишите, что её зовут Гёте и что она никого не поблагодарила!
+S imbiss
+> Ein Interview? Endlich! Aber mein Rezept verrate ich nicht!|An interview? Finally! But I won't give away my recipe!|Інтерв’ю? Нарешті! Але рецепта я не видам!|Интервью? Наконец-то! Но рецепт я не выдам!
+H Mein Döner hat gestern den ersten Preis gewonnen. Na, was wollen Sie wissen?|My doner won first prize yesterday. Well, what would you like to know?|Мій донер учора здобув першу премію. Ну, що хочете знати?|Мой донер вчера получил первую премию. Ну, что хотите знать?
++ Was macht Ihren Döner so besonders?|What makes your doner so special?|Чим особливий ваш донер?|Чем особенный ваш донер?
+- Was macht Ihr Döner so besonders?|кого? що? → Ihren|кого? что? → Ihren
+- Was machen Ihren Döner so besonders?|was → macht|was → macht
+~ What make your doner so special?|what → makes|what → makes
+~ What makes your doner so specially?|який? → special|какой? → special
+F Die Soße natürlich! Sie riecht drei Tage lang. Was ist wohl drin?|The sauce, of course! You smell it for three days. What do you think is in it?|Звісно, соус! Він пахне три дні. Що ж у ньому?|Конечно, соус! Он пахнет три дня. Что же в нём?|der Knoblauch
+Z Psst! Das schreiben Sie bitte nicht!|Shh! Please don't write that!|Тсс! Цього, будь ласка, не пишіть!|Тсс! Этого, пожалуйста, не пишите!
+S fussballplatz
+> Das wird die größte Nachricht des Jahres!|This is going to be the biggest news of the year!|Це буде найбільша новина року!|Это будет самая большая новость года!
+F Unsere Mannschaft hat zum ersten Mal seit vierzig Jahren gewonnen. Wo steht der Beweis?|Our team won for the first time in forty years. Where's the proof?|Наша команда виграла вперше за сорок років. Де доказ?|Наша команда выиграла впервые за сорок лет. Где доказательство?|der Pokal
+H Der Torwart ist achtundsechzig! Fragen Sie ruhig!|The goalie is sixty-eight! Go ahead and ask!|Воротареві шістдесят вісім! Питайте!|Вратарю шестьдесят восемь! Спрашивайте!
++ Wie lange spielt er schon in dieser Mannschaft?|How long has he been playing on this team?|Скільки він уже грає в цій команді?|Сколько он уже играет в этой команде?
+- Wie lange spielt er schon in diese Mannschaft?|де? → in dieser|где? → in dieser
+- Wie lang hat er schon in dieser Mannschaft spielt?|досі → Präsens: spielt er|до сих пор → Präsens: spielt er
+~ How long he has been playing on this team?|питання: how long has he|вопрос: how long has he
+~ How long is he playing on this team?|досі → has been playing|до сих пор → has been playing
+Z Seit neunzehnhundertfünfundsiebzig! Und das war sein erster Ball, den er gehalten hat.|Since nineteen seventy-five! And that was the first ball he ever stopped.|Від тисяча дев’ятсот сімдесят п’ятого! І це був перший м’яч, який він узяв.|С тысяча девятьсот семьдесят пятого! И это был первый мяч, который он взял.
+S cowork
+> Du bist genial! Das sind ja drei Geschichten!|You're brilliant! That's three stories!|Геніально! Та це ж цілі три історії!|Гениально! Да это же целых три истории!
+Q In zehn Minuten geht die Zeitung in Druck. Welche Überschrift kommt auf Seite eins?|The paper goes to print in ten minutes. Which headline goes on page one?|Через десять хвилин газета йде в друк. Який заголовок на першу сторінку?|Через десять минут газета идёт в печать. Какой заголовок на первую полосу?
+O qzeit1|„Katze Goethe vom Baum gerettet!“|“Goethe the Cat Rescued from Tree!”|«Кішку Ґете врятовано з дерева!»|«Кошка Гёте спасена с дерева!»|Tiere gehen immer! Morgen kauft jeder in der Stadt eine Zeitung.|Animals always work! Tomorrow everybody in town will buy a paper.|Тварини завжди спрацьовують! Завтра газету купить усе місто.|Животные всегда срабатывают! Завтра газету купит весь город.
+O qzeit2|„Vierzig Jahre gewartet: Endlich ein Pokal!“|“After Forty Years: A Trophy at Last!”|«Сорок років чекання: нарешті кубок!»|«Сорок лет ожидания: наконец кубок!»|Da bekomme ich Gänsehaut! Der Torwart wird sie sich einrahmen.|That gives me goose bumps! The goalie will frame it.|Аж мурахи по шкірі! Воротар повісить її в рамку.|Аж мурашки по коже! Вратарь повесит её в рамку.
+O qzeit3|„Das Geheimnis der besten Soße der Stadt“|“The Secret of the Best Sauce in Town”|«Таємниця найкращого соусу міста»|«Тайна лучшего соуса в городе»|Oh, jetzt habe ich Hunger! Herr Demir braucht morgen eine längere Theke.|Oh, now I'm hungry! Mr. Demir will need a longer counter tomorrow.|О, тепер я голодний! Панові Деміру завтра знадобиться довший прилавок.|О, теперь я голодный! Господину Демиру завтра понадобится прилавок подлиннее.
+Z Und unter dem Artikel steht dein Name!|And your name is under the article!|А під статтею стоїть твоє ім’я!|А под статьёй стоит твоё имя!
+! 13|46:der Koffer|Чужа валіза|Чужой чемодан|20
+Y krimi|B1|У валізі — ведмедик зі стетоскопом. Чия вона, і де твоя?|В чемодане — мишка со стетоскопом. Чей он, и где твой?
+G male-adult-04:Samuel|Samuel
+? Oh nein, das ist gar nicht mein Koffer! Er sieht nur genauso aus. Hilfst du mir?|Oh no, this isn't my suitcase at all! It just looks the same. Will you help me?|О ні, це зовсім не моя валіза! Вона лише така сама на вигляд. Допоможеш?|О нет, это совсем не мой чемодан! Он только выглядит так же. Поможешь?
+S hotel
+> Ein vertauschter Koffer? Das passiert hier jede Woche einmal.|A mixed-up suitcase? That happens here once a week.|Переплутана валіза? Таке тут трапляється щотижня.|Перепутанный чемодан? Такое здесь случается каждую неделю.
+F Schauen wir hinein, vielleicht steht ein Name darin. Welcher ist es?|Let's look inside, maybe there's a name in it. Which one is it?|Зазирнімо всередину, може, там є ім’я. Котра це?|Заглянем внутрь, может, там есть имя. Который это?|der Koffer
+H Zwanzig Verbände, ein Stethoskop und ein Teddybär mit Pflaster! Wem gehört so etwas?|Twenty bandages, a stethoscope, and a teddy bear with a Band-Aid! Who does something like this belong to?|Двадцять бинтів, стетоскоп і ведмедик із пластиром! Кому таке належить?|Двадцать бинтов, стетоскоп и мишка с пластырем! Кому такое принадлежит?
++ Bestimmt jemandem, der mit kranken Kindern arbeitet.|Probably somebody who works with sick children.|Мабуть, тому, хто працює з хворими дітьми.|Наверное, тому, кто работает с больными детьми.
+- Bestimmt jemandem, der arbeitet mit kranken Kindern.|підрядне → дієслово в кінці|придаточное → глагол в конце
+- Bestimmt jemandem, der mit kranke Kinder arbeitet.|mit + Dativ: kranken Kindern|mit + Dativ: kranken Kindern
+~ Probably somebody which works with sick children.|людина → who|человек → who
+~ Probably somebody who work with sick children.|somebody → works|somebody → works
+N der Teddybär
+Z Gute Idee! Fragen Sie bei Doktor Weber nach, er kennt alle Ärzte der Stadt.|Good idea! Ask Dr. Weber, he knows every doctor in town.|Гарна думка! Спитайте доктора Вебера, він знає всіх лікарів міста.|Хорошая мысль! Спросите доктора Вебера, он знает всех врачей города.
+S praxis
+> Der Nächste, bitte! Oh, ein Teddybär. Was fehlt ihm denn?|Next, please! Oh, a teddy bear. What's wrong with him?|Наступний! О, ведмедик. Що в нього болить?|Следующий! О, мишка. Что у него болит?
+H Moment, den kenne ich! Meine Kollegin operiert Teddys, damit Kinder keine Angst mehr haben.|Wait, I know this one! My colleague operates on teddies so that kids aren't scared anymore.|Стривайте, я його знаю! Моя колега оперує ведмедиків, щоб діти більше не боялися.|Подождите, я его знаю! Моя коллега оперирует мишек, чтобы дети больше не боялись.
++ Wie wunderbar! Und wo finden wir sie heute?|How wonderful! And where can we find her today?|Як чудово! А де її сьогодні знайти?|Как чудесно! А где её сегодня найти?
+- Wie wunderbar! Und wo finden wir ihr heute?|кого? → sie|кого? → sie
+- Wie wunderbar! Und wohin finden wir sie heute?|де? → wo|где? → wo
+~ How wonderful! And where can we found her today?|can + find|can + find
+~ How wonderful! And where can we find she today?|кого? → her|кого? → her
+F Das steht in meinem Kalender im Computer. Schauen Sie mal!|It's in my calendar on the computer. Take a look!|Це є в моєму календарі, в комп’ютері. Гляньте!|Это есть в моём календаре, в компьютере. Взгляните!|der Computer
+Z In der Kita, in zehn Minuten! Ohne Teddy kann sie nicht anfangen!|At the daycare, in ten minutes! She can't start without the teddy!|У дитсадку, за десять хвилин! Без ведмедика вона не почне!|В детском саду, через десять минут! Без мишки она не начнёт!
+S kita
+> Alle Kinder warten schon! Aber die Ärztin sucht ihren Koffer.|All the kids are already waiting! But the doctor is looking for her suitcase.|Усі діти вже чекають! А лікарка шукає свою валізу.|Все дети уже ждут! А врач ищет свой чемодан.
+W Wen habt ihr denn da im Arm?|Who's that in your arms?|А хто це у вас на руках?|А кто это у вас на руках?|der Teddybär
+F Unser Patient! Bringt ihn bitte in die Klinik. Die Kinder haben sie aus Stoff gebaut.|Our patient! Please take him to the clinic. The kids built it out of cloth.|Наш пацієнт! Віднесіть його до клініки. Діти збудували її з тканини.|Наш пациент! Отнесите его в клинику. Дети построили её из ткани.|das Zelt
+Z Und euer Koffer? Oje, die Ärztin hat ihn am Flughafen abgegeben!|And your suitcase? Oh dear, the doctor dropped it off at the airport!|А ваша валіза? Ой, лікарка здала її в аеропорту!|А ваш чемодан? Ой, врач сдала его в аэропорту!
+S gate
+> Der Koffer fliegt in fünf Minuten nach Lissabon! Ohne Sie!|The suitcase is flying to Lisbon in five minutes! Without you!|Валіза через п’ять хвилин летить до Лісабона! Без вас!|Чемодан через пять минут летит в Лиссабон! Без вас!
+H Wie sieht er denn aus?|What does it look like?|А який вона має вигляд?|А как он выглядит?
++ Er ist braun, und am Griff hängt ein rotes Band.|It's brown, and there's a red ribbon on the handle.|Вона коричнева, а на ручці червона стрічка.|Он коричневый, а на ручке красная лента.
+- Er ist braun, und am Griff hängt einen rotes Band.|хто? що? → ein rotes Band|кто? что? → ein rotes Band
+- Es ist braun, und am Griff hängt ein rotes Band.|der Koffer → er|der Koffer → er
+~ It's brown, and there's a ribbon red on the handle.|a red ribbon|a red ribbon
+~ It's brown, and there's a red ribbon on handle.|the handle|the handle
+F Stopp! Da fährt er gerade vorbei! Schnell, wo?|Stop! It's going right past us! Quick, where?|Стоп! Он вона проїжджає повз! Швидко, де?|Стоп! Вон он проезжает мимо! Быстро, где?|das Gepäckband
+Z Geschafft! Binden Sie beim nächsten Mal zwei Bänder daran!|You made it! Tie two ribbons to it next time!|Встигли! Наступного разу прив’яжіть дві стрічки!|Успели! В следующий раз привяжите две ленты!
+! 14|83:der Ring|Весілля без обручки|Свадьба без кольца|25
+Y hilfe|A2|Обручка зникла за годину до весілля. Наречена ще не знає.|Кольцо пропало за час до свадьбы. Невеста ещё не знает.
+G male-adult-10:Ben|Ben
+? Psst! Mein Bruder heiratet gleich, und ich habe den Ring verloren! Sag es bloß niemandem!|Shh! My brother's getting married in a minute, and I lost the ring! Don't tell anybody!|Тсс! Мій брат зараз одружується, а я загубив обручку! Тільки нікому!|Тсс! Мой брат сейчас женится, а я потерял кольцо! Только никому!
+S hochzeit
+> Ohne Ring keine Hochzeit! Die Braut darf nichts merken!|No ring, no wedding! The bride can't find out!|Без обручки нема весілля! Наречена не має здогадатися!|Без кольца нет свадьбы! Невеста не должна догадаться!
+H Denk nach! Wo war Ben heute überall?|Think! Where all did Ben go today?|Подумай! Де Бен сьогодні був?|Подумай! Где Бен сегодня был?
++ Zuerst war er schwimmen, dann hat er seine Nichte abgeholt.|First he went swimming, then he picked up his niece.|Спершу він плавав, а тоді забрав племінницю.|Сначала он плавал, а потом забрал племянницу.
+- Zuerst war er schwimmen, dann er hat seine Nichte abgeholt.|Дієслово на другому місці: dann hat|Глагол на втором месте: dann hat
+- Zuerst war er schwimmen, dann hat er seine Nichte geabholt.|ab·holen → abgeholt|ab·holen → abgeholt
+~ First he went swimming, then he picked up her niece.|його → his|его → his
+~ First he go swimming, then he picked up his niece.|минуле → went|прошлое → went
+F Ich lenke die Braut ab! Womit fange ich an? Mit Musik!|I'll distract the bride! What do I start with? Music!|Я відверну увагу нареченої! З чого почати? З музики!|Я отвлеку невесту! С чего начать? С музыки!|das Akkordeon
+Z Eine Stunde kann ich spielen, mehr Lieder kenne ich nicht!|I can play for an hour, I don't know any more songs!|Годину я протримаюся, більше пісень не знаю!|Час я продержусь, больше песен не знаю!
+S hallenbad
+> Ein Ring? Im Becken haben wir heute drei gefunden, aber alle aus Plastik.|A ring? We found three in the pool today, but they were all plastic.|Обручка? Сьогодні в басейні знайшли три, але всі пластикові.|Кольцо? Сегодня в бассейне нашли три, но все пластиковые.
+F Er saß heute Morgen hier und hat sich die Schuhe ausgezogen. Schau mal dort!|He was sitting here this morning taking off his shoes. Look over there!|Уранці він сидів отут і роззувався. Глянь там!|Утром он сидел тут и разувался. Посмотри там!|die Bank
+H Nichts. Aber da war ein kleines Mädchen, das hat etwas Glänzendes in die Tasche gesteckt.|Nothing. But there was a little girl who put something shiny in her pocket.|Нічого. Але була дівчинка, вона сховала в кишеню щось блискуче.|Ничего. Но была девочка, она спрятала в карман что-то блестящее.
++ Das war seine Nichte! Sie ist jetzt in der Kita.|That was his niece! She's at daycare now.|Це його племінниця! Вона зараз у дитсадку.|Это его племянница! Она сейчас в детском саду.
+- Das war seine Nichte! Sie ist jetzt in die Kita.|де? → in der Kita|где? → in der Kita
+- Das war sein Nichte! Sie ist jetzt in der Kita.|die Nichte → seine|die Nichte → seine
+~ That was his niece! She's in the daycare now.|at daycare|at daycare
+~ That was him niece! She's at daycare now.|його → his|его → his
+Z Dann los! Und renn nicht, der Boden ist nass!|Then go! And don't run, the floor is wet!|То вперед! І не бігай, підлога мокра!|Тогда вперёд! И не бегай, пол мокрый!
+S kita
+> Emma? Sie spielt gerade Hochzeit. Den ganzen Tag schon!|Emma? She's playing wedding right now. She's been doing it all day!|Емма? Вона саме грається у весілля. Цілий день!|Эмма? Она как раз играет в свадьбу. Целый день!
+F Ihre Puppe trägt heute etwas sehr Schönes am Finger. Wo wohnt die Puppe?|Her doll is wearing something very pretty on her finger today. Where does the doll live?|У її ляльки сьогодні на пальці щось дуже гарне. Де живе лялька?|У её куклы сегодня на пальце что-то очень красивое. Где живёт кукла?|das Puppenhaus
+H Emma sagt, die Puppe gibt ihn nicht her. Rede mal mit ihr!|Emma says the doll won't give it back. Talk to her!|Емма каже, що лялька його не віддасть. Поговори з нею!|Эмма говорит, что кукла его не отдаст. Поговори с ней!
++ Emma, möchtest du den Ring auf einem Kissen zur Braut tragen?|Emma, would you like to carry the ring to the bride on a pillow?|Еммо, хочеш понести обручку нареченій на подушечці?|Эмма, хочешь понести кольцо невесте на подушечке?
+- Emma, möchtest du der Ring auf einem Kissen zur Braut tragen?|кого? що? → den Ring|кого? что? → den Ring
+- Emma, möchtest du den Ring auf einem Kissen zur Braut trägst?|möchtest + Infinitiv: tragen|möchtest + Infinitiv: tragen
+~ Emma, would you like carry the ring to the bride on a pillow?|would like to|would like to
+~ Emma, would you like to carry the ring at the bride on a pillow?|кому? → to|кому? → to
+N der Ring
+Z Sie strahlt ja! Lauft, ihr zwei!|She's beaming! Run, you two!|Та вона сяє! Біжіть удвох!|Да она сияет! Бегите вдвоём!
+S hochzeit
+> Mein letztes Lied! Länger halte ich es nicht aus!|My last song! I can't keep this up any longer!|Остання пісня! Довше не витримаю!|Последняя песня! Дольше не выдержу!
+W Sag schon! Was hast du?|Tell me! What do you have?|Ну ж бо! Що там у тебе?|Ну же! Что там у тебя?|der Ring
+Z Emma trägt ihn ganz langsam nach vorn, und alle weinen. Am lautesten Ben!|Emma is carrying it to the front very slowly, and everybody's crying. Ben the loudest!|Емма повільно несе її наперед, і всі плачуть. Найгучніше Бен!|Эмма медленно несёт его вперёд, и все плачут. Громче всех Бен!
+! 15|28:das Futter|Кошеня без імені|Котёнок без имени|20
+Y hilfe|A1|У дворі знайшли кошеня. Чиє воно, і як його назвати?|Во дворе нашли котёнка. Чей он, и как его назвать?
+G female-adult-12:Nele|Nele
+? Komm schnell! Im Hof miaut etwas, aber ich sehe nichts!|Come quick! Something's meowing in the courtyard, but I can't see anything!|Ходи швидше! У дворі щось нявкає, але я нічого не бачу!|Иди скорее! Во дворе что-то мяукает, но я ничего не вижу!
+S hof
+> Seit gestern höre ich es. Es ist so kalt draußen!|I've been hearing it since yesterday. It's so cold outside!|Я чую його від учора. Надворі так холодно!|Я слышу его со вчерашнего дня. На улице так холодно!
+F Es kommt aus dem kleinen Holzhaus! Siehst du es?|It's coming from the little wooden house! Do you see it?|Це з маленької дерев’яної хатки! Бачиш?|Это из маленького деревянного домика! Видишь?|die Hundehütte
+H Ein Kätzchen! Ganz weiß, mit einem schwarzen Ohr. Was braucht es?|A kitten! All white, with one black ear. What does it need?|Кошеня! Усе біле, з одним чорним вушком. Що йому треба?|Котёнок! Весь белый, с одним чёрным ушком. Что ему нужно?
++ Es hat Hunger und braucht einen warmen Platz.|It's hungry and needs a warm place.|Воно голодне, і йому потрібне тепле місце.|Он голодный, и ему нужно тёплое место.
+- Es ist Hunger und braucht einen warmen Platz.|Hunger haben → hat|Hunger haben → hat
+- Es hat Hunger und braucht ein warmen Platz.|der Platz → einen|der Platz → einen
+~ It has hungry and needs a warm place.|it's hungry|it's hungry
+~ It's hungry and need a warm place.|it → needs|it → needs
+Z Nimm es unter die Jacke! Herr Kofi kennt sich mit Tieren aus.|Put it under your jacket! Mr. Kofi knows all about animals.|Сховай його під куртку! Пан Кофі знається на тваринах.|Спрячь его под куртку! Господин Кофи разбирается в животных.
+S tierladen
+> Wer schnurrt denn da unter Ihrer Jacke?|Who's that purring under your jacket?|А хто це муркоче у вас під курткою?|А кто это мурлычет у вас под курткой?
+H Es ist ungefähr acht Wochen alt. Hat es eine Mutter?|It's about eight weeks old. Does it have a mother?|Йому приблизно вісім тижнів. А мама в нього є?|Ему примерно восемь недель. А мама у него есть?
++ Das wissen wir nicht. Wir haben es heute gefunden.|We don't know. We found it today.|Ми не знаємо. Ми знайшли його сьогодні.|Мы не знаем. Мы нашли его сегодня.
+- Das wissen wir nicht. Wir haben es heute finden.|Perfekt → gefunden|Perfekt → gefunden
+- Das kennen wir nicht. Wir haben es heute gefunden.|факт → wissen|факт → wissen
+~ We don't know. We finded it today.|find → found|find → found
+~ We don't knows. We found it today.|don't + know|don't + know
+F Ein schwarzes Ohr … So eine Katze kenne ich! Aber zuerst soll es fressen. Womit?|One black ear … I know a cat like that! But first it needs to eat. What do we give it?|Чорне вушко… Я знаю таку кішку! Але спершу хай поїсть. Що дамо?|Чёрное ушко… Я знаю такую кошку! Но сначала пусть поест. Что дадим?|das Futter
+N das Futter
+Z Gehen Sie ins Lesecafé! Dort wohnt eine Katze mit genau so einem Ohr.|Go to the reading café! There's a cat with an ear just like that.|Ідіть до читальні! Там живе кішка з точнісінько таким вушком.|Идите в читальню! Там живёт кошка с точно таким ушком.
+S lesecafe
+> Unsere Goethe frisst seit zwei Tagen nichts und sucht überall!|Our Goethe hasn't eaten for two days, and she's looking everywhere!|Наша Ґете два дні нічого не їсть і всюди шукає!|Наша Гёте два дня ничего не ест и всюду ищет!
+F Da sitzt sie! Setzen Sie das Kleine zu ihr!|There she is! Put the little one next to her!|Он вона сидить! Посадіть мале до неї!|Вон она сидит! Посадите малыша к ней!|die Katze
+W Sie leckt ihm das Ohr! Jetzt haben beide Hunger. Haben Sie etwas?|She's licking its ear! Now they're both hungry. Do you have anything?|Вона лиже йому вушко! Тепер обоє голодні. Маєте щось?|Она лижет ему ушко! Теперь оба голодные. Есть что-нибудь?|das Futter
+Q Goethe ist also ein Mädchen! Und das Kleine braucht einen Namen. Wie soll es heißen?|So Goethe is a girl! And the little one needs a name. What should we call it?|То Ґете — дівчинка! А малому потрібне ім’я. Як назвемо?|Так Гёте — девочка! А малышу нужно имя. Как назовём?
+O qkat1|Schiller! Das war doch Goethes bester Freund.|Schiller! He was Goethe's best friend, after all.|Шиллер! Це ж найкращий друг Ґете.|Шиллер! Это же лучший друг Гёте.|Perfekt! Goethe und Schiller, wie in Weimar!|Perfect! Goethe and Schiller, just like in Weimar!|Чудово! Ґете й Шиллер, як у Веймарі!|Отлично! Гёте и Шиллер, как в Веймаре!
+O qkat2|Schneeflocke, weil es so weiß ist.|Snowflake, because it's so white.|Сніжинка, бо таке біле.|Снежинка, потому что такой белый.|Wie süß! Und im Sommer erinnert uns der Name an heute.|How sweet! And in summer the name will remind us of today.|Як мило! А влітку це ім’я нагадуватиме про сьогодні.|Как мило! А летом это имя будет напоминать о сегодня.
+O qkat3|Krimi! Es war doch ein richtiger Fall.|Mystery! It was a real case, after all.|Детектив! Це ж була справжня справа.|Детектив! Это же было настоящее дело.|Ha! Dann bekommt es einen Platz im Krimiregal.|Ha! Then it gets a spot on the mystery shelf.|Ха! Тоді місце йому — на полиці з детективами.|Ха! Тогда его место — на полке с детективами.
+Z Kommen Sie es besuchen, wann immer Sie möchten!|Come visit whenever you like!|Приходьте в гості, коли завгодно!|Приходите в гости когда угодно!
+! 16|83:die Rosen|Таємниця нічного музею|Тайна ночного музея|25
+Y krimi|B1|Щоранку лицар тримає свіжу троянду. Хто її приносить?|Каждое утро рыцарь держит свежую розу. Кто её приносит?
+G female-adult-08:Lea|Leah
+? Im Museum spukt es! Jeden Morgen hält der alte Ritter eine frische Rose in der Hand!|The museum is haunted! Every morning the old knight is holding a fresh rose!|У музеї привид! Щоранку старий лицар тримає в руці свіжу троянду!|В музее привидение! Каждое утро старый рыцарь держит в руке свежую розу!
+S museum
+> Leise! Seit zwei Wochen geht das so, und nachts ist alles abgeschlossen.|Quiet! It's been like this for two weeks, and everything is locked at night.|Тихо! Так уже два тижні, а вночі все замкнено.|Тихо! Так уже две недели, а ночью всё заперто.
+F Sehen Sie selbst! Wer hat heute wieder eine bekommen?|See for yourself! Who got another one today?|Гляньте самі! Хто сьогодні знову дістав троянду?|Взгляните сами! Кто сегодня снова получил розу?|die Rüstung
+H Nur zwei Menschen sind nachts hier: der Wächter und die Putzfrau.|Only two people are here at night: the guard and the cleaning lady.|Уночі тут лише двоє: охоронець і прибиральниця.|Ночью здесь только двое: охранник и уборщица.
++ Wenn es kein Gespenst war, muss es einer von beiden gewesen sein.|If it wasn't a ghost, it must have been one of the two.|Якщо це не привид, то це хтось із них двох.|Если это не привидение, то это кто-то из них двоих.
+- Wenn es kein Gespenst war, muss es einer von beiden gewesen ist.|muss … gewesen sein|muss … gewesen sein
+- Wenn es war kein Gespenst, muss es einer von beiden gewesen sein.|wenn → дієслово в кінці|wenn → глагол в конце
+~ If it wasn't a ghost, it must been one of the two.|must have been|must have been
+~ If it wasn't a ghost, it must have be one of the two.|must have been|must have been
+Z Beide sagen: Ich war es nicht! Finden Sie heraus, wer Rosen kauft!|They both say: it wasn't me! Find out who's buying roses!|Обоє кажуть: «Це не я!» З’ясуйте, хто купує троянди!|Оба говорят: «Это не я!» Выясните, кто покупает розы!
+S bioladen
+> Rosen im Dezember? Die verkaufe ich nur an einen einzigen Kunden.|Roses in December? I only sell those to one customer.|Троянди у грудні? Я продаю їх лише одному покупцеві.|Розы в декабре? Я продаю их только одному покупателю.
+F Jeden Abend holt er eine. Sehen Sie, wie wenige noch übrig sind!|He picks one up every evening. See how few are left!|Щовечора він бере одну. Бачите, як мало їх лишилося?|Каждый вечер он берёт одну. Видите, как мало их осталось?|die Blumen
+H Er trägt eine Uniform und wird immer ganz rot, wenn ich frage, für wen sie ist.|He wears a uniform and always turns bright red when I ask who it's for.|Він в уніформі й завжди червоніє, коли я питаю, для кого вона.|Он в форме и всегда краснеет, когда я спрашиваю, для кого она.
++ Der Wächter! Er ist in jemanden verliebt, traut sich aber nicht.|The guard! He's in love with somebody, but he doesn't dare say so.|Охоронець! Він закоханий, але не наважується сказати.|Охранник! Он влюблён, но не решается сказать.
+- Der Wächter! Er ist mit jemandem verliebt, traut sich aber nicht.|verliebt in + кого: jemanden|verliebt in + кого: jemanden
+- Der Wächter! Er ist in jemanden verliebt, traut aber nicht.|sich trauen|sich trauen
+~ The guard! He's in love to somebody, but he doesn't dare say so.|in love with|in love with
+~ The guard! He's in love with somebody, but he don't dare say so.|he → doesn't|he → doesn't
+Z Nehmen Sie diese hier mit! Und sagen Sie ihm, er soll endlich reden!|Take this one with you! And tell him to finally speak up!|Візьміть оцю! І скажіть йому, хай нарешті заговорить!|Возьмите вот эту! И скажите ему, пусть наконец заговорит!
+N die Rosen
+S theater
+> Zwei Karten für das Museum? Ach so, zwei Karten von einem Wächter!|Two tickets for the museum? Oh, I see, two tickets from a guard!|Два квитки для музею? А, два квитки від охоронця!|Два билета для музея? А, два билета от охранника!
+H Er kauft jede Woche zwei Karten und kommt immer allein. Wie können wir ihm helfen?|He buys two tickets every week and always comes alone. How can we help him?|Щотижня він купує два квитки й завжди приходить сам. Як йому допомогти?|Каждую неделю он покупает два билета и всегда приходит один. Как ему помочь?
++ Wir legen die zweite Karte zu der Rose. Dann findet sie sie.|Let's put the second ticket with the rose. Then she'll find it.|Покладімо другий квиток до троянди. Тоді вона його знайде.|Положим второй билет к розе. Тогда она его найдёт.
+- Wir legen die zweite Karte zu die Rose. Dann findet sie sie.|zu + Dativ: der|zu + Dativ: der
+- Wir liegen die zweite Karte zu der Rose. Dann findet sie sie.|класти → legen|класть → legen
+~ Let's put the second ticket with the rose. Then she'll finds it.|will + find|will + find
+~ Let's to put the second ticket with the rose. Then she'll find it.|let's + put|let's + put
+F Reihe eins, Platz sieben und acht! Und wohin schauen sie von dort?|Row one, seats seven and eight! And what will they be looking at?|Перший ряд, місця сім і вісім! І куди вони звідти дивитимуться?|Первый ряд, места семь и восемь! И куда они оттуда будут смотреть?|der Saal
+Z Ich halte den Vorhang so lange offen, bis beide sitzen!|I'll hold the curtain until they're both seated!|Я не почну, поки обоє не сядуть!|Я не начну, пока оба не сядут!
+S museum
+> Die Karte ist weg! Und die Putzfrau hat heute gesungen!|The ticket is gone! And the cleaning lady was singing today!|Квиток зник! А прибиральниця сьогодні співала!|Билет исчез! А уборщица сегодня пела!
+W Heute bekommt der Ritter die letzte Rose von uns. Haben Sie eine?|Today the knight gets the last rose from us. Do you have one?|Сьогодні лицар дістане останню троянду від нас. Маєте?|Сегодня рыцарь получит последнюю розу от нас. Есть у вас?|die Rosen
+Z Da kommen die beiden, Hand in Hand! Und ich dachte wirklich, hier spukt es.|Here they come, hand in hand! And I really thought the place was haunted.|Он ідуть обоє, рука в руці! А я справді думав, що тут привид.|Вон идут оба, рука об руку! А я правда думал, что здесь привидение.

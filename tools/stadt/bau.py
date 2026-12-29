@@ -157,10 +157,10 @@ for n,l in enumerate(open(R+'tools/stadt/auftraege.txt',encoding='utf8').read().
 # auftraege2.txt: поручения и встречи сразу на двух языках
 BILD=[];WEGW={l:{'f':[],'m':[],'M':[]} for l in('de','en')};TA=[];d=e=xx=None
 BRIEF={'de':[],'en':[]}
-for n,l in enumerate(open(R+'tools/stadt/auftraege2.txt',encoding='utf8').read().split('\n')+open(R+'tools/stadt/geschichte.txt',encoding='utf8').read().split('\n'),1):
+for n,l in enumerate(open(R+'tools/stadt/auftraege2.txt',encoding='utf8').read().split('\n')+open(R+'tools/stadt/geschichte.txt',encoding='utf8').read().split('\n')+open(R+'tools/stadt/quests.txt',encoding='utf8').read().split('\n'),1):
     l=l.rstrip('\n')
     if not l.strip() or l[0]=='#': continue
-    k,r=l[0],l[2:].split('|');soll={'J':[1],'E':[5],'X':[2],'L':[1],'R':[1],'Q':[4],'O':[9],'T':[5],'!':[5],'G':[2],'S':[3],'?':[4],'>':[4],'H':[4],'Z':[4],'P':[4],'+':[4],'-':[3],'~':[3],'F':[5,7],'N':[1],'W':[5],'K':[6],'B':[2],'V':[5],'U':[5],'M':[4]}[k]
+    k,r=l[0],l[2:].split('|');soll={'J':[1],'E':[5],'X':[2],'L':[1],'R':[1],'Q':[4],'O':[9],'T':[5],'!':[5],'G':[2],'S':[1,3],'Y':[4],'?':[4],'>':[4],'H':[4],'Z':[4],'P':[4],'+':[4],'-':[3],'~':[3],'F':[5,7],'N':[1],'W':[5],'K':[6],'B':[2],'V':[5],'U':[5],'M':[4]}[k]
     if len(r) not in soll: raise SystemExit(f'auftraege2 {n}: {len(r)} полей: {l[:80]}')
     D_=lambda r:[r[0],*r[2:4]];E_=lambda r:r[1:4]
     if k=='B': BILD.append(r)
@@ -171,7 +171,9 @@ for n,l in enumerate(open(R+'tools/stadt/auftraege2.txt',encoding='utf8').read()
     elif k=='!': i=int(r[0]);d,e=[{'tl':'en' if q else 'de','id':i+q,'bild':r[1],'titel':r[2:4],'lohn':int(r[4]),'halt':[]} for q in(0,100)];A+=[d,e]
     elif k=='G': g=r[0].split(':');d['guide']=g;e['guide']=[g[0],r[1]]
     elif k=='?': d['ein']=D_(r);e['ein']=E_(r)
+    elif k=='Y': d['art']=e['art']=r
     elif k=='S':
+        if len(r)==1: z1=next(c for c in X2 if c['tl']=='de' and c['ort']==r[0]);r=[r[0],':'.join(z1['wirt']),next(c for c in X2 if c['tl']=='en' and c['id']==z1['id'])['wirt'][1]]
         g=r[1].split(':');hd,he={'ort':r[0],'wer':g,'s':[]},{'ort':r[0],'wer':[g[0],r[2]],'s':[]};d['halt'].append(hd);e['halt'].append(he)
     elif k in '>Z': q={'>':'da','Z':'ende'}[k];hd[q]=D_(r);he[q]=E_(r)
     elif k=='H': hd['s'].append(['H',D_(r),[]]);he['s'].append(['H',E_(r),[]])
@@ -240,7 +242,7 @@ for a in A:
                 elif q[0] in 'KN': q[1]=en(q[1])
     json.dump(a,open(R+f"stadt/t/{tl}/{'g' if a['id']>200 else 'a'}{a['id']%100:02d}.json",'w'),ensure_ascii=False,separators=(',',':'));v=lambda i:'f' if 'female' in i else 'm'
     T+=([[tl,v(a['guide'][0]),a['ein'][0]]] if 'guide' in a else [])+[[tl,v(h['wer'][0]),t] for h in a['halt'] for t in [h['da'][0],h['ende'][0]]+[s[1][0] for s in h['s'] if s[0] in 'HFWPQE']+[o[2][0] for s in h['s'] if s[0]=='Q' for o in s[2]]+[s[3][0] for s in h['s'] if s[0]=='K']]+[[tl,'f',q[1]] for h in a['halt'] for s in h['s'] if s[0]=='H' for q in s[2] if q[0]]+[[tl,'f',o[1][0]] for h in a['halt'] for s in h['s'] if s[0]=='Q' for o in s[2]]
-I=json.load(open(R+'stadt/t/index_.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if a['id']<50];I['auf_en']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if 100<a['id']<150];I['ueb']=[[a['id'],a['halt'][0]['ort']] for a in A if 50<a['id']<100];I['weg']=WEGW;I['gesch']=[[a['id'],a['titel'],a['halt'][0 if a['halt'][-1]['ort']=='zimmer' else -1]['ort'],a['nach']] for a in A if 200<a['id']<300];I['waren']=WA;json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
+I=json.load(open(R+'stadt/t/index_.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn'],a.get('art')] for a in A if a['id']<50];I['auf_en']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn'],a.get('art')] for a in A if 100<a['id']<150];I['ueb']=[[a['id'],a['halt'][0]['ort']] for a in A if 50<a['id']<100];I['weg']=WEGW;I['gesch']=[[a['id'],a['titel'],a['halt'][0 if a['halt'][-1]['ort']=='zimmer' else -1]['ort'],a['nach']] for a in A if 200<a['id']<300];I['waren']=WA;json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
 for tl in WEGW: T+=[[tl,q[0] if q!='M' else 'f',x[0]] for q,L in WEGW[tl].items() for x in L]
 AK=lambda w:'den'+w[3:] if w[:4]=='der ' else w
 T+=[z for x in WA if x[4]<=20 for z in(['de','f',f'Danke für {AK(x[1])}!'],['en','f',f'Wow, {x[7]}!'])]
@@ -390,6 +392,21 @@ for tl in E2:
         v='f' if 'female' in DE[c]['wirt'][0] else 'm'
         T+=[z for x in L for z in([tl,v,x['s'][0]],[tl,'f',x['w'][0]],[tl,'f',x['a'][0][1]])]
 I=json.load(open(R+'stadt/t/index_.json'));I['e2']=sorted(E2['de']);json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
+# занятия, где слово меняет происходящее (spiele.txt)
+SP={tl:{'s':{},'p':[],'o':[],'c':{}} for tl in('de','en')}
+for n,l in enumerate(open(R+'tools/stadt/spiele.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'S':5,'P':16,'O':11,'C':13}[k],(n,len(r),l[:70])
+    for tl,z in(('de',0),('en',1)):
+        F=lambda a:[r[a+z],r[a+2],r[a+3]]
+        if k=='S': kk,v=r[0].split();SP[tl]['s'][kk+v]=F(1);T.append([tl,v,F(1)[0]])
+        elif k=='P': SP[tl]['p'].append({'m':r[0],'g':r[1],'t':F(2),'x':F(6),'f':[r[10],r[11],r[12]] if not z else [r[13],r[14],r[15]]});T+=[[tl,'f',F(2)[0]],[tl,'f',F(6)[0]]]
+        elif k=='O': SP[tl]['o'].append({'n':r[0],'t':F(1),'f':r[5:8] if not z else r[8:11]});T.append([tl,'f',F(1)[0]])
+        else:
+            d=[r[1],r[4],r[5]] if not z else r[3:6];e=[r[2],r[4],r[5]] if not z else r[3:6]
+            SP[tl]['c'][r[0]]={'du':d,'Sie':e,'f':[r[6],r[8],r[9]] if not z else r[10:13],'fs':[r[7],r[8],r[9]] if not z else r[10:13]};T+=[[tl,'f',d[0]],[tl,'f',e[0]]]
+for tl in SP: json.dump(SP[tl],open(R+f'stadt/t/{tl}/spiele.json','w'),ensure_ascii=False,separators=(',',':'))
 # фразы у кассы: верные из KARTE_ в stadt.js
 q=open(R+'stadt/stadt.js',encoding='utf8').read();i=q.index('const KARTE_=');k=q.index('KARTE_E=',i);e=q.index('kl_=',k)
 T+=[[l,'f',m] for l,z in(('de',q[i:k]),('en',q[k:e])) for m in re.findall(r"\w+:\[\['([^']+)'",z)]
