@@ -322,7 +322,8 @@
  "talk": {
   "t": "Das WG-Casting",
   "a": 0,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de91_U14_A2_2026-12-29.html"
 }

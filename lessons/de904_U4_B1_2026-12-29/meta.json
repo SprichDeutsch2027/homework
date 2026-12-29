@@ -321,8 +321,9 @@
  ],
  "read": {
   "t": "Die Schlange um zehn",
-  "a": 0,
-  "v": 1
+  "a": 2,
+  "v": 2,
+  "n": 0
  },
  "talk": {
   "t": "Anruf aus der Schlange",
