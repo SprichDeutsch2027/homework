@@ -7,6 +7,7 @@ const GES={der:['чоловічий рід','мужской род'],die:['жі�
 /* вид ошибки → [вид реплики, объяснение, показывать ли верную форму] */
 export function deuten(tl,ui,f,r,h){const u=ui==='ru'?1:0,T=(a,b)=>u?b:a,q=s=>`„${s}“`;h=String(h||'').replace(/·/g,'|').trim();const d=diff(f,r),nah=d.q>=.55,lc=h.toLowerCase();let m;const fin=s=>/[.!?…]$/.test(s)?s:s+'.',gr=s=>CY.test(s[0]||'')?s[0].toUpperCase()+s.slice(1):s,neu=d.o.filter(x=>x[0]==='+').map(x=>norm(x[1])),alt=d.o.filter(x=>x[0]==='-').map(x=>norm(x[1])),lage=nah&&neu.length&&[...neu].sort().join()===[...alt].sort().join();
   if((m=/^(где|де)\s*\?\s*→\s*(.+)/i.exec(h)))return[tl==='de'?'wo':'prae',tl==='de'?T(`Питання «де?» — тут потрібен Dativ: ${q(m[2])}.`,`Вопрос «где?» — здесь нужен Dativ: ${q(m[2])}.`):T(`Питання «де?» — кажемо ${q(m[2])}.`,`Вопрос «где?» — говорим ${q(m[2])}.`),1];
+  if(/артикл/i.test(h))return['art',gr(fin(h)),1];
   if((m=/^(куда|куди)\s*\?\s*→\s*(.+)/i.exec(h)))return[tl==='de'?(/^(zu|zum|zur|nach)\b/.test(m[2])?'prae':'wohin'):'prae',tl==='de'&&!/^(zu|zum|zur|nach)\b/.test(m[2])?T(`Питання «куди?» — тут потрібен Akkusativ: ${q(m[2])}.`,`Вопрос «куда?» — здесь нужен Akkusativ: ${q(m[2])}.`):T(`Питання «куди?» — кажемо ${q(m[2])}.`,`Вопрос «куда?» — говорим ${q(m[2])}.`),1];
   if((m=/^кому\s*\?\s*→\s*(.+)/i.exec(h)))return['wem',T(`Питання «кому?» — тут ${q(m[1])}.`,`Вопрос «кому?» — здесь ${q(m[1])}.`),1];
   if((m=/^(кого|кого\/что|кого\/що)\s*\??\s*(?:→|:)\s*(.+)/i.exec(h)))return['wen',T(`Питання «кого? що?» — тут ${q(m[2])}.`,`Вопрос «кого? что?» — здесь ${q(m[2])}.`),1];
