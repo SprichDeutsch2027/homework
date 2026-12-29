@@ -81,7 +81,7 @@ X Sie ziehen um? Das ist doch Schnee von gestern.|They're moving? That's old new
 W Jetzt geht's um die Wurst!|It's now or never!|Зараз або ніколи!|Сейчас или никогда!
 X Noch eine Minute! Jetzt geht's um die Wurst!|One minute left! It's now or never!|Ще хвилина! Зараз або ніколи!|Ещё минута! Сейчас или никогда!
 + Das Spiel ist in einer Minute zu Ende.|The game ends in one minute.
-- Der Laden macht gleich zu.|The store is about to close.
+- Zwei Freunde trinken gemütlich Tee.|Two friends are quietly having tea.
 - Niemand hat Hunger.|Nobody is hungry.
 W Hast du Tomaten auf den Augen?|Are you blind?|Ти що, не бачиш?|Ты что, не видишь?
 X Der Schlüssel liegt doch da! Hast du Tomaten auf den Augen?|The key is right there! Are you blind?|Ключ же он там! Ти що, не бачиш?|Ключ же вон там! Ты что, не видишь?

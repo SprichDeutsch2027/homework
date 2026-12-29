@@ -360,7 +360,7 @@ D die Theke|the counter|стійка|стойка|.76|.505|Hier bezahlt man dire
 D die Tafel|the board|дошка|доска|.94|.58|Auf der Tafel steht heute nichts.|There's nothing on the board today.|На дошці сьогодні нічого.|На доске сегодня ничего.
 D der Sonnenschirm|the umbrella|парасоля від сонця|зонт от солнца|.93|.18|Der Sonnenschirm hilft auch bei Regen.|The umbrella helps when it rains, too.|Парасоля допомагає і в дощ.|Зонт помогает и в дождь.
 D das Trinkgeld|the tip jar|банка для чайових|банка для чаевых|.797|.475|Das Trinkgeld kommt in das Glas.|Tips go in the tip jar.|Чайові кладуть у банку.|Чаевые кладут в банку.
-A Die Bedienung war so nett! Wohin mit den zwei Euro?|The server was so nice! Where do these two dollars go?|Обслуговування таке приємне! Куди покласти дві монети?|Обслуживание такое приятное! Куда положить две монеты?|das Trinkgeld
+A Die Bedienung war so nett! Wohin mit den zwei Euro?|The server was so nice! Where do these two euros go?|Обслуговування таке приємне! Куди покласти дві монети?|Обслуживание такое приятное! Куда положить две монеты?|das Trinkgeld
 A Wie teuer ist der Kuchen eigentlich? Schau mal nach!|How much is the cake, anyway? Take a look!|Скільки взагалі коштує пиріг? Глянь!|Сколько вообще стоит пирог? Глянь!|die Speisekarte
 A Die Sonne ist zu stark für mich.|The sun is too strong for me.|Сонце для мене заяскраве.|Солнце для меня слишком яркое.|der Sonnenschirm
 A Wirf eine Münze hinein und wünsch dir etwas!|Throw in a coin and make a wish!|Кинь монетку й загадай бажання!|Брось монетку и загадай желание!|der Brunnen
@@ -705,10 +705,10 @@ H Und warum möchten Sie gerade bei uns arbeiten?|And why would you like to work
 ~ Because my alarm clock rings at six.|Назви причину, чому ця фірма|Назови причину, почему эта фирма
 H Was sind Ihre Stärken und Schwächen?|What are your strengths and weaknesses?|Які ваші сильні та слабкі сторони?|Какие ваши сильные и слабые стороны?
 + Ich bin zuverlässig, aber manchmal zu genau.|I'm reliable, but sometimes too precise.|Моя сильна риса — надійність, слабка — надмірна точність.|Моя сильная черта — надёжность, слабая — излишняя точность.
-- Ich bin zuverlässig, und ich bin stark am Rücken.|Schwäche — слабка риса|Schwäche — слабая черта
+- Ich habe zuverlässig, aber manchmal zu genau.|який? → ich bin|какой? → ich bin
 - Ich bin zuverlässig, aber manchmal zu genauer.|zu + звичайна форма: genau|zu + обычная форма: genau
 ~ I'm reliable, but sometimes to precise.|занадто → too|слишком → too
-~ I'm reliable, and I have a strong back.|weakness — слабка риса|weakness — слабая черта
+~ I have reliable, but sometimes too precise.|який? → I'm|какой? → I'm
 H Sehr sympathisch. Haben Sie noch Fragen an uns?|Very nice. Do you have any questions for us?|Дуже приємно. Маєте запитання до нас?|Очень приятно. Есть вопросы к нам?
 + Ja, wie groß ist das Team?|Yes, how big is the team?|Так, наскільки велика команда?|Да, насколько большая команда?
 - Nein, wann ist hier Mittagspause?|Краще питай про роботу|Лучше спроси о работе
@@ -1068,9 +1068,9 @@ H Guten Abend! Volltanken?|Good evening! Fill it up?|Добрий вечір! П
 H Soll ich auch den Reifendruck prüfen?|Should I check the tire pressure too?|Перевірити й тиск у шинах?|Проверить и давление в шинах?
 + Gern, vorne links sieht der Reifen platt aus.|Please do, the front left tire looks flat.|Так, переднє ліве, здається, спустило.|Да, переднее левое, кажется, спустило.
 - Gern, vorne links aussieht der Reifen platt.|aussehen → sieht … aus|aussehen → sieht … aus
-- Gern, hinten auf dem Dach ist er platt.|Шини не на даху|Шины не на крыше
+- Gern, vorne links sieht der Reifen platte aus.|як? → platt|как? → platt
 ~ Please do, the front left tire looks flatly.|looks + flat|looks + flat
-~ Please do, the tire on the roof is flat.|Шини не на даху|Шины не на крыше
+~ Please do, the front left tire look flat.|tire → looks|tire → looks
 H Stimmt, da fehlt Luft. Parken Sie heute in der Innenstadt?|You're right, it needs air. Are you parking downtown today?|Справді, бракує повітря. Паркуватиметеся в центрі?|Точно, не хватает воздуха. Будете парковаться в центре?
 + Ja. Muss man dort einen Parkschein ziehen?|Yes. Do you have to get a parking ticket there?|Так. Там треба брати талон?|Да. Там нужно брать талон?
 - Ja. Muss man dort einen Strafzettel ziehen?|талон → Parkschein, штраф → Strafzettel|талон → Parkschein, штраф → Strafzettel

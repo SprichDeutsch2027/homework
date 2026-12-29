@@ -98,38 +98,38 @@ A It's too dark. Turn on the light, please!
 Z Here is your card. Enjoy your books!
 @ 4|Nell|Mr. Krause
 ? Hi! There's a flea market here on Sundays. Are you looking for something cheap too?
-> I only have thirty dollars. Will you bargain for me?|У мене лише тридцять доларів. Поторгуєшся за мене?|У меня только тридцать долларов. Поторгуешься за меня?
+> I only have thirty euros. Will you bargain for me?|У мене лише тридцять євро. Поторгуєшся за мене?|У меня только тридцать евро. Поторгуешься за меня?
 H Nice things, right? All old, but cheap!
 + How much is the radio?
 - How many is the radio?|Ціна → How much|Цена → How much
 - How much are the radio?|Одна річ → is|Одна вещь → is
-H Twenty-four dollars. It's sixty years old!|Двадцять чотири долари. Йому шістдесят років!|Двадцать четыре доллара. Ему шестьдесят лет!
+H Twenty-four euros. It's sixty years old!|Двадцять чотири євро. Йому шістдесят років!|Двадцать четыре евро. Ему шестьдесят лет!
 + That's too expensive. How about eighteen?
 - That's too cheap. How about eighteen?|expensive — дорого, cheap — дешево|expensive — дорого, cheap — дёшево
 - That's too expensive. How about eighty?|eighteen — 18, eighty — 80|eighteen — 18, eighty — 80
 H Twenty, and you get the teapot too.
-+ Deal! Here's fifty dollars.|Домовилися! Ось п’ятдесят доларів.|Договорились! Вот пятьдесят долларов.
-- Deal! Here's fifteen dollars.|fifteen — 15, це замало|fifteen — 15, этого мало
-- Deal! I am fifty dollars.|Here's … dollars|Here's … dollars
++ Deal! Here's fifty euros.|Домовилися! Ось п’ятдесят євро.|Договорились! Вот пятьдесят евро.
+- Deal! Here's fifteen euros.|fifteen — 15, це замало|fifteen — 15, этого мало
+- Deal! I am fifty euros.|Here's … euros|Here's … euros
 H And thirty back. Is that right?
 + That's right. Thank you very much!
 - No, that's thirteen altogether.|50 − 20 = 30 (thirty)|50 − 20 = 30 (thirty)
 - That's wrong, I get forty.|50 − 20 = 30|50 − 20 = 30
-D the lamp|The lamp is only twelve dollars.|Лампа коштує лише дванадцять доларів.|Лампа стоит всего двенадцать долларов.
+D the lamp|The lamp is only twelve euros.|Лампа коштує лише дванадцять євро.|Лампа стоит всего двенадцать евро.
 D the radio|The radio still works fine.
-D the plate|Six plates are nine dollars.|Шість тарілок — дев’ять доларів.|Шесть тарелок — девять долларов.
+D the plate|Six plates are nine euros.|Шість тарілок — дев’ять євро.|Шесть тарелок — девять евро.
 D the teapot|The teapot is from 1950.
 D the candle|You get the candles for free.
-D the picture|He wants forty dollars for the picture.|За картину він хоче сорок доларів.|За картину он хочет сорок долларов.
+D the picture|He wants forty euros for the picture.|За картину він хоче сорок євро.|За картину он хочет сорок евро.
 D the bike|The bike is expensive, but very good.
-D the record|A record costs one dollar.|Платівка коштує один долар.|Пластинка стоит один доллар.
+D the record|A record costs one euro.|Платівка коштує один євро.|Пластинка стоит один евро.
 D the teddy bear|The teddy bear is older than me.
 D the camera|Does the camera still work?
 D the book|Three books for the price of two!
 D the chair|The chair is half price, it wobbles.
-D the coat|The coat is a bargain at thirty dollars.|Пальто за тридцять доларів — вигідна покупка.|Пальто за тридцать долларов — выгодная покупка.
+D the coat|The coat is a bargain at thirty euros.|Пальто за тридцять євро — вигідна покупка.|Пальто за тридцать евро — выгодная покупка.
 A The boy is three years old. What can we give him?
-A Two wheels and a chain: I want eighty dollars for it.|Два колеса й ланцюг: хочу за це вісімдесят доларів.|Два колеса и цепь: хочу за это восемьдесят долларов.
+A Two wheels and a chain: I want eighty euros for it.|Два колеса й ланцюг: хочу за це вісімдесят євро.|Два колеса и цепь: хочу за это восемьдесят евро.
 A The lady collects old music.
 A I'm cold! How much is that warm thing on the right?
 A We need six of them, for the soup and the cake.
@@ -426,12 +426,12 @@ H Yes, all the way to the left. The organic milk is on sale today.
 D the milk|The milk is at the bottom.
 D the yogurt|The yogurt is good for two more weeks.
 D the cheese|They have sliced cheese too.
-D the egg|Ten eggs are almost three dollars.|Десять яєць коштують майже три долари.|Десять яиц стоят почти три доллара.
+D the egg|Ten eggs are almost three euros.|Десять яєць коштують майже три євро.|Десять яиц стоят почти три евро.
 D the meat|Fresh meat is at the counter.
 D the bread|Get some bread, please!
 D the water|We need six bottles of water.
 D the juice|The juice has no sugar.
-D the banana|Bananas are only a dollar today.|Банани сьогодні лише по долару.|Бананы сегодня всего по доллару.
+D the banana|Bananas are only a euro today.|Банани сьогодні лише по євро.|Бананы сегодня всего по евро.
 D the apple|The red apples are sweet.
 D the basket|A basket is enough for three things.
 D the shopping cart|You need a coin for the shopping cart.|Для візка потрібна монетка.|Для тележки нужна монетка.
@@ -622,7 +622,7 @@ Z Enjoy the museum! And charge your phone sometime!
 H Hello! What size are you?
 + I'm a medium, sometimes a large.
 - I'm five foot seven.|size тут — розмір одягу|size здесь — размер одежды
-- I'd like size blue.|Колір — не розмір|Цвет — не размер
+- I'd like the blue one.|Питали про розмір, а не про колір|Спросили о размере, а не о цвете
 H Try on this coat!
 + Sure. Where is the fitting room?
 - Sure. Where is the living room?|fitting room — примірочна|fitting room — примерочная
@@ -669,7 +669,7 @@ H How long have you had this pain?
 H Can you straighten your leg?
 + Yes, but then it hurts back here.
 - Yes, but my arm is too short.|leg — нога, arm — рука|leg — нога, arm — рука
-- No, I only have one head.|Ідеться про ногу|Речь о ноге
+- Yes, but then it hurt back here now.|зараз → hurts|сейчас → hurts
 H Then let's do a little exercise every day. OK?
 + OK. How often should I do it?
 - OK. How far should I do it?|Скільки разів? → How often|Сколько раз? → How often
@@ -703,7 +703,7 @@ H Hello! What seems to be the problem?
 - No problem. I have everything with me.|У лікаря «problem» = «Що болить?»|У врача «problem» = «Что болит?»
 H How high is your fever?
 + It was a hundred and one this morning.|Сьогодні вранці було сто один за Фаренгейтом.|Сегодня утром было сто один по Фаренгейту.
-- It's six feet high.|Температуру кажуть у градусах|Температуру называют в градусах
+- It was a hundred and one o'clock this morning.|o'clock — про час, градуси — degrees|o'clock — о времени, градусы — degrees
 - For three days.|Це відповідь на «How long?»|Это ответ на «How long?»
 H Please lift up your shirt. I'll listen to your lungs.|Підніміть, будь ласка, сорочку. Я послухаю легені.|Поднимите, пожалуйста, рубашку. Я послушаю лёгкие.
 + Of course. Should I take a deep breath?
@@ -914,7 +914,7 @@ H How nice! How often do you walk him?
 H Then he needs a lot of food. What does he like to eat?
 + Anything with chicken. Can I pet the rabbit?
 - Anything with chicken. Must I pet the rabbit?|Дозвіл → Can I|Разрешение → Can I
-- Anything with chicken. Can I eat the rabbit?|Гладити — pet|Гладить — pet
+- Anything with chicken. Can I petting the rabbit?|can + pet|can + pet
 D the fish|The fish only get a little food.
 D the aquarium|You have to clean the aquarium every week.
 D the bird|The bird can say "Good morning."|Папуга вміє казати «Доброго ранку».|Попугай умеет говорить «Доброе утро».
@@ -1192,7 +1192,7 @@ D the clock|At ten past one everybody looks at the clock.
 D the work schedule|The new work schedule has been up since yesterday.
 D the water cooler|You hear all the news at the water cooler.
 D the sofa|Stefan closes his eyes on the sofa for ten minutes.
-D the salad|The salad is fresh and costs three dollars.|Салат свіжий і коштує три долари.|Салат свежий и стоит три доллара.
+D the salad|The salad is fresh and costs three euros.|Салат свіжий і коштує три євро.|Салат свежий и стоит три евро.
 D the bread|You get a piece of bread with your salad.
 D the chair|Is this chair free?
 A Who's working this weekend? Take a look!
@@ -1228,7 +1228,7 @@ D the bill|Can you change this bill for me?
 D the coin|I need a coin for the shopping cart.
 D the armchair|Have a seat in the armchair!
 D the sofa|A customer is waiting for his appointment on the sofa.
-A I'd like to withdraw a hundred dollars.|Я хочу зняти сто доларів.|Я хочу снять сто долларов.
+A I'd like to withdraw a hundred euros.|Я хочу зняти сто євро.|Я хочу снять сто евро.
 A Your signature is missing here. What do you write with?
 A Where is money safest?
 A A machine that only takes change … Do you have something?
@@ -1447,7 +1447,7 @@ Z Well done! Your muscles will be sore tomorrow.
 H Hi! What kind of bike are you looking for?
 + A comfortable city bike with a basket.
 - A city bike comfortable with a basket.|Який? — перед словом: a comfortable bike|Какой? — перед словом: a comfortable bike
-- A comfortable city bike without wheels.|Прочитай уважно: without wheels|Прочитай внимательно: without wheels
+- An comfortable city bike with a basket.|приголосний звук → a|согласный звук → a
 H This one is light and has eight gears. Do you ride at night too?
 + Yes, so we need good lights.
 - Yes, but we need good lights.|so — тому, but — але|so — поэтому, but — но

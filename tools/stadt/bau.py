@@ -130,7 +130,7 @@ for c in X:
     T+= [[c['tl'],s(c['guide'][0]),c['ein'][0]],[c['tl'],s(c['guide'][0]),c['da'][0]],[c['tl'],s(c['wirt'][0]),c['ende'][0]]]+[[c['tl'],s(c['wirt'][0]),h[0]] for h,_ in c['talk']]+[[c['tl'],'f',x[1]] for _,a in c['talk'] for x in a if x[0]]+[[c['tl'],'f',d[5]] for d in c['d']]+[[c['tl'],s(c['wirt'][0]),a[1][0]] for a in c['a']]+[['en','f',d[0]] for d in c['d'] if c['tl']=='en']
 json.dump(T,open('/tmp/rb/stimmen.json','w'),ensure_ascii=False);da=lambda c:os.path.exists(R+'stadt/o/'+c['ort']+'.json') and all(os.path.exists(R+f'stadt/p/{x[0]}.glb') for x in (c['guide'],c['wirt']))
 print('ещё без картинки или людей:',*[f"{c['id']}{c['tl']}:{c['ort']}" for c in X if not da(c)]);X2=X;X=[c for c in X if da(c)]
-json.dump({'de':[[c['id'],c['ort'],c['weg'],c['guide'],c['ein']] for c in X if c['tl']=='de'],'en':[[c['id'],c['ort'],c['weg'],c['guide'],c['ein'],len(c['w'])] for c in X if c['tl']=='en']},open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'de':[[c['id'],c['ort'],c['weg'],c['guide'],c['ein']] for c in X if c['tl']=='de'],'en':[[c['id'],c['ort'],c['weg'],c['guide'],c['ein'],len(c['w'])] for c in X if c['tl']=='en']},open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(X),'из',len(X2),'тем; реплик для записи',len(T))
 
 # ── поручения и товары
@@ -240,7 +240,7 @@ for a in A:
                 elif q[0] in 'KN': q[1]=en(q[1])
     json.dump(a,open(R+f"stadt/t/{tl}/{'g' if a['id']>200 else 'a'}{a['id']%100:02d}.json",'w'),ensure_ascii=False,separators=(',',':'));v=lambda i:'f' if 'female' in i else 'm'
     T+=([[tl,v(a['guide'][0]),a['ein'][0]]] if 'guide' in a else [])+[[tl,v(h['wer'][0]),t] for h in a['halt'] for t in [h['da'][0],h['ende'][0]]+[s[1][0] for s in h['s'] if s[0] in 'HFWPQE']+[o[2][0] for s in h['s'] if s[0]=='Q' for o in s[2]]+[s[3][0] for s in h['s'] if s[0]=='K']]+[[tl,'f',q[1]] for h in a['halt'] for s in h['s'] if s[0]=='H' for q in s[2] if q[0]]+[[tl,'f',o[1][0]] for h in a['halt'] for s in h['s'] if s[0]=='Q' for o in s[2]]
-I=json.load(open(R+'stadt/t/index.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if a['id']<50];I['auf_en']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if 100<a['id']<150];I['ueb']=[[a['id'],a['halt'][0]['ort']] for a in A if 50<a['id']<100];I['weg']=WEGW;I['gesch']=[[a['id'],a['titel'],a['halt'][0 if a['halt'][-1]['ort']=='zimmer' else -1]['ort'],a['nach']] for a in A if 200<a['id']<300];I['waren']=WA;json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
+I=json.load(open(R+'stadt/t/index_.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if a['id']<50];I['auf_en']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if 100<a['id']<150];I['ueb']=[[a['id'],a['halt'][0]['ort']] for a in A if 50<a['id']<100];I['weg']=WEGW;I['gesch']=[[a['id'],a['titel'],a['halt'][0 if a['halt'][-1]['ort']=='zimmer' else -1]['ort'],a['nach']] for a in A if 200<a['id']<300];I['waren']=WA;json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
 for tl in WEGW: T+=[[tl,q[0] if q!='M' else 'f',x[0]] for q,L in WEGW[tl].items() for x in L]
 AK=lambda w:'den'+w[3:] if w[:4]=='der ' else w
 T+=[z for x in WA if x[4]<=20 for z in(['de','f',f'Danke für {AK(x[1])}!'],['en','f',f'Wow, {x[7]}!'])]
@@ -255,14 +255,14 @@ for tl,L in BRIEF.items():
             if x['k']==kap: x['t']=[q if isinstance(q,str) else [*q,*wo[q[1]]] for q in x['t']]
     json.dump(L,open(R+f'stadt/t/{tl}/brief.json','w'),ensure_ascii=False,separators=(',',':'));T+=[[tl,'f',''.join(q if isinstance(q,str) else q[0] for q in x['t'])] for x in L]
 # разговоры и короткие реплики: голос говорящего
-GU={tl:{x[0]:'f' if 'female' in x[3][0] else 'm' for x in json.load(open(R+'stadt/t/index.json'))[tl]} for tl in('de','en')}
+GU={tl:{x[0]:'f' if 'female' in x[3][0] else 'm' for x in json.load(open(R+'stadt/t/index_.json'))[tl]} for tl in('de','en')}
 T+=[z for z_,x_ in PT for tl in x_ for g in [z_ if z_ in 'fm' else GU[tl][int(z_)]] for z in([tl,g,x_[tl][0][0]],[tl,'f',next(q[1] for q in x_[tl][1] if q[0])],[tl,g,x_[tl][2][0]])]
 FL={'de':{},'en':{}}
 for l in open(R+'tools/stadt/floskeln.txt',encoding='utf8'):
     if l[0]=='#' or not l.strip(): continue
     k,*r=l.rstrip('\n').split('|');assert len(r)==4,l
     for tl,x in(('de',D_(r)),('en',E_(r))): FL[tl].setdefault(k[:-2]+k[-1],[]).append(x);T.append([tl,k[-1],x[0]])
-I=json.load(open(R+'stadt/t/index.json'));I['fl']=FL;json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
+I=json.load(open(R+'stadt/t/index_.json'));I['fl']=FL;json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
 # комната ученика (zimmer.txt)
 ZD,ZO,ZV,ZM={},{},[],{'de':{},'en':{}}
 for n,l in enumerate(open(R+'tools/stadt/zimmer.txt',encoding='utf8'),1):
@@ -389,8 +389,9 @@ for tl in E2:
         json.dump(L,open(R+f'stadt/t/{tl}/e{c:03d}.json','w'),ensure_ascii=False,separators=(',',':'))
         v='f' if 'female' in DE[c]['wirt'][0] else 'm'
         T+=[z for x in L for z in([tl,v,x['s'][0]],[tl,'f',x['w'][0]],[tl,'f',x['a'][0][1]])]
-I=json.load(open(R+'stadt/t/index.json'));I['e2']=sorted(E2['de']);json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
+I=json.load(open(R+'stadt/t/index_.json'));I['e2']=sorted(E2['de']);json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
 # фразы у кассы: верные из KARTE_ в stadt.js
 q=open(R+'stadt/stadt.js',encoding='utf8').read();i=q.index('const KARTE_=');k=q.index('KARTE_E=',i);e=q.index('kl_=',k)
 T+=[[l,'f',m] for l,z in(('de',q[i:k]),('en',q[k:e])) for m in re.findall(r"\w+:\[\['([^']+)'",z)]
 json.dump(T,open('/tmp/rb/stimmen.json','w'),ensure_ascii=False);print('поручений',len(A),'товаров',len(WA),'реплик всего',len(T))
+os.replace(R+'stadt/t/index_.json',R+'stadt/t/index.json')

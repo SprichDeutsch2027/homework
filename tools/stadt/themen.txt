@@ -3,7 +3,7 @@
 > Da sind wir. Das ist Frau Keller, sie hat das beste Obst.|Ми на місці. Це пані Келлер, у неї найкращі фрукти.|Мы на месте. Это госпожа Келлер, у неё лучшие фрукты.
 H Guten Morgen! Was darf's sein?|Доброго ранку! Що бажаєте?|Доброе утро! Что желаете?
 + Ich hätte gern ein Kilo Kartoffeln.|Мені, будь ласка, кілограм картоплі.|Мне, пожалуйста, килограмм картошки.
-- Ich habe gern ein Kilo Kartoffeln.|Я люблю кілограм картоплі.|Я люблю килограмм картошки.|«Ich hätte gern» — «я хотів би / хотіла б»|«Ich hätte gern» — «я хотел(а) бы»
+- Ich habe gern ein Kilo Kartoffeln.|Я люблю кілограм картоплі.|Я люблю килограмм картошки.|«Ich hätte gern» — «мені б, будь ласка»|«Ich hätte gern» — «мне бы, пожалуйста»
 - Ich hätte gern ein Kilo Kartoffel.|Мені кілограм картоплина.|Мне килограмм картофелина.|Після «ein Kilo» — множина: Kartoffeln|После «ein Kilo» — множественное: Kartoffeln
 H Festkochend oder mehlig?|Щільну чи розсипчасту?|Плотную или рассыпчатую?
 + Festkochend, bitte. Für Kartoffelsalat.|Щільну, будь ласка. Для картопляного салату.|Плотную, пожалуйста. Для картофельного салата.
@@ -44,7 +44,7 @@ H Guten Tag! Was fehlt Ihnen?|Добрий день! Що вас турбує?|�
 - Mir fehlt nichts. Ich habe alles dabei.|Мені нічого не бракує. Я все маю з собою.|Мне ничего не нужно. У меня всё с собой.|«Was fehlt Ihnen?» у лікаря = «Що болить?»|«Was fehlt Ihnen?» у врача = «Что болит?»
 H Wie hoch ist das Fieber?|Яка температура?|Какая температура?
 + Heute Morgen waren es achtunddreißig fünf.|Сьогодні вранці було тридцять вісім і п’ять.|Сегодня утром было тридцать восемь и пять.
-- Es ist zwei Meter hoch.|Два метри заввишки.|Два метра в высоту.|Температуру кажуть у градусах|Температуру называют в градусах
+- Heute Morgen war es achtunddreißig fünf Uhr.|Сьогодні вранці було тридцять вісім п’ять годин.|Сегодня утром было тридцать восемь пять часов.|Uhr — про час, градуси — без Uhr|Uhr — о времени, градусы — без Uhr
 - Seit drei Tagen.|Три дні.|Три дня.|Це відповідь на «Seit wann?»|Это ответ на «Seit wann?»
 H Machen Sie bitte den Oberkörper frei. Ich höre Sie ab.|Роздягніться, будь ласка, до пояса. Я вас послухаю.|Разденьтесь, пожалуйста, до пояса. Я вас послушаю.
 + Natürlich. Soll ich tief einatmen?|Звісно. Мені глибоко вдихнути?|Конечно. Мне глубоко вдохнуть?
@@ -53,7 +53,7 @@ H Machen Sie bitte den Oberkörper frei. Ich höre Sie ab.|Роздягніть�
 H Es ist nur eine Grippe. Nehmen Sie dreimal täglich eine Tablette.|Це лише грип. Приймайте по таблетці тричі на день.|Это просто грипп. Принимайте по таблетке три раза в день.
 + Vor oder nach dem Essen?|До чи після їжі?|До или после еды?
 - Für drei Personen?|На трьох?|На троих?|dreimal täglich — тричі на день|dreimal täglich — три раза в день
-- Danke, ich habe schon gegessen.|Дякую, я вже поснідав(ла).|Спасибо, я уже ел(а).|Ідеться про ліки, а не про обід|Речь о лекарстве, а не об обеде
+- Danke, ich habe schon gegessen.|Дякую, сніданок уже був.|Спасибо, завтрак уже был.|Ідеться про ліки, а не про обід|Речь о лекарстве, а не об обеде
 D die Liege|кушетка|кушетка|.2|.6|Legen Sie sich bitte auf die Liege.|Ляжте, будь ласка, на кушетку.|Лягте, пожалуйста, на кушетку.
 D die Waage|ваги|весы|.158|.82|Stellen Sie sich kurz auf die Waage.|Станьте на хвилинку на ваги.|Встаньте на минутку на весы.
 D das Stethoskop|стетоскоп|стетоскоп|.68|.553|Mit dem Stethoskop hört der Arzt die Lunge ab.|Стетоскопом лікар слухає легені.|Стетоскопом врач слушает лёгкие.
@@ -143,7 +143,7 @@ Z Gute Fahrt! Und vergessen Sie Ihr Gepäck nicht!|Щасливої дороги
 > Das ist der Gerichtssaal. Mein Anwalt wartet schon.|Це судова зала. Мій адвокат уже чекає.|Это зал суда. Мой адвокат уже ждёт.
 H Haben Sie den Mietvertrag und die Fotos dabei?|У вас із собою договір оренди й фото?|У вас с собой договор аренды и фото?
 + Ja, alles liegt in der Akte. Das sind unsere Beweise.|Так, усе лежить у справі. Це наші докази.|Да, всё лежит в деле. Это наши доказательства.
-- Ja, ich habe den Vertrag schon gekündigt.|Так, я вже розірвав(ла) договір.|Да, я уже расторг(ла) договор.|Питали, чи договір із собою|Спросили, с собой ли договор
+- Ja, ich habe den Vertrag schon gekündigt.|Так, договір уже розірвано.|Да, договор уже расторгнут.|Питали, чи договір із собою|Спросили, с собой ли договор
 - Nein, die Beweise liegen in der Akte.|Ні, докази лежать у справі.|Нет, доказательства лежат в деле.|Лежать у справі → отже, Ja|Лежат в деле → значит, Ja
 H Der Vermieter behauptet, Sie hätten den Schaden verursacht.|Орендодавець стверджує, що ви завдали шкоди.|Арендодатель утверждает, что вы причинили ущерб.
 + Das stimmt nicht. Der Schaden war schon vor meinem Einzug da.|Це неправда. Пошкодження було ще до мого заселення.|Это неправда. Повреждение было ещё до моего заселения.
@@ -170,15 +170,15 @@ Z Sehr überzeugend! Das Urteil wird in zwei Wochen verkündet.|Дуже пер�
 > Here we are. Mrs. Keller has the best fruit in town.|Ми на місці. У пані Келлер найкращі фрукти в місті.|Мы на месте. У госпожи Келлер лучшие фрукты в городе.
 H Good morning! What can I get you?|Доброго ранку! Що бажаєте?|Доброе утро! Что желаете?
 + I'd like two pounds of potatoes, please.|Мені, будь ласка, кілограм картоплі.|Мне, пожалуйста, килограмм картошки.
-- I like two pounds of potatoes, please.|Мені подобається кілограм картоплі.|Мне нравится килограмм картошки.|I'd like — «я хотів би / хотіла б»|I'd like — «я хотел(а) бы»
+- I like two pounds of potatoes, please.|Мені подобається кілограм картоплі.|Мне нравится килограмм картошки.|I'd like — «мені б, будь ласка»|I'd like — «мне бы, пожалуйста»
 - I'd like two pounds of potato, please.|Мені кілограм картоплина.|Мне килограмм картофелина.|two pounds of → potatoes|two pounds of → potatoes
 H Sure. Anything else?|Звісно. Ще щось?|Конечно. Ещё что-нибудь?
 + Yes, how much are the apples?|Так, скільки коштують яблука?|Да, сколько стоят яблоки?
 - Yes, how many are the apples?|Так, скільки штук яблук?|Да, сколько штук яблок?|Ціна → how much|Цена → how much
 - Yes, how much is the apples?|Так, скільки коштує яблука?|Да, сколько стоит яблоки?|apples — множина → are|apples — множественное → are
-H Three dollars a bag. They're really crisp.|Три долари за пакет. Дуже хрумкі.|Три доллара за пакет. Очень хрустящие.
+H Three euros a bag. They're really crisp.|Три євро за пакет. Дуже хрумкі.|Три евро за пакет. Очень хрустящие.
 + Great, I'll take a bag.|Чудово, візьму пакет.|Отлично, возьму пакет.
-- Great, I took a bag.|Чудово, я взяв(ла) пакет.|Отлично, я взял(а) пакет.|Рішення зараз → I'll take|Решение сейчас → I'll take
+- Great, I took a bag.|Чудово, пакет уже в мене.|Отлично, пакет уже у меня.|Рішення зараз → I'll take|Решение сейчас → I'll take
 - No, thanks. I don't need a receipt.|Ні, дякую. Чек не потрібен.|Нет, спасибо. Чек не нужен.|Про чек ще не питали|О чеке ещё не спрашивали
 D an apple|яблуко|яблоко|.096|.585|These apples are on sale today.|Ці яблука сьогодні зі знижкою.|Эти яблоки сегодня со скидкой.
 D a pear|груша|груша|.165|.585|Try this pear, it's so ripe!|Скуштуй цю грушу, вона така стигла!|Попробуй эту грушу, она такая спелая!
@@ -782,7 +782,7 @@ Z Viel Spaß im Museum! Und laden Sie mal Ihr Handy auf!|Приємного ві
 H Guten Tag! Welche Größe haben Sie?|Добрий день! Який у вас розмір?|Добрый день! Какой у вас размер?
 + Ich habe Größe M, manchmal L.|У мене M, іноді L.|У меня M, иногда L.
 - Ich bin ein Meter siebzig.|Мій зріст метр сімдесят.|Мой рост метр семьдесят.|Größe тут — розмір одягу|Größe здесь — размер одежды
-- Ich nehme lieber Größe Blau.|Я краще візьму розмір «синій».|Я лучше возьму размер «синий».|Колір — не розмір|Цвет — не размер
+- Ich nehme lieber Blau.|Я краще візьму синє.|Я лучше возьму синее.|Питали про розмір, а не про колір|Спросили о размере, а не о цвете
 H Probieren Sie diesen Mantel mal an!|Приміряйте це пальто!|Примерьте это пальто!
 + Gern. Wo ist die Umkleidekabine?|Залюбки. Де примірочна?|С удовольствием. Где примерочная?
 - Gern. Wo ist das Zimmer zum Ausziehen?|Залюбки. Де кімната для роздягання?|С удовольствием. Где комната для раздевания?|die Umkleidekabine|die Umkleidekabine
@@ -794,7 +794,7 @@ H Und? Passt er?|Ну як? Підходить?|Ну как? Подходит?
 H Ja, hier in Braun. Er steht Ihnen ausgezeichnet!|Так, ось коричневе. Вам дуже личить!|Да, вот коричневое. Вам очень идёт!
 + Danke, den nehme ich!|Дякую, беру!|Спасибо, беру!
 - Danke, das nehme ich!|Дякую, я це беру!|Спасибо, я это беру!|der Mantel → den nehme ich|der Mantel → den nehme ich
-- Nein, ich kann gut allein stehen.|Ні, я добре стою сам(а).|Нет, я хорошо стою сам(а).|steht Ihnen — вам личить|steht Ihnen — вам идёт
+- Nein, ich kann gut allein stehen.|Ні, я можу добре стояти без допомоги.|Нет, я могу хорошо стоять без помощи.|steht Ihnen — вам личить|steht Ihnen — вам идёт
 D das Hemd|сорочка|рубашка|.045|.45|Das weiße Hemd ist aus Baumwolle.|Біла сорочка з бавовни.|Белая рубашка из хлопка.
 D die Hose|штани|брюки|.045|.715|Die Hose ist mir zu lang.|Штани мені задовгі.|Брюки мне длинноваты.
 D das Kleid|сукня|платье|.239|.46|Das Kleid trägt sie zur Hochzeit.|Цю сукню вона вдягне на весілля.|Это платье она наденет на свадьбу.
@@ -823,13 +823,13 @@ H Oje! Wo tut es Ihnen denn weh?|Ой! А де у вас болить?|Ой! А 
 - Mein Knie tut mich weh, vor allem auf der Treppe.|Моє коліно болить мене.|Моё колено болит меня.|Es tut mir weh (кому?)|Es tut mir weh (кому?)
 - Ich tue weh mein Knie auf der Treppe.|Я роблю боляче коліну.|Я делаю больно колену.|Mein Knie tut weh|Mein Knie tut weh
 H Seit wann haben Sie die Schmerzen?|Відколи у вас болить?|С каких пор у вас болит?
-+ Seit einer Woche. Ich bin beim Joggen gefallen.|Тиждень. Я впав(ла) під час пробіжки.|Неделю. Я упал(а) на пробежке.
++ Seit einer Woche. Ich bin beim Joggen gefallen.|Тиждень. Це після падіння на пробіжці.|Неделю. Это после падения на пробежке.
 - Vor einer Woche. Ich falle beim Joggen.|Тиждень тому. Я падаю під час пробіжки.|Неделю назад. Я падаю на пробежке.|Досі болить → seit; сталося → bin gefallen|До сих пор болит → seit; случилось → bin gefallen
 - Bis nächste Woche, dann habe ich Urlaub.|До наступного тижня, потім у мене відпустка.|До следующей недели, потом у меня отпуск.|Seit wann? — відколи|Seit wann? — с каких пор
 H Können Sie das Bein ganz strecken?|Можете випрямити ногу повністю?|Можете полностью выпрямить ногу?
 + Ja, aber dann zieht es hier hinten.|Так, але тоді тягне тут ззаду.|Да, но тогда тянет здесь сзади.
 - Ja, aber der Arm ist zu kurz.|Так, але рука закоротка.|Да, но рука коротковата.|das Bein — нога, der Arm — рука|das Bein — нога, der Arm — рука
-- Nein, ich habe nur einen Kopf.|Ні, у мене лише одна голова.|Нет, у меня только одна голова.|Ідеться про ногу|Речь о ноге
+- Ja, aber dann ziehe es hier hinten.|Так, але тоді тягну тут ззаду.|Да, но тогда тяну здесь сзади.|es → zieht|es → zieht
 H Dann machen wir jeden Tag eine kleine Übung. Einverstanden?|Тоді щодня робимо маленьку вправу. Згода?|Тогда каждый день делаем маленькое упражнение. Согласны?
 + Einverstanden. Wie oft soll ich sie machen?|Згода. Скільки разів робити?|Согласны. Сколько раз делать?
 - Einverstanden. Wie weit soll ich sie machen?|Згода. Як далеко робити?|Согласны. Как далеко делать?|Скільки разів? → Wie oft|Сколько раз? → Wie oft
@@ -904,7 +904,7 @@ H Wie möchten Sie Ihr Ei? Weich oder hart gekocht?|Яке яйце бажаєт
 H Natürlich, dort im Korb. Essen Sie Wurst?|Звісно, он там у кошику. Ковбасу їсте?|Конечно, вон там в корзинке. Колбасу едите?
 + Nein, ich esse kein Fleisch. Lieber Käse.|Ні, я не їм м’яса. Краще сир.|Нет, я не ем мяса. Лучше сыр.
 - Nein, ich esse nicht Fleisch. Lieber Schinken.|Ні, я не їм м’ясо. Краще шинку.|Нет, я не ем мясо. Лучше ветчину.|kein Fleisch; Schinken — теж м’ясо|kein Fleisch; Schinken — тоже мясо
-- Nein, ich trinke lieber Käse.|Ні, краще вип’ю сир.|Нет, лучше выпью сыр.|Сир їдять: essen|Сыр едят: essen
+- Nein, ich esse kein Fleisch. Lieber der Käse.|Ні, я не їм м’яса. Краще сир.|Нет, я не ем мяса. Лучше сыр.|їм що? → Käse або den Käse|ем что? → Käse или den Käse
 H Den Käse mache ich nicht selbst, aber die Marmelade!|Сир роблю не я, а от варення — так!|Сыр делаю не я, а вот варенье — да!
 + Die muss ich probieren! Reichst du mir bitte die Butter, Olena?|Треба скуштувати! Олено, подаси масло?|Надо попробовать! Олена, передашь масло?
 - Die muss ich anprobieren! Reichst du mir bitte die Butter?|Треба приміряти! Подаси масло?|Надо примерить! Передашь масло?|probieren — куштувати|probieren — пробовать
@@ -1006,8 +1006,8 @@ H Schön! Wie oft gehen Sie mit ihm raus?|Гарно! Як часто з ним 
 - Seit drei Jahren, auch bei Regen.|Три роки, навіть у дощ.|Три года, даже в дождь.|Wie oft? → dreimal am Tag|Wie oft? → dreimal am Tag
 H Dann braucht er viel Futter. Was frisst er gern?|Тоді йому треба багато корму. Що він любить їсти?|Тогда ему нужно много корма. Что он любит есть?
 + Alles mit Huhn. Darf ich das Kaninchen streicheln?|Усе з куркою. А можна погладити кролика?|Всё с курицей. А можно погладить кролика?
-- Alles mit Huhn. Muss ich das Kaninchen streicheln?|Усе з куркою. Я мушу гладити кролика?|Всё с курицей. Я обязан(а) гладить кролика?|Дозвіл → darf ich|Разрешение → darf ich
-- Alles mit Huhn. Darf ich das Kaninchen essen?|Усе з куркою. Можна з’їсти кролика?|Всё с курицей. Можно съесть кролика?|Гладити — streicheln|Гладить — streicheln
+- Alles mit Huhn. Muss ich das Kaninchen streicheln?|Усе з куркою. Чи треба гладити кролика?|Всё с курицей. Обязательно гладить кролика?|Дозвіл → darf ich|Разрешение → darf ich
+- Alles mit Huhn. Darf ich das Kaninchen gestreichelt?|Усе з куркою. А можна погладити кролика?|Всё с курицей. А можно погладить кролика?|darf + Infinitiv: streicheln|darf + Infinitiv: streicheln
 D der Fisch|риба|рыба|.093|.364|Die Fische bekommen nur wenig Futter.|Рибкам дають лише трохи корму.|Рыбкам дают лишь немного корма.
 D das Aquarium|акваріум|аквариум|.05|.24|Das Aquarium muss man jede Woche sauber machen.|Акваріум треба чистити щотижня.|Аквариум надо чистить каждую неделю.
 D der Vogel|пташка|птица|.246|.317|Der Vogel kann «Guten Tag» sagen.|Пташка вміє казати «Guten Tag».|Птица умеет говорить «Guten Tag».
@@ -1609,7 +1609,7 @@ Z Angenehmen Aufenthalt! Wenn etwas fehlt, rufen Sie die Neun an.|Приємно
 H Hi! Was für ein Rad sucht ihr denn?|Привіт! Який велосипед шукаєте?|Привет! Какой велосипед ищете?
 + Ein bequemes Stadtrad mit Korb.|Зручний міський, із кошиком.|Удобный городской, с корзиной.
 - Einen bequemen Stadtrad mit Korb.|Зручний міський, із кошиком.|Удобный городской, с корзиной.|das Rad → ein bequemes Rad|das Rad → ein bequemes Rad
-- Ein bequemes Stadtrad ohne Räder.|Зручний міський, без коліс.|Удобный городской, без колёс.|Прочитай уважно: ohne Räder|Прочитай внимательно: ohne Räder
+- Ein bequeme Stadtrad mit Korb.|Зручний міський, із кошиком.|Удобный городской, с корзиной.|ein + das-слово → bequemes|ein + das-слово → bequemes
 H Das hier ist leicht und hat acht Gänge. Fahrt ihr auch abends?|Оцей легкий і має вісім передач. Їздите й увечері?|Вот этот лёгкий, с восемью передачами. Ездите и вечером?
 + Ja, deshalb brauchen wir gutes Licht.|Так, тому потрібне добре світло.|Да, поэтому нужен хороший свет.
 - Ja, deshalb wir brauchen gutes Licht.|Так, тому потрібне добре світло.|Да, поэтому нужен хороший свет.|deshalb + дієслово: deshalb brauchen wir|deshalb + глагол: deshalb brauchen wir

@@ -95,7 +95,7 @@ H Für wen ist das Geschenk?|Who is the present for?|Для кого подар�
 ~ For my aunt. She like tea.|she likes|she likes
 ~ For my aunt. He likes tea.|aunt → she|aunt → she
 F Dann habe ich genau das Richtige! Es ist aus England.|Then I have just the thing! It's from England.|Тоді маю саме те, що треба! Це з Англії.|Тогда у меня есть именно то, что нужно! Это из Англии.|die Teekanne
-H Sie kostet nur neun Euro.|It's only nine dollars.|Лише дев’ять.|Всего девять.
+H Sie kostet nur neun Euro.|It's only nine euros.|Лише дев’ять.|Всего девять.
 + Geht es auch ein bisschen billiger?|Could you make it a little cheaper?|А трохи дешевше можна?|А чуть дешевле можно?
 - Geht es auch ein bisschen billig?|порівняння → billiger|сравнение → billiger
 - Geht es auch ein bisschen teurer?|торгуються → billiger|торгуются → billiger
@@ -310,7 +310,7 @@ H Dann nehmen Sie eine Birne! Schmeckt sie?|Then have a pear! Do you like it?|Т
 - Sehr lecker! Wie viel ist ein Kilo schwer?|Ціна → was kostet|Цена → was kostet
 ~ Delicious! How much are a pound?|a pound → is|a pound → is
 ~ Delicious! How many is a pound?|Ціна → how much|Цена → how much
-H Drei Euro. Möchten Sie noch etwas?|Three dollars. Anything else?|Три. Ще щось?|Три. Что-нибудь ещё?
+H Drei Euro. Möchten Sie noch etwas?|Three euros. Anything else?|Три. Ще щось?|Три. Что-нибудь ещё?
 + Nein danke, das ist alles.|No thanks, that's all.|Ні, дякую, це все.|Нет, спасибо, это всё.
 - Nein danke, das ist alle.|усе → alles|всё → alles
 - Ja danke, das ist alles.|більше нічого → Nein|больше ничего → Nein

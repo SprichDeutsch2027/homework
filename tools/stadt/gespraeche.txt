@@ -306,7 +306,7 @@ H Riechst du das? Beim Bäcker gibt es frische Brezeln.|Do you smell that? The b
 - Ich nehme zwei. Eine ist für dir.|für + кого: dich|für + кого: dich
 ~ I'll take two. One is for your.|for you|for you
 ~ I'll take two. One are for you.|one is|one is
-R Du bist ein echter Freund! Ich zahle den Kaffee.|You're a real friend! Coffee's on me.|Оце друг! Кава з мене.|Вот это друг! Кофе с меня.
+R Wie lieb von dir! Ich zahle den Kaffee.|That's so sweet of you! Coffee's on me.|Як мило! Кава з мене.|Как мило! Кофе с меня.
 = m
 H Mein Fahrrad ist kaputt. Kannst du so etwas reparieren?|My bike is broken. Can you fix something like that?|Мій велосипед зламався. Ти вмієш таке ремонтувати?|Мой велосипед сломался. Ты умеешь такое чинить?
 + Nein, das kann ich leider nicht.|No, I'm afraid I can't.|Ні, на жаль, не вмію.|Нет, к сожалению, не умею.
