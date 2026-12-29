@@ -1,0 +1,685 @@
+# 📋 Краткие шпаргалки среднего ободка (29.12.2026). Решение преподавателя: «таблицы на среднем ободке должны показывать краткую шпаргалку, а не тексты и примеры».
+# Этот файл — единственный источник строк таблиц (tips_build.py берёт их отсюда). Только формы, схемы, списки слов; предложений-примеров нет — они в «Грамматике».
+# «## язык id» · «t:» подзаголовок · «h:» шапка · остальное — строки, ячейки через « | » · {ru||uk} · *акцент* · V — глагол, V2 / V3 — формы глагола.
+# Пределы проверяет tips_build.py: до 10 строк (irr — 16), ячейка до 64 знаков, без целых предложений.
+
+## de pron
+h: Nom. | {перевод||переклад} | Akk. | Dat.
+ich | {я||я} | mich | mir
+du | {ты||ти} | dich | dir
+er | {он||він} | ihn | ihm
+sie | {она||вона} | sie | ihr
+es | {оно||воно} | es | ihm
+wir | {мы||ми} | uns | uns
+ihr | {вы (все)||ви (усі)} | euch | euch
+sie | {они||вони} | sie | ihnen
+Sie | {Вы||Ви} | Sie | Ihnen
+
+## de art
+h: | m | f | n | Pl.
+Nom. | der | die | das | die
+Akk. | *den* | die | das | die
+Dat. | *dem* | *der* | *dem* | *den* +n
+Gen. | *des* +s | *der* | *des* +s | *der*
+
+## de ein
+h: | m | f | n | Pl.
+Nom. | ein | eine | ein | keine
+Akk. | ein*en* | eine | ein | keine
+Dat. | ein*em* | ein*er* | ein*em* | kein*en* +n
+{так же||так само} | kein · mein · dein · sein · ihr · unser · euer
+
+## de verbs
+h: | sein | haben | werden
+ich | bin | habe | werde
+du | bist | hast | wirst
+er · sie · es | ist | hat | wird
+wir · sie · Sie | sind | haben | werden
+ihr | seid | habt | werdet
+{прошлое||минуле} | war | hatte | wurde
+
+## de modal
+h: | können | müssen | wollen | dürfen | sollen | möchten
+{значит||означає} | {мочь, уметь||могти, вміти} | {быть должным||мусити} | {хотеть||хотіти} | {иметь разрешение||мати дозвіл} | {следует||слід} | {хотел бы||хотів би}
+ich · er | kann | muss | will | darf | soll | möchte
+du | kannst | musst | willst | darfst | sollst | möchtest
+wir · sie | können | müssen | wollen | dürfen | sollen | möchten
+ihr | könnt | müsst | wollt | dürft | sollt | möchtet
+{порядок||порядок} | Modal = 2 … *Infinitiv* {в конце||у кінці}
+weil, dass | … Infinitiv + *Modal* {(последним)||(останнім)}
+
+## de prep
++ Akk. | durch · für · gegen · ohne · um
++ Dat. | aus · bei · mit · nach · seit · von · zu
+wo? Dat. · wohin? Akk. | in · an · auf · über · unter · vor · hinter · neben · zwischen
++ Gen. | statt {вместо||замість} · wegen {из-за||через} · trotz {несмотря на||попри} · während {во время||під час}
+{слитно||злито} Dat. | im · am · beim · vom · zum · zur
+{слитно||злито} Akk. | ins · ans
+
+## de tage
+t: Tage · Monate · Jahreszeiten
+{дни||дні} · *am* | Montag {пн||пн} · Dienstag {вт||вт} · Mittwoch {ср||ср}
+ | Donnerstag {чт||чт} · Freitag {пт||пт}
+ | Samstag {сб||сб} · Sonntag {вс||нд}
+{месяцы||місяці} · *im* | Januar · Februar · März · April · Mai · Juni
+ | Juli · August · September · Oktober · November · Dezember
+{сезоны||пори року} · *im* | Frühling {весна||весна} · Sommer {лето||літо}
+ | Herbst {осень||осінь} · Winter {зима||зима}
+
+## de uhr
+8:00 | acht Uhr
+8:10 | zehn *nach* acht
+8:15 | Viertel *nach* acht
+8:30 | halb *neun* {(к следующему часу!)||(до наступної години!)}
+8:45 | Viertel *vor* neun
+8:50 | zehn *vor* neun
+20:30 | zwanzig Uhr dreißig {(официально)||(офіційно)}
+{когда?||коли?} | *um* acht (Uhr)
+
+## de g-fragen
+t: W-Fragen · Ja/Nein-Fragen
+{кто||хто} | wer {кто||хто} · wen {кого||кого} · wem {кому||кому}
+{место||місце} | wo {где||де} · wohin {куда||куди} · woher {откуда||звідки}
+{время||час} | wann {когда||коли} · um wie viel Uhr {во сколько||о котрій}
+{сколько||скільки} | wie viel + Sg. · wie viele + Pl.
+{другое||інше} | was {что||що} · wie {как||як} · warum {почему||чому} · welcher {какой||який}
+{порядок||порядок} | W-… + *V* + {кто||хто} …?
+{да / нет||так / ні} | *V* + {кто||хто} …?
+
+## de g-praesens
+t: Präsens: Endungen
+ich | *-e* | wohn*e*
+du | *-st* | wohn*st*
+er · sie · es | *-t* | wohn*t*
+wir · sie · Sie | *-en* | wohn*en*
+ihr | *-t* | wohn*t*
+{основа на||основа на} -t, -d | + *e* | arbeit*e*st · arbeit*e*t
+
+## de g-plural
+t: Plural: Endungen
+-e | {часто m||часто m} | Tisch*e*
+¨-er | {часто n||часто n} | B*ü*ch*er*
+-(e)n | {часто f||часто f} | Frau*en*
+-s | {слова на -a, -i, -o||слова на -a, -i, -o} | Auto*s*
+¨ / — | {слова на -er, -en, -el||слова на -er, -en, -el} | M*ü*tter
+{артикль||артикль} | {всегда||завжди} *die* · {без||без} ein
+
+## de g-akkusativ
+t: Akkusativ: wen? was?
+h: | m | f | n | Pl.
+der … | *den* | die | das | die
+ein … | ein*en* | eine | ein | —
+mein, kein … | mein*en* | meine | mein | meine
+{после||після} | haben · brauchen · sehen · kaufen · es gibt
+{главное||головне} | {меняется только m||змінюється тільки m}
+
+## de g-negation
+t: nicht · kein
+kein | {сущ. без артикля или с||імен. без артикля або з} ein
+kein- | m kein · f kein*e* · n kein · Pl. kein*e* · Akk. m kein*en*
+nicht | {глагол · прил. · сущ. с||дієслово · прикм. · імен. з} der, mein
+{место||місце} nicht | {после «когда» и «кого», перед концом||після «коли» і «кого», перед кінцем}
+doch | {«да» в ответ на nicht / kein||«так» у відповідь на nicht / kein}
+
+## de g-possessiv
+t: mein · dein · sein · ihr
+h: | m | f | n | Pl.
+Nom. | mein | mein*e* | mein | mein*e*
+Akk. | mein*en* | mein*e* | mein | mein*e*
+Dat. | mein*em* | mein*er* | mein*em* | mein*en* +n
+{чей?||чий?} | ich → mein · du → dein · er, es → *sein* · sie → *ihr*
+ | wir → unser · ihr → euer · sie → ihr · Sie → Ihr
+euer + e | *eur*e · *eur*en · *eur*em
+
+## de g-trennbar
+t: Trennbare Verben
+Präsens | *V* … *auf* {(приставка — в самый конец)||(префікс — у самий кінець)}
+Modal | kann … *auf*stehen
+Perfekt | auf*ge*standen
+weil, dass | … *auf*steht
+{отделяются||відокремлюються} | ab · an · auf · aus · ein · fern · los · mit · raus · vor · weg · zu
+{никогда||ніколи} | be · ge · er · ver · zer · ent · emp · miss
+
+## de g-zeit
+t: um · am · im
+um | {часы||години}
+am | {день · дата · часть дня||день · дата · частина дня}
+im | {месяц · сезон||місяць · пора року}
+in der | Nacht · Woche
+von … bis | {с … до||з … до}
+vor · nach · seit | + Dat.
+
+## de g-imperativ
+t: Imperativ: du · ihr · Sie
+h: | du | ihr | Sie
+{как||як} | {без -st||без -st} | {форма ihr||форма ihr} | Infinitiv + Sie
+kommen | Komm! | Kommt! | Kommen Sie!
+e → i / ie | L*ie*s! | Lest! | Lesen Sie!
+a → ä {нет||ні} | Fahr! | Fahrt! | Fahren Sie!
+sein | Sei! | Seid! | Seien Sie!
+sich | … *dich*! | … *euch*! | … Sie *sich*!
+trennbar | *V* … *aus*! {(приставка — в конец)||(префікс — у кінець)}
+
+## de g-vokalwechsel
+t: du · er: a → ä, e → i / ie
+h: | {глаголы||дієслова} | du | er
+a → ä | fahren · schlafen · tragen · waschen | f*ä*hrst | f*ä*hrt
+au → äu | laufen | l*äu*fst | l*äu*ft
+e → i | essen · sprechen · helfen · geben | *i*sst | *i*sst
+ | nehmen | n*imm*st | n*imm*t
+e → ie | lesen · sehen | l*ie*st | l*ie*st
+ich · wir · ihr | {без изменений||без змін}
+
+## de g-zahlen
+t: Zahlen · Ordnungszahlen · Datum
+21 | ein*und*zwanzig {(1 + 20)||(1 + 20)}
+100 · 1000 | (ein)hundert · (ein)tausend
+1.–19. | *-te*: erste · zweite · dritte · siebte · achte
+20. … | *-ste*: zwanzigste
+{какое?||яке?} | *der* dritt*e* Mai
+{когда?||коли?} | *am* dritt*en* Mai
+{год||рік} | 1990 neunzehn*hundert*neunzig · 2025 zwei*tausend* …
+3,50 € | drei Euro fünfzig
+
+## de satz
+t: Verb 2 … Ende
+h: 1 | 2 | {середина||середина} | {конец||кінець}
+{что-то одно||щось одне} | *V* | {кто · когда · что · nicht||хто · коли · що · nicht} | {часть 2||частина 2}
+… | *Modal* | … | *Infinitiv*
+… | *haben / sein* | … | *Partizip II*
+… | *V* | … | {приставка||префікс}
+weil, dass | {кто||хто} | … | *V*
+
+## de g-dativ
+t: Dativ: wem?
+h: | m | f | n | Pl.
+der … | *dem* | *der* | *dem* | *den* +n
+ein, mein … | ein*em* | ein*er* | ein*em* | mein*en* +n
+{после||після} | aus · bei · mit · nach · seit · von · zu
+{глаголы||дієслова} | helfen · danken · gefallen · gehören · passen · stehen
+{порядок||порядок} | {кому||кому} Dat. → {что||що} Akk.
+es · ihn · sie | {сразу после глагола и подлежащего||одразу після дієслова й підмета}
+
+## de g-perfekt
+t: haben / sein + Partizip II
+haben | {большинство глаголов||більшість дієслів}
+sein | {движение, изменение||рух, зміна} · bleiben · sein
+ge…t | *ge*mach*t* · *ge*kauf*t*
+ge…en | *ge*seh*en* · *ge*fahr*en*
+trennbar | ein*ge*kauft
+{без||без} ge- | be- · ver- · er- · ent- · unter- · -ieren
+{порядок||порядок} | haben / sein = 2 … *Partizip II* {в конце||у кінці}
+
+## de g-weil
+t: weil, dass … Verb am Ende
+{слова||слова} | weil {потому что||бо} · dass {что||що} · wenn {если, когда||якщо, коли}
+ | ob {ли||чи} · obwohl {хотя||хоча} · wo, wem, welche …
+{порядок||порядок} | …, weil + {кто||хто} … *V*
+Modal | … Infinitiv + *Modal*
+Perfekt | … Partizip II + *hat / ist*
+trennbar | … *auf*steht {(вместе)||(разом)}
+{придаточное первым||підрядне першим} | Weil … *V*, *V* + {кто||хто}
+
+## de g-reflexiv
+t: sich
+h: | Akk. | Dat.
+ich | mich | *mir*
+du | dich | *dir*
+er · sie · es · Sie | sich | sich
+wir | uns | uns
+ihr | euch | euch
+Dat. | {если есть ещё «что»||якщо є ще «що»}: *mir* die Zähne putzen
+{место||місце} | {ближе к началу, после глагола и подлежащего||ближче до початку, після дієслова й підмета}
+
+## de g-wechselpraep
+t: in · an · auf …: wo? wohin?
+h: | Wo? *Dat.* | Wohin? *Akk.*
+m | im · am · auf dem | in den · an den · auf den
+n | im · am · auf dem | ins · ans · auf das
+f | in der · an der · auf der | in die · an die · auf die
+{глаголы||дієслова} | liegen · stehen · sitzen | legen · stellen · setzen
+9 | in · an · auf · über · unter · vor · hinter · neben · zwischen
+
+## de g-war_hatte
+t: Präteritum
+h: | sein | haben | können | müssen | wollen
+ich · er | war | hatte | konnte | musste | wollte
+du | warst | hattest | konntest | musstest | wolltest
+wir · sie | waren | hatten | konnten | mussten | wollten
+ihr | wart | hattet | konntet | musstet | wolltet
+{так же||так само} | dürfen → durfte · sollen → sollte
+
+## de g-komparativ
+h: | + | + +
+schnell | schnell*er* | am schnell*sten*
+alt {(a, o, u → ä, ö, ü)||(a, o, u → ä, ö, ü)} | *ä*lt*er* | am *ä*lt*esten*
+gut | besser | am besten
+viel | mehr | am meisten
+gern | lieber | am liebsten
+hoch | höher | am höchsten
+{так же, как||так само, як} | so … *wie*
+{чем||ніж} | -er *als*
+
+## de g-adj_ein
+t: ein / kein / mein + Adjektiv
+h: | m | f | n | Pl. {(kein, mein)||(kein, mein)}
+Nom. | ein gut*er* | eine gut*e* | ein gut*es* | keine gut*en*
+Akk. | einen gut*en* | eine gut*e* | ein gut*es* | keine gut*en*
+Dat. | einem gut*en* | einer gut*en* | einem gut*en* | keinen gut*en*
+{главное||головне} | {Dat. и Pl. — всегда||Dat. і Pl. — завжди} *-en*
+
+## de g-konnektoren
+t: Konnektoren
+h: {слова||слова} | {порядок||порядок}
+und · aber · oder · denn · sondern | {кто||хто} + *V*
+deshalb · trotzdem · sonst · dann | *V* + {кто||хто}
+weil · dass · obwohl · wenn | {кто||хто} … *V*
+{перевод||переклад} | deshalb {поэтому||тому} · trotzdem {всё равно||все одно}
+ | sonst {иначе||інакше} · denn {потому что||бо}
+
+## de g-wortstellung
+t: V2 · TeKaMoLo
+V = 2 | {что-то одно||щось одне} + *V* + {кто||хто}
+V = 1 | {вопрос «да / нет» · Imperativ||питання «так / ні» · Imperativ}
+{конец||кінець} | Infinitiv · Partizip II · {приставка||префікс}
+TeKaMoLo | {когда → почему → как → где / куда||коли → чому → як → де / куди}
+{кому, что||кому, що} | Dat. → Akk. · {но||але} es, ihn, sie → Dat.
+0 | und · aber · oder · denn · sondern + {кто||хто} + *V*
+1 | deshalb · trotzdem · sonst · dann + *V* + {кто||хто}
+es gibt | {не с начала||не з початку}: … *gibt es*
+
+## de g-dieser
+t: dieser · jeder · welcher
+h: | m | f | n | Pl.
+Nom. | dies*er* | dies*e* | dies*es* | dies*e*
+Akk. | dies*en* | dies*e* | dies*es* | dies*e*
+Dat. | dies*em* | dies*er* | dies*em* | dies*en* +n
+Gen. | dies*es* | dies*er* | dies*es* | dies*er*
+{так же||так само} | jeder · welcher · mancher {(jeder: Pl. → alle)||(jeder: Pl. → alle)}
+
+## de g-hin_her
+t: hin · her
+her | {сюда, ко мне||сюди, до мене}
+hin | {туда, от меня||туди, від мене}
+her- | herein · heraus · herauf · herunter
+hin- | hinein · hinaus · hinauf · hinunter
+{разговорно||розмовно} | rein · raus · rauf · runter · rüber
+{вопрос||питання} | wohin = wo … *hin* · woher = wo … *her*
+
+## de g-indefinit
+t: jemand · man · einer · keiner
+h: | Nom. | Akk. | Dat.
+{кто-то / никто||хтось / ніхто} | jemand / niemand | -en | -em
+{люди вообще||люди взагалі} | man | einen | einem
+{один из||один з}: m | (k)einer | (k)einen | (k)einem
+f | (k)eine | (k)eine | (k)einer
+n | (k)eins | (k)eins | (k)einem
+{несколько||кілька} | welche | welche | welchen
+irgend- | irgendwo · irgendwann · irgendwer · irgendwas
+man ≠ der Mann | {люди вообще ≠ мужчина||люди взагалі ≠ чоловік}
+
+## de g-futur
+t: werden + Infinitiv
+ich | werde
+du | wirst
+er · sie · es | wird
+wir · sie · Sie | werden
+ihr | werdet
+{порядок||порядок} | werden = 2 … *Infinitiv* {в конце||у кінці}
+morgen, bald | {хватает Präsens||досить Präsens}
+wohl | {предположение||припущення}: wird wohl …
+
+## de g-wenn_als
+t: als · wenn · wann
+als | {один раз в прошлом||один раз у минулому}
+wenn | {каждый раз · сейчас и в будущем · если||щоразу · зараз і в майбутньому · якщо}
+wann | {только вопрос «когда?»||тільки питання «коли?»}
+{порядок||порядок} | Als / Wenn … *V*, *V* + {кто||хто}
+
+## de g-zu_inf
+t: zu + Infinitiv
+{с||з} zu | Lust haben · versuchen · anfangen · vergessen · hoffen
+{без||без} zu | können, müssen … · werden · gehen · lassen
+trennbar | an*zu*rufen · ein*zu*kaufen
+um … zu | {чтобы (тот же человек)||щоб (та сама особа)}
+damit | {чтобы (другой человек)||щоб (інша особа)}
+{порядок||порядок} | …, … *zu* + *Infinitiv* {в конце||у кінці}
+
+## de g-genitiv
+t: Genitiv: wessen?
+h: | m | f | n | Pl.
+der … | *des* -(e)s | *der* | *des* -(e)s | *der*
+ein … | ein*es* -(e)s | ein*er* | ein*es* -(e)s | —
+{предлоги||прийменники} | wegen · trotz · während · statt · innerhalb
+{разговорно||розмовно} | von + Dat.
+
+## de g-verb_praep
+t: Verben mit Präpositionen
+h: | {вопрос||питання} | {ответ||відповідь}
+warten auf + Akk. | worauf? | darauf
+denken an + Akk. | woran? | daran
+sich interessieren für + Akk. | wofür? | dafür
+sprechen über + Akk. | worüber? | darüber
+sich freuen auf + Akk. {(будет)||(буде)} | worauf? | darauf
+sich freuen über + Akk. {(есть, было)||(є, було)} | worüber? | darüber
+teilnehmen an + Dat. | woran? | daran
+Angst haben vor + Dat. | wovor? | davor
+{о людях||про людей} | auf wen? | auf ihn
+
+## de g-indirekt
+t: …, ob / wo / wann … V
+{начало||початок} | Wissen Sie, … · Ich weiß nicht, … · Sagen Sie mir, …
+{W-вопрос||W-питання} | …, *wo / wann / wie* + {кто||хто} … *V*
+{да / нет||так / ні} | …, *ob* + {кто||хто} … *V*
+«{ли||чи}» | ob {(не wenn)||(не wenn)}
+
+## de g-adj_der
+t: der + Adjektiv · ohne Artikel
+h: | m | f | n | Pl.
+der: Nom. | gut*e* | gut*e* | gut*e* | gut*en*
+Akk. | gut*en* | gut*e* | gut*e* | gut*en*
+Dat. | gut*en* | gut*en* | gut*en* | gut*en*
+{без артикля||без артикля}: Nom. | gut*er* | gut*e* | gut*es* | gut*e*
+Akk. | gut*en* | gut*e* | gut*es* | gut*e*
+Dat. | gut*em* | gut*er* | gut*em* | gut*en*
+Partizip | {те же окончания||ті самі закінчення}: gestiegen*e* · gespendet*e*
+
+## de g-relativ
+t: Relativpronomen: der · die · das
+h: | m | f | n | Pl.
+Nom. | der | die | das | die
+Akk. | den | die | das | die
+Dat. | dem | der | dem | *denen*
+Gen. | *dessen* | *deren* | *dessen* | *deren*
+{род, число||рід, число} | {от слова перед запятой||від слова перед комою}
+{падеж||відмінок} | {от роли внутри придаточного||від ролі всередині підрядного}
+{порядок||порядок} | , der … *V*,
+
+## de g-konj2
+t: Konjunktiv II
+h: | sein | haben | können | sollen | {другие||інші}
+ich · er | wäre | hätte | könnte | sollte | würde
+du | wärst | hättest | könntest | solltest | würdest
+wir · sie | wären | hätten | könnten | sollten | würden
+ihr | wärt | hättet | könntet | solltet | würdet
+{порядок||порядок} | würde / könnte = 2 … *Infinitiv* {в конце||у кінці}
+{вежливо||ввічливо} | Könnten Sie …? · Ich hätte gern …
+{совет||порада} | Du solltest … · An Ihrer Stelle würde ich …
+hatte ≠ hätte | {было ≠ было бы||було ≠ було б}
+
+## de g-passiv
+t: werden + Partizip II
+Präsens | wird / werden … *Partizip II*
+Präteritum | wurde / wurden … *Partizip II*
+Perfekt | ist / sind … Partizip II + *worden* {(не geworden)||(не geworden)}
+Modal | muss / kann … Partizip II + *werden*
+{кем?||ким?} | von + Dat.
+es · er · sie | {сразу после||одразу після} wird / wurde
+
+## en pron
+h: {кто||хто} | {перевод||переклад} | {кого, кому||кого, кому} | {чей||чий} | {мой (без сущ.)||мій (без імен.)}
+I | {я||я} | me | my | mine
+you | {ты, вы||ти, ви} | you | your | yours
+he | {он||він} | him | his | his
+she | {она||вона} | her | her | hers
+it | {оно (вещь)||воно (річ)} | it | its | —
+we | {мы||ми} | us | our | ours
+they | {они||вони} | them | their | theirs
+
+## en verbs
+h: | be | have | do
+I | am | have | do
+he · she · it | *is* | *has* | *does*
+we · you · they | are | have | do
+{прошлое||минуле} | was / were | had | did
+{3-я форма||3-тя форма} | been | had | done
+{не||не} | isn't · aren't | don't have | don't · doesn't
+
+## en days
+{дни||дні} · *on* | Monday {пн||пн} · Tuesday {вт||вт} · Wednesday {ср||ср}
+ | Thursday {чт||чт} · Friday {пт||пт}
+ | Saturday {сб||сб} · Sunday {вс||нд}
+{месяцы||місяці} · *in* | January · February · March · April · May · June
+ | July · August · September · October · November · December
+{сезоны||пори року} · *in* | spring {весна||весна} · summer {лето||літо}
+ | fall {осень||осінь} · winter {зима||зима}
+
+## en wh
+{кто, что||хто, що} | who {кто||хто} · what {что||що} · whose {чей||чий} · which {который||який}
+{где, когда||де, коли} | where {где, куда||де, куди} · when {когда||коли}
+{почему, как||чому, як} | why {почему||чому} · how {как||як}
+{сколько||скільки} | how many + {мн. ч.||мн.} · how much + {ед. ч.||одн.}
+how + | how old · how long · how often
+{порядок||порядок} | Wh- + *do / does / did* + {кто||хто} + V?
+be | Wh- + *am / is / are* + {кто||хто}?
+
+## en g-presentsimple
+t: Present Simple
+I · you · we · they | V
+he · she · it | V + *s*
+-ch · -sh · -s · -x · -o | + *es*: watch*es* · go*es*
+{согласная||приголосна} + y | → *ies*: stud*ies*
+− | don't / *doesn't* + V
+? | Do / *Does* + {кто||хто} + V?
+{сигналы||сигнали} | always · usually · often · every day
+
+## en g-do
+t: do · does · did
+h: | I · you · we · they | he · she · it | {прошлое||минуле}
+? | *Do* … V? | *Does* … V? | *Did* … V?
+− | *don't* V | *doesn't* V | *didn't* V
+{да||так} | Yes, … do. | Yes, … does. | Yes, … did.
+{нет||ні} | No, … don't. | No, … doesn't. | No, … didn't.
+{главное||головне} | {после do / does / did — глагол без -s и -ed||після do / does / did — дієслово без -s і -ed}
+
+## en g-articles
+t: a · an · the · —
+a | {один из многих · перед согласным звуком||один з багатьох · перед приголосним звуком}
+an | {перед гласным звуком||перед голосним звуком}: an hour · an egg
+the | {известный или единственный||відомий або єдиний}
+a → the | {первый раз → потом||уперше → потім}
+— | {вообще, мн. ч., еда||взагалі, множина, їжа} · at home · by bus
+the + | the USA · the Alps · play the piano
+
+## en g-plurals
+t: Plurals
+{обычно||зазвичай} | + *s*
+-s · -x · -ch · -sh | + *es*: box*es*
+{согласная||приголосна} + y | → *ies*: bab*ies*
+-f · -fe | → *ves*: kni*ves*
+{особые||особливі} | men · women · children · people
+ | feet · teeth · mice
+
+## en g-can
+t: can · can't
++ | {все лица||усі особи} + *can* + V
+− | *can't* + V
+? | *Can* + {кто||хто} + V?
+{главное||головне} | {без to, без -s||без to, без -s}
+{прошлое||минуле} | could · couldn't
+
+## en g-thereis
+t: there is · there are
+h: | {один||один} | {много||багато}
++ | There *is* a … | There *are* some …
+− | There *isn't* a … | There *aren't* any …
+? | *Is* there a …? | *Are* there any …?
+{прошлое||минуле} | There was … | There were …
+
+## en g-possess
+t: my · your · his · her · 's
+I → my | you → your
+he → *his* | she → *her*
+it → its | we → our
+they → their | who → whose
+'s | Tom*'s* · {мн. ч.||множина}: parents*'*
+its ≠ it's | {его ≠ это есть||його ≠ це є}
+
+## en g-continuous
+t: be + V-ing
+I | *am* + V-ing
+he · she · it | *is* + V-ing
+we · you · they | *are* + V-ing
+− | am / is / are + *not* + V-ing
+? | *Am / Is / Are* + {кто||хто} + V-ing?
+{сигналы||сигнали} | now · at the moment · look!
+{без||без} -ing | know · like · want · need
+
+## en g-time
+t: at · on · in
+at | {часы||години} · noon · night
+on | {день · дата||день · дата} · the weekend
+in | {месяц · сезон · год||місяць · пора року · рік}
+in the | morning · afternoon · evening
+— | today · tomorrow · next … · last … · every …
+
+## en tenses
+h: | {как строится||як будується} | {когда||коли}
+Present Simple | V / V-s | {обычно, часто||зазвичай, часто}
+Present Continuous | be + V-ing | {сейчас||зараз}
+Past Simple | V-ed / V2 | {вчера, дата||учора, дата}
+Present Perfect | have / has + V3 | {уже, опыт, результат||уже, досвід, результат}
+will | will + V | {решение, обещание||рішення, обіцянка}
+going to | be going to + V | {план||план}
+
+## en irr
+h: V | V2 | V3 | {перевод||переклад}
+be | was / were | been | {быть||бути}
+go | went | gone | {идти, ехать||іти, їхати}
+have | had | had | {иметь||мати}
+do | did | done | {делать||робити}
+make | made | made | {создавать||створювати}
+get | got | gotten | {получать||отримувати}
+see | saw | seen | {видеть||бачити}
+come | came | come | {приходить||приходити}
+take | took | taken | {брать||брати}
+give | gave | given | {давать||давати}
+know | knew | known | {знать||знати}
+think | thought | thought | {думать||думати}
+eat | ate | eaten | {есть||їсти}
+buy | bought | bought | {покупать||купувати}
+write | wrote | written | {писать||писати}
+say | said | said | {сказать||сказати}
+
+## en must
+t: have to + V · must + V
+h: | + | − | ?
+I · you · we · they | have to | don't have to | Do … have to?
+he · she · it | *has* to | *doesn't* have to | *Does* … have to?
+{прошлое||минуле} | *had* to | *didn't* have to | *Did* … have to?
+must + V | {надо, правило (без to)||треба, правило (без to)}
+mustn't | {нельзя||не можна}
+don't have to | {не нужно||не треба}
+
+## en order
+t: Word order · if · because
+{порядок||порядок} | {кто → глагол → что → где → когда||хто → дієслово → що → де → коли}
+because | because + {кто + глагол||хто + дієслово}
+If …, … | {if первым — запятая||if першим — кома}
+… if … | {if вторым — без запятой||if другим — без коми}
+if | if + *Present*, … *will* + V {(после if нет will)||(після if немає will)}
+? | Will / Do + {кто||хто} + V …?
+
+## en g-past
+t: Past Simple
++ | V-*ed* / V2
+− | *didn't* + V
+? | *Did* + {кто||хто} + V?
+be | was / were · wasn't / weren't
+-ed | -e → -d · -y → -ied · stop → sto*pp*ed
+{сигналы||сигнали} | yesterday · last … · … ago
+
+## en g-compare
+t: -er · the -est · more · the most
+h: | + | + +
+{короткое||коротке} | -*er* | the -*est*
+{на||на} -y | -*ier* | the -*iest*
+{длинное||довге} | *more* … | the *most* …
+good | better | the best
+bad | worse | the worst
+far | farther | the farthest
+{чем||ніж} | -er *than*
+{так же, как||так само, як} | *as* … *as*
+
+## en g-future
+t: will · going to · V-ing
+will + V | {решение сейчас · обещание||рішення зараз · обіцянка}
+be going to + V | {план · видно заранее||план · видно заздалегідь}
+am / is / are + V-ing | {договорённость, время известно||домовленість, час відомий}
+− | won't + V · not going to + V
+
+## en g-quant
+t: some · any · much · many
+h: | {считаем||рахуємо} | {не считаем||не рахуємо}
+{много (? −)||багато (? −)} | many | much
+{много (+)||багато (+)} | a lot of | a lot of
+{немного||трохи} | a few | a little
+{мало||мало} | few | little
+some | + · {предлагаем||пропонуємо}: Would you like some …?
+any | ? · −
+
+## en g-freq
+t: always … never
+100 · 90 · 70 % | always · usually · often
+50 · 10 · 0 % | sometimes · rarely · never
+{место||місце} | {перед глаголом||перед дієсловом}: often + *V*
+be | {после||після}: *am / is / are* + often
+{в конце||у кінці} | every day · twice a week · a lot
+never | {без not и don't||без not і don't}
+
+## en g-place
+t: in · on · at
+in | {внутри · город · страна||всередині · місто · країна} · the car
+on | {на поверхности||на поверхні} · the wall · the bus
+at | {место, точка||місце, точка}: home · work · school
+next to · between | {рядом · между||поруч · між}
+under · behind | {под · за||під · за}
+in front of · opposite | {перед · напротив||перед · навпроти}
+
+## en g-presperf
+t: have / has + V3
+I · you · we · they | *have* + V3
+he · she · it | *has* + V3
+− | haven't / hasn't + V3
+? | Have / Has + {кто||хто} + V3?
+ever · never | {опыт||досвід}
+already · just · yet | {результат · yet — в конце||результат · yet — у кінці}
+yesterday · last … | {нельзя → Past Simple||не можна → Past Simple}
+
+## en g-adverbs
+t: Adj. → Adv.
+{обычно||зазвичай} | + *ly*: quick*ly*
+-y | → *ily*: eas*ily*
+-le · -ic | → *ly* · *ically*: gent*ly* · bas*ically*
+{особые||особливі} | good → *well* · fast → fast · hard → hard
+hardly · lately | {почти не · в последнее время||майже не · останнім часом}
+be · look · feel | + Adj. {(без -ly)||(без -ly)}
+
+## en g-make_do
+t: make · do
+make | {создать, получить результат||створити, отримати результат}
+make + | a cake · dinner · a noise · a plan · a phone call
+ | a mistake · a decision · progress · money · friends
+do | {работа, занятие||робота, заняття}
+do + | homework · the dishes · the laundry · sport
+ | your best · a favor · business
+make {кого||кого} + V | {заставить (без to)||змусити (без to)}
+
+## en g-permission
+t: can · could · may · be allowed to
+{просьба||прохання} | Can / Could / May I + V?
+{можно||можна} | can · may · be allowed to
+{нельзя||не можна} | can't · mustn't · not allowed to
+{прошлое||минуле} | could · was / were allowed to
+{будущее||майбутнє} | will be allowed to
+Do you mind if I …? | {«да, можно»||«так, можна»} = *No*, go ahead.
+
+## en g-too_enough
+t: too · enough
+too + Adj. | {слишком||занадто}
+too much · too many | {не считаем · считаем||не рахуємо · рахуємо}
+Adj. + *enough* | {достаточно||достатньо}: big enough
+*enough* + noun | enough time
+not … enough | {недостаточно||недостатньо}
+too … *to* + V | {слишком, чтобы||занадто, щоб}
+… enough *to* + V | {достаточно, чтобы||достатньо, щоб}
