@@ -166,7 +166,8 @@
  "talk": {
   "t": "Lena ruft an",
   "a": 0,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/a2_U2b_hw_A2.html"
 }
