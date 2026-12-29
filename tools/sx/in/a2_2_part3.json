@@ -1,0 +1,215 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "a2_2_part3_0",
+   "s": "Wir gehen ins Kino.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_1",
+   "s": "Um zehn geht es nicht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_2",
+   "s": "„Hast du Lust auf einen Spaziergang?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_3",
+   "s": "„Um eins kann ich leider nicht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_4",
+   "s": "Sie wollen am Sonntag zusammen einen Spaziergang am See machen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_5",
+   "s": "Sie brauchen eineinhalb Stunden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_6",
+   "s": "Wann haben Sie beide Zeit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_7",
+   "s": "Spaziergang am See.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_8",
+   "s": "Da rufe ich meine Mutter an.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_9",
+   "s": "Das passt gut! · Gute Idee!",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_10",
+   "s": "Morgen? · Arbeit? · Essen? · Abend?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_11",
+   "s": "Ich erzähle von meinem Tag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_12",
+   "s": "Am Nachmittag kaufe ich ein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_13",
+   "s": "Am Abend sehe ich fern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_14",
+   "s": "Sie sind im Freizeitzentrum Seepark.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_15",
+   "s": "Lesen Sie die Aufgaben 6 bis 10 und die Informationstafel.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_16",
+   "s": "Wählen Sie die richtige Lösung a, b oder c.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_17",
+   "s": "Sie möchten schwimmen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_18",
+   "s": "Sie feiern im Mai Geburtstag und möchten hier ein Zimmer für dreißig Gäste mieten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_19",
+   "s": "Sie möchten am Sonntag wegfahren und eine andere Stadt ansehen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_20",
+   "s": "Ihr Bruder hat beim Yoga seine Jacke vergessen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_21",
+   "s": "Jemand hat sie gefunden, und Sie möchten sie abholen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_22",
+   "s": "Ihre Freundin singt am Freitag in einem Konzert.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_23",
+   "s": "Sie möchten sie hören und brauchen ein Ticket.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_24",
+   "s": "Sie haben zu Hause keinen Drucker.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_25",
+   "s": "Sie müssen heute ein Formular ausdrucken.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_26",
+   "s": "Sie hören fünf kurze Gespräche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_27",
+   "s": "Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_28",
+   "s": "Wann fährt der Zug heute ab?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_29",
+   "s": "Was isst Paul?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_30",
+   "s": "Wo treffen sich Lena und Paul?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_31",
+   "s": "Wann geht Frau Berger zum Kurs?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_32",
+   "s": "Was macht Tim heute Abend?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_33",
+   "s": "Ihre Nachbarin, Frau Berger, lädt Sie am Sonntag zum Frühstück ein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_34",
+   "s": "Schreiben Sie Frau Berger eine E-Mail (30–40 Wörter).",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_35",
+   "s": "Schreiben Sie zu allen drei Punkten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_36",
+   "s": "Danken Sie und sagen Sie: Sie kommen gern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_37",
+   "s": "Fragen Sie nach der Uhrzeit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_38",
+   "s": "Was bringen Sie mit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_39",
+   "s": "Was bringe ich mit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_40",
+   "s": "Punkt 1: Vielen Dank für die Einladung! · Ich komme sehr gern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_2_part3_41",
+   "s": "Punkt 2: Um wie viel Uhr fängt das Frühstück an? · Wann soll ich kommen?",
+   "src": "part3.html"
+  }
+ ]
+}

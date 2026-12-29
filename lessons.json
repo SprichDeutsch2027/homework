@@ -1,5 +1,24 @@
 [
 {
+"slug": "a2_2_A2_2026-12-29",
+"title": "Tagesablauf & Freizeit · Goethe A2 · урок 2",
+"stufe": "Goethe A2 · S1",
+"level": "A2",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/a2_U2b_hw_A2.html",
+"sec": "goethe",
+"talk": {
+"t": "Lena ruft an",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "de12_U9_A1_2026-12-29",
 "title": "Möbel & Einrichtung · урок 9",
 "stufe": "A1",
