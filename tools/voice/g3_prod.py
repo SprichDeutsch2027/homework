@@ -1,7 +1,7 @@
 # Sprich-Stimme, Г6 (заготовка, 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base по образцам g3_ref/v2) — те же файлы, что сейчас:
-#   темы — words/audio/<язык>/<f|m>/<sha1(ключ)[:12]>.mp3 (texts_<язык>.json, каждая фраза обоими голосами, 48 кбит/с; как build.py),
-#   словарь — words/audio/<язык>/lex/<cyrb53(ключ)>.mp3 (женский голос, 40 кбит/с; как lex.py),
-#   примеры и слова пути — words/audio/<язык>/ex/<cyrb53(ключ)>.mp3 (голос — как в exs_list_*.json, 64 кбит/с; как exs.py; папка из чата «Розморозка» 23.12).
+#   темы — words/audio/<язык>/<f|m>/<sha1(ключ)[:12]>.mp3 (texts_<язык>.json, каждая фраза обоими голосами, 128 кбит/с; как build.py),
+#   словарь — words/audio/<язык>/lex/<cyrb53(ключ)>.mp3 (женский голос, 128 кбит/с; как lex.py),
+#   примеры и слова пути — words/audio/<язык>/ex/<cyrb53(ключ)>.mp3 (голос — как в exs_list_*.json, 128 кбит/с; как exs.py; папка из чата «Розморозка» 23.12).
 # Сайт НЕ меняется: результат — папка-зеркало words/audio (артефакт Actions). Замена mp3 на сайте — только после «да» преподавателя (решение 3).
 #   python3 tools/voice/g3_prod.py plan de 20 OUTDIR [--only themes|lex|ex] [--topics 1-5] [--max K]
 #        → OUTDIR/part_00.json … part_19.json: [[id, текст, f|m, уровень, путь, кбит/с], …] (уровень — по теме, где фраза встретилась впервые; словарь — уровень слова)
@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", 
 vid = lambda k: hashlib.sha1(k.encode()).hexdigest()[:12]          # как build.py
 LEVELS_LEX = ["A1", "A2", "B1", "B2"]
 
+KBPS = 128      # 29.12: было 48 / 40 — решение преподавателя «не хочу, чтоб качество аудио было экономным»; при 48 согласные расплываются (g3_hiss.py)
 def flat(s):
     s = re.sub(r"<[^>]+>", "", s); s = re.sub(r"[„“”\"«»\\]", "", s)
     return re.sub(r"\s+", " ", s).lower()
@@ -126,13 +127,13 @@ def plan(tl, n, outdir, only=None, topics=None, mx=None, ids=None, start=0):
         for k, text in T.items():
             if topics and lv.get(k) is None: continue
             for sx in ("f", "m"):
-                items.append([f"{tl}_{sx}_{vid(k)}", text, sx, lv[k], f"{tl}/{sx}/{vid(k)}.mp3", 48])
+                items.append([f"{tl}_{sx}_{vid(k)}", text, sx, lv[k], f"{tl}/{sx}/{vid(k)}.mp3", KBPS])
     if only in (None, "lex"):
         for k, lem, lv, h in lex_items(tl):
-            items.append([f"{tl}_lex_{h}", lem, "f", lv, f"{tl}/lex/{h}.mp3", 40])
+            items.append([f"{tl}_lex_{h}", lem, "f", lv, f"{tl}/lex/{h}.mp3", KBPS])
     if only in (None, "ex"):
         for h, text, v in ex_items(tl):
-            items.append([f"{tl}_ex_{h}", text, v, "A2", f"{tl}/ex/{h}.mp3", 48])
+            items.append([f"{tl}_ex_{h}", text, v, "A2", f"{tl}/ex/{h}.mp3", KBPS])
     if ids: items = [x for x in items if x[0] in ids]      # --ids FILE: только недостающее (список id из check/missing)
     if mx: items = items[:mx]
     # части — по очереди (i::n): длинные фразы тем и короткие слова поровну на каждой машине
@@ -159,6 +160,8 @@ def pack(wavdir, lst, site):
             dst = os.path.join(site, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
             with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
                 sf.write(tmp.name, even(a, sr), sr)
+                if os.environ.get("RAW"):      # 29.12: исходник без сжатия — чтобы больше не озвучивать заново ради качества файла
+                    r = os.path.join(os.environ["RAW"], rel[:-4] + ".flac"); os.makedirs(os.path.dirname(r), exist_ok=True); sf.write(r, a, sr, subtype="PCM_16")
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER_LV, "-ac", "1", "-ar", "24000",
                                 "-c:a", "libmp3lame", "-b:a", f"{kbps}k", dst], check=True)
             rep["ok"] += 1

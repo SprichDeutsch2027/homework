@@ -137,7 +137,7 @@ jobs:
           done
       - name: Упаковка, проверка, вторая попытка
         if: always()
-        env: {THREADS: "4", TQDM_DISABLE: "1", BATCH: "1", VOICE: "1", TAKES: "8", TAKES_W: "8"}
+        env: {THREADS: "4", TQDM_DISABLE: "1", BATCH: "1", VOICE: "1", TAKES: "8", TAKES_W: "8", RAW: /tmp/raw}
         run: |
           P=/tmp/plan/part_${{ matrix.tl }}_$(printf %03d ${{ matrix.part }}).json; T=${{ matrix.tl }}_${{ matrix.part }}
           python3 tools/voice/g3_prod.py pack /tmp/out/qwen_cl $P /tmp/site || true
@@ -157,3 +157,10 @@ jobs:
           name: prod-${{ matrix.tl }}-${{ matrix.part }}
           path: /tmp/site/
           retention-days: 60
+      - uses: actions/upload-artifact@v4      # 29.12: исходники без сжатия
+        if: always()
+        with:
+          name: raw-${{ matrix.tl }}-${{ matrix.part }}
+          path: /tmp/raw/
+          retention-days: 90
+          if-no-files-found: ignore

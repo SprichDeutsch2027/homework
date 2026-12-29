@@ -125,7 +125,7 @@ def redo(kind, tl, i, n, out, cap=0):
         except Exception as e: print("ОШИБКА", f, text, e, flush=True)
         C.sort(key=lambda y: y[0]); K = []
         for y in C[:3]:      # трёх лучших слушает и большой Whisper — уже готовый mp3
-            nm = f"{od}/{f.replace('/', '_')[:-4]}~{y[1]}{len(K)}.mp3"; sf.write("/tmp/_c.wav", y[2], y[3]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/_c.wav", "-af", FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", nm], check=True)
+            nm = f"{od}/{f.replace('/', '_')[:-4]}~{y[1]}{len(K)}.mp3"; sf.write("/tmp/_c.wav", y[2], y[3]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/_c.wav", "-af", FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "128k", nm], check=True)
             E.big = True; a = E.load(nm); o = E.judge(a, say)
             if "s2" not in o:
                 if not E.wb:
