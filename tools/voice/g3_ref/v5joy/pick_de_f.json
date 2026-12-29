@@ -1,0 +1,37 @@
+{
+ "all": {
+  "tempo": 4.64,
+  "f0": 212.54,
+  "rng": 13.28,
+  "end": -4.92
+ },
+ "pick": [
+  {
+   "k": "de_ejoy00f",
+   "text": "Wie schön, dass du da bist!",
+   "tempo": 4.92,
+   "f0": 252.49,
+   "rng": 15.77,
+   "end": -8.9,
+   "score": 2.62
+  },
+  {
+   "k": "de_ejoy01f",
+   "text": "Das ist ja eine tolle Nachricht!",
+   "tempo": 5.81,
+   "f0": 247.79,
+   "rng": 12.26,
+   "end": -8.46,
+   "score": 2.25
+  },
+  {
+   "k": "de_ejoy03f",
+   "text": "Super, das hat ja wunderbar geklappt!",
+   "tempo": 4.98,
+   "f0": 216.79,
+   "rng": 16.48,
+   "end": -6.72,
+   "score": 1.6
+  }
+ ]
+}

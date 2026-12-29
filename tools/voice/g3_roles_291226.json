@@ -1,0 +1,407 @@
+{
+ "runs": {
+  "roles": 52387807207,
+  "design_efo": 52387807159,
+  "emo2": 52145048703
+ },
+ "page": "a54afd79-e065-4526-b8bb-5e8ce8ddefcc",
+ "chosen": {
+  "de": {
+   "lilli": "cast_gp1",
+   "gisela": "cast_fo4",
+   "mann": "cast_mo2"
+  },
+  "en": {
+   "lilli": "cast_egp1",
+   "gisela": "design-efo4",
+   "mann": "design-emo2"
+  }
+ },
+ "lines": {
+  "role_lilli_de": {
+   "de_r6_00": {
+    "text": "Oma, wer ist das Baby hier?",
+    "heard": "Oma, wer ist das Baby hier?",
+    "wer": 0.0,
+    "f0": 254,
+    "rng": 6.7,
+    "take": "de_r6_00.wav",
+    "tried": 1
+   },
+   "de_r6_02": {
+    "text": "Und wer ist das?",
+    "heard": "Und wer ist das?",
+    "wer": 0.0,
+    "f0": 271,
+    "rng": 7.5,
+    "take": "de_r6_02.wav",
+    "tried": 1
+   },
+   "de_r6_04": {
+    "text": "Tante Lisa! Hat sie Kinder?",
+    "heard": "Tante Lisa? Hat sie Kinder?",
+    "wer": 0.0,
+    "f0": 244,
+    "rng": 9.8,
+    "take": "de_r6_04.wav",
+    "tried": 1
+   },
+   "de_r6_06": {
+    "text": "Und du, Oma? Hast du Geschwister?",
+    "heard": "Und du, Oma? Hast du Geschwister?",
+    "wer": 0.0,
+    "f0": 254,
+    "rng": 12.5,
+    "take": "de_r6_06.wav",
+    "tried": 1
+   },
+   "de_r6_08": {
+    "text": "Toll! Meine Familie ist groß!",
+    "heard": "Toll, meine Familie ist groß.",
+    "wer": 0.0,
+    "f0": 316,
+    "rng": 8.3,
+    "take": "de_r6_08.wav",
+    "tried": 1
+   },
+   "de_r5_08": {
+    "text": "Es ist Viertel nach sieben!",
+    "heard": "Es ist Viertel nach sieben.",
+    "wer": 0.0,
+    "f0": 234,
+    "rng": 7.7,
+    "take": "de_r5_08.wav",
+    "tried": 1
+   }
+  },
+  "role_gisela_de": {
+   "de_r6_01": {
+    "text": "Das ist deine Mutter! Jana als Baby.",
+    "heard": "Das ist deine Mutter. Jana als Baby.",
+    "wer": 0.0,
+    "f0": 138,
+    "rng": 13.9,
+    "take": "de_r6_01.wav",
+    "tried": 1
+   },
+   "de_r6_03": {
+    "text": "Das ist Lisa, ihre Schwester.",
+    "heard": "Das ist Lisa, ihre Schwester.",
+    "wer": 0.0,
+    "f0": 130,
+    "rng": 5.1,
+    "take": "de_r6_03.wav",
+    "tried": 1
+   },
+   "de_r6_05": {
+    "text": "Nein, sie hat keine Kinder. Sie ist ledig.",
+    "heard": "Nein, sie hat keine Kinder. Sie ist ledig.",
+    "wer": 0.0,
+    "f0": 146,
+    "rng": 9.0,
+    "take": "de_r6_05.wav",
+    "tried": 1
+   },
+   "de_r6_07": {
+    "text": "Ja, zwei Brüder. Sie wohnen in Hamburg.",
+    "heard": "Ja, zwei Brüder. Sie wohnen in Hamburg.",
+    "wer": 0.0,
+    "f0": 156,
+    "rng": 10.5,
+    "take": "de_r6_07.wav",
+    "tried": 1
+   },
+   "de_r6_09": {
+    "text": "Ja, und dein Plakat ist super!",
+    "heard": "Ja, und dein Plakat ist super.",
+    "wer": 0.0,
+    "f0": 174,
+    "rng": 12.8,
+    "take": "de_r6_09.wav",
+    "tried": 1
+   }
+  },
+  "role_mann_de": {
+   "de_r4_02": {
+    "text": "Zwanzig Euro.",
+    "heard": "20 Euro.",
+    "wer": 0.5,
+    "f0": 100,
+    "rng": 15.0,
+    "take": "de_r4_02.wav",
+    "tried": 9
+   },
+   "de_r4_04": {
+    "text": "Die Lampe ist alt. Sie ist fünfzig Jahre alt.",
+    "heard": "Die Lampe ist alt. Sie ist 50 Jahre alt.",
+    "wer": 0.111,
+    "f0": 108,
+    "rng": 16.3,
+    "take": "de_r4_04.wav",
+    "tried": 9
+   },
+   "de_r4_06": {
+    "text": "Hm. Okay, fünfzehn Euro.",
+    "heard": "Hm. Okay. 15 Euro.",
+    "wer": 0.25,
+    "f0": 106,
+    "rng": 13.9,
+    "take": "de_r4_06.wav",
+    "tried": 9
+   },
+   "de_r4_08": {
+    "text": "Zwölf. Das ist ein gutes Angebot.",
+    "heard": "12. Das ist ein gutes Angebot.",
+    "wer": 0.167,
+    "f0": 114,
+    "rng": 14.0,
+    "take": "de_r4_08.wav",
+    "tried": 9
+   }
+  },
+  "role_lilli1_en": {
+   "en_r5_08": {
+    "text": "It's quarter past seven!",
+    "heard": "It's quarter past seven.",
+    "wer": 0.0,
+    "f0": 286,
+    "rng": 10.2,
+    "take": "en_r5_08.wav",
+    "tried": 1
+   },
+   "en_r6_00": {
+    "text": "Grandma, who is the baby here?",
+    "heard": "Grandma, who is the baby here?",
+    "wer": 0.0,
+    "f0": 279,
+    "rng": 8.3,
+    "take": "en_r6_00.wav",
+    "tried": 1
+   },
+   "en_r6_02": {
+    "text": "And who is that?",
+    "heard": "And who is that?",
+    "wer": 0.0,
+    "f0": 412,
+    "rng": 7.3,
+    "take": "en_r6_02.wav",
+    "tried": 1
+   },
+   "en_r6_04": {
+    "text": "Aunt Lisa! Does she have children?",
+    "heard": "Aunt Lisa? Does she have children?",
+    "wer": 0.0,
+    "f0": 320,
+    "rng": 11.9,
+    "take": "en_r6_04.wav",
+    "tried": 1
+   },
+   "en_r6_06": {
+    "text": "And you, Grandma? Do you have any brothers or sisters?",
+    "heard": "And you, Grandma, do you have any brothers or sisters?",
+    "wer": 0.0,
+    "f0": 242,
+    "rng": 9.7,
+    "take": "en_r6_06.wav",
+    "tried": 1
+   },
+   "en_r6_08": {
+    "text": "Cool! My family is big!",
+    "heard": "Cool. My family is big.",
+    "wer": 0.0,
+    "f0": 265,
+    "rng": 11.8,
+    "take": "en_r6_08.wav",
+    "tried": 1
+   }
+  },
+  "role_lilli3_en": {
+   "en_r5_08": {
+    "text": "It's quarter past seven!",
+    "heard": "It's quarter past seven.",
+    "wer": 0.0,
+    "f0": 263,
+    "rng": 10.3,
+    "take": "en_r5_08.wav",
+    "tried": 1
+   },
+   "en_r6_00": {
+    "text": "Grandma, who is the baby here?",
+    "heard": "Grandma, who is the baby here?",
+    "wer": 0.0,
+    "f0": 305,
+    "rng": 14.8,
+    "take": "en_r6_00.wav",
+    "tried": 1
+   },
+   "en_r6_02": {
+    "text": "And who is that?",
+    "heard": "And who is that?",
+    "wer": 0.0,
+    "f0": 370,
+    "rng": 11.6,
+    "take": "en_r6_02.wav",
+    "tried": 1
+   },
+   "en_r6_04": {
+    "text": "Aunt Lisa! Does she have children?",
+    "heard": "Aunt Lisa, does she have children?",
+    "wer": 0.0,
+    "f0": 261,
+    "rng": 7.8,
+    "take": "en_r6_04.wav",
+    "tried": 1
+   },
+   "en_r6_06": {
+    "text": "And you, Grandma? Do you have any brothers or sisters?",
+    "heard": "And you, Grandma, do you have any brothers or sisters?",
+    "wer": 0.0,
+    "f0": 269,
+    "rng": 9.9,
+    "take": "en_r6_06.wav",
+    "tried": 1
+   },
+   "en_r6_08": {
+    "text": "Cool! My family is big!",
+    "heard": "Cool, my family is big.",
+    "wer": 0.0,
+    "f0": 299,
+    "rng": 8.0,
+    "take": "en_r6_08.wav",
+    "tried": 1
+   }
+  },
+  "design-efo4": {
+   "en_r6_01": {
+    "text": "That's your mother! Jana as a baby.",
+    "heard": "That's your mother, Janna as a baby.",
+    "wer": 0.143,
+    "f0": 136,
+    "rng": 6.6,
+    "take": "en_r6_01.wav",
+    "tried": 6
+   },
+   "en_r6_03": {
+    "text": "That's Lisa, her sister.",
+    "heard": "That's Lisa, her sister.",
+    "wer": 0.0,
+    "f0": 172,
+    "rng": 6.9,
+    "take": "en_r6_03.wav",
+    "tried": 1
+   },
+   "en_r6_05": {
+    "text": "No, she doesn't have children. She's single.",
+    "heard": "No, she doesn't have children. She's single.",
+    "wer": 0.0,
+    "f0": 182,
+    "rng": 9.8,
+    "take": "en_r6_05.wav",
+    "tried": 1
+   },
+   "en_r6_07": {
+    "text": "Yes, two brothers. They live in Hamburg.",
+    "heard": "Yes, two brothers. They live in Hamburg.",
+    "wer": 0.0,
+    "f0": 202,
+    "rng": 8.3,
+    "take": "en_r6_07.wav",
+    "tried": 1
+   },
+   "en_r6_09": {
+    "text": "Yes, and your poster is great!",
+    "heard": "Yes, and your poster is great.",
+    "wer": 0.0,
+    "f0": 156,
+    "rng": 5.9,
+    "take": "en_r6_09.wav",
+    "tried": 1
+   }
+  },
+  "design-efo5": {
+   "en_r6_01": {
+    "text": "That's your mother! Jana as a baby.",
+    "heard": "That's your mother, Jana as a baby.",
+    "wer": 0.0,
+    "f0": 156,
+    "rng": 5.6,
+    "take": "en_r6_01__2.wav",
+    "tried": 3
+   },
+   "en_r6_03": {
+    "text": "That's Lisa, her sister.",
+    "heard": "That's Lisa, her sister.",
+    "wer": 0.0,
+    "f0": 159,
+    "rng": 8.9,
+    "take": "en_r6_03.wav",
+    "tried": 1
+   },
+   "en_r6_05": {
+    "text": "No, she doesn't have children. She's single.",
+    "heard": "No, she doesn't have children. She's single.",
+    "wer": 0.0,
+    "f0": 148,
+    "rng": 6.3,
+    "take": "en_r6_05.wav",
+    "tried": 1
+   },
+   "en_r6_07": {
+    "text": "Yes, two brothers. They live in Hamburg.",
+    "heard": "Yes. Two brothers. They live in Hamburg.",
+    "wer": 0.0,
+    "f0": 135,
+    "rng": 15.5,
+    "take": "en_r6_07.wav",
+    "tried": 1
+   },
+   "en_r6_09": {
+    "text": "Yes, and your poster is great!",
+    "heard": "Yes, and your poster is great.",
+    "wer": 0.0,
+    "f0": 214,
+    "rng": 6.5,
+    "take": "en_r6_09.wav",
+    "tried": 1
+   }
+  },
+  "design-emo2": {
+   "en_r4_02": {
+    "text": "Twenty euros.",
+    "heard": "20 euros.",
+    "wer": 0.0,
+    "f0": 109,
+    "rng": 7.7,
+    "take": "en_r4_02.wav",
+    "tried": 1
+   },
+   "en_r4_04": {
+    "text": "The lamp is old. It is fifty years old.",
+    "heard": "The lamp is old. It is 50 years old.",
+    "wer": 0.0,
+    "f0": 112,
+    "rng": 11.5,
+    "take": "en_r4_04.wav",
+    "tried": 1
+   },
+   "en_r4_06": {
+    "text": "Hmm. OK, fifteen euros.",
+    "heard": "Hmm, okay, 15 euros.",
+    "wer": 0.25,
+    "f0": 135,
+    "rng": 12.4,
+    "take": "en_r4_06.wav",
+    "tried": 4
+   },
+   "en_r4_08": {
+    "text": "Twelve. That's a good offer.",
+    "heard": "Twelve. That's a good offer.",
+    "wer": 0.0,
+    "f0": 110,
+    "rng": 12.4,
+    "take": "en_r4_08.wav",
+    "tried": 1
+   }
+  }
+ }
+}

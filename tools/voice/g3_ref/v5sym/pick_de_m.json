@@ -1,0 +1,37 @@
+{
+ "all": {
+  "tempo": 5.38,
+  "f0": 110.56,
+  "rng": 11.91,
+  "end": -6.23
+ },
+ "pick": [
+  {
+   "k": "de_esym00m",
+   "text": "Oh nein, das tut mir wirklich leid.",
+   "tempo": 4.44,
+   "f0": 90.02,
+   "rng": 6.75,
+   "end": -2.05,
+   "score": 4.37
+  },
+  {
+   "k": "de_esym01m",
+   "text": "Das ist bestimmt sehr schwer für dich.",
+   "tempo": 5.44,
+   "f0": 88.86,
+   "rng": 6.01,
+   "end": -3.27,
+   "score": 3.8
+  },
+  {
+   "k": "de_esym02m",
+   "text": "Mach dir keine Sorgen, das wird schon wieder.",
+   "tempo": 6.51,
+   "f0": 98.31,
+   "rng": 6.53,
+   "end": -1.76,
+   "score": 1.76
+  }
+ ]
+}
