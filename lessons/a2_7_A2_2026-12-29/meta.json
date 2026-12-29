@@ -1,0 +1,243 @@
+{
+ "slug": "a2_7_A2_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "a2_7",
+ "level": "A2",
+ "title": "Umzug & Möbel · Goethe A2 · урок 7",
+ "stufe": "Goethe A2 · S1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "der Umzug (die Umzüge)",
+   "tr": "переезд",
+   "ex": "Der Umzug ist am Samstag.",
+   "ext": "Переезд в субботу.",
+   "k": "c"
+  },
+  {
+   "w": "einpacken (hat eingepackt)",
+   "tr": "упаковывать",
+   "ex": "Wir packen die Teller ein.",
+   "ext": "Мы упаковываем тарелки.",
+   "k": "c"
+  },
+  {
+   "w": "der Karton (die Kartons)",
+   "tr": "картонная коробка",
+   "ex": "Der Karton ist zu klein.",
+   "ext": "Коробка слишком маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "der Transporter (die Transporter)",
+   "tr": "фургон",
+   "ex": "Der Transporter steht vor dem Haus.",
+   "ext": "Фургон стоит перед домом.",
+   "k": "c"
+  },
+  {
+   "w": "hängen (hat gehängt; hat gehangen)",
+   "tr": "вешать; висеть",
+   "ex": "Ich hänge die Jacke an die Tür.",
+   "ext": "Я вешаю куртку на дверь.",
+   "k": "c"
+  },
+  {
+   "w": "der Helfer (die Helfer)",
+   "tr": "помощник",
+   "ex": "Drei Helfer tragen die Möbel.",
+   "ext": "Три помощника несут мебель.",
+   "k": "c"
+  },
+  {
+   "w": "schwer",
+   "tr": "тяжёлый",
+   "ex": "Der Koffer ist sehr schwer.",
+   "ext": "Чемодан очень тяжёлый.",
+   "k": "c"
+  },
+  {
+   "w": "die Treppe (die Treppen)",
+   "tr": "лестница",
+   "ex": "Die Kinder sitzen auf der Treppe.",
+   "ext": "Дети сидят на лестнице.",
+   "k": "c"
+  },
+  {
+   "w": "stellen (hat gestellt)",
+   "tr": "ставить",
+   "ex": "Stell die Milch in den Kühlschrank!",
+   "ext": "Поставь молоко в холодильник!",
+   "k": "c"
+  },
+  {
+   "w": "das Regal (die Regale)",
+   "tr": "полка, стеллаж",
+   "ex": "Das Regal ist voll.",
+   "ext": "Полка полная.",
+   "k": "c"
+  },
+  {
+   "w": "aufbauen (hat aufgebaut)",
+   "tr": "собирать (мебель)",
+   "ex": "Tim baut das Bett auf.",
+   "ext": "Тим собирает кровать.",
+   "k": "c"
+  },
+  {
+   "w": "die Lampe (die Lampen)",
+   "tr": "лампа",
+   "ex": "Die Lampe ist kaputt.",
+   "ext": "Лампа сломана.",
+   "k": "c"
+  },
+  {
+   "w": "legen (hat gelegt)",
+   "tr": "класть",
+   "ex": "Ich lege das Handy auf den Tisch.",
+   "ext": "Я кладу телефон на стол.",
+   "k": "c"
+  },
+  {
+   "w": "leer",
+   "tr": "пустой",
+   "ex": "Die Wohnung ist jetzt leer.",
+   "ext": "Квартира теперь пустая.",
+   "k": "c"
+  },
+  {
+   "w": "mieten (hat gemietet)",
+   "tr": "брать в аренду, снимать",
+   "ex": "Wir mieten ein Auto.",
+   "ext": "Мы берём машину в аренду.",
+   "k": "c"
+  },
+  {
+   "w": "der Stuhl (die Stühle)",
+   "tr": "стул",
+   "ex": "Der Stuhl ist noch frei.",
+   "ext": "Стул ещё свободен.",
+   "k": "s"
+  },
+  {
+   "w": "das Bild (die Bilder)",
+   "tr": "картина, картинка",
+   "ex": "Das Bild hängt im Flur.",
+   "ext": "Картина висит в коридоре.",
+   "k": "s"
+  },
+  {
+   "w": "das Sofa (die Sofas)",
+   "tr": "диван",
+   "ex": "Das Sofa ist sehr weich.",
+   "ext": "Диван очень мягкий.",
+   "k": "s"
+  },
+  {
+   "w": "der Schlüssel (die Schlüssel)",
+   "tr": "ключ",
+   "ex": "Ich finde den Schlüssel nicht.",
+   "ext": "Я не нахожу ключ.",
+   "k": "s"
+  },
+  {
+   "w": "der Schrank (die Schränke)",
+   "tr": "шкаф",
+   "ex": "Der Schrank ist zu breit.",
+   "ext": "Шкаф слишком широкий.",
+   "k": "s"
+  },
+  {
+   "w": "gegenüber",
+   "tr": "напротив",
+   "ex": "Die Post ist hier gegenüber.",
+   "ext": "Почта здесь напротив.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "der Umzug",
+   "uk": "переїзд",
+   "ru": "переезд"
+  },
+  {
+   "w": "einpacken",
+   "uk": "пакувати",
+   "ru": "упаковывать"
+  },
+  {
+   "w": "der Karton",
+   "uk": "картонна коробка",
+   "ru": "картонная коробка"
+  },
+  {
+   "w": "der Transporter",
+   "uk": "фургон",
+   "ru": "фургон"
+  },
+  {
+   "w": "hängen",
+   "uk": "вішати; висіти",
+   "ru": "вешать; висеть"
+  },
+  {
+   "w": "der Helfer",
+   "uk": "помічник",
+   "ru": "помощник"
+  },
+  {
+   "w": "schwer",
+   "uk": "важкий",
+   "ru": "тяжёлый"
+  },
+  {
+   "w": "die Treppe",
+   "uk": "сходи",
+   "ru": "лестница"
+  },
+  {
+   "w": "stellen",
+   "uk": "ставити",
+   "ru": "ставить"
+  },
+  {
+   "w": "das Regal",
+   "uk": "полиця",
+   "ru": "полка"
+  },
+  {
+   "w": "aufbauen",
+   "uk": "збирати (меблі)",
+   "ru": "собирать (мебель)"
+  },
+  {
+   "w": "die Lampe",
+   "uk": "лампа",
+   "ru": "лампа"
+  },
+  {
+   "w": "legen",
+   "uk": "класти",
+   "ru": "класть"
+  },
+  {
+   "w": "leer",
+   "uk": "порожній",
+   "ru": "пустой"
+  },
+  {
+   "w": "mieten",
+   "uk": "орендувати",
+   "ru": "брать в аренду"
+  }
+ ]
+}
