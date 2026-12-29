@@ -52,3 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .karte h3 u.lk{border-bottom:3px solid var(--g);text-decoration:none;display:inline-block;min-width:44px;text-align:center}.karte h3 u.lk.ok{border:0;color:var(--g);min-width:0}
 @media(prefers-reduced-motion:reduce){.nr.j b{animation:none}}
 @media(max-width:760px){.drb i{width:84px;height:58px}.rend .rh{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}.rend .rh b{font-size:26px}.rend{padding:18px 18px}}
+/* второй слой места */
+.wirk{position:fixed;width:0;height:0;pointer-events:none;z-index:4}.wirk::after{content:"";position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;animation:wirk 1.6s ease-out forwards}.wirk.ring::after{border:4px solid #F5C35B}.wirk.licht::after{width:70vmin;height:70vmin;margin:-35vmin;background:radial-gradient(circle,rgba(255,226,150,.95),rgba(255,200,90,.35) 35%,transparent 68%);mix-blend-mode:screen}.wirk.dunkel::after{width:60vmin;height:60vmin;margin:-30vmin;background:radial-gradient(circle,rgba(10,14,34,.55),transparent 66%)}
+@keyframes wirk{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+#blatt .e2{font-style:normal;font-size:13px;font-weight:700;margin-left:auto;padding:4px 10px;border-radius:99px;white-space:nowrap;background:rgba(245,195,91,.18);color:#F5C35B}#blatt .e2.f{background:rgba(79,195,138,.2);color:#7FE0AE}

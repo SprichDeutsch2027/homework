@@ -1,0 +1,362 @@
+# Второй слой мест: действия с теми же предметами. bau.py → stadt/t/<язык>/eNNN.json. Подчёркивание делит выражение на две части (для «собери выражение»): de «имя_глагол», en «глагол_имя».
+# @ N    E выражение de|en|uk|ru|предмет сцены (de)    ? что говорит хозяин de|en|uk|ru|номера двух других выражений места, которые точно не подходят    + что делает ученик de|en|uk|ru    - неверно de|почему uk|ru (2)    ~ неверно en|почему uk|ru (2)
+@ 1
+E die Jacke_aufhängen|hang up_the jacket|повісити куртку|повесить куртку|die Jacke
+? Dir ist bestimmt warm hier!|You must be warm in here!|Тобі тут, мабуть, жарко!|Тебе здесь, наверное, жарко!|45
++ Ja, ich hänge die Jacke auf.|Yes, I'll hang up my jacket.|Так, повішу куртку.|Да, повешу куртку.
+- Ja, ich aufhänge die Jacke.|aufhängen → hänge … auf|aufhängen → hänge … auf
+- Ja, ich hänge der Jacke auf.|кого/що: die Jacke|кого/что: die Jacke
+~ Yes, I'll hang up me jacket.|моя → my|моя → my
+~ Yes, I'll hanging up my jacket.|will + hang|will + hang
+E die Tür_zumachen|close_the door|зачинити двері|закрыть дверь|die Tür
+? Brr, da kommt kalte Luft herein!|Brr, cold air is coming in!|Брр, холодом тягне!|Брр, холодом тянет!|45
++ Ich mache die Tür zu.|I'll close the door.|Я зачиню двері.|Я закрою дверь.
+- Ich zumache die Tür.|zumachen → mache … zu|zumachen → mache … zu
+- Ich mache die Tür auf.|auf — відчинити, zu — зачинити|auf — открыть, zu — закрыть
+~ I'll open the door.|open — відчинити, close — зачинити|open — открыть, close — закрыть
+~ I'll closes the door.|will + close|will + close
+E eine Tasse Kaffee_trinken|have_a cup of coffee|випити чашку кави|выпить чашку кофе|der Kaffee
+? Du siehst müde aus.|You look tired.|Вигляд у тебе втомлений.|Вид у тебя усталый.|25
++ Ja, ich trinke gern eine Tasse Kaffee.|Yes, I'd like to have a cup of coffee.|Так, залюбки вип’ю чашку кави.|Да, с удовольствием выпью чашку кофе.
+- Ja, ich gern trinke eine Tasse Kaffee.|Дієслово на другому місці: ich trinke|Глагол на втором месте: ich trinke
+- Ja, ich trinke gern ein Tasse Kaffee.|die Tasse → eine|die Tasse → eine
+~ Yes, I'd like have a cup of coffee.|would like to have|would like to have
+~ Yes, I'd like to have a cup coffee.|a cup of coffee|a cup of coffee
+E auf dem Sofa_sitzen|sit_on the sofa|сидіти на дивані|сидеть на диване|das Sofa
+? Oh, meine Füße tun weh!|Oh, my feet hurt!|Ой, ноги болять!|Ой, ноги болят!|25
++ Dann sitzen wir ein bisschen auf dem Sofa.|Then let's sit on the sofa for a while.|Тоді посидьмо трохи на дивані.|Тогда посидим немного на диване.
+- Dann sitzen wir ein bisschen auf das Sofa.|де? → auf dem Sofa|где? → auf dem Sofa
+- Dann wir sitzen ein bisschen auf dem Sofa.|Дієслово на другому місці: dann sitzen wir|Глагол на втором месте: dann sitzen wir
+~ Then let's to sit on the sofa for a while.|let's + sit|let's + sit
+~ Then let's sit at the sofa for a while.|на дивані → on|на диване → on
+E den Zettel_lesen|read_the note|прочитати оголошення|прочитать объявление|die Pinnwand
+? Wann ist denn der nächste Tanzkurs?|When's the next dance class?|А коли наступний урок танців?|А когда следующий урок танцев?|12
++ Moment, ich lese den Zettel an der Pinnwand.|Just a second, I'll read the note on the bulletin board.|Хвилинку, прочитаю оголошення на дошці.|Минутку, прочитаю объявление на доске.
+- Moment, ich lese der Zettel an der Pinnwand.|кого/що: den Zettel|кого/что: den Zettel
+- Moment, ich lese den Zettel an die Pinnwand.|де? → an der Pinnwand|где? → an der Pinnwand
+~ Just a second, I'll read the note in the bulletin board.|на дошці → on|на доске → on
+~ Just a second, I'll reads the note on the bulletin board.|will + read|will + read
+@ 2
+E das Formular_ausfüllen|fill out_the form|заповнити бланк|заполнить бланк|das Formular
+? Hier fehlen noch Ihre Daten.|Your information is still missing here.|Тут іще бракує ваших даних.|Здесь ещё не хватает ваших данных.|45
++ Gut, ich fülle das Formular aus.|OK, I'll fill out the form.|Добре, заповню бланк.|Хорошо, заполню бланк.
+- Gut, ich ausfülle das Formular.|ausfüllen → fülle … aus|ausfüllen → fülle … aus
+- Gut, ich fülle den Formular aus.|das Formular|das Formular
+~ OK, I'll feel out the form.|fill — заповнити, feel — відчувати|fill — заполнить, feel — чувствовать
+~ OK, I'll fill the out form.|fill out the form|fill out the form
+E den Namen_buchstabieren|spell_the name|назвати ім’я по літерах|назвать имя по буквам|das Namensschild
+? Ist das ein A oder ein O?|Is that an A or an O?|Це А чи О?|Это А или О?|35
++ Ich buchstabiere den Namen für Sie.|I'll spell the name for you.|Назву вам ім’я по літерах.|Назову вам имя по буквам.
+- Ich buchstabiere der Name für Sie.|кого/що: den Namen|кого/что: den Namen
+- Ich buchstabiere den Namen für Ihnen.|für + Akkusativ: Sie|für + Akkusativ: Sie
+~ I'll spelling the name for you.|will + spell|will + spell
+~ I'll spell you for the name.|spell the name for you|spell the name for you
+E mit dem Kuli_unterschreiben|sign_with the pen|підписати ручкою|подписать ручкой|der Kuli
+? Unten fehlt noch etwas Wichtiges!|Something important is missing at the bottom!|Унизу бракує чогось важливого!|Внизу не хватает чего-то важного!|45
++ Ach ja, ich unterschreibe mit dem Kuli.|Oh yes, I'll sign with the pen.|О так, підпишу ручкою.|Ах да, подпишу ручкой.
+- Ach ja, ich unterschreibe mit den Kuli.|mit + Dativ: dem|mit + Dativ: dem
+- Ach ja, ich schreibe unter mit dem Kuli.|unterschreiben не розділяється|unterschreiben не разделяется
+~ Oh yes, I'll sign by the pen.|чим? → with|чем? → with
+~ Oh yes, I'll sing with the pen.|sign — підписати, sing — співати|sign — подписать, sing — петь
+E auf der Karte_zeigen|show_on the map|показати на мапі|показать на карте|die Weltkarte
+? Wo liegt denn Ihre Heimatstadt?|Where is your hometown?|А де ваше рідне місто?|А где ваш родной город?|35
++ Ich zeige sie Ihnen auf der Karte.|I'll show you on the map.|Покажу вам на мапі.|Покажу вам на карте.
+- Ich zeige sie Sie auf der Karte.|кому? → Ihnen|кому? → Ihnen
+- Ich zeige sie Ihnen auf die Karte.|де? → auf der Karte|где? → auf der Karte
+~ I'll show you in the map.|на мапі → on|на карте → on
+~ I'll show to you on the map.|show you (без to)|show you (без to)
+E im Sessel_warten|wait_in the armchair|чекати в кріслі|ждать в кресле|der Sessel
+? Es dauert noch fünf Minuten.|It'll be another five minutes.|Ще п’ять хвилин.|Ещё пять минут.|34
++ Kein Problem, ich warte im Sessel.|No problem, I'll wait in the armchair.|Без проблем, зачекаю в кріслі.|Без проблем, подожду в кресле.
+- Kein Problem, ich warte in den Sessel.|де? → im Sessel|где? → im Sessel
+- Kein Problem, ich wartet im Sessel.|ich warte|ich warte
+~ No problem, I'll wait at the armchair.|у кріслі → in|в кресле → in
+~ No problem, I'll waits in the armchair.|will + wait|will + wait
+@ 3
+E ein Buch_ausleihen|borrow_a book|взяти книжку в бібліотеці|взять книгу в библиотеке|das Buch
+? Lesen Sie gern zu Hause?|Do you like reading at home?|Любите читати вдома?|Любите читать дома?|34
++ Ja, ich leihe dieses Buch aus.|Yes, I'll borrow this book.|Так, візьму цю книжку.|Да, возьму эту книгу.
+- Ja, ich leihe dieser Buch aus.|das Buch → dieses|das Buch → dieses
+- Ja, ich ausleihe dieses Buch.|ausleihen → leihe … aus|ausleihen → leihe … aus
+~ Yes, I'll lend this book.|borrow — взяти, lend — дати|borrow — взять, lend — дать
+~ Yes, I'll borrow these book.|one book → this|one book → this
+E auf die Leiter_steigen|climb_the ladder|вилізти на драбину|забраться на лестницу|die Leiter
+? Oh, dieses Buch steht ganz oben!|Oh, that book is at the very top!|О, ця книжка аж нагорі!|О, эта книга на самом верху!|35
++ Kein Problem, ich steige auf die Leiter.|No problem, I'll climb the ladder.|Не біда, вилізу на драбину.|Не беда, заберусь на лестницу.
+- Kein Problem, ich steige auf der Leiter.|куди? → auf die Leiter|куда? → auf die Leiter
+- Kein Problem, ich steige unter die Leiter.|Книжка нагорі → auf|Книга наверху → auf
+~ No problem, I'll climbing the ladder.|will + climb|will + climb
+~ No problem, I'll climb under the ladder.|Книжка нагорі|Книга наверху
+E die Lampe_anmachen|turn on_the lamp|увімкнути лампу|включить лампу|die Lampe
+? Es wird schon dunkel. Sehen Sie noch etwas?|It's getting dark. Can you still see anything?|Уже темніє. Вам ще видно?|Уже темнеет. Вам ещё видно?|24
++ Nein, ich mache die Lampe an.|No, I'll turn on the lamp.|Ні, увімкну лампу.|Нет, включу лампу.
+- Nein, ich mache die Lampe aus.|an — увімкнути, aus — вимкнути|an — включить, aus — выключить
+- Nein, ich anmache die Lampe.|anmachen → mache … an|anmachen → mache … an
+~ No, I'll turn off the lamp.|on — увімкнути, off — вимкнути|on — включить, off — выключить
+~ No, I'll turn the lamp.|turn on the lamp|turn on the lamp
+E das Fenster_aufmachen|open_the window|відчинити вікно|открыть окно|das Fenster
+? Puh, die Luft ist schlecht hier!|Phew, it's stuffy in here!|Ху, як тут душно!|Уф, как здесь душно!|35
++ Ich mache das Fenster auf.|I'll open the window.|Відчиню вікно.|Открою окно.
+- Ich mache den Fenster auf.|das Fenster|das Fenster
+- Ich mache das Fenster zu.|душно → auf|душно → auf
+~ I'll close the window.|душно → open|душно → open
+~ I'll opened the window.|will + open|will + open
+E die Zeitung_lesen|read_the newspaper|читати газету|читать газету|die Zeitung
+? Pst! Was machen Sie da so leise?|Shh! What are you doing so quietly?|Тсс! Що це ви так тихенько робите?|Тсс! Что вы там так тихо делаете?|34
++ Ich lese gerade die Zeitung.|I'm reading the newspaper.|Читаю газету.|Читаю газету.
+- Ich liest gerade die Zeitung.|ich lese, er liest|ich lese, er liest
+- Ich lese gerade in die Zeitung.|читати газету → die Zeitung lesen|читать газету → die Zeitung lesen
+~ I reading the newspaper.|зараз → I'm reading|сейчас → I'm reading
+~ I'm read the newspaper.|зараз → I'm reading|сейчас → I'm reading
+@ 4
+E Schallplatten_hören|listen to_records|слухати платівки|слушать пластинки|die Schallplatte
+? Mögen Sie alte Musik?|Do you like old music?|Любите стару музику?|Любите старую музыку?|24
++ Ja, ich höre gern Schallplatten.|Yes, I like listening to records.|Так, люблю слухати платівки.|Да, люблю слушать пластинки.
+- Ja, ich höre gern zu Schallplatten.|слухати щось → etwas hören|слушать что-то → etwas hören
+- Ja, ich gern höre Schallplatten.|Дієслово на другому місці: ich höre|Глагол на втором месте: ich höre
+~ Yes, I like listening records.|listen to|listen to
+~ Yes, I like listen to records.|like + listening|like + listening
+E den Mantel_anprobieren|try on_the coat|приміряти пальто|примерить пальто|der Mantel
+? Reine Wolle! Aber ist er nicht zu groß?|Pure wool! But isn't it too big?|Чиста вовна! Але чи не завелике?|Чистая шерсть! Но не великовато ли?|34
++ Ich probiere den Mantel mal an.|I'll try on the coat.|Приміряю пальто.|Примерю пальто.
+- Ich probiere der Mantel mal an.|кого/що: den Mantel|кого/что: den Mantel
+- Ich anprobiere den Mantel mal.|anprobieren → probiere … an|anprobieren → probiere … an
+~ I'll try the coat to.|try on the coat|try on the coat
+~ I'll trying on the coat.|will + try|will + try
+E ein Foto_machen|take_a picture|зробити фото|сделать фото|die Kamera
+? Sie ist fünfzig Jahre alt und funktioniert noch!|It's fifty years old and still works!|Йому п’ятдесят років, а він іще працює!|Ему пятьдесят лет, а он ещё работает!|24
++ Darf ich damit ein Foto machen?|May I take a picture with it?|Можна ним зробити фото?|Можно им сделать фото?
+- Darf ich damit einen Foto machen?|das Foto → ein|das Foto → ein
+- Darf ich damit ein Foto gemacht?|darf + machen|darf + machen
+~ May I make a picture with it?|фото → take a picture|фото → take a picture
+~ May I to take a picture with it?|may + take|may + take
+E eine Kerze_anzünden|light_a candle|запалити свічку|зажечь свечу|die Kerze
+? Bald geht die Sonne unter.|The sun is about to go down.|Скоро зайде сонце.|Скоро зайдёт солнце.|25
++ Dann zünden wir eine Kerze an!|Then let's light a candle!|Тоді запалимо свічку!|Тогда зажжём свечу!
+- Dann zünden wir ein Kerze an!|die Kerze → eine|die Kerze → eine
+- Dann anzünden wir eine Kerze!|anzünden → zünden … an|anzünden → zünden … an
+~ Then let's lights a candle!|let's + light|let's + light
+~ Then let's light an candle!|приголосний звук → a|согласный звук → a
+E nach dem Preis_fragen|ask about_the price|запитати ціну|спросить цену|das Fahrrad
+? Das Fahrrad gefällt Ihnen, oder?|You like the bike, don't you?|Велосипед вам до вподоби, так?|Велосипед вам нравится, да?|24
++ Ja, aber ich frage erst nach dem Preis.|Yes, but first I'll ask about the price.|Так, але спершу запитаю ціну.|Да, но сначала спрошу цену.
+- Ja, aber ich frage erst über den Preis.|fragen nach + Dativ|fragen nach + Dativ
+- Ja, aber ich frage erst nach den Preis.|nach + Dativ: dem|nach + Dativ: dem
+~ Yes, but first I'll ask from the price.|ask about|ask about
+~ Yes, but first I'll asks about the price.|will + ask|will + ask
+@ 5
+E den Wecker_stellen|set_the alarm clock|поставити будильник|поставить будильник|der Wecker
+? Morgen müssen Sie früh aufstehen!|You have to get up early tomorrow!|Завтра вам рано вставати!|Завтра вам рано вставать!|25
++ Ja, ich stelle den Wecker auf sechs Uhr.|Yes, I'll set the alarm clock for six.|Так, поставлю будильник на шосту.|Да, поставлю будильник на шесть.
+- Ja, ich stelle der Wecker auf sechs Uhr.|кого/що: den Wecker|кого/что: den Wecker
+- Ja, ich stehe den Wecker auf sechs Uhr.|stellen — ставити, stehen — стояти|stellen — ставить, stehen — стоять
+~ Yes, I'll sit the alarm clock for six.|set — поставити, sit — сидіти|set — поставить, sit — сидеть
+~ Yes, I'll set the alarm clock in six.|на шосту → for six|на шесть → for six
+E eine Uhr_reparieren|fix_a watch|полагодити годинник|починить часы|die Armbanduhr
+? Guten Tag! Was ist denn kaputt?|Hello! What's broken?|Добрий день! Що зламалося?|Добрый день! Что сломалось?|13
++ Können Sie diese Uhr reparieren?|Can you fix this watch?|Можете полагодити цей годинник?|Можете починить эти часы?
+- Können Sie dieser Uhr reparieren?|die Uhr → diese|die Uhr → diese
+- Können Sie diese Uhr repariert?|können + reparieren|können + reparieren
+~ Can you fixing this watch?|can + fix|can + fix
+~ Can you to fix this watch?|can + fix, без to|can + fix, без to
+E den Termin_eintragen|write down_the appointment|записати термін|записать срок|der Kalender
+? Ihre Uhr ist am Montag um drei fertig.|Your watch will be ready on Monday at three.|Ваш годинник буде готовий у понеділок о третій.|Ваши часы будут готовы в понедельник в три.|45
++ Gut, ich trage den Termin gleich ein.|OK, I'll write down the appointment right now.|Добре, одразу запишу.|Хорошо, сразу запишу.
+- Gut, ich eintrage den Termin gleich.|eintragen → trage … ein|eintragen → trage … ein
+- Gut, ich trage das Termin gleich ein.|der Termin → den|der Termin → den
+~ OK, I'll write up the appointment right now.|записати → write down|записать → write down
+~ OK, I'll right down the appointment right now.|писати → write|писать → write
+E auf die Uhr_schauen|look at_the clock|глянути на годинник|посмотреть на часы|die Standuhr
+? Wie spät ist es eigentlich?|What time is it, anyway?|А котра взагалі година?|А который вообще час?|23
++ Ich schaue auf die Uhr: halb vier.|I'm looking at the clock: it's three thirty.|Дивлюся на годинник: пів на четверту.|Смотрю на часы: половина четвёртого.
+- Ich schaue auf der Uhr: halb vier.|куди? → auf die Uhr|куда? → auf die Uhr
+- Ich schaue in die Uhr: halb vier.|на годинник → auf|на часы → auf
+~ I'm looking the clock: it's three thirty.|look at|look at
+~ I'm look at the clock: it's three thirty.|зараз → I'm looking|сейчас → I'm looking
+E durch die Lupe_sehen|look through_the magnifying glass|дивитися крізь лупу|смотреть через лупу|die Lupe
+? Diese Schraube ist winzig!|This screw is tiny!|Цей гвинтик крихітний!|Этот винтик крошечный!|13
++ Durch die Lupe sehe ich sie gut.|I can see it well through the magnifying glass.|Крізь лупу її добре видно.|Через лупу её хорошо видно.
+- Durch die Lupe ich sehe sie gut.|Дієслово на другому місці: sehe ich|Глагол на втором месте: sehe ich
+- Durch der Lupe sehe ich sie gut.|durch + Akkusativ: die|durch + Akkusativ: die
+~ I can see it good through the magnifying glass.|як? → well|как? → well
+~ I can saw it well through the magnifying glass.|can + see|can + see
+@ 6
+E Klavier_spielen|play_the piano|грати на піаніно|играть на пианино|das Klavier
+? Es ist so still hier ohne Musik!|It's so quiet here without music!|Так тихо тут без музики!|Так тихо здесь без музыки!|23
++ Soll ich Klavier spielen?|Should I play the piano?|Заграти на піаніно?|Сыграть на пианино?
+- Soll ich auf Klavier spielen?|Klavier spielen, без auf|Klavier spielen, без auf
+- Soll ich Klavier gespielt?|soll + spielen|soll + spielen
+~ Should I play on piano?|play the piano|play the piano
+~ Should I playing the piano?|should + play|should + play
+E ein Foto_zeigen|show_a photo|показати фото|показать фото|das Familienfoto
+? Ich habe vier Brüder!|I have four brothers!|У мене четверо братів!|У меня четыре брата!|34
++ Wirklich? Zeigst du mir ein Foto?|Really? Will you show me a photo?|Справді? Покажеш мені фото?|Правда? Покажешь мне фото?
+- Wirklich? Zeigst du mich ein Foto?|кому? → mir|кому? → mir
+- Wirklich? Zeigt du mir ein Foto?|du zeigst|du zeigst
+~ Really? Will you show I a photo?|кому? → me|кому? → me
+~ Really? Will you shows me a photo?|will + show|will + show
+E den Kuchen_schneiden|cut_the cake|порізати пиріг|порезать пирог|der Kuchen
+? Alle warten schon auf den Kuchen!|Everyone is waiting for the cake!|Усі вже чекають на пиріг!|Все уже ждут пирог!|25
++ Ich schneide ihn in acht Stücke.|I'll cut it into eight pieces.|Поріжу його на вісім шматків.|Порежу его на восемь кусков.
+- Ich schneide er in acht Stücke.|кого/що: ihn|кого/что: ihn
+- Ich schneide ihn in acht Stück.|вісім → Stücke|восемь → Stücke
+~ I'll cut it into eight piece.|eight → pieces|eight → pieces
+~ I'll cuts it into eight pieces.|will + cut|will + cut
+E Blumen in die Vase_stellen|put_flowers in the vase|поставити квіти у вазу|поставить цветы в вазу|die Vase
+? Oh, sind die Blumen für mich?|Oh, are these flowers for me?|О, це квіти для мене?|О, это цветы для меня?|13
++ Ja! Ich stelle sie in die Vase.|Yes! I'll put them in the vase.|Так! Поставлю їх у вазу.|Да! Поставлю их в вазу.
+- Ja! Ich stelle sie in der Vase.|куди? → in die Vase|куда? → in die Vase
+- Ja! Ich lege sie in die Vase.|квіти стоять → stellen|цветы стоят → stellen
+~ Yes! I'll put it in the vase.|flowers → them|flowers → them
+~ Yes! I'll putting them in the vase.|will + put|will + put
+E Radio_hören|listen to_the radio|слухати радіо|слушать радио|das Radio
+? Gleich kommt mein Lieblingslied!|My favorite song is coming on!|Зараз буде моя улюблена пісня!|Сейчас будет моя любимая песня!|23
++ Komm, wir hören Radio!|Come on, let's listen to the radio!|Ходімо послухаємо радіо!|Пойдём послушаем радио!
+- Komm, wir hören zu Radio!|Radio hören, без zu|Radio hören, без zu
+- Komm, wir hört Radio!|wir hören|wir hören
+~ Come on, let's listen the radio!|listen to|listen to
+~ Come on, let's listening to the radio!|let's + listen|let's + listen
+@ 7
+E einen Kaffee_bestellen|order_a coffee|замовити каву|заказать кофе|die Kaffeemaschine
+? Guten Morgen! Was bekommen Sie?|Good morning! What can I get you?|Доброго ранку! Що вам?|Доброе утро! Что вам?|34
++ Ich möchte einen Kaffee bestellen.|I'd like to order a coffee.|Хочу замовити каву.|Хочу заказать кофе.
+- Ich möchte ein Kaffee bestellen.|der Kaffee → einen|der Kaffee → einen
+- Ich möchte einen Kaffee bestelle.|möchte + bestellen|möchte + bestellen
+~ I'd like order a coffee.|would like to order|would like to order
+~ I'd like to order an coffee.|приголосний звук → a|согласный звук → a
+E am Fenster_sitzen|sit_by the window|сидіти біля вікна|сидеть у окна|das Fenster
+? Wo möchten Sie Platz nehmen?|Where would you like to sit?|Де бажаєте сісти?|Где хотите сесть?|34
++ Ich sitze gern am Fenster.|I like to sit by the window.|Люблю сидіти біля вікна.|Люблю сидеть у окна.
+- Ich sitze gern an das Fenster.|де? → am Fenster|где? → am Fenster
+- Ich setze gern am Fenster.|sitzen — сидіти, setzen — садити|sitzen — сидеть, setzen — сажать
+~ I like to sit to the window.|біля → by|у → by
+~ I like to seat by the window.|сидіти → sit|сидеть → sit
+E an der Theke_bezahlen|pay_at the counter|заплатити біля стійки|заплатить у стойки|die Theke
+? Möchten Sie schon gehen?|Would you like to leave already?|Ви вже йдете?|Вы уже уходите?|12
++ Ja, ich bezahle an der Theke.|Yes, I'll pay at the counter.|Так, заплачу біля стійки.|Да, заплачу у стойки.
+- Ja, ich bezahle an die Theke.|де? → an der Theke|где? → an der Theke
+- Ja, ich bezahlt an der Theke.|ich bezahle|ich bezahle
+~ Yes, I'll pay on the counter.|біля стійки → at|у стойки → at
+~ Yes, I'll paid at the counter.|will + pay|will + pay
+E den Tisch_abwischen|wipe_the table|витерти стіл|вытереть стол|der Tisch
+? Oh nein, da ist überall Milch!|Oh no, there's milk everywhere!|О ні, скрізь молоко!|О нет, везде молоко!|23
++ Kein Problem, ich wische den Tisch ab.|No problem, I'll wipe the table.|Не біда, витру стіл.|Не беда, вытру стол.
+- Kein Problem, ich abwische den Tisch.|abwischen → wische … ab|abwischen → wische … ab
+- Kein Problem, ich wische dem Tisch ab.|кого/що: den Tisch|кого/что: den Tisch
+~ No problem, I'll wiped the table.|will + wipe|will + wipe
+~ No problem, I'll white the table.|витерти → wipe|вытереть → wipe
+E ein Stück Kuchen_essen|have_a piece of cake|з’їсти шматок пирога|съесть кусок пирога|der Kuchen
+? Der Apfelkuchen ist noch warm!|The apple pie is still warm!|Яблучний пиріг іще теплий!|Яблочный пирог ещё тёплый!|34
++ Dann esse ich ein Stück Kuchen!|Then I'll have a piece!|Тоді з’їм шматочок!|Тогда съем кусочек!
+- Dann isst ich ein Stück Kuchen!|ich esse, er isst|ich esse, er isst
+- Dann esse ich einen Stück Kuchen!|das Stück → ein|das Stück → ein
+~ Then I'll have a peace!|piece — шматок, peace — мир|piece — кусок, peace — мир
+~ Then I'll having a piece!|will + have|will + have
+@ 8
+E den Schlüssel_verlieren|lose_the key|загубити ключ|потерять ключ|der Schlüssel
+? Warum können Sie nicht nach Hause?|Why can't you go home?|Чому ви не можете піти додому?|Почему вы не можете пойти домой?|35
++ Ich habe meinen Schlüssel verloren.|I lost my key.|Загубився мій ключ.|Потерялся мой ключ.
+- Ich habe meinen Schlüssel verliert.|verlieren → verloren|verlieren → verloren
+- Ich habe mein Schlüssel verloren.|кого/що: meinen|кого/что: meinen
+~ I losed my key.|lose → lost|lose → lost
+~ I have lose my key.|lose → lost|lose → lost
+E den Rucksack_vergessen|forget_the backpack|забути рюкзак|забыть рюкзак|der Rucksack
+? Was ist denn im Bus passiert?|What happened on the bus?|А що трапилося в автобусі?|А что случилось в автобусе?|35
++ Ich habe dort meinen Rucksack vergessen.|I forgot my backpack there.|Там забувся мій рюкзак.|Там остался мой рюкзак.
+- Ich bin dort meinen Rucksack vergessen.|vergessen → habe|vergessen → habe
+- Ich habe dort meinen Rucksack gevergessen.|vergessen, без ge-|vergessen, без ge-
+~ I forgetted my backpack there.|forget → forgot|forget → forgot
+~ I did forgot my backpack there.|forgot, без did|forgot, без did
+E auf die Klingel_drücken|ring_the bell|подзвонити у дзвінок|позвонить в звонок|die Klingel
+? Manchmal bin ich hinten im Lager.|Sometimes I'm in the back room.|Іноді я ззаду на складі.|Иногда я сзади на складе.|12
++ Dann drücke ich auf die Klingel.|Then I'll ring the bell.|Тоді подзвоню у дзвінок.|Тогда позвоню в звонок.
+- Dann drücke ich auf der Klingel.|куди? → auf die Klingel|куда? → auf die Klingel
+- Dann ich drücke auf die Klingel.|Дієслово на другому місці: dann drücke ich|Глагол на втором месте: dann drücke ich
+~ Then I'll ring to the bell.|ring the bell|ring the bell
+~ Then I'll rang the bell.|will + ring|will + ring
+E das Handy_suchen|look for_the phone|шукати телефон|искать телефон|das Handy
+? Sie sind ja ganz nervös! Was ist los?|You look so nervous! What's wrong?|Ви так хвилюєтеся! Що таке?|Вы так волнуетесь! В чём дело?|35
++ Ich suche mein Handy!|I'm looking for my phone!|Шукаю свій телефон!|Ищу свой телефон!
+- Ich suche nach mein Handy!|etwas suchen, без nach|etwas suchen, без nach
+- Ich suche meinen Handy!|das Handy → mein|das Handy → mein
+~ I'm looking my phone!|look for|look for
+~ I'm looking at my phone!|шукати → look for|искать → look for
+E die Brille_abholen|pick up_the glasses|забрати окуляри|забрать очки|die Brille
+? Gute Nachrichten: Ihre Brille ist da!|Good news: your glasses are here!|Гарна новина: ваші окуляри тут!|Хорошая новость: ваши очки здесь!|23
++ Super, ich hole sie heute ab!|Great, I'll pick them up today!|Супер, заберу їх сьогодні!|Супер, заберу их сегодня!
+- Super, ich abhole sie heute!|abholen → hole … ab|abholen → hole … ab
+- Super, ich hole ihn heute ab!|die Brille → sie|die Brille → sie
+~ Great, I'll pick it up today!|glasses → them|glasses → them
+~ Great, I'll pick up them today!|pick them up|pick them up
+@ 9
+E die Kerzen_ausblasen|blow out_the candles|задути свічки|задуть свечи|die Kerze
+? Und was mache ich jetzt mit der Torte?|And what do I do with the cake now?|А що мені тепер робити з тортом?|А что мне теперь делать с тортом?|23
++ Du musst die Kerzen ausblasen!|You have to blow out the candles!|Треба задути свічки!|Нужно задуть свечи!
+- Du musst die Kerzen ausgeblasen!|muss + ausblasen|muss + ausblasen
+- Du muss die Kerzen ausblasen!|du musst|du musst
+~ You have to blow up the candles!|задути → blow out|задуть → blow out
+~ You have blow out the candles!|have to|have to
+E das Geschenk_auspacken|open_the present|розгорнути подарунок|развернуть подарок|das Geschenk
+? Ist das große da für mich?|Is that big one for me?|Оцей великий — мені?|Вон тот большой — мне?|15
++ Ja, pack das Geschenk aus!|Yes, open the present!|Так, розгортай подарунок!|Да, разворачивай подарок!
+- Ja, auspack das Geschenk!|auspacken → pack … aus|auspacken → pack … aus
+- Ja, pack der Geschenk aus!|das Geschenk|das Geschenk
+~ Yes, opens the present!|Наказ: open|Приказ: open
+~ Yes, open the presence!|подарунок → present|подарок → present
+E Geburtstag_feiern|celebrate_a birthday|святкувати день народження|праздновать день рождения|der Kalender
+? Und wann ist dein großer Tag?|And when is your big day?|А коли твій великий день?|А когда твой большой день?|15
++ Im Mai. Dann feiere ich Geburtstag!|In May. That's when I celebrate my birthday!|У травні. Тоді й святкую день народження!|В мае. Тогда и праздную день рождения!
+- In Mai. Dann feiere ich Geburtstag!|місяць → im|месяц → im
+- Im Mai. Dann ich feiere Geburtstag!|Дієслово на другому місці: dann feiere ich|Глагол на втором месте: dann feiere ich
+~ On May. That's when I celebrate my birthday!|місяць → in|месяц → in
+~ In May. That's when I celebrates my birthday!|I celebrate|I celebrate
+E ein Lied_singen|sing_a song|заспівати пісню|спеть песню|die Torte
+? Die Torte kommt! Was machen wir alle?|Here comes the cake! What do we all do?|Несуть торт! Що ми всі робимо?|Несут торт! Что мы все делаем?|25
++ Wir singen ein Lied für dich!|We'll sing a song for you!|Ми співаємо тобі пісню!|Мы поём тебе песню!
+- Wir singen einen Lied für dich!|das Lied → ein|das Lied → ein
+- Wir singen ein Lied für dir!|für + Akkusativ: dich|für + Akkusativ: dich
+~ We'll sing a song for your!|для тебе → for you|для тебя → for you
+~ We'll sang a song for you!|will + sing|will + sing
+E Saft_einschenken|pour_some juice|налити соку|налить сока|der Saft
+? Mein Glas ist schon wieder leer!|My glass is empty again!|Моя склянка знову порожня!|Мой стакан опять пустой!|14
++ Warte, ich schenke dir Saft ein.|Wait, I'll pour you some juice.|Чекай, наллю тобі соку.|Подожди, налью тебе сока.
+- Warte, ich schenke dich Saft ein.|кому? → dir|кому? → dir
+- Warte, ich schenke dir Saft.|schenken — подарувати, einschenken — налити|schenken — подарить, einschenken — налить
+~ Wait, I'll pour your some juice.|кому? → you|кому? → you
+~ Wait, I'll poor you some juice.|налити → pour|налить → pour
+@ 10
+E den Regenschirm_mitnehmen|take_the umbrella|взяти парасольку|взять зонт|der Regenschirm
+? Am Nachmittag regnet es stark!|It's going to rain hard this afternoon!|Після обіду буде сильний дощ!|После обеда будет сильный дождь!|45
++ Dann nehme ich den Regenschirm mit.|Then I'll take the umbrella.|Тоді візьму парасольку.|Тогда возьму зонт.
+- Dann nehme ich der Regenschirm mit.|кого/що: den|кого/что: den
+- Dann mitnehme ich den Regenschirm.|mitnehmen → nehme … mit|mitnehmen → nehme … mit
+~ Then I'll take the umbrella with.|take the umbrella|take the umbrella
+~ Then I'll took the umbrella.|will + take|will + take
+E die Mütze_aufsetzen|put on_the hat|вдягнути шапку|надеть шапку|die Mütze
+? Der Wind ist heute eiskalt!|The wind is freezing today!|Вітер сьогодні крижаний!|Ветер сегодня ледяной!|45
++ Gut, ich setze die Mütze auf.|OK, I'll put on the hat.|Добре, вдягну шапку.|Хорошо, надену шапку.
+- Gut, ich ziehe die Mütze an.|шапку → aufsetzen|шапку → aufsetzen
+- Gut, ich aufsetze die Mütze.|aufsetzen → setze … auf|aufsetzen → setze … auf
+~ OK, I'll put in the hat.|вдягнути → put on|надеть → put on
+~ OK, I'll putting on the hat.|will + put|will + put
+E die Stiefel_anziehen|put on_the boots|взути чоботи|обуть сапоги|die Stiefel
+? Der Weg um den See ist ganz nass.|The path around the lake is all wet.|Стежка навколо озера зовсім мокра.|Тропа вокруг озера совсем мокрая.|24
++ Dann ziehe ich die Stiefel an.|Then I'll put on the boots.|Тоді взую чоботи.|Тогда обую сапоги.
+- Dann ziehe ich die Stiefel aus.|an — взути, aus — роззути|an — обуть, aus — разуть
+- Dann ich ziehe die Stiefel an.|Дієслово на другому місці: dann ziehe ich|Глагол на втором месте: dann ziehe ich
+~ Then I'll take off the boots.|put on — взути, take off — роззути|put on — обуть, take off — разуть
+~ Then I'll puts on the boots.|will + put|will + put
+E die Temperatur_messen|check_the temperature|виміряти температуру|измерить температуру|das Thermometer
+? Ist es schon unter null?|Is it below freezing yet?|Уже нижче нуля?|Уже ниже нуля?|15
++ Moment, ich messe die Temperatur.|Just a moment, I'll check the temperature.|Хвилинку, виміряю температуру.|Минутку, измерю температуру.
+- Moment, ich misst die Temperatur.|ich messe, er misst|ich messe, er misst
+- Moment, ich messe der Temperatur.|кого/що: die Temperatur|кого/что: die Temperatur
+~ Just a moment, I'll checked the temperature.|will + check|will + check
+~ Just a moment, I'll cheque the temperature.|перевірити → check|проверить → check
+E auf den Berg_steigen|climb_the mountain|піднятися на гору|подняться на гору|der Berg
+? Und morgen scheint endlich die Sonne!|And tomorrow the sun will finally shine!|А завтра нарешті буде сонце!|А завтра наконец будет солнце!|12
++ Super, dann steige ich auf den Berg!|Great, then I'll climb the mountain!|Супер, тоді піднімуся на гору!|Супер, тогда поднимусь на гору!
+- Super, dann steige ich auf dem Berg!|куди? → auf den Berg|куда? → auf den Berg
+- Super, dann steigt ich auf den Berg!|ich steige|ich steige
+~ Great, then I'll climb on the mountain up!|climb the mountain|climb the mountain
+~ Great, then I'll climbed the mountain!|will + climb|will + climb

@@ -1,13 +1,17 @@
 # Поручения и встречи маршрута дня сразу на двух языках. bau.py разворачивает: немецкое N, английское N+100. Номера 51–70 — встречи (одна остановка, в конце подарок).
 # ! N|тема:предмет (значок)|uk|ru|награда   G провожатый-id:имя|EN имя   ? > H + Z P  de|en|uk|ru   - de|почему uk|ru   ~ en|почему uk|ru   S место|id:имя|EN имя
 # B тема:предмет|полуширина — вырезать картинку вещи   F de|en|uk|ru|предмет[|u|v] — найти (место берётся из сцены)   N предмет   W de|en|uk|ru|предмет — отдать   K предмет|цена|de|en|uk|ru — купить   P — подарок
-# V f/m|de|en|uk|ru — приветствие на второй остановке маршрута   M de|en|uk|ru — слова Мии перед остановкой 2 и 3
+# V f/m|de|en|uk|ru — приветствие на второй остановке маршрута   U f/m|… — приветствие, когда ученик вернулся (второй слой места)   M de|en|uk|ru — слова Мии перед остановкой 2 и 3
 V f|Guten Tag! Mir fehlen heute die Wörter!|Hello! I just can't find the words today!|Добрий день! Сьогодні мені бракує слів!|Добрый день! Сегодня мне не хватает слов!
 V f|Hallo! Wie heißt das alles noch mal?|Hi! What are all these things called again?|Привіт! Як же це все називається?|Привет! Как же всё это называется?
 V f|Hallo! Ich suche die richtigen Wörter. Hilfe!|Hi! I'm looking for the right words. Help!|Привіт! Шукаю правильні слова. Рятуйте!|Привет! Ищу правильные слова. Спасайте!
 V m|Oh, hallo! Mein Kopf ist heute ganz leer!|Oh, hi! My head is completely empty today!|О, вітаю! Голова сьогодні зовсім порожня!|О, привет! Голова сегодня совсем пустая!
 V m|Hallo! Heute vergesse ich jedes zweite Wort!|Hello! I keep forgetting every other word today!|Привіт! Сьогодні забуваю кожне друге слово!|Привет! Сегодня забываю каждое второе слово!
 V m|Guten Tag! Wie heißt das doch gleich?|Hello! What's that called again?|Добрий день! Як же воно називається?|Добрый день! Как же это называется?
+U f|Hallo! Schön, dass wir uns wiedersehen!|Hello! How nice to see you again!|Привіт! Як гарно знову бачитися!|Привет! Как хорошо снова увидеться!
+U f|Na so was, bekannter Besuch! Willkommen!|Look who's here! Welcome back!|Оце так, знайоме обличчя! Вітаю!|Вот это да, знакомое лицо! Добро пожаловать!
+U m|Ah, ein bekanntes Gesicht! Willkommen zurück!|Ah, a familiar face! Welcome back!|А, знайоме обличчя! З поверненням!|А, знакомое лицо! С возвращением!
+U m|Oh, hallo! Gut, dass jemand kommt!|Oh, hello! I'm glad someone's here!|О, привіт! Добре, що хтось прийшов!|О, привет! Хорошо, что кто-то пришёл!
 M Weiter geht's! Die zweite Station wartet schon.|Let's keep going! The second stop is waiting.|Ходімо далі! Друга зупинка вже чекає.|Идём дальше! Вторая остановка уже ждёт.
 M Und jetzt kommt eine Überraschung!|And now there's a surprise!|А тепер — сюрприз!|А теперь — сюрприз!
 B 13:das Brot|.05
