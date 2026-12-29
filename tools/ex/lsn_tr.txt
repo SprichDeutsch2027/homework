@@ -912,3 +912,13 @@ sich zu dritt die Miete teilen | ділити оренду на трьох | д�
 Socken mitten im Flur liegen lassen | залишити шкарпетки посеред коридору | оставить носки посреди коридора
 sich beim Abwasch abwechseln | мити посуд по черзі | мыть посуду по очереди
 alle Joghurts mit Namen beschriften | підписати всі йогурти іменами | подписать все йогурты именами
+Filialen miteinander vergleichen | порівнювати філії між собою | сравнивать филиалы между собой
+auf die Auslastung achten | звертати увагу на завантаженість | обращать внимание на загруженность
+Die Produktivität ist also doppelt so hoch. | Отже, продуктивність удвічі вища. | Значит, производительность вдвое выше.
+Schritt für Schritt vorgehen | діяти крок за кроком | действовать шаг за шагом
+aus Daten Empfehlungen ableiten | виводити рекомендації з даних | выводить рекомендации из данных
+ein konkretes Beispiel nennen | навести конкретний приклад | привести конкретный пример
+freie Ressourcen nutzen | використовувати вільні ресурси | использовать свободные ресурсы
+Wer macht bei Ihnen die Personalbedarfsplanung? | Хто у вас планує потребу в персоналі? | Кто у вас планирует потребность в персонале?
+In der Anzeige steht auch „Prozessoptimierung“. | В оголошенні також написано «оптимізація процесів». | В объявлении также написано «оптимизация процессов».
+Ich habe aus den Daten konkrete Empfehlungen abgeleitet. | Я вивела з даних конкретні рекомендації. | Я вывела из данных конкретные рекомендации.

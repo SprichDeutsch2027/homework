@@ -1,5 +1,31 @@
 [
 {
+"slug": "de904_U4_B1_2026-12-29",
+"title": "Interview 4 · Projekt 2: Filialproduktivität und Personalbedarf",
+"stufe": "Interview 4/8 · B1→B2",
+"level": "B1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de904_U4_B1_2026-12-29.html",
+"for": [
+"47cb24d432fe"
+],
+"read": {
+"t": "Die Schlange um zehn",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Anruf aus der Schlange",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "de91_U14_A2_2026-12-29",
 "title": "WG-Leben & Putzplan · урок 14",
 "stufe": "A2",
@@ -33,32 +59,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "de904_U4_B1_2026-12-29",
-"title": "Interview 4 · Projekt 2: Filialproduktivität und Personalbedarf",
-"stufe": "Interview 4/8 · B1→B2",
-"level": "B1",
-"date": "2026-12-29",
-"date_h": "29.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/de904_U4_B1_2026-12-29.html",
-"for": [
-"47cb24d432fe"
-],
-"read": {
-"t": "Die Schlange um zehn",
-"a": 0,
-"v": 1
-},
-"talk": {
-"t": "Anruf aus der Schlange",
-"a": 0,
-"v": 1
-}
 },
 {
 "slug": "de18_U16_Starter_2026-12-29",
