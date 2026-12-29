@@ -1,0 +1,317 @@
+{
+ "slug": "en11_U7_A1_2026-12-29",
+ "date": "2026-12-29",
+ "date_h": "29.12.2026",
+ "id": "en11_U7",
+ "level": "A1",
+ "title": "My Apartment: Rooms · lesson 7",
+ "stufe": "A1",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "an apartment",
+   "f": "/əˈpɑːrtmənt/ (→ an apartment building)",
+   "tr": "квартира",
+   "ex": "Our apartment is quiet.",
+   "ext": "Наша квартира тихая.",
+   "k": "c"
+  },
+  {
+   "w": "a house",
+   "f": "/haʊs/ (houses /ˈhaʊzɪz/)",
+   "tr": "дом (отдельный)",
+   "ex": "This house is very old.",
+   "ext": "Этот дом очень старый.",
+   "k": "c"
+  },
+  {
+   "w": "a kitchen",
+   "f": "/ˈkɪtʃən/ (in the kitchen)",
+   "tr": "кухня",
+   "ex": "The kitchen is small.",
+   "ext": "Кухня маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "a bathroom",
+   "f": "/ˈbæθruːm/ (в США — и ванная, и туалет)",
+   "tr": "ванная комната",
+   "ex": "The bathroom is white.",
+   "ext": "Ванная белая.",
+   "k": "c"
+  },
+  {
+   "w": "a bedroom",
+   "f": "/ˈbedruːm/ (a bed + a room)",
+   "tr": "спальня",
+   "ex": "Her bedroom is dark.",
+   "ext": "Её спальня тёмная.",
+   "k": "c"
+  },
+  {
+   "w": "a living room",
+   "f": "/ˈlɪvɪŋ ruːm/",
+   "tr": "гостиная",
+   "ex": "We have a big living room.",
+   "ext": "У нас большая гостиная.",
+   "k": "c"
+  },
+  {
+   "w": "a toilet",
+   "f": "/ˈtɔɪlət/ (сам унитаз; комната — a bathroom)",
+   "tr": "унитаз",
+   "ex": "The toilet is clean.",
+   "ext": "Унитаз чистый.",
+   "k": "c"
+  },
+  {
+   "w": "an elevator",
+   "f": "/ˈelɪveɪtər/ (take the elevator)",
+   "tr": "лифт",
+   "ex": "The elevator is slow.",
+   "ext": "Лифт медленный.",
+   "k": "c"
+  },
+  {
+   "w": "a yard",
+   "f": "/jɑːrd/ (in the yard)",
+   "tr": "двор (у дома)",
+   "ex": "Their yard is green.",
+   "ext": "Их двор зелёный.",
+   "k": "c"
+  },
+  {
+   "w": "a front door",
+   "f": "/ˌfrʌnt ˈdɔːr/ (at the front door)",
+   "tr": "входная дверь",
+   "ex": "Our front door is red.",
+   "ext": "Наша входная дверь красная.",
+   "k": "c"
+  },
+  {
+   "w": "a window",
+   "f": "/ˈwɪndoʊ/ (look out the window)",
+   "tr": "окно",
+   "ex": "Open the window, please.",
+   "ext": "Открой окно, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "a cabinet",
+   "f": "/ˈkæbɪnət/ (не «кабинет»: кабинет — an office)",
+   "tr": "шкаф",
+   "ex": "The cabinet is empty.",
+   "ext": "Шкаф пустой.",
+   "k": "c"
+  },
+  {
+   "w": "a shower",
+   "f": "/ˈʃaʊər/ (take a shower)",
+   "tr": "душ",
+   "ex": "I like a long shower.",
+   "ext": "Я люблю долгий душ.",
+   "k": "c"
+  },
+  {
+   "w": "a key",
+   "f": "/kiː/ (keys; the key to the door)",
+   "tr": "ключ",
+   "ex": "I have one key.",
+   "ext": "У меня один ключ.",
+   "k": "c"
+  },
+  {
+   "w": "a light",
+   "f": "/laɪt/ (turn on the light ↔ turn off the light)",
+   "tr": "свет; лампа",
+   "ex": "The light is yellow.",
+   "ext": "Свет жёлтый.",
+   "k": "c"
+  },
+  {
+   "w": "a shelf",
+   "f": "/ʃelf/ (shelves /ʃelvz/)",
+   "tr": "полка",
+   "ex": "The shelf is long.",
+   "ext": "Полка длинная.",
+   "k": "s"
+  },
+  {
+   "w": "a corner",
+   "f": "/ˈkɔːrnər/ (in the corner)",
+   "tr": "угол",
+   "ex": "The TV is in the corner.",
+   "ext": "Телевизор в углу.",
+   "k": "s"
+  },
+  {
+   "w": "a hall",
+   "f": "/hɔːl/ (in the hall)",
+   "tr": "коридор, прихожая",
+   "ex": "The hall is long and dark.",
+   "ext": "Коридор длинный и тёмный.",
+   "k": "s"
+  },
+  {
+   "w": "look for",
+   "f": "/ˈlʊk fɔːr/ (look for my phone)",
+   "tr": "искать",
+   "ex": "I look for my glasses every day.",
+   "ext": "Я каждый день ищу очки.",
+   "k": "s"
+  },
+  {
+   "w": "bright",
+   "f": "/braɪt/ (↔ dark)",
+   "tr": "светлый, яркий",
+   "ex": "The room is very bright.",
+   "ext": "Комната очень светлая.",
+   "k": "s"
+  },
+  {
+   "w": "comfortable",
+   "f": "/ˈkʌmftərbəl/ (→ comfort)",
+   "tr": "удобный",
+   "ex": "My shoes are comfortable.",
+   "ext": "Мои туфли удобные.",
+   "k": "s"
+  },
+  {
+   "w": "cozy",
+   "f": "/ˈkoʊzi/",
+   "tr": "уютный",
+   "ex": "This café is so cozy.",
+   "ext": "Это кафе такое уютное.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "an apartment",
+   "uk": "квартира",
+   "ru": "квартира"
+  },
+  {
+   "w": "a house",
+   "uk": "будинок (окремий)",
+   "ru": "дом (отдельный)"
+  },
+  {
+   "w": "a kitchen",
+   "uk": "кухня",
+   "ru": "кухня"
+  },
+  {
+   "w": "a bathroom",
+   "uk": "ванна кімната",
+   "ru": "ванная комната"
+  },
+  {
+   "w": "a bedroom",
+   "uk": "спальня",
+   "ru": "спальня"
+  },
+  {
+   "w": "a living room",
+   "uk": "вітальня",
+   "ru": "гостиная"
+  },
+  {
+   "w": "a toilet",
+   "uk": "унітаз",
+   "ru": "унитаз"
+  },
+  {
+   "w": "an elevator",
+   "uk": "ліфт",
+   "ru": "лифт"
+  },
+  {
+   "w": "a yard",
+   "uk": "двір (біля будинку)",
+   "ru": "двор (у дома)"
+  },
+  {
+   "w": "a front door",
+   "uk": "вхідні двері",
+   "ru": "входная дверь"
+  },
+  {
+   "w": "a window",
+   "uk": "вікно",
+   "ru": "окно"
+  },
+  {
+   "w": "a cabinet",
+   "uk": "шафа",
+   "ru": "шкаф"
+  },
+  {
+   "w": "a shower",
+   "uk": "душ",
+   "ru": "душ"
+  },
+  {
+   "w": "a key",
+   "uk": "ключ",
+   "ru": "ключ"
+  },
+  {
+   "w": "a light",
+   "uk": "світло; лампа",
+   "ru": "свет; лампа"
+  },
+  {
+   "w": "a shelf",
+   "uk": "полиця",
+   "ru": "полка"
+  },
+  {
+   "w": "a corner",
+   "uk": "куток, ріг",
+   "ru": "угол"
+  },
+  {
+   "w": "a hall",
+   "uk": "коридор, передпокій",
+   "ru": "коридор, прихожая"
+  },
+  {
+   "w": "look for",
+   "uk": "шукати",
+   "ru": "искать"
+  },
+  {
+   "w": "bright",
+   "uk": "світлий, яскравий",
+   "ru": "светлый, яркий"
+  },
+  {
+   "w": "comfortable",
+   "uk": "зручний",
+   "ru": "удобный"
+  },
+  {
+   "w": "cozy",
+   "uk": "затишний",
+   "ru": "уютный"
+  }
+ ],
+ "read": {
+  "t": "The Yellow Key",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "A Shelf for You",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/en11_U7_A1_2026-12-29.html"
+}

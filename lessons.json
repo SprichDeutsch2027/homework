@@ -1,5 +1,52 @@
 [
 {
+"slug": "en11_U7_A1_2026-12-29",
+"title": "My Apartment: Rooms · lesson 7",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/en11_U7_A1_2026-12-29.html",
+"read": {
+"t": "The Yellow Key",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "A Shelf for You",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "a2_7_A2_2026-12-29",
+"title": "Umzug & Möbel · Goethe A2 · урок 7",
+"stufe": "Goethe A2 · S1",
+"level": "A2",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/a2_U7_hw_A2.html",
+"sec": "goethe",
+"read": {
+"t": "Der letzte Karton",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Paul und deine Wohnung",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "a2_2_A2_2026-12-29",
 "title": "Tagesablauf & Freizeit · Goethe A2 · урок 2",
 "stufe": "Goethe A2 · S1",
@@ -39,6 +86,29 @@
 "t": "Leonie braucht Möbel",
 "a": 0,
 "v": 1
+}
+},
+{
+"slug": "epd6_B2_2026-12-28",
+"title": "Wohnen und Tourismus · ЕПД B2+ · урок 6",
+"stufe": "ЕПД B2+ · VWU Wien",
+"level": "B2",
+"date": "2026-12-28",
+"date_h": "28.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/epd_U6_hw_B2.html",
+"sec": "goethe",
+"for": [
+"936879737107"
+],
+"talk": {
+"t": "Jonas und das Gästezimmer",
+"a": 12,
+"v": 4,
+"n": 1
 }
 },
 {
@@ -137,25 +207,6 @@
 },
 "talk": {
 "t": "Pst, ein Geheimnis!",
-"a": 0,
-"v": 1
-}
-},
-{
-"slug": "epd6_B2_2026-12-28",
-"title": "Wohnen und Tourismus · ЕПД B2+ · урок 6",
-"stufe": "ЕПД B2+ · VWU Wien",
-"level": "B2",
-"date": "2026-12-28",
-"date_h": "28.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/epd_U6_hw_B2.html",
-"sec": "goethe",
-"talk": {
-"t": "Jonas und das Gästezimmer",
 "a": 0,
 "v": 1
 }
@@ -276,6 +327,29 @@
 }
 },
 {
+"slug": "epd5_B2_2026-12-26",
+"title": "Beziehungen und Engagement · ЕПД B2+ · урок 5",
+"stufe": "ЕПД B2+ · VWU Wien",
+"level": "B2",
+"date": "2026-12-26",
+"date_h": "26.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/epd_U5_hw_B2.html",
+"sec": "goethe",
+"for": [
+"936879737107"
+],
+"talk": {
+"t": "Ein Abend mit Mira",
+"a": 12,
+"v": 2,
+"n": 1
+}
+},
+{
 "slug": "dtz7_B1_2026-12-26",
 "title": "Nachbarn & Hausordnung · DTZ урок 7",
 "stufe": "DTZ B1 · S1",
@@ -290,25 +364,6 @@
 "sec": "goethe",
 "talk": {
 "t": "Das Hausfest planen",
-"a": 0,
-"v": 1
-}
-},
-{
-"slug": "epd5_B2_2026-12-26",
-"title": "Beziehungen und Engagement · ЕПД B2+ · урок 5",
-"stufe": "ЕПД B2+ · VWU Wien",
-"level": "B2",
-"date": "2026-12-26",
-"date_h": "26.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/epd_U5_hw_B2.html",
-"sec": "goethe",
-"talk": {
-"t": "Ein Abend mit Mira",
 "a": 0,
 "v": 1
 }
@@ -708,6 +763,23 @@
 "sec": "goethe"
 },
 {
+"slug": "epd4_B2_2026-12-20",
+"title": "Konsum und Umwelt · ЕПД B2+ · урок 4",
+"stufe": "ЕПД B2+ · VWU Wien",
+"level": "B2",
+"date": "2026-12-20",
+"date_h": "20.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/epd_U4_hw_B2.html",
+"sec": "goethe",
+"for": [
+"936879737107"
+]
+},
+{
 "slug": "de96_U14_A2_2026-12-20",
 "title": "Schwimmbad & See · урок 14",
 "stufe": "A2",
@@ -745,20 +817,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/en29_U14_A2_2026-12-20.html"
-},
-{
-"slug": "epd4_B2_2026-12-20",
-"title": "Konsum und Umwelt · ЕПД B2+ · урок 4",
-"stufe": "ЕПД B2+ · VWU Wien",
-"level": "B2",
-"date": "2026-12-20",
-"date_h": "20.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/epd_U4_hw_B2.html",
-"sec": "goethe"
 },
 {
 "slug": "de902_U2_B1_2026-12-20",
