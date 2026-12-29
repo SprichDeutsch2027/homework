@@ -1,0 +1,301 @@
+# Разговор на любую тему списка (stadt/besuch.js): T номер голос|вопрос de|en|uk|ru, затем три честных ответа A de|en|uk|ru — верны все, ученик выбирает свой и собирает фразу сам
+T 1 f|Wie begrüßt man sich bei euch zu Hause?|How do people greet each other where you're from?|Як у вас удома вітаються?|Как у вас дома здороваются?
+A Wir umarmen uns.|We hug each other.|Ми обіймаємося.|Мы обнимаемся.
+A Wir geben uns die Hand.|We shake hands.|Ми тиснемо одне одному руку.|Мы пожимаем друг другу руку.
+A Wir sagen einfach Hallo.|We just say hello.|Просто кажемо «привіт».|Просто говорим «привет».
+T 2 m|Welche Sprachen sprichst du mit deiner Familie?|What languages do you speak with your family?|Якими мовами ти говориш із родиною?|На каких языках ты говоришь с семьёй?
+A Zu Hause sprechen wir Ukrainisch.|We speak Ukrainian at home.|Удома ми говоримо українською.|Дома мы говорим на украинском.
+A Zu Hause sprechen wir zwei Sprachen.|We speak two languages at home.|Удома ми говоримо двома мовами.|Дома мы говорим на двух языках.
+A Mit den Kindern übe ich Deutsch.|I practice English with the kids.|З дітьми я тренуюся говорити новою мовою.|С детьми я тренируюсь говорить на новом языке.
+T 3 f|Muss man deinen Namen oft buchstabieren?|Do you often have to spell your name?|Чи часто доводиться казати твоє ім’я по літерах?|Часто приходится диктовать твоё имя по буквам?
+A Ja, bei jedem Anruf!|Yes, on every call!|Так, щоразу телефоном!|Да, при каждом звонке!
+A Nein, er ist ganz einfach.|No, it's really easy.|Ні, воно зовсім просте.|Нет, оно совсем простое.
+A Nur meinen Nachnamen.|Just my last name.|Лише прізвище.|Только фамилию.
+T 4 m|Was war dein bester günstiger Kauf?|What's the best cheap thing you ever bought?|Яка твоя найкраща дешева покупка?|Какая твоя лучшая дешёвая покупка?
+A Eine Lampe für fünf Euro.|A lamp for five euros.|Лампа за п’ять євро.|Лампа за пять евро.
+A Ein Fahrrad vom Flohmarkt.|A bike from the flea market.|Велосипед із блошиного ринку.|Велосипед с блошиного рынка.
+A Warme Schuhe im Sommer.|Warm shoes in the summer.|Теплі черевики влітку.|Тёплые ботинки летом.
+T 5 f|Welcher Wochentag gefällt dir am besten?|Which day of the week do you like best?|Який день тижня тобі подобається найбільше?|Какой день недели тебе нравится больше всего?
+A Der Freitag, dann beginnt das Wochenende.|Friday, that's when the weekend starts.|П’ятниця, тоді починаються вихідні.|Пятница, тогда начинаются выходные.
+A Der Sonntag, da schlafe ich lange.|Sunday, that's when I sleep in.|Неділя, тоді я довго сплю.|Воскресенье, тогда я долго сплю.
+A Der Montag, da beginnt etwas Neues.|Monday, that's when something new starts.|Понеділок, тоді починається щось нове.|Понедельник, тогда начинается что-то новое.
+T 6 m|Wer erzählt in deiner Familie die besten Geschichten?|Who tells the best stories in your family?|Хто у твоїй родині розповідає найкращі історії?|Кто в твоей семье рассказывает лучшие истории?
+A Meine Oma, ganz klar.|My grandma, for sure.|Звісно, бабуся.|Конечно, бабушка.
+A Mein Onkel, aber die Hälfte stimmt nicht.|My uncle, but half of it isn't true.|Дядько, але половина — неправда.|Дядя, но половина — неправда.
+A Bei uns reden alle gleichzeitig!|At our house everybody talks at once!|У нас говорять усі одразу!|У нас говорят все сразу!
+T 7 f|Was bestellst du immer im Café?|What do you always order at a café?|Що ти завжди замовляєш у кав’ярні?|Что ты всегда заказываешь в кафе?
+A Einen Kaffee ohne Zucker.|A coffee without sugar.|Каву без цукру.|Кофе без сахара.
+A Einen Tee mit Zitrone.|A tea with lemon.|Чай із лимоном.|Чай с лимоном.
+A Jedes Mal etwas Neues.|Something new every time.|Щоразу щось нове.|Каждый раз что-то новое.
+T 8 m|Welche Farbe hat deine Lieblingsjacke?|What color is your favorite jacket?|Якого кольору твоя улюблена куртка?|Какого цвета твоя любимая куртка?
+A Sie ist schwarz wie fast alles.|It's black like almost everything.|Чорна, як і майже все.|Чёрная, как и почти всё.
+A Sie ist gelb, man sieht mich überall.|It's yellow, you can see me everywhere.|Жовта, мене видно звідусіль.|Жёлтая, меня видно отовсюду.
+A Sie ist blau und schon sehr alt.|It's blue and already very old.|Синя й уже дуже стара.|Синяя и уже очень старая.
+T 9 f|Wie feierst du am liebsten deinen Geburtstag?|How do you like to celebrate your birthday?|Як ти найбільше любиш святкувати день народження?|Как ты больше всего любишь отмечать день рождения?
+A Mit Freunden und viel Musik.|With friends and lots of music.|З друзями і гучною музикою.|С друзьями и громкой музыкой.
+A Ganz ruhig, nur mit der Familie.|Very quietly, just with family.|Спокійно, лише з родиною.|Спокойно, только с семьёй.
+A Ich fahre an diesem Tag gern weg.|I like to go away on that day.|Люблю цього дня кудись поїхати.|Люблю в этот день куда-нибудь уехать.
+T 10 m|Bei welchem Wetter hast du gute Laune?|What kind of weather puts you in a good mood?|За якої погоди в тебе гарний настрій?|При какой погоде у тебя хорошее настроение?
+A Wenn die Sonne scheint.|When the sun is shining.|Коли світить сонце.|Когда светит солнце.
+A Wenn es draußen schneit.|When it's snowing outside.|Коли надворі сніг.|Когда на улице снег.
+A Bei Regen, dann lese ich.|When it rains, because then I read.|Коли дощ, тоді я читаю.|Когда дождь, тогда я читаю.
+T 11 f|Welches Zimmer magst du zu Hause am liebsten?|Which room at home do you like best?|Яка кімната вдома тобі найбільше до душі?|Какая комната дома тебе больше всего по душе?
+A Die Küche, da sitzen immer alle.|The kitchen, everybody always sits there.|Кухня, там завжди всі сидять.|Кухня, там всегда все сидят.
+A Mein Zimmer, da ist es ruhig.|My room, it's quiet there.|Моя кімната, там тихо.|Моя комната, там тихо.
+A Den Balkon, auch im Winter.|The balcony, even in winter.|Балкон, навіть узимку.|Балкон, даже зимой.
+T 12 m|Welches Möbelstück gibst du nie weg?|Which piece of furniture will you never give away?|З якими меблями ти ніколи не розлучишся?|С какой мебелью ты никогда не расстанешься?
+A Den alten Sessel von meinem Opa.|My grandpa's old armchair.|Зі старим дідусевим кріслом.|Со старым дедушкиным креслом.
+A Mein bequemes Bett.|My comfortable bed.|З моїм зручним ліжком.|С моей удобной кроватью.
+A Keins, ich ziehe zu oft um.|None, I move too often.|З будь-якими: я часто переїжджаю.|С любой: я часто переезжаю.
+T 13 f|Kaufst du mit einem Einkaufszettel ein?|Do you shop with a list?|Ти ходиш по покупки зі списком?|Ты ходишь за покупками со списком?
+A Ja, sonst vergesse ich die Hälfte.|Yes, otherwise I forget half of it.|Так, інакше забуду половину.|Да, иначе забуду половину.
+A Ja, aber ich lasse ihn oft zu Hause.|Yes, but I often leave it at home.|Так, але часто лишаю його вдома.|Да, но часто оставляю его дома.
+A Nein, ich kaufe, was gut aussieht.|No, I buy whatever looks good.|Ні, беру те, що гарне на вигляд.|Нет, беру то, что хорошо выглядит.
+T 14 m|Bringst du leere Flaschen immer zurück?|Do you always return empty bottles?|Ти завжди здаєш порожні пляшки?|Ты всегда сдаёшь пустые бутылки?
+A Ja, davon kaufe ich Schokolade.|Yes, I buy chocolate with the money.|Так, на ці гроші купую шоколад.|Да, на эти деньги покупаю шоколад.
+A Erst, wenn die Tasche voll ist.|Only when the bag is full.|Лише коли сумка повна.|Только когда сумка полная.
+A Ich trinke lieber Wasser aus der Leitung.|I'd rather drink tap water.|Я краще п’ю воду з крана.|Я лучше пью воду из крана.
+T 15 f|Bist du morgens schnell oder langsam?|Are you fast or slow in the morning?|Зранку ти швидко збираєшся чи повільно?|Утром ты собираешься быстро или медленно?
+A Sehr schnell, zehn Minuten reichen.|Very fast, ten minutes is enough.|Дуже швидко, досить десяти хвилин.|Очень быстро, хватает десяти минут.
+A Langsam, ohne Kaffee geht nichts.|Slow, nothing works without coffee.|Повільно, без кави ніяк.|Медленно, без кофе никак.
+A Das hängt vom Wetter ab.|That depends on the weather.|Залежить від погоди.|Зависит от погоды.
+T 16 m|Was machst du, wenn du einen freien Tag hast?|What do you do when you have a day off?|Що ти робиш, коли маєш вільний день?|Что ты делаешь, когда есть свободный день?
+A Ich gehe lange spazieren.|I go for a long walk.|Довго гуляю.|Долго гуляю.
+A Ich male oder höre Musik.|I paint or listen to music.|Малюю або слухаю музику.|Рисую или слушаю музыку.
+A Ich mache endlich mal nichts.|I finally do nothing at all.|Нарешті не роблю нічого.|Наконец-то не делаю ничего.
+T 17 f|Welcher Ort in deiner Stadt ist besonders schön?|Which place in your city is especially beautiful?|Яке місце у твоєму місті особливо гарне?|Какое место в твоём городе особенно красивое?
+A Der Park am Fluss.|The park by the river.|Парк біля річки.|Парк у реки.
+A Der alte Marktplatz am Abend.|The old market square in the evening.|Стара ринкова площа ввечері.|Старая рыночная площадь вечером.
+A Mein Viertel mit den kleinen Läden.|My neighborhood with the little stores.|Мій район із маленькими крамницями.|Мой район с маленькими магазинами.
+T 18 m|Verläufst du dich manchmal?|Do you ever get lost?|Ти інколи губишся в місті?|Ты иногда теряешься в городе?
+A Ständig, aber so findet man schöne Orte.|All the time, but that's how you find nice places.|Постійно, зате так знаходиш гарні місця.|Постоянно, зато так находишь красивые места.
+A Nein, ich habe immer eine Karte dabei.|No, I always have a map with me.|Ні, у мене завжди є карта.|Нет, у меня всегда есть карта.
+A Nur im Parkhaus.|Only in parking garages.|Лише на паркінгу.|Только на парковке.
+T 19 f|Trägst du lieber bequeme oder elegante Kleidung?|Do you prefer comfortable or elegant clothes?|Ти більше любиш зручний одяг чи елегантний?|Ты больше любишь удобную одежду или элегантную?
+A Bequem, am liebsten Jeans und Pullover.|Comfortable, preferably jeans and a sweater.|Зручний, найкраще джинси й светр.|Удобную, лучше всего джинсы и свитер.
+A Elegant, auch zum Einkaufen.|Elegant, even for grocery shopping.|Елегантний, навіть по хліб.|Элегантную, даже за хлебом.
+A Hauptsache, es ist warm.|As long as it's warm.|Головне, щоб було тепло.|Главное, чтобы было тепло.
+T 20 m|Was hilft dir, wenn der Rücken wehtut?|What helps you when your back hurts?|Що тобі допомагає, коли болить спина?|Что тебе помогает, когда болит спина?
+A Ein warmes Bad.|A warm bath.|Тепла ванна.|Тёплая ванна.
+A Etwas Bewegung an der frischen Luft.|A little exercise in the fresh air.|Трохи руху на свіжому повітрі.|Немного движения на свежем воздухе.
+A Mich hinlegen und nichts tragen.|Lying down and not carrying anything.|Полежати й нічого не носити.|Полежать и ничего не носить.
+T 21 f|Gehst du schnell zum Arzt oder wartest du lieber?|Do you go to the doctor right away, or do you wait?|Ти одразу йдеш до лікаря чи чекаєш?|Ты сразу идёшь к врачу или ждёшь?
+A Ich warte meistens drei Tage.|I usually wait three days.|Зазвичай чекаю три дні.|Обычно жду три дня.
+A Ich gehe lieber sofort.|I'd rather go right away.|Краще йду одразу.|Лучше иду сразу.
+A Zuerst rufe ich meine Mutter an.|First I call my mother.|Спершу дзвоню мамі.|Сначала звоню маме.
+T 22 m|Was machst du, wenn du mit dem Bus fährst?|What do you do when you ride the bus?|Що ти робиш, коли їдеш автобусом?|Что ты делаешь, когда едешь в автобусе?
+A Ich schaue aus dem Fenster.|I look out the window.|Дивлюся у вікно.|Смотрю в окно.
+A Ich lerne neue Wörter.|I learn new words.|Вчу нові слова.|Учу новые слова.
+A Ich höre einen Podcast.|I listen to a podcast.|Слухаю подкаст.|Слушаю подкаст.
+T 23 f|Fährst du gern mit dem Zug?|Do you like taking the train?|Ти любиш їздити потягом?|Ты любишь ездить на поезде?
+A Ja, am liebsten am Fenster.|Yes, preferably by the window.|Так, найкраще біля вікна.|Да, лучше всего у окна.
+A Ja, wenn er pünktlich ist.|Yes, if it's on time.|Так, якщо він вчасно.|Да, если он вовремя.
+A Nein, ich fahre lieber Auto.|No, I'd rather drive.|Ні, краще автомобілем.|Нет, лучше на машине.
+T 24 m|Welches Obst könntest du jeden Tag essen?|What fruit could you eat every day?|Які фрукти ти можеш їсти щодня?|Какие фрукты ты можешь есть каждый день?
+A Erdbeeren, bis ich platze!|Strawberries until I burst!|Полуниці, поки не лусну!|Клубнику, пока не лопну!
+A Äpfel, die schmecken immer.|Apples, they always taste good.|Яблука, вони завжди смачні.|Яблоки, они всегда вкусные.
+A Ich esse lieber Gemüse.|I'd rather eat vegetables.|Я краще їм овочі.|Я лучше ем овощи.
+T 25 f|Was gehört für dich zu einem guten Frühstück?|What makes a good breakfast for you?|Що для тебе гарний сніданок?|Что для тебя хороший завтрак?
+A Frisches Brot und Käse.|Fresh bread and cheese.|Свіжий хліб і сир.|Свежий хлеб и сыр.
+A Etwas Süßes und viel Zeit.|Something sweet and plenty of time.|Щось солодке й багато часу.|Что-то сладкое и много времени.
+A Nur Kaffee, mehr geht morgens nicht.|Just coffee, I can't do more in the morning.|Лише кава, більше зранку ніяк.|Только кофе, больше утром никак.
+T 26 m|Planst du dein Wochenende oder nicht?|Do you plan your weekend or not?|Ти плануєш вихідні чи ні?|Ты планируешь выходные или нет?
+A Ich plane alles schon am Mittwoch.|I plan everything by Wednesday.|Усе планую вже в середу.|Всё планирую уже в среду.
+A Nein, ich warte auf eine gute Idee.|No, I wait for a good idea.|Ні, чекаю на гарну ідею.|Нет, жду хорошей идеи.
+A Meine Freunde planen für mich.|My friends plan for me.|За мене планують друзі.|За меня планируют друзья.
+T 27 f|Wie entspannst du dich nach einem langen Tag?|How do you relax after a long day?|Як ти відпочиваєш після довгого дня?|Как ты отдыхаешь после долгого дня?
+A Mit einer Serie auf dem Sofa.|With a show on the couch.|Із серіалом на дивані.|С сериалом на диване.
+A Ich koche etwas Leckeres.|I cook something tasty.|Готую щось смачне.|Готовлю что-нибудь вкусное.
+A Ich gehe noch eine Runde laufen.|I go for a run.|Іду на пробіжку.|Иду на пробежку.
+T 28 m|Hund oder Katze, was passt besser zu dir?|Dog or cat, what suits you better?|Пес чи кішка, хто пасує тобі більше?|Собака или кошка, кто тебе ближе?
+A Ein Hund, ich bin gern draußen.|A dog, I like being outside.|Пес, я люблю бути надворі.|Собака, я люблю быть на улице.
+A Eine Katze, die lässt mich in Ruhe.|A cat, it leaves me alone.|Кішка, вона дає мені спокій.|Кошка, она оставляет меня в покое.
+A Ein Fisch, der ist schön leise.|A fish, it's nice and quiet.|Рибка, вона така тиха.|Рыбка, она такая тихая.
+T 29 f|Was passiert bei euren Familienfesten immer?|What always happens at your family parties?|Що завжди буває на ваших родинних святах?|Что всегда бывает на ваших семейных праздниках?
+A Es gibt viel zu viel Essen.|There's way too much food.|Їжі завжди забагато.|Еды всегда слишком много.
+A Am Ende singen alle zusammen.|In the end everybody sings together.|Наприкінці всі разом співають.|В конце все вместе поют.
+A Jemand kommt immer zu spät.|Somebody is always late.|Хтось завжди запізнюється.|Кто-то всегда опаздывает.
+T 30 m|Wo triffst du dich gern mit Freunden?|Where do you like to meet up with friends?|Де ти любиш бачитися з друзями?|Где ты любишь встречаться с друзьями?
+A Bei mir zu Hause in der Küche.|At my place in the kitchen.|У мене вдома, на кухні.|У меня дома, на кухне.
+A Draußen, wir gehen gern spazieren.|Outside, we like to go for walks.|Надворі, ми любимо гуляти.|На улице, мы любим гулять.
+A Meistens nur am Telefon.|Mostly just on the phone.|Здебільшого лише телефоном.|В основном только по телефону.
+T 31 f|Rufst du lieber an oder schreibst du?|Would you rather call or text?|Ти краще зателефонуєш чи напишеш?|Ты лучше позвонишь или напишешь?
+A Ich schreibe, dann habe ich Zeit zum Denken.|I text, that gives me time to think.|Напишу, тоді маю час подумати.|Напишу, тогда есть время подумать.
+A Ich rufe an, das geht schneller.|I call, it's faster.|Зателефоную, так швидше.|Позвоню, так быстрее.
+A Ich schicke lange Sprachnachrichten.|I send long voice messages.|Надсилаю довгі голосові.|Отправляю длинные голосовые.
+T 32 m|Wie viele ungelesene E-Mails hast du gerade?|How many unread e-mails do you have right now?|Скільки в тебе зараз непрочитаних листів?|Сколько у тебя сейчас непрочитанных писем?
+A Keine einzige, ich lese alles sofort.|None, I read everything right away.|Жодного, читаю все одразу.|Ни одного, читаю всё сразу.
+A Über tausend, frag lieber nicht!|Over a thousand, better not ask!|Понад тисячу, краще не питай!|Больше тысячи, лучше не спрашивай!
+A Nur ein paar wichtige.|Just a few important ones.|Лише кілька важливих.|Только несколько важных.
+T 33 f|Wann hast du zuletzt einen echten Brief bekommen?|When did you last get a real letter?|Коли тобі востаннє приходив справжній лист?|Когда тебе в последний раз приходило настоящее письмо?
+A Vor vielen Jahren, von meiner Oma.|Many years ago, from my grandma.|Багато років тому, від бабусі.|Много лет назад, от бабушки.
+A Letzte Woche, aber nur vom Amt.|Last week, but only from a government office.|Минулого тижня, але лише з установи.|На прошлой неделе, но только из учреждения.
+A Noch nie, leider.|Never, unfortunately.|На жаль, ніколи.|К сожалению, никогда.
+T 34 m|Wie lernst du neue Wörter am besten?|What's the best way for you to learn new words?|Як тобі найкраще вчити нові слова?|Как тебе лучше всего учить новые слова?
+A Im Gespräch, so wie jetzt.|In conversation, like right now.|У розмові, от як зараз.|В разговоре, вот как сейчас.
+A Ich schreibe sie auf kleine Zettel.|I write them on little notes.|Пишу їх на маленьких папірцях.|Пишу их на маленьких листочках.
+A Mit Liedern und Filmen.|With songs and movies.|Із піснями та фільмами.|С песнями и фильмами.
+T 35 f|Was wolltest du als Kind werden?|What did you want to be when you were a kid?|Яка професія була твоєю дитячою мрією?|Какая профессия была твоей детской мечтой?
+A Ich wollte zur Feuerwehr.|I wanted to be a firefighter.|Пожежна служба.|Пожарная служба.
+A Ich wollte Tieren helfen.|I wanted to help animals.|Допомога тваринам.|Помощь животным.
+A Das weiß ich bis heute nicht!|I still don't know to this day!|Я й досі не знаю!|Я и сейчас не знаю!
+T 36 m|Was machst du in deiner Pause?|What do you do on your break?|Що ти робиш на перерві?|Что ты делаешь на перерыве?
+A Ich esse und rede mit den Kollegen.|I eat and talk with my coworkers.|Їм і розмовляю з колегами.|Ем и разговариваю с коллегами.
+A Ich gehe kurz an die Luft.|I go out for some air.|Виходжу на повітря.|Выхожу на воздух.
+A Welche Pause?|What break?|Яка перерва?|Какой перерыв?
+T 37 f|Sparst du gerade für etwas?|Are you saving up for something right now?|Ти зараз на щось заощаджуєш?|Ты сейчас на что-то копишь?
+A Ja, für eine große Reise.|Yes, for a big trip.|Так, на велику подорож.|Да, на большое путешествие.
+A Ja, für einen neuen Computer.|Yes, for a new computer.|Так, на новий комп’ютер.|Да, на новый компьютер.
+A Nein, am Monatsende bleibt nichts übrig.|No, there's nothing left at the end of the month.|Ні, під кінець місяця нічого не лишається.|Нет, к концу месяца ничего не остаётся.
+T 38 m|Was kannst du richtig gut kochen?|What can you cook really well?|Що в тебе виходить найсмачніше?|Что у тебя получается вкуснее всего?
+A Borschtsch, nach dem Rezept meiner Familie.|Borscht, from my family's recipe.|Борщ за родинним рецептом.|Борщ по семейному рецепту.
+A Nudeln, die gelingen immer.|Pasta, it always turns out well.|Макарони, вони завжди вдаються.|Макароны, они всегда удаются.
+A Tee. Tee kann ich wirklich gut!|Tea. I'm really good at tea!|Чай. Чай у мене справді чудовий!|Чай. Чай у меня правда отличный!
+T 39 f|Was bestellst du im Restaurant nie?|What do you never order at a restaurant?|Чого ти ніколи не замовляєш у ресторані?|Чего ты никогда не заказываешь в ресторане?
+A Fisch, den mag ich nicht.|Fish, I don't like it.|Риби, я її не люблю.|Рыбу, я её не люблю.
+A Suppe, die koche ich selbst besser.|Soup, I make it better myself.|Супу, мій удома смачніший.|Суп, мой дома вкуснее.
+A Ich probiere einfach alles!|I'll try anything!|Я куштую геть усе!|Я пробую вообще всё!
+T 40 m|Welche Hausarbeit magst du gar nicht?|Which chore do you really not like?|Яку хатню роботу ти зовсім не любиш?|Какую работу по дому ты совсем не любишь?
+A Bügeln, das dauert ewig.|Ironing, it takes forever.|Прасування, це так довго.|Глажку, это так долго.
+A Fenster putzen, danach regnet es immer.|Washing windows, it always rains afterward.|Миття вікон, після нього завжди дощ.|Мытьё окон, после него всегда дождь.
+A Abwaschen, zum Glück gibt es Maschinen.|Doing dishes, luckily there are machines.|Миття посуду, на щастя, є машини.|Мытьё посуды, к счастью, есть машины.
+T 41 f|War Mülltrennung am Anfang schwer für dich?|Was sorting trash hard for you at first?|Чи важко спершу було сортувати сміття?|Трудно ли сначала было сортировать мусор?
+A Ja, vier Tonnen sind viel!|Yes, four bins are a lot!|Так, чотири баки — це багато!|Да, четыре бака — это много!
+A Nein, zu Hause machen wir das auch.|No, we do that at home too.|Ні, удома ми теж так робимо.|Нет, дома мы тоже так делаем.
+A Ich frage immer noch die Nachbarin.|I still ask my neighbor.|Я досі питаю сусідку.|Я до сих пор спрашиваю соседку.
+T 42 m|Kennst du deine Nachbarn gut?|Do you know your neighbors well?|Ти добре знаєш своїх сусідів?|Ты хорошо знаешь своих соседей?
+A Ja, wir helfen uns oft.|Yes, we often help each other.|Так, ми часто допомагаємо одне одному.|Да, мы часто помогаем друг другу.
+A Wir grüßen uns nur im Hausflur.|We just say hello in the hallway.|Лише вітаємося на сходах.|Только здороваемся на лестнице.
+A Ich höre sie besser, als ich sie kenne.|I hear them more than I know them.|Чую їх краще, ніж знаю.|Слышу их лучше, чем знаю.
+T 43 f|Welchen Sport würdest du gern mal ausprobieren?|What sport would you like to try sometime?|Який спорт тобі хочеться спробувати?|Какой спорт тебе хочется попробовать?
+A Klettern, aber nicht zu hoch.|Climbing, but not too high.|Скелелазіння, але не надто високо.|Скалолазание, но не слишком высоко.
+A Tanzen, das ist auch Sport!|Dancing, that's a sport too!|Танці, це теж спорт!|Танцы, это тоже спорт!
+A Ich schaue lieber zu.|I'd rather watch.|Я краще подивлюся.|Я лучше посмотрю.
+T 44 m|Fährst du auch im Winter mit dem Rad?|Do you ride your bike in winter too?|Ти їздиш велосипедом і взимку?|Ты ездишь на велосипеде и зимой?
+A Ja, mit warmen Handschuhen.|Yes, with warm gloves.|Так, у теплих рукавицях.|Да, в тёплых перчатках.
+A Nein, das ist mir zu glatt.|No, it's too slippery for me.|Ні, для мене це надто слизько.|Нет, для меня это слишком скользко.
+A Ich habe gar kein Fahrrad.|I don't even have a bike.|У мене взагалі нема велосипеда.|У меня вообще нет велосипеда.
+T 45 f|Berge oder Meer, wohin fährst du lieber?|Mountains or the ocean, where would you rather go?|Гори чи море, куди тобі більше хочеться?|Горы или море, куда тебе больше хочется?
+A Ans Meer, ich brauche Wasser.|To the ocean, I need water.|До моря, мені потрібна вода.|К морю, мне нужна вода.
+A In die Berge, da ist die Luft so klar.|To the mountains, the air is so clear there.|У гори, там таке чисте повітря.|В горы, там такой чистый воздух.
+A In eine große Stadt mit Museen.|To a big city with museums.|У велике місто з музеями.|В большой город с музеями.
+T 46 m|Was ist dir in einem Hotel wichtig?|What's important to you in a hotel?|Що для тебе важливо в готелі?|Что для тебя важно в отеле?
+A Ein ruhiges, sauberes Zimmer.|A quiet, clean room.|Тихий і чистий номер.|Тихий и чистый номер.
+A Ein großes Frühstück.|A big breakfast.|Великий сніданок.|Большой завтрак.
+A Vor allem der Preis.|Above all, the price.|Передусім ціна.|Прежде всего цена.
+T 47 f|Wie feierst du Silvester?|How do you celebrate New Year's Eve?|Як ти зустрічаєш Новий рік?|Как ты встречаешь Новый год?
+A Mit Freunden bis zum Morgen.|With friends until morning.|З друзями до самого ранку.|С друзьями до самого утра.
+A Zu Hause mit gutem Essen.|At home with good food.|Удома зі смачною їжею.|Дома с вкусной едой.
+A Um zehn schlafe ich schon.|I'm already asleep at ten.|О десятій я вже сплю.|В десять я уже сплю.
+T 48 m|Weißt du, welche Nummer man im Notfall wählt?|Do you know what number to call in an emergency?|Ти знаєш, куди дзвонити в екстреному випадку?|Ты знаешь, куда звонить в экстренном случае?
+A Ja, die Eins Eins Zwei.|Yes, one one two.|Так, один один два.|Да, один один два.
+A Ja, ich habe sie im Handy gespeichert.|Yes, I saved it on my phone.|Так, номер є в моєму телефоні.|Да, номер есть у меня в телефоне.
+A Zum Glück habe ich sie nie gebraucht.|Luckily I've never needed it.|На щастя, він ще жодного разу не знадобився.|К счастью, он ещё ни разу не понадобился.
+T 49 f|Was macht dich sofort glücklich?|What makes you happy right away?|Що одразу дарує тобі щастя?|Что сразу дарит тебе счастье?
+A Eine Nachricht von einem alten Freund.|A message from an old friend.|Повідомлення від давнього друга.|Сообщение от старого друга.
+A Der Geruch von frischem Brot.|The smell of fresh bread.|Аромат свіжого хліба.|Запах свежего хлеба.
+A Wenn ein Plan gelingt.|When a plan works out.|Коли вдається задумане.|Когда удаётся задуманное.
+T 50 m|Druckst du deine Fotos noch aus?|Do you still print your photos?|Ти ще друкуєш свої фото?|Ты ещё печатаешь свои фото?
+A Ja, ich klebe sie in ein Album.|Yes, I put them in an album.|Так, клею їх в альбом.|Да, клею их в альбом.
+A Nein, alle sind im Handy.|No, they're all on my phone.|Ні, усі в телефоні.|Нет, все в телефоне.
+A Nur die besten, für meine Eltern.|Just the best ones, for my parents.|Лише найкращі, для батьків.|Только лучшие, для родителей.
+T 51 f|Was muss deine Traumwohnung haben?|What does your dream apartment have to have?|Що має бути в омріяному житлі?|Что должно быть в квартире твоей мечты?
+A Viel Licht und einen Balkon.|Lots of light and a balcony.|Багато світла й балкон.|Много света и балкон.
+A Eine große Küche für viele Gäste.|A big kitchen for lots of guests.|Велика кухня для багатьох гостей.|Большая кухня для многих гостей.
+A Eine Miete, die ich bezahlen kann.|Rent that I can afford.|Орендна плата, яка мені по кишені.|Аренда, которая мне по карману.
+T 52 m|Was fragst du bei einer Besichtigung zuerst?|What do you ask first at an apartment viewing?|Про що ти передусім питаєш на огляді житла?|О чём ты первым делом спрашиваешь на просмотре?
+A Wie hoch die Nebenkosten sind.|How high the utilities are.|Які комунальні платежі.|Какие коммунальные платежи.
+A Ob die Nachbarn ruhig sind.|Whether the neighbors are quiet.|Чи тихі сусіди.|Тихие ли соседи.
+A Ob Haustiere erlaubt sind.|Whether pets are allowed.|Чи можна з тваринами.|Можно ли с животными.
+T 53 f|Welche Eigenschaft magst du an Menschen besonders?|What quality do you especially like in people?|Яка риса тобі найбільше подобається в людях?|Какая черта тебе больше всего нравится в людях?
+A Dass sie zuhören können.|That they can listen.|Уміння слухати.|Умение слушать.
+A Ehrlichkeit, auch wenn es wehtut.|Honesty, even when it hurts.|Чесність, навіть коли боляче.|Честность, даже когда больно.
+A Humor, ohne den geht gar nichts.|A sense of humor, nothing works without it.|Почуття гумору, без нього ніяк.|Чувство юмора, без него никак.
+T 54 m|Woran erkennt man dich sofort?|How can people spot you right away?|За чим тебе одразу впізнають?|По чему тебя сразу узнают?
+A An meinem lauten Lachen.|By my loud laugh.|За гучним сміхом.|По громкому смеху.
+A An meinen Haaren.|By my hair.|За зачіскою.|По причёске.
+A Ich habe immer einen Rucksack dabei.|I always have a backpack with me.|У мене завжди з собою рюкзак.|У меня всегда с собой рюкзак.
+T 55 f|Was machst du im Wartezimmer?|What do you do in the waiting room?|Що ти робиш у почекальні?|Что ты делаешь в очереди к врачу?
+A Ich lese alte Zeitschriften.|I read old magazines.|Читаю старі журнали.|Читаю старые журналы.
+A Ich zähle die Leute vor mir.|I count the people ahead of me.|Рахую людей переді мною.|Считаю людей передо мной.
+A Ich spiele mit dem Handy.|I play on my phone.|Граюся в телефоні.|Играю в телефоне.
+T 56 m|Was hast du immer in deiner Hausapotheke?|What do you always have in your medicine cabinet?|Що завжди є в домашній аптечці?|Что всегда есть в домашней аптечке?
+A Pflaster und etwas gegen Kopfschmerzen.|Band-Aids and something for headaches.|Пластир і щось від головного болю.|Пластырь и что-нибудь от головной боли.
+A Tee und Honig, mehr brauche ich nicht.|Tea and honey, that's all I need.|Чай і мед, більше не треба.|Чай и мёд, больше не надо.
+A Oje, die ist gerade leer.|Oh dear, it's empty right now.|Ой, вона зараз порожня.|Ой, она сейчас пустая.
+T 57 f|Machst du deine Bankgeschäfte mit dem Handy?|Do you do your banking on your phone?|Ти керуєш рахунком через телефон?|Ты управляешь счётом через телефон?
+A Ja, das geht überall.|Yes, you can do it anywhere.|Так, це можна будь-де.|Да, это можно где угодно.
+A Nein, ich gehe lieber in die Filiale.|No, I'd rather go to the branch.|Ні, краще йду до відділення.|Нет, лучше иду в отделение.
+A Ja, aber ich prüfe alles zweimal.|Yes, but I check everything twice.|Так, але все перевіряю двічі.|Да, но всё проверяю дважды.
+T 58 m|Gibst du gern Trinkgeld?|Do you like to tip?|Ти охоче лишаєш чайові?|Ты охотно оставляешь чаевые?
+A Ja, wenn die Bedienung nett ist.|Yes, if the service is friendly.|Так, якщо обслуговування приємне.|Да, если обслуживание приятное.
+A Ich runde immer ein bisschen auf.|I always round up a little.|Завжди трохи округлюю.|Всегда немного округляю.
+A Ich weiß nie, wie viel richtig ist.|I never know how much is right.|Ніколи не знаю, скільки треба.|Никогда не знаю, сколько нужно.
+T 59 f|In wie vielen Gruppenchats bist du?|How many group chats are you in?|У скількох групових чатах ти є?|В скольких групповых чатах ты состоишь?
+A In viel zu vielen, die Hälfte ist stumm.|Way too many, half of them are muted.|Аж надто багато, половина без звуку.|Слишком многих, половина без звука.
+A Nur in einem, mit meiner Familie.|Just one, with my family.|Лише в одному, з родиною.|Только в одном, с семьёй.
+A In drei, und überall geht es um Essen.|Three, and they're all about food.|У трьох, і всюди йдеться про їжу.|В трёх, и везде речь о еде.
+T 60 m|Wie lange wartest du in einer Hotline?|How long will you wait on hold?|Скільки ти чекаєш на гарячій лінії?|Сколько ты ждёшь на горячей линии?
+A Fünf Minuten, dann lege ich auf.|Five minutes, then I hang up.|П’ять хвилин, а тоді кладу слухавку.|Пять минут, а потом кладу трубку.
+A So lange, bis jemand antwortet.|Until somebody answers.|Доти, доки хтось не відповість.|До тех пор, пока кто-то не ответит.
+A Ich schreibe lieber eine E-Mail.|I'd rather write an e-mail.|Краще напишу електронного листа.|Лучше напишу электронное письмо.
+T 61 f|Kaufst du Kleidung im Laden oder im Internet?|Do you buy clothes in stores or online?|Ти купуєш одяг у крамниці чи в інтернеті?|Ты покупаешь одежду в магазине или в интернете?
+A Im Laden, ich muss alles anprobieren.|In stores, I have to try everything on.|У крамниці, мені треба все поміряти.|В магазине, мне надо всё примерить.
+A Im Internet, da ist es ruhig.|Online, it's quiet there.|В інтернеті, там спокійно.|В интернете, там спокойно.
+A Am liebsten gebraucht.|Preferably secondhand.|Найкраще — уживаний.|Лучше всего — подержанную.
+T 62 m|Wie viele Paar Schuhe hast du?|How many pairs of shoes do you have?|Скільки в тебе пар взуття?|Сколько у тебя пар обуви?
+A Drei, das reicht völlig.|Three, that's plenty.|Три, цього цілком досить.|Три, этого вполне достаточно.
+A Das habe ich noch nie gezählt.|I've never counted them.|Вони ще жодного разу не лічені.|Они ещё ни разу не считаны.
+A Zu viele, aber alle sind schön!|Too many, but they're all pretty!|Забагато, зате всі гарні!|Слишком много, зато все красивые!
+T 63 f|Was motiviert dich beim Sport?|What motivates you to work out?|Що спонукає тебе займатися спортом?|Что побуждает тебя заниматься спортом?
+A Gute Musik im Ohr.|Good music in my ears.|Гарна музика у вухах.|Хорошая музыка в ушах.
+A Wenn jemand mit mir trainiert.|When somebody works out with me.|Коли зі мною хтось тренується.|Когда со мной кто-то тренируется.
+A Das Stück Kuchen danach.|The piece of cake afterward.|Шматок торта після тренування.|Кусок торта после тренировки.
+T 64 m|Bist du Mitglied in einem Verein?|Are you a member of a club?|Ти є в якомусь клубі чи спілці?|Ты состоишь в каком-нибудь клубе?
+A Ja, wir spielen jeden Dienstag.|Yes, we play every Tuesday.|Так, ми граємо щовівторка.|Да, мы играем каждый вторник.
+A Noch nicht, aber ich hätte Lust.|Not yet, but I'd like to be.|Ще ні, але хочеться.|Ещё нет, но хочется.
+A Nein, abends bin ich zu müde.|No, I'm too tired in the evening.|Ні, увечері сил уже нема.|Нет, вечером сил уже нет.
+T 65 f|Was ist dir bei einer neuen Stelle wichtig?|What matters to you in a new job?|Що для тебе важливо в новій роботі?|Что для тебя важно в новой работе?
+A Ein nettes Team.|A nice team.|Приємна команда.|Приятная команда.
+A Dass ich etwas Neues lerne.|Learning something new.|Можливість навчитися нового.|Возможность научиться новому.
+A Ein kurzer Weg zur Arbeit.|A short commute.|Коротка дорога до роботи.|Короткая дорога до работы.
+T 66 m|Bist du vor einem Gespräch nervös?|Are you nervous before an interview?|Ти хвилюєшся перед співбесідою?|Ты волнуешься перед собеседованием?
+A Ja, ich schlafe dann kaum.|Yes, I hardly sleep then.|Так, тоді майже не сплю.|Да, тогда почти не сплю.
+A Ein bisschen, das ist normal.|A little, that's normal.|Трохи, це нормально.|Немного, это нормально.
+A Nein, ich bereite mich gut vor.|No, I prepare well.|Ні, я добре готуюся.|Нет, я хорошо готовлюсь.
+T 67 f|Schickst du oft etwas zurück?|Do you often send things back?|Ти часто повертаєш замовлення?|Ты часто возвращаешь заказы?
+A Ja, die Größen passen nie.|Yes, the sizes never fit.|Так, розміри ніколи не підходять.|Да, размеры никогда не подходят.
+A Selten, ich bestelle nicht viel.|Rarely, I don't order much.|Зрідка, я мало замовляю.|Редко, я мало заказываю.
+A Ich will es, aber dann vergesse ich es.|I want to, but then I forget.|Хочу, але потім забуваю.|Хочу, но потом забываю.
+T 68 m|Nimmst du Pakete für die Nachbarn an?|Do you accept packages for your neighbors?|Ти береш посилки для сусідів?|Ты берёшь посылки для соседей?
+A Ja, mein Flur sieht aus wie eine Post.|Yes, my hallway looks like a post office.|Так, мій коридор уже як пошта.|Да, мой коридор уже как почта.
+A Klar, so lernt man sich kennen.|Sure, that's how you get to know each other.|Звісно, так і знайомляться.|Конечно, так и знакомятся.
+A Ich bin tagsüber nie da.|I'm never home during the day.|Удень мене ніколи нема.|Днём меня никогда нет.
+T 69 f|Welches Essen von der Straße liebst du?|What street food do you love?|Яку вуличну їжу ти обожнюєш?|Какую уличную еду ты обожаешь?
+A Döner mit viel Soße.|Doner with lots of sauce.|Донер, і щоб багато соусу.|Донер, и чтобы побольше соуса.
+A Pommes, am besten ganz heiß.|Fries, preferably really hot.|Картоплю фрі, найкраще гарячу.|Картошку фри, лучше горячую.
+A Etwas Süßes vom Weihnachtsmarkt.|Something sweet from the Christmas market.|Щось солодке з різдвяного ярмарку.|Что-то сладкое с рождественской ярмарки.
+T 70 m|Was kochst du, wenn Gäste kommen?|What do you cook when guests come over?|Що ти готуєш, коли приходять гості?|Что ты готовишь, когда приходят гости?
+A Etwas aus meiner Heimat.|Something from my home country.|Щось із рідної кухні.|Что-то из родной кухни.
+A Jeder bringt etwas mit.|Everybody brings something.|Кожен щось приносить.|Каждый что-то приносит.
+A Eine große Suppe für alle.|A big soup for everyone.|Великий суп на всіх.|Большой суп на всех.
+T 71 f|Wie waren deine Erfahrungen mit Ämtern?|What have your experiences with government offices been like?|Який у тебе досвід з установами?|Какой у тебя опыт с учреждениями?
+A Gut, die Leute waren freundlich.|Good, the people were friendly.|Гарний, люди були приязні.|Хороший, люди были приветливы.
+A Man braucht viel Geduld.|You need a lot of patience.|Треба чимало терпіння.|Нужно немало терпения.
+A Ich nehme immer jemanden mit.|I always take somebody along.|Я завжди беру когось із собою.|Я всегда беру кого-нибудь с собой.
+T 72 m|Was machst du mit einem Brief, den du nicht verstehst?|What do you do with a letter you don't understand?|Що ти робиш із листом, якого не розумієш?|Что ты делаешь с письмом, которое не понимаешь?
+A Ich frage jemanden, der sich auskennt.|I ask somebody who knows about it.|Питаю людину, яка на цьому знається.|Спрашиваю человека, который в этом разбирается.
+A Ich lese ihn langsam mit dem Wörterbuch.|I read it slowly with a dictionary.|Повільно читаю зі словником.|Медленно читаю со словарём.
+A Ich lege ihn weg und hoffe.|I put it away and hope.|Відкладаю й сподіваюся.|Откладываю и надеюсь.
+T 73 f|Reparierst du Sachen gern selbst?|Do you like to fix things yourself?|Ти любиш лагодити речі без майстра?|Ты любишь чинить вещи без мастера?
+A Ja, das macht mir Spaß.|Yes, I enjoy it.|Так, це мені в радість.|Да, это мне в радость.
+A Ich versuche es, dann rufe ich jemanden an.|I try, then I call somebody.|Пробую, а потім комусь дзвоню.|Пробую, а потом кому-нибудь звоню.
+A Nein, danach ist es ganz kaputt.|No, afterward it's completely broken.|Ні, після цього все зламано зовсім.|Нет, после этого всё сломано совсем.
+T 74 m|Braucht man in der Stadt ein Auto?|Do you need a car in the city?|Чи потрібен у місті автомобіль?|Нужен ли в городе автомобиль?
+A Nein, mit Bus und Rad geht es gut.|No, bus and bike work fine.|Ні, автобуса й велосипеда досить.|Нет, автобуса и велосипеда хватает.
+A Mit kleinen Kindern schon.|With small kids you do.|З малими дітьми — так.|С маленькими детьми — да.
+A Nur, wenn man einen Parkplatz findet!|Only if you can find parking!|Лише якщо є де паркуватися!|Только если есть где парковаться!
+T 75 f|Wie oft bist du schon umgezogen?|How many times have you moved?|Скільки разів у твоєму житті був переїзд?|Сколько раз в твоей жизни был переезд?
+A Einmal, und das reicht mir.|Once, and that's enough for me.|Один раз, і мені досить.|Один раз, и мне хватит.
+A Fünfmal in zehn Jahren.|Five times in ten years.|П’ять разів за десять років.|Пять раз за десять лет.
+A Noch nie, ich wohne im Haus meiner Eltern.|Never, I live in my parents' house.|Жодного, я живу в батьківському домі.|Ни разу, я живу в родительском доме.

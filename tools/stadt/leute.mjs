@@ -3,7 +3,7 @@ import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-
 import {MeshoptDecoder,MeshoptEncoder} from 'meshoptimizer';import sharp from 'sharp';import fs from 'fs';
 await MeshoptDecoder.ready;await MeshoptEncoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
-const KEEP=['AA_VI_01_PP','AA_VI_02_FF','AA_VI_03_TH','AA_VI_04_DD','AA_VI_05_KK','AA_VI_06_CH','AA_VI_07_SS','AA_VI_08_nn','AA_VI_09_RR','AA_VI_10_aa','AA_VI_11_E','AA_VI_12_I','AA_VI_13_O','AA_VI_14_U','AK_03_BrowInnerUp','AK_01_BrowDownLeft','AK_02_BrowDownRight','AK_09_EyeBlinkLeft','AK_10_EyeBlinkRight','AK_44_MouthSmileLeft','AK_45_MouthSmileRight','AK_07_CheekSquintLeft','AK_08_CheekSquintRight'];
+const KEEP=['AA_VI_01_PP','AA_VI_02_FF','AA_VI_03_TH','AA_VI_04_DD','AA_VI_05_KK','AA_VI_06_CH','AA_VI_07_SS','AA_VI_08_nn','AA_VI_09_RR','AA_VI_10_aa','AA_VI_11_E','AA_VI_12_I','AA_VI_13_O','AA_VI_14_U','AK_01_BrowDownLeft','AK_02_BrowDownRight','AK_03_BrowInnerUp','AK_04_BrowOuterUpLeft','AK_05_BrowOuterUpRight','AK_07_CheekSquintLeft','AK_08_CheekSquintRight','AK_09_EyeBlinkLeft','AK_10_EyeBlinkRight','AK_11_EyeLookDownLeft','AK_12_EyeLookDownRight','AK_13_EyeLookInLeft','AK_14_EyeLookInRight','AK_15_EyeLookOutLeft','AK_16_EyeLookOutRight','AK_17_EyeLookUpLeft','AK_18_EyeLookUpRight','AK_19_EyeSquintLeft','AK_20_EyeSquintRight','AK_21_EyeWideLeft','AK_22_EyeWideRight','AK_25_JawOpen','AK_27_MouthClose','AK_28_MouthDimpleLeft','AK_29_MouthDimpleRight','AK_30_MouthFrownLeft','AK_31_MouthFrownRight','AK_32_MouthFunnel','AK_34_MouthLowerDownLeft','AK_35_MouthLowerDownRight','AK_36_MouthPressLeft','AK_37_MouthPressRight','AK_38_MouthPucker','AK_44_MouthSmileLeft','AK_45_MouthSmileRight','AK_46_MouthStretchLeft','AK_47_MouthStretchRight','AK_48_MouthUpperUpLeft','AK_49_MouthUpperUpRight','AK_50_NoseSneerLeft','AK_51_NoseSneerRight'];
 for(const id of process.argv.slice(2)){
  const src=`/tmp/rb/a/${id}.objects.glb`;const d=await io.read(src);
  for(const m of d.getRoot().listMeshes()){const N=m.getExtras().targetNames;const ix=KEEP.map(k=>N.indexOf(k));
@@ -17,7 +17,8 @@ for(const id of process.argv.slice(2)){
   for(let i=0;i<W*H;i++)if(!ok[i]&&S[3]){a[i*4]=S[0]/S[3];a[i*4+1]=S[1]/S[3];a[i*4+2]=S[2]/S[3]}
   t.setImage(await sharp(a,{raw:{width:W,height:H,channels:4}}).webp({quality:84,alphaQuality:90,exact:true}).toBuffer()).setMimeType('image/webp')}
  await d.transform(prune({keepAttributes:false}),dedup(),
-  textureCompress({encoder:sharp,targetFormat:'webp',resize:[1024,1024],quality:82,slots:/baseColor/,pattern:/^(?!.*opacity)/i}),
+  textureCompress({encoder:sharp,targetFormat:'webp',resize:[2048,2048],quality:80,slots:/baseColor/,pattern:/head/i}),
+  textureCompress({encoder:sharp,targetFormat:'webp',resize:[1024,1024],quality:82,slots:/baseColor/,pattern:/body/i}),
   textureCompress({encoder:sharp,targetFormat:'webp',resize:[1024,1024],quality:80,slots:/normal/}),
   textureCompress({encoder:sharp,targetFormat:'webp',resize:[512,512],quality:75,slots:/metallic|occlusion/}),
   meshopt({encoder:MeshoptEncoder,level:'medium'}));

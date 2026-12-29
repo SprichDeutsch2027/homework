@@ -71,14 +71,19 @@ export class Buehne{
     {const L=Object.values(this.orte).filter(x=>x!==o&&x.zuletzt&&x.id!=='gasse').sort((a,b)=>a.zuletzt-b.zuletzt);while(L.length>(this.lite?3:6)){const x=L.shift();x.m.geometry.dispose();x.m.material.map.dispose();x.m.material.dispose();x.sch.geometry.dispose();x.sch.material.dispose();x.env.dispose();for(const m of x.str||[]){m.geometry.dispose();m.material.map.dispose();m.material.dispose()}delete this.orte[x.id]}}this.s.add(o.g);this.ruck=0;this.feuerwerk(0);if(this.sn)this.s.remove(this.sn);this.sn=null;if(d0(o).schnee){this.sn=this.schnee(this.lite?260:600);this.s.add(this.sn)}this.s.environment=o.env;const d=o.d;
     const ziel=1.12*(d.hell??cl(.30/Math.sqrt(o.L+.02)*o.L*3.2,.18,.62));                    // яркость людей под фото
     this.s.environmentIntensity=d.env??cl(ziel/(o.L+.03),.8,2.6);this.sun.color.set(d.sonne?.[3]||'#fff4e6');this.sun.intensity=d.sonne?.[4]??cl(ziel*3,.5,2);this.sd=V(...(d.sonne?.slice(0,3)||[-2.5,6,2.5]));this.fill.color.copy(o.ton).multiplyScalar(1/Math.max(o.ton.r,o.ton.g,o.ton.b));this.fill.intensity=d.fill??ziel*.9;
-    this.kamera({p:[0,d.H,0],b:[0,d.H,-6],z:1},0);this.sicht();return o}
+    this.kamera({p:[0,d.H,0],b:[0,d.H,-6],z:1},0);this.ptr=null;this.sicht();return o}
   // ── камера: плавно к точке p, взгляд в b, приближение z
-  kamera({p,b,z},dauer=1.6){const n={p:p?V(...p):this.cam.p.clone(),b:b?V(...b):this.cam.b.clone(),z:z??this.cam.z};if(!dauer){this.cam=n;this.kf=null;this.sicht();return Promise.resolve()}
+  // крупный план говорящего: лицо видно в деталях; уходит само, когда человек идёт или появляются предметы
+  portraet(p,oben=.7,zo=1.7){const o=this.ort;if(!o||o.frei||!p.kopf)return;const k=p.kopf.getWorldPosition(V()),H=o.d.H,Z=Math.abs(k.z);if(k.z>-.9||Z>4.6||p.weg)return;const f=2*Math.tan(T.MathUtils.degToRad(o.d.fov)/2),w=f*o.d.asp,sv=this.versatz||0,a=this.c.aspect,kh=Math.min(f*.96/(1+Math.abs(sv)),w*.97/a);zo=cl(zo*Z/2.15,1.2,2.1);const my=2*zo/kh,mx=my/a,vs=(o.d.hor-.5)/o.f,ax=k.x/Z,x0=ax*mx/zo;
+    let py=(k.y+.2-H)/Z-vs-(oben-sv)/my,px=ax-(a<.8?.1:cl(x0*.6,-.5,.5))/mx;const y0=-f*.485+(1+sv)/my,y1=f*.485-(1-sv)/my,xr=Math.max(0,w*.485-1/mx);py=y0>y1?(y0+y1)/2:cl(py,y0,y1);px=cl(px,-xr,xr);this.ptr=p;return this.kamera_({p:[0,H,0],b:[px*6,H+py*6,-6],z:zo},1.15)}
+  weit(d=.8){if(!this.ptr)return;this.ptr=null;const H=this.ort.d.H;return this.kamera_({p:[0,H,0],b:[0,H,-6],z:1},d)}
+  kamera(o,dauer){if(this.ptr){this.ptr=null;const H=this.ort.d.H;o={p:[0,H,0],b:[0,H,-6],z:1,...o}}return this.kamera_(o,dauer)}
+  kamera_({p,b,z},dauer=1.6){const n={p:p?V(...p):this.cam.p.clone(),b:b?V(...b):this.cam.b.clone(),z:z??this.cam.z};if(!dauer){this.cam=n;this.kf=null;this.sicht();return Promise.resolve()}
     return new Promise(ok=>this.kf={a:{p:this.cam.p.clone(),b:this.cam.b.clone(),z:this.cam.z},n,t:0,d:dauer,ok})}
   schritt(d,nur){this.t+=d;
     if(this.kf){const k=this.kf;k.t+=d;const e=ease(cl(k.t/k.d,0,1));this.cam.p.lerpVectors(k.a.p,k.n.p,e);this.cam.b.lerpVectors(k.a.b,k.n.b,e);this.cam.z=mix(k.a.z,k.n.z,e);this.sicht();if(k.t>=k.d){this.kf=null;k.ok()}}
     for(const p of this.leute)p.schritt(d);for(const f of this.tick)f(d,this.t);this.ort?.tick?.(d,this.t);this.ort?.licht?.(d);this.sn?.tick(d,this.t);this.fw?.tick(d);
-    const c=this.c,t=this.t,a=this.atem,rk=this.ruck||0;c.position.copy(this.cam.p).add(V(Math.sin(t*.37)*.018*a+Math.sin(t*2.1)*.006*rk,Math.sin(t*.53)*.012*a+(Math.sin(t*13)*.0022+Math.sin(t*3.3)*.005)*rk+(this.schritte||0)*Math.abs(Math.sin(t*5.6))*.022,0));c.lookAt(this.cam.b);this.schau=cl(this.schau,-(this.rand||0),this.rand||0);c.projectionMatrix.elements[8]=this.schau;c.projectionMatrixInverse.copy(c.projectionMatrix).invert();c.updateMatrixWorld();
+    const c=this.c,t=this.t,a=this.atem,rk=this.ruck||0;c.position.copy(this.cam.p).add(V(Math.sin(t*.37)*.018*a+Math.sin(t*2.1)*.006*rk,Math.sin(t*.53)*.012*a+(Math.sin(t*13)*.0022+Math.sin(t*3.3)*.005)*rk+(this.schritte||0)*Math.abs(Math.sin(t*5.6))*.022,0));c.lookAt(this.cam.b);if(this.ptr)this.schau*=Math.exp(-d*4);this.schau=cl(this.schau,-(this.rand||0),this.rand||0);c.projectionMatrix.elements[8]=this.schau;c.projectionMatrixInverse.copy(c.projectionMatrix).invert();c.updateMatrixWorld();
     const f=this.fokus||V(0,0,-4);this.sun.target.position.copy(f);this.sun.position.copy(f).add(this.sd||V(-2,6,2));this.fill.position.copy(c.position).add(V(.6,.8,0));this.fill.target.position.copy(f).setY(1.4);
     if(!nur)this.r.render(this.s,c)}
   proj(p){const q=p.clone().project(this.c);return{x:(q.x+1)/2*this.cv.clientWidth,y:(1-q.y)/2*this.cv.clientHeight,v:q.z<1}}
@@ -90,9 +95,24 @@ export class Buehne{
 }
 // ── человек
 const VI={a:'10_aa',ä:'11_E',e:'11_E',i:'12_I',o:'13_O',ö:'13_O',u:'14_U',ü:'14_U',y:'12_I',p:'01_PP',b:'01_PP',m:'01_PP',f:'02_FF',v:'02_FF',w:'02_FF',t:'04_DD',d:'04_DD',l:'08_nn',n:'08_nn',k:'05_KK',g:'05_KK',c:'06_CH',j:'12_I',s:'07_SS',z:'07_SS',ß:'07_SS',x:'07_SS',r:'09_RR',h:'11_E',q:'05_KK'};
+// лицо: сколько каждый звук открывает рот и как сильно виден на губах
+const ST={'10_aa':.82,'11_E':.7,'12_I':.62,'13_O':.85,'14_U':.9,'01_PP':1,'02_FF':.9,'04_DD':.42,'08_nn':.4,'05_KK':.38,'06_CH':.8,'07_SS':.55,'09_RR':.45},KI={'10_aa':.26,'11_E':.13,'13_O':.12,'12_I':.05,'05_KK':.05,'14_U':.04},RU={'13_O':1,'14_U':1,'06_CH':.6};
+const NEIN=/^(nicht|kein\w*|nie|niemand|leider|schade|falsch|not|no|never|nothing|sorry|wrong|\w+n't|\w+n’t)$/i;
+// живая кожа: мелкий рельеф из самой фотографии лица, влажный глаз с бликом, губы с лёгким блеском
+function haut(m){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+ vec2 gA=(vMapUv-vec2(.2635,.932))/.056;float gR=length(gA);float gAug=1.-smoothstep(.92,1.,gR);
+ vec2 gL=(vMapUv-vec2(.5,.404))/vec2(.052,.017);float gLip=(1.-smoothstep(.55,1.1,length(gL)))*(1.-gAug);
+ float gKopf=step(vMapUv.y,.7)*(1.-gAug);float gHell=dot(diffuseColor.rgb,vec3(.3,.59,.11));
+ roughnessFactor=mix(roughnessFactor,.36,gLip*.75);roughnessFactor=mix(roughnessFactor,.07,gAug);
+ diffuseColor.rgb*=mix(1.,mix(1.,.80,smoothstep(.30,.95,gR)),gAug);`)
+ .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ {float hD=length(fwidth(vMapUv));float nah=1.-smoothstep(.0012,.0045,hD);if(nah>.01&&gKopf>.5){float e=1./2048.;vec3 w=vec3(.3,.59,.11);float h0=dot(texture2D(map,vMapUv).rgb,w),hx=dot(texture2D(map,vMapUv+vec2(e,0.)).rgb,w)-h0,hy=dot(texture2D(map,vMapUv+vec2(0.,e)).rgb,w)-h0;
+  vec3 pX=dFdx(-vViewPosition),pY=dFdy(-vViewPosition);vec2 uX=dFdx(vMapUv),uY=dFdy(vMapUv);float dX=(hx*uX.x+hy*uX.y)/e,dY=(hx*uY.x+hy*uY.y)/e;vec3 r1=cross(pY,normal),r2=cross(normal,pX);float de=dot(pX,r1);
+  normal=normalize(abs(de)*normal-sign(de)*(clamp(dX,-.4,.4)*r1+clamp(dY,-.4,.4)*r2)*.0016*nah);}}`).replace('#include <opaque_fragment>',`{float hoehle=step(.595,vMapUv.y)*step(vMapUv.x,.235)*(1.-gAug);vec3 innen=(reflectedLight.directDiffuse*.4+reflectedLight.indirectDiffuse*.8)*vec3(1.25,.92,.9)+reflectedLight.directSpecular*.12;outgoingLight=mix(outgoingLight,innen,hoehle);}
+#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'haut3'}
 export class Mensch{
-  constructor(b,id,sex){this.b=b;this.id=id;this.sex=sex||(/female/.test(id)?'f':'m');this.o=new T.Group;this.ziel=null;this.mm={};this.auge={x:0,y:0};this.lid=2;this.laune=.25;this.phase=Math.random()*9}
-  async lade(){const g=await this.b.gl.loadAsync(this.b.base+'p/'+this.id+'.glb');this.k=g.scene;this.kn={};let haar;this.k.traverse(o=>{this.kn[o.name]=o;if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;const m=o.material;m.envMapIntensity=1;m.roughness=/head/.test(m.name)?.52:.78;if(m.map)m.map.anisotropy=8;if(/opacity/.test(m.name)){m.alphaTest=.55;m.transparent=false;m.side=T.DoubleSide;m.roughness=.6;(haar??=[]).push(o)}if(o.morphTargetDictionary)(this.mo??=[]).push(o)}});
+  constructor(b,id,sex){this.b=b;this.id=id;this.sex=sex||(/female/.test(id)?'f':'m');this.o=new T.Group;this.ziel=null;this.mm={};this.auge={x:0,y:0};this.lid=2;this.laune=.25;this.phase=Math.random()*9;this.schief=.86+Math.random()*.14;this.seite=Math.random()<.5;this.sak={x:0,y:0,t:0};this.ni=this.sc=this.ne=0}
+  async lade(){const g=await this.b.gl.loadAsync(this.b.base+'p/'+this.id+'.glb');this.k=g.scene;this.kn={};let haar;this.k.traverse(o=>{this.kn[o.name]=o;if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;const m=o.material;m.envMapIntensity=1;m.roughness=/head/.test(m.name)?.52:.78;if(m.map)m.map.anisotropy=8;if(/opacity/.test(m.name)){m.alphaTest=.55;m.transparent=false;m.side=T.DoubleSide;m.roughness=.6;(haar??=[]).push(o)}if(/body/.test(m.name)){o.geometry.morphAttributes={};o.morphTargetInfluences=o.morphTargetDictionary=undefined}else if(o.morphTargetDictionary)(this.mo??=[]).push(o);if(/head/.test(m.name))haut(m)}});
     for(const h of haar||[]){const w=h.clone(false);w.material=h.material.clone();Object.assign(w.material,{alphaTest:.03,transparent:true,depthWrite:false});w.castShadow=false;w.renderOrder=3;if(h.isSkinnedMesh)w.bind(h.skeleton,h.bindMatrix);w.morphTargetInfluences=h.morphTargetInfluences;w.morphTargetDictionary=h.morphTargetDictionary;w.frustumCulled=false;h.parent.add(w)}this.o.add(this.k);this.mx=new T.AnimationMixer(this.k);this.h0=this.kn.Bip01.position.y;this.kopf=this.kn.Bip01_Head;this.k.updateMatrixWorld(true);this.fq=this.kopf.getWorldQuaternion(new T.Quaternion).invert();
     // мягкая тень-контакт под ногами
     const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,.62)');gr.addColorStop(.5,'rgba(0,0,0,.25)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
@@ -101,11 +121,18 @@ export class Mensch{
   stell(x,z,zu){this.o.position.set(x,0,z);if(zu!=null)this.o.rotation.y=zu;return this}
   async ruhe(){await this.spiel(this.ruh||'idle',{ein:.4,ab:Math.random()*8})}
   winkel(p){return Math.atan2(p.x-this.o.position.x,p.z-this.o.position.z)}
-  geh(pts,{tempo=1,ende}={}){pts=[].concat(pts).map(p=>Array.isArray(p)?V(p[0],0,p[1]):p);return new Promise(async ok=>{const c=await this.spiel('walk',{ein:.25,tempo});this.weg={pts,v:c.v*tempo,ok,ende}})}
+  geh(pts,{tempo=1,ende}={}){if(this.b.ptr===this)this.b.weit();pts=[].concat(pts).map(p=>Array.isArray(p)?V(p[0],0,p[1]):p);return new Promise(async ok=>{const c=await this.spiel('walk',{ein:.25,tempo});this.weg={pts,v:c.v*tempo,ok,ende}})}
   dreh(w,ms=500){return new Promise(ok=>this.wd={w,ok,k:4/(ms/1000)})}
   schau(z){this.blick=z}                                   // точка, человек или null
-  rede(text,audio,dauer){const F=[];let s=0;const t=text.toLowerCase();for(let i=0;i<t.length;i++){const ch=t[i];let v=VI[ch],w=/[aeiouäöüy]/.test(ch)?1.5:.8;if(t.startsWith('sch',i)){v='06_CH';w=1.4;i+=2}else if(t.startsWith('ch',i)){v='06_CH';w=1;i++}else if(/[.!?,;:–]/.test(ch)){v=null;w=/[.!?]/.test(ch)?4:2}else if(ch===' '){v=null;w=.35}else if(!v)continue;F.push([s,s+=w,v])}
-    return this.spr={F,s,audio,d:dauer||s*.075,t:0,text}}
+  // речь: звук → форма губ; ударные слова, вопросы и паузы → брови, кивок, моргание
+  rede(text,audio,dauer){const F=[],E=[];let s=0;const t=text.toLowerCase();let wi=0,vok=0;const W=[];text.replace(/[\p{L}'’]+/gu,(w,o)=>{W.push([o,o+w.length,w])});let satz0=0,stark=0;
+    for(let i=0;i<t.length;i++){while(wi<W.length&&i>=W[wi][1])wi++,vok=0;const wo=W[wi]&&i>=W[wi][0]?W[wi]:null,ch=t[i];let v=VI[ch],w=/[aeiouäöüy]/.test(ch)?1.5:.8,k=1;
+      if(wo&&i===wo[0]){const gr=/^\p{Lu}/u.test(wo[2])&&i>0||wo[2].length>6;stark=gr?1.12:wo[2].length<4?.72:.94;if(NEIN.test(wo[2]))E.push([s,'nein']);else if(gr&&s-(this.lE??-9)>7){this.lE=s;E.push([s+.8,'ton'])}}
+      if(/[aeiouäöüy]/.test(ch)){k=(vok++?.72:1)*stark;if(i&&/[aeiouäöü]/.test(t[i-1]))w=.9}
+      if(t.startsWith('sch',i)||t.startsWith('sh',i)){v='06_CH';w=1.4;i+=t[i+1]==='c'?2:1}else if(t.startsWith('th',i)){v='04_DD';i++}else if(t.startsWith('ch',i)){v='06_CH';w=1;i++}
+      else if(/[.!?,;:–…]/.test(ch)){v=null;w=/[.!?…]/.test(ch)?4:2;if(ch==='?')E.push([Math.max(satz0,s-9),'frage',s+2]);if(ch==='!')E.push([satz0,'ruf',s]);E.push([s+.6,'lid']);if(w===4)satz0=s+w}
+      else if(ch===' '){v=null;w=.35}else if(!v)continue;F.push([s,s+=w,v,k])}
+    this.lE=-9;return this.spr={F,E,s,audio,d:dauer||s*.075,t:0,text,ei:0}}
   still(){this.spr=null}
   async sag(text,audio,o={}){const n=o.geste||('talk'+(1+Math.floor(Math.random()*(this.gesten||1))));this.rede(text,audio,o.dauer);if(this.nm!==n)await this.spiel(n,{ein:.5,ab:o.ab??Math.random()*10});}
   schritt(d){const o=this.o,q=(k,v,g=14)=>{this.mm[k]=mix(this.mm[k]||0,v,1-Math.exp(-d*g))};
@@ -119,14 +146,39 @@ export class Mensch{
       this.gy=mix(this.gy||0,gy,1-Math.exp(-d*5));this.gx=mix(this.gx||0,gx,1-Math.exp(-d*5));
       if(z&&(Math.abs(this.gy)>.002||Math.abs(this.gx)>.002)){const fw=V(0,0,1).applyQuaternion(this.gesicht(k)),ist=Math.atan2(fw.x,fw.z)-o.rotation.y,nei=Math.asin(cl(fw.y,-1,1));let dy=Math.atan2(Math.sin(this.gy-ist),Math.cos(this.gy-ist))*.72,dx=(this.gx-nei)*.6;dy=cl(dy,-1,1);
         const wq=k.getWorldQuaternion(new T.Quaternion),up=new T.Quaternion().setFromAxisAngle(V(0,1,0),dy),ri=new T.Quaternion().setFromAxisAngle(V(Math.cos(o.rotation.y+this.gy),0,-Math.sin(o.rotation.y+this.gy)),-dx),pq=k.parent.getWorldQuaternion(new T.Quaternion).invert();k.quaternion.copy(pq.multiply(up).multiply(ri).multiply(wq))}}
-    // рот, брови, веки
-    const sp=this.spr;let vi=null;if(sp){sp.t+=d;const A=sp.audio,k=A&&A.duration?A.currentTime/A.duration:sp.t/sp.d;if(A?A.ended:k>=1)this.spr=null;else if(!A||(!A.paused&&A.currentTime>0)){const x=cl((k-.03)/.94,0,1)*sp.s;let f=sp.F.find(f=>x<f[1]);vi=f&&f[2];q('AK_03_BrowInnerUp',.25+.25*Math.sin(this.b.t*2.3+this.phase),6)}}else q('AK_03_BrowInnerUp',.04,4);
-    for(const v of new Set(Object.values(VI)))q('AA_VI_'+v,v===vi?.85:0,v===vi?26:16);
-    this.lid-=d;let bl=0;if(this.lid<.13)bl=1-Math.abs(this.lid-.065)/.065;if(this.lid<=0)this.lid=1.8+Math.random()*3.8;this.mm.AK_09_EyeBlinkLeft=this.mm.AK_10_EyeBlinkRight=cl(.09+bl,0,1);
-    q('AK_44_MouthSmileLeft',this.laune,3);q('AK_45_MouthSmileRight',this.laune*.92,3);q('AK_07_CheekSquintLeft',Math.max(0,this.laune-.3),3);q('AK_08_CheekSquintRight',Math.max(0,this.laune-.3),3);
-    for(const m of this.mo||[])for(const k in m.morphTargetDictionary)m.morphTargetInfluences[m.morphTargetDictionary[k]]=this.mm[k]||0;
+    this.miene(d,q,z);
     ['L','R'].forEach((s,i)=>{const f=this.kn[`Bip01_${s}_Foot`],t=this.kn[`Bip01_${s}_Toe0`];if(!f)return;const a=f.getWorldPosition(V()),b=t.getWorldPosition(V());const m=this.fuss[i];m.position.set((a.x+b.x)/2,.012,(a.z+b.z)/2);m.material.opacity=1;m.scale.setScalar(cl(1.15-Math.max(0,b.y-.06)*3,.3,1.15));m.visible=o.visible})}
   frei(){for(const m of this.fuss)this.b.s.remove(m);this.k.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const k of['map','normalMap','roughnessMap','metalnessMap','aoMap'])o.material[k]?.dispose();o.material.dispose()}o.skeleton?.dispose()})}
+  miene(d,q,z){const o=this.o,mm=this.mm,t=this.b.t+this.phase,sp=this.spr,V_={};let kief=0,rund=0,spricht=0,zu=0;
+    if(sp){sp.t+=d;const A=sp.audio,k=A&&A.duration?A.currentTime/A.duration:sp.t/sp.d;if(A?A.ended:k>=1)this.spr=null;
+      else if(!A||(!A.paused&&A.currentTime>0)){const x=cl((k-.03)/.94,0,1)*sp.s+.45;spricht=1;            // губы чуть опережают звук
+        for(let i=Math.max(0,(sp.fi||0)-3);i<sp.F.length;i++){const f=sp.F[i];if(f[1]<x-1.2){sp.fi=i;continue}if(f[0]>x+1.3)break;if(!f[2])continue;const m=(f[0]+f[1])/2,h=(f[1]-f[0])/2+.62,g=1-Math.abs(x-m)/h;if(g<=0)continue;const w=Math.min(1,g*g*(3-2*g)*ST[f[2]]*(f[2]==='01_PP'?1:f[3]*1.15));V_[f[2]]=Math.max(V_[f[2]]||0,w);kief+=w*(KI[f[2]]||0);if(RU[f[2]])rund=Math.max(rund,w*RU[f[2]]);if(f[2]==='01_PP'||f[2]==='02_FF')zu=Math.max(zu,w)}
+        while(sp.ei<sp.E.length&&sp.E[sp.ei][0]<=x){const e=sp.E[sp.ei++];if(e[1]==='ton'){this.br=.42;this.nk=.05+Math.random()*.035}else if(e[1]==='nein'){this.kopfN=1.05;this.st_=.5}else if(e[1]==='frage'){this.fr=1;this.frE=e[2]}else if(e[1]==='ruf'){this.wt=.38;this.br=.35}else if(e[1]==='lid'&&Math.random()<.62)this.lid=Math.min(this.lid,.2)}
+        if(this.fr&&x>this.frE)this.fr=0}}
+    if(!sp)this.fr=0;if(zu>.45){const n=1-(zu-.45)*1.5;for(const k in V_)if(k!=='01_PP'&&k!=='02_FF')V_[k]*=Math.max(.12,n);kief*=Math.max(0,n)}
+    for(const v of new Set(Object.values(VI)))q('AA_VI_'+v,V_[v]||0,30);q('AK_25_JawOpen',kief*.75,24);
+    // слушает: иногда кивает и приподнимает брови
+    const hoert=!sp&&this.blick&&this.blick.spr;if(hoert&&(this.hn=(this.hn??1.4)-d)<0){this.hn=1.7+Math.random()*2.6;this.nk=.055+Math.random()*.03;if(Math.random()<.45)this.br=.3}
+    this.br=Math.max(0,(this.br||0)-d*.75);this.wt=Math.max(0,(this.wt||0)-d*.4);this.st_=Math.max(0,(this.st_||0)-d*.45);
+    const la=this.laune,ern=cl((.18-la)*3.2,0,.6),fr=this.fr?1:0,ruhig=.5+.5*Math.sin(t*.7);
+    q('AK_03_BrowInnerUp',.03+.03*ruhig+spricht*.07+this.br*.75+fr*.34+ern*.55,8);mm.b4=this.br*.8+fr*.42+spricht*.04;q('AK_04_BrowOuterUpLeft',mm.b4*(this.seite?1:.7),8);q('AK_05_BrowOuterUpRight',mm.b4*(this.seite?.7:1),8);q('AK_01_BrowDownLeft',this.st_*.62,9);q('AK_02_BrowDownRight',this.st_*.62,9);
+    q('AK_21_EyeWideLeft',this.wt+fr*.12,9);q('AK_22_EyeWideRight',this.wt+fr*.12,9);
+    // улыбка: губы, щёки и глаза вместе, слегка несимметрично; на «о» и «у» она отступает
+    const l=Math.max(0,la)*1.4*(1-rund*.6)*(spricht?.72:1)*(.92+.08*ruhig),S1=this.seite?1:this.schief,S2=this.seite?this.schief:1;
+    q('AK_44_MouthSmileLeft',l*S1,5);q('AK_45_MouthSmileRight',l*S2,5);const w=Math.max(0,l-.2);q('AK_07_CheekSquintLeft',w*.8*S1,4);q('AK_08_CheekSquintRight',w*.8*S2,4);q('AK_19_EyeSquintLeft',w*.55+this.st_*.3,5);q('AK_20_EyeSquintRight',w*.55+this.st_*.3,5);q('AK_28_MouthDimpleLeft',w*.3,4);q('AK_29_MouthDimpleRight',w*.3,4);
+    q('AK_30_MouthFrownLeft',ern*.5+this.st_*.2,4);q('AK_31_MouthFrownRight',ern*.5+this.st_*.2,4);q('AK_48_MouthUpperUpLeft',spricht*(V_['11_E']||V_['12_I']||0)*.16*S1+w*.12,14);q('AK_49_MouthUpperUpRight',spricht*(V_['11_E']||V_['12_I']||0)*.16*S2+w*.12,14);const pr=spricht||hoert?0:cl(Math.sin(t*.31)*6-5.2,0,1)*.35;q('AK_36_MouthPressLeft',pr,4);q('AK_37_MouthPressRight',pr,4);
+    // веки: быстро вниз, мягче вверх; изредка двойное моргание
+    this.lid-=d;let bl=0;const T0=.24;if(this.lid<T0){const x=1-this.lid/T0;bl=x<.36?x/.36:1-(x-.36)/.64;bl=bl*bl*(3-2*bl)}if(this.lid<=0)this.lid=Math.random()<.14?.34:1.9+Math.random()*3.6;
+    // взгляд: глаза идут первыми, голова догоняет; короткие скачки между глазами и губами собеседника
+    const a=this.sak;a.t-=d;if(a.t<=0){if(spricht&&!a.weg&&Math.random()<.2){a.weg=1;a.x=(Math.random()<.5?-1:1)*(.16+Math.random()*.12);a.y=.05+Math.random()*.1;a.t=.35+Math.random()*.45}else{a.weg=0;a.x=(Math.random()-.5)*.075;a.y=(Math.random()-.6)*.06;a.t=.35+Math.random()*1.5}}
+    let ex=0,ey=0;if(z&&this.kopf){const h=this.kopf.getWorldPosition(V()),fw=V(0,0,1).applyQuaternion(this.gesicht(this.kopf));ex=Math.atan2(z.x-h.x,z.z-h.z)-Math.atan2(fw.x,fw.z);ex=Math.atan2(Math.sin(ex),Math.cos(ex));ey=Math.atan2(z.y-h.y-.06,Math.hypot(z.x-h.x,z.z-h.z))-Math.asin(cl(fw.y,-1,1));if(Math.abs(ex)>1.2)ex=ey=0}
+    ex=cl(ex+a.x,-.5,.5)/.52;ey=cl(ey+a.y,-.36,.32)/.44;const g=1-Math.exp(-d*38);this.auge.x=mix(this.auge.x,ex,g);this.auge.y=mix(this.auge.y,ey,g);const X=this.auge.x,Y=this.auge.y;
+    mm.AK_15_EyeLookOutLeft=mm.AK_14_EyeLookInRight=Math.max(0,X);mm.AK_13_EyeLookInLeft=mm.AK_16_EyeLookOutRight=Math.max(0,-X);mm.AK_17_EyeLookUpLeft=mm.AK_18_EyeLookUpRight=Math.max(0,Y);mm.AK_11_EyeLookDownLeft=mm.AK_12_EyeLookDownRight=Math.max(0,-Y);
+    mm.AK_09_EyeBlinkLeft=mm.AK_10_EyeBlinkRight=cl(.05+bl,0,1);
+    for(const m of this.mo||[])for(const k in m.morphTargetDictionary)m.morphTargetInfluences[m.morphTargetDictionary[k]]=mm[k]||0;
+    // голова: кивок на ударном слове, «нет», лёгкий наклон на вопросе
+    this.nk=Math.max(0,(this.nk||0)-d*.17);this.kopfN=Math.max(0,(this.kopfN||0)-d);this.ni=mix(this.ni,(this.nk>.02?this.nk:0)*1.5,1-Math.exp(-d*11));this.sc=this.kopfN>0?Math.sin(this.kopfN*13)*.075*Math.min(1,this.kopfN*2.2):mix(this.sc,0,1-Math.exp(-d*8));this.ne=mix(this.ne,(fr*.075+(hoert?.045:0))*(this.seite?1:-1),1-Math.exp(-d*4));
+    if(this.kopf&&(Math.abs(this.ni)+Math.abs(this.sc)+Math.abs(this.ne)>.001)){const k=this.kopf,y=o.rotation.y+(this.gy||0);k.updateWorldMatrix(true,false);const wq=k.getWorldQuaternion(new T.Quaternion),pq=k.parent.getWorldQuaternion(new T.Quaternion).invert(),Q=(x,yy,zz,w)=>new T.Quaternion().setFromAxisAngle(V(x,yy,zz),w);k.quaternion.copy(pq.multiply(Q(Math.cos(y),0,-Math.sin(y),this.ni)).multiply(Q(0,1,0,this.sc)).multiply(Q(Math.sin(y),0,Math.cos(y),this.ne)).multiply(wq))}}
   gesicht(k){return k.getWorldQuaternion(new T.Quaternion).multiply(this.fq)}
   get hoehe(){return this.kopf.getWorldPosition(V()).y}
 }

@@ -3,20 +3,21 @@ import json,struct,io,sys,colorsys,numpy as np
 from PIL import Image,ImageFilter,ImageDraw
 R='/home/claude/garden/stadt/p/'
 src,neu,ton,grau=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4]) if len(sys.argv)>4 else .9
+ALT=sys.argv[5] if len(sys.argv)>5 else None   # готовая старая модель: одежда берётся из неё без перекраски
 b=open(R+src+'.glb','rb').read();l=struct.unpack('<I',b[12:16])[0];j=json.loads(b[20:20+l]);bi=b[20+l+8:]
 def lade(i):
     v=j['bufferViews'][j['images'][i]['bufferView']];o=v.get('byteOffset',0);return Image.open(io.BytesIO(bi[o:o+v['byteLength']]))
 def haar(a,m):
     L=a.mean(2);bl=np.asarray(Image.fromarray(L.clip(0,255).astype('u1')).filter(ImageFilter.GaussianBlur(9)),float)
     s=(L-bl)*1.5+np.clip(bl*.9+112,0,205);g=np.stack([s*1.0,s*.985,s*.965],2);m=m[...,None]*grau;return a*(1-m)+g*m
-def kopf(im):
-    a=np.asarray(im.convert('RGB'),float);h,w,_=a.shape;L=a.mean(2);y,x=np.mgrid[0:h,0:w]
+def kopf(gross):
+    im=gross.convert('RGB').resize((1024,1024));a=np.asarray(im,float);h,w,_=a.shape;L=a.mean(2);y,x=np.mgrid[0:h,0:w]
     m=(L<104).astype(float);m[(x>385*w/1024)&(x<640*w/1024)&(y>215*h/1024)&(y<460*h/1024)]=0   # глаза, ноздри, рот
     m[(x<365*w/1024)&(y>600*h/1024)]=0                                                          # зубы, глаз
     m[(y>470*h/1024)&(y<620*h/1024)&(x>120)&(x<900)]=0
     if 'female' not in src: m[y>470*h/1024]=0
     m=np.asarray(Image.fromarray((m*255).astype("u1")).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3)),float)/255
-    a=haar(a,m)
+    m=np.asarray(Image.fromarray((m*255).astype('u1')).resize(gross.size,Image.BICUBIC),float)/255;a=np.asarray(gross.convert('RGB'),float);h,w,_=a.shape;a=haar(a,m)
     # морщины: лоб, уголки глаз, носогубные складки
     f=Image.new('L',(1024,1024),0);d=ImageDraw.Draw(f);cx=500
     for i,yy in enumerate((178,200,222)): d.arc([cx-95+i*6,yy-10,cx+95-i*6,yy+26],200,340,fill=120,width=2)
@@ -32,9 +33,14 @@ def koerper(im):
     if ton=='-': return None
     a=np.asarray(im.convert('RGB'),float);L=a.mean(2);S=a.max(2)-a.min(2);haut=(a[...,0]>a[...,2]*1.35)&(L>120);m=np.asarray(Image.fromarray(((~haut)*255).astype('u1')).filter(ImageFilter.MedianFilter(7)).filter(ImageFilter.GaussianBlur(2)),float)[...,None]/255
     c=np.array(colorsys.hsv_to_rgb(float(ton),.42,1))*255;n=L[...,None]/255*c*1.5+8;return Image.fromarray((a*(1-m)+n*m).clip(0,255).astype('u1'))
-E_={}
+E_={};AB={}
+if ALT:
+    b2=open(ALT,'rb').read();l2=struct.unpack('<I',b2[12:16])[0];j2=json.loads(b2[20:20+l2]);z2=b2[20+l2+8:]
+    for q in j2['images']:
+        v=j2['bufferViews'][q['bufferView']];o=v.get('byteOffset',0);AB[q['name']]=z2[o:o+v['byteLength']]
 for i,im in enumerate(j['images']):
     n=im['name'];q=kopf(lade(i)) if 'head_color' in n else opaz(lade(i)) if 'opacity_color' in n else koerper(lade(i)) if 'body_color' in n else None
+    if 'body_color' in n and n in AB: E_[im['bufferView']]=AB[n];continue
     if q:
         o=io.BytesIO();q.save(o,'WEBP',quality=84);E_[im['bufferView']]=o.getvalue()
 aus=b'';

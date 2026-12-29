@@ -392,6 +392,25 @@ for tl in E2:
         v='f' if 'female' in DE[c]['wirt'][0] else 'm'
         T+=[z for x in L for z in([tl,v,x['s'][0]],[tl,'f',x['w'][0]],[tl,'f',x['a'][0][1]])]
 I=json.load(open(R+'stadt/t/index_.json'));I['e2']=sorted(E2['de']);json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
+# разговоры на любую тему списка (rede*.txt)
+RD={tl:{'t':{},'s':{}} for tl in('de','en')};q_=None
+for fn in('rede1','rede2','rede3'):
+    for n,l in enumerate(open(R+f'tools/stadt/{fn}.txt',encoding='utf8'),1):
+        l=l.rstrip('\n')
+        if not l.strip() or l[0]=='#': continue
+        k,r=l[0],l[2:].split('|')
+        if k=='A':
+            assert len(r)==4,(fn,n,l)
+            for tl,f in(('de',D_),('en',E_)): RD[tl]['t'][q_]['a'].append(f(r));T.append([tl,'f',f(r)[0]])
+        else:
+            assert len(r)==5,(fn,n,l);a,v=r[0].split()
+            for tl,f in(('de',D_),('en',E_)):
+                if k=='T': RD[tl]['t'][a]={'v':v,'q':f(r[1:]),'a':[]};q_=a
+                else: RD[tl]['s'].setdefault(a+v,[]).append(f(r[1:]))
+                T.append([tl,v,f(r[1:])[0]])
+for tl in RD:
+    assert len(RD[tl]['t'])==200 and all(len(x['a'])==3 for x in RD[tl]['t'].values()),[k for k,x in RD[tl]['t'].items() if len(x['a'])!=3]
+    json.dump(RD[tl],open(R+f'stadt/t/{tl}/rede.json','w'),ensure_ascii=False,separators=(',',':'))
 # занятия, где слово меняет происходящее (spiele.txt)
 SP={tl:{'s':{},'p':[],'o':[],'c':{}} for tl in('de','en')}
 for n,l in enumerate(open(R+'tools/stadt/spiele.txt',encoding='utf8'),1):
