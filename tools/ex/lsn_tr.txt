@@ -922,3 +922,11 @@ freie Ressourcen nutzen | використовувати вільні ресур
 Wer macht bei Ihnen die Personalbedarfsplanung? | Хто у вас планує потребу в персоналі? | Кто у вас планирует потребность в персонале?
 In der Anzeige steht auch „Prozessoptimierung“. | В оголошенні також написано «оптимізація процесів». | В объявлении также написано «оптимизация процессов».
 Ich habe aus den Daten konkrete Empfehlungen abgeleitet. | Я вивела з даних конкретні рекомендації. | Я вывела из данных конкретные рекомендации.
+Ich putze mir jeden Abend die Zähne. | Я щовечора чищу зуби. | Я каждый вечер чищу зубы.
+eine Probe auf der Hand ausprobieren | випробувати пробник на руці | попробовать пробник на руке
+nie die richtige Creme finden | ніколи не знаходити правильного крему | никогда не находить подходящий крем
+sich abends die Zähne putzen | увечері чистити зуби | вечером чистить зубы
+sich die fettigen Haare waschen | мити жирне волосся | мыть жирные волосы
+sich die nassen Haare föhnen | сушити мокре волосся феном | сушить мокрые волосы феном
+sich jeden Morgen glatt rasieren | щоранку гладко голитися | каждое утро гладко бриться
+trockene Haut im Winter pflegen | доглядати за сухою шкірою взимку | ухаживать за сухой кожей зимой
