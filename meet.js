@@ -234,7 +234,7 @@
   function pgTick() {
     const p = framePath(); if (!p || p === "about:blank") return;
     if (S.live && S.role === "s") mnSeen(p);
-    if (p !== lastPg) { lastPg = p; SS("sd_meet_page", p); if (S.role === "s" && S.verified) send({ t: "pg", u: p, ti: frameTitle(), pos: posGet() }); if (S.role === "t" && S.lead) leadNow() }
+    if (p !== lastPg) { lastPg = p; SS("sd_meet_page", p); if (S.role === "s" && S.verified) send({ t: "pg", u: p, ti: frameTitle(), pos: posGet() }); if (S.role === "t") { S.lead ? leadNow() : partNow(p) } partSeen(p) }
   }
   frame.addEventListener("load", () => { lastPg = ""; pgTick(); setTimeout(pgTick, 600); frameHook() });   // заголовок страницы появляется чуть позже
 
@@ -298,6 +298,17 @@
     const same = (() => { const a = okPath(su || ""), b = okPath(p); return !!(a && b && a.pathname + a.search + a.hash === b.pathname + b.search + b.hash) })();
     sendTo(d, same ? { t: "go", u: p, pos: posGet(), lead: 1 } : { t: "go", u: p, pos: posGet() });
     mlog("ученику — моя страница" + (same ? " (уже там)" : "")); if (!same) toast(t("sent"));
+  }
+  /* 29.12 (просьба преподавателя): перешёл в другую Часть того же урока — ученики переходят следом, без галочки «Вести за собой».
+     Только части одного урока (lessons/<урок>/partN.html); другие страницы (главная, заметки, домашнее, другой урок) у ученика не открываются.
+     Ученик уже там (например, преподаватель нажал «👁 Перейти к ученику») — ничего не отправляем. */
+  let partL = "", partP = "";                                         // последний урок и последняя его страница на этом экране (запоминаем и до входа в комнату: роль ещё неизвестна)
+  const lesOf = p => { const x = okPath(p || ""), m = x && /\/lessons\/([^/]+)\/(?:(part\d+)\.html|[^/]*)$/.exec(x.pathname); return m ? { l: m[1], part: !!m[2], p: x.pathname } : null };
+  const partSeen = p => { const q = lesOf(p); if (q) { partL = q.l; partP = q.p } };
+  function partNow(p) {
+    const q = lesOf(p); if (!q || !q.part || q.l !== partL || q.p === partP || !S.live || S.ended) return;
+    const to = (d, u) => { const x = okPath(u || ""); if (!d || (x && x.pathname === q.p)) return; d._shown = 1; sendTo(d, { t: "go", u: p, pos: posGet() }); mlog("ученику — моя Часть урока") };
+    to(S.conn, S.sPage && S.sPage.u); if (S.B) to(S.B.conn, S.B.pg);
   }
   /* 15.12: у ученика старая версия урока (выложили новую во время звонка) — открыть ему ту же страницу заново (play.js pvSeen); метка sdr — чтобы его старый meet.js
      счёл страницу другой и перезагрузил рамку; новая страница метку сразу убирает */
@@ -1142,7 +1153,7 @@
     if (m.t === "chal") return signChal(String(m.n || "").slice(0, 64), 0, B);
     if (m.t === "st") { B.rMic = m.mic !== false; B.rCam = m.cam !== false; tag2Upd() }
     else if (m.t === "clk") clkRecv(m)
-    else if (m.t === "pg") autoShow(B.conn, String(m.u || ""))         // 17.12: второй ученик в начале урока — тоже на страницу преподавателя
+    else if (m.t === "pg") { B.pg = String(m.u || ""); autoShow(B.conn, B.pg) }         // 17.12: второй ученик в начале урока — тоже на страницу преподавателя
     else if (m.t === "qreq") { sendTo(B.conn, { t: "q", q: qNow() }); if (S.pron) sendTo(B.conn, { t: "pron", on: true }) }
     else if (m.t === "hl" || m.t === "hlx" || m.t === "mn") {         // мелок и пометки — себе и первому ученику
       sendTo(S.conn, m);

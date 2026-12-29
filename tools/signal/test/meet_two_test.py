@@ -52,6 +52,17 @@ def run(br, two):
         # «Показать ученику, где я» — уходит обоим
         tp.evaluate("document.querySelector('#mt-site').contentWindow.location.href = '%sindex.html#hw'" % SITE); tp.wait_for_timeout(2500)
         tp.evaluate("window.sdMeet && 0"); tp.eval_on_selector('[data-a="send"]', 'e => e.click()') if tp.locator('[data-a="send"]').is_visible() else tp.evaluate("void 0")
+        # 29.12: преподаватель открыл другую Часть того же урока — оба ученика переходят следом без галочки «Вести за собой»
+        fr = "document.querySelector('#mt-site').contentWindow.location"
+        def at(pg, u, ms=30000):
+            try: pg.wait_for_function(fr + ".pathname.endsWith('%s')" % u, timeout=ms); return True
+            except Exception: return False
+        les = "lessons/be24_U14_A2_2026-12-28/"
+        tp.evaluate(fr + ".href = '%s'" % (SITE + les + "part1.html")); tp.wait_for_timeout(8000)   # с главной в урок ученика ведёт прежний autoShow
+        tp.evaluate(fr + ".href = '%s'" % (SITE + les + "part2.html"))
+        ok(f"{title}: другая Часть — оба ученика следом", at(s1, "part2.html") and at(s2, "part2.html"))
+        tp.evaluate(fr + ".href = '%snotes.html'" % SITE); tp.wait_for_timeout(6000)
+        ok(f"{title}: заметки преподавателя — ученики на месте", at(s1, "part2.html", 500) and at(s2, "part2.html", 500))
         # третий — только через «Пустить»
         s3c, s3, e3 = mk(br, True, srv); enter(s3)
         try: tp.wait_for_selector(".mt-knock", timeout=20000); kn = True
