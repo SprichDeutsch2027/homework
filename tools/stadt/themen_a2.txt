@@ -1,0 +1,1151 @@
+# Сцены A2 (темы 51–75) сразу на двух языках. bau.py разворачивает их в de и en.
+# @ N|место|fuss/tram|провожатый-id:имя|хозяин-id:имя|EN провожатый|EN хозяин     ? > H + Z  de|en|uk|ru     - неверно de|почему uk|ru     ~ неверно en|почему uk|ru
+# D слово|word|uk|ru|u|v|предложение|sentence|uk|ru      A просьба|request|uk|ru|слово
+@ 51|maklerbuero|fuss|male-adult-10:Ben|business-female-02:Frau Berger|Ben|Mrs. Berger
+? Hi! Ich suche eine neue Wohnung. Kommst du mit zur Maklerin?|Hi! I'm looking for a new apartment. Will you come to the agent with me?|Привіт! Шукаю нову квартиру. Підеш зі мною до маклерки?|Привет! Ищу новую квартиру. Пойдёшь со мной к риелтору?
+> Schau mal, die vielen Anzeigen! Aber was bedeuten die Abkürzungen?|Look at all these ads! But what do the abbreviations mean?|Дивись, скільки оголошень! Але що означають скорочення?|Смотри, сколько объявлений! Но что значат сокращения?
+H Guten Tag! Was für eine Wohnung suchen Sie?|Hello! What kind of apartment are you looking for?|Добрий день! Яку квартиру ви шукаєте?|Добрый день! Какую квартиру вы ищете?
++ Eine helle Wohnung mit zwei Zimmern.|A bright apartment with two bedrooms.|Світлу квартиру з двома кімнатами.|Светлую квартиру с двумя комнатами.
+- Eine helle Wohnung mit zwei Zimmer.|mit + Dativ, множина: Zimmern|mit + Dativ, множественное: Zimmern
+- Ein heller Wohnung mit zwei Zimmern.|die Wohnung → eine helle|die Wohnung → eine helle
+~ A bright apartment with two bedroom.|two → bedrooms|two → bedrooms
+~ An apartment bright with two bedrooms.|Який? — перед словом: a bright apartment|Какой? — перед словом: a bright apartment
+H Und wie viel darf sie kosten?|And how much can it cost?|А скільки вона може коштувати?|А сколько она может стоить?
++ Höchstens achthundert Euro warm.|Eight hundred at most, including utilities.|Щонайбільше вісімсот разом із комунальними.|Не больше восьмисот вместе с коммунальными.
+- Mindestens achthundert Euro warm.|höchstens — щонайбільше, mindestens — щонайменше|höchstens — самое большее, mindestens — самое меньшее
+- Höchstens achtzig Quadratmeter warm.|Питали про ціну, а не про площу|Спросили о цене, а не о площади
+~ Eight hundred at least, including utilities.|at most — щонайбільше, at least — щонайменше|at most — самое большее, at least — самое меньшее
+~ Eight hundred square feet at most.|Питали про ціну|Спросили о цене
+H Diese hier ist günstiger, liegt aber im Erdgeschoss.|This one is cheaper, but it's on the ground floor.|Ось ця дешевша, але на першому поверсі.|Вот эта дешевле, но на первом этаже.
++ Kein Problem, wenn sie ruhig ist.|No problem, as long as it's quiet.|Не біда, якщо там тихо.|Не страшно, если там тихо.
+- Kein Problem, wenn sie ist ruhig.|Після wenn дієслово в кінці|После wenn глагол в конце
+- Schade, ich wohne nicht gern so weit oben.|Erdgeschoss — внизу|Erdgeschoss — внизу
+~ No problem, as long as it quiet is.|as long as + it's quiet|as long as + it's quiet
+~ Too bad, I don't like living so high up.|ground floor — внизу|ground floor — внизу
+H Sehr ruhig, und die Nebenkosten sind niedrig.|Very quiet, and the utilities are low.|Дуже тихо, і комунальні невеликі.|Очень тихо, и коммунальные небольшие.
++ Wunderbar! Wann kann ich sie besichtigen?|Wonderful! When can I see it?|Чудово! Коли можна її подивитися?|Отлично! Когда можно её посмотреть?
+- Wunderbar! Wann kann ich ihn besichtigen?|die Wohnung → sie|die Wohnung → sie
+- Wunderbar! Wann kann ich ausziehen?|einziehen — в’їхати, ausziehen — виїхати|einziehen — въехать, ausziehen — выехать
+~ Wonderful! When can I see him?|an apartment → it|an apartment → it
+~ Wonderful! When can I move out?|move in — в’їхати, move out — виїхати|move in — въехать, move out — выехать
+D die Anzeige|the ad|оголошення|объявление|.06|.33|Die Anzeige hängt im Fenster.|The ad is in the window.|Оголошення висить у вікні.|Объявление висит в окне.
+D der Grundriss|the floor plan|план квартири|план квартиры|.15|.37|Der Grundriss zeigt alle Zimmer.|The floor plan shows all the rooms.|План показує всі кімнати.|План показывает все комнаты.
+D das Haus|the house|будинок|дом|.255|.54|Das kleine Haus ist nur ein Modell.|The little house is only a model.|Маленький будинок — лише макет.|Маленький дом — всего лишь макет.
+D der Bildschirm|the screen|екран|экран|.305|.46|Auf dem Bildschirm sieht man das Bad.|You can see the bathroom on the screen.|На екрані видно ванну.|На экране видна ванная.
+D der Schlüssel|the key|ключ|ключ|.338|.565|Den Schlüssel bekommen Sie nach dem Vertrag.|You get the key after you sign the lease.|Ключ отримаєте після договору.|Ключ получите после договора.
+D die Tür|the door|двері|дверь|.5|.57|Die Tür ist bis achtzehn Uhr offen.|The door is open until six.|Двері відчинені до шостої.|Дверь открыта до шести.
+D die Garage|the garage|гараж|гараж|.499|.39|Zur Wohnung gehört eine Garage.|The apartment comes with a garage.|До квартири належить гараж.|К квартире прилагается гараж.
+D der Sessel|the armchair|крісло|кресло|.66|.585|Nehmen Sie doch im Sessel Platz!|Please have a seat in the armchair!|Сідайте в крісло!|Садитесь в кресло!
+D die Stehlampe|the floor lamp|торшер|торшер|.68|.34|Hinter dem Sessel steht eine Stehlampe.|There's a floor lamp behind the armchair.|За кріслом стоїть торшер.|За креслом стоит торшер.
+D der Prospekt|the brochure|проспект|проспект|.765|.47|Im Prospekt stehen alle Neubauten.|All the new buildings are in the brochure.|У проспекті всі новобудови.|В проспекте все новостройки.
+D der Schrank|the cabinet|шафа|шкаф|.716|.55|Die Verträge liegen im Schrank.|The contracts are in the cabinet.|Договори лежать у шафі.|Договоры лежат в шкафу.
+D die Straße|the street|вулиця|улица|.035|.53|Die Straße ist abends sehr ruhig.|The street is very quiet in the evening.|Увечері вулиця дуже тиха.|Вечером улица очень тихая.
+A Wie sind die Zimmer verteilt? Wo sieht man das?|How are the rooms arranged? Where can we see that?|Як розташовані кімнати? Де це видно?|Как расположены комнаты? Где это видно?|der Grundriss
+A Ihr Auto soll nicht auf der Straße stehen. Was brauchen Sie?|You don't want to leave your car on the street. What do you need?|Щоб авто не стояло на вулиці, що потрібно?|Чтобы машина не стояла на улице, что нужно?|die Garage
+A Ich hole kurz die Papiere. Setzen Sie sich bequem hin!|I'll get the papers. Make yourself comfortable!|Я принесу папери. Влаштовуйтеся зручно!|Я принесу бумаги. Устраивайтесь удобно!|der Sessel
+A Sie möchten zu Hause in Ruhe weiterlesen? Nehmen Sie einen mit!|Would you like to read more at home? Take one with you!|Хочете спокійно почитати вдома? Візьміть один!|Хотите спокойно почитать дома? Возьмите один!|der Prospekt
+A Damit kommen Sie in Ihre neue Wohnung.|This gets you into your new apartment.|З ним ви потрапите у свою нову квартиру.|С ним вы попадёте в свою новую квартиру.|der Schlüssel
+Z Ich schicke Ihnen den Termin per E-Mail. Viel Glück!|I'll e-mail you the appointment. Good luck!|Надішлю вам час огляду поштою. Щасти!|Пришлю вам время просмотра по почте. Удачи!
+@ 52|leerewohnung|fuss|female-adult-15:Anna|business-male-01:Herr Falk|Anna|Mr. Falk
+? Hallo! Heute ist die Besichtigung. Hilfst du mir, Fragen zu stellen?|Hi! The viewing is today. Will you help me ask questions?|Привіт! Сьогодні огляд квартири. Допоможеш ставити запитання?|Привет! Сегодня просмотр квартиры. Поможешь задавать вопросы?
+> Zwanzig Leute waren schon da! Wir müssen einen guten Eindruck machen.|Twenty people have already been here! We have to make a good impression.|Двадцятеро людей уже були! Треба справити гарне враження.|Двадцать человек уже были! Нужно произвести хорошее впечатление.
+H Guten Tag! Interessieren Sie sich für die Wohnung?|Hello! Are you interested in the apartment?|Добрий день! Вас цікавить квартира?|Добрый день! Вас интересует квартира?
++ Ja, sie ist hell und frisch renoviert.|Yes, it's bright and newly renovated.|Так, вона світла й щойно відремонтована.|Да, она светлая и недавно отремонтирована.
+- Ja, sie ist dunkel und sehr laut.|Interesse → назви переваги: hell, renoviert|Interesse → назови плюсы: hell, renoviert
+- Ja, ich interessiere mich über die Wohnung.|sich interessieren für|sich interessieren für
+~ Yes, it's dark and very noisy.|interested → назви переваги|interested → назови плюсы
+~ Yes, I'm interesting in the apartment.|interested — зацікавлений, interesting — цікавий|interested — заинтересован, interesting — интересный
+H Haben Sie Ihre Unterlagen mitgebracht?|Did you bring your documents?|Ви принесли документи?|Вы принесли документы?
++ Ja, eine Kopie vom Ausweis und den Arbeitsvertrag.|Yes, a copy of my ID and my work contract.|Так, копію документа й трудовий договір.|Да, копию документа и трудовой договор.
+- Ja, eine Kopie von Ausweis und den Arbeitsvertrag.|von + dem = vom Ausweis|von + dem = vom Ausweis
+- Ja, ich bringe sie nächste Woche mit.|mitgebracht — уже принесли|mitgebracht — уже принесли
+~ Yes, a copy from my ID and my work contract.|копія чого? → a copy of|копия чего? → a copy of
+~ Yes, I'll bring them next week.|Did you bring …? — уже принесли|Did you bring …? — уже принесли
+H Sehr gut. Haben Sie noch Fragen?|Very good. Do you have any questions?|Дуже добре. Ще є запитання?|Очень хорошо. Ещё есть вопросы?
++ Ja, wie hoch sind die Nebenkosten?|Yes, how much are the utilities?|Так, скільки коштують комунальні послуги?|Да, сколько стоят коммунальные услуги?
+- Ja, wie groß sind die Nebenkosten?|Про витрати кажуть hoch|О расходах говорят hoch
+- Ja, wie viele Nebenkosten sind?|Wie hoch sind …?|Wie hoch sind …?
+~ Yes, how many are the utilities?|Ціна → how much|Цена → how much
+~ Yes, how much the utilities are?|Питання: how much are …?|Вопрос: how much are …?
+H Hundertfünfzig Euro. Wir melden uns bis Freitag bei Ihnen.|A hundred and fifty. We'll let you know by Friday.|Сто п’ятдесят. Ми повідомимо вас до п’ятниці.|Сто пятьдесят. Мы сообщим вам до пятницы.
++ Danke! Ab wann könnte ich einziehen?|Thank you! When could I move in?|Дякую! Відколи можна було б заїхати?|Спасибо! С какого числа можно было бы заехать?
+- Danke! Seit wann könnte ich einziehen?|майбутнє → ab wann|будущее → ab wann
+- Danke! Ab wann bin ich eingezogen?|Ще не заїхали → könnte … einziehen|Ещё не заехали → könnte … einziehen
+~ Thank you! Since when could I move in?|майбутнє → when|будущее → when
+~ Thank you! When did I move in?|Ще не заїхали → could|Ещё не заехали → could
+D die Einbauküche|the kitchen|вбудована кухня|встроенная кухня|.15|.34|Die Einbauküche bleibt in der Wohnung.|The kitchen stays in the apartment.|Вбудована кухня залишається у квартирі.|Встроенная кухня остаётся в квартире.
+D der Backofen|the oven|духовка|духовка|.185|.6|Der Backofen ist fast neu.|The oven is almost new.|Духовка майже нова.|Духовка почти новая.
+D die Glühbirne|the light bulb|лампочка|лампочка|.271|.21|An der Decke hängt nur eine Glühbirne.|There's only a light bulb on the ceiling.|На стелі лише лампочка.|На потолке только лампочка.
+D die Heizung|the radiator|батарея|батарея|.34|.57|Ist die Heizung im Winter warm genug?|Is the radiator warm enough in winter?|Чи батарея взимку достатньо тепла?|Батарея зимой достаточно тёплая?
+D der Balkon|the balcony|балкон|балкон|.535|.52|Vom Balkon sieht man in den Park.|You can see the park from the balcony.|З балкона видно парк.|С балкона видно парк.
+D das Fenster|the window|вікно|окно|.347|.36|Das Fenster ist neu und dicht.|The window is new and doesn't let in drafts.|Вікно нове, з нього не дме.|Окно новое, из него не дует.
+D das Formular|the form|бланк|бланк|.71|.615|Füllen Sie bitte das Formular aus!|Please fill out the form!|Заповніть, будь ласка, бланк!|Заполните, пожалуйста, бланк!
+D der Schlüssel|the key|ключ|ключ|.765|.612|Der Schlüssel liegt auf dem Tisch.|The key is on the table.|Ключ лежить на столі.|Ключ лежит на столе.
+D der Eimer|the bucket|відро|ведро|.772|.83|Im Eimer ist noch weiße Farbe.|There's still some white paint in the bucket.|У відрі ще є біла фарба.|В ведре ещё есть белая краска.
+D die Treppe|the stairs|сходи|лестница|.94|.72|Die Treppe führt in den Keller.|The stairs go down to the basement.|Сходи ведуть до підвалу.|Лестница ведёт в подвал.
+D der Lichtschalter|the light switch|вимикач|выключатель|.837|.52|Der Lichtschalter ist neben der Tür.|The light switch is next to the door.|Вимикач біля дверей.|Выключатель у двери.
+D der Fußboden|the floor|підлога|пол|.5|.76|Der Fußboden ist aus echtem Holz.|The floor is real wood.|Підлога зі справжнього дерева.|Пол из настоящего дерева.
+A Es ist dunkel hier. Was drücken Sie?|It's dark in here. What do you press?|Тут темно. Що натиснути?|Тут темно. Что нажать?|der Lichtschalter
+A Die Wände sind frisch gestrichen. Womit wohl?|The walls are freshly painted. With what, I wonder?|Стіни щойно пофарбовані. Чим, як гадаєте?|Стены недавно покрашены. Чем, как думаете?|der Eimer
+A Tragen Sie bitte hier Ihren Namen und Ihr Einkommen ein!|Please write your name and your income here!|Впишіть, будь ласка, сюди ім’я та дохід!|Впишите, пожалуйста, сюда имя и доход!|das Formular
+A Sie backen gern Kuchen? Dann schauen Sie mal hier!|Do you like baking cakes? Then take a look at this!|Любите пекти пироги? Тоді гляньте сюди!|Любите печь пироги? Тогда взгляните сюда!|der Backofen
+A Im Januar wird es kalt. Was hilft?|It gets cold in January. What helps?|У січні буде холодно. Що допоможе?|В январе будет холодно. Что поможет?|die Heizung
+Z Sie sind in der engeren Auswahl. Bis bald!|You're on the short list. See you soon!|Ви серед головних кандидатів. До зустрічі!|Вы среди главных кандидатов. До встречи!
+@ 53|atelier|tram|male-adult-04:Samuel|female-adult-15:Clara|Samuel|Clara
+? Hey! Unser Theater sucht Leute für ein Stück. Machst du mit?|Hey! Our theater is looking for people for a play. Are you in?|Гей! Наш театр шукає людей для вистави. Береш участь?|Эй! Наш театр ищет людей для спектакля. Участвуешь?
+> Jede Maske hier ist ein Charakter. Clara verteilt die Rollen.|Every mask here is a character. Clara gives out the roles.|Кожна маска тут — характер. Клара роздає ролі.|Каждая маска здесь — характер. Клара раздаёт роли.
+H Willkommen! Wie würden dich deine Freunde beschreiben?|Welcome! How would your friends describe you?|Вітаю! Як би тебе описали друзі?|Привет! Как бы тебя описали друзья?
++ Als hilfsbereit, aber manchmal ungeduldig.|As helpful, but sometimes impatient.|Готовність допомогти, але іноді нетерплячість.|Готовность помочь, но иногда нетерпеливость.
+- Als hilfsbereiter, aber manchmal ungeduldiger.|Після als тут без закінчення: hilfsbereit|После als здесь без окончания: hilfsbereit
+- Ich bin blond und trage eine Brille.|Це зовнішність, а не характер|Это внешность, а не характер
+~ As helpful, but sometimes impatience.|Який? → impatient|Какой? → impatient
+~ I'm blond and I wear glasses.|Це зовнішність, а не характер|Это внешность, а не характер
+H Ehrlich, das gefällt mir! Worüber ärgerst du dich?|You're honest, I like that! What annoys you?|Чесно, мені подобається! Що тебе злить?|Честно, мне нравится! Что тебя злит?
++ Über unpünktliche Leute, die nie anrufen.|People who are late and never call.|Непунктуальні люди, які ніколи не дзвонять.|Непунктуальные люди, которые никогда не звонят.
+- Auf unpünktliche Leute, die nie anrufen.|sich ärgern über|sich ärgern über
+- Über unpünktliche Leute, die nie rufen an.|У підрядному: anrufen в кінці, разом|В придаточном: anrufen в конце, вместе
+~ People which are late and never call.|люди → who|люди → who
+~ People who is late and never calls.|people — множина: are, call|people — множественное: are, call
+H Oh ja! Und kannst du auf der Bühne laut schreien?|Oh yes! And can you shout on stage?|О так! А зможеш голосно кричати на сцені?|О да! А сможешь громко кричать на сцене?
++ Eigentlich bin ich schüchtern, aber ich versuche es.|I'm actually shy, but I'll try.|Взагалі я людина сором’язлива, але спробую.|Вообще я человек стеснительный, но попробую.
+- Eigentlich ich bin schüchtern, aber ich versuche es.|Дієслово на другому місці: Eigentlich bin ich|Глагол на втором месте: Eigentlich bin ich
+- Eigentlich bin ich schüchtern, obwohl versuche ich es.|obwohl → дієслово в кінці|obwohl → глагол в конце
+~ I'm actually shy, but I'll trying.|I'll try|I'll try
+~ I actually am being shy, but I'll try.|Риса характеру: I'm shy|Черта характера: I'm shy
+H Mutig! Dann bekommst du die Rolle der strengen Chefin.|That's brave! Then you get the role of the strict boss.|Сміливо! Тоді тобі роль суворої начальниці.|Смело! Тогда тебе роль строгой начальницы.
++ Super! Sie ist ganz anders als ich.|Great! She's completely different from me.|Супер! Вона зовсім не така, як я.|Супер! Она совсем не такая, как я.
+- Super! Sie ist ganz anders wie ich.|anders als|anders als
+- Super! Sie ist genauso streng als ich.|genauso … wie|genauso … wie
+~ Great! She's completely different as me.|different from|different from
+~ Great! She's as strict than me.|as … as|as … as
+D die Maske|the mask|маска|маска|.036|.285|Die lachende Maske steht für den Humor.|The laughing mask stands for humor.|Маска, що сміється, означає гумор.|Смеющаяся маска означает юмор.
+D der Spiegel|the mirror|дзеркало|зеркало|.215|.43|Vor dem Spiegel übt sie ein böses Gesicht.|She practices an angry face in the mirror.|Перед дзеркалом вона тренує зле обличчя.|Перед зеркалом она тренирует злое лицо.
+D der Hut|the hat|капелюх|шляпа|.325|.36|Der Hut passt zu einem ernsten Menschen.|The hat suits a serious person.|Капелюх пасує серйозній людині.|Шляпа подходит серьёзному человеку.
+D die Bühne|the stage|сцена|сцена|.5|.52|Auf der Bühne ist er plötzlich mutig.|On stage he's suddenly brave.|На сцені він раптом сміливий.|На сцене он вдруг смелый.
+D der Vorhang|the curtain|завіса|занавес|.41|.38|Hinter dem Vorhang sind alle nervös.|Everyone is nervous behind the curtain.|За завісою всі нервують.|За занавесом все нервничают.
+D das Fernrohr|the telescope|телескоп|телескоп|.645|.44|Das Fernrohr gehört einem neugierigen Menschen.|The telescope belongs to a curious person.|Телескоп належить допитливій людині.|Телескоп принадлежит любопытному человеку.
+D das Schachspiel|the chess set|шахи|шахматы|.685|.525|Für ein Schachspiel muss man geduldig sein.|You have to be patient for chess.|Для шахів треба терпіння.|Для шахмат нужно терпение.
+D der Pokal|the trophy|кубок|кубок|.85|.29|Auf den Pokal ist sie sehr stolz.|She's very proud of the trophy.|Вона дуже пишається кубком.|Она очень гордится кубком.
+D die Boxhandschuhe|the boxing gloves|боксерські рукавиці|боксёрские перчатки|.915|.46|Die Boxhandschuhe sind für wütende Tage.|The boxing gloves are for angry days.|Боксерські рукавиці — для злих днів.|Боксёрские перчатки — для злых дней.
+D der Wecker|the alarm clock|будильник|будильник|.975|.48|Ohne Wecker ist er nie pünktlich.|He's never on time without an alarm clock.|Без будильника він ніколи не вчасно.|Без будильника он никогда не вовремя.
+D das Sofa|the sofa|диван|диван|.13|.65|Faule Leute lieben dieses Sofa.|Lazy people love this sofa.|Ліниві люди люблять цей диван.|Ленивые люди любят этот диван.
+D das Papier|the paper|папір|бумага|.92|.6|So viel Papier! Ordentlich ist er nicht.|So much paper! He's not very tidy.|Скільки паперу! Охайності йому бракує.|Сколько бумаги! Аккуратности ему не хватает.
+D das Klavier|the piano|піаніно|пианино|.34|.55|Am Klavier wird sie ganz ruhig.|She gets very calm at the piano.|За піаніно вона стає зовсім спокійною.|За пианино она становится совсем спокойной.
+A Er kommt immer zu spät. Was schenken wir ihm?|He's always late. What should we get him?|Він завжди запізнюється. Що йому подаруємо?|Он всегда опаздывает. Что ему подарим?|der Wecker
+A Zwei geduldige Menschen, vierundsechzig Felder.|Two patient people, sixty-four squares.|Двоє терплячих людей, шістдесят чотири клітинки.|Двое терпеливых людей, шестьдесят четыре клетки.|das Schachspiel
+A Sie ist ehrgeizig und hat gewonnen. Wo sieht man das?|She's ambitious and she won. Where can you see that?|Вона честолюбна й перемогла. Де це видно?|Она честолюбивая и победила. Где это видно?|der Pokal
+A Heute bist du faul? Dann leg dich hin!|Feeling lazy today? Then lie down!|Сьогодні лінь? Тоді лягай!|Сегодня лень? Тогда ложись!|das Sofa
+A Du bist neugierig, was auf dem Mond ist?|Are you curious about what's on the moon?|Цікаво, що там на Місяці?|Интересно, что там на Луне?|das Fernrohr
+Z Die Probe ist am Dienstag. Sei bitte pünktlich!|Rehearsal is on Tuesday. Please be on time!|Репетиція у вівторок. Приходь вчасно!|Репетиция во вторник. Приходи вовремя!
+@ 54|friseur|fuss|female-adult-13:Julia|female-adult-12:Nele|Julia|Nell
+? Hi! Ich brauche eine neue Frisur. Kommst du mit zum Friseur?|Hi! I need a new hairstyle. Will you come to the hairdresser with me?|Привіт! Мені потрібна нова зачіска. Підеш зі мною до перукарні?|Привет! Мне нужна новая причёска. Пойдёшь со мной в парикмахерскую?
+> Kurz oder lang? Glatt oder lockig? Hilf mir!|Short or long? Straight or curly? Help me!|Коротко чи довго? Пряме чи кучеряве? Допоможи!|Коротко или длинно? Прямые или кудрявые? Помоги!
+H Hallo! Wie soll die neue Frisur aussehen?|Hi! What should the new hairstyle look like?|Привіт! Якою має бути нова зачіска?|Привет! Какой должна быть новая причёска?
++ Kürzer als jetzt und ein bisschen heller.|Shorter than now and a little lighter.|Коротша, ніж зараз, і трохи світліша.|Короче, чем сейчас, и чуть светлее.
+- Kürzer wie jetzt und ein bisschen heller.|порівняння → kürzer als|сравнение → kürzer als
+- Mehr kurz als jetzt und ein bisschen heller.|kurz → kürzer|kurz → kürzer
+~ Shorter as now and a little lighter.|shorter than|shorter than
+~ More short than now and a little lighter.|short → shorter|short → shorter
+H Gern! Ist das auf dem Foto Ihre Schwester?|Sure! Is that your sister in the photo?|Залюбки! Це на фото ваша сестра?|С удовольствием! Это на фото ваша сестра?
++ Ja, die mit den langen, dunklen Haaren.|Yes, the one with the long, dark hair.|Так, та з довгим темним волоссям.|Да, та с длинными тёмными волосами.
+- Ja, die mit den lange, dunkle Haare.|mit + Dativ: den langen, dunklen Haaren|mit + Dativ: den langen, dunklen Haaren
+- Ja, der mit der Glatze und dem Bart.|die Schwester → die mit …|die Schwester → die mit …
+~ Yes, the one with the long, dark hairs.|волосся → hair|волосы → hair
+~ Yes, the one with the bald head and the beard.|Це сестра|Это сестра
+H Sie sehen sich sehr ähnlich!|You two look a lot alike!|Ви дуже схожі!|Вы очень похожи!
++ Ja, aber sie ist größer und hat Locken.|Yes, but she's taller and has curls.|Так, але вона вища й кучерява.|Да, но она выше и кудрявая.
+- Ja, aber sie ist genauso groß und hat auch Locken.|aber → різниця|aber → разница
+- Ja, aber sie hat größer und ist Locken.|sie ist groß, sie hat Locken|sie ist groß, sie hat Locken
+~ Yes, but she's exactly as tall and has curls too.|but → різниця|but → разница
+~ Yes, but she has taller and is curls.|she is tall, she has curls|she is tall, she has curls
+H So, fertig! Wie gefällt es Ihnen?|There, all done! How do you like it?|Ось, готово! Як вам?|Вот, готово! Как вам?
++ Toll! Damit sehe ich jünger aus.|Great! It makes me look younger.|Чудово! Так я виглядаю молодше.|Отлично! Так я выгляжу моложе.
+- Toll! Damit sehe ich jünger.|aussehen → sehe … aus|aussehen → sehe … aus
+- Toll! Damit sehe ich älter und müder aus.|Toll → приємне: jünger|Toll → приятное: jünger
+~ Great! It makes me to look younger.|make + look (без to)|make + look (без to)
+~ Great! It makes me look older and tired.|Great → приємне: younger|Great → приятное: younger
+D der Spiegel|the mirror|дзеркало|зеркало|.09|.32|Schau in den Spiegel: Das bist du!|Look in the mirror: that's you!|Глянь у дзеркало: це ти!|Глянь в зеркало: это ты!
+D die Bürste|the brush|щітка|щётка|.17|.48|Für lockiges Haar nehme ich eine andere Bürste.|I use a different brush for curly hair.|Для кучерявого волосся беру іншу щітку.|Для кудрявых волос беру другую щётку.
+D der Föhn|the hair dryer|фен|фен|.192|.545|Mit dem Föhn werden die Haare glatt.|The hair dryer makes your hair straight.|Феном волосся стає прямим.|Феном волосы становятся прямыми.
+D der Kamm|the comb|гребінець|расчёска|.105|.545|Der Kamm liegt neben der Schere.|The comb is next to the scissors.|Гребінець лежить біля ножиць.|Расчёска лежит рядом с ножницами.
+D der Sessel|the chair|крісло|кресло|.235|.68|Setzen Sie sich bitte in den Sessel!|Please sit down in the chair!|Сідайте, будь ласка, в крісло!|Садитесь, пожалуйста, в кресло!
+D das Waschbecken|the sink|мийка|мойка|.78|.53|Am Waschbecken wäscht sie die Haare.|She washes hair at the sink.|Біля мийки вона миє волосся.|У мойки она моет волосы.
+D das Shampoo|the shampoo|шампунь|шампунь|.835|.45|Das Shampoo ist für graues Haar.|The shampoo is for gray hair.|Шампунь для сивого волосся.|Шампунь для седых волос.
+D das Handtuch|the towel|рушник|полотенце|.775|.285|Das Handtuch kommt um den Hals.|The towel goes around your neck.|Рушник — навколо шиї.|Полотенце — вокруг шеи.
+D die Perücke|the wig|перука|парик|.965|.14|Mit der Perücke ist sie plötzlich blond.|With the wig she's suddenly blond.|У перуці вона раптом білява.|В парике она вдруг блондинка.
+D die Brille|the glasses|окуляри|очки|.9|.575|Ohne Brille sieht er ganz anders aus.|He looks completely different without glasses.|Без окулярів він зовсім інший.|Без очков он совсем другой.
+D der Rasierer|the razor|бритва|бритва|.972|.565|Der Bart ist weg! Wo ist der Rasierer?|The beard is gone! Where's the razor?|Бороди немає! Де бритва?|Бороды нет! Где бритва?
+D das Sofa|the sofa|диван|диван|.64|.52|Auf dem Sofa wartet ein schlanker Mann.|A slim man is waiting on the sofa.|На дивані чекає стрункий чоловік.|На диване ждёт стройный мужчина.
+D die Zeitschrift|the magazine|журнал|журнал|.665|.555|In der Zeitschrift sind schöne Frisuren.|There are nice hairstyles in the magazine.|У журналі гарні зачіски.|В журнале красивые причёски.
+A Die Haare sind noch nass!|The hair is still wet!|Волосся ще мокре!|Волосы ещё мокрые!|der Föhn
+A Der Herr möchte keinen Bart mehr.|The gentleman doesn't want a beard anymore.|Пан більше не хоче бороди.|Господин больше не хочет бороду.|der Rasierer
+A Sie sieht nicht gut. Was trägt sie?|She can't see well. What does she wear?|Вона погано бачить. Що вона носить?|Она плохо видит. Что она носит?|die Brille
+A Für das Theater braucht er lange Haare. Schnell!|He needs long hair for the theater. Quick!|Для театру йому потрібне довге волосся. Швидко!|Для театра ему нужны длинные волосы. Быстро!|die Perücke
+A Erst waschen, dann schneiden! Wo?|First we wash, then we cut! Where?|Спершу мити, потім стригти! Де?|Сначала мыть, потом стричь! Где?|das Waschbecken
+Z Steht Ihnen super! Bis in sechs Wochen!|It looks great on you! See you in six weeks!|Вам дуже личить! До зустрічі за шість тижнів!|Вам очень идёт! До встречи через шесть недель!
+@ 55|wartezimmer|tram|female-adult-02:Olena|medical-female-01:Frau Tran|Olena|Ms. Tran
+? Hallo! Ich muss zum Arzt, habe aber keinen Termin. Kommst du mit?|Hi! I have to see a doctor, but I don't have an appointment. Will you come with me?|Привіт! Мені треба до лікаря, але я без запису. Підеш зі мною?|Привет! Мне нужно к врачу, но я без записи. Пойдёшь со мной?
+> Am Telefon war immer besetzt. Fragen wir an der Anmeldung!|The line was always busy. Let's ask at the reception desk!|Телефоном було постійно зайнято. Спитаймо в реєстратурі!|По телефону было всё время занято. Спросим в регистратуре!
+H Guten Morgen! Sind Sie schon Patient bei uns?|Good morning! Have you been here before?|Доброго ранку! Ви вже були в нас?|Доброе утро! Вы уже были у нас?
++ Nein, ich bin zum ersten Mal hier.|No, this is my first time here.|Ні, я тут уперше.|Нет, я здесь впервые.
+- Nein, ich bin zum ersten hier.|zum ersten Mal|zum ersten Mal
+- Nein, ich komme seit Jahren zu Ihnen.|seit Jahren → Ja|seit Jahren → Ja
+~ No, this is my first here.|my first time|my first time
+~ No, I've been coming here for years.|for years → Yes|for years → Yes
+H Dann füllen Sie bitte den Fragebogen aus. Ist es dringend?|Then please fill out this questionnaire. Is it urgent?|Тоді заповніть анкету. Це терміново?|Тогда заполните анкету. Это срочно?
++ Ja, ich habe seit gestern starke Schmerzen.|Yes, I've been in a lot of pain since yesterday.|Так, від учора в мене сильний біль.|Да, со вчерашнего дня у меня сильная боль.
+- Ja, ich hatte vor einem Jahr Schmerzen.|dringend → зараз болить|dringend → болит сейчас
+- Ja, ich habe seit gestern stark Schmerzen.|які? → starke Schmerzen|какие? → starke Schmerzen
+~ Yes, I was in pain a year ago.|urgent → болить зараз|urgent → болит сейчас
+~ Yes, I've been in a lot of pain for yesterday.|відколи? → since yesterday|с каких пор? → since yesterday
+H Die Wartezeit ist ungefähr eine Stunde. Geht das?|The wait is about an hour. Is that OK?|Чекати приблизно годину. Підходить?|Ждать примерно час. Подходит?
++ Ja, ich warte. Oder kann ich später wiederkommen?|Yes, I'll wait. Or could I come back later?|Так, я зачекаю. Чи можна прийти пізніше?|Да, я подожду. Или можно прийти позже?
+- Ja, ich warte. Oder kann ich früher weggehen?|Щоб не чекати → später wiederkommen|Чтобы не ждать → später wiederkommen
+- Ja, ich warte. Oder ich kann wiederkommen später?|Питання: kann ich … wiederkommen|Вопрос: kann ich … wiederkommen
+~ Yes, I'll wait. Or could I leave earlier?|Щоб не чекати → come back later|Чтобы не ждать → come back later
+~ Yes, I'll wait. Or could I to come back later?|could + come (без to)|could + come (без to)
+H Um elf ist gerade etwas frei geworden!|Something just opened up at eleven!|Щойно звільнився час на одинадцяту!|Только что освободилось время на одиннадцать!
++ Perfekt, den Termin nehme ich!|Perfect, I'll take that appointment!|Чудово, беру цей час!|Отлично, беру это время!
+- Perfekt, der Termin nehme ich!|nehmen + кого/що: den Termin|nehmen + кого/что: den Termin
+- Perfekt, den Termin sage ich ab!|absagen — скасувати|absagen — отменить
+~ Perfect, I'll cancel that appointment!|cancel — скасувати|cancel — отменить
+~ Perfect, I'll take those appointment!|one appointment → that|one appointment → that
+D das Klemmbrett|the clipboard|планшет із затискачем|планшет с зажимом|.09|.645|Der Fragebogen ist auf dem Klemmbrett.|The questionnaire is on the clipboard.|Анкета на планшеті.|Анкета на планшете.
+D die Klingel|the bell|дзвінок|звонок|.173|.605|Ist niemand da? Drücken Sie die Klingel!|Nobody here? Ring the bell!|Нікого немає? Натисніть дзвінок!|Никого нет? Нажмите звонок!
+D das Telefon|the phone|телефон|телефон|.082|.5|Das Telefon klingelt seit acht Uhr.|The phone has been ringing since eight.|Телефон дзвонить від восьмої.|Телефон звонит с восьми.
+D der Kalender|the calendar|календар|календарь|.242|.41|Im Kalender ist am Montag etwas frei.|There's an opening on Monday in the calendar.|У календарі є місце в понеділок.|В календаре есть место в понедельник.
+D die Tür|the door|двері|дверь|.443|.42|Hinter der Tür ist das Sprechzimmer.|The exam room is behind the door.|За дверима кабінет лікаря.|За дверью кабинет врача.
+D das Aquarium|the aquarium|акваріум|аквариум|.597|.38|Das Aquarium macht die Patienten ruhig.|The aquarium calms the patients.|Акваріум заспокоює пацієнтів.|Аквариум успокаивает пациентов.
+D der Wasserspender|the water cooler|кулер|кулер|.698|.46|Am Wasserspender können Sie etwas trinken.|You can get a drink at the water cooler.|Біля кулера можна попити води.|У кулера можно попить воды.
+D das Spielzeug|the toys|іграшки|игрушки|.637|.565|Das Spielzeug ist für die kleinen Patienten.|The toys are for the little patients.|Іграшки — для маленьких пацієнтів.|Игрушки — для маленьких пациентов.
+D die Garderobe|the coat rack|вішалка|вешалка|.793|.35|Hängen Sie den Mantel an die Garderobe!|Hang your coat on the coat rack!|Повісьте пальто на вішалку!|Повесьте пальто на вешалку!
+D die Uhr|the clock|годинник|часы|.86|.165|Laut der Uhr warten wir schon vierzig Minuten.|By the clock, we've been waiting for forty minutes.|За годинником ми чекаємо вже сорок хвилин.|По часам мы ждём уже сорок минут.
+D die Zeitschrift|the magazine|журнал|журнал|.8|.635|Die Zeitschrift ist vom letzten Sommer.|The magazine is from last summer.|Журнал ще з минулого літа.|Журнал ещё с прошлого лета.
+D der Stuhl|the chair|стілець|стул|.91|.67|Auf dem Stuhl hat vorher ein Kind gesessen.|A child was sitting on that chair before.|На стільці раніше сиділа дитина.|На стуле раньше сидел ребёнок.
+A Schreiben Sie bitte auf, welche Medikamente Sie nehmen!|Please write down what medicine you take!|Запишіть, будь ласка, які ліки ви приймаєте!|Запишите, пожалуйста, какие лекарства принимаете!|das Klemmbrett
+A Ihr Sohn langweilt sich? Zeigen Sie ihm das da!|Is your son bored? Show him that over there!|Ваш син нудьгує? Покажіть йому оте!|Ваш сын скучает? Покажите ему вон то!|das Spielzeug
+A Sie möchten den Termin verschieben? Ich schaue nach!|You'd like to change your appointment? Let me check!|Хочете перенести запис? Зараз гляну!|Хотите перенести запись? Сейчас посмотрю!|der Kalender
+A Sie werden aufgerufen! Wo gehen Sie hinein?|They're calling your name! Where do you go in?|Вас викликають! Куди заходити?|Вас вызывают! Куда заходить?|die Tür
+A Ich habe Durst und muss noch warten.|I'm thirsty and I still have to wait.|Хочу пити, а ще чекати.|Хочу пить, а ещё ждать.|der Wasserspender
+Z Sie sind dran! Der Doktor wartet schon.|It's your turn! The doctor is ready for you.|Ваша черга! Лікар уже чекає.|Ваша очередь! Доктор уже ждёт.
+@ 56|apotheke|fuss|female-adult-14:Lea|medical-female-02:Frau Adler|Leah|Ms. Adler
+? Hatschi! Ich brauche etwas gegen Schnupfen. Kommst du mit in die Apotheke?|Achoo! I need something for my cold. Will you come to the pharmacy with me?|Апчхи! Потрібно щось від нежитю. Підеш зі мною до аптеки?|Апчхи! Нужно что-то от насморка. Пойдёшь со мной в аптеку?
+> So viele alte Schubladen! Hier riecht es nach Tee.|So many old drawers! It smells like tea in here.|Скільки старих шухляд! Пахне чаєм.|Сколько старых ящичков! Пахнет чаем.
+H Guten Tag! Was kann ich für Sie tun?|Hello! What can I do for you?|Добрий день! Чим можу допомогти?|Добрый день! Чем могу помочь?
++ Haben Sie etwas gegen Husten und Schnupfen?|Do you have anything for a cough and a cold?|Маєте щось від кашлю й нежитю?|У вас есть что-нибудь от кашля и насморка?
+- Haben Sie etwas für Husten und Schnupfen?|від хвороби → gegen|от болезни → gegen
+- Haben Sie etwas gegen Husten und Hunger?|erkältet → Schnupfen|erkältet → Schnupfen
+~ Do you have anything against to a cough and a cold?|від кашлю → for a cough|от кашля → for a cough
+~ Do you have nothing for a cough and a cold?|Питання → anything|Вопрос → anything
+H Dieser Saft hilft gut. Nehmen Sie noch andere Medikamente?|This syrup works well. Are you taking any other medicine?|Цей сироп добре допомагає. Приймаєте ще якісь ліки?|Этот сироп хорошо помогает. Принимаете ещё какие-то лекарства?
++ Ja, eine Tablette gegen Bluthochdruck.|Yes, a pill for high blood pressure.|Так, таблетку від тиску.|Да, таблетку от давления.
+- Nein, eine Tablette gegen Bluthochdruck.|Приймаєш таблетку → Ja|Принимаешь таблетку → Ja
+- Ja, eine Tasse Kaffee mit Milch.|Medikamente — ліки|Medikamente — лекарства
+~ No, a pill for high blood pressure.|Приймаєш таблетку → Yes|Принимаешь таблетку → Yes
+~ Yes, a cup of coffee with milk.|medicine — ліки|medicine — лекарство
+H Gut, das passt zusammen. Nehmen Sie dreimal täglich zehn Milliliter.|Good, they're safe together. Take two teaspoons three times a day.|Добре, вони поєднуються. Приймайте тричі на день по дві ложечки.|Хорошо, они сочетаются. Принимайте три раза в день по две ложечки.
++ Vor oder nach dem Essen?|Before or after meals?|До їжі чи після?|До еды или после?
+- Vor oder nach das Essen?|vor / nach + Dativ: dem Essen|vor / nach + Dativ: dem Essen
+- Vor oder hinter dem Essen?|Час → nach|Время → nach
+~ Before or behind meals?|Час → after|Время → after
+~ Before or after of meals?|after meals (без of)|after meals (без of)
+H Nach dem Essen. Und lesen Sie bitte den Beipackzettel!|After meals. And please read the package insert!|Після їжі. І прочитайте, будь ласка, інструкцію!|После еды. И прочитайте, пожалуйста, инструкцию!
++ Mache ich. Kann ich damit Auto fahren?|I will. Can I drive while I'm taking it?|Добре. А кермувати з ним можна?|Хорошо. А водить с ним можно?
+- Mache ich. Kann ich damit Auto gefahren?|kann + Infinitiv: fahren|kann + Infinitiv: fahren
+- Nein danke, ich habe keinen Hunger.|Beipackzettel — інструкція|Beipackzettel — инструкция
+~ I will. Can I driving while I'm taking it?|can + drive|can + drive
+~ No thanks, I'm not hungry.|package insert — інструкція|package insert — инструкция
+D die Waage|the scales|терези|весы|.205|.53|Früher hat man Kräuter mit der Waage gewogen.|They used to weigh herbs on the scales.|Колись трави зважували на терезах.|Раньше травы взвешивали на весах.
+D die Kasse|the cash register|каса|касса|.315|.49|Die alte Kasse ist nur noch Dekoration.|The old cash register is just decoration now.|Стара каса — вже лише прикраса.|Старая касса — уже только украшение.
+D der Mörser|the mortar|ступка|ступка|.363|.515|Im Mörser hat der Apotheker Salben gemischt.|The pharmacist mixed ointments in the mortar.|У ступці аптекар змішував мазі.|В ступке аптекарь смешивал мази.
+D die Schublade|the drawer|шухляда|ящик|.055|.45|In jeder Schublade ist ein anderer Tee.|There's a different tea in every drawer.|У кожній шухляді інший чай.|В каждом ящике другой чай.
+D der Hustensaft|the cough syrup|сироп від кашлю|сироп от кашля|.252|.545|Der Hustensaft schmeckt nach Kirsche.|The cough syrup tastes like cherry.|Сироп від кашлю має смак вишні.|Сироп от кашля на вкус как вишня.
+D das Kreuz|the cross|хрест|крест|.541|.265|Das grüne Kreuz sieht man schon von Weitem.|You can see the green cross from far away.|Зелений хрест видно здалеку.|Зелёный крест видно издалека.
+D der Verbandskasten|the first-aid kit|аптечка|аптечка|.752|.39|Im Verbandskasten fehlen Pflaster.|There are no Band-Aids left in the first-aid kit.|В аптечці немає пластирів.|В аптечке нет пластырей.
+D das Blutdruckmessgerät|the blood pressure monitor|тонометр|тонометр|.742|.56|Das Blutdruckmessgerät kann man auch ausleihen.|You can also borrow the blood pressure monitor.|Тонометр можна й позичити.|Тонометр можно и взять на время.
+D der Stuhl|the chair|стілець|стул|.665|.67|Setzen Sie sich, wenn Ihnen schwindlig ist!|Take the chair if you feel dizzy!|Сідайте, якщо паморочиться голова!|Садитесь, если кружится голова!
+D das Fieberthermometer|the thermometer|термометр|термометр|.908|.34|Das Fieberthermometer zeigt neununddreißig Grad.|The thermometer says a hundred and two.|Термометр показує високу температуру.|Термометр показывает высокую температуру.
+D die Salbe|the ointment|мазь|мазь|.935|.105|Die Salbe zweimal täglich auf das Knie!|Put the ointment on your knee twice a day!|Мазь — двічі на день на коліно!|Мазь — дважды в день на колено!
+D die Tabletten|the pills|таблетки|таблетки|.93|.46|Die Tabletten bekommen Sie nur mit Rezept.|You can only get these pills with a prescription.|Таблетки — лише за рецептом.|Таблетки — только по рецепту.
+D der Tee|the tea|чай|чай|.93|.585|Der Tee hilft gegen Halsschmerzen.|The tea helps with a sore throat.|Чай допомагає від болю в горлі.|Чай помогает от боли в горле.
+D die Tür|the door|двері|дверь|.54|.47|Nachts klingelt man an der Tür.|At night you ring at the door.|Уночі дзвонять у двері.|Ночью звонят в дверь.
+A Mein Kind ist ganz heiß. Wie hoch ist die Temperatur?|My child is burning up. How high is the temperature?|Дитина вся гаряча. Яка температура?|Ребёнок весь горячий. Какая температура?|das Fieberthermometer
+A Ich habe mich beim Sport am Knie verletzt. Es ist geschwollen.|I hurt my knee playing sports. It's swollen.|На тренуванні вдарено коліно. Воно набрякло.|На тренировке ушиб колена. Оно опухло.|die Salbe
+A Nachts muss ich ständig husten.|I keep coughing at night.|Уночі постійно кашляю.|Ночью постоянно кашляю.|der Hustensaft
+A Ich habe mich geschnitten! Wo sind die Pflaster?|I cut myself! Where are the Band-Aids?|Палець порізано! Де пластирі?|Палец порезан! Где пластыри?|der Verbandskasten
+A Mein Vater soll jeden Morgen messen.|My father has to measure it every morning.|Тато має міряти щоранку.|Папа должен измерять каждое утро.|das Blutdruckmessgerät
+Z Gute Besserung! Und viel trinken!|Get well soon! And drink a lot!|Одужуйте! І багато пийте!|Выздоравливайте! И много пейте!
+@ 57|bankautomat|tram|male-adult-13:Paul|business-male-02:Herr Albrecht|Paul|Mr. Albrecht
+? Hallo! Ich muss Geld überweisen und verstehe die App nicht. Kommst du mit?|Hi! I have to transfer money and I don't understand the app. Will you come with me?|Привіт! Треба переказати гроші, а я не розумію додаток. Підеш зі мною?|Привет! Нужно перевести деньги, а я не понимаю приложение. Пойдёшь со мной?
+> Die Filiale ist schon zu, aber Herr Albrecht ist noch da!|The bank is already closed, but Mr. Albrecht is still here!|Відділення вже зачинене, але пан Альбрехт ще тут!|Отделение уже закрыто, но господин Альбрехт ещё здесь!
+H Guten Abend! Wobei kann ich helfen?|Good evening! What can I help you with?|Добрий вечір! З чим допомогти?|Добрый вечер! С чем помочь?
++ Ich möchte meinem Vermieter Geld überweisen.|I'd like to transfer money to my landlord.|Хочу переказати гроші орендодавцю.|Хочу перевести деньги арендодателю.
+- Ich möchte meinen Vermieter Geld überweisen.|кому? → meinem Vermieter|кому? → meinem Vermieter
+- Ich möchte von meinem Vermieter Geld überweisen.|кому? → без von|кому? → без von
+~ I'd like to transfer money my landlord.|кому? → to my landlord|кому? → to my landlord
+~ I'd like to transfer money from my landlord.|кому? → to|кому? → to
+H Dann brauchen Sie seine IBAN. Haben Sie die?|Then you need his account number. Do you have it?|Тоді потрібен номер його рахунку. Маєте?|Тогда нужен номер его счёта. Он у вас есть?
++ Ja, sie steht im Mietvertrag.|Yes, it's in the lease.|Так, він у договорі оренди.|Да, он в договоре аренды.
+- Ja, sie steht in den Mietvertrag.|де? → im Mietvertrag|где? → im Mietvertrag
+- Ja, er heißt Herr Schneider.|Потрібен номер, а не ім’я|Нужен номер, а не имя
+~ Yes, it's into the lease.|де? → in the lease|где? → in the lease
+~ Yes, his name is Mr. Schneider.|Потрібен номер, а не ім’я|Нужен номер, а не имя
+H Gut. Geben Sie den Betrag ein und bestätigen Sie mit der TAN.|Good. Enter the amount and confirm it with the code.|Добре. Введіть суму й підтвердьте кодом.|Хорошо. Введите сумму и подтвердите кодом.
++ Und wie lange dauert es, bis das Geld ankommt?|And how long does it take until the money arrives?|А скільки часу, доки гроші надійдуть?|А сколько времени, пока деньги придут?
+- Und wie lange dauert es, bis das Geld kommt an?|Після bis: ankommt в кінці|После bis: ankommt в конце
+- Und wie weit dauert es, bis das Geld ankommt?|час → wie lange|время → wie lange
+~ And how long does it take until the money will arrive?|until + arrives|until + arrives
+~ And how far does it take until the money arrives?|час → how long|время → how long
+H Einen Tag. Oder sofort, mit Echtzeitüberweisung.|One day. Or right away, with an instant transfer.|Один день. Або одразу — миттєвим переказом.|Один день. Или сразу — мгновенным переводом.
++ Dann lieber sofort, die Miete ist schon fällig!|Right away, then. The rent is already due!|Тоді краще одразу, оренду вже треба платити!|Тогда лучше сразу, аренду уже пора платить!
+- Dann lieber morgen, die Miete ist schon fällig!|schon fällig → sofort|schon fällig → sofort
+- Dann mehr gern sofort, die Miete ist schon fällig!|gern → lieber|gern → lieber
+~ Tomorrow, then. The rent is already due!|already due → right away|already due → right away
+~ Right away, then. The rent is already do!|due — час платити|due — пора платить
+D der Geldautomat|the ATM|банкомат|банкомат|.09|.5|Der Geldautomat hat meine Karte behalten!|The ATM kept my card!|Банкомат забрав мою картку!|Банкомат забрал мою карту!
+D der Kontoauszugsdrucker|the statement printer|принтер виписок|принтер выписок|.295|.55|Am Kontoauszugsdrucker sehe ich alle Umsätze.|I get all my transactions from the statement printer.|Принтер виписок показує всі операції.|Принтер выписок показывает все операции.
+D der Briefkasten|the mailbox|поштова скринька|почтовый ящик|.375|.48|Werfen Sie das Formular in den Briefkasten!|Drop the form in the mailbox!|Киньте бланк у скриньку!|Бросьте бланк в ящик!
+D der Mülleimer|the trash can|смітник|мусорка|.418|.63|Werfen Sie Kontoauszüge nie in den Mülleimer!|Never throw bank statements in the trash can!|Не викидайте виписки у смітник!|Не выбрасывайте выписки в мусорку!
+D die Kamera|the camera|камера|камера|.62|.138|Die Kamera ist zu Ihrer Sicherheit da.|The camera is here for your safety.|Камера — для вашої безпеки.|Камера — для вашей безопасности.
+D das Fahrrad|the bike|велосипед|велосипед|.655|.52|Mein Fahrrad steht vor der Bank.|My bike is in front of the bank.|Мій велосипед стоїть біля банку.|Мой велосипед стоит у банка.
+D das Tablet|the tablet|планшет|планшет|.792|.53|Auf dem Tablet können Sie das Online-Banking testen.|You can try online banking on the tablet.|На планшеті можна спробувати онлайн-банк.|На планшете можно попробовать онлайн-банк.
+D der Stift|the pen|ручка|ручка|.785|.655|Für die Unterschrift nehmen Sie den Stift!|Use the pen for your signature!|Для підпису візьміть ручку!|Для подписи возьмите ручку!
+D das Formular|the form|бланк|бланк|.865|.635|Auf dem Formular fehlt die IBAN.|The account number is missing on the form.|На бланку бракує номера рахунку.|На бланке не хватает номера счёта.
+D der Taschenrechner|the calculator|калькулятор|калькулятор|.92|.675|Mit dem Taschenrechner prüfe ich die Gebühren.|I check the fees with a calculator.|Калькулятором перевіряю комісію.|Калькулятором проверяю комиссию.
+D das Handy|the phone|телефон|телефон|.955|.71|Die TAN kommt auf das Handy.|The code comes to your phone.|Код приходить на телефон.|Код приходит на телефон.
+D das Schließfach|the safe-deposit box|банківська скринька|банковская ячейка|.95|.42|Oma hat ihren Schmuck im Schließfach.|Grandma keeps her jewelry in the safe-deposit box.|Бабусині прикраси в банківській скриньці.|Бабушкины украшения в банковской ячейке.
+A Ich brauche Bargeld, die Filiale ist zu.|I need cash and the bank is closed.|Потрібна готівка, а відділення зачинене.|Нужны наличные, а отделение закрыто.|der Geldautomat
+A Wie viel Geld habe ich im November ausgegeben? Ich möchte es auf Papier.|How much did I spend in November? I'd like it on paper.|Скільки грошей пішло в листопаді? Хочу на папері.|Сколько денег ушло в ноябре? Хочу на бумаге.|der Kontoauszugsdrucker
+A Sie bekommen gleich einen Code. Wo schauen Sie nach?|You'll get a code in a second. Where do you look?|Зараз прийде код. Де дивитися?|Сейчас придёт код. Где смотреть?|das Handy
+A Die goldene Uhr soll niemand finden.|Nobody should find the gold watch.|Золотий годинник ніхто не має знайти.|Золотые часы никто не должен найти.|das Schließfach
+A Hier unten bitte unterschreiben!|Please sign down here!|Підпишіть, будь ласка, ось тут унизу!|Подпишите, пожалуйста, вот тут внизу!|der Stift
+Z Ihre Überweisung ist unterwegs. Und die PIN bleibt geheim!|Your transfer is on its way. And keep your PIN a secret!|Ваш переказ уже в дорозі. А PIN — таємниця!|Ваш перевод уже в пути. А PIN — тайна!
+@ 58|biergarten|tram|male-adult-11:Daniel|chef-female-01:Frau Huber|Daniel|Mrs. Huber
+? Hey! Wir sitzen zu fünft im Biergarten und wollen zahlen. Kommst du?|Hey! There are five of us at the beer garden and we want to pay. Are you coming?|Гей! Нас п’ятеро в пивному саду, і ми хочемо розрахуватися. Ідеш?|Эй! Нас пятеро в пивном саду, и мы хотим расплатиться. Идёшь?
+> Immer dasselbe: Wer hatte was? Hilf uns beim Rechnen!|It's always the same: who had what? Help us figure it out!|Завжди те саме: хто що їв? Допоможи порахувати!|Вечно одно и то же: кто что ел? Помоги посчитать!
+H So, zusammen oder getrennt?|So, together or separate?|Отже, разом чи окремо?|Итак, вместе или отдельно?
++ Getrennt, bitte. Ich hatte die Suppe und ein Wasser.|Separate, please. I had the soup and a water.|Окремо, будь ласка. У мене був суп і вода.|Отдельно, пожалуйста. У меня был суп и вода.
+- Zusammen, bitte. Jeder zahlt selbst.|jeder selbst → getrennt|jeder selbst → getrennt
+- Getrennt, bitte. Ich hatte der Suppe und ein Wasser.|hatte + що: die Suppe|hatte + что: die Suppe
+~ Together, please. Everyone pays for themselves.|кожен сам → separate|каждый сам → separate
+~ Separate, please. I have had the soup yesterday.|Йдеться про сьогодні: I had|Речь о сегодня: I had
+H Das macht elf Euro sechzig.|That's eleven sixty.|З вас одинадцять шістдесят.|С вас одиннадцать шестьдесят.
++ Dreizehn, bitte. Der Rest ist für Sie.|Make it thirteen, please. Keep the change.|Візьміть тринадцять. Решта — вам.|Возьмите тринадцать. Остальное — вам.
+- Dreizehn, bitte. Die Rest ist für Sie.|der Rest|der Rest
+- Dreizehn, bitte. Der Rest ist für dich.|Офіціантці → für Sie|Официантке → für Sie
+~ Make it thirteen, please. Keep the rest money.|решта → the change|сдача → the change
+~ Make it eleven, please. Keep the change.|11 менше за 11,60|11 меньше, чем 11,60
+H Danke schön! Haben Sie es nicht kleiner? Ein Fünfziger ist schwierig.|Thank you! Do you have anything smaller than a fifty?|Дякую! А дрібніших за п’ятдесят немає?|Спасибо! А мельче пятидесяти нет?
++ Leider nicht. Können Sie wechseln?|I'm afraid not. Can you change it?|На жаль, ні. Можете розміняти?|К сожалению, нет. Можете разменять?
+- Leider nicht. Können Sie umsteigen?|wechseln — розміняти, umsteigen — пересісти|wechseln — разменять, umsteigen — пересесть
+- Leider ja. Können Sie wechseln?|дрібних немає → Leider nicht|мелких нет → Leider nicht
+~ I'm afraid not. Can you exchange me?|розміняти → change it|разменять → change it
+~ I'm afraid so. Can you change it?|дрібних немає → I'm afraid not|мелких нет → I'm afraid not
+H Kein Problem. Und wer bezahlt für den Herrn mit dem Hut?|No problem. And who's paying for the gentleman in the hat?|Без проблем. А хто платить за пана в капелюсі?|Без проблем. А кто платит за господина в шляпе?
++ Den lade ich ein, er hat heute Geburtstag.|He's my guest, it's his birthday today.|Я його пригощаю, у нього день народження.|Я его угощаю, у него день рождения.
+- Der lade ich ein, er hat heute Geburtstag.|einladen + кого: den|einladen + кого: den
+- Den lade ich ab, er hat heute Geburtstag.|пригостити → einladen|угостить → einladen
+~ His my guest, it's his birthday today.|he's = he is|he's = he is
+~ He's my host, it's his birthday today.|guest — гість, host — господар|guest — гость, host — хозяин
+D der Tisch|the table|стіл|стол|.2|.57|Der Tisch reicht für acht Personen.|The table is big enough for eight people.|Стіл на вісьмох.|Стол на восьмерых.
+D die Bank|the bench|лавка|скамейка|.28|.63|Auf der Bank ist noch ein Platz frei.|There's still a seat on the bench.|На лавці ще є місце.|На скамейке ещё есть место.
+D der Krug|the mug|кухоль|кружка|.133|.53|Ein Krug kostet hier fast zehn Euro.|A mug costs almost ten here.|Кухоль коштує тут майже десять.|Кружка стоит здесь почти десять.
+D die Speisekarte|the menu|меню|меню|.217|.51|Die Preise stehen in der Speisekarte.|The prices are on the menu.|Ціни є в меню.|Цены есть в меню.
+D der Baum|the tree|дерево|дерево|.11|.32|Unter dem Baum ist es schön kühl.|It's nice and cool under the tree.|Під деревом приємна прохолода.|Под деревом приятная прохлада.
+D das Tor|the gate|ворота|ворота|.355|.45|Um zehn wird das Tor geschlossen.|They close the gate at ten.|О десятій ворота зачиняють.|В десять ворота закрывают.
+D der Brunnen|the fountain|фонтан|фонтан|.54|.48|Im Brunnen liegen viele Münzen.|There are lots of coins in the fountain.|У фонтані багато монет.|В фонтане много монет.
+D die Kasse|the register|каса|касса|.722|.465|Die Kasse nimmt keine Kreditkarten.|The register doesn't take credit cards.|Каса не приймає кредиток.|Касса не принимает кредитки.
+D das Glas|the glass|склянка|стакан|.835|.48|Für das Glas zahlt man Pfand.|You pay a deposit for the glass.|За склянку беруть заставу.|За стакан берут залог.
+D die Theke|the counter|стійка|стойка|.76|.505|Hier bezahlt man direkt an der Theke.|Here you pay right at the counter.|Тут платять просто біля стійки.|Здесь платят прямо у стойки.
+D die Tafel|the board|дошка|доска|.94|.58|Auf der Tafel steht heute nichts.|There's nothing on the board today.|На дошці сьогодні нічого.|На доске сегодня ничего.
+D der Sonnenschirm|the umbrella|парасоля від сонця|зонт от солнца|.93|.18|Der Sonnenschirm hilft auch bei Regen.|The umbrella helps when it rains, too.|Парасоля допомагає і в дощ.|Зонт помогает и в дождь.
+D das Trinkgeld|the tip jar|банка для чайових|банка для чаевых|.797|.475|Das Trinkgeld kommt in das Glas.|Tips go in the tip jar.|Чайові кладуть у банку.|Чаевые кладут в банку.
+A Die Bedienung war so nett! Wohin mit den zwei Euro?|The server was so nice! Where do these two dollars go?|Обслуговування таке приємне! Куди покласти дві монети?|Обслуживание такое приятное! Куда положить две монеты?|das Trinkgeld
+A Wie teuer ist der Kuchen eigentlich? Schau mal nach!|How much is the cake, anyway? Take a look!|Скільки взагалі коштує пиріг? Глянь!|Сколько вообще стоит пирог? Глянь!|die Speisekarte
+A Die Sonne ist zu stark für mich.|The sun is too strong for me.|Сонце для мене заяскраве.|Солнце для меня слишком яркое.|der Sonnenschirm
+A Wirf eine Münze hinein und wünsch dir etwas!|Throw in a coin and make a wish!|Кинь монетку й загадай бажання!|Брось монетку и загадай желание!|der Brunnen
+A Wir wollen bar bezahlen. Wo tippt sie den Betrag ein?|We want to pay cash. Where does she type in the amount?|Ми платимо готівкою. Де вона вводить суму?|Мы платим наличными. Где она вводит сумму?|die Kasse
+Z Vielen Dank und einen schönen Abend noch!|Thank you very much and have a nice evening!|Щиро дякую й гарного вечора!|Большое спасибо и хорошего вечера!
+@ 59|cowork|fuss|female-adult-11:Mia|male-adult-06:Tim|Mia|Tim
+? Hi! Unsere Gruppe plant eine Überraschung. Komm schnell, Tim hat alles falsch geschickt!|Hi! Our group is planning a surprise. Hurry, Tim sent everything to the wrong chat!|Привіт! Наша група готує сюрприз. Мерщій, Тім надіслав усе не туди!|Привет! Наша группа готовит сюрприз. Скорее, Тим отправил всё не туда!
+> Schon dreihundert neue Nachrichten! Tim, was hast du gemacht?|Three hundred new messages already! Tim, what did you do?|Уже триста нових повідомлень! Тіме, що ти зробив?|Уже триста новых сообщений! Тим, что ты сделал?
+H Oh nein! Ich habe das Foto in die Familiengruppe geschickt!|Oh no! I sent the photo to the family group!|О ні! Я надіслав фото в сімейну групу!|О нет! Я отправил фото в семейную группу!
++ Lösch es schnell für alle!|Quick, delete it for everyone!|Швидко видали для всіх!|Быстро удали у всех!
+- Leite es schnell an alle weiter!|löschen — видалити, weiterleiten — переслати|löschen — удалить, weiterleiten — переслать
+- Du löschst es schnell für alle!|Наказ: Lösch!|Приказ: Lösch!
+~ Quick, forward it to everyone!|delete — видалити, forward — переслати|delete — удалить, forward — переслать
+~ Quick, delete it from everyone!|для всіх → for everyone|у всех → for everyone
+H Zu spät, Oma hat es schon gelesen. Zwei blaue Haken!|Too late, Grandma has already read it. Two blue check marks!|Запізно, бабуся вже прочитала. Дві сині галочки!|Поздно, бабушка уже прочитала. Две синие галочки!
++ Dann ruf sie an und erklär ihr alles.|Then call her and explain everything to her.|Тоді подзвони їй і все поясни.|Тогда позвони ей и всё объясни.
+- Dann ruf ihr an und erklär sie alles.|anrufen + кого: sie; erklären + кому: ihr|anrufen + кого: sie; erklären + кому: ihr
+- Dann ruf sie an und erklär ihm alles.|die Oma → ihr|die Oma → ihr
+~ Then call her and explain her everything.|explain … to her|explain … to her
+~ Then call her and explain everything to him.|Grandma → her|Grandma → her
+H Gute Idee. Soll ich eine neue Gruppe erstellen?|Good idea. Should I make a new group?|Гарна думка. Створити нову групу?|Хорошая мысль. Создать новую группу?
++ Ja, aber füge Laura bitte nicht hinzu!|Yes, but please don't add Laura!|Так, але Лауру не додавай!|Да, но Лауру не добавляй!
+- Ja, aber hinzufüge Laura bitte nicht!|hinzufügen → füge … hinzu|hinzufügen → füge … hinzu
+- Ja, und lade Laura gleich ein, es ist ihre Überraschung!|Сюрприз для Лаури — їй не можна|Сюрприз для Лауры — ей нельзя
+~ Yes, but please not add Laura!|заборона → don't add|запрет → don't add
+~ Yes, and invite Laura right away!|Сюрприз для Лаури — їй не можна|Сюрприз для Лауры — ей нельзя
+H Klar! Und warum antwortet Jonas nie?|Of course! And why does Jonas never answer?|Звісно! А чому Йонас ніколи не відповідає?|Конечно! А почему Йонас никогда не отвечает?
++ Weil er die Gruppe stummgeschaltet hat.|Because he muted the group.|Бо він вимкнув сповіщення групи.|Потому что он отключил уведомления группы.
+- Weil er hat die Gruppe stummgeschaltet.|Після weil: hat у кінці|После weil: hat в конце
+- Denn er die Gruppe stummgeschaltet hat.|denn → er hat …; weil → … hat|denn → er hat …; weil → … hat
+~ Because he has mute the group.|muted|muted
+~ Because of he muted the group.|because + речення|because + предложение
+D das Sofa|the sofa|диван|диван|.11|.66|Vom Sofa aus chattet sie mit der ganzen Welt.|She chats with the whole world from the sofa.|З дивана вона листується з усім світом.|С дивана она переписывается со всем миром.
+D das Kissen|the pillow|подушка|подушка|.262|.555|Mein Handy ist hinter dem Kissen!|My phone is behind the pillow!|Мій телефон за подушкою!|Мой телефон за подушкой!
+D das Handy|the phone|телефон|телефон|.305|.635|Das Handy vibriert bei jeder Nachricht.|The phone buzzes with every message.|Телефон вібрує від кожного повідомлення.|Телефон вибрирует от каждого сообщения.
+D die Kamera|the camera|камера|камера|.338|.65|Die Fotos von der Kamera schicke ich dir später.|I'll send you the photos from the camera later.|Фото з камери надішлю пізніше.|Фото с камеры пришлю позже.
+D die Kopfhörer|the headphones|навушники|наушники|.367|.622|Die Sprachnachricht höre ich mit Kopfhörern.|I listen to voice messages with headphones.|Голосові слухаю в навушниках.|Голосовые слушаю в наушниках.
+D der Bildschirm|the screen|екран|экран|.12|.33|Auf dem Bildschirm läuft gleich der Videoanruf.|The video call will be on the screen in a second.|На екрані зараз буде відеодзвінок.|На экране сейчас будет видеозвонок.
+D die Pflanze|the plant|рослина|растение|.327|.41|Schick mir ein Foto von der Pflanze!|Send me a photo of the plant!|Надішли мені фото рослини!|Пришли мне фото растения!
+D der Sitzsack|the beanbag|крісло-мішок|кресло-мешок|.6|.61|Im Sitzsack tippt er mit einem Finger.|He types with one finger in the beanbag.|У кріслі-мішку він друкує одним пальцем.|В кресле-мешке он печатает одним пальцем.
+D das Mikrofon|the microphone|мікрофон|микрофон|.722|.39|Das Mikrofon ist noch stummgeschaltet.|The microphone is still muted.|Мікрофон ще вимкнений.|Микрофон ещё выключен.
+D der Laptop|the laptop|ноутбук|ноутбук|.745|.47|Auf dem Laptop schreibe ich viel schneller.|I type much faster on my laptop.|На ноутбуці я пишу значно швидше.|На ноутбуке я пишу намного быстрее.
+D das Ringlicht|the ring light|кільцева лампа|кольцевая лампа|.787|.385|Mit dem Ringlicht sehen alle Videos besser aus.|All videos look better with a ring light.|З кільцевою лампою всі відео кращі.|С кольцевой лампой все видео лучше.
+D der Hocker|the stool|табурет|табурет|.755|.7|Auf dem Hocker sitzt der Admin der Gruppe.|The group admin is sitting on the stool.|На табуреті сидить адмін групи.|На табурете сидит админ группы.
+D die Pinnwand|the bulletin board|дошка|доска|.975|.31|Die besten Bilder kommen an die Pinnwand.|The best pictures go on the bulletin board.|Найкращі фото — на дошку.|Лучшие фото — на доску.
+A Er hat mir eine Sprachnachricht geschickt, aber alle hören mit!|He sent me a voice message, but everyone can hear it!|Він надіслав голосове, але всі чують!|Он прислал голосовое, но все слышат!|die Kopfhörer
+A Wir wollen zusammen das Video sehen. Mein Handy ist zu klein.|We want to watch the video together. My phone is too small.|Хочемо разом подивитися відео. Телефон замалий.|Хотим вместе посмотреть видео. Телефон слишком маленький.|der Bildschirm
+A Für das Video ist es zu dunkel.|It's too dark for the video.|Для відео затемно.|Для видео слишком темно.|das Ringlicht
+A Ich möchte dieses Foto nicht nur online haben!|I don't want this photo to be only online!|Хочу мати це фото не лише в мережі!|Хочу, чтобы это фото было не только в сети!|die Pinnwand
+A Wir nehmen eine Nachricht für Oma auf. Man hört dich nicht!|We're recording a message for Grandma. We can't hear you!|Записуємо повідомлення для бабусі. Тебе не чути!|Записываем сообщение для бабушки. Тебя не слышно!|das Mikrofon
+Z Gerettet! Und jetzt leg das Handy mal weg.|Saved! And now put your phone away.|Урятовано! А тепер відклади телефон.|Спасено! А теперь отложи телефон.
+@ 60|callcenter|tram|female-adult-08:Nadja|male-adult-20:Stefan|Nadia|Stefan
+? Grrr! Ich warte seit vierzig Minuten in der Hotline. Kommst du mit zur Firma?|Argh! I've been on hold for forty minutes. Will you come to the company with me?|Ррр! Вже сорок хвилин чекаю на гарячій лінії. Підеш зі мною просто до фірми?|Ррр! Уже сорок минут жду на горячей линии. Пойдёшь со мной прямо в фирму?
+> Hier sitzen sie also! Stefan arbeitet im Kundenservice.|So this is where they are! Stefan works in customer service.|То ось де вони! Штефан працює в службі підтримки.|Так вот где они! Штефан работает в службе поддержки.
+H Guten Tag! Worum geht es?|Hello! What is this about?|Добрий день! У чому справа?|Добрый день! В чём дело?
++ Es geht um meine Rechnung. Sie ist zu hoch.|It's about my bill. It's too high.|Річ у моєму рахунку. Він завеликий.|Дело в моём счёте. Он слишком большой.
+- Es geht über meine Rechnung. Sie ist zu hoch.|es geht um|es geht um
+- Es geht mir gut, danke. Und Ihnen?|Worum geht es? — у чому справа|Worum geht es? — в чём дело
+~ It's around my bill. It's too high.|it's about|it's about
+~ I'm fine, thanks. And you?|What is this about? — у чому справа|What is this about? — в чём дело
+H Können Sie mir Ihre Kundennummer sagen?|Can you tell me your customer number?|Можете назвати номер клієнта?|Можете назвать номер клиента?
++ Moment, die steht oben auf dem Brief.|Just a moment, it's at the top of the letter.|Хвилинку, він угорі на листі.|Минутку, он вверху письма.
+- Moment, die liegt oben auf dem Brief.|написано → steht|написано → steht
+- Moment, meine Telefonnummer habe ich vergessen.|Kundennummer — номер клієнта|Kundennummer — номер клиента
+~ Just a moment, it's on the top the letter.|at the top of the letter|at the top of the letter
+~ Just a moment, I forgot my phone number.|customer number — номер клієнта|customer number — номер клиента
+H Danke. Mein Kollege ist zuständig, aber er spricht gerade.|Thank you. My colleague is in charge, but he's on the phone.|Дякую. Цим займається колега, але він зараз розмовляє.|Спасибо. Этим занимается коллега, но он сейчас разговаривает.
++ Könnte er mich bitte zurückrufen?|Could he call me back, please?|Чи міг би він мені передзвонити?|Мог бы он мне перезвонить?
+- Könnte er mir bitte zurückrufen?|zurückrufen + кого: mich|zurückrufen + кого: mich
+- Könnte er mich bitte zurückgerufen?|könnte + Infinitiv|könnte + Infinitiv
+~ Could he call me again back, please?|call me back|call me back
+~ Could he to call me back, please?|could + call (без to)|could + call (без to)
+H Natürlich. Wann sind Sie am besten erreichbar?|Of course. When is the best time to reach you?|Звісно. Коли вас найкраще застати?|Конечно. Когда вас лучше застать?
++ Nach siebzehn Uhr, vorher arbeite ich.|After five, I work before that.|Після сімнадцятої, до того я працюю.|После семнадцати, до этого я работаю.
+- Nach siebzehn Uhr, dann arbeite ich.|Застати можна, коли НЕ працюєш: vorher|Застать можно, когда НЕ работаешь: vorher
+- Vor zwei Tagen, vorher arbeite ich.|erreichbar → майбутнє|erreichbar → будущее
+~ After five, I work after that.|Застати можна, коли НЕ працюєш: before|Застать можно, когда НЕ работаешь: before
+~ Two days ago, I work before that.|reach you → майбутнє|reach you → будущее
+D das Telefon|the phone|телефон|телефон|.11|.585|Das Telefon steht den ganzen Tag nicht still.|The phone doesn't stop ringing all day.|Телефон не замовкає цілий день.|Телефон не умолкает весь день.
+D der Monitor|the monitor|монітор|монитор|.17|.48|Auf dem Monitor sieht Stefan meine Daten.|Stefan can see my information on the monitor.|На моніторі Штефан бачить мої дані.|На мониторе Штефан видит мои данные.
+D die Tastatur|the keyboard|клавіатура|клавиатура|.21|.582|Er tippt meinen Namen auf der Tastatur.|He types my name on the keyboard.|Він набирає моє ім’я на клавіатурі.|Он набирает моё имя на клавиатуре.
+D das Headset|the headset|гарнітура|гарнитура|.254|.47|Mit dem Headset hat man die Hände frei.|Your hands are free with a headset.|З гарнітурою руки вільні.|С гарнитурой руки свободны.
+D der Bürostuhl|the office chair|офісне крісло|офисное кресло|.27|.66|Der Bürostuhl quietscht bei jedem Anruf.|The office chair squeaks during every call.|Крісло скрипить при кожному дзвінку.|Кресло скрипит при каждом звонке.
+D der Drucker|the printer|принтер|принтер|.675|.52|Der Drucker druckt Ihre Rechnung noch einmal.|The printer is printing your bill again.|Принтер ще раз друкує ваш рахунок.|Принтер ещё раз печатает ваш счёт.
+D die Kaffeemaschine|the coffee machine|кавоварка|кофемашина|.75|.455|An der Kaffeemaschine ist niemand erreichbar.|Nobody can be reached at the coffee machine.|Біля кавоварки нікого не додзвонишся.|У кофемашины ни до кого не дозвониться.
+D die Statistik|the chart|графік|график|.78|.285|Die Statistik zeigt die Wartezeiten.|The chart shows the waiting times.|Графік показує час очікування.|График показывает время ожидания.
+D die Uhr|the clock|годинник|часы|.927|.2|Laut der Uhr war ich vierzig Minuten in der Warteschleife.|By the clock, I was on hold for forty minutes.|За годинником очікування тривало сорок хвилин.|По часам ожидание длилось сорок минут.
+D die Pflanze|the plant|рослина|растение|.85|.5|Die Pflanze ist der ruhigste Mitarbeiter.|The plant is the quietest employee.|Рослина — найспокійніша в офісі.|Растение — самый спокойный сотрудник.
+D das Sofa|the sofa|диван|диван|.93|.71|Auf dem Sofa macht das Team Pause.|The team takes breaks on the sofa.|На дивані команда відпочиває.|На диване команда отдыхает.
+D der Besprechungsraum|the meeting room|переговорна|переговорная|.6|.4|Der Chef ist im Besprechungsraum.|The boss is in the meeting room.|Шеф у переговорній.|Шеф в переговорной.
+A Er telefoniert und schreibt gleichzeitig mit beiden Händen.|He's talking on the phone and writing at the same time.|Він говорить телефоном і водночас пише.|Он говорит по телефону и одновременно пишет.|das Headset
+A Ich brauche den Brief noch einmal auf Papier.|I need the letter on paper again.|Потрібен лист ще раз на папері.|Нужно письмо ещё раз на бумаге.|der Drucker
+A Wie viele Anrufe waren es im Oktober?|How many calls were there in October?|Скільки дзвінків було в жовтні?|Сколько звонков было в октябре?|die Statistik
+A Die Chefin möchte in Ruhe mit Ihnen sprechen.|The boss would like to talk to you in private.|Начальниця хоче спокійно з вами поговорити.|Начальница хочет спокойно с вами поговорить.|der Besprechungsraum
+A Nach zwanzig wütenden Kunden braucht Stefan das!|After twenty angry customers, Stefan needs this!|Після двадцяти злих клієнтів Штефану потрібне саме це!|После двадцати злых клиентов Штефану нужно именно это!|die Kaffeemaschine
+Z Danke für Ihre Geduld! Mein Kollege ruft Sie heute noch an.|Thank you for your patience! My colleague will call you today.|Дякую за терпіння! Колега подзвонить ще сьогодні.|Спасибо за терпение! Коллега позвонит ещё сегодня.
+@ 61|umkleide|fuss|female-adult-01:Lena|female-adult-07:Frau Roth|Lena|Mrs. Roth
+? Hi! Der Pullover ist mir zu klein. Ich will ihn umtauschen. Kommst du mit?|Hi! This sweater is too small for me. I want to exchange it. Will you come with me?|Привіт! Светр мені замалий. Хочу обміняти. Підеш зі мною?|Привет! Свитер мне мал. Хочу обменять. Пойдёшь со мной?
+> Hoffentlich habe ich den Kassenbon noch! Da ist die Verkäuferin.|I hope I still have the receipt! There's the salesperson.|Сподіваюся, чек іще є! Ось продавчиня.|Надеюсь, чек ещё есть! Вот продавщица.
+H Guten Tag! Möchten Sie etwas umtauschen?|Hello! Would you like to exchange something?|Добрий день! Бажаєте щось обміняти?|Добрый день! Хотите что-то обменять?
++ Ja, diesen Pullover. Er ist mir zu eng.|Yes, this sweater. It's too tight on me.|Так, цей светр. Він мені затісний.|Да, этот свитер. Он мне тесный.
+- Ja, dieser Pullover. Er ist mir zu eng.|umtauschen + що: diesen|umtauschen + что: diesen
+- Ja, diesen Pullover. Er ist mich zu eng.|кому? → mir|кому? → mir
+~ Yes, this sweater. It's too tight at me.|on me|on me
+~ Yes, these sweater. It's too tight on me.|one sweater → this|one sweater → this
+H Haben Sie den Kassenbon dabei?|Do you have the receipt with you?|Чек із собою?|Чек с собой?
++ Ja, hier. Ich habe ihn letzte Woche gekauft.|Yes, here it is. I bought it last week.|Так, ось. Куплено минулого тижня.|Да, вот. Куплено на прошлой неделе.
+- Ja, hier. Ich habe ihn nächste Woche gekauft.|gekauft → letzte Woche|gekauft → letzte Woche
+- Ja, hier. Ich bin ihn letzte Woche gekauft.|kaufen → habe gekauft|kaufen → habe gekauft
+~ Yes, here it is. I've bought it last week.|last week → I bought|last week → I bought
+~ Yes, here it is. I bought it next week.|bought → last week|bought → last week
+H Gut! In M haben wir ihn nur noch in Rot.|Good! We only have it in red in a medium.|Добре! Розмір М лишився тільки червоний.|Хорошо! Размер М остался только красный.
++ Rot steht mir nicht. Haben Sie ihn auch in Blau?|Red doesn't suit me. Do you have it in blue too?|Червоне мені не личить. А синього немає?|Красное мне не идёт. А синего нет?
+- Rot steht mich nicht. Haben Sie ihn auch in Blau?|stehen + кому: mir|stehen + кому: mir
+- Rot passt mir nicht. Haben Sie ihn auch in groß?|Колір личить → steht; питай про колір|Цвет идёт → steht; спроси о цвете
+~ Red doesn't suits me. Do you have it in blue too?|doesn't + suit|doesn't + suit
+~ Red doesn't fit me. Do you have it in big too?|fit — розмір, suit — колір|fit — размер, suit — цвет
+H Leider nicht. Sie können auch Ihr Geld zurückbekommen.|I'm afraid not. You can also get your money back.|На жаль, ні. Можемо повернути гроші.|К сожалению, нет. Можем вернуть деньги.
++ Das ist nett! Dann schaue ich mich noch um.|That's nice of you! Then I'll look around some more.|Дуже люб’язно! Тоді я ще роздивлюся.|Очень любезно! Тогда я ещё посмотрю.
+- Das ist nett! Dann ich schaue mich noch um.|Дієслово на другому місці: dann schaue ich|Глагол на втором месте: dann schaue ich
+- Das ist nett! Dann schaue ich mir noch um.|sich umschauen: mich|sich umschauen: mich
+~ That's nice of you! Then I look around yet.|I'll look around some more|I'll look around some more
+~ That's nice from you! Then I'll look around some more.|nice of you|nice of you
+D die Umkleidekabine|the fitting room|примірочна|примерочная|.12|.35|Die Umkleidekabine links ist frei.|The fitting room on the left is free.|Ліва примірочна вільна.|Левая примерочная свободна.
+D der Vorhang|the curtain|штора|штора|.19|.45|Mach bitte den Vorhang zu!|Close the curtain, please!|Засунь, будь ласка, штору!|Задвинь, пожалуйста, штору!
+D die Hose|the pants|штани|брюки|.14|.51|Die Hose ist an den Beinen zu lang.|The pants are too long in the legs.|Штани задовгі.|Брюки слишком длинные.
+D das T-Shirt|the T-shirt|футболка|футболка|.267|.47|Das gestreifte T-Shirt passt mir perfekt.|The striped T-shirt fits me perfectly.|Смугаста футболка сидить ідеально.|Полосатая футболка сидит идеально.
+D der Kleiderbügel|the hanger|вішак|вешалка-плечики|.348|.42|Hängen Sie das Kleid zurück auf den Kleiderbügel!|Put the dress back on the hanger!|Повісьте сукню назад на вішак!|Повесьте платье обратно на плечики!
+D die Rolltreppe|the escalator|ескалатор|эскалатор|.47|.4|Mit der Rolltreppe kommt man zur Kinderkleidung.|Take the escalator to the children's clothes.|Ескалатором — до дитячого одягу.|По эскалатору — к детской одежде.
+D die Kasse|the register|каса|касса|.63|.57|An der Kasse gibt es zwanzig Prozent Rabatt.|You get twenty percent off at the register.|На касі знижка двадцять відсотків.|На кассе скидка двадцать процентов.
+D der Pullover|the sweater|светр|свитер|.72|.59|Der rote Pullover ist reduziert.|The red sweater is on sale.|Червоний светр зі знижкою.|Красный свитер со скидкой.
+D die Tüte|the bag|пакет|пакет|.665|.49|Brauchen Sie eine Tüte?|Do you need a bag?|Потрібен пакет?|Нужен пакет?
+D das Kleid|the dress|сукня|платье|.83|.5|Das Kleid gibt es auch eine Nummer größer.|The dress comes in the next size up, too.|Сукня є й на розмір більша.|Платье есть и на размер больше.
+D das Preisschild|the price tag|цінник|ценник|.89|.55|Auf dem Preisschild steht noch der alte Preis.|The price tag still shows the old price.|На ціннику ще стара ціна.|На ценнике ещё старая цена.
+D das Sakko|the jacket|піджак|пиджак|.885|.48|Das Sakko ist an den Schultern zu weit.|The jacket is too big in the shoulders.|Піджак завеликий у плечах.|Пиджак широк в плечах.
+D der Hocker|the stool|табурет|табурет|.105|.7|Leg deine Tasche auf den Hocker!|Put your bag on the stool!|Поклади сумку на табурет!|Положи сумку на табурет!
+A Darf ich das mal anprobieren? Wo denn?|May I try this on? Where?|Можна приміряти? Де саме?|Можно примерить? Где именно?|die Umkleidekabine
+A Alle können mich sehen!|Everyone can see me!|Мене всі бачать!|Меня все видят!|der Vorhang
+A Wie viel kostet das Sakko denn?|How much is the jacket, anyway?|А скільки коштує піджак?|А сколько стоит пиджак?|das Preisschild
+A Die Kinderabteilung ist im ersten Stock.|The children's department is upstairs.|Дитячий відділ на поверх вище.|Детский отдел этажом выше.|die Rolltreppe
+A Meine Freundin ist zur Hochzeit eingeladen.|My friend is invited to a wedding.|Подругу запрошено на весілля.|Подругу пригласили на свадьбу.|das Kleid
+Z Der Umtausch ist bis Ende Januar möglich. Schönen Tag!|You can exchange things until the end of January. Have a nice day!|Обмін можливий до кінця січня. Гарного дня!|Обмен возможен до конца января. Хорошего дня!
+@ 62|schuhladen|fuss|female-party-02:Lilli|male-adult-02:Herr Engel|Lilly|Mr. Engel
+? Aua, meine Füße! Die neuen Schuhe drücken so. Kommst du mit ins Schuhgeschäft?|Ow, my feet! These new shoes hurt so much. Will you come to the shoe store with me?|Ой, мої ноги! Нові туфлі так тиснуть. Підеш зі мною до взуттєвого?|Ой, мои ноги! Новые туфли так жмут. Пойдёшь со мной в обувной?
+> Draußen liegt Schnee und ich laufe in dünnen Schuhen herum!|There's snow outside and I'm walking around in thin shoes!|Надворі сніг, а я ходжу в легкому взутті!|На улице снег, а я хожу в лёгкой обуви!
+H Guten Tag! Welche Schuhgröße haben Sie?|Hello! What's your shoe size?|Добрий день! Який у вас розмір взуття?|Добрый день! Какой у вас размер обуви?
++ Achtunddreißig, manchmal auch eine halbe Nummer größer.|Seven, sometimes half a size bigger.|Мій розмір, а іноді на пів розміру більший.|Мой размер, а иногда на полразмера больше.
+- Achtunddreißig, manchmal auch eine halbe Nummer groß.|порівняння → größer|сравнение → größer
+- Achtunddreißig Jahre, im Mai werde ich älter.|Schuhgröße, а не вік|Schuhgröße, а не возраст
+~ Seven, sometimes half a size big.|порівняння → bigger|сравнение → bigger
+~ Thirty-eight years, I'll be older in May.|shoe size, а не вік|shoe size, а не возраст
+H Suchen Sie etwas Warmes für den Winter?|Are you looking for something warm for the winter?|Шукаєте щось тепле на зиму?|Ищете что-то тёплое на зиму?
++ Ja, wasserdichte Stiefel ohne Absatz.|Yes, waterproof boots without heels.|Так, непромокальні чоботи без підборів.|Да, непромокаемые сапоги без каблука.
+- Ja, offene Sandalen mit hohem Absatz.|warm, Winter → Stiefel|warm, Winter → Stiefel
+- Ja, wasserdichte Stiefel ohne Absatzes.|ohne + Akkusativ: Absatz|ohne + Akkusativ: Absatz
+~ Yes, open sandals with high heels.|warm, winter → boots|warm, winter → boots
+~ Yes, waterproof boots with no without heels.|without heels|without heels
+H Probieren Sie diese an! Wie fühlen sie sich an?|Try these on! How do they feel?|Приміряйте ці! Як вони?|Примерьте эти! Как они?
++ Bequem! Aber der linke drückt vorne ein bisschen.|Comfortable! But the left one is a little tight in front.|Зручні! Але лівий трохи тисне спереду.|Удобные! Но левый немного жмёт спереди.
+- Bequem! Aber der linke zieht vorne ein bisschen.|тисне → drückt|жмёт → drückt
+- Bequem! Aber die linke drückt vorne ein bisschen.|der Stiefel → der linke|der Stiefel → der linke
+~ Comfortable! But the left ones is a little tight in front.|один → the left one|один → the left one
+~ Comfortable! But the left one is a little loose in front.|тисне → tight|жмёт → tight
+H Das ist normal, echtes Leder wird weicher.|That's normal, real leather gets softer.|Це нормально, шкіра стане м’якшою.|Это нормально, кожа станет мягче.
++ Gut, dann nehme ich sie. Und was passt dazu?|OK, I'll take them. And what goes with them?|Добре, беру. А що до них пасує?|Хорошо, беру. А что к ним подойдёт?
+- Gut, dann nehme ich ihn. Und was passt dazu?|die Stiefel (множина) → sie|die Stiefel (множественное) → sie
+- Gut, dann nehme ich sie. Und was passt damit?|passen zu → dazu|passen zu → dazu
+~ OK, I'll take it. And what goes with them?|boots → them|boots → them
+~ OK, I'll take them. And what goes to them?|goes with|goes with
+D die Turnschuhe|the sneakers|кросівки|кроссовки|.035|.37|Weiße Turnschuhe werden schnell schmutzig.|White sneakers get dirty fast.|Білі кросівки швидко брудняться.|Белые кроссовки быстро пачкаются.
+D die Stiefel|the boots|чоботи|сапоги|.135|.355|Diese Stiefel sind aus echtem Leder.|These boots are real leather.|Ці чоботи зі справжньої шкіри.|Эти сапоги из настоящей кожи.
+D die Hausschuhe|the slippers|капці|тапочки|.142|.73|Hausschuhe sind ein praktisches Geschenk.|Slippers are a practical present.|Капці — практичний подарунок.|Тапочки — практичный подарок.
+D die Sandalen|the sandals|сандалі|сандалии|.035|.665|Die Sandalen sind im Winter reduziert.|The sandals are on sale in winter.|Сандалі взимку зі знижкою.|Сандалии зимой со скидкой.
+D der Stuhl|the chair|стілець|стул|.26|.56|Setzen Sie sich zum Anprobieren auf den Stuhl!|Sit on the chair to try them on!|Сядьте на стілець, щоб приміряти!|Сядьте на стул, чтобы примерить!
+D das Messgerät|the foot measure|вимірювач стопи|измеритель стопы|.228|.7|Mit dem Messgerät finden wir die richtige Größe.|We'll find the right size with the foot measure.|Вимірювачем знайдемо ваш розмір.|Измерителем найдём ваш размер.
+D die Handtasche|the handbag|сумочка|сумочка|.8|.24|Die Handtasche passt gut zu den Stiefeln.|The handbag goes well with the boots.|Сумочка пасує до чобіт.|Сумочка подходит к сапогам.
+D die Sonnenbrille|the sunglasses|сонячні окуляри|солнечные очки|.76|.4|Die Sonnenbrille braucht man auch im Schnee.|You need sunglasses in the snow, too.|Сонячні окуляри потрібні й у сніг.|Солнечные очки нужны и в снег.
+D die Halskette|the necklace|намисто|ожерелье|.82|.42|Die Halskette ist aus Silber.|The necklace is silver.|Намисто срібне.|Ожерелье серебряное.
+D der Gürtel|the belt|ремінь|ремень|.868|.45|Der Gürtel hat dieselbe Farbe wie die Schuhe.|The belt is the same color as the shoes.|Ремінь такого ж кольору, як туфлі.|Ремень того же цвета, что и туфли.
+D die Handschuhe|the gloves|рукавички|перчатки|.92|.34|Die Handschuhe sind innen aus Wolle.|The gloves are wool on the inside.|Рукавички всередині вовняні.|Перчатки внутри шерстяные.
+D die Mütze|the hat|шапка|шапка|.98|.17|Mit Mütze bleibt der Kopf warm.|A hat keeps your head warm.|У шапці голові тепло.|В шапке голове тепло.
+D der Regenschirm|the umbrella|парасолька|зонт|.93|.6|Der Regenschirm mit Holzgriff ist teuer.|The umbrella with the wooden handle is expensive.|Парасолька з дерев’яною ручкою дорога.|Зонт с деревянной ручкой дорогой.
+D der Spiegel|the mirror|дзеркало|зеркало|.795|.7|Gehen Sie ein paar Schritte vor dem Spiegel!|Take a few steps in front of the mirror!|Пройдіться перед дзеркалом!|Пройдитесь перед зеркалом!
+A Meine Hose rutscht!|My pants are falling down!|Штани спадають!|Брюки спадают!|der Gürtel
+A Ich weiß meine Größe nicht genau.|I'm not sure what size I am.|Точно не знаю свого розміру.|Точно не знаю свой размер.|das Messgerät
+A Die Sonne scheint so hell auf den Schnee!|The sun is so bright on the snow!|Сонце так сліпить на снігу!|Солнце так слепит на снегу!|die Sonnenbrille
+A Mein Mann läuft zu Hause immer in Socken herum.|My husband always walks around in socks at home.|Мій чоловік удома завжди в шкарпетках.|Мой муж дома всегда в носках.|die Hausschuhe
+A Er fängt morgen mit dem Joggen an.|He's starting to jog tomorrow.|Він завтра починає бігати.|Он завтра начинает бегать.|die Turnschuhe
+Z Laufen Sie sie langsam ein! Und putzen nicht vergessen!|Break them in slowly! And don't forget to polish them!|Розношуйте потроху! І не забувайте чистити!|Разнашивайте постепенно! И не забывайте чистить!
+@ 63|gym|tram|male-adult-09:Jan|sports-male-04:Coach Marco|Jan|Coach Marco
+? Hi! Mein Vorsatz fürs neue Jahr: mehr Sport! Kommst du mit zum Probetraining?|Hi! My New Year's resolution: more exercise! Will you come to a trial workout with me?|Привіт! Мій план на новий рік: більше спорту! Підеш на пробне тренування?|Привет! Мой план на новый год: больше спорта! Пойдёшь на пробную тренировку?
+> Puh, so viele Geräte! Zum Glück kennt Marco sie alle.|Wow, so many machines! Luckily Marco knows them all.|Ох, скільки тренажерів! На щастя, Марко знає всі.|Ох, сколько тренажёров! К счастью, Марко знает все.
+H Hi! Haben Sie schon einmal in einem Studio trainiert?|Hi! Have you ever worked out at a gym?|Привіт! Ви вже тренувалися в залі?|Привет! Вы уже тренировались в зале?
++ Ja, früher. Aber ich habe lange Pause gemacht.|Yes, I used to. But I took a long break.|Так, колись. Але була довга перерва.|Да, раньше. Но был долгий перерыв.
+- Ja, früher. Aber ich habe lange Pause gemachen.|machen → gemacht|machen → gemacht
+- Ja, morgen. Aber ich habe lange Pause gemacht.|schon einmal → про минуле: früher|schon einmal → о прошлом: früher
+~ Yes, I used. But I took a long break.|I used to|I used to
+~ Yes, I used to. But I taked a long break.|take → took|take → took
+H Dann fangen wir langsam an. Was ist Ihr Ziel?|Then we'll start slowly. What's your goal?|Тоді почнімо потроху. Яка ваша мета?|Тогда начнём потихоньку. Какая у вас цель?
++ Ich möchte stärker werden und besser schlafen.|I want to get stronger and sleep better.|Хочу стати сильнішим і краще спати.|Хочу набраться сил и лучше спать.
+- Ich möchte stärker sein geworden und besser schlafen.|möchte + werden|möchte + werden
+- Ich möchte starker werden und guter schlafen.|stark → stärker, gut → besser|stark → stärker, gut → besser
+~ I want get stronger and sleep better.|want to|want to
+~ I want to get more strong and sleep better.|strong → stronger|strong → stronger
+H Super! Der Vertrag läuft ein Jahr. Passt das?|Great! The contract is for one year. Is that OK?|Супер! Договір на рік. Підходить?|Супер! Договор на год. Подходит?
++ Kann ich auch monatlich kündigen?|Can I also cancel month to month?|А можна розривати помісячно?|А можно расторгать помесячно?
+- Kann ich auch monatlich anmelden?|вийти → kündigen|выйти → kündigen
+- Kann ich auch monatlich zu kündigen?|kann + Infinitiv без zu|kann + Infinitiv без zu
+~ Can I also sign up month to month last year?|вийти → cancel|выйти → cancel
+~ Can I also to cancel month to month?|can + cancel (без to)|can + cancel (без to)
+H Ja, das kostet fünf Euro mehr. Soll ich Ihnen die Geräte zeigen?|Yes, that's five more. Shall I show you the machines?|Так, на п’ять дорожче. Показати тренажери?|Да, на пять дороже. Показать тренажёры?
++ Gern! Wie stellt man das Laufband ein?|Yes, please! How do you set the treadmill?|Залюбки! Як налаштувати бігову доріжку?|С удовольствием! Как настроить беговую дорожку?
+- Gern! Wie einstellt man das Laufband?|einstellen → stellt … ein|einstellen → stellt … ein
+- Gern! Wie stellt man die Laufband ein?|das Laufband|das Laufband
+~ Yes, please! How you set the treadmill?|Питання: how do you|Вопрос: how do you
+~ Yes, please! How do you sit the treadmill?|set — налаштувати, sit — сидіти|set — настроить, sit — сидеть
+D das Handtuch|the towel|рушник|полотенце|.03|.47|Ohne Handtuch darf man nicht trainieren.|You can't work out without a towel.|Без рушника тренуватися не можна.|Без полотенца тренироваться нельзя.
+D das Drehkreuz|the turnstile|турнікет|турникет|.145|.58|Mit der Karte kommt man durch das Drehkreuz.|Your card lets you through the turnstile.|З карткою проходять через турнікет.|С картой проходят через турникет.
+D der Spind|the locker|шафка|шкафчик|.16|.4|Mein Spind hat die Nummer zwölf.|My locker is number twelve.|Моя шафка — дванадцята.|Мой шкафчик — двенадцатый.
+D das Schloss|the lock|замок|замок|.314|.5|Bringen Sie für den Spind ein Schloss mit!|Bring a lock for your locker!|Візьміть замок для шафки!|Возьмите замок для шкафчика!
+D die Trinkflasche|the water bottle|пляшка для води|бутылка для воды|.262|.44|Füllen Sie die Trinkflasche an der Theke auf!|Fill up your water bottle at the counter!|Наповніть пляшку біля стійки!|Наполните бутылку у стойки!
+D die Matte|the mat|килимок|коврик|.44|.475|Nach dem Kurs rollen wir die Matten zusammen.|We roll up the mats after class.|Після заняття скручуємо килимки.|После занятия скручиваем коврики.
+D der Gymnastikball|the exercise ball|фітбол|фитбол|.585|.4|Auf dem Gymnastikball trainiert man den Rücken.|You train your back on the exercise ball.|На фітболі тренують спину.|На фитболе тренируют спину.
+D die Bank|the bench|лава|скамья|.7|.625|Legen Sie sich auf die Bank!|Lie down on the bench!|Лягайте на лаву!|Ложитесь на скамью!
+D der Boxsack|the punching bag|боксерська груша|боксёрская груша|.738|.41|Nach der Arbeit hilft mir der Boxsack.|The punching bag helps me after work.|Після роботи мені допомагає груша.|После работы мне помогает груша.
+D das Laufband|the treadmill|бігова доріжка|беговая дорожка|.79|.5|Auf dem Laufband schaffe ich fünf Kilometer.|I can do three miles on the treadmill.|На доріжці я подужаю кілька кілометрів.|На дорожке я осилю несколько километров.
+D die Hantel|the dumbbell|гантель|гантель|.845|.61|Nehmen Sie am Anfang eine leichte Hantel!|Start with a light dumbbell!|Спершу візьміть легку гантель!|Сначала возьмите лёгкую гантель!
+D die Waage|the scale|ваги|весы|.91|.74|Die Waage zeigt erst nach Wochen etwas.|The scale won't show anything for weeks.|Ваги покажуть щось лише за кілька тижнів.|Весы покажут что-то только через несколько недель.
+D das Springseil|the jump rope|скакалка|скакалка|.792|.715|Das Springseil ist gut für die Ausdauer.|A jump rope is good for endurance.|Скакалка розвиває витривалість.|Скакалка развивает выносливость.
+A Wohin mit meiner Jacke und dem Handy?|Where do my jacket and phone go?|Куди подіти куртку й телефон?|Куда деть куртку и телефон?|der Spind
+A Draußen ist es glatt, aber ich will laufen!|It's icy outside, but I want to run!|Надворі слизько, а я хочу бігати!|На улице скользко, а я хочу бегать!|das Laufband
+A Ich bin so wütend auf meinen Chef!|I'm so angry at my boss!|Я такий злий на шефа!|Я так зол на шефа!|der Boxsack
+A Ich schwitze! Was lege ich auf das Gerät?|I'm sweating! What do I put on the machine?|Піт ллється! Що покласти на тренажер?|Пот льётся! Что положить на тренажёр?|das Handtuch
+A Habe ich über Weihnachten zugenommen?|Did I gain weight over Christmas?|Чи додалося ваги за Різдво?|Прибавился ли вес за Рождество?|die Waage
+Z Klasse! Morgen haben Sie Muskelkater, das gehört dazu.|Well done! You'll be sore tomorrow, that's part of it.|Клас! Завтра болітимуть м’язи, це нормально.|Класс! Завтра будут болеть мышцы, это нормально.
+@ 64|fussballplatz|tram|male-adult-06:Jonas|gardener-male-01:Herr Pohl|Jonas|Mr. Pohl
+? Hey! Heute spielt unser Verein. Kommst du mit zum Anfeuern?|Hey! Our club is playing today. Will you come and cheer for us?|Гей! Сьогодні грає наш клуб. Підеш уболівати?|Эй! Сегодня играет наш клуб. Пойдёшь болеть?
+> Ein schöner Platz mitten im Wald! Herr Pohl ist der Platzwart.|A nice field in the middle of the woods! Mr. Pohl takes care of it.|Гарне поле посеред лісу! Пан Поль його доглядає.|Красивое поле посреди леса! Господин Поль за ним ухаживает.
+H Servus! Ihr habt die erste Halbzeit verpasst!|Hi there! You missed the first half!|Вітаю! Ви пропустили перший тайм!|Привет! Вы пропустили первый тайм!
++ Oh, schade! Wie steht's denn?|Oh, too bad! What's the score?|О, шкода! Який рахунок?|О, жаль! Какой счёт?
+- Oh, schade! Wie geht's denn?|рахунок → Wie steht's?|счёт → Wie steht's?
+- Oh, schade! Wie viel Uhr steht's denn?|рахунок → Wie steht's?|счёт → Wie steht's?
+~ Oh, too bad! What's the bill?|рахунок у грі → score|счёт в игре → score
+~ Oh, too bad! How is the score?|What's the score?|What's the score?
+H Zwei zu eins für uns! Der Torwart hat einen Elfmeter gehalten.|Two to one for us! Our goalkeeper saved a penalty.|Два один на нашу користь! Воротар узяв пенальті.|Два один в нашу пользу! Вратарь взял пенальти.
++ Toll! Dann können wir noch gewinnen.|Great! Then we can still win.|Клас! Тоді ми ще можемо виграти.|Класс! Тогда мы ещё можем выиграть.
+- Toll! Dann können wir noch verlieren.|радість → gewinnen|радость → gewinnen
+- Toll! Dann können wir noch gewonnen.|können + Infinitiv: gewinnen|können + Infinitiv: gewinnen
+~ Great! Then we can still lose.|радість → win|радость → win
+~ Great! Then we can still won.|can + win|can + win
+H Spielst du auch selbst?|Do you play yourself?|А ти теж граєш?|А ты тоже играешь?
++ Früher ja, bis ich mich am Knie verletzt habe.|I used to, until I hurt my knee.|Колись так, до травми коліна.|Раньше да, до травмы колена.
+- Früher ja, bis ich habe mich am Knie verletzt.|Після bis: habe в кінці|После bis: habe в конце
+- Früher ja, wenn ich mich am Knie verletzt habe.|до того як → bis|до тех пор пока → bis
+~ I used to, until I hurted my knee.|hurt → hurt|hurt → hurt
+~ I use to, until I hurt my knee.|колись → used to|раньше → used to
+H Wir suchen einen Trainer für die Kinder. Hast du Lust?|We're looking for a coach for the kids. Are you interested?|Ми шукаємо тренера для дітей. Хочеш спробувати?|Мы ищем тренера для детей. Хочешь попробовать?
++ Ja! Wie wird man Mitglied im Verein?|Yes! How do you become a member of the club?|Так! Як стати членом клубу?|Да! Как стать членом клуба?
+- Ja! Wie bekommt man Mitglied im Verein?|стати → werden, отримати → bekommen|стать → werden, получить → bekommen
+- Ja! Wie ist man Mitglied vom Schiedsrichter?|Вступають у клуб: im Verein|Вступают в клуб: im Verein
+~ Yes! How do you get a member of the club?|стати → become|стать → become
+~ Yes! How you become a member of the club?|Питання: How do you|Вопрос: How do you
+D das Tor|the goal|ворота|ворота|.09|.55|Der Ball ist im Tor!|The ball is in the goal!|М’яч у воротах!|Мяч в воротах!
+D der Ball|the ball|м’яч|мяч|.112|.67|Der Ball gehört dem Verein.|The ball belongs to the club.|М’яч належить клубу.|Мяч принадлежит клубу.
+D die Eckfahne|the corner flag|кутовий прапорець|угловой флажок|.15|.53|Er schießt von der Eckfahne direkt vor das Tor.|He kicks it from the corner flag right in front of the goal.|Він б’є від кутового прапорця просто до воріт.|Он бьёт от углового флажка прямо к воротам.
+D die Ersatzbank|the bench|лава запасних|скамейка запасных|.23|.56|Heute sitzt Jonas nur auf der Ersatzbank.|Jonas is only on the bench today.|Сьогодні Йонас лише на лаві запасних.|Сегодня Йонас только на скамейке запасных.
+D der Rasen|the grass|газон|газон|.42|.6|Der Rasen ist nach dem Regen sehr nass.|The grass is very wet after the rain.|Газон після дощу дуже мокрий.|Газон после дождя очень мокрый.
+D die Tribüne|the stand|трибуна|трибуна|.7|.42|Auf der Tribüne sitzen heute hundert Fans.|There are a hundred fans in the stand today.|На трибуні сьогодні сто вболівальників.|На трибуне сегодня сто болельщиков.
+D die Trommel|the drum|барабан|барабан|.705|.525|Mit der Trommel feuern sie die Mannschaft an.|They cheer the team on with the drum.|Барабаном вони підтримують команду.|Барабаном они поддерживают команду.
+D der Fanschal|the team scarf|шарф уболівальника|шарф болельщика|.718|.575|Der Fanschal hat die Farben vom Verein.|The team scarf has the club's colors.|Шарф у кольорах клубу.|Шарф в цветах клуба.
+D die Anzeigetafel|the scoreboard|табло|табло|.838|.37|Die Anzeigetafel ist leider kaputt.|I'm afraid the scoreboard is broken.|Табло, на жаль, зламане.|Табло, к сожалению, сломано.
+D der Grill|the grill|гриль|гриль|.87|.56|In der Halbzeit gibt es Würstchen vom Grill.|At halftime there are sausages from the grill.|У перерві — сосиски з гриля.|В перерыве — сосиски с гриля.
+D der Pokal|the trophy|кубок|кубок|.945|.46|Den Pokal hat der Verein letztes Jahr gewonnen.|The club won the trophy last year.|Кубок клуб виграв торік.|Кубок клуб выиграл в прошлом году.
+D die Bierbank|the picnic bench|лавка|лавка|.93|.63|Nach dem Spiel sitzen alle auf der Bierbank.|After the game everyone sits on the picnic bench.|Після гри всі сидять на лавках.|После игры все сидят на лавках.
+D das Flutlicht|the floodlight|прожектор|прожектор|.617|.145|Abends trainieren wir bei Flutlicht.|In the evening we train under the floodlights.|Увечері тренуємося під прожекторами.|Вечером тренируемся под прожекторами.
+A Er ist müde. Der Trainer wechselt ihn aus. Wo setzt er sich hin?|He's tired. The coach takes him out. Where does he sit?|Він утомився, тренер його міняє. Куди він сяде?|Он устал, тренер его меняет. Куда он сядет?|die Ersatzbank
+A Wie steht es? Schau mal hoch!|What's the score? Look up there!|Який рахунок? Глянь угору!|Какой счёт? Глянь вверх!|die Anzeigetafel
+A Es ist kalt und du bist ein richtiger Fan!|It's cold and you're a real fan!|Холодно, а ти справжній уболівальник!|Холодно, а ты настоящий болельщик!|der Fanschal
+A Ich habe Hunger! Wo gibt es etwas Warmes?|I'm hungry! Where can I get something warm?|Я голодний! Де є щось тепле?|Я голоден! Где есть что-то тёплое?|der Grill
+A Letztes Jahr haben sie alles gewonnen!|They won everything last year!|Торік вони виграли все!|В прошлом году они выиграли всё!|der Pokal
+Z Tor! Drei zu eins! Bis nächsten Samstag!|Goal! Three to one! See you next Saturday!|Гол! Три один! До наступної суботи!|Гол! Три один! До следующей субботы!
+@ 65|jobcenter|tram|female-adult-17:Teresa|business-male-07:Herr Novak|Teresa|Mr. Novak
+? Hallo! Ich suche eine neue Stelle und bin nervös. Kommst du mit zur Beratung?|Hi! I'm looking for a new job and I'm nervous. Will you come to the career office with me?|Привіт! Шукаю нову роботу й хвилююся. Підеш зі мною на консультацію?|Привет! Ищу новую работу и волнуюсь. Пойдёшь со мной на консультацию?
+> Diese Wand ist voll mit Stellenanzeigen! Herr Novak hilft uns.|This wall is full of job ads! Mr. Novak will help us.|Уся стіна в оголошеннях про роботу! Пан Новак нам допоможе.|Вся стена в объявлениях о работе! Господин Новак нам поможет.
+H Guten Tag! Was haben Sie bisher gemacht?|Hello! What have you done so far?|Добрий день! Ким ви працювали досі?|Добрый день! Кем вы работали до сих пор?
++ Ich habe drei Jahre im Verkauf gearbeitet.|I worked in sales for three years.|Три роки роботи в продажу.|Три года работы в продажах.
+- Ich bin drei Jahre im Verkauf gearbeitet.|arbeiten → habe gearbeitet|arbeiten → habe gearbeitet
+- Ich werde drei Jahre im Verkauf arbeiten.|bisher → минуле: habe gearbeitet|bisher → прошлое: habe gearbeitet
+~ I have work in sales for three years.|worked|worked
+~ I will work in sales for three years.|so far → минуле|so far → прошлое
+H Gut, Sie haben also Erfahrung. Suchen Sie Vollzeit oder Teilzeit?|Good, so you have experience. Are you looking for full-time or part-time?|Добре, отже, досвід є. Шукаєте повну чи часткову зайнятість?|Хорошо, значит, опыт есть. Ищете полную или частичную занятость?
++ Teilzeit, weil ich nachmittags einen Sprachkurs habe.|Part-time, because I have a language class in the afternoon.|Часткову, бо після обіду в мене мовний курс.|Частичную, потому что после обеда у меня языковой курс.
+- Teilzeit, weil ich habe nachmittags einen Sprachkurs.|Після weil: habe в кінці|После weil: habe в конце
+- Vollzeit, weil ich nachmittags keine Zeit habe.|немає часу → Teilzeit|нет времени → Teilzeit
+~ Part-time, because of I have a language class in the afternoon.|because + речення|because + предложение
+~ Full-time, because I don't have time in the afternoon.|немає часу → part-time|нет времени → part-time
+H Diese Stelle passt: ab sofort, zwanzig Stunden. Haben Sie einen Lebenslauf?|This job fits: starting now, twenty hours. Do you have a résumé?|Ось підходяща: відразу, двадцять годин. Маєте резюме?|Вот подходящая: сразу, двадцать часов. Есть резюме?
++ Ja, aber er ist nicht mehr aktuell.|Yes, but it's not up to date.|Так, але воно вже застаріло.|Да, но оно уже устарело.
+- Ja, aber es ist nicht mehr aktuell.|der Lebenslauf → er|der Lebenslauf → er
+- Ja, aber er ist mehr nicht aktuell.|вже не → nicht mehr|уже не → nicht mehr
+~ Yes, but he's not up to date.|a résumé → it|a résumé → it
+~ Yes, but it's not up to day.|up to date|up to date
+H Dann aktualisieren wir ihn. Bis wann können Sie die Unterlagen schicken?|Then let's update it. When can you send the documents by?|Тоді оновімо його. Доки зможете надіслати документи?|Тогда обновим его. До какого числа сможете прислать документы?
++ Ich schicke sie Ihnen bis Donnerstag.|I'll send them to you by Thursday.|Надішлю вам до четверга.|Пришлю вам до четверга.
+- Ich schicke Ihnen sie bis Donnerstag.|Два займенники: спершу sie, потім Ihnen|Два местоимения: сначала sie, потом Ihnen
+- Ich schicke sie Ihnen seit Donnerstag.|до → bis, відколи → seit|до → bis, с какого времени → seit
+~ I'll send them you by Thursday.|send them to you|send them to you
+~ I'll send them to you since Thursday.|до → by|до → by
+D die Pinnwand|the bulletin board|дошка оголошень|доска объявлений|.93|.34|An der Pinnwand hängen neue Stellenanzeigen.|There are new job ads on the bulletin board.|На дошці нові оголошення про роботу.|На доске новые объявления о работе.
+D das Zeugnis|the certificate|свідоцтво|свидетельство|.077|.535|Vergessen Sie Ihr Zeugnis nicht!|Don't forget your certificate!|Не забудьте свідоцтво!|Не забудьте свидетельство!
+D der Drucker|the printer|принтер|принтер|.17|.53|Der Drucker druckt gerade den Lebenslauf.|The printer is printing the résumé.|Принтер саме друкує резюме.|Принтер как раз печатает резюме.
+D der Computer|the computer|комп’ютер|компьютер|.26|.52|Am Computer schreiben wir das Anschreiben.|We write the cover letter on the computer.|На комп’ютері пишемо супровідний лист.|На компьютере пишем сопроводительное письмо.
+D die Mappe|the folder|папка|папка|.165|.595|Die Bewerbung kommt in eine saubere Mappe.|The application goes in a clean folder.|Заява — у чисту папку.|Заявление — в чистую папку.
+D der Tisch|the table|стіл|стол|.65|.58|Am runden Tisch üben wir das Gespräch.|We practice the interview at the round table.|За круглим столом тренуємо розмову.|За круглым столом тренируем разговор.
+D das Flipchart|the flip chart|фліпчарт|флипчарт|.725|.44|Auf dem Flipchart steht der Plan für die Bewerbung.|The plan for the application is on the flip chart.|На фліпчарті план, як подавати заяву.|На флипчарте план, как подавать заявление.
+D der Prospekt|the brochure|буклет|буклет|.81|.44|Im Prospekt finden Sie alle Ausbildungsberufe.|You'll find all the training programs in the brochure.|У буклеті всі професії для навчання.|В буклете все профессии для обучения.
+D der Schutzhelm|the hard hat|захисна каска|защитная каска|.858|.53|Für die Baustelle braucht man einen Schutzhelm.|You need a hard hat on a construction site.|На будові потрібна каска.|На стройке нужна каска.
+D die Kochmütze|the chef's hat|кухарський ковпак|поварской колпак|.9|.535|Mit der Kochmütze sucht das Hotel einen Koch.|The chef's hat means the hotel needs a cook.|Кухарський ковпак: готель шукає кухаря.|Поварской колпак: отель ищет повара.
+D das Stethoskop|the stethoscope|стетоскоп|стетоскоп|.955|.575|Das Stethoskop steht für Berufe im Krankenhaus.|The stethoscope stands for jobs at the hospital.|Стетоскоп — це професії в лікарні.|Стетоскоп — это профессии в больнице.
+D der Ordner|the binder|папка-реєстратор|папка-регистратор|.84|.62|In jedem Ordner stehen andere Firmen.|There are different companies in every binder.|У кожній папці інші фірми.|В каждой папке другие фирмы.
+D die Stadt|the city|місто|город|.42|.43|In dieser Stadt gibt es viele Jobs im Verkauf.|There are a lot of sales jobs in this city.|У цьому місті багато роботи в продажу.|В этом городе много работы в продажах.
+A Was ist gerade frei? Schauen wir uns die Anzeigen an!|What's open right now? Let's look at the ads!|Що зараз є? Погляньмо на оголошення!|Что сейчас есть? Посмотрим объявления!|die Pinnwand
+A Mein Bruder baut gern Häuser.|My brother likes building houses.|Мій брат любить будувати.|Мой брат любит строить.|der Schutzhelm
+A Sie kocht für ihr Leben gern!|She just loves to cook!|Вона обожнює готувати!|Она обожает готовить!|die Kochmütze
+A Womit zeige ich, dass ich die Prüfung bestanden habe?|How do I show that I passed the exam?|Чим підтвердити, що іспит складено?|Чем подтвердить, что экзамен сдан?|das Zeugnis
+A Ich brauche den Lebenslauf dreimal auf Papier.|I need three copies of the résumé on paper.|Потрібне резюме на папері, три примірники.|Нужно резюме на бумаге, три экземпляра.|der Drucker
+Z Ich drücke Ihnen die Daumen! Melden Sie sich, wenn Sie eine Einladung bekommen!|I'm keeping my fingers crossed! Let me know when you get an interview!|Тримаю за вас кулаки! Дайте знати, коли запросять!|Держу за вас кулаки! Дайте знать, когда пригласят!
+@ 66|konferenz|tram|male-adult-07:Lukas|business-female-04:Frau Peters|Lucas|Mrs. Peters
+? Oh Mann, heute ist mein Vorstellungsgespräch! Übst du vorher mit mir?|Oh man, my job interview is today! Will you practice with me first?|Ох, сьогодні моя співбесіда! Потренуєшся зі мною?|Ох, сегодня моё собеседование! Потренируешься со мной?
+> Zwanzigster Stock … Meine Hände sind ganz kalt. Du bist zuerst dran!|Twentieth floor … My hands are freezing. You go first!|Двадцятий поверх… Руки крижані. Починаємо з тебе!|Двадцатый этаж… Руки ледяные. Начинаем с тебя!
+H Schön, dass Sie da sind! Erzählen Sie doch etwas über sich.|Glad you could make it! Tell me a little about yourself.|Рада вас бачити! Розкажіть трохи про себе.|Рада вас видеть! Расскажите немного о себе.
++ Gern. Ich komme aus Lwiw und habe Wirtschaft studiert.|Sure. I'm from Lviv and I studied economics.|Залюбки. Я зі Львова, за освітою економіст.|С удовольствием. Я из Львова, по образованию экономист.
+- Gern. Ich komme aus Lwiw und habe Wirtschaft gestudiert.|studieren → studiert (без ge-)|studieren → studiert (без ge-)
+- Gern. Mein Lieblingsessen ist Pizza mit Pilzen.|Розкажи про освіту й досвід|Расскажи об образовании и опыте
+~ Sure. I'm from Lviv and I study economics last year.|минуле → studied|прошлое → studied
+~ Sure. My favorite food is pizza with mushrooms.|Розкажи про освіту й досвід|Расскажи об образовании и опыте
+H Und warum möchten Sie gerade bei uns arbeiten?|And why would you like to work for us?|А чому хочете працювати саме в нас?|А почему хотите работать именно у нас?
++ Weil mich Ihre Projekte interessieren.|Because your projects interest me.|Бо мене цікавлять ваші проєкти.|Потому что меня интересуют ваши проекты.
+- Weil mir Ihre Projekte interessieren.|interessieren + кого: mich|interessieren + кого: mich
+- Weil mein Wecker um sechs klingelt.|Назви причину, чому ця фірма|Назови причину, почему эта фирма
+~ Because your projects interested in me.|your projects interest me|your projects interest me
+~ Because my alarm clock rings at six.|Назви причину, чому ця фірма|Назови причину, почему эта фирма
+H Was sind Ihre Stärken und Schwächen?|What are your strengths and weaknesses?|Які ваші сильні та слабкі сторони?|Какие ваши сильные и слабые стороны?
++ Ich bin zuverlässig, aber manchmal zu genau.|I'm reliable, but sometimes too precise.|Моя сильна риса — надійність, слабка — надмірна точність.|Моя сильная черта — надёжность, слабая — излишняя точность.
+- Ich bin zuverlässig, und ich bin stark am Rücken.|Schwäche — слабка риса|Schwäche — слабая черта
+- Ich bin zuverlässig, aber manchmal zu genauer.|zu + звичайна форма: genau|zu + обычная форма: genau
+~ I'm reliable, but sometimes to precise.|занадто → too|слишком → too
+~ I'm reliable, and I have a strong back.|weakness — слабка риса|weakness — слабая черта
+H Sehr sympathisch. Haben Sie noch Fragen an uns?|Very nice. Do you have any questions for us?|Дуже приємно. Маєте запитання до нас?|Очень приятно. Есть вопросы к нам?
++ Ja, wie groß ist das Team?|Yes, how big is the team?|Так, наскільки велика команда?|Да, насколько большая команда?
+- Nein, wann ist hier Mittagspause?|Краще питай про роботу|Лучше спроси о работе
+- Ja, wie groß der Team ist?|Питання: ist на другому місці, das Team|Вопрос: ist на втором месте, das Team
+~ No, when's lunch?|Краще питай про роботу|Лучше спроси о работе
+~ Yes, how big the team is?|Питання: is the team|Вопрос: is the team
+D der Konferenztisch|the conference table|стіл для нарад|стол для совещаний|.2|.6|Am Konferenztisch sitzen drei Personen.|There are three people at the conference table.|За столом сидять троє.|За столом сидят трое.
+D das Wasser|the water|вода|вода|.215|.54|Nehmen Sie sich ruhig ein Glas Wasser!|Please have a glass of water!|Беріть воду, не соромтеся!|Берите воду, не стесняйтесь!
+D die Mappe|the folder|папка|папка|.12|.58|In der Mappe liegt Ihr Lebenslauf.|Your résumé is in the folder.|У папці ваше резюме.|В папке ваше резюме.
+D die Skulptur|the sculpture|скульптура|скульптура|.283|.49|Die Skulptur zeigt einen festen Händedruck.|The sculpture shows a firm handshake.|Скульптура показує міцний потиск рук.|Скульптура показывает крепкое рукопожатие.
+D das Hochhaus|the skyscraper|хмарочос|небоскрёб|.39|.33|Die Firma hat ihr Büro im Hochhaus.|The company has its office in a skyscraper.|Офіс фірми в хмарочосі.|Офис фирмы в небоскрёбе.
+D das Flipchart|the flip chart|фліпчарт|флипчарт|.66|.4|Zeichnen Sie Ihre Idee auf das Flipchart!|Draw your idea on the flip chart!|Намалюйте ідею на фліпчарті!|Нарисуйте идею на флипчарте!
+D das Diagramm|the chart|діаграма|диаграмма|.755|.33|Das Diagramm zeigt die Zahlen vom letzten Jahr.|The chart shows last year's numbers.|Діаграма показує торішні цифри.|Диаграмма показывает прошлогодние цифры.
+D das Sakko|the jacket|піджак|пиджак|.81|.45|Im Sakko macht man einen guten Eindruck.|You make a good impression in a jacket.|У піджаку справляєш добре враження.|В пиджаке производишь хорошее впечатление.
+D die Uhr|the clock|годинник|часы|.924|.17|Die Uhr tickt, und alle schweigen.|The clock is ticking and nobody says a word.|Годинник цокає, і всі мовчать.|Часы тикают, и все молчат.
+D der Kaffee|the coffee|кава|кофе|.9|.54|Möchten Sie vor dem Gespräch einen Kaffee?|Would you like some coffee before the interview?|Бажаєте кави перед розмовою?|Хотите кофе перед разговором?
+D die Pflanze|the plant|рослина|растение|.96|.5|Hinter der Pflanze atmet Lukas tief durch.|Lucas takes a deep breath behind the plant.|За рослиною Лукас глибоко вдихає.|За растением Лукас глубоко вдыхает.
+D der Stuhl|the chair|крісло|кресло|.33|.67|Sitzen Sie gerade auf dem Stuhl!|Sit up straight in your chair!|Сидіть у кріслі рівно!|Сидите в кресле прямо!
+A Mein Mund ist ganz trocken vor Aufregung!|My mouth is so dry, I'm so nervous!|У роті пересохло від хвилювання!|Во рту пересохло от волнения!|das Wasser
+A Ich trage nur ein Hemd. Was fehlt noch?|I'm only wearing a shirt. What's missing?|На мені лише сорочка. Чого бракує?|На мне только рубашка. Чего не хватает?|das Sakko
+A Erklären Sie uns Ihre Idee mit einer Zeichnung!|Explain your idea to us with a drawing!|Поясніть ідею малюнком!|Объясните идею рисунком!|das Flipchart
+A Wo haben Sie früher gearbeitet? Ich lese mal nach.|Where did you work before? Let me take a look.|Де ви працювали раніше? Зараз гляну.|Где вы работали раньше? Сейчас посмотрю.|die Mappe
+A Bin ich noch pünktlich?|Am I still on time?|Я ще вчасно?|Я ещё вовремя?|die Uhr
+Z Vielen Dank! Wir melden uns nächste Woche bei Ihnen.|Thank you very much! We'll get back to you next week.|Щиро дякую! Зв’яжемося з вами наступного тижня.|Большое спасибо! Свяжемся с вами на следующей неделе.
+@ 67|paketlager|fuss|female-adult-05:Vera|male-adult-10:Ben|Vera|Ben
+? Hi! Mein Mitbewohner bestellt alles online. Hilfst du uns beim Zurückschicken?|Hi! My roommate orders everything online. Will you help us send things back?|Привіт! Мій сусід замовляє все в інтернеті. Допоможеш відправити назад?|Привет! Мой сосед заказывает всё в интернете. Поможешь отправить обратно?
+> Überall Kartons! Ben, was hast du diesmal bestellt?|Boxes everywhere! Ben, what did you order this time?|Всюди коробки! Бене, що ти цього разу замовив?|Везде коробки! Бен, что ты на этот раз заказал?
+H Die Schuhe sind da! Aber sie sind viel zu groß.|The shoes are here! But they're much too big.|Прийшли туфлі! Але вони завеликі.|Пришли туфли! Но они слишком большие.
++ Dann schick sie zurück. Das kostet nichts.|Then send them back. It's free.|Тоді відправ їх назад. Це безкоштовно.|Тогда отправь их обратно. Это бесплатно.
+- Dann schick ihn zurück. Das kostet nichts.|die Schuhe → sie|die Schuhe → sie
+- Dann schick sie weiter. Das kostet nichts.|назад → zurück|назад → zurück
+~ Then send it back. It's free.|shoes → them|shoes → them
+~ Then send back them. It's free.|send them back|send them back
+H Okay. Und was muss ich in das Paket legen?|OK. And what do I have to put in the package?|Гаразд. А що покласти в пакунок?|Ладно. А что положить в посылку?
++ Den Rücksendeschein, den du ausgedruckt hast.|The return slip that you printed out.|Бланк повернення, який ти роздрукував.|Бланк возврата, который ты распечатал.
+- Den Rücksendeschein, der du ausgedruckt hast.|кого/що ти роздрукував → den|кого/что ты распечатал → den
+- Die Rechnung von deinem Zahnarzt.|Для повернення → Rücksendeschein|Для возврата → Rücksendeschein
+~ The return slip who you printed out.|предмет → that|предмет → that
+~ The bill from your dentist.|Для повернення → return slip|Для возврата → return slip
+H Und die Lampe? Sie ist kaputt angekommen!|And the lamp? It arrived broken!|А лампа? Вона приїхала розбита!|А лампа? Она приехала разбитая!
++ Mach ein Foto und schreib dem Kundenservice!|Take a picture and write to customer service!|Зроби фото й напиши в підтримку!|Сделай фото и напиши в поддержку!
+- Mach ein Foto und schreib den Kundenservice!|schreiben + кому: dem|schreiben + кому: dem
+- Mach ein Foto und schreib dem Nachbarn!|kaputt → Kundenservice|kaputt → Kundenservice
+~ Take a picture and write customer service to!|write to customer service|write to customer service
+~ Make a picture and write to customer service!|сфотографувати → take a picture|сфотографировать → take a picture
+H Und wann bekomme ich mein Geld zurück?|And when do I get my money back?|А коли мені повернуть гроші?|А когда мне вернут деньги?
++ Meistens innerhalb von zwei Wochen.|Usually within two weeks.|Здебільшого протягом двох тижнів.|Обычно в течение двух недель.
+- Meistens innerhalb von zwei Woche.|zwei → Wochen|zwei → Wochen
+- Meistens seit zwei Wochen.|протягом → innerhalb von|в течение → innerhalb von
+~ Usually within two week.|two → weeks|two → weeks
+~ Usually since two weeks.|протягом → within|в течение → within
+D der Laptop|the laptop|ноутбук|ноутбук|.205|.45|Auf dem Laptop ist der Warenkorb schon wieder voll.|The shopping cart on the laptop is full again.|На ноутбуці кошик знову повний.|На ноутбуке корзина снова полная.
+D das Klebeband|the tape|скотч|скотч|.135|.49|Ohne Klebeband geht der Karton wieder auf.|The box opens again without tape.|Без скотчу коробка знову відкриється.|Без скотча коробка снова откроется.
+D der Etikettendrucker|the label printer|принтер етикеток|принтер этикеток|.255|.445|Der Etikettendrucker macht das Rücksende-Etikett.|The label printer makes the return label.|Принтер друкує етикетку для повернення.|Принтер печатает этикетку для возврата.
+D die Rechnung|the bill|рахунок|счёт|.225|.525|Die Rechnung bezahle ich in vierzehn Tagen.|I'll pay the bill in fourteen days.|Рахунок оплачу за чотирнадцять днів.|Счёт оплачу через четырнадцать дней.
+D das Paket|the package|пакунок|посылка|.51|.595|Das Paket stand heute Morgen vor der Tür.|The package was at the door this morning.|Пакунок зранку стояв під дверима.|Посылка утром стояла под дверью.
+D der Spiegel|the mirror|дзеркало|зеркало|.635|.4|Vor dem Spiegel probiert er alles sofort an.|He tries everything on right away in the mirror.|Перед дзеркалом він одразу все міряє.|Перед зеркалом он сразу всё меряет.
+D der Karton|the box|коробка|коробка|.75|.33|Den Karton brauchen wir für die Rücksendung.|We need the box for the return.|Коробка потрібна для повернення.|Коробка нужна для возврата.
+D die Waage|the scale|ваги|весы|.648|.81|Die Waage zeigt, wie teuer der Versand wird.|The scale shows how much shipping will cost.|Ваги покажуть, скільки коштуватиме відправка.|Весы покажут, сколько будет стоить отправка.
+D die Luftpolsterfolie|the bubble wrap|бульбашкова плівка|пузырчатая плёнка|.775|.8|In Luftpolsterfolie geht nichts kaputt.|Nothing breaks in bubble wrap.|У бульбашковій плівці ніщо не розіб’ється.|В пузырчатой плёнке ничего не разобьётся.
+D die Schuhe|the shoes|туфлі|туфли|.83|.51|Die Schuhe hat er in drei Größen bestellt.|He ordered the shoes in three sizes.|Туфлі він замовив у трьох розмірах.|Туфли он заказал в трёх размерах.
+D die Lampe|the lamp|лампа|лампа|.878|.5|Die Lampe war im Angebot, aber sie ist kaputt.|The lamp was on sale, but it's broken.|Лампа була за акцією, але зламана.|Лампа была по акции, но сломана.
+D die Gegensprechanlage|the intercom|домофон|домофон|.925|.23|Wenn die Gegensprechanlage klingelt, ist es der Bote.|When the intercom rings, it's the delivery person.|Дзвонить домофон — це кур’єр.|Звонит домофон — это курьер.
+D der Pullover|the sweater|светр|свитер|.702|.66|Der Pullover kratzt und geht zurück.|The sweater is itchy and goes back.|Светр колеться, відправляємо назад.|Свитер колется, отправляем обратно.
+A Die Vase darf unterwegs nicht zerbrechen!|The vase can't break on the way!|Ваза не має розбитися в дорозі!|Ваза не должна разбиться в дороге!|die Luftpolsterfolie
+A Ist das Paket schwerer als zwei Kilo?|Is the package heavier than five pounds?|Пакунок не заважкий?|Посылка не слишком тяжёлая?|die Waage
+A Es hat geklingelt! Wie sprechen wir mit dem Boten?|Someone's ringing! How do we talk to the delivery person?|Дзвонять! Як поговорити з кур’єром?|Звонят! Как поговорить с курьером?|die Gegensprechanlage
+A Alles ist drin. Und womit machen wir den Karton zu?|Everything's in. And how do we close the box?|Усе всередині. Чим закрити коробку?|Всё внутри. Чем закрыть коробку?|das Klebeband
+A Steht mir die Jacke? Wo kann ich mich sehen?|Does this jacket suit me? Where can I see myself?|Чи личить мені куртка? Де глянути?|Идёт ли мне куртка? Где посмотреть?|der Spiegel
+Z Danke! Ab morgen kaufe ich im Laden. Vielleicht.|Thanks! Starting tomorrow I'll shop in stores. Maybe.|Дякую! Відзавтра купую в магазині. Мабуть.|Спасибо! С завтрашнего дня покупаю в магазине. Наверное.
+@ 68|paketshop|fuss|male-adult-02:Oskar|female-adult-09:Frau Nowak|Oscar|Mrs. Nowak
+? Hallo! Der Paketbote war da, aber ich habe nichts gehört. Hilfst du mir suchen?|Hi! The delivery person came, but I didn't hear anything. Will you help me look?|Привіт! Приходив кур’єр, а я нічого не чув. Допоможеш шукати?|Привет! Приходил курьер, а я ничего не слышал. Поможешь искать?
+> Auf dem Zettel steht: beim Nachbarn. Aber bei welchem?|The note says: with the neighbor. But which one?|На папірці написано: у сусідів. Але в яких?|На записке написано: у соседей. Но у каких?
+H Ja, bitte? Suchen Sie jemanden?|Yes? Are you looking for someone?|Слухаю вас? Ви когось шукаєте?|Слушаю вас? Вы кого-то ищете?
++ Guten Tag! Hat der Bote bei Ihnen ein Paket für uns abgegeben?|Hello! Did someone leave a package for us with you?|Добрий день! У вас не залишали пакунок для нас?|Добрый день! У вас не оставляли посылку для нас?
+- Guten Tag! Ist der Bote bei Ihnen ein Paket für uns abgegeben?|abgeben → hat abgegeben|abgeben → hat abgegeben
+- Guten Tag! Haben Sie unser Paket verloren?|Чемно: чи залишали?|Вежливо: оставляли ли?
+~ Hello! Did someone left a package for us with you?|did + leave|did + leave
+~ Hello! Did you lose our package?|Чемно: чи залишали?|Вежливо: оставляли ли?
+H Heute nicht. Haben Sie schon in der Packstation nachgesehen?|Not today. Have you checked the parcel locker yet?|Сьогодні ні. А в поштоматі дивилися?|Сегодня нет. А в постамате смотрели?
++ Noch nicht. Dafür brauche ich einen Abholcode, oder?|Not yet. I need a pickup code for that, right?|Ще ні. Для цього потрібен код, так?|Ещё нет. Для этого нужен код, да?
+- Schon nicht. Dafür brauche ich einen Abholcode, oder?|ще ні → noch nicht|ещё нет → noch nicht
+- Noch nicht. Dafür brauche ich ein Abholcode, oder?|brauchen + що: einen Code|brauchen + что: einen Code
+~ Already not. I need a pickup code for that, right?|ще ні → not yet|ещё нет → not yet
+~ Not yet. I need a pickup code for that, no?|чи не так? → right?|не так ли? → right?
+H Genau, der kommt per App. Und wenn das Paket dort nicht ist?|Exactly, you get it in the app. And if the package isn't there?|Саме так, він приходить у додаток. А якщо пакунка там немає?|Именно, он приходит в приложение. А если посылки там нет?
++ Dann rufe ich beim Paketdienst an.|Then I'll call the delivery company.|Тоді подзвоню до служби доставки.|Тогда позвоню в службу доставки.
+- Dann ich rufe beim Paketdienst an.|dann → дієслово другим: rufe ich|dann → глагол вторым: rufe ich
+- Dann schicke ich das Paket zurück.|Пакунка ще немає|Посылки ещё нет
+~ Then I call to the delivery company.|call + кому (без to)|call + кому (без to)
+~ Then I'll send the package back.|Пакунка ще немає|Посылки ещё нет
+H Warten Sie! Auf der Bank steht doch eins!|Wait! There's one on the bench!|Чекайте! Он на лавці один стоїть!|Подождите! Вон на скамейке одна стоит!
++ Das ist es! Vielen Dank für Ihre Hilfe!|That's it! Thank you so much for your help!|Це він! Щиро дякую за допомогу!|Это она! Большое спасибо за помощь!
+- Das ist es! Vielen Dank über Ihre Hilfe!|danken für|danken für
+- Das ist es! Es tut mir leid für Ihre Hilfe!|дякую → Vielen Dank|спасибо → Vielen Dank
+~ That's it! Thank you so much about your help!|thank you for|thank you for
+~ That's him! Thank you so much for your help!|a package → it|a package → it
+D die Packstation|the parcel locker|поштомат|постамат|.13|.6|Die Packstation ist rund um die Uhr offen.|The parcel locker is open around the clock.|Поштомат працює цілодобово.|Постамат работает круглосуточно.
+D der Bildschirm|the screen|екран|экран|.194|.51|Geben Sie den Code auf dem Bildschirm ein!|Enter the code on the screen!|Введіть код на екрані!|Введите код на экране!
+D der Rollwagen|the cart|візок|тележка|.285|.6|Der Rollwagen ist bis oben voll mit Kartons.|The cart is full of boxes to the top.|Візок догори повний коробок.|Тележка доверху полная коробок.
+D der Lieferwagen|the van|фургон|фургон|.38|.54|Der Lieferwagen ist gerade erst gekommen.|The van has just arrived.|Фургон щойно приїхав.|Фургон только что приехал.
+D das Tor|the gate|ворота|ворота|.5|.5|Das Tor zum Hof ist tagsüber offen.|The gate to the yard is open during the day.|Ворота у двір удень відчинені.|Ворота во двор днём открыты.
+D das Fahrrad|the bike|велосипед|велосипед|.594|.6|Mit dem Fahrrad bringt sie kleine Pakete.|She delivers small packages by bike.|Велосипедом вона возить маленькі пакунки.|На велосипеде она возит маленькие посылки.
+D die Blumen|the flowers|квіти|цветы|.65|.48|Die Nachbarin gießt gerade die Blumen.|The neighbor is watering the flowers.|Сусідка саме поливає квіти.|Соседка как раз поливает цветы.
+D die Bank|the bench|лавка|скамейка|.715|.7|Der Bote hat etwas auf die Bank gelegt.|The delivery person put something on the bench.|Кур’єр щось поклав на лавку.|Курьер что-то положил на скамейку.
+D das Paket|the package|пакунок|посылка|.75|.64|Endlich ist das Paket da!|The package is finally here!|Нарешті пакунок тут!|Наконец-то посылка здесь!
+D der Briefkasten|the mailbox|поштова скринька|почтовый ящик|.78|.51|Der Zettel war im Briefkasten.|The note was in the mailbox.|Папірець був у скриньці.|Записка была в ящике.
+D die Klingel|the doorbell|дзвінок|звонок|.841|.475|Neben der Klingel steht unser Name.|Our name is next to the doorbell.|Біля дзвінка наше прізвище.|Рядом со звонком наша фамилия.
+D die Haustür|the front door|вхідні двері|входная дверь|.9|.6|Der Bote lässt nichts vor der Haustür stehen.|The delivery person doesn't leave anything at the front door.|Кур’єр нічого не лишає під дверима.|Курьер ничего не оставляет у двери.
+D der Zettel|the note|папірець|записка|.938|.44|Auf dem Zettel an der Tür steht eine Nummer.|There's a number on the note on the door.|На папірці на дверях є номер.|На записке на двери есть номер.
+A Ich hole mein Paket nachts um elf. Wo geht das?|I'll pick up my package at eleven at night. Where can I do that?|Заберу пакунок об одинадцятій вечора. Де це можливо?|Заберу посылку в одиннадцать вечера. Где это возможно?|die Packstation
+A Wir möchten zu Frau Nowak. Worauf drücken wir?|We'd like to see Mrs. Nowak. What do we press?|Нам до пані Новак. На що натиснути?|Нам к госпоже Новак. На что нажать?|die Klingel
+A Was hat der Bote geschrieben? Lies mal vor!|What did the delivery person write? Read it out loud!|Що написав кур’єр? Прочитай уголос!|Что написал курьер? Прочитай вслух!|der Zettel
+A Womit bringt der Bote zweihundert Pakete am Tag?|How does the delivery person bring two hundred packages a day?|Чим кур’єр возить двісті пакунків на день?|На чём курьер возит двести посылок в день?|der Lieferwagen
+A Post für dich! Wo sehen wir nach?|Mail for you! Where do we look?|Тобі пошта! Де глянемо?|Тебе почта! Где посмотрим?|der Briefkasten
+Z Gern geschehen! Nächstes Mal nehme ich es für Sie an.|You're welcome! Next time I'll take it for you.|Нема за що! Наступного разу візьму його за вас.|Не за что! В следующий раз приму её за вас.
+@ 69|imbiss|fuss|male-adult-17:Karim|male-adult-14:Herr Demir|Karim|Mr. Demir
+? Hey! Ich habe solchen Hunger! Holen wir uns etwas auf die Hand?|Hey! I'm so hungry! Shall we get something to eat on the go?|Гей! Я такий голодний! Візьмемо щось із собою?|Эй! Я такой голодный! Возьмём что-нибудь с собой?
+> Riechst du das? Döner links, Falafel rechts. Schwer!|Can you smell that? Döner on the left, falafel on the right. Tough choice!|Чуєш запах? Ліворуч донер, праворуч фалафель. Важкий вибір!|Чувствуешь запах? Слева донер, справа фалафель. Трудный выбор!
+H Hallo, die Nächsten bitte! Was bekommt ihr?|Hi, who's next? What can I get you?|Вітаю, хто наступний? Що вам?|Привет, кто следующий? Что вам?
++ Einen Döner mit allem, aber ohne Zwiebeln.|A döner with everything, but no onions.|Донер з усім, але без цибулі.|Донер со всем, но без лука.
+- Einen Döner mit alles, aber ohne Zwiebeln.|mit + Dativ: allem|mit + Dativ: allem
+- Einen Döner mit allem, aber mit ohne Zwiebeln.|лише ohne|только ohne
+~ A döner with everything, but not onions.|без → no onions|без → no onions
+~ A döner with all, but no onions.|з усім → with everything|со всем → with everything
+H Scharf oder nicht scharf?|Spicy or not spicy?|Гостро чи не гостро?|Остро или не остро?
++ Nur ein bisschen scharf, bitte.|Just a little spicy, please.|Лише трошки гостро, будь ласка.|Только чуть-чуть остро, пожалуйста.
+- Nur ein paar scharf, bitte.|трохи → ein bisschen|немного → ein bisschen
+- Sehr heiß, bitte, ich mag keinen Pfeffer.|scharf — гострий, heiß — гарячий|scharf — острый, heiß — горячий
+~ Just a few spicy, please.|трохи → a little|немного → a little
+~ Very hot, please, I don't like pepper.|hot — і гострий: суперечність|hot — и острый: противоречие
+H Zum Hieressen oder zum Mitnehmen?|For here or to go?|Тут чи з собою?|Здесь или с собой?
++ Zum Mitnehmen. Und eine Portion Pommes dazu!|To go. And a side of fries!|З собою. І ще порцію картоплі фрі!|С собой. И ещё порцию картошки фри!
+- Zum Mitnehmen. Und einen Portion Pommes dazu!|die Portion → eine|die Portion → eine
+- Zum Mitnehmen. Wo ist unser Tisch?|Mitnehmen — їсти не тут|Mitnehmen — есть не здесь
+~ For go. And a side of fries!|to go|to go
+~ To go. Where's our table?|to go — їсти не тут|to go — есть не здесь
+H Bitte schön! Vorsicht, die sind noch sehr heiß!|Here you are! Careful, they're still very hot!|Прошу! Обережно, ще дуже гаряча!|Пожалуйста! Осторожно, ещё очень горячая!
++ Danke! Autsch, ich habe mir die Zunge verbrannt!|Thanks! Ouch, I burned my tongue!|Дякую! Ой, язик попечено!|Спасибо! Ой, язык обожжён!
+- Danke! Autsch, ich habe mich die Zunge verbrannt!|собі язик → mir die Zunge|себе язык → mir die Zunge
+- Danke! Autsch, ich habe mir den Finger geschnitten!|heiß → verbrannt|heiß → verbrannt
+~ Thanks! Ouch, I burned me the tongue!|I burned my tongue|I burned my tongue
+~ Thanks! Ouch, I cut my finger!|hot → burned|hot → burned
+D der Döner|the döner|донер|донер|.095|.44|Der Döner dreht sich den ganzen Tag.|The döner turns all day long.|Донер крутиться цілий день.|Донер крутится весь день.
+D der Ketchup|the ketchup|кетчуп|кетчуп|.046|.55|Den Ketchup gibt es kostenlos dazu.|The ketchup is free.|Кетчуп безкоштовно.|Кетчуп бесплатно.
+D die Mayonnaise|the mayonnaise|майонез|майонез|.077|.55|Mit Mayonnaise schmecken Pommes am besten.|Fries taste best with mayonnaise.|Фрі найсмачніша з майонезом.|Фри вкуснее всего с майонезом.
+D die Pommes|the fries|картопля фрі|картошка фри|.185|.58|Die Pommes sind außen knusprig.|The fries are crispy on the outside.|Фрі зовні хрустка.|Фри снаружи хрустящая.
+D die Wurst|the sausage|сосиска|сосиска|.225|.535|Die Wurst liegt noch auf dem Grill.|The sausage is still on the grill.|Сосиска ще на грилі.|Сосиска ещё на гриле.
+D der Foodtruck|the food truck|фудтрак|фудтрак|.3|.6|Der Foodtruck steht nur freitags hier.|The food truck is only here on Fridays.|Фудтрак тут лише по п’ятницях.|Фудтрак здесь только по пятницам.
+D der Mülleimer|the trash can|смітник|мусорка|.623|.61|Die leere Schale kommt in den Mülleimer.|The empty tray goes in the trash can.|Порожню тарілочку — у смітник.|Пустую тарелочку — в мусорку.
+D der Stehtisch|the standing table|високий столик|высокий столик|.745|.64|Am Stehtisch isst man schnell im Stehen.|You eat quickly standing up at the standing table.|За високим столиком їдять швидко, стоячи.|За высоким столиком едят быстро, стоя.
+D die Falafel|the falafel|фалафель|фалафель|.765|.48|Die Falafel sind ohne Fleisch und hausgemacht.|The falafel is homemade and has no meat.|Фалафель без м’яса, домашня.|Фалафель без мяса, домашняя.
+D der Salat|the salad|салат|салат|.83|.575|Möchtest du Salat im Brot?|Would you like salad in your bread?|Салат у хліб покласти?|Салат в хлеб положить?
+D die Zwiebel|the onion|цибуля|лук|.92|.61|Von der Zwiebel muss ich weinen.|The onion makes me cry.|Від цибулі я плачу.|От лука я плачу.
+D der Knoblauch|the garlic|часник|чеснок|.888|.42|Nach Knoblauch möchte ihn niemand küssen.|Nobody wants to kiss him after garlic.|Після часнику ніхто не хоче його цілувати.|После чеснока никто не хочет его целовать.
+D das Getränk|the drink|напій|напиток|.945|.72|Das Getränk kommt aus dem Eis.|The drink comes out of the ice.|Напій просто з льоду.|Напиток прямо изо льда.
+D das Rathaus|the city hall|ратуша|ратуша|.645|.28|Hinter uns steht das alte Rathaus.|The old city hall is behind us.|За нами стара ратуша.|За нами старая ратуша.
+A Meine Freundin isst kein Fleisch. Was empfehlen wir ihr?|My friend doesn't eat meat. What do we recommend?|Моя подруга не їсть м’яса. Що порадимо?|Моя подруга не ест мяса. Что посоветуем?|die Falafel
+A Puh, war das scharf! Ich brauche etwas Kaltes!|Wow, that was spicy! I need something cold!|Ух, як гостро! Треба щось холодне!|Ух, как остро! Нужно что-то холодное!|das Getränk
+A Etwas Rotes für meine Pommes, bitte!|Something red for my fries, please!|Щось червоне до фрі, будь ласка!|Что-то красное к фри, пожалуйста!|der Ketchup
+A Wir haben die Hände voll. Wo stellen wir alles ab?|Our hands are full. Where can we put everything down?|Руки зайняті. Куди все поставити?|Руки заняты. Куда всё поставить?|der Stehtisch
+A Fertig gegessen! Wohin mit dem Papier?|All done! Where does the paper go?|Доїли! Куди папір?|Доели! Куда бумагу?|der Mülleimer
+Z Guten Hunger! Und Vorsicht mit der Soße!|Enjoy! And watch out for the sauce!|Смачного! І обережно із соусом!|Приятного аппетита! И осторожно с соусом!
+@ 70|esszimmer|fuss|female-adult-04:Emma|female-adult-15:Anna|Emma|Anna
+? Hi! Heute kommen acht Gäste und ich bin allein in der Küche. Hilfst du?|Hi! Eight guests are coming today and I'm alone in the kitchen. Will you help?|Привіт! Сьогодні прийде восьмеро гостей, а я на кухні сама. Допоможеш?|Привет! Сегодня придут восемь гостей, а я на кухне одна. Поможешь?
+> Der Tisch ist gedeckt! Anna hat die Kerzen angezündet.|The table is set! Anna lit the candles.|Стіл накрито! Анна запалила свічки.|Стол накрыт! Анна зажгла свечи.
+H Super, dass du da bist! Isst eigentlich jemand kein Fleisch?|So glad you're here! Is there anyone who doesn't eat meat?|Чудово, що ти тут! Хтось не їсть м’яса?|Отлично, что ты здесь! Кто-нибудь не ест мяса?
++ Ja, Daniel. Aber er isst Fisch und Eier.|Yes, Daniel. But he eats fish and eggs.|Так, Даніель. Але він їсть рибу та яйця.|Да, Даниэль. Но он ест рыбу и яйца.
+- Ja, Daniel. Aber er esst Fisch und Eier.|er isst|er isst
+- Ja, Daniel. Er bestellt immer Steak.|Steak — це м’ясо|Steak — это мясо
+~ Yes, Daniel. But he eat fish and eggs.|he eats|he eats
+~ Yes, Daniel. He always orders steak.|steak — це м’ясо|steak — это мясо
+H Gut, dann mache ich für ihn Gemüse. Und was gibt es zum Nachtisch?|OK, I'll make vegetables for him. And what's for dessert?|Добре, йому зроблю овочі. А що на десерт?|Хорошо, ему сделаю овощи. А что на десерт?
++ Kuchen! Den habe ich gestern selbst gebacken.|Cake! I baked it myself yesterday.|Пиріг! Власної випічки, учорашній.|Пирог! Домашний, вчерашний.
+- Kuchen! Der habe ich gestern selbst gebacken.|кого/що спекли → den|кого/что испекли → den
+- Kuchen! Den habe ich gestern selbst gebackt.|backen → gebacken|backen → gebacken
+~ Cake! I baked it myself tomorrow.|baked → yesterday|baked → yesterday
+~ Cake! I baked him myself yesterday.|a cake → it|a cake → it
+H Es klingelt! Kannst du bitte den Gästen etwas zu trinken anbieten?|The doorbell! Could you offer the guests something to drink, please?|Дзвонять! Запропонуєш гостям щось випити?|Звонят! Предложишь гостям что-нибудь выпить?
++ Klar! Was möchtet ihr trinken: Wein oder Wasser?|Sure! What would you like to drink: wine or water?|Звісно! Що питимете: вино чи воду?|Конечно! Что будете пить: вино или воду?
+- Klar! Was möchten ihr trinken: Wein oder Wasser?|ihr → möchtet|ihr → möchtet
+- Klar! Was habt ihr getrunken: Wein oder Wasser?|Пропозиція → möchtet ihr|Предложение → möchtet ihr
+~ Sure! What do you like to drink yesterday: wine or water?|Пропозиція → would you like|Предложение → would you like
+~ Sure! What would you like drink: wine or water?|like to drink|like to drink
+H Das Essen war fantastisch! Möchte noch jemand etwas?|Dinner was fantastic! Would anyone like some more?|Вечеря була фантастична! Комусь іще?|Ужин был фантастический! Кому-нибудь ещё?
++ Danke, ich bin satt. Es hat wunderbar geschmeckt!|No thank you, I'm full. It was delicious!|Дякую, досить. Було дуже смачно!|Спасибо, достаточно. Было очень вкусно!
+- Danke, ich bin satt. Es hat wunderbar gekocht!|смакувати → schmecken|быть вкусным → schmecken
+- Danke, ich bin satt. Gib mir bitte noch zwei Teller!|satt — більше не хочу|satt — больше не хочу
+~ No thank you, I'm full. It was delicate!|смачно → delicious|вкусно → delicious
+~ No thank you, I'm full. Two more plates, please!|full — більше не хочу|full — больше не хочу
+D der Herd|the stove|плита|плита|.045|.47|Auf dem Herd steht noch die Soße.|The sauce is still on the stove.|На плиті ще соус.|На плите ещё соус.
+D der Kuchen|the cake|пиріг|пирог|.263|.43|Der Kuchen muss noch abkühlen.|The cake still has to cool down.|Пиріг має ще охолонути.|Пирог должен ещё остыть.
+D der Wein|the wine|вино|вино|.293|.42|Den Wein haben die Nachbarn mitgebracht.|The neighbors brought the wine.|Вино принесли сусіди.|Вино принесли соседи.
+D das Kochbuch|the cookbook|кулінарна книга|кулинарная книга|.37|.4|Das Rezept steht im Kochbuch.|The recipe is in the cookbook.|Рецепт у кулінарній книзі.|Рецепт в кулинарной книге.
+D die Kommode|the dresser|комод|комод|.29|.6|In der Kommode sind noch Servietten.|There are more napkins in the dresser.|У комоді ще є серветки.|В комоде ещё есть салфетки.
+D die Garderobe|the coat rack|вішалка|вешалка|.455|.35|Hängt eure Jacken an die Garderobe!|Hang your jackets on the coat rack!|Вішайте куртки на вішалку!|Вешайте куртки на вешалку!
+D die Kerze|the candle|свічка|свеча|.776|.39|Die Kerze macht alles gemütlich.|The candle makes everything cozy.|Свічка додає затишку.|Свеча добавляет уюта.
+D die Blumen|the flowers|квіти|цветы|.795|.44|Die Blumen passen zu der Tischdecke.|The flowers match the tablecloth.|Квіти пасують до скатертини.|Цветы подходят к скатерти.
+D die Suppe|the soup|суп|суп|.745|.455|Die Suppe ist die Vorspeise.|The soup is the starter.|Суп — на закуску.|Суп — на закуску.
+D der Teller|the plate|тарілка|тарелка|.825|.54|Auf jedem Teller liegt eine Serviette.|There's a napkin on every plate.|На кожній тарілці серветка.|На каждой тарелке салфетка.
+D das Glas|the glass|келих|бокал|.77|.53|Rechts vom Teller steht das Glas.|The glass goes to the right of the plate.|Праворуч від тарілки келих.|Справа от тарелки бокал.
+D der Hochstuhl|the high chair|дитячий стільчик|детский стульчик|.86|.73|Der Hochstuhl ist für Emmas kleinen Neffen.|The high chair is for Emma's little nephew.|Стільчик — для маленького небожа Емми.|Стульчик — для маленького племянника Эммы.
+D der Mülleimer|the trash can|смітник|мусорка|.11|.72|Die Reste kommen in den Mülleimer.|The scraps go in the trash can.|Рештки — у смітник.|Остатки — в мусорку.
+A Wie viel Mehl brauchen wir? Schau noch mal nach!|How much flour do we need? Check again!|Скільки треба борошна? Глянь іще раз!|Сколько нужно муки? Глянь ещё раз!|das Kochbuch
+A Meine Schwester kommt mit ihrem Baby.|My sister is coming with her baby.|Сестра прийде з малюком.|Сестра придёт с малышом.|der Hochstuhl
+A Die Gäste stehen mit nassen Mänteln im Flur!|The guests are standing in the hall in wet coats!|Гості стоять у коридорі в мокрих пальтах!|Гости стоят в коридоре в мокрых пальто!|die Garderobe
+A Mach das Licht aus, wir wollen es gemütlich haben!|Turn off the light, we want it to be cozy!|Вимкни світло, хочемо затишку!|Выключи свет, хотим уюта!|die Kerze
+A Womit fangen wir an? Etwas Warmes!|What do we start with? Something warm!|З чого почнемо? Щось тепле!|С чего начнём? Что-то тёплое!|die Suppe
+Z Danke fürs Helfen! Du bist der beste Gast der Welt.|Thanks for helping! You're the best guest in the world.|Дякую за допомогу! Ти найкращий гість у світі.|Спасибо за помощь! Ты лучший гость на свете.
+@ 71|buergeramt|tram|male-adult-03:Viktor|business-female-03:Frau Sommer|Victor|Mrs. Summer
+? Hallo! Ich bin umgezogen und muss mich anmelden. Kommst du mit zum Bürgeramt?|Hi! I moved and I have to register my address. Will you come to the town hall with me?|Привіт! Я переїхав, треба зареєструватися. Підеш зі мною до бюргерамту?|Привет! Я переехал, нужно зарегистрироваться. Пойдёшь со мной в бюргерамт?
+> Ohne Nummer geht hier nichts. Zieh schnell eine!|Nothing works here without a number. Quick, take one!|Без номерка тут ніяк. Бери швидше!|Без номерка тут никак. Бери скорее!
+H Nummer siebenundvierzig, bitte! Haben Sie einen Termin?|Number forty-seven, please! Do you have an appointment?|Номер сорок сім, прошу! У вас є запис?|Номер сорок семь, прошу! У вас есть запись?
++ Ja, um zehn. Ich möchte mich anmelden.|Yes, at ten. I'd like to register my address.|Так, на десяту. Хочу зареєструвати адресу.|Да, на десять. Хочу зарегистрировать адрес.
+- Ja, um zehn. Ich möchte mich abmelden.|реєстрація → anmelden|регистрация → anmelden
+- Ja, am zehn. Ich möchte mich anmelden.|година → um|час → um
+~ Yes, on ten. I'd like to register my address.|година → at|час → at
+~ Yes, at ten. I'd like to cancel my address.|зареєструвати → register|зарегистрировать → register
+H Seit wann wohnen Sie in der neuen Wohnung?|Since when have you lived in the new apartment?|Відколи ви живете в новій квартирі?|С какого времени вы живёте в новой квартире?
++ Seit dem ersten Dezember.|Since December first.|Від першого грудня.|С первого декабря.
+- Seit den ersten Dezember.|seit + Dativ: dem|seit + Dativ: dem
+- Bis zum ersten Dezember.|відколи → seit|с какого времени → seit
+~ For December first.|відколи → since|с какого времени → since
+~ Until December first.|відколи → since|с какого времени → since
+H Gut. Haben Sie die Bestätigung vom Vermieter dabei?|Good. Do you have the confirmation from your landlord?|Добре. Довідка від орендодавця із собою?|Хорошо. Справка от арендодателя с собой?
++ Ja, sie liegt hier bei meinem Ausweis.|Yes, it's here with my ID.|Так, ось вона, разом з документом.|Да, вот она, вместе с документом.
+- Ja, sie liegt hier bei meinen Ausweis.|bei + Dativ: meinem|bei + Dativ: meinem
+- Ja, mein Vermieter ist sehr nett.|Потрібен документ|Нужен документ
+~ Yes, it's here with me ID.|мій → my|мой → my
+~ Yes, my landlord is very nice.|Потрібен документ|Нужен документ
+H Perfekt, dann fehlt nur noch Ihre Unterschrift.|Perfect, then I just need your signature.|Чудово, лишився тільки ваш підпис.|Отлично, осталась только ваша подпись.
++ Wo soll ich unterschreiben? Hier unten?|Where should I sign? Down here?|Де підписати? Тут унизу?|Где подписать? Здесь внизу?
+- Wo soll ich unterschrieben? Hier unten?|soll + Infinitiv: unterschreiben|soll + Infinitiv: unterschreiben
+- Wo soll ich überschreiben? Hier unten?|підписати → unterschreiben|подписать → unterschreiben
+~ Where should I signed? Down here?|should + sign|should + sign
+~ Where should I sing? Down here?|sign — підписати, sing — співати|sign — подписать, sing — петь
+D der Schalter|the counter|віконце|окошко|.09|.63|Gehen Sie bitte zu Schalter drei!|Please go to counter three!|Пройдіть до віконця три!|Пройдите к окошку три!
+D der Stempel|the stamp|печатка|печать|.065|.525|Ohne Stempel ist das Formular nicht gültig.|The form isn't valid without a stamp.|Без печатки бланк не дійсний.|Без печати бланк недействителен.
+D der Computer|the computer|комп’ютер|компьютер|.1|.48|Im Computer steht noch die alte Adresse.|The old address is still in the computer.|У комп’ютері ще стара адреса.|В компьютере ещё старый адрес.
+D der Drucker|the printer|принтер|принтер|.168|.53|Der Drucker druckt die Meldebestätigung.|The printer is printing your confirmation.|Принтер друкує довідку про реєстрацію.|Принтер печатает справку о регистрации.
+D die Tür|the door|двері|дверь|.5|.46|Die Tür geht automatisch auf.|The door opens automatically.|Двері відчиняються самі.|Дверь открывается сама.
+D die Anzeigetafel|the display|табло|табло|.652|.26|Auf der Anzeigetafel erscheint gleich Ihre Nummer.|Your number will appear on the display in a moment.|На табло зараз з’явиться ваш номер.|На табло сейчас появится ваш номер.
+D der Automat|the machine|автомат|автомат|.655|.55|Am Automaten ziehen Sie eine Wartenummer.|Get a number from the machine.|В автоматі візьміть номерок.|В автомате возьмите номерок.
+D der Stuhl|the seat|стілець|стул|.77|.58|Auf dem Stuhl warte ich schon eine Stunde.|I've been waiting in this seat for an hour.|На стільці чекаю вже годину.|На стуле жду уже час.
+D der Fotoautomat|the photo booth|фотоавтомат|фотоавтомат|.755|.44|Im Fotoautomaten machen Sie Passfotos.|You can take passport photos in the photo booth.|У фотоавтоматі роблять фото на документи.|В фотоавтомате делают фото на документы.
+D der Flyer|the flyer|листівка|листовка|.815|.45|Auf dem Flyer stehen die Öffnungszeiten.|The opening hours are on the flyer.|На листівці години роботи.|На листовке часы работы.
+D der Stadtplan|the city map|мапа міста|карта города|.9|.38|Zeigen Sie mir Ihre Straße auf dem Stadtplan!|Show me your street on the city map!|Покажіть вашу вулицю на мапі!|Покажите вашу улицу на карте!
+D die Fahne|the flag|прапор|флаг|.965|.46|Die Fahne steht in jedem Amt.|There's a flag in every office.|Прапор є в кожній установі.|Флаг есть в каждом учреждении.
+A Wir sind gerade gekommen. Was machen wir zuerst?|We just got here. What do we do first?|Ми щойно прийшли. Що спершу?|Мы только пришли. Что сначала?|der Automat
+A Für den neuen Ausweis fehlt ein Foto!|There's no photo for the new ID!|Для нового документа бракує фото!|Для нового документа не хватает фото!|der Fotoautomat
+A Welche Nummer ist jetzt dran? Schau hoch!|Which number is it now? Look up!|Який номер зараз? Глянь угору!|Какой номер сейчас? Глянь вверх!|die Anzeigetafel
+A Ich habe alles geprüft. Jetzt muss es noch amtlich sein!|I checked everything. Now it has to be official!|Усе перевірено. Тепер треба офіційно!|Всё проверено. Теперь нужно официально!|der Stempel
+A Wo liegt Ihre neue Wohnung? Im Norden?|Where is your new apartment? In the north?|Де ваша нова квартира? На півночі?|Где ваша новая квартира? На севере?|der Stadtplan
+Z Fertig! Herzlich willkommen in unserer Stadt!|All done! Welcome to our city!|Готово! Ласкаво просимо до нашого міста!|Готово! Добро пожаловать в наш город!
+@ 72|amtsbrief|fuss|female-adult-11:Mia|male-adult-05:Herr Winter|Mia|Mr. Winter
+? Hallo! Mein Nachbar hat einen Brief vom Amt und versteht kein Wort. Hilfst du uns?|Hi! My neighbor got an official letter and doesn't understand a word. Will you help us?|Привіт! Сусід отримав листа з установи й нічого не розуміє. Допоможеш?|Привет! Сосед получил письмо из ведомства и ничего не понимает. Поможешь?
+> Überall Papier! Nur keine Panik, wir lesen langsam.|Paper everywhere! Don't panic, we'll read slowly.|Усюди папери! Тільки без паніки, читаймо повільно.|Везде бумаги! Только без паники, читаем медленно.
+H Danke, dass ihr kommt! Was wollen die denn von mir?|Thanks for coming! What do they want from me?|Дякую, що прийшли! Чого вони від мене хочуть?|Спасибо, что пришли! Чего они от меня хотят?
++ Sie sollen das Formular ausfüllen und zurückschicken.|You have to fill out the form and send it back.|Треба заповнити бланк і відправити назад.|Нужно заполнить бланк и отправить обратно.
+- Sie sollen das Formular ausgefüllt und zurückschicken.|sollen + ausfüllen|sollen + ausfüllen
+- Sie sollen das Formular wegwerfen und schlafen.|Лист від установи не викидають|Письмо из ведомства не выбрасывают
+~ You have to fill out the form and sent it back.|have to + send|have to + send
+~ You have to throw away the form and go to sleep.|Лист від установи не викидають|Письмо из ведомства не выбрасывают
+H Und bis wann? Ich finde das Datum nicht.|And by when? I can't find the date.|А до якого числа? Не бачу дати.|А до какого числа? Не вижу даты.
++ Hier steht: spätestens am fünfzehnten Januar.|It says here: no later than January fifteenth.|Тут написано: не пізніше п’ятнадцятого січня.|Здесь написано: не позже пятнадцатого января.
+- Hier steht: spätestens am fünfzehn Januar.|дата → am fünfzehnten|дата → am fünfzehnten
+- Hier steht: frühestens am fünfzehnten Januar.|не пізніше → spätestens|не позже → spätestens
+~ It says here: no later than January fifteen.|дата → fifteenth|дата → fifteenth
+~ It says here: no earlier than January fifteenth.|не пізніше → no later than|не позже → no later than
+H Oje! Und was bedeutet dieses lange Wort?|Oh dear! And what does this long word mean?|Ой! А що означає це довге слово?|Ой! А что значит это длинное слово?
++ Das heißt, dass Sie eine Kopie beilegen müssen.|It means that you have to include a copy.|Це означає, що треба додати копію.|Это значит, что нужно приложить копию.
+- Das heißt, dass Sie müssen eine Kopie beilegen.|Після dass: müssen у кінці|После dass: müssen в конце
+- Das heißt, das Sie eine Kopie beilegen müssen.|сполучник «що» → dass|союз «что» → dass
+~ It means that you have include a copy.|have to include|have to include
+~ It mean that you have to include a copy.|it means|it means
+H Ach so! Und wenn ich die Frist verpasse?|Oh, I see! And what if I miss the deadline?|А, зрозуміло! А якщо пропущу строк?|А, понятно! А если пропущу срок?
++ Dann bekommen Sie eine Mahnung.|Then you'll get a reminder.|Тоді надійде нагадування зі штрафом.|Тогда придёт напоминание со штрафом.
+- Dann bekommen Sie eine Einladung zum Kaffee.|Frist verpasst → Mahnung|Frist verpasst → Mahnung
+- Dann werden Sie eine Mahnung.|отримати → bekommen|получить → bekommen
+~ Then you'll become a reminder.|отримати → get|получить → get
+~ Then you'll get an invitation for coffee.|missed the deadline → reminder|missed the deadline → reminder
+D der Brief|the letter|лист|письмо|.155|.6|Der Brief kommt vom Finanzamt.|The letter is from the tax office.|Лист із податкової.|Письмо из налоговой.
+D das Formular|the form|бланк|бланк|.165|.525|Im Formular sind noch Felder leer.|There are still some empty boxes on the form.|У бланку ще є порожні поля.|В бланке ещё есть пустые поля.
+D der Umschlag|the envelope|конверт|конверт|.07|.485|Auf dem Umschlag steht der Absender.|The sender's name is on the envelope.|На конверті вказано відправника.|На конверте указан отправитель.
+D die Lupe|the magnifying glass|лупа|лупа|.13|.48|Das Kleingedruckte lese ich mit der Lupe.|I read the fine print with a magnifying glass.|Дрібний шрифт читаю з лупою.|Мелкий шрифт читаю с лупой.
+D die Brille|the glasses|окуляри|очки|.203|.435|Ohne Brille sehe ich die Zahlen nicht.|I can't see the numbers without my glasses.|Без окулярів не бачу цифр.|Без очков не вижу цифр.
+D der Stempel|the stamp|печатка|печать|.267|.42|Der Stempel vom Amt fehlt noch.|The office's stamp is still missing.|Ще бракує печатки установи.|Ещё не хватает печати ведомства.
+D der Stift|the pen|ручка|ручка|.245|.455|Unterschreiben Sie mit einem blauen Stift!|Sign with a blue pen!|Підпишіть синьою ручкою!|Подпишите синей ручкой!
+D der Briefschlitz|the mail slot|щілина для листів|щель для писем|.61|.3|Die Post fällt durch den Briefschlitz.|The mail comes through the mail slot.|Пошта падає крізь щілину.|Почта падает через щель.
+D der Kalender|the calendar|календар|календарь|.925|.23|Die Frist habe ich im Kalender markiert.|I marked the deadline on the calendar.|Строк позначено в календарі.|Срок отмечен в календаре.
+D der Drucker|the printer|принтер|принтер|.81|.47|Der Drucker macht auch Kopien.|The printer makes copies too.|Принтер робить і копії.|Принтер делает и копии.
+D das Wörterbuch|the dictionary|словник|словарь|.815|.55|Amtsdeutsch steht nicht im Wörterbuch.|Official language isn't in the dictionary.|Канцелярської мови у словнику немає.|Канцелярского языка в словаре нет.
+D das Telefon|the phone|телефон|телефон|.905|.585|Bei Fragen hilft das Telefon.|If we have questions, we'll use the phone.|Будуть питання — подзвонимо.|Будут вопросы — позвоним.
+D der Ordner|the binder|папка|папка|.785|.64|Alle Bescheide kommen in den Ordner.|All official letters go in the binder.|Усі рішення — у папку.|Все решения — в папку.
+D der Papierkorb|the wastebasket|кошик для паперу|корзина для бумаг|.955|.82|Wichtige Post gehört nicht in den Papierkorb!|Important mail doesn't belong in the wastebasket!|Важливій пошті не місце в кошику!|Важной почте не место в корзине!
+A Die Schrift ist viel zu klein für mich!|The print is much too small for me!|Шрифт для мене замалий!|Шрифт для меня слишком мелкий!|die Lupe
+A Das Amt will eine Kopie von meinem Ausweis.|The office wants a copy of my ID.|Установа хоче копію мого документа.|Ведомство хочет копию моего документа.|der Drucker
+A Wann ist die Frist? Schreib es groß hinein!|When's the deadline? Write it down in big letters!|Коли строк? Запиши великими літерами!|Когда срок? Запиши большими буквами!|der Kalender
+A Dieses Wort habe ich noch nie gesehen!|I've never seen this word before!|Ніколи не бачив такого слова!|Никогда не видел такого слова!|das Wörterbuch
+A Den Bescheid brauche ich in fünf Jahren vielleicht wieder.|I might need this letter again in five years.|Це рішення може знадобитися за п’ять років.|Это решение может понадобиться через пять лет.|der Ordner
+Z Ihr habt mir so geholfen! Jetzt kann ich wieder ruhig schlafen.|You helped me so much! Now I can sleep well again.|Ви мені так допомогли! Тепер спатиму спокійно.|Вы мне так помогли! Теперь буду спать спокойно.
+@ 73|radwerkstatt|tram|male-adult-04:Samuel|male-adult-12:Herr Mensah|Samuel|Mr. Mensah
+? Mist, mein Reifen ist platt! Schiebst du mit mir zur Werkstatt?|Darn, my tire is flat! Will you walk to the shop with me?|От халепа, спустило колесо! Дійдеш зі мною до майстерні?|Вот досада, спустило колесо! Дойдёшь со мной до мастерской?
+> Hier riecht es nach Öl und Gummi. Herr Mensah repariert alles!|It smells like oil and rubber here. Mr. Mensah can fix anything!|Пахне мастилом і гумою. Пан Менса ремонтує все!|Пахнет маслом и резиной. Господин Менса чинит всё!
+H Hallo! Was ist denn mit dem Rad passiert?|Hi! What happened to your bike?|Вітаю! Що сталося з велосипедом?|Привет! Что случилось с велосипедом?
++ Der Hinterreifen verliert Luft und die Bremse quietscht.|The back tire is losing air and the brake squeaks.|Заднє колесо спускає, а гальмо скрипить.|Заднее колесо спускает, а тормоз скрипит.
+- Der Hinterreifen verloren Luft und die Bremse quietscht.|er verliert|er verliert
+- Der Hinterreifen ist neu und alles funktioniert.|Назви проблему|Назови проблему
+~ The back tire is losing air and the brake squeak.|the brake squeaks|the brake squeaks
+~ The back tire is new and everything works.|Назви проблему|Назови проблему
+H Wahrscheinlich steckt Glas im Reifen. Ich muss den Schlauch wechseln.|There's probably glass in the tire. I have to change the tube.|Мабуть, у шині скло. Треба міняти камеру.|Наверное, в шине стекло. Нужно менять камеру.
++ Was kostet das ungefähr?|About how much will that cost?|Скільки це приблизно коштує?|Сколько это примерно стоит?
+- Was kosten das ungefähr?|das → kostet|das → kostet
+- Wie teuer hat das ungefähr?|Was kostet das?|Was kostet das?
+~ About how much will that costs?|will + cost|will + cost
+~ About how many will that cost?|Ціна → how much|Цена → how much
+H Etwa fünfundzwanzig Euro mit Arbeit. Brauchen Sie es heute noch?|About twenty-five including labor. Do you need it today?|Десь двадцять п’ять із роботою. Потрібен сьогодні?|Около двадцати пяти с работой. Нужен сегодня?
++ Ja, wenn es geht. Ich muss morgen damit zur Arbeit.|Yes, if possible. I have to ride it to work tomorrow.|Так, якщо можна. Завтра на ньому на роботу.|Да, если можно. Завтра на нём на работу.
+- Ja, wenn geht es. Ich muss morgen damit zur Arbeit.|Після wenn дієслово в кінці|После wenn глагол в конце
+- Nein, ich muss heute noch damit zur Arbeit.|heute noch → Ja|heute noch → Ja
+~ Yes, if possible. I have to ride with it to work tomorrow.|ride it (без with)|ride it (без with)
+~ No, I have to ride it to work today.|сьогодні → Yes|сегодня → Yes
+H Dann holen Sie es um fünf ab. Soll ich auch die Kette ölen?|Then pick it up at five. Should I oil the chain too?|Тоді заберіть о п’ятій. Ланцюг теж змастити?|Тогда заберите в пять. Цепь тоже смазать?
++ Ja, bitte! Und prüfen Sie auch das Licht.|Yes, please! And check the light too.|Так, прошу! І світло перевірте.|Да, пожалуйста! И свет проверьте.
+- Ja, bitte! Und prüfen auch das Licht.|Наказ: prüfen Sie|Приказ: prüfen Sie
+- Nein danke, die Kette ist schon verrostet.|verrostet → треба змастити|verrostet → нужно смазать
+~ Yes, please! And checks the light too.|Наказ: check|Приказ: check
+~ No thanks, the chain is already rusty.|rusty → треба змастити|rusty → нужно смазать
+D das Rad|the wheel|колесо|колесо|.052|.72|Das Rad ist krumm, da hilft nichts mehr.|The wheel is bent, there's nothing we can do.|Колесо криве, вже не допоможеш.|Колесо кривое, уже не поможешь.
+D der Sattel|the saddle|сідло|седло|.13|.29|Der alte Sattel tut beim Fahren weh.|The old saddle hurts when you ride.|Від старого сідла боляче їхати.|На старом седле больно ехать.
+D die Kette|the chain|ланцюг|цепь|.097|.36|Die Kette springt ständig ab.|The chain keeps coming off.|Ланцюг постійно злітає.|Цепь постоянно слетает.
+D der Schraubenschlüssel|the wrench|гайковий ключ|гаечный ключ|.13|.42|Gib mir mal den kleinen Schraubenschlüssel!|Hand me the small wrench!|Дай малий гайковий ключ!|Дай маленький гаечный ключ!
+D das Rücklicht|the back light|задній ліхтар|задний фонарь|.165|.435|Das Rücklicht funktioniert nicht mehr.|The back light doesn't work anymore.|Задній ліхтар уже не світить.|Задний фонарь уже не светит.
+D das Fahrrad|the bike|велосипед|велосипед|.235|.53|Das Fahrrad hängt am Montageständer.|The bike is on the repair stand.|Велосипед висить на стійці.|Велосипед висит на стойке.
+D der Hof|the yard|двір|двор|.5|.5|Im Hof machen wir die Probefahrt.|We do the test ride in the yard.|У дворі робимо пробну поїздку.|Во дворе делаем пробную поездку.
+D der Reifen|the tire|шина|шина|.775|.18|Der Reifen ist für den Winter gemacht.|The tire is made for winter.|Ця шина для зими.|Эта шина для зимы.
+D die Luftpumpe|the pump|насос|насос|.71|.65|Mit der Luftpumpe geht es ganz schnell.|It's really quick with the pump.|Насосом — зовсім швидко.|Насосом — совсем быстро.
+D der Schlauch|the tube|камера|камера|.895|.29|Der neue Schlauch ist nicht teuer.|The new tube isn't expensive.|Нова камера недорога.|Новая камера недорогая.
+D der Schraubenzieher|the screwdriver|викрутка|отвёртка|.83|.425|Mit dem Schraubenzieher stellt er die Bremse ein.|He adjusts the brake with the screwdriver.|Викруткою він налаштовує гальмо.|Отвёрткой он настраивает тормоз.
+D das Öl|the oil|мастило|масло|.945|.45|Ein bisschen Öl, und nichts quietscht mehr.|A little oil and nothing squeaks anymore.|Трохи мастила — і нічого не скрипить.|Немного масла — и ничего не скрипит.
+D das E-Bike|the e-bike|електровелосипед|электровелосипед|.91|.66|Das E-Bike ist schwer, aber sehr schnell.|The e-bike is heavy but very fast.|Електровелосипед важкий, але швидкий.|Электровелосипед тяжёлый, но быстрый.
+D die Tafel|the blackboard|дошка|доска|.848|.3|An der Tafel stehen die Preise.|The prices are on the blackboard.|На дошці ціни.|На доске цены.
+A Der Reifen ist repariert, aber noch leer!|The tire is fixed, but it's still empty!|Шину полагоджено, але вона ще порожня!|Шина починена, но ещё пустая!|die Luftpumpe
+A Es quietscht bei jeder Kurve!|It squeaks at every turn!|На кожному повороті скрипить!|На каждом повороте скрипит!|das Öl
+A Autofahrer sehen mich nachts nicht.|Drivers can't see me at night.|Водії не бачать мене вночі.|Водители не видят меня ночью.|das Rücklicht
+A Die Schraube ist locker!|The screw is loose!|Гвинт розхитався!|Винт разболтался!|der Schraubenzieher
+A Ich wohne auf einem Berg und schwitze immer so.|I live on a hill and I always sweat so much.|Живу на горі й завжди так пітнію.|Живу на горе и всегда так потею.|das E-Bike
+Z Läuft wieder wie neu! Gute Fahrt!|It runs like new again! Have a good ride!|Знову як новий! Щасливої дороги!|Снова как новый! Счастливого пути!
+@ 74|tankstelle|tram|female-adult-08:Nadja|male-adult-01:Herr Seidel|Nadia|Mr. Seidel
+? Hi! Der Tank ist fast leer und ich finde keinen Parkplatz. Fährst du mit?|Hi! The tank is almost empty and I can't find a parking spot. Will you ride with me?|Привіт! Бак майже порожній, і місця для авто не знайти. Поїдеш зі мною?|Привет! Бак почти пустой, и парковку не найти. Поедешь со мной?
+> Geschafft, mit dem letzten Tropfen! Da kommt der Tankwart.|Made it, with the last drop! Here comes the attendant.|Встигли, на останній краплі! Ось і заправник.|Успели, на последней капле! Вот и заправщик.
+H Guten Abend! Volltanken?|Good evening! Fill it up?|Добрий вечір! Повний бак?|Добрый вечер! Полный бак?
++ Ja, bitte. Aber Benzin, keinen Diesel!|Yes, please. But regular gas, not diesel!|Так, прошу. Але бензин, не дизель!|Да, пожалуйста. Но бензин, не дизель!
+- Ja, bitte. Aber Benzin, kein Diesel nicht!|Одне заперечення: keinen|Одно отрицание: keinen
+- Ja, bitte. Aber Benzin, keine Diesel!|der Diesel → keinen|der Diesel → keinen
+~ Yes, please. But regular gas, no diesel not!|Одне заперечення: not|Одно отрицание: not
+~ Yes, please. But regular gas, don't diesel!|іменник → not diesel|существительное → not diesel
+H Soll ich auch den Reifendruck prüfen?|Should I check the tire pressure too?|Перевірити й тиск у шинах?|Проверить и давление в шинах?
++ Gern, vorne links sieht der Reifen platt aus.|Please do, the front left tire looks flat.|Так, переднє ліве, здається, спустило.|Да, переднее левое, кажется, спустило.
+- Gern, vorne links aussieht der Reifen platt.|aussehen → sieht … aus|aussehen → sieht … aus
+- Gern, hinten auf dem Dach ist er platt.|Шини не на даху|Шины не на крыше
+~ Please do, the front left tire looks flatly.|looks + flat|looks + flat
+~ Please do, the tire on the roof is flat.|Шини не на даху|Шины не на крыше
+H Stimmt, da fehlt Luft. Parken Sie heute in der Innenstadt?|You're right, it needs air. Are you parking downtown today?|Справді, бракує повітря. Паркуватиметеся в центрі?|Точно, не хватает воздуха. Будете парковаться в центре?
++ Ja. Muss man dort einen Parkschein ziehen?|Yes. Do you have to get a parking ticket there?|Так. Там треба брати талон?|Да. Там нужно брать талон?
+- Ja. Muss man dort einen Strafzettel ziehen?|талон → Parkschein, штраф → Strafzettel|талон → Parkschein, штраф → Strafzettel
+- Ja. Muss man dort ein Parkschein ziehen?|der Parkschein → einen|der Parkschein → einen
+~ Yes. Do you must get a parking ticket there?|do you have to|do you have to
+~ Yes. Do you have get a parking ticket there?|have to get|have to get
+H Ja, bis zwanzig Uhr. Und passen Sie auf das Halteverbot auf!|Yes, until eight. And watch out for the no-stopping zone!|Так, до двадцятої. І зважайте на заборону зупинки!|Да, до двадцати. И следите за запретом остановки!
++ Ja, sonst wird das Auto abgeschleppt.|Right, or the car gets towed.|Так, інакше авто евакуюють.|Да, иначе машину эвакуируют.
+- Ja, sonst hat das Auto abgeschleppt.|пасив → wird abgeschleppt|пассив → wird abgeschleppt
+- Ja, trotzdem wird das Auto abgeschleppt.|інакше → sonst|иначе → sonst
+~ Right, or the car gets tow.|gets towed|gets towed
+~ Right, but the car gets towed.|інакше → or|иначе → or
+D die Zapfsäule|the gas pump|бензоколонка|бензоколонка|.25|.52|Zapfsäule zwei ist gerade frei.|Gas pump two is free.|Колонка номер два вільна.|Колонка номер два свободна.
+D das Auto|the car|авто|машина|.14|.53|Das Auto braucht sieben Liter auf hundert Kilometer.|The car doesn't use much gas.|Авто витрачає небагато пального.|Машина расходует немного топлива.
+D der Eimer|the bucket|відро|ведро|.193|.63|Im Eimer ist Wasser für die Scheiben.|There's water for the windshield in the bucket.|У відрі вода для скла.|В ведре вода для стёкол.
+D der Luftdruckprüfer|the air pump|колонка з повітрям|колонка с воздухом|.215|.54|Der Luftdruckprüfer ist kostenlos.|The air pump is free.|Повітря безкоштовне.|Воздух бесплатный.
+D die Gießkanne|the watering can|лійка|лейка|.318|.56|Mit der Gießkanne füllt man Wasser nach.|You add water with the watering can.|Лійкою доливають воду.|Лейкой доливают воду.
+D der Shop|the shop|магазин|магазин|.68|.46|Im Shop bezahlt man an der Kasse.|You pay at the register in the shop.|У магазині платять на касі.|В магазине платят на кассе.
+D der Kaffeeautomat|the coffee machine|кавовий автомат|кофейный автомат|.646|.49|Der Kaffeeautomat rettet müde Fahrer.|The coffee machine saves tired drivers.|Кавовий автомат рятує втомлених водіїв.|Кофейный автомат спасает уставших водителей.
+D der Parkautomat|the parking meter|паркомат|паркомат|.75|.56|Der Parkautomat nimmt nur Münzen.|The parking meter only takes coins.|Паркомат приймає лише монети.|Паркомат принимает только монеты.
+D die Schranke|the barrier|шлагбаум|шлагбаум|.86|.56|Die Schranke öffnet sich erst nach dem Bezahlen.|The barrier only opens after you pay.|Шлагбаум відкриється лише після оплати.|Шлагбаум откроется только после оплаты.
+D die Waschanlage|the car wash|автомийка|автомойка|.895|.47|In der Waschanlage muss das Fenster zu sein.|The windows have to be closed in the car wash.|На мийці вікна мають бути зачинені.|На мойке окна должны быть закрыты.
+D die Ladesäule|the charging station|зарядна станція|зарядная станция|.965|.56|An der Ladesäule tankt man Strom.|You get electricity at the charging station.|На станції заряджають електрикою.|На станции заряжают электричеством.
+D der Himmel|the sky|небо|небо|.62|.14|Der Himmel wird schon dunkel.|The sky is already getting dark.|Небо вже темніє.|Небо уже темнеет.
+A Der Motor ist sauber, aber das Auto ist voller Schlamm!|The engine is clean, but the car is covered in mud!|Авто все в болоті!|Машина вся в грязи!|die Waschanlage
+A Mein Auto fährt mit Strom.|My car runs on electricity.|Моє авто їздить на струмі.|Моя машина ездит на электричестве.|die Ladesäule
+A Ich bin so müde und muss noch drei Stunden fahren.|I'm so tired and I still have to drive for three hours.|Я така втомлена, а ще три години їхати.|Я так устала, а ещё три часа ехать.|der Kaffeeautomat
+A Wir bleiben eine Stunde hier stehen. Wo bezahlen wir das?|We're parking here for an hour. Where do we pay?|Стоятимемо тут годину. Де заплатити?|Будем стоять здесь час. Где заплатить?|der Parkautomat
+A Ich sehe nichts mehr durch die Scheibe!|I can't see anything through the windshield!|Крізь скло вже нічого не видно!|Через стекло уже ничего не видно!|der Eimer
+Z Gute Fahrt! Und fahren Sie nicht zu schnell!|Have a safe trip! And don't drive too fast!|Щасливої дороги! І не поспішайте!|Счастливого пути! И не гоните!
+@ 75|umzug|fuss|male-adult-13:Paul|construction-male-02:Herr Baumann|Paul|Mr. Baumann
+? Hallo! Morgen ziehe ich um, und zwei Helfer haben abgesagt! Kannst du helfen?|Hi! I'm moving tomorrow and two helpers canceled! Can you help?|Привіт! Завтра я переїжджаю, а двоє помічників відмовилися! Допоможеш?|Привет! Завтра я переезжаю, а двое помощников отказались! Поможешь?
+> Fast alles ist eingepackt. Der Mann von der Umzugsfirma ist schon da!|Almost everything is packed. The man from the moving company is already here!|Майже все спаковано. Чоловік із фірми переїздів уже тут!|Почти всё упаковано. Человек из фирмы переездов уже здесь!
+H Morgen! Womit fangen wir an?|Morning! What do we start with?|Доброго ранку! З чого почнемо?|Доброе утро! С чего начнём?
++ Mit den Kartons. Die schweren stehen dort links.|With the boxes. The heavy ones are over there on the left.|З коробок. Важкі он там ліворуч.|С коробок. Тяжёлые вон там слева.
+- Mit die Kartons. Die schweren stehen dort links.|mit + Dativ: den Kartons|mit + Dativ: den Kartons
+- Mit den Kartons. Die schwere stehen dort links.|множина → die schweren|множественное → die schweren
+~ With the boxes. The heavy one are over there on the left.|багато → ones|много → ones
+~ With the boxes. The heavies are standing over there of the left.|on the left|on the left
+H Ist etwas Zerbrechliches dabei?|Is there anything fragile?|Є щось крихке?|Есть что-то хрупкое?
++ Ja, im offenen Karton sind Teller. Vorsicht!|Yes, there are plates in the open box. Careful!|Так, у відкритій коробці тарілки. Обережно!|Да, в открытой коробке тарелки. Осторожно!
+- Ja, in den offenen Karton sind Teller. Vorsicht!|де? → im offenen Karton|где? → im offenen Karton
+- Ja, in der Kiste sind nur Kissen und Decken.|zerbrechlich — скло, посуд|zerbrechlich — стекло, посуда
+~ Yes, there is plates in the open box. Careful!|plates → there are|plates → there are
+~ Yes, there are only pillows and blankets.|fragile — скло, посуд|fragile — стекло, посуда
+H Der Schrank passt nicht durch die Tür!|The wardrobe doesn't fit through the door!|Шафа не проходить у двері!|Шкаф не проходит в дверь!
++ Dann müssen wir ihn abbauen.|Then we have to take it apart.|Тоді треба її розібрати.|Тогда нужно его разобрать.
+- Dann müssen wir ihn aufbauen.|abbauen — розібрати, aufbauen — зібрати|abbauen — разобрать, aufbauen — собрать
+- Dann müssen wir es abbauen.|der Schrank → ihn|der Schrank → ihn
+~ Then we have to put it together.|take apart — розібрати, put together — зібрати|take apart — разобрать, put together — собрать
+~ Then we have to take him apart.|a wardrobe → it|a wardrobe → it
+H Fertig, der Wagen ist voll! Haben Sie an alles gedacht?|Done, the truck is full! Did you think of everything?|Готово, машина повна! Ви про все подбали?|Готово, машина полная! Вы обо всём подумали?
++ Ich muss nur noch die Schlüssel zurückgeben.|I just have to return the keys.|Лишилося тільки повернути ключі.|Осталось только вернуть ключи.
+- Ich muss nur noch die Schlüssel zurückgegeben.|muss + Infinitiv: zurückgeben|muss + Infinitiv: zurückgeben
+- Ich muss nur noch die Schlüssel verlieren.|віддати → zurückgeben|отдать → zurückgeben
+~ I just have to returned the keys.|have to + return|have to + return
+~ I just have to lose the keys.|повернути → return|вернуть → return
+D der Karton|the box|коробка|коробка|.08|.72|Auf dem Karton steht „Küche“.|It says "kitchen" on the box.|На коробці написано «кухня».|На коробке написано «кухня».
+D der Teppich|the rug|килим|ковёр|.14|.45|Den Teppich haben wir zusammengerollt.|We rolled up the rug.|Килим ми скрутили.|Ковёр мы скрутили.
+D die Stehlampe|the floor lamp|торшер|торшер|.193|.4|Die Stehlampe kommt ins Schlafzimmer.|The floor lamp goes in the bedroom.|Торшер — у спальню.|Торшер — в спальню.
+D das Klebeband|the tape|скотч|скотч|.21|.655|Das Klebeband ist schon wieder leer!|We're out of tape again!|Скотч знову закінчився!|Скотч опять закончился!
+D die Sackkarre|the hand truck|візок|тележка|.325|.6|Mit der Sackkarre schafft man drei Kisten.|You can move three boxes with the hand truck.|Візком перевезеш три ящики.|Тележкой перевезёшь три ящика.
+D die Treppe|the stairs|сходи|лестница|.44|.48|Wir tragen alles über die Treppe nach unten.|We carry everything down the stairs.|Усе несемо сходами вниз.|Всё несём по лестнице вниз.
+D das Fenster|the window|вікно|окно|.6|.3|Das Klavier muss durch das Fenster!|The piano has to go through the window!|Піаніно доведеться через вікно!|Пианино придётся через окно!
+D das Sofa|the sofa|диван|диван|.68|.58|Für das Sofa brauchen wir vier Personen.|We need four people for the sofa.|Для дивана треба четверо.|Для дивана нужно четверо.
+D der Werkzeugkasten|the toolbox|скринька з інструментами|ящик с инструментами|.725|.71|Der Werkzeugkasten kommt zuletzt ins Auto.|The toolbox goes in the truck last.|Інструменти — в машину останніми.|Инструменты — в машину последними.
+D die Teller|the plates|тарілки|тарелки|.8|.72|Die Teller sind in Papier eingepackt.|The plates are wrapped in paper.|Тарілки загорнуті в папір.|Тарелки завёрнуты в бумагу.
+D der Spiegel|the mirror|дзеркало|зеркало|.835|.45|Der Spiegel ist in Folie eingepackt.|The mirror is wrapped in plastic.|Дзеркало загорнуте у плівку.|Зеркало завёрнуто в плёнку.
+D die Pflanze|the plant|рослина|растение|.873|.62|Die Pflanze fährt bei mir im Auto mit.|The plant is riding in the car with me.|Рослина поїде зі мною в авто.|Растение поедет со мной в машине.
+D der Besen|the broom|віник|веник|.93|.78|Mit dem Besen machen wir die Wohnung sauber.|We'll clean the apartment with the broom.|Віником приберемо квартиру.|Веником уберём квартиру.
+D der Schlüssel|the key|ключ|ключ|.926|.255|Der Schlüssel hängt noch an der Wand.|The key is still hanging on the wall.|Ключ іще висить на стіні.|Ключ ещё висит на стене.
+A Die Bücherkiste wiegt vierzig Kilo!|The box of books weighs ninety pounds!|Ящик із книжками страшенно важкий!|Ящик с книгами ужасно тяжёлый!|die Sackkarre
+A Wir müssen das Regal abbauen. Was brauchen wir?|We have to take the shelf apart. What do we need?|Треба розібрати полицю. Що потрібно?|Нужно разобрать полку. Что нужно?|der Werkzeugkasten
+A Die Vermieterin kommt um sechs, und es ist noch staubig!|The landlady is coming at six, and it's still dusty!|Орендодавиця прийде о шостій, а тут ще пил!|Хозяйка придёт в шесть, а тут ещё пыль!|der Besen
+A Der Karton geht immer wieder auf!|The box keeps opening!|Коробка постійно відкривається!|Коробка всё время открывается!|das Klebeband
+A Was geben wir der Vermieterin zurück?|What do we give back to the landlady?|Що віддамо орендодавиці?|Что отдадим хозяйке?|der Schlüssel
+Z Willkommen im neuen Zuhause! Und danke für die Pizza!|Welcome to your new home! And thanks for the pizza!|З новосіллям! І дякую за піцу!|С новосельем! И спасибо за пиццу!

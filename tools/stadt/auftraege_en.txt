@@ -1,0 +1,52 @@
+# Английские поручения. Формат как в auftraege.txt; вещи называются по-немецки (как в сцене), bau.py сам ставит английское слово. Номер = немецкое + 100.
+! 101|001:der Schal|Чий це шарф?|Чей это шарф?|15
+G female-adult-11:Mia
+? Hi! Somebody left something at the party. Will you help me find the owner?|Привіт! Хтось щось забув на святі. Допоможеш знайти власника?|Привет! Кто-то что-то забыл на празднике. Поможешь найти владельца?
+S foyer|female-adult-11:Mia
+> Everybody's gone. But look, there's still something colorful over there!|Усі вже пішли. Але глянь, там іще щось строкате!|Все уже ушли. Но смотри, там ещё что-то пёстрое!
+F Do you see it? It's long and warm.|Бачиш? Воно довге й тепле.|Видишь? Оно длинное и тёплое.|der Schal|.119|.52
+H It's beautiful! What should we do now?|Який гарний! Що робимо далі?|Какой красивый! Что делаем дальше?
++ I'll take it to the lost and found.|Віднесу його до бюро знахідок.|Отнесу его в бюро находок.
+- I'll take it to the lost and find.|Віднесу його до бюро знахідок.|Отнесу его в бюро находок.|знайдене → found: lost and found|найденное → found: lost and found
+- I'll take him to the lost and found.|Віднесу його до бюро знахідок.|Отнесу его в бюро находок.|a scarf → it|a scarf → it
+N der Schal
+Z Good idea! Wait, I'll come with you!|Чудова думка! Зачекай, я з тобою!|Отличная мысль! Подожди, я с тобой!
+S fundbuero|business-female-01:Ms. Diallo
+> Hello! Are you looking for something?|Добрий день! Щось шукаєте?|Добрый день! Что-то ищете?
+H Or did you find something?|Чи ви щось знайшли?|Или вы что-то нашли?
++ Yes, I found this scarf.|Так, ось знайдений шарф.|Да, вот найденный шарф.
+- Yes, I lost this scarf.|Так, цей шарф загублено мною.|Да, этот шарф потерян мной.|found — знайти, lost — загубити|found — найти, lost — потерять
+- Yes, I finded this scarf.|Так, ось знайдений шарф.|Да, вот найденный шарф.|find → found|find → found
+H Just a moment, I'll write that down. What does it look like?|Хвилинку, запишу. Який він на вигляд?|Минутку, запишу. Как он выглядит?
++ It's long, colorful and made of wool.|Він довгий, строкатий і вовняний.|Он длинный, пёстрый и шерстяной.
+- It's long, colorful and made from a sheep farm.|Він довгий, строкатий і з ферми.|Он длинный, пёстрый и с фермы.|матеріал → made of wool|материал → made of wool
+- It likes long walks, thank you.|Він любить довгі прогулянки, дякую.|Он любит долгие прогулки, спасибо.|look like — мати вигляд, like — любити|look like — выглядеть, like — любить
+H A man asked about it this morning! He was wearing a blue denim jacket.|Зранку про нього питав один чоловік! На ньому була синя джинсова куртка.|Утром о нём спрашивал один мужчина! На нём была синяя джинсовая куртка.
++ Do you know where he went?|Знаєте, куди він пішов?|Знаете, куда он ушёл?
+- Do you know where did he go?|Знаєте, куди він пішов?|Знаете, куда он ушёл?|Непряме питання без did: where he went|Косвенный вопрос без did: where he went
+- Do you know where he goed?|Знаєте, куди він пішов?|Знаете, куда он ушёл?|go → went|go → went
+Z To the clothing store by the river. Maybe he's buying a new one right now!|До крамниці одягу біля річки. Може, саме купує новий!|В магазин одежды у реки. Может, как раз покупает новый!
+S mode|female-adult-07:Mrs. Roth
+> Hello! Feel free to look around.|Добрий день! Роздивляйтеся спокійно.|Добрый день! Спокойно осматривайтесь.
+H Can I help you?|Можу вам допомогти?|Могу вам помочь?
++ Yes, I'm looking for a man in a blue jacket.|Так, шукаю чоловіка в синій куртці.|Да, ищу мужчину в синей куртке.
+- Yes, I'm looking at a man in a blue jacket.|Так, дивлюся на чоловіка в синій куртці.|Да, смотрю на мужчину в синей куртке.|look for — шукати, look at — дивитися|look for — искать, look at — смотреть
+- Yes, I'm looking for a blue jacket for a man.|Так, шукаю синю куртку для чоловіка.|Да, ищу синюю куртку для мужчины.|Ти шукаєш чоловіка, а не куртку|Ты ищешь мужчину, а не куртку
+H He was just here! All our scarves were too expensive for him.|Він щойно був тут! Усі шарфи були для нього задорогі.|Он только что был здесь! Все шарфы были для него слишком дорогие.
++ And where can I find him now?|А де його знайти тепер?|А где его найти теперь?
+- And where can I find he now?|А де знайти він тепер?|А где найти он теперь?|find + кого: him|find + кого: him
+- And when was he here?|А коли він був тут?|А когда он был здесь?|Вона вже сказала: just — щойно|Она уже сказала: just — только что
+K der Hut|5|He's at his English class. By the way, this hat looks great on you! Only five talers today.|Він на курсі англійської. До речі, цей капелюх вам личить! Сьогодні лише п’ять талерів.|Он на курсе английского. Кстати, эта шляпа вам идёт! Сегодня всего пять талеров.
+Z The class is in the old school. Hurry up!|Курси у старій школі. Поспішайте!|Курсы в старой школе. Поторопитесь!
+S schule|male-adult-12:Mr. Mensah
+> Brr, it's so cold today! And I don't have mine anymore …|Брр, як сьогодні холодно! А в мене його більше немає…|Брр, как сегодня холодно! А у меня его больше нет…
+H Excuse me, do we know each other?|Перепрошую, ми знайомі?|Простите, мы знакомы?
++ Not yet. Did you forget something at the party?|Ще ні. Ви нічого не забули на святі?|Ещё нет. Вы ничего не забыли на празднике?
+- Not yet. Did you forgot something at the party?|Ще ні. Ви нічого не забули на святі?|Ещё нет. Вы ничего не забыли на празднике?|did + forget|did + forget
+- Not yet. Did you forgive something at the party?|Ще ні. Ви щось пробачили на святі?|Ещё нет. Вы что-то простили на празднике?|forget — забути, forgive — пробачити|forget — забыть, forgive — простить
+W Oh yes! My neck is freezing. You didn't find it, did you?|О так! Шия зовсім змерзла. Невже знайшовся?|О да! Шея совсем замёрзла. Неужели нашёлся?|der Schal
+H My scarf! My daughter made it for me. Where was it?|Мій шарф! Його зробила моя донька. Де ж він був?|Мой шарф! Его сделала моя дочь. Где же он был?
++ It was still hanging on the coat rack.|Він ще висів на вішалці.|Он ещё висел на вешалке.
+- It is still hanging on the coat rack.|Він іще висить на вішалці.|Он ещё висит на вешалке.|Тепер він тут → про минуле: was hanging|Теперь он здесь → о прошлом: was hanging
+- It was still hang on the coat rack.|Він ще висів на вішалці.|Он ещё висел на вешалке.|was + hanging|was + hanging
+Z Thank you so much! Here's your reward: fifteen talers. Go and have a coffee!|Щиро дякую! Ось ваша винагорода: п’ятнадцять талерів. Випийте на них кави!|Огромное спасибо! Вот ваше вознаграждение: пятнадцать талеров. Выпейте на них кофе!

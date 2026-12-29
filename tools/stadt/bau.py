@@ -17,6 +17,27 @@ for n,l in enumerate(open(R+'tools/stadt/themen.txt',encoding='utf8'),1):
     elif k=='-': need(5);c['talk'][-1][1].append([0]+r)
     elif k=='D': need(8);c['d'].append([r[0],r[1],r[2],float(r[3]),float(r[4]),*r[5:]])
     elif k=='A': need(4);c['a'].append([r[3],r[:3]])
+# сцены A2 сразу на двух языках (themen_a2.txt): разворачиваем в de и en
+A2=[];d=e=None
+for n,l in enumerate(open(R+'tools/stadt/themen_a2.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');soll={'@':7,'?':4,'>':4,'H':4,'+':4,'Z':4,'-':3,'~':3,'D':10,'A':5}[k]
+    if len(r)!=soll: raise SystemExit(f'a2 {n}: {len(r)} полей вместо {soll}: {l[:90]}')
+    if k=='@':
+        g,w=r[3].split(':'),r[4].split(':')
+        d={'id':int(r[0]),'tl':'de','ort':r[1],'weg':r[2],'guide':g,'wirt':w,'talk':[],'d':[],'a':[]};e={**d,'tl':'en','guide':[g[0],r[5]],'wirt':[w[0],r[6]],'talk':[],'d':[],'a':[]};A2+=[d,e]
+    elif k in '?>Z': q={'?':'ein','>':'da','Z':'ende'}[k];d[q]=[r[0],*r[2:]];e[q]=r[1:]
+    elif k=='H': d['talk'].append([[r[0],*r[2:]],[]]);e['talk'].append([r[1:],[]])
+    elif k=='+': d['talk'][-1][1].append([1,r[0],*r[2:]]);e['talk'][-1][1].append([1,*r[1:]])
+    elif k in '-~': (d if k=='-' else e)['talk'][-1][1].append([0,r[0],'','',*r[1:]])
+    elif k=='D': u,v=float(r[4]),float(r[5]);d['d'].append([r[0],r[2],r[3],u,v,r[6],r[8],r[9]]);e['d'].append([r[1],r[2],r[3],u,v,*r[7:]])
+    elif k=='A': d['a'].append([r[4],[r[0],r[2],r[3]]]);e['a'].append([[x[0] for x in d['d']].index(r[4]),r[1:4]])
+for x in A2:
+    for h,a in x['talk']:
+        if len(a)!=3: raise SystemExit(f"a2 {x['id']} {x['tl']}: вариантов {len(a)}: {h[0]}")
+    if len(x['talk'])!=4 or len(x['a'])!=5: raise SystemExit(f"a2 {x['id']}: разговор {len(x['talk'])}, просьб {len(x['a'])}")
+X+=[x for x in A2 if x['tl']=='de']
 # английские сцены: тот же номер, место и координаты — из немецкой сцены (themen_en.txt)
 DE={c['id']:c for c in X if c['tl']=='de'};NAME={t['id']:t['name'] for t in json.load(open(R+'words/data_en/meta.json'))['topics']};EN=[];c=None
 # слова английской темы: уроки сайта (data_lx_en) + предметы сцены; формат — как у немецких станций
@@ -33,7 +54,7 @@ def WEN(c):
     for d in c['d']: add(d[0],d[1],d[2],d[5],d[6],d[7],c['lv'])
     for x in LXE.get(c['id'],[]): add(x['w'],(x.get('tr') or {}).get('uk'),(x.get('tr') or {}).get('ru'),re.sub('<[^>]+>','',(x.get('ex') or {}).get('en','')),(x.get('ex') or {}).get('uk'),(x.get('ex') or {}).get('ru'),x.get('lvl') or c['lv'])
     return W
-STOFF=set("coffee juice tea water milk cheese meat bread butter jam fruit fabric chess rain fog snow hay smoke wood pet food tape sunscreen gum chocolate popcorn candy hot chocolate mulled wine fall heating toothpaste soap medicine".split())|{'hot chocolate','mulled wine','pet food'}
+STOFF=set("grass soup shampoo tape paper ketchup mayonnaise falafel garlic oil wine water coffee juice tea water milk cheese meat bread butter jam fruit fabric chess rain fog snow hay smoke wood pet food tape sunscreen gum chocolate popcorn candy hot chocolate mulled wine fall heating toothpaste soap medicine".split())|{'bubble wrap','cough syrup','hot chocolate','mulled wine','pet food'}
 def art_en(w):
     b=re.sub(r'^the ','',w)
     if b=='sky': return 'the sky'
@@ -64,6 +85,10 @@ for c in EN:
     for h,a in c['talk']:
         if len(a)!=3: raise SystemExit(f"en {c['id']}: вариантов {len(a)}: {h[0]}")
     c['a']=[[c['d'][i][0],t] for i,t in c['a']]
+for x in A2:
+    if x['tl']=='en':
+        for q in x['d']: q[0]=art_en(q[0])
+        x['a']=[[x['d'][i][0],t] for i,t in x['a']];EN.append(x)
 X+=EN
 for c in X:
     D={d[0] for d in c['d']}
@@ -86,7 +111,7 @@ print(len(X),'из',len(X2),'тем; реплик для записи',len(T))
 # ── поручения и товары
 import cv2
 A=[];c=None
-for n,l in enumerate(open(R+'tools/stadt/auftraege.txt',encoding='utf8'),1):
+for n,l in enumerate(open(R+'tools/stadt/auftraege.txt',encoding='utf8').read().split('\n')+open(R+'tools/stadt/auftraege_en.txt',encoding='utf8').read().split('\n'),1):
     l=l.rstrip('\n')
     if not l.strip() or l[0]=='#': continue
     k,r=l[0],l[2:].split('|');P=lambda x:x.split(':')
@@ -117,10 +142,16 @@ for a in A:
     t,w=a['bild'].split(':');o,d=DD[(int(t),w)];schnitt(name(w),o,d[3],d[4],.036);a['bild']=name(w)
     for x in [x for h in a['halt'] for s in h['s'] if s[0] in 'NKWF' for x in [s[2] if s[0] in 'FW' else s[1]]]:
         if not os.path.exists(R+f'stadt/w/{name(x)}.webp'): print('нет картинки вещи',x)
-    a['dinge']={x:[name(x),*next(d[1:3] for (i,w),(o,d) in DD.items() if w==x)] for x in {s[2] if s[0] in 'FW' else s[1] for h in a['halt'] for s in h['s'] if s[0]!='H'}}
-    json.dump(a,open(R+f"stadt/t/de/a{a['id']:02d}.json",'w'),ensure_ascii=False,separators=(',',':'));v=lambda i:'f' if 'female' in i else 'm'
-    T+=[['de',v(a['guide'][0]),a['ein'][0]]]+[['de',v(h['wer'][0]),t] for h in a['halt'] for t in [h['da'][0],h['ende'][0]]+[s[1][0] for s in h['s'] if s[0] in 'HFW']+[s[3][0] for s in h['s'] if s[0]=='K']]+[['de','f',q[1]] for h in a['halt'] for s in h['s'] if s[0]=='H' for q in s[2] if q[0]]
-I=json.load(open(R+'stadt/t/index.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A];I['waren']=WA;json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
+    tl='en' if a['id']>100 else 'de';a['dinge']={x:[name(x),*next(d[1:3] for (i,w),(o,d) in DD.items() if w==x)] for x in {s[2] if s[0] in 'FW' else s[1] for h in a['halt'] for s in h['s'] if s[0]!='H'}}
+    if tl=='en':
+        en=lambda x:next(e for (i,w),e in ENW.items() if w==x);a['dinge']={en(x):[*y,x] for x,y in a['dinge'].items()}
+        for h in a['halt']:
+            for q in h['s']:
+                if q[0] in 'FW': q[2]=en(q[2])
+                elif q[0] in 'KN': q[1]=en(q[1])
+    json.dump(a,open(R+f"stadt/t/{tl}/a{a['id']%100:02d}.json",'w'),ensure_ascii=False,separators=(',',':'));v=lambda i:'f' if 'female' in i else 'm'
+    T+=[[tl,v(a['guide'][0]),a['ein'][0]]]+[[tl,v(h['wer'][0]),t] for h in a['halt'] for t in [h['da'][0],h['ende'][0]]+[s[1][0] for s in h['s'] if s[0] in 'HFW']+[s[3][0] for s in h['s'] if s[0]=='K']]+[[tl,'f',q[1]] for h in a['halt'] for s in h['s'] if s[0]=='H' for q in s[2] if q[0]]
+I=json.load(open(R+'stadt/t/index.json'));I['auf']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if a['id']<100];I['auf_en']=[[a['id'],a['titel'],a['bild'],[h['ort'] for h in a['halt']],a['guide'],a['ein'],a['lohn']] for a in A if a['id']>100];I['waren']=WA;json.dump(I,open(R+'stadt/t/index.json','w'),ensure_ascii=False,separators=(',',':'))
 # фразы у кассы: верные из KARTE_ в stadt.js
 q=open(R+'stadt/stadt.js',encoding='utf8').read();i=q.index('const KARTE_=');k=q.index('KARTE_E=',i);e=q.index('kl_=',k)
 T+=[[l,'f',m] for l,z in(('de',q[i:k]),('en',q[k:e])) for m in re.findall(r"\w+:\[\['([^']+)'",z)]
