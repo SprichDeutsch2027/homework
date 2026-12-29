@@ -834,16 +834,34 @@
     .observe(page, { subtree: true, childList: true });
   setTimeout(bkPaint, 400);
   /* 15.12 (просьба преподавателя): «new (1) (квартира) [   ]» → «new [квартира]»: номер пропуска (.sn) убран, подсказка на родном языке (.hint) —
-     полупрозрачным шрифтом внутри самой ячейки, пока ячейка пуста. Только подсказки кириллицей (значение слова); «(kaufen)» и т. п. остаются как были.
+     полупрозрачным шрифтом внутри самой ячейки, пока ячейка пуста. Подсказки кириллицей (значение слова).
+     29.12 (просьба преподавателя, Мини-ралли): начальная форма после номера — «(1) (anrufen) [   ]» → «[anrufen]» — тоже внутри; у второй части глагола номер убран, ячейка пустая.
+     Длинная подсказка (> 26 знаков) — в две строки. «в скобках» и «после номера» в задании → «в прямоугольнике» (phTask; в печати — как в файле: там скобки и номера остаются).
      Номер и подсказку прячет CSS по data-ph у ячейки; слой interact.py при синхронизации перестраивает упражнение — phSet ставит data-ph заново. */
   function phSet() {
     page.querySelectorAll(".gap").forEach(gp => {
       if (gp.dataset.ph == null) { let h = gp.previousSibling; while (h && h.nodeType === 3 && !h.data.trim()) h = h.previousSibling;
         const t = h && h.nodeType === 1 && h.classList.contains("hint") ? txt(h).replace(/^\(\s*|\s*\)$/g, "").trim() : "";
-        if (!t || !/[а-яёіїєґ]/i.test(t) || /[a-zäöüß]/i.test(t)) return; gp.dataset.ph = t; gp.style.setProperty("--phw", Math.min(16, t.length * .62 + 1.6).toFixed(2) + "em") }
+        if (!t) return; const lat = /[a-zäöüß]/i.test(t), cyr = /[а-яёіїєґ]/i.test(t);
+        if (lat) { let n = h.previousSibling; while (n && n.nodeType === 3 && !n.data.trim()) n = n.previousSibling; if (!n || n.nodeType !== 1 || !n.classList.contains("sn")) return }      // без номера латиница — это реплика или задание, не начальная форма
+        else if (!cyr) return;
+        const two = lat && t.length > 26; gp.dataset.ph = t; gp.classList.toggle("gm-ph2", two);
+        gp.style.setProperty("--phw", (two ? Math.min(16, t.length * .27 + 3) : Math.min(16, t.length * (lat ? .52 : .62) + 1.6)).toFixed(2) + "em") }
       gp.classList.toggle("gm-phe", !txt(gp).trim());
     });
+    phTask(false);
   }
+  const PH_T = [[/из скобок/g, "из прямоугольника"], [/([Вв]) скобках/g, "$1 прямоугольнике"], [/([УуВв]) дужках/g, "$1 прямокутнику"], [/з дужок/g, "з прямокутника"],
+    [/слов([оа]) после номера/g, "слов$1 в прямоугольнике"], [/После номера/g, "В прямоугольнике"], [/серым после номера/g, "серым в прямоугольнике"], [/Після номера/g, "У прямокутнику"],
+    [/на две линейки с одним номером/g, "в два прямоугольника"], [/обе части под одним номером/g, "два прямоугольника"], [/ з тим самим номером/g, ""], [/\s*Записуй (?:форму|слово) з номером пропуску\./g, ""]];
+  const phOrig = new WeakMap();
+  function phTask(print) {
+    page.querySelectorAll(".ex").forEach(ex => { if (!ex.querySelector(".gap[data-ph]") || [...ex.querySelectorAll(".hint")].some(h => !(h.nextElementSibling && h.nextElementSibling.matches(".gap[data-ph]")))) return;
+      ex.querySelectorAll(".task").forEach(k => { const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT); let n;
+        while ((n = w.nextNode())) { if (print) { if (phOrig.has(n)) n.data = phOrig.get(n); continue }
+          const v = PH_T.reduce((a, [x, y]) => a.replace(x, y), n.data); if (v !== n.data) { phOrig.set(n, n.data); n.data = v } } }) });
+  }
+  addEventListener("beforeprint", () => { clearTimeout(phT); phTask(true) }); addEventListener("afterprint", () => phTask(false));
   let phT = 0; new MutationObserver(() => { clearTimeout(phT); phT = setTimeout(phSet, 60) }).observe(page, { subtree: true, childList: true, characterData: true });
   page.addEventListener("input", e => { const gp = e.target.closest && e.target.closest(".gap[data-ph]"); if (gp) gp.classList.toggle("gm-phe", !txt(gp).trim()) }, true);
   phSet();
@@ -3633,11 +3651,12 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 .gap.ia-w.fx-shake{animation:fxShake .5s}
 /* 15.12: подсказка перевода — внутри пустой ячейки; номер и подсказка в скобках рядом — спрятаны */
 @media screen{
-.page .hint:has(+ .gap[data-ph]),.page .sn:has(+ .hint + .gap[data-ph]){display:none!important}
+.page .hint:has(+ .gap[data-ph]),.page .sn:has(+ .hint + .gap[data-ph]),.page .ex:has(.gap[data-ph]) .sn:has(+ .gap){display:none!important}
 .page .gap[data-ph]{position:relative;min-width:max(4.6em,var(--phw,0em))!important}
 .page .gap[data-ph].gm-phe::before{content:attr(data-ph);position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font:italic 400 .8em/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:rgba(70,92,125,.42);pointer-events:none;padding:0 .3em}
 .page .gap[data-ph].gm-phe:focus::before{color:rgba(70,92,125,.26)}
+.page .gap[data-ph].gm-ph2{max-width:100%;min-height:2.5em!important}.page .gap[data-ph].gm-ph2.gm-phe::before{white-space:normal}
 }
 /* 15.12: 📖 чтение вслух — место чтения, «изморозь» по краю круга с бликом солнца */
 .sd-gm-hv{display:none!important}
