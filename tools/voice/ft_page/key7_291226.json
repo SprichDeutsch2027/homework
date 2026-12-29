@@ -1,0 +1,107 @@
+{
+"1.1": {
+"text": "Schau mal, Lisa! Eine Lampe!",
+"who": "max",
+"file": "de_4a_00.mp3"
+},
+"1.2": {
+"text": "Guten Tag! Was kostet die Lampe?",
+"who": "max",
+"file": "de_4a_01.mp3"
+},
+"1.3": {
+"text": "Zwanzig Euro.",
+"who": "mann",
+"file": "de_4a_02_cast.mp3"
+},
+"1.4": {
+"text": "Zwanzig? Das ist teuer! Ich habe nur zwölf Euro.",
+"who": "max",
+"file": "de_4a_03.mp3"
+},
+"1.5": {
+"text": "Die Lampe ist alt. Sie ist fünfzig Jahre alt.",
+"who": "mann",
+"file": "de_4a_04_cast.mp3"
+},
+"1.6": {
+"text": "Alt, ja. Aber sie geht nicht!",
+"who": "lisa",
+"file": "de_4a_05.mp3"
+},
+"1.7": {
+"text": "Hm. Okay, fünfzehn Euro.",
+"who": "mann",
+"file": "de_4a_06_cast.mp3"
+},
+"1.8": {
+"text": "Zehn Euro fünfzig?",
+"who": "max",
+"file": "de_4a_07.mp3"
+},
+"1.9": {
+"text": "Zwölf. Das ist ein gutes Angebot.",
+"who": "mann",
+"file": "de_4a_08_cast.mp3"
+},
+"1.10": {
+"text": "Gut, zwölf! Lisa, ich habe jetzt kein Geld mehr.",
+"who": "max",
+"file": "de_4a_09.mp3"
+},
+"1.11": {
+"text": "Aber du hast eine billige Lampe!",
+"who": "lisa",
+"file": "de_4a_10.mp3"
+},
+"2.1": {
+"text": "Oma, wer ist das Baby hier?",
+"who": "lilli",
+"file": "de_6a_00.mp3"
+},
+"2.2": {
+"text": "Das ist deine Mutter! Jana als Baby.",
+"who": "gisela",
+"file": "de_6a_01.mp3"
+},
+"2.3": {
+"text": "Und wer ist das?",
+"who": "lilli",
+"file": "de_6a_02.mp3"
+},
+"2.4": {
+"text": "Das ist Lisa, ihre Schwester.",
+"who": "gisela",
+"file": "de_6a_03.mp3"
+},
+"2.5": {
+"text": "Tante Lisa! Hat sie Kinder?",
+"who": "lilli",
+"file": "de_6a_04.mp3"
+},
+"2.6": {
+"text": "Nein, sie hat keine Kinder. Sie ist ledig.",
+"who": "gisela",
+"file": "de_6a_05.mp3"
+},
+"2.7": {
+"text": "Und du, Oma? Hast du Geschwister?",
+"who": "lilli",
+"file": "de_6a_06.mp3"
+},
+"2.8": {
+"text": "Ja, zwei Brüder. Sie wohnen in Hamburg.",
+"who": "gisela",
+"file": "de_6a_07.mp3"
+},
+"2.9": {
+"text": "Toll! Meine Familie ist groß!",
+"who": "lilli",
+"file": "de_6a_08.mp3"
+},
+"2.10": {
+"text": "Ja, und dein Plakat ist super!",
+"who": "gisela",
+"file": "de_6a_09.mp3"
+}
+}
