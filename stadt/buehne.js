@@ -6,7 +6,7 @@ const img=src=>new Promise((ok,no)=>{const i=new Image;i.crossOrigin='anonymous'
 const d0=o=>o.d,KL=new Set('f_akte f_arbeit f_bitte f_handy f_idle f_ja f_listen f_nein f_schulter f_sitz f_talk1 f_talk2 f_talk3 f_tasche f_tisch f_trink f_walk f_wink f_zeigr m_akte m_arbeit m_bitte m_denk m_handy m_idle m_idle2 m_ja m_listen m_nein m_schulter m_sitz m_talk1 m_talk2 m_talk3 m_tasche m_tisch m_trink m_walk m_wink m_zeigl m_zeigr'.split(' '));
 // живая вода: рябь в перспективе — вдали мельче и медленнее, вблизи крупнее; блики бегут по гребням
 const WASSER=`float waK=texture2D(uWa,vMapUv).r;vec2 waU=vMapUv;float waG=0.;
- if(waK>.01){float h=max(.012,(1.-vMapUv.y)-uWh);float Z=1./h,X=(vMapUv.x-.5)/h;float a=sin(Z*3.1+uT*1.25+X*.9),b=sin(X*4.3-Z*1.7+uT*.95),c=sin(Z*7.7-X*2.6-uT*2.1);waG=(a*.5+b*.3+c*.35);waU+=waK*min(h*.055,.014)*vec2(b*.8+c*.35,a*.55+c*.4);}
+ if(waK>.01){float h=max(.012,(1.-vMapUv.y)-uWh);float Z=1./h,X=(vMapUv.x-.5)/h;float a=sin(Z*3.1+uT*1.25+X*.9),b=sin(X*4.3-Z*1.7+uT*.95),c=sin(Z*7.7-X*2.6-uT*2.1);waG=(a*.5+b*.3+c*.35);waU+=waK*min(h*.042,.010)*vec2(b*.8+c*.35,a*.55+c*.4);}
  vec4 sampledDiffuseColor=texture2D(map,waU);diffuseColor*=sampledDiffuseColor;diffuseColor.rgb*=1.+waK*waG*.11;diffuseColor.rgb+=waK*pow(max(0.,waG),6.)*.05*sampledDiffuseColor.rgb;`;
 export class Buehne{
   constructor(cv,{base='stadt/',lite=klein()}={}){

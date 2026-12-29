@@ -14,6 +14,14 @@ for tl,s,t in json.load(open('/tmp/rb/stimmen.json')):
     da[tl].add(h);G[tl].append([f'{tl}_ex_{h}',t,s,'B1',f'{tl}/ex/{h}.mp3',48])
 for p in glob.glob(P+'part_*.json'): os.remove(p)
 f='# Реплики города, новая партия\n'
+# сначала — своя жизнь героя и путешествия во времени
+VOR=set()
+def sammle(x):
+    if isinstance(x,str): VOR.add(x)
+    elif isinstance(x,dict): [sammle(v) for v in x.values()]
+    elif isinstance(x,list): [sammle(v) for v in x]
+for f_ in glob.glob(R+'stadt/t/*/leben.json')+glob.glob(R+'stadt/t/*/z[12]*.json'): sammle(json.load(open(f_)))
+for tl in G: G[tl].sort(key=lambda x:x[1] not in VOR)
 for tl,L in G.items():
     T=[L[i:i+N] for i in range(0,len(L),N)];f+=f'{tl} {len(T)} jall\n' if T else '';print(tl,'новых',len(L),'частей',len(T))
     for i,q in enumerate(T): json.dump(q,open(P+f'part_{tl}_{i:03d}.json','w'),ensure_ascii=False)
