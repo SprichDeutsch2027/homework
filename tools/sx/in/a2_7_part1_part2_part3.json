@@ -1,0 +1,410 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "a2_7_part1_part2_part3_0",
+   "s": "Aber meine neue Wohnung liegt gleich gegenüber.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_1",
+   "s": "Vier Helfer haben die schweren Kartons über die Straße getragen.Paul hat kein großes Auto gemietet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_2",
+   "s": "Das Regal haben wir in die Ecke gestellt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_3",
+   "s": "Die Lampe hängt über dem Tisch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_4",
+   "s": "Dein Bild habe ich an die Wand gehängt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_5",
+   "s": "Nur ein Karton war noch nicht leer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_6",
+   "s": "Ich stelle ihn in die Küche, und plötzlich macht es „miau“!",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_7",
+   "s": "Die Katze von Frau Berger liegt auf meinen Pullovern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_8",
+   "s": "Ein Zimmer hat vier Wände.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_9",
+   "s": "Im Flur ist es abends immer zu dunkel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_10",
+   "s": "Ihre Bücher liegen auf dem Boden, und Sie möchten Ordnung machen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_11",
+   "s": "Sie haben kein Auto und müssen einen Schrank nach Hause bringen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_12",
+   "s": "Ihre Gläser stehen noch im Regal, und morgen ziehen Sie um.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_13",
+   "s": "Wohin mit dem Fernseher?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_14",
+   "s": "Und wo sind meine Schuhe?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_15",
+   "s": "Schau mal, das Bild von Lena.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_16",
+   "s": "Magst du es?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_17",
+   "s": "Wohin hängen wir es?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_18",
+   "s": "Wo ist denn Tim?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_19",
+   "s": "Er hilft uns doch!",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_20",
+   "s": "Er war so müde.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_21",
+   "s": "Oh nein, wo sind meine Schlüssel?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_22",
+   "s": "Man kann sie auf den Boden oder auf einen Tisch stellen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_23",
+   "s": "Man kann sie einfach an die Wand hängen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_24",
+   "s": "Wir tragen alles nach oben, auch am Wochenende.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_25",
+   "s": "Wir tragen Ihre Möbel in jeden Stock.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_26",
+   "s": "Montag bis Freitag.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_27",
+   "s": "Herr Krause hat ein schweres Sofa und keinen Aufzug.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_28",
+   "s": "Fast neu, für zweihundert Bücher. 80 Euro.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_29",
+   "s": "Für Hosen und Hemden, mit Tür. 45 Euro.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_30",
+   "s": "Sara sucht etwas für ihre Bücher.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_31",
+   "s": "Bitte nicht in den Regen stellen!",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_32",
+   "s": "Er steht seit fünf Jahren im Garten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_33",
+   "s": "Frau Berger möchte einen Tisch für ihren Balkon.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_34",
+   "s": "Kartons? · Lampe? · Lieblingsmöbel? · Nachbarn?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_35",
+   "s": "Wann und wohin? · Helfer? · Welche Möbel? · Problem?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_36",
+   "s": "Ich erzähle von meinem Umzug.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_37",
+   "s": "Das Sofa steht jetzt im Wohnzimmer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_38",
+   "s": "Den Tisch habe ich in die Küche gestellt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_39",
+   "s": "Lesen Sie die E-Mail und die Aufgaben 11 bis 15.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_40",
+   "s": "Wählen Sie die richtige Lösung a, b oder c.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_41",
+   "s": "Betreff: Wir sind da!",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_42",
+   "s": "Unsere alte Wohnung war zu klein für drei Personen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_43",
+   "s": "Jetzt haben wir ein Zimmer mehr, und Luca schläft endlich nicht mehr bei uns.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_44",
+   "s": "Das Wetter war schrecklich: Es hat den ganzen Tag geregnet, und die Kartons sind nass geworden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_45",
+   "s": "Zum Glück haben uns vier Kollegen geholfen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_46",
+   "s": "Um fünf Uhr war der Transporter leer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_47",
+   "s": "Nun stehen überall Möbel und Kartons.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_48",
+   "s": "Nur die Küche ist schon fertig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_49",
+   "s": "Der große Tisch steht am Fenster, da können wir beim Essen den Garten sehen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_50",
+   "s": "Das alte Sofa wollen wir nicht mehr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_51",
+   "s": "Möchtest du es haben?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_52",
+   "s": "Du musst nichts bezahlen, aber bitte hol es bis Mittwoch ab.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_53",
+   "s": "Am Sonntag kommen meine Eltern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_54",
+   "s": "Hast du am Samstag Zeit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_55",
+   "s": "Dann koche ich für dich, und du kannst alles sehen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_56",
+   "s": "Eva ist umgezogen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_57",
+   "s": "Wie war der Umzug?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_58",
+   "s": "Wie sieht die neue Wohnung jetzt aus?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_59",
+   "s": "Was schreibt Eva über das Sofa?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_60",
+   "s": "Eva möchte Karim einladen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_61",
+   "s": "Wann und wozu?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_62",
+   "s": "Sie hören ein Interview.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_63",
+   "s": "Sie hören den Text zweimal.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_64",
+   "s": "Wählen Sie für die Aufgaben 16 bis 20 Ja oder Nein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_65",
+   "s": "Tim Becker hilft beim Umzug.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_66",
+   "s": "Im Dezember ziehen im Rosenweg viele Leute um.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_67",
+   "s": "Für einen Schrank müssen die Helfer die Treppe nehmen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_68",
+   "s": "Viele Leute packen ihre Lampen falsch ein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_69",
+   "s": "Der Tipp ist: Schreiben Sie Ihren Namen auf die Kartons.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_70",
+   "s": "Tim Becker bekommt für seine Hilfe kein Geld.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_71",
+   "s": "Sie sind umgezogen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_72",
+   "s": "Schreiben Sie eine SMS an Ihre Freundin Mia (20–30 Wörter).",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_73",
+   "s": "Schreiben Sie zu allen drei Punkten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_74",
+   "s": "Wo ist Ihre neue Wohnung?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_75",
+   "s": "Was steht oder hängt schon in der Wohnung?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_76",
+   "s": "Laden Sie Mia ein: Wann?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_77",
+   "s": "Was steht oder hängt schon?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_78",
+   "s": "Dativ: Das Sofa steht am Fenster.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_79",
+   "s": "Punkt 2: Mein Bild hängt an der Wand. · Die Kartons stehen noch im Flur.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_7_part1_part2_part3_80",
+   "s": "Punkt 3: Kannst du am Freitag um sechs kommen? · Komm doch am Samstag zu mir!",
+   "src": "part3.html"
+  }
+ ]
+}
