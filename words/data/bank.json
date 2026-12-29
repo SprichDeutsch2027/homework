@@ -961,6 +961,17 @@
 "s": "gemini"
 }
 ],
+"ampel": [
+{
+"w": "die Ampel",
+"t": [
+"свето",
+"світл"
+],
+"i": "img/lx/de18_U16_Starter_2026-12-29/ampel.webp",
+"s": "lesson"
+}
+],
 "amsel": [
 {
 "w": "die Amsel",
@@ -4120,6 +4131,15 @@
 ],
 "i": "img/bank/de/bruecke.webp",
 "s": "gemini"
+},
+{
+"w": "die Brücke",
+"t": [
+"мост",
+"міст"
+],
+"i": "img/lx/de18_U16_Starter_2026-12-29/bruecke.webp",
+"s": "lesson"
 }
 ],
 "buch": [
@@ -4242,6 +4262,14 @@
 ],
 "i": "img/bank/de/bus.webp",
 "s": "gemini"
+},
+{
+"w": "der Bus",
+"t": [
+"автоб"
+],
+"i": "img/lx/de18_U16_Starter_2026-12-29/bus.webp",
+"s": "lesson"
 }
 ],
 "butter": [
@@ -5709,6 +5737,16 @@
 ],
 "i": "img/bank/de/ecke.webp",
 "s": "gemini"
+},
+{
+"w": "die Ecke",
+"t": [
+"кут",
+"ріг",
+"угол"
+],
+"i": "img/lx/de18_U16_Starter_2026-12-29/ecke.webp",
+"s": "lesson"
 }
 ],
 "egoistisch": [
@@ -20395,6 +20433,18 @@
 "s": "gemini"
 }
 ],
+"schild": [
+{
+"w": "das Schild",
+"t": [
+"вивіс",
+"знак",
+"табли"
+],
+"i": "img/lx/de18_U16_Starter_2026-12-29/schild.webp",
+"s": "lesson"
+}
+],
 "schimpfen": [
 {
 "w": "schimpfen",
@@ -22929,6 +22979,15 @@
 ],
 "i": "img/bank/de/strasse.webp",
 "s": "gemini"
+},
+{
+"w": "die Straße",
+"t": [
+"вулиц",
+"улица"
+],
+"i": "img/lx/de18_U16_Starter_2026-12-29/strasse.webp",
+"s": "lesson"
 }
 ],
 "straßenbahn": [
