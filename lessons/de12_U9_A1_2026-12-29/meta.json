@@ -290,8 +290,9 @@
  ],
  "read": {
   "t": "Die Brille im Sofa",
-  "a": 0,
-  "v": 1
+  "a": 1,
+  "v": 2,
+  "n": 0
  },
  "talk": {
   "t": "Leonie braucht Möbel",
