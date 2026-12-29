@@ -1,0 +1,159 @@
+# Путешествия во времени (stadt/zeit.js). @ год|место|цена|хозяин-id|имя de|имя en|уровень|название de|en|uk|ru
+# G приветствие, D вещь (слово de|en|uk|ru|u|v|предложение de|en|uk|ru), T голос|вопрос — три честных ответа A, R загадка хозяина|…|слово (найти вещь), Z прощание. Порядок языков: de|en|uk|ru
+@ 1350|z1350|15|female-adult-06|Grete|Greta|A2|Mittelalter|Middle Ages|Середньовіччя|Средневековье
+G Seid gegrüßt! Du kommst zur rechten Zeit, heute ist Markttag.|Greetings! You've come at the right time. It's market day.|Вітаю тебе! Ти саме вчасно, сьогодні ринковий день.|Приветствую! Ты как раз вовремя, сегодня рыночный день.
+D der Brunnen|the well|криниця|колодец|.384|.66|Am Brunnen holt die ganze Stadt ihr Wasser.|The whole town gets its water from the well.|З криниці бере воду все місто.|Из колодца берёт воду весь город.
+D der Stoff|the cloth|тканина|ткань|.175|.58|Ein guter Stoff kostet mehr als eine Kuh.|Good cloth costs more than a cow.|Добра тканина коштує дорожче за корову.|Хорошая ткань стоит дороже коровы.
+D das Huhn|the chicken|курка|курица|.246|.683|Das Huhn läuft frei durch die Stadt.|The chicken runs around town freely.|Курка вільно бігає містом.|Курица свободно бегает по городу.
+D die Gans|the goose|гуска|гусь|.516|.66|Mit der Feder einer Gans schreibt man Briefe.|People write letters with a goose feather.|Гусячим пером пишуть листи.|Гусиным пером пишут письма.
+D die Burg|the castle|замок|замок|.634|.17|Auf der Burg wohnt der Graf mit seiner Familie.|The count lives in the castle with his family.|У замку живе граф із родиною.|В замке живёт граф с семьёй.
+D die Stadtmauer|the city wall|міський мур|городская стена|.597|.4|Die Stadtmauer schützt uns vor Räubern.|The city wall protects us from robbers.|Міський мур захищає нас від розбійників.|Городская стена защищает нас от разбойников.
+D das Heu|the hay|сіно|сено|.642|.595|Das Heu ist für die Pferde im Winter.|The hay is for the horses in winter.|Сіно — для коней на зиму.|Сено — для лошадей на зиму.
+D das Fass|the barrel|бочка|бочка|.74|.715|Im Fass ist Bier, das trinken hier sogar Kinder.|There's beer in the barrel. Even children drink it here.|У бочці пиво, тут його п’ють навіть діти.|В бочке пиво, здесь его пьют даже дети.
+D der Amboss|the anvil|ковадло|наковальня|.81|.7|Auf dem Amboss wird aus Eisen ein Messer.|On the anvil, iron becomes a knife.|На ковадлі залізо стає ножем.|На наковальне железо становится ножом.
+D das Schwert|the sword|меч|меч|.856|.516|Ein Schwert darf nur ein Ritter tragen.|Only a knight may carry a sword.|Меч може носити лише лицар.|Меч может носить только рыцарь.
+D der Schild|the shield|щит|щит|.879|.525|Der Schild ist aus Holz und Leder.|The shield is made of wood and leather.|Щит зроблено з дерева та шкіри.|Щит сделан из дерева и кожи.
+D die Fackel|the torch|смолоскип|факел|.907|.436|Ohne Fackel sieht man nachts die eigene Hand nicht.|Without a torch, you can't see your own hand at night.|Без смолоскипа вночі не видно власної руки.|Без факела ночью не видно собственной руки.
+T f|Deine Kleider sind seltsam! Woher kommst du?|Your clothes are strange! Where do you come from?|Яке дивне вбрання! Звідки ти?|Какая странная одежда! Откуда ты?
+A Aus einer Stadt, sehr weit weg.|From a town very far away.|З міста, дуже далеко звідси.|Из города, очень далеко отсюда.
+A Aus der Zukunft, aber sag es niemandem!|From the future, but don't tell anyone!|З майбутнього, але нікому не кажи!|Из будущего, но никому не говори!
+A Von hier, nur ein paar Jahre später.|From here, just a few years later.|Звідси, тільки на кілька років пізніше.|Отсюда, только на несколько лет позже.
+T f|Bei Sonnenuntergang schließt das Stadttor. Wo schläfst du heute Nacht?|The city gate closes at sunset. Where will you sleep tonight?|Коли сяде сонце, міську браму зачинять. Де ти ночуватимеш?|Когда сядет солнце, городские ворота закроют. Где ты будешь ночевать?
+A Im Gasthaus, wenn noch ein Bett frei ist.|At the inn, if there's a bed free.|У заїзді, якщо є вільне ліжко.|На постоялом дворе, если есть свободная кровать.
+A Im Heu, das ist warm und kostet nichts.|In the hay. It's warm and it's free.|У сіні: тепло й безкоштовно.|В сене: тепло и бесплатно.
+A Dann muss ich vorher nach Hause.|Then I have to go home before that.|Тоді мені треба додому раніше.|Тогда мне надо домой раньше.
+T f|Wir essen zweimal am Tag Brei und Brot. Und ihr?|We eat porridge and bread twice a day. What about you?|Ми двічі на день їмо кашу й хліб. А ви?|Мы два раза в день едим кашу и хлеб. А вы?
+A Fast dasselbe, nur mit Kaffee.|Almost the same, but with coffee.|Майже те саме, тільки з кавою.|Почти то же самое, только с кофе.
+A Kartoffeln! Aber die kennt ihr noch nicht.|Potatoes! But you don't know those yet.|Картоплю! Але ви її ще не знаєте.|Картошку! Но вы её ещё не знаете.
+A Dreimal, und dazwischen auch noch etwas Süßes.|Three times, plus something sweet in between.|Тричі, а між тим ще й щось солодке.|Три раза, а между этим ещё и что-то сладкое.
+R Es wird dunkel. Was zünden wir an?|It's getting dark. What do we light?|Темніє. Що запалимо?|Темнеет. Что зажжём?|die Fackel
+R Der Schmied hat Durst. Wohin geht er mit dem Eimer?|The blacksmith is thirsty. Where does he take his bucket?|Коваль хоче пити. Куди він іде з відром?|Кузнец хочет пить. Куда он идёт с ведром?|der Brunnen
+R Räuber kommen! Hinter was sind wir sicher?|Robbers are coming! What keeps us safe?|Розбійники! За чим ми в безпеці?|Разбойники! За чем мы в безопасности?|die Stadtmauer
+R Der Ritter schützt damit seine Brust. Was braucht er?|The knight protects his chest with it. What does he need?|Лицар прикриває ним груди. Що йому треба?|Рыцарь прикрывает им грудь. Что ему нужно?|der Schild
+Z Leb wohl! Und wenn du wiederkommst, bring diese Kartoffeln mit.|Farewell! And if you come back, bring those potatoes.|Прощавай! А як повернешся, принеси тієї картоплі.|Прощай! А если вернёшься, принеси той картошки.
+@ 1520|z1520|15|gardener-male-01|Meister Johann|Master John|B1|Buchdruck|The printing press|Друкарство|Книгопечатание
+G Komm herein, aber fass nichts an! Die Farbe ist noch nass.|Come in, but don't touch anything! The ink is still wet.|Заходь, але нічого не чіпай! Фарба ще мокра.|Заходи, но ничего не трогай! Краска ещё мокрая.
+D die Druckerpresse|the printing press|друкарський верстат|печатный станок|.269|.385|Die Druckerpresse schafft zweihundert Seiten in der Stunde.|The printing press makes two hundred pages an hour.|Друкарський верстат робить двісті сторінок за годину.|Печатный станок делает двести страниц в час.
+D der Buchstabe|the letter|літера|буква|.045|.555|Jeder Buchstabe ist aus Blei und steht verkehrt herum.|Every letter is made of lead and stands backwards.|Кожна літера зі свинцю й стоїть навиворіт.|Каждая буква из свинца и стоит наоборот.
+D die Farbe|the ink|фарба|краска|.112|.62|Die Farbe mischen wir selbst aus Ruß und Öl.|We mix the ink ourselves from soot and oil.|Фарбу змішуємо самі із сажі та олії.|Краску смешиваем сами из сажи и масла.
+D das Papier|the paper|папір|бумага|.246|.066|Das Papier hängt eine Nacht lang zum Trocknen.|The paper hangs up to dry overnight.|Папір сохне на мотузці цілу ніч.|Бумага сохнет на верёвке целую ночь.
+D das Fenster|the window|вікно|окно|.41|.357|Durch das Fenster kommt wenig Licht herein.|Not much light comes in through the window.|Крізь вікно проходить мало світла.|Через окно проходит мало света.
+D die Truhe|the chest|скриня|сундук|.563|.608|In der Truhe liegen die fertigen Bücher.|The finished books are in the chest.|У скрині лежать готові книжки.|В сундуке лежат готовые книги.
+D die Schürze|the apron|фартух|фартук|.668|.503|Die Schürze aus Leder schützt vor Flecken.|The leather apron protects against stains.|Шкіряний фартух захищає від плям.|Кожаный фартук защищает от пятен.
+D die Sanduhr|the hourglass|пісочний годинник|песочные часы|.836|.267|Die Sanduhr läuft genau eine Stunde.|The hourglass runs for exactly one hour.|Пісочний годинник іде рівно годину.|Песочные часы идут ровно час.
+D die Feder|the quill|перо|перо|.813|.41|Mit der Feder schrieb man früher jedes Buch ab.|People used to copy every book with a quill.|Раніше кожну книжку переписували пером.|Раньше каждую книгу переписывали пером.
+D das Buch|the book|книжка|книга|.81|.516|Dieses Buch ist so schwer wie ein Kind.|This book is as heavy as a child.|Ця книжка важка, як дитина.|Эта книга тяжёлая, как ребёнок.
+D der Hocker|the stool|табурет|табурет|.728|.79|Auf dem Hocker sitzt sonst mein Lehrling.|My apprentice usually sits on the stool.|На табуреті зазвичай сидить мій учень.|На табурете обычно сидит мой ученик.
+D die Kerze|the candle|свічка|свеча|.0985|.258|Eine Kerze ist teuer, wir löschen sie oft.|A candle is expensive, so we often put it out.|Свічка дорога, ми її часто гасимо.|Свеча дорогая, мы её часто гасим.
+T m|Bald können alle Leute Bücher lesen. Ist das gut oder gefährlich?|Soon everybody will be able to read books. Is that good or dangerous?|Скоро всі зможуть читати книжки. Це добре чи небезпечно?|Скоро все смогут читать книги. Это хорошо или опасно?
+A Gut, dann denkt jeder selbst nach.|Good, then everyone thinks for themselves.|Добре: тоді кожен думатиме сам.|Хорошо: тогда каждый будет думать сам.
+A Beides, es kommt auf das Buch an.|Both. It depends on the book.|І те, і те: залежить від книжки.|И то, и другое: зависит от книги.
+A Gefährlich nur für schlechte Herrscher.|Only dangerous for bad rulers.|Небезпечно лише для поганих правителів.|Опасно только для плохих правителей.
+T m|Wie lange dauert es bei euch, bis alle eine Nachricht kennen?|Where you come from, how long does it take until everyone knows the news?|Скільки часу у вас минає, доки новину дізнаються всі?|Сколько у вас проходит времени, пока новость узнают все?
+A Eine Minute, manchmal weniger.|One minute, sometimes less.|Хвилина, інколи менше.|Минута, иногда меньше.
+A Zu schnell, oft stimmt sie gar nicht.|Too fast. Often it isn't even true.|Замало: часто вона й неправдива.|Слишком мало: часто она и неправдивая.
+A Das würdest du mir nicht glauben!|You wouldn't believe me!|Ти мені не повіриш!|Ты мне не поверишь!
+T m|Ich darf ein Buch über dein Leben drucken. Wie soll es heißen?|Let me print a book about your life. What should it be called?|Дозволь надрукувати книжку про твоє життя. Як вона зватиметься?|Разреши напечатать книгу о твоей жизни. Как она будет называться?
+A „Ein neuer Anfang“.|"A New Beginning."|«Новий початок».|«Новое начало».
+A „Tausend Wörter und ein Koffer“.|"A Thousand Words and a Suitcase."|«Тисяча слів і валіза».|«Тысяча слов и чемодан».
+A Lass die ersten Seiten lieber leer.|Better leave the first pages blank.|Краще лиши перші сторінки порожніми.|Лучше оставь первые страницы пустыми.
+R Mein Hemd ist schon wieder schwarz! Was habe ich vergessen?|My shirt is black again! What did I forget?|Сорочка знову чорна! Що я забув надягти?|Рубашка опять чёрная! Что я забыл надеть?|die Schürze
+R Die Pause ist gleich vorbei. Woran sehe ich das?|The break is almost over. What tells me that?|Перерва майже скінчилася. З чого я це бачу?|Перерыв почти закончился. По чему я это вижу?|die Sanduhr
+R Wohin legen wir die fertigen Bücher?|Where do we put the finished books?|Куди покладемо готові книжки?|Куда положим готовые книги?|die Truhe
+R Im Wort fehlt ein A. Was suche ich?|There's an A missing in this word. What am I looking for?|У слові бракує «А». Що я шукаю?|В слове не хватает «А». Что я ищу?|der Buchstabe
+Z Nimm diese Seite mit! Sie ist die erste, die heute gelungen ist.|Take this page with you! It's the first good one today.|Візьми цю сторінку! Вона перша, що сьогодні вдалася.|Возьми эту страницу! Она первая, что сегодня получилась.
+@ 1810|z1810|15|male-adult-03|Postmeister Adam|Postmaster Adam|A2|Postkutsche|The stagecoach|Поштова карета|Почтовая карета
+G Guten Abend! Die Kutsche nach Weimar fährt in einer Stunde. Oder in zwei.|Good evening! The coach to Weimar leaves in an hour. Or two.|Добрий вечір! Карета до Веймара вирушає за годину. Або за дві.|Добрый вечер! Карета в Веймар отправляется через час. Или через два.
+D die Kutsche|the coach|карета|карета|.556|.49|Die Kutsche braucht drei Tage bis Berlin.|The coach takes three days to Berlin.|До Берліна карета їде три дні.|До Берлина карета едет три дня.
+D das Pferd|the horse|кінь|лошадь|.246|.53|Das Pferd ist müde und bekommt jetzt Hafer.|The horse is tired and gets oats now.|Кінь утомився, зараз отримає вівса.|Лошадь устала, сейчас получит овса.
+D der Sattel|the saddle|сідло|седло|.097|.522|Ohne Sattel reiten nur die Kinder.|Only children ride without a saddle.|Без сідла їздять лише діти.|Без седла ездят только дети.
+D das Hufeisen|the horseshoe|підкова|подкова|.02|.437|Ein Hufeisen an der Tür bringt Glück.|A horseshoe on the door brings good luck.|Підкова на дверях приносить щастя.|Подкова на двери приносит счастье.
+D die Laterne|the lantern|ліхтар|фонарь|.415|.377|Die Laterne brennt mit Öl.|The lantern burns oil.|У ліхтарі горить олія.|В фонаре горит масло.
+D das Posthorn|the post horn|поштовий ріжок|почтовый рожок|.414|.456|Wenn das Posthorn klingt, laufen alle auf die Straße.|When the post horn sounds, everyone runs outside.|Коли лунає ріжок, усі вибігають надвір.|Когда звучит рожок, все выбегают на улицу.
+D die Stiefel|the boots|чоботи|сапоги|.357|.598|Die Stiefel sind bis zum Knie voller Schlamm.|The boots are muddy up to the knee.|Чоботи по коліна в болоті.|Сапоги по колено в грязи.
+D der Koffer|the suitcase|валіза|чемодан|.448|.608|Der Koffer wird oben auf dem Dach festgebunden.|The suitcase gets tied to the roof.|Валізу прив’язують згори на даху.|Чемодан привязывают сверху на крыше.
+D der Zylinder|the top hat|циліндр|цилиндр|.754|.578|Einen Zylinder trägt man nur auf der Reise in die Stadt.|You only wear a top hat for a trip to town.|Циліндр надягають лише для поїздки в місто.|Цилиндр надевают только для поездки в город.
+D die Bank|the bench|лава|скамейка|.85|.62|Auf dieser Bank warten die Gäste oft bis Mitternacht.|Guests often wait on this bench until midnight.|На цій лаві гості часто чекають до півночі.|На этой скамейке гости часто ждут до полуночи.
+D der Eimer|the bucket|відро|ведро|.895|.76|Der Eimer ist für die Pferde, nicht für die Gäste.|The bucket is for the horses, not for the guests.|Відро для коней, а не для гостей.|Ведро для лошадей, а не для гостей.
+D die Wasserpumpe|the water pump|водяна помпа|водяной насос|.933|.648|Die Wasserpumpe ist im Winter oft gefroren.|The water pump often freezes in winter.|Узимку помпа часто замерзає.|Зимой насос часто замерзает.
+T m|Der Weg ist lang und das Rad wackelt. Möchten Sie trotzdem mitfahren?|It's a long way and the wheel is wobbly. Would you still like to come along?|Дорога довга, а колесо хитається. Все одно поїдете?|Дорога длинная, а колесо шатается. Всё равно поедете?
+A Ja, aber ich sitze oben, in der frischen Luft.|Yes, but I'll sit up top in the fresh air.|Так, але сяду нагорі, на свіжому повітрі.|Да, но сяду наверху, на свежем воздухе.
+A Reparieren Sie zuerst das Rad, bitte.|Please fix the wheel first.|Спершу полагодьте, будь ласка, колесо.|Сначала почините, пожалуйста, колесо.
+A Zu Fuß bin ich vermutlich schneller.|I'm probably faster on foot.|Пішки, мабуть, буде швидше.|Пешком, наверное, будет быстрее.
+T m|Ein Brief nach Wien kostet einen halben Tageslohn. Wem würden Sie schreiben?|A letter to Vienna costs half a day's wages. Who would you write to?|Лист до Відня коштує пів денного заробітку. Кому б ви написали?|Письмо в Вену стоит половину дневного заработка. Кому бы вы написали?
+A Meiner Mutter, sie macht sich Sorgen.|My mother. She worries.|Мамі, вона хвилюється.|Маме, она волнуется.
+A Einem alten Freund, dem ich etwas schulde.|An old friend I owe something.|Давньому другові, у якого я в боргу.|Старому другу, у которого я в долгу.
+A Niemandem, ich komme lieber selbst vorbei.|Nobody. I'd rather visit in person.|Нікому, краще приїду особисто.|Никому, лучше приеду лично.
+T m|Ein Kind hat sein erstes Buch bekommen und liest seit Stunden. Was las man Ihnen früher vor?|A child got his first book and has been reading for hours. What did people read to you when you were little?|Дитина отримала першу книжку й читає вже кілька годин. А що читали вам у дитинстві?|Ребёнок получил первую книгу и читает уже несколько часов. А что читали вам в детстве?
+A Märchen, jeden Abend dasselbe.|Fairy tales, the same one every night.|Казки, щовечора ту саму.|Сказки, каждый вечер одну и ту же.
+A Nichts, bei uns wurde gesungen.|Nothing. We sang instead.|Нічого, у нас співали.|Ничего, у нас пели.
+A Abenteuer von Piraten und Inseln.|Adventures about pirates and islands.|Пригоди про піратів і острови.|Приключения про пиратов и острова.
+R Der Kutscher will abfahren! Womit ruft er die Leute?|The coachman wants to leave! What does he use to call people?|Кучер хоче рушати! Чим він кличе людей?|Кучер хочет ехать! Чем он зовёт людей?|das Posthorn
+R Das Pferd hat Durst. Was füllen wir?|The horse is thirsty. What do we fill?|Кінь хоче пити. Що наповнимо?|Лошадь хочет пить. Что наполним?|der Eimer
+R Es regnet seit Tagen. Was zieht der Reiter an?|It's been raining for days. What does the rider put on?|Дощить кілька днів. Що взуває вершник?|Дождь идёт несколько дней. Что надевает всадник?|die Stiefel
+R Was nagelt man für das Glück an die Tür?|What do people nail to the door for luck?|Що прибивають до дверей на щастя?|Что прибивают к двери на счастье?|das Hufeisen
+Z Gute Reise! Und falls Sie Räuber treffen: Der Zylinder ist wertlos.|Have a good trip! And if you meet robbers: the top hat is worthless.|Щасливої дороги! А як зустрінете розбійників: циліндр нічого не вартий.|Счастливого пути! А если встретите разбойников: цилиндр ничего не стоит.
+@ 1895|z1895|20|male-alt-03|Bahnhofsvorsteher Wilhelm|Stationmaster William|B1|Dampf und Eisen|Steam and iron|Пара й залізо|Пар и железо
+G Willkommen! Seit zwei Jahren zeigen alle Uhren im Land dieselbe Zeit. Welch ein Fortschritt!|Welcome! For two years now, all the clocks in the country have shown the same time. What progress!|Вітаю! Уже два роки всі годинники країни показують той самий час. Який поступ!|Добро пожаловать! Уже два года все часы страны показывают одно время. Какой прогресс!
+D die Lokomotive|the steam engine|паротяг|паровоз|.82|.49|Die Lokomotive fährt schneller als jedes Pferd.|The steam engine is faster than any horse.|Паротяг їде швидше за будь-якого коня.|Паровоз едет быстрее любой лошади.
+D der Dampf|the steam|пара|пар|.78|.37|Der Dampf ist heiß, treten Sie bitte zurück!|The steam is hot, please step back!|Пара гаряча, відійдіть, будь ласка!|Пар горячий, отойдите, пожалуйста!
+D die Kohle|the coal|вугілля|уголь|.6455|.734|Ohne Kohle bewegt sich hier gar nichts.|Nothing moves here without coal.|Без вугілля тут нічого не рушить.|Без угля здесь ничего не сдвинется.
+D die Schiene|the rail|рейка|рельс|.858|.79|Die Schiene reicht jetzt bis nach Hamburg.|The rail line now goes all the way to Hamburg.|Рейки тягнуться вже до Гамбурга.|Рельсы тянутся уже до Гамбурга.
+D die Glocke|the bell|дзвін|колокол|.929|.397|Die Glocke läutet dreimal vor der Abfahrt.|The bell rings three times before departure.|Перед відправленням дзвін б’є тричі.|Перед отправлением колокол бьёт трижды.
+D das Hochrad|the high-wheel bicycle|велосипед із великим колесом|велосипед с большим колесом|.134|.648|Wer vom Hochrad fällt, fällt tief.|If you fall off a high-wheel bicycle, you fall far.|Хто падає з такого велосипеда, той падає з висоти.|Кто падает с такого велосипеда, падает с высоты.
+D der Gepäckwagen|the luggage cart|візок для багажу|багажная тележка|.252|.615|Der Gepäckwagen ist für die Herrschaften aus der ersten Klasse.|The luggage cart is for the first-class passengers.|Візок — для пасажирів першого класу.|Тележка — для пассажиров первого класса.
+D die Gaslaterne|the gas lamp|газовий ліхтар|газовый фонарь|.304|.436|Die Gaslaterne zündet jeden Abend ein Mann mit einer Stange an.|Every evening a man with a pole lights the gas lamp.|Газовий ліхтар щовечора запалює чоловік із жердиною.|Газовый фонарь каждый вечер зажигает человек с шестом.
+D die Hutschachtel|the hatbox|коробка для капелюха|шляпная коробка|.348|.754|In der Hutschachtel reist ein Hut mit Federn.|A hat with feathers travels in the hatbox.|У коробці подорожує капелюх із пір’ям.|В коробке путешествует шляпа с перьями.
+D der Regenschirm|the umbrella|парасоля|зонт|.375|.7|Diesen Regenschirm hat gestern ein Dichter vergessen.|A poet left this umbrella here yesterday.|Цю парасолю вчора забув поет.|Этот зонт вчера забыл поэт.
+D der Telegraf|the telegraph|телеграф|телеграф|.418|.571|Der Telegraf schickt Wörter durch einen Draht.|The telegraph sends words through a wire.|Телеграф надсилає слова дротом.|Телеграф посылает слова по проводу.
+D die Uhr|the clock|годинник|часы|.489|.205|Nach dieser Uhr richtet sich die ganze Stadt.|The whole town goes by this clock.|За цим годинником живе все місто.|По этим часам живёт весь город.
+D die Blumen|the flowers|квіти|цветы|.578|.56|Die Blumen kauft man für die Ankunft, nicht für den Abschied.|You buy flowers for arrivals, not for goodbyes.|Квіти купують на зустріч, а не на прощання.|Цветы покупают на встречу, а не на прощание.
+T m|Manche Ärzte sagen, diese Geschwindigkeit macht krank. Fünfzig Kilometer in der Stunde! Haben Sie Angst?|Some doctors say this speed makes people ill. Thirty miles an hour! Are you afraid?|Деякі лікарі кажуть, що від такої швидкості хворіють. П’ятдесят кілометрів на годину! Вам не страшно?|Некоторые врачи говорят, что от такой скорости болеют. Пятьдесят километров в час! Вам не страшно?
+A Nein, daran gewöhnt man sich schnell.|No, you get used to it quickly.|Ні, до цього швидко звикаєш.|Нет, к этому быстро привыкаешь.
+A Ein wenig, ich halte mich lieber fest.|A little. I'd better hold on tight.|Трохи, краще міцно триматимуся.|Немного, лучше буду крепко держаться.
+A Mir geht es eher zu langsam.|Actually, it's a bit slow for me.|Як на мене, радше повільно.|Для меня это скорее медленно.
+T m|Ein Telegramm kostet pro Wort. Fassen Sie sich kurz: Was schreiben Sie nach Hause?|A telegram costs money for every word. Keep it short: what will you write home?|У телеграмі платять за кожне слово. Коротко: що напишете додому?|В телеграмме платят за каждое слово. Коротко: что напишете домой?
+A Gut angekommen, Brief folgt.|Arrived safely, letter to follow.|Доїзд добрий, лист згодом.|Доезд хороший, письмо следом.
+A Schickt bitte Geld.|Please send money.|Надішліть, будь ласка, грошей.|Пришлите, пожалуйста, денег.
+A Komme Sonntag, backt Kuchen.|Coming Sunday, bake a cake.|Буду в неділю, спечіть пиріг.|Буду в воскресенье, испеките пирог.
+T m|In den Fabriken arbeiten die Leute zwölf Stunden am Tag. Wie ist das zu Ihrer Zeit?|In the factories people work twelve hours a day. What's it like in your time?|На фабриках працюють по дванадцять годин на день. А як у ваш час?|На фабриках работают по двенадцать часов в день. А как в ваше время?
+A Acht Stunden, dafür haben sie lange gekämpft.|Eight hours. People fought for that for a long time.|Вісім годин, за це довго боролися.|Восемь часов, за это долго боролись.
+A Kürzer, aber viele nehmen die Arbeit mit nach Hause.|Shorter, but many take their work home.|Менше, але багато хто бере роботу додому.|Меньше, но многие берут работу домой.
+A Das hängt vom Beruf und vom Land ab.|It depends on the job and the country.|Це залежить від професії та країни.|Это зависит от профессии и страны.
+R Der Zug fährt gleich! Was läutet dreimal?|The train is about to leave! What rings three times?|Поїзд зараз рушить! Що б’є тричі?|Поезд сейчас тронется! Что бьёт трижды?|die Glocke
+R Der Heizer schwitzt. Womit füttert er das Feuer?|The fireman is sweating. What does he feed the fire?|Кочегар упрів. Чим він годує вогонь?|Кочегар вспотел. Чем он кормит огонь?|die Kohle
+R Eine Nachricht nach Berlin, in fünf Minuten! Womit?|A message to Berlin in five minutes! How?|Звістку до Берліна за п’ять хвилин! Чим?|Известие в Берлин за пять минут! Чем?|der Telegraf
+R Da oben sitzt ein junger Mann und zittert. Worauf fährt er?|A young man is sitting up there, trembling. What's he riding?|Угорі сидить юнак і тремтить. На чому він їде?|Наверху сидит юноша и дрожит. На чём он едет?|das Hochrad
+Z Bitte einsteigen! Pünktlich auf die Minute, darauf bin ich stolz.|All aboard! On time to the minute, and I'm proud of it.|Прошу до вагона! Хвилина в хвилину, цим я пишаюся.|Прошу в вагон! Минута в минуту, этим я горжусь.
+@ 1925|z1925|20|female-party-02|Lotte|Lottie|B1|Tanz auf dem Parkett|The roaring twenties|Танці двадцятих|Танцы двадцатых
+G Da bist du ja endlich! Die Kapelle fängt gleich an. Kannst du Charleston?|There you are at last! The band is about to start. Can you dance the Charleston?|Нарешті ти тут! Оркестр зараз почне. Умієш танцювати чарльстон?|Наконец ты здесь! Оркестр сейчас начнёт. Умеешь танцевать чарльстон?
+D das Grammofon|the gramophone|грамофон|граммофон|.907|.437|Das Grammofon spielt, wenn die Kapelle Pause macht.|The gramophone plays while the band takes a break.|Грамофон грає, коли оркестр відпочиває.|Граммофон играет, когда оркестр отдыхает.
+D der Flügel|the grand piano|рояль|рояль|.455|.476|Am Flügel sitzt heute ein berühmter Komponist.|A famous composer is at the grand piano tonight.|За роялем сьогодні відомий композитор.|За роялем сегодня известный композитор.
+D das Saxofon|the saxophone|саксофон|саксофон|.528|.53|Meine Großmutter findet das Saxofon unanständig.|My grandmother finds the saxophone indecent.|Моя бабуся вважає саксофон непристойним.|Моя бабушка считает саксофон неприличным.
+D die Noten|the sheet music|ноти|ноты|.6|.47|Die Noten braucht hier niemand, alle improvisieren.|Nobody needs sheet music here. Everyone improvises.|Ноти тут нікому не потрібні: усі імпровізують.|Ноты здесь никому не нужны: все импровизируют.
+D der Kronleuchter|the chandelier|люстра|люстра|.478|.08|Der Kronleuchter hat schon elektrisches Licht.|The chandelier already has electric light.|У люстрі вже електричне світло.|В люстре уже электрический свет.
+D der Vorhang|the curtain|завіса|занавес|.373|.4|Hinter dem Vorhang warten die Tänzerinnen.|The dancers are waiting behind the curtain.|За завісою чекають танцівниці.|За занавесом ждут танцовщицы.
+D der Spiegel|the mirror|дзеркало|зеркало|.093|.304|Im Spiegel sieht man heimlich, wer wen anlächelt.|In the mirror you can secretly see who's smiling at whom.|У дзеркалі потайки видно, хто кому всміхається.|В зеркале тайком видно, кто кому улыбается.
+D das Telefon|the telephone|телефон|телефон|.0425|.622|Mit dem Telefon ruft man einen anderen Tisch an.|You use the telephone to call another table.|Телефоном дзвонять до іншого столика.|По телефону звонят другому столику.
+D der Zylinder|the top hat|циліндр|цилиндр|.121|.624|Der Zylinder gehört einem Herrn, der nicht tanzen will.|The top hat belongs to a gentleman who doesn't want to dance.|Циліндр належить панові, який не хоче танцювати.|Цилиндр принадлежит господину, который не хочет танцевать.
+D die Perlenkette|the string of pearls|перлове намисто|жемчужное ожерелье|.101|.688|Die Perlenkette ist lang, das ist jetzt modern.|The string of pearls is long. That's the fashion now.|Намисто довге: тепер така мода.|Ожерелье длинное: теперь такая мода.
+D der Sekt|the champagne|шампанське|шампанское|.0925|.6|Der Sekt ist kalt und die Nacht ist jung.|The champagne is cold and the night is young.|Шампанське холодне, а ніч лише почалася.|Шампанское холодное, а ночь только началась.
+D die Federboa|the feather boa|боа з пір’я|боа из перьев|.205|.73|Die Federboa kitzelt an der Nase.|The feather boa tickles your nose.|Боа з пір’я лоскоче ніс.|Боа из перьев щекочет нос.
+D die Tanzfläche|the dance floor|танцмайданчик|танцпол|.36|.8|Vor Mitternacht ist auf der Tanzfläche kein Platz.|Before midnight there's no room on the dance floor.|До півночі на танцмайданчику немає місця.|До полуночи на танцполе нет места.
+T f|Ich habe mir gestern die Haare ganz kurz schneiden lassen. Mein Vater spricht nicht mehr mit mir! Was sagst du?|I had my hair cut really short yesterday. My father won't talk to me anymore! What do you think?|Учора я коротко підстриглася. Батько зі мною не розмовляє! Що скажеш?|Вчера я коротко подстриглась. Отец со мной не разговаривает! Что скажешь?
+A Es steht dir ausgezeichnet!|It looks fantastic on you!|Тобі дуже личить!|Тебе очень идёт!
+A Er gewöhnt sich daran, gib ihm eine Woche.|He'll get used to it. Give him a week.|Він звикне, дай йому тиждень.|Он привыкнет, дай ему неделю.
+A Es sind deine Haare, nicht seine.|It's your hair, not his.|Це твоє волосся, а не його.|Это твои волосы, а не его.
+T f|Das Tischtelefon klingelt! Tisch neun möchte mit dir tanzen. Was antwortest du?|The table telephone is ringing! Table nine wants to dance with you. What do you say?|Дзвонить телефон на столику! Дев’ятий столик запрошує тебе на танець. Що відповіси?|Звонит телефон на столике! Девятый столик приглашает тебя на танец. Что ответишь?
+A Gern, aber nur einen Walzer!|Sure, but only a waltz!|Залюбки, але лише вальс!|С удовольствием, но только вальс!
+A Danke, meine Schuhe tun mir weh.|Thank you, but my shoes hurt.|Дякую, але мені тиснуть туфлі.|Спасибо, но мне жмут туфли.
+A Wer spricht denn da, bitte?|Who's calling, please?|А хто це, перепрошую?|А кто это, простите?
+T f|Alle sagen, so gut wird es nie wieder. Glaubst du das auch?|Everyone says it'll never be this good again. Do you believe that, too?|Усі кажуть: так добре вже ніколи не буде. Ти теж так гадаєш?|Все говорят: так хорошо уже никогда не будет. Ты тоже так думаешь?
+A Jede Zeit hat ihre Musik.|Every age has its music.|Кожен час має свою музику.|У каждого времени своя музыка.
+A Genieß diese Nacht, frag nicht nach morgen.|Enjoy tonight, don't ask about tomorrow.|Насолоджуйся цією ніччю, не питай про завтра.|Наслаждайся этой ночью, не спрашивай о завтра.
+A Doch, aber dazwischen kommen schwere Jahre.|It will be, but there are hard years in between.|Буде, але перед тим настануть важкі роки.|Будет, но перед этим придут тяжёлые годы.
+R Mir ist kalt an den Schultern. Was reichst du mir?|My shoulders are cold. What do you hand me?|Мені холодно в плечі. Що ти мені подаси?|У меня мёрзнут плечи. Что ты мне подашь?|die Federboa
+R Die Musiker machen Pause. Was spielt jetzt?|The musicians are on a break. What plays now?|Музиканти відпочивають. Що грає тепер?|Музыканты отдыхают. Что играет теперь?|das Grammofon
+R Der Herr an Tisch neun schaut herüber! Wo sehe ich ihn, ohne mich umzudrehen?|The gentleman at table nine is looking over! Where can I see him without turning around?|Пан за дев’ятим столиком дивиться сюди! Де я побачу його, не обертаючись?|Господин за девятым столиком смотрит сюда! Где я увижу его, не оборачиваясь?|der Spiegel
+R Gleich beginnt die Show! Was geht auf?|The show's about to start! What opens?|Зараз почнеться вистава! Що відкриється?|Сейчас начнётся представление! Что откроется?|der Vorhang
+Z Komm bald wieder! Und lass den Hut hier, der steht mir besser.|Come back soon! And leave the hat here, it looks better on me.|Повертайся швидше! І лиши капелюх, мені він личить більше.|Возвращайся скорее! И оставь шляпу, мне она идёт больше.

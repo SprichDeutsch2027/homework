@@ -440,6 +440,28 @@ for fn in('leben1','leben2','leben3','leben4'):
 for tl in LB:
     assert all(len(x['a'])==3 for g in LB[tl]['g'].values() for x in g['t']),tl
     json.dump(LB[tl],open(R+f'stadt/t/{tl}/leben.json','w'),ensure_ascii=False,separators=(',',':'))
+# путешествия во времени (zeiten1–3.txt) → stadt/t/<язык>/z<год>.json, список — I['zeit']
+ZT=[];z_=None
+for fn in('zeiten1','zeiten2','zeiten3'):
+    for n,l in enumerate(open(R+f'tools/stadt/{fn}.txt',encoding='utf8'),1):
+        l=l.rstrip('\n')
+        if not l.strip() or l[0]=='#': continue
+        k,r=l[0],l[2:].split('|');soll={'@':11,'G':4,'D':10,'T':5,'A':4,'R':5,'Z':4}[k];assert len(r)==soll,(fn,n,len(r))
+        if k=='@':
+            v='f' if 'female' in r[3] or 'child' in r[3] else 'm';z_={tl:{'jahr':int(r[0]),'ort':r[1],'preis':int(r[2]),'wirt':[r[3],r[4+i]],'v':v,'lv':r[6],'n':[r[7+i],r[9],r[10]],'d':[],'t':[],'r':[]} for i,tl in enumerate(('de','en'))};ZT.append(z_);continue
+        for i,(tl,f) in enumerate((('de',D_),('en',E_))):
+            z=z_[tl]
+            if k in 'GZ': z['da' if k=='G' else 'ende']=f(r);T.append([tl,z['v'],f(r)[0]])
+            elif k=='D':
+                w=r[0] if tl=='de' else art_en(r[1]);z['d'].append([w,r[2],r[3],float(r[4]),float(r[5]),r[6+i],r[8],r[9]]);T+=[[tl,z['v'],r[6+i]],[tl,'f',w]]
+            elif k=='T': vv,*q=r;z['t'].append({'v':vv,'q':f(q),'a':[]});T.append([tl,z['v'],f(q)[0]])
+            elif k=='A': z['t'][-1]['a'].append(f(r));T.append([tl,'f',f(r)[0]])
+            else: j=[d[0] for d in z_['de']['d']].index(r[4]);z['r'].append([*f(r[:4]),j]);T.append([tl,z['v'],f(r[:4])[0]])
+for z_ in ZT:
+    for tl in z_:
+        z=z_[tl];assert len(z['t'])==3 and len(z['r'])==4 and 12<=len(z['d'])<=14 and all(len(t['a'])==3 for t in z['t']),(tl,z['jahr'],len(z['d']))
+        json.dump(z,open(R+f"stadt/t/{tl}/z{z['jahr']}.json",'w'),ensure_ascii=False,separators=(',',':'))
+I=json.load(open(R+'stadt/t/index_.json'));I['zeit']={tl:[[z[tl]['jahr'],z[tl]['ort'],z[tl]['preis'],z[tl]['n'],z[tl]['lv'],z[tl]['wirt']] for z in ZT if os.path.exists(R+f"stadt/o/{z[tl]['ort']}.json")] for tl in('de','en')};json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
 # занятия, где слово меняет происходящее (spiele.txt)
 SP={tl:{'s':{},'p':[],'o':[],'c':{}} for tl in('de','en')}
 for n,l in enumerate(open(R+'tools/stadt/spiele.txt',encoding='utf8'),1):
