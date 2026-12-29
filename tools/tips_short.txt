@@ -277,8 +277,8 @@ h: {слова||слова} | {порядок||порядок}
 und · aber · oder · denn · sondern | {кто||хто} + *V*
 deshalb · trotzdem · sonst · dann | *V* + {кто||хто}
 weil · dass · obwohl · wenn | {кто||хто} … *V*
-{перевод||переклад} | deshalb {поэтому||тому} · trotzdem {всё равно||все одно}
- | sonst {иначе||інакше} · denn {потому что||бо}
+deshalb · trotzdem | {поэтому · всё равно||тому · все одно}
+sonst · denn | {иначе · потому что||інакше · бо}
 
 ## de g-wortstellung
 t: V2 · TeKaMoLo
