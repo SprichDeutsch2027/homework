@@ -94,7 +94,9 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
                     # 25.12: подпись «es, ihn, sie — …» короче; Dativ ×20 в 2 уроках (a2_6 A2 2.4 «Tim passt überhaupt nicht die Hose» → «Die Hose passt Tim überhaupt nicht.», 2.8 gehören; сам 1) —
                     # по объяснению «После stehen, passen, gefallen, gehören — Dativ: Blau steht mir nicht.», «Тим — объект (кому?), подлежащее — die Hose»
                     ["passen, stehen, gefallen, gehören", "Die Hose passt Tim nicht. ({кому? — Tim||кому? — Tim}) · Blau steht mir nicht."]],
-          # 18.12 (вечер): отделяемая приставка в длинном предложении ×7 (de90, de91, de54) — 29.12 строки перенесены в DE_ROWS["trennbar"]
+          # 18.12 (вечер): отделяемая приставка в длинном предложении ×7 (de90, de91, de54)
+          "trennbar": [["rausbringen", "Bei uns bringt ihn jeder einmal pro Woche raus."], ["aussehen", "Er sieht fast wie ein Student aus."],
+                       ["{приставка — в самый конец||префікс — у самий кінець}", "Ich schaue die Serie weiter."]],
           # 18.12 (вечер): wenig/weniger ×10 (a2_4) + so … wie / als ×3 (de54)
           "komparativ": [["wenig", "weniger", "am wenigsten"], ["{так же, как / чем||так само, як / ніж}", "so groß wie ihre Mutter", "größer als ihre Mutter"]],
           # 20.12: V2 после обстоятельства ×47 в 9 уроках (Starter–B1, сам исправил 2) — по объяснениям преподавателя «начинаем с Am Montag — сразу ist, потом das Wetter»
@@ -191,17 +193,6 @@ DE_ROWS = {
                      ["Dat. + Akk.", "Ich gebe dem Kind den Ball. · Ich gebe ihn dem Kind. · Ich gebe ihn ihm."],
                      # 28.12: + «но deshalb, trotzdem, sonst + gehe ich» — V2 после sonst/trotzdem в 3 уроках (см. konnektoren ниже)
                      ["Position 0", "und · aber · oder · denn · sondern + ich gehe ({но||але} deshalb · trotzdem · sonst + gehe ich)"]],
-    # 29.12: a2_2_A2 (тема — отделяемые глаголы) — g-trennbar + g-negation зажглись ×3 на 2.4, но нужного в таблице не было: V2 после обстоятельства
-    # «am Freitag Lena lädt alle Nachbarn ein», «wahrscheinlich Paul kommt später an», nicht перед приставкой «Tims Hunde kommen hoffentlich mit nicht»;
-    # 2.8: после модального «fahre / wegfahre» вместо wegfahren, неотделяемое «unter / untern…» → unternehmt. Строки 18.12 (rausbringen, aussehen, в конец) сохранены
-    "trennbar": [["aufstehen · anrufen", "Ich stehe früh auf. · Am Abend ruft Lena Paul an."],
-                 ["einkaufen · fernsehen · mitkommen", "Wir kaufen ein. · Er sieht fern. · Kommst du mit?"],
-                 ["rausbringen · aussehen", "Bei uns bringt ihn jeder einmal pro Woche raus. · Er sieht fast wie ein Student aus."],
-                 ["{приставка — в самый конец||префікс — у самий кінець}", "Ich schaue die Serie weiter."],
-                 ["{не с подлежащего: глагол, потом подлежащее||не з підмета: дієслово, потім підмет}", "Am Freitag lädt Lena alle Nachbarn ein. · Wahrscheinlich kommt Paul später an."],
-                 ["nicht {— перед приставкой||— перед префіксом}", "Hoffentlich kommen Tims Hunde nicht mit."],
-                 ["{с модальным — вместе, в конце||з модальним — разом, у кінці}", "Heute möchte ich nicht mehr wegfahren."],
-                 ["unternehmen · verstehen · bekommen {— не отделяются||— не відокремлюються}", "Was unternehmt ihr am Samstag?"]],
     # 28.12: связки — ошибки порядка после sonst / trotzdem в 3 уроках, у 3 учеников (сам исправил 0): de82_U15 B1 2.5 «sonst zu schwach das Signal ist»,
     # de89_U12 A2 2.5 «sonst verpasse das Konzert ich», de94_U15 B1 2.5 «der Sessel drei Flecken hat»; в таблице не было sonst, примеры были общие
     "konnektoren": [["und, aber, oder, denn, sondern", "…, denn ich bin müde. ({порядок не меняется||порядок не змінюється})"],
