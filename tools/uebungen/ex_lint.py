@@ -122,15 +122,19 @@ def mind(t, X):
     """Часть 3: 🎬 «Три дубля» (fx-takes) и 👂 «Вухо» (fx-ear) — REGELN, раздел 7"""
     for at, b in re.findall(r'<p\b([^>]*\bfx-takes\b[^>]*)>(.*?)</p>', t, re.S):
         K = re.findall(r'<span class="fx-tk"([^>]*)>(.*?)(?=<span class="fx-tk"|$)', b, re.S); v = lambda s, k: html.unescape((re.search(k + r'="([^"]*)"', s) or [0, ""])[1])
-        if len(K) not in (2, 3): X("3.15", f"сцен {len(K)}, нужно 3 (Starter — 2)")
-        if not re.fullmatch(r"\d+,\d+,\d+", v(at, "data-s")): X("3.15", "data-s — секунды трёх дублей: 30,30,45")
+        if len(K) != 3: X("3.15", f"пунктов {len(K)}, нужно 3 (30.12: не больше трёх, у каждого свой собеседник)")
+        if not re.fullmatch(r"\d+(,\d+){0,2}", v(at, "data-s")): X("3.15", "data-s — секунды каждого пункта: 30,30,30")
+        W = []
         for i, (k, s) in enumerate(K, 1):
             w = [z.strip() for z in v(k, "data-w").split("|") if z.strip()]; o = [[y.strip() for y in z.split(";") if y.strip()] for z in v(k, "data-o").split("|")]
-            if len(w) != 3 or len(set(w)) != 3: X("3.15", f"сцена {i}: нужно 3 разных слушателя в data-w")
-            if 'class="emo"' not in s: X("3.15", f"сцена {i}: нет эмодзи сцены (span.emo)")
-            if not 3 <= len(o[0]) <= 6: X("3.15", f"сцена {i}: опор в первом дубле {len(o[0])}, нужно 3–6")
-            if len(o) > 1 and (not o[1] or len(o[1]) >= len(o[0]) or not set(o[1]) <= set(o[0])): X("3.15", f"сцена {i}: во втором дубле остаётся часть опор первого, теми же словами")
-            if any(len(z.split()) > 4 for z in o[0]): X("3.15", f"сцена {i}: опора длиннее 4 слов — это уже готовая фраза")
+            if len(w) != 1: X("3.15", f"пункт {i}: нужен один собеседник, а не {len(w)}")
+            W += w[:1]
+            if 'class="emo"' not in s: X("3.15", f"пункт {i}: нет эмодзи сцены (span.emo)")
+            if len(o[0]) != 4: X("3.15", f"пункт {i}: слов {len(o[0])}, нужно 4")
+            if len(o) != 2 or len(o[1]) != 2: X("3.15", f"пункт {i}: дополнительных слов {len(o[1]) if len(o) > 1 else 0}, нужно 2")
+            if len(o) > 1 and set(o[0]) & set(o[1]): X("3.15", f"пункт {i}: дополнительное слово повторяет обязательное")
+            if any(len(z.split()) > 4 for g in o for z in g): X("3.15", f"пункт {i}: опора длиннее 4 слов — это уже готовая фраза")
+        if len(set(W)) != len(W): X("3.15", "собеседники повторяются")
     for at in re.findall(r'<p\b([^>]*\bfx-ear\b[^>]*)>', t):
         q = html.unescape((re.search(r'data-pair="([^"]*)"', at) or [0, ""])[1]); l = (re.search(r'data-tl="(\w+)"', at) or [0, "de"])[1]
         try: ix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "words", "audio", "pairs", "index.json"), encoding="utf-8"))
