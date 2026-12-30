@@ -51,7 +51,7 @@ export default {
     const h = new Headers({ ...H, "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000", ETag: o.httpEtag });
     if (req.headers.get("If-None-Match") === o.httpEtag) return new Response(null, { status: 304, headers: h });
     const R = o.range, off = R ? ("suffix" in R && R.suffix != null ? Math.max(0, o.size - R.suffix) : R.offset || 0) : 0, len = R ? (R.length != null ? Math.min(R.length, o.size - off) : o.size - off) : o.size, part = rg && len < o.size || rg && rg[1] === "0" && !rg[2];
-    h.set("Content-Length", String(rg ? len : o.size)); if (rg) h.set("Content-Range", `bytes ${off}-${off + len - 1}/${o.size}`);
+    h.set("Content-Length", String(rg ? len : o.size)); if (rg) h.set("Content-Range", "bytes " + off + "-" + (off + len - 1) + "/" + o.size);
     return new Response(req.method === "HEAD" ? null : o.body, { status: rg ? 206 : 200, headers: h });
   }
 };
