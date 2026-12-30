@@ -1,5 +1,31 @@
 [
 {
+"slug": "de18_U16_Starter_2026-12-29",
+"title": "Nach dem Weg fragen & Richtungen · урок 16",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-29",
+"date_h": "29.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de18_U16_Starter_2026-12-29.html",
+"for": [
+"211df91615de"
+],
+"read": {
+"t": "Wo ist der Bahnhof?",
+"a": 0,
+"v": 4
+},
+"talk": {
+"t": "Wo bin ich?",
+"a": 0,
+"v": 4
+}
+},
+{
 "slug": "de48_U8_B1_2026-12-29",
 "title": "Notfall: Hilfe rufen · урок 8",
 "stufe": "B1",
@@ -138,32 +164,6 @@
 "t": "Das WG-Casting",
 "a": 0,
 "v": 1
-}
-},
-{
-"slug": "de18_U16_Starter_2026-12-29",
-"title": "Nach dem Weg fragen & Richtungen · урок 16",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-29",
-"date_h": "29.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/de18_U16_Starter_2026-12-29.html",
-"for": [
-"211df91615de"
-],
-"read": {
-"t": "Wo ist der Bahnhof?",
-"a": 0,
-"v": 2
-},
-"talk": {
-"t": "Wo bin ich?",
-"a": 0,
-"v": 2
 }
 },
 {

@@ -50,8 +50,15 @@ with sync_playwright() as p:
                 c.evaluate("()=>['v2','g2','au'].forEach(id=>document.querySelectorAll('#'+id+' .opts').forEach((o,k)=>{if(k<3)o.querySelectorAll('.opt')[k%2].click()}))")
                 c.evaluate("()=>{const i=document.querySelector('#g1 input.inp');window.hwx.jump(i)}"); c.wait_for_timeout(1700)
                 c.evaluate("()=>{const i=document.querySelector('#g1 input.inp');i.focus();i.dispatchEvent(new FocusEvent('focusin',{bubbles:true}))}"); c.wait_for_timeout(700)
-                um = c.evaluate("()=>{const u=document.querySelector('.hwx-um');return !!u&&!u.hidden}"); no(um == de, "ä ö ü ß: " + ("нет" if de else "лишние в английском"))
-                if um: c.evaluate("()=>document.querySelectorAll('.hwx-um button')[2].click()"); no("ü" in c.evaluate("document.querySelector('#g1 input.inp').value"), "ü не вставилась")
+                # 30.12: буквы закрыты по умолчанию, открывает кнопка .hwx-uk; ни кнопка, ни буквы не лежат на полях и строках текста
+                um = c.evaluate("()=>{const u=document.querySelector('.hwx-um');return !!u&&!u.hidden}"); no(not um, "ä ö ü ß показаны без нажатия кнопки")
+                uk = c.evaluate("()=>{const k=[...document.querySelectorAll('.hwx-uk')].filter(x=>x.getClientRects().length),e=document.querySelector('#g1').closest('.ex');return k.findIndex(x=>x.matches('.rim')||e.contains(x))}"); no((uk >= 0) == de, "кнопка ä ö ü ß: " + ("нет" if de else "лишняя в английском"))
+                if uk >= 0:
+                    c.evaluate("n=>[...document.querySelectorAll('.hwx-uk')].filter(x=>x.getClientRects().length)[n].click()", uk); c.wait_for_timeout(300); no(c.evaluate("()=>document.querySelectorAll('.hwx-um button')[2].getClientRects().length>0"), "буквы не открылись")
+                    hid = c.evaluate("""()=>{const B=[...document.querySelectorAll('.hwx-uk,.hwx-um button')].map(x=>x.getBoundingClientRect()).filter(r=>r.width),T=[],e=document.querySelector('#g1').closest('.ex'),w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;
+                        while(n=w.nextNode()){if(!n.data.trim()||n.parentElement.closest('.hwx-uk,.hwx-um'))continue;const r=document.createRange();r.selectNodeContents(n);T.push(...r.getClientRects())}e.querySelectorAll('input,textarea').forEach(x=>T.push(x.getBoundingClientRect()));
+                        return B.filter(b=>T.some(t=>t.width&&Math.min(b.right,t.right)-Math.max(b.left,t.left)>2&&Math.min(b.bottom,t.bottom)-Math.max(b.top,t.top)>2)).length}"""); no(not hid, f"ä ö ü ß закрывают текст: {hid}")
+                    c.evaluate("()=>document.querySelectorAll('.hwx-um button')[2].click()"); no("ü" in c.evaluate("document.querySelector('#g1 input.inp').value"), "ü не вставилась")
                 else: c.evaluate("()=>{const i=document.querySelector('#g1 input.inp');i.value='q';i.dispatchEvent(new Event('input',{bubbles:true}))}")
             if REC and c.evaluate("!!document.getElementById('spgo')"):
                 c.evaluate("()=>window.hwx.jump(document.getElementById('spgo'))"); c.wait_for_timeout(1500); c.click("#spgo"); c.wait_for_timeout(2600); c.click("#spend"); c.wait_for_timeout(900)
