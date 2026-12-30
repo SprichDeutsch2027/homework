@@ -1,3 +1,4 @@
+import{uhrFix}from'./v/zeit.js?v=25';
 // Своя жизнь героя: кем работает, с кем живёт, что любит. Обычный день — утро дома, работа, дело после работы (тема, которую пора пройти), вечер, дом.
 // Тема приходит из жизни: запись в календаре зависит от семьи, работы и хобби; слова на работе и в хобби берутся из 750 тем курса, которые нужны именно этой жизни.
 const LK='sd_leben',les=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){return{}}};
@@ -5,7 +6,7 @@ export const held=()=>les().h||null;
 export function leben(X,BE){
   const{el,esc,tr,ui,St,G,misch,pause,redet,leer,unten,thema,stellen,PL,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch,MUENZE,ping}=X,FD={},r_=ui==='ru'?1:0,ue=a=>a[ui==='ru'?2:1]||'',de=()=>X.TL==='de';
   const sich=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}X.Ko?.melde?.()};
-  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/leben.json?v=24`).then(r=>r.json());
+  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/leben.json?v=25`).then(r=>r.json());
   const PAAR=[['female-adult-08','Clara','f'],['female-adult-15','Emilia','f'],['female-party-02','Naomi','f'],['female-adult-06','Amira','f'],['male-adult-02','David','m'],['male-adult-12','Samuel','m'],['male-adult-20','Felix','m'],['male-adult-17','Elias','m']],
     KIND=[['female-child-01','Mila'],['male-child-01','Leo'],['female-child-02','Yasmin'],['male-child-02','Noah']],bildP=id=>`stadt/w/p-${id}.webp`;
   const N=(d,e)=>de()?d:e||d.replace(/^Frau /,'Ms. ').replace(/^Herr /,'Mr. ');
@@ -48,7 +49,7 @@ export function leben(X,BE){
   const wer=(h,g,v)=>{const[a,b]=g.split('/');if(/^partner/.test(b)||a==='brief'&&h.p){const p=PAAR.find(p=>p[0]===h.p);return[p[0],p[1]]}if(b==='kind'){const k=h.k[Math.floor(Math.random()*h.k.length)];return KIND.find(q=>q[0]===k)}const w=WER[a==='beruf'?b:a==='hobby'?'hobby':'haus'][v];return[w[0],N(w[1])]};
   // слова этой жизни: темы работы или хобби не выше уровня ученика, сначала — чего ещё не было
   async function worte(th,nr){const r=RANG(X.ALLE.find(x=>!X.W.fertig(x[0]))?.[3]||'C1'),L=X.ALLE.filter(x=>th.includes(x[0]));let F=L.filter(x=>RANG(x[3])<=Math.max(r+(r<2?1:0),1));if(F.length<2)F=L.slice(0,2);const S=[F[nr%F.length],F[(nr*3+1)%F.length]].filter((x,i,a)=>x&&a.indexOf(x)===i),out=[];
-    for(const x of S){try{const z=await fetch(de()?`welt/t/${String(x[0]).padStart(3,'0')}.json?v=24`:`stadt/t/en/${String(x[0]).padStart(3,'0')}.json?v=24`).then(r=>r.ok?r.json():null);if(z)out.push(...(z.w?.length?z.w:(z.d||[]).map(d=>[d[0],d[1],d[2],d[5],-1,0,d[6],d[7],'n'])))}catch(e){}}return out}
+    for(const x of S){try{const z=await fetch(de()?`welt/t/${String(x[0]).padStart(3,'0')}.json?v=25`:`stadt/t/en/${String(x[0]).padStart(3,'0')}.json?v=25`).then(r=>r.ok?r.json():null);if(z)out.push(...(z.w?.length?z.w:(z.d||[]).map(d=>[d[0],d[1],d[2],d[5],-1,0,d[6],d[7],'n'])))}catch(e){}}return out}
   const reihen=L=>{const r=w=>({heute:0,bald:1.2,neu:1.6,kann:4})[X.W.stand(w[0])]+Math.random()*.9;return L.filter(w=>w[3]&&X.ohneDich(w)&&w[3]!==w[0]&&w[3].length<78).map(w=>[r(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
   const NAME={z:['Zuhause','Home','Дім','Дом'],j:['Arbeit','Work','Робота','Работа'],e:['Und dann …','And then…','Раптом','Вдруг'],w:['Termin','To do','Справа','Дело'],h:['Freizeit','Free time','Хобі','Хобби'],a:['Feierabend','Evening','Вечір','Вечер'],f:['Ben braucht Hilfe','Ben needs help','Бен просить перевірити записку','Бен просит проверить записку'],t:['Das Telefon klingelt','The phone rings','Дзвонить телефон','Звонит телефон'],r:['Eine Nachricht','A message','Передай новину','Передай новость'],s:['Handeln auf dem Markt','Haggling at the market','Торг на ринку','Торг на рынке'],g:['Besuch zu Hause','A guest at home','Гість удома','Гость дома'],k:['Einkaufen für Frau Schulz','Shopping for Mrs. Schulz','Покупки для пані Шульц','Покупки для госпожи Шульц'],b:['Neues vom Brief!','News about the letter!','Новина про лист!','Новость о письме!']};
   // календарь дня: что впереди и почему
@@ -58,7 +59,7 @@ export function leben(X,BE){
     if(X.brief.offen()&&o.n&&!o.p.some(p=>p[1]==='b')&&o.i<o.p.length&&o.p[o.p.length-1][1]==='a'){o.p.splice(-1,0,['19:30','b']);lbM(o)}
     if(!o.offen){const a=await kalender(h,D,o);if(me!==X.lauf)return;if(a==='neu'){if(await waehlen()){o=lb();o.p=null;lbM(o)}return tag()}if(!a)return X.karte()}
     const RD=await BE().daten();
-    while(true){o=lb();if(!o.p||o.i>=o.p.length)break;const p=o.p[o.i];const w=await station(p,h,D,RD,o);if(w==='weg')return;o=lb();o.i++;lbM(o);if(p[1]==='w'||p[1]==='b')break}
+    while(true){o=lb();if(!o.p||o.i>=o.p.length)break;const p=o.p[o.i];{const[a,b]=String(p[0]).split(':');uhrFix(b==null?null:+a+b/60)}const w=await station(p,h,D,RD,o);if(w==='weg')return;o=lb();o.i++;lbM(o);if(p[1]==='w'||p[1]==='b')break}
     o=lb();if(o.p&&o.i<o.p.length)return tag();return ende(o)}
   async function station(p,h,D,RD,o){const typ=p[1];if(typ==='w')return termin(p,h,D);if(typ==='f'||typ==='t'){const r=await X.extra2(typ==='f'?'ben':'anruf',{wo:'ab=leben',uhr:uhr(p[0]),weiter:tr('Далі: мій день','Дальше: мой день')});if(r==='ok')notier(typ==='f'?'ben':'anruf');return r}if(typ==='k')return einkauf(p,D,o);if(typ==='s'||typ==='g'){const r=await X.extra(typ==='s'?'basar':'gaeste',{wo:'ab=leben',uhr:uhr(p[0]),weiter:tr('Далі: мій день','Дальше: мой день')});if(r==='ok')notier(typ==='s'?'basar':'gast');return r}if(typ==='r')return nachricht(p,D,o);if(typ==='b'){if(!X.brief.offen())return'ok';X.neu('ab=leben');const o=lb();o.i++;lbM(o);X.tag=()=>{X.tag=null;tag()};zeitkarte(p,NAME.b[de()?0:1]);notier('brief');await pause(700);await schw(1);alleWeg();X.brief.szene();return'weg'}const me=X.neu('ab=leben');
     const x=(typ==='a'&&vomBrief(h,D))||waehle(D,typ==='z'?gruppen(h,'z'):typ==='a'?gruppen(h,'a'):typ==='e'?['e/alle']:typ==='j'?['beruf/'+h.b]:['hobby/'+p[2]]);if(!x)return;const g=D.g[x.g],t=x.t;

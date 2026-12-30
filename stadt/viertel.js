@@ -1,5 +1,5 @@
 // Улица, по которой ходят: настоящие стены с рельефом, мостовая, ярмарка, остановка. Ученик идёт сам (клавиши, касание земли) или рядом с жителем, оглядывается кругом, садится в транспорт. Картинки — tools/stadt/viertel.py.
-import{faerbe,stelle}from'./v/zeit.js?v=24';import{T,V,cl,mix}from'./buehne.js?v=24';import{GEHEN2,WORT2,bauplan,tueren2,hindernisse,worte2,verteile,ORTE,DINGE,SCHWAENE,verteileLux,LUX}from'./v/plan.js?v=24';import{mit,neu,schilder,altBlatt,boden,bodenMaske,BO}from'./v/neu.js?v=24';import{WORTV}from'./verkehr.js?v=24';mit({T,V});
+import{faerbe,stelle}from'./v/zeit.js?v=25';import{T,V,cl,mix}from'./buehne.js?v=25';import{GEHEN2,WORT2,bauplan,tueren2,hindernisse,worte2,verteile,ORTE,DINGE,SCHWAENE,verteileLux,LUX}from'./v/plan.js?v=25';import{mit,neu,schilder,altBlatt,boden,bodenMaske,BO}from'./v/neu.js?v=25';import{WORTV}from'./verkehr.js?v=25';mit({T,V});
 const O='stadt/v/',P2=Math.PI*2,url=p=>window.SDX?SDX(p):p,wink=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // стена: текстура, левый край → правый край (как видит прохожий), часть картинки u0–u1, зеркально, грубая
 const W_=[['e',-4.6,8,-4.6,-9],['a',-4.6,-9,-4.6,-29],['c',4.6,-10.5,4.6,8,0,1,1],['b',4.6,-29,4.6,-10.5],

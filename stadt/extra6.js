@@ -1,12 +1,12 @@
 // Два занятия, где важно, что скажет сам ученик (extra6.txt). «Моя правда» — житель расспрашивает ученика о нём самом: по содержанию ошибиться нельзя, форму поправляет житель; в следующий заход другой житель это вспоминает — иногда путает, и его надо поправить.
 // Ответы лежат только в этом браузере (localStorage st_wahr): в облако, в ошибки и в журнал они не попадают. «Два соседа спорят» — выслушать обоих, спросить каждого, предложить решение; что решено, то и видно на следующий день.
 // geh('wahrheit'|'nachbarn',{wo,uhr,weiter,nr,rueck}) → 'ok' | 'weg'
-import{T,V,cl}from'./buehne.js?v=24';import{deuten}from'./fehler.js?v=24';import{laden as dingeAtlas}from'./ding.js?v=24';import*as Kl from'./klang.js?v=24';
+import{T,V,cl}from'./buehne.js?v=25';import{deuten}from'./fehler.js?v=25';import{laden as dingeAtlas}from'./ding.js?v=25';import*as Kl from'./klang.js?v=25';
 const url=p=>window.SDX?SDX(p):p,bildUrl=p=>{const n=p.slice(2).split('#')[0];return url(p[0]==='w'?`stadt/w/${n}.webp`:`stadt/o/${n}_k.webp`)},marke=p=>p.split('#')[1]||'';
 const TROMP='<svg viewBox="0 0 60 40"><g fill="none" stroke="#D79A22" stroke-width="2.600" stroke-linecap="round"><path d="M5 17h33M12 17v7a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4v-7M19 12v14M24 12v14M29 12v14"/></g><path d="M36 17c7 0 10-3 13-8v16c-3-5-6-8-13-8z" fill="#F2BE4A" stroke="#D79A22" stroke-width="1.500"/><path d="M46 12l10-2.500v15L46 22z" fill="#C0392B"/></svg>',BALL='<svg viewBox="0 0 60 40"><circle cx="30" cy="20" r="14" fill="#FFD34D" stroke="#C98A12" stroke-width="2"/><path d="M18 14c8 5 16 5 24 0M18 27c8-5 16-5 24 0" fill="none" stroke="#C98A12" stroke-width="2"/></svg>',SCHLOSS='<svg viewBox="0 0 24 24"><path d="M7 11h10v8H7zM9 11V8a3 3 0 0 1 6 0v3"/></svg>';
 export function extra6(X){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,redet,leer,unten,stellen,PL,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch,MUENZE}=X,FD={},r_=ui==='ru'?1:0,ue=a=>a[ui==='ru'?2:1]||'',de=()=>X.TL==='de',NK='st_ex6',J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}},S_=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra6.json?v=24`).then(r=>r.json()),TON=t=>`<span lang="${X.TL}">${esc(t)}</span>`,DU=()=>tr('Ти','Ты');
+  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra6.json?v=25`).then(r=>r.json()),TON=t=>`<span lang="${X.TL}">${esc(t)}</span>`,DU=()=>tr('Ти','Ты');
   const zahl=k=>J(NK,{})[X.TL+k]||0,zahlM=k=>{const o=J(NK,{});o[X.TL+k]=(o[X.TL+k]||0)+1;S_(NK,o)};
   // «mit [meiner/meine/meinen] Familie» → верно целиком, начало, конец, варианты
   const teile=t=>{const i=t.indexOf('['),j=t.indexOf(']');if(i<0)return{t};const o=t.slice(i+1,j).split('/');return{t:t.slice(0,i)+o[0]+t.slice(j+1),a:t.slice(0,i),b:t.slice(j+1),o}},klein=t=>!de()&&/^I[ ']/.test(t)?t:t[0].toLowerCase()+t.slice(1);
