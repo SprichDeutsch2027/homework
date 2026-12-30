@@ -62,7 +62,10 @@ def run(br, two):
         tp.evaluate(fr + ".href = '%s'" % (SITE + les + "part2.html"))
         ok(f"{title}: другая Часть — оба ученика следом", at(s1, "part2.html") and at(s2, "part2.html"))
         tp.evaluate(fr + ".href = '%snotes.html'" % SITE); tp.wait_for_timeout(6000)
-        ok(f"{title}: заметки преподавателя — ученики на месте", at(s1, "part2.html", 500) and at(s2, "part2.html", 500))
+        ok(f"{title}: «Вести за собой» включена сама, заметки — оба следом", at(s1, "notes.html") and at(s2, "notes.html"))      # 30.12
+        tp.evaluate("document.querySelector('.mt-lead input').click()"); tp.evaluate(fr + ".href = '%sstats.html'" % SITE); tp.wait_for_timeout(6000)
+        ok(f"{title}: галочку снял — ученики на месте", at(s1, "notes.html", 500) and at(s2, "notes.html", 500))
+        tp.evaluate("document.querySelector('.mt-lead input').click()")
         # третий — только через «Пустить»
         s3c, s3, e3 = mk(br, True, srv); enter(s3)
         try: tp.wait_for_selector(".mt-knock", timeout=20000); kn = True
