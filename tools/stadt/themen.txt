@@ -101,7 +101,7 @@ D die Lampe|лампа|лампа|.772|.49|Die kleine Lampe macht warmes Licht.|
 D der Tisch|стіл|стол|.731|.556|Ist der Tisch noch frei?|Цей столик ще вільний?|Этот столик ещё свободен?
 D der Stuhl|стілець|стул|.769|.72|Kann ich den Stuhl nehmen?|Можна взяти цей стілець?|Можно взять этот стул?
 D das Fenster|вікно|окно|.616|.33|Wir sitzen gern am Fenster.|Ми любимо сидіти біля вікна.|Мы любим сидеть у окна.
-A Die Dame dort möchte ein Croissant. Zeigst du es mir?|Он та пані хоче круасан. Покажеш мені?|Вон та дама хочет круассан. Покажешь мне?|das Croissant
+A Die Dame dort möchte ein Croissant. Zeigen Sie es mir?|Он та пані хоче круасан. Покажете мені?|Вон та дама хочет круассан. Покажете мне?|das Croissant
 A Jemand hat etwas mit Butter und Salz bestellt.|Хтось замовив щось із маслом і сіллю.|Кто-то заказал что-то с маслом и солью.|die Brezel
 A Noch zwei Espresso! Wo mache ich die?|Ще два еспресо! Де я їх роблю?|Ещё два эспрессо! Где я их делаю?|die Kaffeemaschine
 A Der Gast hat Durst. Bring ihm etwas Wasser!|Гість хоче пити. Принеси йому води!|Гость хочет пить. Принеси ему воды!|das Glas

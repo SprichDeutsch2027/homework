@@ -363,7 +363,7 @@ D das Trinkgeld|the tip jar|банка для чайових|банка для �
 A Die Bedienung war so nett! Wohin mit den zwei Euro?|The server was so nice! Where do these two euros go?|Обслуговування таке приємне! Куди покласти дві монети?|Обслуживание такое приятное! Куда положить две монеты?|das Trinkgeld
 A Wie teuer ist der Kuchen eigentlich? Schau mal nach!|How much is the cake, anyway? Take a look!|Скільки взагалі коштує пиріг? Глянь!|Сколько вообще стоит пирог? Глянь!|die Speisekarte
 A Die Sonne ist zu stark für mich.|The sun is too strong for me.|Сонце для мене заяскраве.|Солнце для меня слишком яркое.|der Sonnenschirm
-A Wirf eine Münze hinein und wünsch dir etwas!|Throw in a coin and make a wish!|Кинь монетку й загадай бажання!|Брось монетку и загадай желание!|der Brunnen
+A Werfen Sie eine Münze hinein und wünschen Sie sich etwas!|Throw in a coin and make a wish!|Киньте монетку й загадайте бажання!|Бросьте монетку и загадайте желание!|der Brunnen
 A Wir wollen bar bezahlen. Wo tippt sie den Betrag ein?|We want to pay cash. Where does she type in the amount?|Ми платимо готівкою. Де вона вводить суму?|Мы платим наличными. Где она вводит сумму?|die Kasse
 Z Vielen Dank und einen schönen Abend noch!|Thank you very much and have a nice evening!|Щиро дякую й гарного вечора!|Большое спасибо и хорошего вечера!
 @ 59|cowork|fuss|female-adult-11:Mia|male-adult-06:Tim|Mia|Tim
@@ -823,7 +823,7 @@ A Ich hole mein Paket nachts um elf. Wo geht das?|I'll pick up my package at ele
 A Wir möchten zu Frau Nowak. Worauf drücken wir?|We'd like to see Mrs. Nowak. What do we press?|Нам до пані Новак. На що натиснути?|Нам к госпоже Новак. На что нажать?|die Klingel
 A Was hat der Bote geschrieben? Lies mal vor!|What did the delivery person write? Read it out loud!|Що написав кур’єр? Прочитай уголос!|Что написал курьер? Прочитай вслух!|der Zettel
 A Womit bringt der Bote zweihundert Pakete am Tag?|How does the delivery person bring two hundred packages a day?|Чим кур’єр возить двісті пакунків на день?|На чём курьер возит двести посылок в день?|der Lieferwagen
-A Post für dich! Wo sehen wir nach?|Mail for you! Where do we look?|Тобі пошта! Де глянемо?|Тебе почта! Где посмотрим?|der Briefkasten
+A Post für Sie! Wo sehen wir nach?|Mail for you! Where do we look?|Вам пошта! Де глянемо?|Вам почта! Где посмотрим?|der Briefkasten
 Z Gern geschehen! Nächstes Mal nehme ich es für Sie an.|You're welcome! Next time I'll take it for you.|Нема за що! Наступного разу візьму його за вас.|Не за что! В следующий раз приму её за вас.
 @ 69|imbiss|fuss|male-adult-17:Karim|male-adult-14:Herr Demir|Karim|Mr. Demir
 ? Hey! Ich habe solchen Hunger! Holen wir uns etwas auf die Hand?|Hey! I'm so hungry! Shall we get something to eat on the go?|Гей! Я такий голодний! Візьмемо щось із собою?|Эй! Я такой голодный! Возьмём что-нибудь с собой?
