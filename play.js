@@ -1537,8 +1537,9 @@
       const e = a.effect && a.effect.getComputedTiming().endTime, t = a.currentTime; if (!isFinite(e)) return; a.pause(); a.currentTime = e; T.push([a, t]) }) } catch (e) { }
     try { return ringFitDo(force, keepPlan) } finally { T.forEach(([a, t]) => { try { if (a.playState !== "idle") { a.currentTime = t || 0; a.play() } } catch (e) { } }) }
   }
+  let rlxT = 0;
   function ringFitDo(force, keepPlan) {
-    if (!ringWant()) { ringOff(); stdTick(); return }
+    if (!ringWant()) { const was = RG.on; ringOff(); stdTick(); if (was && IN_MEET && ON) gmPush(true); return }      // 30.12: круг пропал (окно стало маленьким) — сказать собеседнику: моё деление больше не в счёт, а он пришлёт свой кусок
     if (window.sdStdUI) window.sdStdUI.off();
     if (rgBusy) return; const a = document.activeElement, g = G[cur]; if (g && g.mir) mirOff(g);
     if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }     // пока пишут — шрифт не прыгает; подгоним после
@@ -1556,6 +1557,7 @@
     const AT = AN.map(el => TF.map(k => [el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]));
     AN.forEach(el => TF.forEach(k => el.style.setProperty(k, "none", "important")));
     if (g) {
+      const whN = W + "x" + H + "|" + (window.sdRingInC || ""); if (g.whN && g.whN !== whN && g.vkPin !== W + "x" + H) { if (g.vk) g.vk = 0; g.vkRd = null } g.whN = whN;      // 30.12: другой размер браузера или окон видео — подбираем заново, с больших (первый замер бывает ещё со старыми размерами окон)
       const uk = ukU; let anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null; const ck0 = g.ck || 0;
       if (!keepPlan || g.ckK === undefined) { const pU = (g.ckK || g.ckPrev || {}).U, ai = pU && anchor ? pU.findIndex(u => uk(u) === anchor) : -1;
         g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.bkt = bkTxt(g); g.el.classList.toggle("gm-bkt", g.bkt); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null; g.fxZ = undefined;
@@ -1583,7 +1585,7 @@
          «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
       /* 29.12: у собеседника пары делятся мельче (piMin) — шрифт подбираем для ЭТОГО деления; раньше по 2 пары показывались шрифтом, рассчитанным на 4 */
       const WH = W + "x" + H, mMin = g.ckK && g.ckK.kind === "match" ? pMin : 0;
-      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0) + "|" + mMin;
+      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + ":" + (vidC()[vidK()] || "") + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0) + "|" + mMin;
       if (!g.fx && O.length > 1 && g.apK !== apK) { g.apK = apK; g.apPi = O.length - 1; g.apZ = null;
         /* 29.12: у пар шрифт не мельче 1,14 (≈ 19 px), если есть чем заплатить. Порядок: окна видео меньше (пока не 1,24 ≈ 20 px) → 3 пары вместо 4 → мельче, до 1,04 (≈ 17 px) → и только потом по 2, если это даёт хотя бы +0,1 (17.12: «снова по 2, а не по 4») */
         const mt = !!(g.ckK && g.ckK.kind === "match"), vMore = vidK() >= 0 && vidK() < vidL() && g.vkPin !== WH, zOk = Math.min(Zs[0], vMore ? 1.24 : 1.14); let mB = null;
@@ -1651,7 +1653,14 @@
       /* 13.12: перебор мог оставить применённым другое деление — применяем выбранное всегда, когда оно не то */
       if (g.pi !== pick.pi || !keepPlan || g.cks !== O[pick.pi]) { g.ck = ckFor(O[pick.pi]); g.pi = pick.pi; ckApply(g, 0, O[pick.pi]); S.ck = S.ck || {}; S.ck[cur] = g.ck; save() }
       rgQ = pick.q; rgZ = pick.z; RG.Rx = R * pick.q; lensFit(g, pick.q, pick.z);
-      if (g.piSent !== g.pi) { g.piSent = g.pi; if (g.pi > 0) gmPush(true) }      // своё деление стало мельче — сообщить второму экрану (он перейдёт на то же)
+      /* 30.12: своё деление (own) — без оглядки на собеседника; изменилось в любую сторону — сообщить второму экрану */
+      { const kO = [WH, window.sdRingInC || "", g.layZ ? g.layZ[1] : "", O.length, g.ckK ? g.ckK.U.length : 0].join("|"), mt = !!(g.ckK && g.ckK.kind === "match");
+        g.own = g.fx ? 0 : pick.pi > pS ? pick.pi : mt && pMin > 0 ? (g.owK === kO ? g.ow : pAll > pMin ? pAll : 0) : keepPlan ? Math.max(pAll, Math.min(g.own || 0, pick.pi)) : pAll;
+        if (!pMin) { g.owK = kO; g.ow = g.own } }      // у пар apPi считается уже с делением собеседника (mMin) — своё помним с замера без него, иначе два экрана держали бы друг друга на мелком
+      const sg = g.pi + "/" + g.own; if ((g.piSent || "0/0") !== sg) { g.piSent = sg; gmPush(true) }
+      /* 30.12: страница временно не вписалась (окна видео переставлялись, текст вырос) — раньше мелкое деление оставалось до ухода с упражнения. Один раз пробуем вернуть крупное */
+      if (keepPlan && !g.fx && g.pi > Math.max(pAll, pMin) && g.rlx !== g.apK) { clearTimeout(rlxT); rlxT = setTimeout(() => { const a = document.activeElement;
+        if (!ON || !RG.on || G[cur] !== g || busy || rgBusy || g.rlx === g.apK || a && a.isContentEditable && g.el.contains(a)) return; g.rlx = g.apK; ringFit(false) }, 900) }
     }
     AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
     const Rx = RG.Rx, Ox = Rx + BAND, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
@@ -2346,11 +2355,20 @@
      Состояние игрового режима {on, cur, done, said, flip, dk} уходит собеседнику событием «gm:send» → mn.js {op: "gm", st};
      ответы в упражнениях (пропуски, выбор, пары, кирпичики…) идут как раньше — слоем interact.py ({op: "ia"}).
      При связи преподаватель спрашивает состояние ученика ({q: 1}) и переходит туда же; дальше ведёт тот, кто нажал. */
-  let gmT = 0;
+  let gmT = 0; var MYID = Math.random().toString(36).slice(2, 9);
+  /* 30.12 (преподаватель, be24_U14 1.3: «текст делится по одному предложению на страницу»): раньше экраны запоминали САМОЕ мелкое деление за всё время (piMin только рос):
+     окно ученика на секунду стало меньше — и текст до конца урока резался по абзацу у обоих, даже когда место вернулось. Теперь в состоянии — своё деление экрана СЕЙЧАС (cn).
+     Преподаватель берёт самое мелкое из нужных ученикам, ученик — то, что показано у преподавателя (cp); места стало больше — страницы снова крупные. */
+  function peerNeed(g, st) {
+    const cp = +st.cp || 0; if (typeof st.cn !== "number") return cp > 0 ? Math.max(g.piMin || 0, cp) : g.piMin || 0;      // старая версия у собеседника
+    if (ROLE !== "t") return st.rl === "t" ? (st.rg === 1 ? cp : 0) : g.piMin || 0;
+    const D = g.nd || (g.nd = {}), now = Date.now(); D[String(st.id || "").slice(0, 12)] = [Math.max(0, Math.min(40, st.cn | 0)), now];
+    Object.keys(D).forEach(k => { if (now - D[k][1] > 180000) delete D[k] }); return Math.max(0, ...Object.values(D).map(x => x[0]));
+  }
   function gmPush(force) {
     if (!GAME_OK || (!force && Date.now() < QUIET)) return;
     /* 16.12: во время своей анимации смены упражнения (busy) не слать — номер перехода уже новый, а cur ещё старый: собеседник вернулся бы назад */
-    clearTimeout(gmT); const fire = () => { if (busy) { gmT = setTimeout(fire, 120); return } try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { pv: PV, ns: NS, on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), pl: plOf(G[cur]), nu: G[cur] && G[cur].ckK ? G[cur].ckK.U.length : 0, mr: G[cur] && G[cur].mir ? 1 : 0, fx: G[cur] && G[cur].ckK && !G[cur].mir && RG.on && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { window.__gmErr = String(e && e.stack || e).slice(0, 400) } }; gmT = setTimeout(fire, force ? 0 : 80);
+    clearTimeout(gmT); const fire = () => { if (busy) { gmT = setTimeout(fire, 120); return } try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { pv: PV, ns: NS, on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, cn: RG.on && G[cur] && !G[cur].fx ? G[cur].own || 0 : 0, rl: ROLE, id: MYID, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), pl: plOf(G[cur]), nu: G[cur] && G[cur].ckK ? G[cur].ckK.U.length : 0, mr: G[cur] && G[cur].mir ? 1 : 0, fx: G[cur] && G[cur].ckK && !G[cur].mir && RG.on && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { window.__gmErr = String(e && e.stack || e).slice(0, 400) } }; gmT = setTimeout(fire, force ? 0 : 80);
   }
   /* 14.12: «где я в упражнении» для экрана БЕЗ круга (телефон, маленькое окно): номер пропуска (fg) и пункта p/li/tr (fp) — одинаковы на обоих экранах.
      Раньше такой экран слал только ck: 0 — у собеседника в круге страница возвращалась к первому пункту, а куда ученик ушёл, не было видно. */
@@ -2433,8 +2451,8 @@
     { if (ON && G[cur]) { mech(G[cur]); const g = G[cur], cp = +st.cp || 0, au = Number.isInteger(st.au) ? st.au : -1;
       /* сцена / список — как у собеседника (иначе один видит пункт, другой — три, и страницы «прыгают») */
       if (RG.on && g.ckK && (st.fx === 0 || st.fx === 1) && fxCan(g, g.ckK) && !!st.fx !== !!g.fx) { LSs("sd_fx", st.fx ? "1" : "0"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true) }
-      if (!g.fx && cp > 0) g.piMin = Math.max(g.piMin || 0, cp);      // 15.12: запоминаем всегда — и после смены страницы деление не станет крупнее, чем у собеседника
-      if (RG.on && !g.fx && cp > (g.pi || 0)) ringFit(true);      // деление — по более мелкому из двух экранов
+      if (!g.fx) { g.piMin = peerNeed(g, st);      // 15.12: запоминаем всегда — и после смены страницы деление не станет крупнее, чем нужно собеседнику
+        if (RG.on && g.ckO) { const to = Math.min(g.ckO.length - 1, Math.max(g.own || 0, g.piMin)); if (to > (g.pi || 0)) ringFit(true); else if (to < (g.pi || 0)) ringFit(false) } }      // деление — по более мелкому из двух экранов; 30.12: у обоих снова есть место — крупнее (пока пишут — потом)
       let k2 = au >= 0 ? ckOfUnit(g, au) : -1; if (k2 < 0 && cp === (g.pi || 0) && st.rg !== 0) k2 = ck;
       if (st.rg === 0) { k2 = -1; const ae = anchorEl(g, st.an);      // у собеседника нет круга (телефон, маленькое окно) — идём к пункту, где он сейчас
         if (ae && g.cks) k2 = g.cks.findIndex(ch => ch.some(u => (Array.isArray(u) ? u : [u]).some(x => x && x.contains && x.contains(ae)))) }
@@ -2469,7 +2487,7 @@
     if (m.rd) rdRecv(m.rd);
     if (m.hv && typeof m.hv === "object") hvRecv(m.hv);
   });
-  document.addEventListener("gm:link", e => { const r = e.detail && e.detail.role; if (r) ROLE = r; PEER = true;
+  document.addEventListener("gm:link", e => { const r = e.detail && e.detail.role; if (r) ROLE = r; PEER = true; G.forEach(g => { g.nd = null });
     if (ROLE === "t") try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { q: 1 } })) } catch (x) { } else gmPush(true) });
 
   /* =================== 🎤 Ответить голосом (HANDOFF §72) ===================
@@ -3819,7 +3837,7 @@ html.gm-rd:not(.gm-ring) .page .gm-card{box-shadow:inset 0 0 0 2px rgba(190,220,
 @keyframes fxShake{0%,100%{translate:0}20%{translate:-7px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
 .fx-o{display:inline-block;max-width:14em;overflow:hidden;vertical-align:bottom;white-space:pre;transition:max-width .24s ease,opacity .24s ease}
 .fx-o.go{max-width:0;opacity:0}
-.fx-n{color:#5B4FD0;display:inline-block;animation:fxType .28s cubic-bezier(.3,1.5,.5,1) both}
+.fx-n{color:#5B4FD0;display:inline-block;white-space:pre;animation:fxType .28s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes fxType{0%{opacity:0;translate:0 -.5em;scale:1.4}100%{opacity:1;translate:0;scale:1}}
 html.fx .page .gm-show .fx-win{animation:fxWin 1.2s ease-out}
 @keyframes fxWin{0%{text-shadow:0 0 0 rgba(90,200,180,0)}30%{text-shadow:0 0 18px rgba(90,200,180,.75)}100%{text-shadow:0 0 0 rgba(90,200,180,0)}}
