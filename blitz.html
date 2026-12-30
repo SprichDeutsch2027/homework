@@ -29,7 +29,7 @@ h1{font:700 clamp(24px,4.4vw,46px)/1.1 'Unbounded','Onest',sans-serif;letter-spa
 </style></head>
 <body><div id="bg"></div><div id="nacht"></div><canvas id="fl"></canvas><svg id="bz" viewBox="0 0 200 600"><path d="M120 0L70 170l58 18-62 150 64 14L78 600"/></svg><div id="hell"></div>
 <header><button class="gl rund" id="zu" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="gl spr" id="spr"></div></header><main id="m"></main>
-<script src="stadt/lager.js?v=18"></script><script>
+<script src="stadt/lager.js?v=19"></script><script>
 (()=>{document.getElementById('bg').style.backgroundImage=`url(${SDX('stadt/o/karte_m.webp')})`;const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},J=(k,d)=>{try{return JSON.parse(LS(k)||'')||d}catch(e){return d}},Q=new URLSearchParams(location.search),ui=Q.get('ui')||LS('wr_ui_l')||'uk',tr=(u,r)=>ui==='ru'?r:u,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));document.documentElement.lang=ui;
 const sprL=k=>/^(en|be)\d|^en_/.test(k)?'en':'de',l0=(Q.get('l')||'').split(',').filter(k=>/^[\w-]+$/.test(k));let tl=Q.get('tl')||(l0[0]?sprL(l0[0]):LS('sd_wd_tl'))||'de';if(!/^(de|en)$/.test(tl))tl='de';
 let LSN=null,wahl=new Set(l0),stufe='',schritt='';const pr=()=>{let L=J('sd_lessons',{});const P=(J('sd_lp',{})||{}).L||{};L={...L};for(const k in P)L[k]={...L[k],...P[k]};for(const k of l0)L[k]={at:Date.now(),...L[k]};return Object.keys(L).filter(k=>/^[\w-]+$/.test(k)&&sprL(k)===tl).sort((a,b)=>(L[b].at||0)-(L[a].at||0)).slice(0,8)};
