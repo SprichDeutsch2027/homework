@@ -325,8 +325,9 @@
   /* ---------- выделение текста во время звонка — мелком у обоих (04.12) ----------
      Выделил текст в рамке → вместо окна «Структура» (sx.js) это место закрашивается мелком (у преподавателя — оранжевым, у ученика — зелёным)
      и то же видит собеседник. Якорь — цитата с 32 знаками до и после (разметка у двоих может немного отличаться).
+     30.12 (просьба преподавателя): перелистнули страницу упражнения, упражнение или страницу сайта — мелок исчезает у обоих (sp — место: упражнение/страница, play.js sdSpot).
      Нажатие на закрашенное — «✕ Стерти» / «Стерти все на сторінці». Сообщения: {t:"hl", h:{id, u, q, pre, suf, by}}, {t:"hlx", id | all, u}. */
-  const HL = new Map();
+  const HL = new Map(), hlSpot = () => { try { return String(fwin().sdSpot || "") } catch (e) { return "" } };
   const hlOn = () => !!(S.live && !S.ended && (S.role === "t" || S.verified));
   window.sdMeetHL = hlOn;                                              // site.js / sx.js в рамке: во время звонка окно «Структура» не показывать
   const pageKey = u => { const x = okPath(u || framePath()); return x ? x.pathname + x.search : "" };
@@ -373,9 +374,17 @@
     d.addEventListener("click", hlClick, true);
     w.addEventListener("scroll", onFScroll, { passive: true });
     w.addEventListener("resize", () => hlDraw());
-    let hh = 0; const iv = setInterval(() => { if (fdoc() !== d) return clearInterval(iv); const nh = d.documentElement.scrollHeight; if (nh !== hh) { hh = nh; hlDraw() } }, 1000);
+    let hh = 0; const iv = setInterval(() => { if (fdoc() !== d) return clearInterval(iv); const nh = d.documentElement.scrollHeight; if (nh !== hh || HL.size) { hh = nh; hlDraw() } }, 500);
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => hlDraw());
+    d.addEventListener("gm:spot", e => hlLeave(String((e.detail || {}).s || ""))); w.addEventListener("hashchange", () => hlLeave("#"));
+    d.addEventListener("scroll", e => { if (e.target !== d && HL.size) hlDraw() }, { passive: true, capture: true }); d.addEventListener("gm:ring", () => { if (HL.size) hlDraw() });
+    { const u = pageKey(); [...HL.values()].forEach(h => { if (h.u !== u) { HL.delete(h.id); if (hlOn()) send({ t: "hlx", id: h.id, all: 0, u: h.u }) } }) }
     pendApply(); setTimeout(hlDraw, 300);
+  }
+  /* ушли с места: стереть всё, что было на прежнем. Остаётся только мелок собеседника, который перелистнул первым и уже выделил на новом месте */
+  function hlLeave(sp) {
+    const u = pageKey(), now = Date.now(), del = [...HL.values()].filter(h => h.u !== u || (h.sp ? h.sp !== sp : true)).filter(h => !(h.u === u && h.by !== S.role && !h.seen && now - h.at < 4000));
+    const d = fdoc(), b = d && d.querySelector(".mt-hlB"); if (b) b.remove(); del.forEach(h => { HL.delete(h.id); if (hlOn()) send({ t: "hlx", id: h.id, all: 0, u: h.u }) }); if (del.length) hlDraw();
   }
   function hlMake(e) {
     if (!hlOn()) return; const d = fdoc(), w = fwin(); if (!d || !w) return;
@@ -384,12 +393,12 @@
     if (!el || el.closest("input,textarea,select,[contenteditable],.sitebar,.sguide,.sd-pop,.smn-layer,.mt-hlB") || (d.activeElement && /^(INPUT|TEXTAREA)$/.test(d.activeElement.tagName))) return;
     if (!sel.toString().trim()) return;
     const q = quoteOf(d, r); if (!q || !q.q.trim()) return;
-    const h = Object.assign({ id: Date.now().toString(36) + newCode().slice(0, 4), u: pageKey(), by: S.role }, q);
+    const h = Object.assign({ id: Date.now().toString(36) + newCode().slice(0, 4), u: pageKey(), sp: hlSpot(), at: Date.now(), by: S.role }, q);
     HL.set(h.id, h); sel.removeAllRanges(); hlDraw(); send({ t: "hl", h });
   }
   function hlRecv(h) {
     if (!h || typeof h !== "object" || !/^[\w-]{4,30}$/.test(h.id || "") || typeof h.q !== "string") return;
-    HL.set(h.id, { id: h.id, u: String(h.u || "").slice(0, 300), q: h.q.slice(0, 1500), pre: String(h.pre || "").slice(0, 40), suf: String(h.suf || "").slice(0, 40), by: h.by === "t" ? "t" : "s" });
+    HL.set(h.id, { id: h.id, u: String(h.u || "").slice(0, 300), q: h.q.slice(0, 1500), pre: String(h.pre || "").slice(0, 40), suf: String(h.suf || "").slice(0, 40), by: h.by === "t" ? "t" : "s", sp: String(h.sp || "").slice(0, 12), at: Date.now() });
     hlDraw();
   }
   function hlDel(id, all, tell) {
@@ -409,13 +418,15 @@
     const d = fdoc(), w = fwin(); if (!d || !d.body) return;
     let L = d.querySelector(".mt-hlL"); if (!L) { L = d.createElement("div"); L.className = "mt-hlL"; d.body.appendChild(L) }
     const u = pageKey(), list = [...HL.values()].filter(h => h.u === u); L._rects = [];
-    if (!list.length) { L.innerHTML = ""; return }
+    if (!list.length) { if (L._sig) { L.innerHTML = ""; L._sig = "" } return }
+    const rg = w.sdRing && w.sdRing.on && w.sdRing.flat ? w.sdRing : null;      // между полосами: не рисовать на окнах видео и за краем листа
     const W = d.documentElement.scrollWidth, H = d.documentElement.scrollHeight, sx = w.scrollX, sy = w.scrollY;
     let paths = "";
     list.forEach(h => { const r = rangeOf(d, h); if (!r) return; const R = rnd(parseInt(fnv(h.id), 36) || 7), col = h.by === "t" ? "#FFAE1F" : "#4FD18A";
-      const rs = [...r.getClientRects()].filter(x => x.width > 1 && x.height > 3);
+      const rs = [...r.getClientRects()].filter(x => x.width > 1 && x.height > 3 && !(rg && (x.top < rg.y0 - 4 || x.bottom > rg.y1 + 4))); if (rs.length) h.seen = 1;
       rs.forEach(x => { const X = x.left + sx, Y = x.top + sy; L._rects.push({ id: h.id, x: X, y: Y, w: x.width, h: x.height });
         paths += `<path d="${crayonPath(X, Y + 1, x.width, x.height - 2, R)}" fill="${col}" fill-opacity=".8" filter="url(#mt-crayon)"/>` }) });
+    const sig = W + "|" + H + "|" + paths; if (sig === L._sig) return; L._sig = sig;      // ничего не сдвинулось — не перерисовывать
     L.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><filter id="mt-crayon" x="-5%" y="-20%" width="110%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.45" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></defs>${paths}</svg>`;

@@ -483,7 +483,7 @@
   /* ▮ 30.12: между боковыми полосами. ✎ — на правой полосе; полотно, где пишут, — посередине; написанное уходит словами за стекло (flatWords).
      Остальные дошечки (проверка ДЗ, ✨) и «живые» чужие — у правого края, под окнами видео. Карточки уже написанного не раскладываются: они за стеклом */
   function flatPos(rg) {
-    const GE = window.sdRailGeo, n = GE ? GE.d.n : 48, o = bdL.getBoundingClientRect(), W = rg.x1 - rg.x0, y0 = rg.yc + 8; tabsAt((rg.xr || rg.x1) + n / 2 - Math.min(20, n / 2 - 3), innerHeight - 130, false);
+    const GE = window.sdRailGeo, n = GE ? GE.d.n : 48, o = bdL.getBoundingClientRect(), W = rg.x1 - rg.x0, y0 = rg.yc + 8, ic = GE ? GE.d.ic : 28; tabsAt((rg.xr || rg.x1) + n / 2 - ic / 2, innerHeight - 10 - ic / 2 - 2 * (ic + 8), false);
     let y = y0; const side = (el, w, L) => { el.style.width = w + "px"; Object.assign(el.style, { left: (rg.x1 - w - 14 - L.left) + "px", top: (y - L.top) + "px" }); y += (el.offsetHeight || 80) + 10 };
     bWrap.querySelectorAll(".smn-wb").forEach(b => { if (b.classList.contains("drag")) return; const gh = b.classList.contains("ghost"), it = gh ? BD.gh.get(b.dataset.id) : bview().find(x => x.id === b.dataset.id), mine_ = !!it && resolve(it.a) === rg.card;
       b.hidden = !mine_ || (!gh && it.w !== 3 && foldOk(it)); if (b.hidden) return;
@@ -2026,7 +2026,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   function flatWords(rg) {
     const L_ = icList(rg), here = itemsOf(viewKeys(PAGE)).filter(it => rimIn(it) && !L_.some(x => x.it.id === it.id)).map(it => ({ it, p: PAGE, cur: true })), all = L_.concat(here).sort((a, b) => a.it.at - b.it.at);
     /* место — только свободное: сбоку от окон видео и от упражнения (их рамки — OB). Свободного нет — слово уходит глубже (under): еле видно под текстом */
-    const W = rg.x1 - rg.x0, F0 = Math.max(24, Math.min(46, W * .04)), rh = Math.max(46, F0 * 1.7), y0 = 14, rows = Math.max(2, Math.floor((rg.y1 - y0 - 14) / rh)), OB = [], add = (l, t, r, b) => OB.push([l - 14, t - 8, r + 14, b + 8]), vw = +window.sdRingTopW || 0;
+    const W = rg.x1 - rg.x0, F0 = Math.max(21, Math.min(34, W * .029)), rh = Math.max(44, F0 * 1.9), y0 = 14, rows = Math.max(2, Math.floor((rg.y1 - y0 - 14) / rh)), OB = [], add = (l, t, r, b) => OB.push([l - 14, t - 8, r + 14, b + 8]), vw = +window.sdRingTopW || 0;
     if (rg.y0 > 20 && vw) add(rg.cx - vw / 2, 0, rg.cx + vw / 2, rg.y0); if (rg.yc - rg.y0 > 20) add(rg.cx - 220, rg.y0, rg.cx + 220, rg.yc);
     { const q = [...rg.card.querySelectorAll(".gm-lens,.mi-st,.sd-mot-in")].concat([...document.querySelectorAll(".page>.sd-fx-bank .ia-chip")]); (q.length ? q : [rg.card]).forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && r.bottom > rg.yc && r.top < rg.y1) add(r.left, Math.max(rg.yc, r.top), r.right, Math.min(rg.y1, r.bottom)) }) }
     if (BD.el) { const r = BD.el.getBoundingClientRect(); add(r.left, r.top, r.right, r.bottom) }
@@ -2044,6 +2044,16 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     return out;
   }
   const WPOS = new Map();
+  /* 30.12 (преподаватель: «ещё тусклее, как будто вдалеке… со временем должны растекаться, как растаявший снег»): первую минуту слово чёткое, потом тает —
+     столбиками стекает вниз и расплывается (MELT_N ступеней по ≈ 20 с, ≈ 5 минут), остаётся едва заметный след; нажатие на него показывает слово, как раньше.
+     Фильтры неподвижные, меняются раз на ступень — во время звонка ничего не перерисовывается каждый кадр */
+  const MELT_N = 12, MELT_0 = 60000, MELT_T = 260000, meltK = at => Math.max(0, Math.min(MELT_N, Math.ceil((Date.now() - at - MELT_0) / MELT_T * MELT_N))), meltDefs = document.createElementNS(SVGNS, "defs");
+  meltDefs.innerHTML = Array.from({ length: MELT_N }, (_, i) => { const t = (i + 1) / MELT_N, s = 8 + 105 * t, f = k => `<feDisplacementMap in="SourceGraphic" in2="m" scale="${(s * k).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="d${k * 10}"/>`;
+    return `<filter id="smn-ml${i + 1}" x="-12%" y="-20%" width="124%" height="260%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05 .004" numOctaves="2" seed="7" result="n"/>
+      <feComponentTransfer in="n" result="m"><feFuncR type="table" tableValues=".5 .5"/><feFuncG type="linear" slope="1.7" intercept="-.6"/><feFuncB type="table" tableValues="0 0"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer>
+      ${f(1)}${f(.7)}${f(.4)}<feMerge><feMergeNode in="d10"/><feMergeNode in="d7"/><feMergeNode in="d4"/></feMerge><feGaussianBlur stdDeviation="${(.5 + 2.6 * t).toFixed(2)} ${(.5 + 4 * t).toFixed(2)}"/></filter>` }).join("");
+  function meltSet(g) { const fl = !!(RING() || {}).flat, k = fl ? meltK(+g.dataset.at || 0) : 0; if (g._mk === k) return; g._mk = k; g.classList.toggle("melt", k > 0); if (k) { g.setAttribute("filter", `url(#smn-ml${k})`); g.style.setProperty("--mo", (1 - .62 * k / MELT_N).toFixed(2)) } else { g.removeAttribute("filter"); g.style.removeProperty("--mo") } }
+  setInterval(() => { if (!document.hidden && rimSvg.isConnected) rimSvg.querySelectorAll(".smn-rg").forEach(meltSet) }, 5000);
   /* упражнение сменилось, выросло или его пролистали — слова за стеклом сразу отходят с занятого места */
   { let sg = ""; setInterval(() => { if (document.hidden || !rimSvg.isConnected || !rimSvg.querySelector(".smn-rg")) return; const rg = RING(); if (!rg || !rg.flat || hidden) return;
       const q = [...rg.card.querySelectorAll(".gm-lens,.mi-st")].map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(v => Math.round(v / 6)).join() }).join("|") + rg.y0 + "/" + (window.sdRingTopW || 0); if (q !== sg) { sg = q; icDraw(rg) } }, 350) }
@@ -2073,6 +2083,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
         tx.setAttribute("lang", tr ? L1() : LAT.test(v) && !CYR.test(v) ? TL : "") });
       { try { const mid = path.getTotalLength ? path : null, half = rimLen(x.t, x.fs) / 2 + x.fs * .2, p0 = mid.getPointAtLength(Math.min(mid.getTotalLength(), mid.getTotalLength() / 2 + half)), p1 = mid.getPointAtLength(mid.getTotalLength() / 2), dx = rg.flat ? 0 : rg.cx - p0.x, dy = rg.flat ? 1 : rg.cy - p0.y, l = Math.hypot(dx, dy) || 1, up = -x.fs * .3;
           g.lastChild.setAttribute("transform", `translate(${(p0.x + dx / l * up).toFixed(1)} ${(p0.y + dy / l * up).toFixed(1)}) scale(${(x.fs / 34).toFixed(2)})`) } catch (e) { } }
+      if (!meltDefs.isConnected) rimSvg.prepend(meltDefs); g._mk = -1; meltSet(g);
       g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", x.t.slice(0, 120));
       if (was !== x.cls || icFold.has(it.id)) { icFold.delete(it.id); g.classList.remove("pop"); void g.getBoundingClientRect(); g.classList.add("pop") } });
     have.forEach(g => g.remove());
@@ -2178,7 +2189,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=16"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=18"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

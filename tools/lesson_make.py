@@ -479,9 +479,9 @@ class Mk:
         return t.replace(" ▲ ", "<br>▲ ")
 
     def gaps(s, t):
-        """{ответ<словарная форма} → пропуск; вернуть html и ответы"""
+        """{ответ<словарная форма} → пропуск; вернуть html и ответы. Лишний «>» в конце ({x<der X>}) отбрасывается: 30.12 он попал в рамку de84_U17 1.5"""
         a = []; 
-        t = re.sub(r"\{([^{}]+)\}", lambda m: "\x01" + (a.append(m.group(1).split("<")) or ""), t)
+        t = re.sub(r"\{([^{}]+)\}", lambda m: "\x01" + (a.append([z.strip().rstrip(">").strip() for z in m.group(1).split("<")]) or ""), t)
         return s.rich(t).replace("\x01", '<span class="gap"></span>'), a
 
     def places(s, n, ks):

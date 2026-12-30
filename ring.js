@@ -290,7 +290,10 @@ html.sd-orb[data-ring=nacht] .sitebar .sb-tab.on[data-gs^="o"] svg{stroke:#3A2E0
      Цвета сняты с тех же рисунков (SKD): слева — левая половина круга сверху вниз, справа — правая. День и ночь — как раньше (skinName).
      SDR.rails({full}) — нарисовать / обновить (full — три полосы, упражнение; иначе — узкая, только разделы); SDR.rails(null) — убрать.
      Ширина полос зависит только от ширины окна: увеличенный текст и окна видео на них не влияют. Не помещается по высоте — полоса листается сама. */
-  const railDim = (W, full) => { const [n, m, x, g] = W >= 1500 ? [50, 35, 48, 6] : W >= 1180 ? [46, 32, 45, 5] : W >= 960 ? [43, 30, 42, 4] : [39, 28, 38, 3]; return full ? { n, m, x, g, w: n + m + x + 2 * g } : { n: 0, m: 14, x, g, w: 14 + x + 2 * g } };
+  /* 30.12 (просьба преподавателя): все значки на полосах — одного размера, как значки таблиц. ic — диаметр (зависит только от высоты окна: в столбик таблиц
+     помещаются 24 значка, это самый длинный — A2 + B1), ig — промежуток в столбике таблиц; ширина полос — по значку */
+  const railDim = (W, full, H) => { const h = H || innerHeight, ic = Math.max(19, Math.min(28, Math.floor((h - 16) / 24 - 1.5))), ig = Math.max(1, Math.min(8, Math.floor(((h - 16) / 24 - ic) * 10) / 10)), g = W >= 1500 ? 6 : W >= 1180 ? 5 : W >= 960 ? 4 : 3, n = ic + 9, m = ic + 6, x = ic + 11;
+    return full ? { n, m, x, g, ic, ig, w: n + m + x + 2 * g } : { n: 0, m: 14, x, g, ic, ig, w: 14 + x + 2 * g } };
   const RL = { l: null, r: null, k: "", d: null };
   function railPaint(cv, side, d, H, skin) {
     const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), L = LOOK[skin], g = cv.getContext("2d"), w = d.w; cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.width = w + "px"; cv.style.height = H + "px";
@@ -314,10 +317,10 @@ html.sd-orb[data-ring=nacht] .sitebar .sb-tab.on[data-gs^="o"] svg{stroke:#3A2E0
   function rails(o) {
     const R_ = document.documentElement;
     if (!o) { if (RL.l) { RL.l.remove(); RL.r.remove() } RL.l = RL.r = null; RL.k = ""; RL.d = null; R_.classList.remove("sd-rail", "sd-rail3"); window.sdRailGeo = null; return null }
-    const W = innerWidth, H = innerHeight, d = railDim(W, !!o.full), sk = skinName(), dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), k = [d.w, d.n, H, sk, dpr].join();
+    const W = innerWidth, H = innerHeight, d = railDim(W, !!o.full, H), sk = skinName(), dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), k = [d.w, d.n, H, sk, dpr].join();
     if (!RL.l) ["l", "r"].forEach(s => { const e = document.createElement("div"); e.className = "sd-rl sd-rl-" + s; e.dataset.nobk = "1"; e.innerHTML = `<canvas aria-hidden="true"></canvas><i class="sd-rl-gl" aria-hidden="true"></i><div class="sd-rl-m"></div><div class="sd-rl-n"></div>`; RL[s] = e });
     ["l", "r"].forEach(s => { if (!RL[s].isConnected) document.body.appendChild(RL[s]) });
-    if (RL.k !== k) { RL.k = k; RL.d = d; ["l", "r"].forEach(s => railPaint(RL[s].firstChild, s, d, H, sk)); Object.entries({ "--rw": d.w, "--rn": d.n, "--rm": d.m, "--rxw": d.x, "--rg": d.g }).forEach(([p, v]) => R_.style.setProperty(p, v + "px")) }
+    if (RL.k !== k) { RL.k = k; RL.d = d; ["l", "r"].forEach(s => railPaint(RL[s].firstChild, s, d, H, sk)); Object.entries({ "--rw": d.w, "--rn": d.n, "--rm": d.m, "--rxw": d.x, "--rg": d.g, "--ic": d.ic, "--ig": d.ig }).forEach(([p, v]) => R_.style.setProperty(p, v + "px")) }
     R_.dataset.ring = sk; R_.classList.add("sd-rail"); R_.classList.toggle("sd-rail3", !!o.full);
     return (window.sdRailGeo = { w: d.w, d, full: !!o.full, l: RL.l, r: RL.r, xl: d.x / 2, xr: W - d.x / 2 });
   }

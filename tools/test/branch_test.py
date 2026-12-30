@@ -24,7 +24,7 @@ with sync_playwright() as p:
         g.keyboard.press('ArrowRight'); g.wait_for_timeout(900)
     for q in range(12):
         if s.is_visible(): break
-        z=g.locator('.sd-fx-bd'); 
+        z=g.locator('.sd-gm-ck button[data-k]'); 
         if q<z.count(): z.nth(q).click(force=True); g.wait_for_timeout(900)
     g.screenshot(path=f'{D}/{W}_{I}_nav.png')
     ck(s.is_visible(),'пункт на экране'); s.scroll_into_view_if_needed(); k=[0]

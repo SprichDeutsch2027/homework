@@ -382,12 +382,15 @@ html.sd-flat .smn-wb.smn-pen,html.sd-flat .smn-wb.smn-pg{clip-path:none;border-r
 html.sd-flat .smn-pcol{top:18px;max-height:calc(100% - 28px)}
 html.sd-flat .smn-pta,html.sd-flat .smn-pgt{font-size:clamp(38px,4.4vw,56px)}
 html.sd-flat .smn-icl{z-index:1}
-html.sd-flat .smn-rim .smn-rg{pointer-events:none;opacity:.34;transition:opacity .9s ease,transform .8s cubic-bezier(.3,.7,.3,1)}
+html.sd-flat .smn-rim .smn-rg{pointer-events:none;opacity:calc(.24*var(--mo,1));transition:opacity .7s ease,transform .8s cubic-bezier(.3,.7,.3,1)}
 /* покачивание — одним слоем на все слова (transform у svg целиком, без перерисовки каждого кадра во время звонка) */
 html.sd-flat .smn-rim{animation:smnSway 14s ease-in-out infinite alternate;will-change:translate}
-html.sd-flat .smn-rim .smn-rg.far{opacity:.22}html.sd-flat .smn-rim .smn-rg.fresh{opacity:.6}html.sd-flat .smn-rim .smn-rg.under{opacity:.07}
+html.sd-flat .smn-rim .smn-rg.far{opacity:calc(.18*var(--mo,1))}html.sd-flat .smn-rim .smn-rg.fresh{opacity:.42}html.sd-flat .smn-rim .smn-rg.under{opacity:.05}html.sd-flat .smn-rim .smn-rg.melt:not(.under){transition-duration:4s,.8s}
+/* вдалеке — без золотой каймы и звёздочки, цвет зимней дымки; тает — mn.js meltSet */
+html.sd-flat .smn-rim .smn-rg:not(.fresh) :is(.hg,.hb,.hs){display:none}html.sd-flat .smn-rim .smn-rg:not(.fresh) .hf{fill:#4F709B;stroke-width:calc(var(--fs,30px)*.07)}
 @keyframes smnSway{0%{translate:-6px 3px}50%{translate:4px -5px}100%{translate:7px 4px}}
-html.sd-flat .smn-pentab{width:min(40px,calc(var(--rn) - 6px))!important;height:min(40px,calc(var(--rn) - 6px))!important}
+html.sd-flat .smn-pentab{width:var(--ic,28px)!important;height:var(--ic,28px)!important}html.sd-flat .smn-pentab .smn-bdi{width:calc(var(--ic,28px)*.54)!important;height:calc(var(--ic,28px)*.54)!important}
+html.sd-flat .smn-pentab:not(.on){background:radial-gradient(circle at 50% 32%,#FFFFFF,#E6ECF3)!important;border-color:#D8BC82!important;box-shadow:0 0 0 1px rgba(8,16,34,.35),0 3px 7px -3px rgba(8,16,34,.6)!important}
 html.sd-flat .smn-tabs,html.sd-flat .smn-layer{z-index:852}
 html.sd-flat .smn-g{overflow:auto;max-height:60vh}
 @media (prefers-reduced-motion:reduce){html.sd-flat .smn-rim{animation:none}}
