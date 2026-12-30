@@ -100,7 +100,7 @@
   function vids() { try { const f = window.frameElement.getBoundingClientRect(); return [...window.parent.document.querySelectorAll(".mt-dock .mt-me,.mt-dock .mt-them,.mt-dock .mt-rem,.mt-dock video")].map(e => e.getBoundingClientRect()).filter(r => r.width > 40 && r.height > 30).map(r => ({ l: r.left - f.left, t: r.top - f.top, r: r.right - f.left, b: r.bottom - f.top })) } catch (e) { return [] } }
   const hit = (x, y, w, h, V) => V.reduce((m, v) => Math.max(m, Math.max(0, Math.min(x + w, v.r) - Math.max(x, v.l)) * Math.max(0, Math.min(y + h, v.b) - Math.max(y, v.t))), 0);
   function place(rb) {
-    const el = document.querySelector(".sd-gm-pop"); if (!el || el.hidden) return; const w = el.offsetWidth, h = el.offsetHeight, V = vids(), b = rb.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    const el = document.querySelector(".sd-gm-pop"); if (!el || el.hidden || (window.sdRing || {}).flat) return;      /* 30.12: между полосами место ставит play.js popDock */ const w = el.offsetWidth, h = el.offsetHeight, V = vids(), b = rb.getBoundingClientRect(), W = innerWidth, H = innerHeight;
     const y = v => Math.max(10, Math.min(H - h - 10, v)), y0 = y(b.top - 20), low = V.length ? Math.max(...V.map(v => v.b)) + 10 : y0, C = [[b.right + 12, y0], [W - w - 10, y0], [W - w - 10, y(b.bottom + 12)], [b.left - w - 12, y0], [b.left - w - 12, y(low)], [W - w - 10, y(low)], [10, y0], [10, y(low)]].filter(c => c[0] >= 0 && c[0] + w <= W);
     const best = C.map((c, i) => ({ c, k: hit(c[0], c[1], w, h, V) * 10 + hit(c[0], c[1], w, h, [{ l: b.left, t: b.top, r: b.right, b: b.bottom }]) * 100 + i })).sort((p, q) => p.k - q.k)[0]; if (best) { el.style.left = best.c[0] + "px"; el.style.top = best.c[1] + "px" }
   }

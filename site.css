@@ -1149,3 +1149,36 @@ html.sd-orb .sitebar .sb-tab[data-gs^="o"] .sb-dot{right:-1px;top:-1px}
 @media (max-width:640px){html body .page .ia-pick.ia-seg{display:inline-flex;flex-wrap:wrap;max-width:100%;box-sizing:border-box;border-radius:18px}html body .page .ia-pick.ia-seg .ia-opt{white-space:normal!important;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:left}
 .gm-nw{white-space:normal!important}.hl .hl-r{flex-wrap:wrap}.hl .hl-r .tx{min-width:0}
 .page .ex .collage{grid-template-columns:repeat(2,minmax(0,1fr))!important}.page .ex .collage *{min-width:0;overflow-wrap:anywhere;hyphens:auto}.page .ex .grafik svg{max-width:100%;height:auto}.page .ex b{overflow-wrap:anywhere}}
+
+/* ---------- 30.12: «ледяная» панель из-под значка полосы (site.js sdDrawer): поверх упражнения, полупрозрачная, под полосой по слою — поэтому выезжает из-под неё ---------- */
+@media screen{
+.sd-dw{z-index:795!important;box-sizing:border-box;border:1px solid rgba(255,255,255,.9)!important;border-radius:20px!important;color:#17304F!important;
+ background:linear-gradient(155deg,rgba(252,254,255,.56),rgba(226,238,251,.44))!important;-webkit-backdrop-filter:blur(13px) saturate(1.35);backdrop-filter:blur(13px) saturate(1.35);
+ box-shadow:0 24px 54px -20px rgba(22,46,84,.5),0 0 0 1px rgba(128,166,206,.28),inset 0 0 30px rgba(255,255,255,.45)!important;
+ font-family:"Onest",system-ui,sans-serif!important;font-weight:500;letter-spacing:.005em;text-shadow:0 1px 0 rgba(255,255,255,.7);scrollbar-width:thin;scrollbar-color:rgba(90,130,175,.45) transparent}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.sd-dw{background:rgba(246,250,254,.95)!important}}
+.sd-dw,.sd-dw.in{animation:none!important}
+.sd-dw.dw-in{animation:sd-dw-in .42s cubic-bezier(.2,.85,.25,1)!important}.sd-dw.dw-out{animation:sd-dw-out .32s cubic-bezier(.6,0,.85,.4) forwards!important;pointer-events:none!important}
+.sd-dw[data-dw="l"]{--dx:calc(-100% - 14px)}.sd-dw[data-dw="r"]{--dx:calc(100% + 14px)}
+@keyframes sd-dw-in{from{transform:translateX(var(--dx))}}@keyframes sd-dw-out{to{transform:translateX(var(--dx))}}
+/* сколько осталось до ухода — тонкая линия внизу; мышь на панели — линии нет, время стоит */
+.sd-dw-t{position:sticky;display:block;left:0;bottom:0;height:2px;margin:9px 0 0;border-radius:2px;background:linear-gradient(90deg,#8FB6DF,#C9A85C);opacity:.75;transform-origin:0 50%;animation:sd-dw-t 10s linear forwards}
+.sd-dw.hold .sd-dw-t{animation:none!important;opacity:0}@keyframes sd-dw-t{to{transform:scaleX(0)}}
+/* содержимое — без белых карточек и тёмных шапок: только линии и лёгкая дымка */
+.sd-dw :is(h4,.sd-gm-pt){font-family:"Unbounded","Onest",sans-serif!important;font-weight:500!important;font-size:15.5px!important;letter-spacing:0;color:#1B3C66!important}
+.sd-dw .sd-gm-popb{font-size:16px;line-height:1.5}
+.sd-dw .sd-gm-ph{background:none;border:0;border-top:1px solid rgba(96,136,180,.26);border-radius:0;padding:9px 0 4px;margin:7px 0 0}.sd-dw .sd-gm-popb>.sd-gm-ph:first-child{border-top:0;margin-top:0;padding-top:0;padding-right:20px}
+.sd-dw table{font-size:15.5px!important}.sd-dw th,.sd-dw td{background:none!important;border-bottom:1px solid rgba(96,136,180,.24)!important;color:inherit}
+.sd-dw th{color:#3F6897!important;font-weight:600!important;border-bottom:1.5px solid rgba(70,112,160,.42)!important;border-radius:0!important}.sd-dw tr:last-child td{border-bottom:0!important}
+.sd-dw td:first-child{color:#1B3C66!important}.sd-dw.sd-tp-pop td:not(:first-child) i{color:#4A6384}.sd-dw.sd-tp-pop :is(td b,i b){color:#935409}
+.sd-dw.sd-tp-pop td.hl{background:rgba(255,226,150,.6)!important}
+.sd-dw :is(.sd-tp-sub,.sd-gm-lwh){color:#456080!important}.sd-dw :is(.sd-gm-lwh small,.sd-gm-lwn i){color:#54708F}
+.sd-dw :is(.sd-gm-lwk,.sd-gm-lwn) button{background:rgba(255,255,255,.55);border-color:rgba(128,166,206,.42);font-size:14px;color:#17304F}.sd-dw :is(.sd-gm-lwk,.sd-gm-lwn) button span{color:#456080}
+.sd-dw .sd-gm-lwk button.on{background:rgba(255,232,166,.72);border-color:rgba(214,164,60,.7);box-shadow:none}.sd-dw .sd-gm-lwn button{background:rgba(222,244,232,.6);border-color:rgba(120,184,150,.5)}
+.sd-dw :is(.sd-tp-x,.sd-gm-popx){position:absolute;right:9px;top:9px;width:24px;height:24px;display:grid;place-items:center;padding:0;border:0!important;border-radius:50%;background:rgba(255,255,255,.5)!important;color:#4C688A;font:14px/1 system-ui;cursor:pointer}
+.sd-dw :is(.sd-tp-x,.sd-gm-popx):hover{background:rgba(255,255,255,.9)!important}
+/* 🧭 упражнения части — списком в той же панели */
+.sd-exl{display:grid;gap:1px;margin:4px -6px 0}.sd-exl button{display:grid;grid-template-columns:24px 38px 1fr auto;align-items:center;gap:6px;width:100%;padding:5px 8px;border:0;border-radius:10px;background:none;font:inherit;font-size:15px;line-height:1.25;text-align:left;color:inherit;cursor:pointer}
+.sd-exl button b{font-weight:650;color:#3F6897}.sd-exl button i{font-style:normal;color:#1E8A4A}.sd-exl button:hover{background:rgba(255,255,255,.6)}.sd-exl button.cur{background:rgba(120,162,212,.24)}
+.sd-exa{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(96,136,180,.26);font-size:14px}.sd-exa :is(a,button){padding:0;border:0;background:none;font:inherit;font-weight:600;color:#2A5C96;text-decoration:none;cursor:pointer}.sd-exa :is(a,button):hover{text-decoration:underline}
+}

@@ -300,9 +300,28 @@
   let tipsP = null;
   window.sdTipsLay = g => tipsLay(g);
   function tipsLay(g) { if (!g && window.sdStdOn && window.sdStdGeo) g = window.sdStdGeo; if (window.sdTips) return window.sdTips.lay(g); if (!g) return;
-    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=8"; s.onload = s.onerror = res; document.body.appendChild(s) });
+    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=9"; s.onload = s.onerror = res; document.body.appendChild(s) });
     tipsP.then(() => window.sdTips && window.sdTips.lay(window.sdOrbGeo || window.sdStdGeo || null)) }
   /* ▮ 30.12: меню сайта и таблицы-подсказки — на боковых полосах. full — полосы упражнения (урок, тест, тренировка): + таблицы и номера / инструменты */
+  /* 30.12 (просьба преподавателя): всё, что открывается значком полосы, — одна «ледяная» панель: выезжает из-под полосы напротив значка, лежит НАД упражнением
+     (ничего не сдвигает) и через 10 с сама уходит обратно. Пока на панели мышь или в ней пишут — не уходит; касание начинает 10 с заново.
+     Вид — site.css .sd-dw. open(el, "l" | "r", close) — показать; ghost(el) — уезжающая копия (сам el можно сразу убрать). */
+  const DW_MS = 10000, dwOpen = new Map(), dwRM = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function dwStop(el) { const o = dwOpen.get(el); if (!o) return; clearTimeout(o.t); dwOpen.delete(el) }
+  window.sdDrawer = {
+    ms: DW_MS,
+    skin(el, side) { el.dataset.dw = side; el.classList.add("sd-dw"); if (!el.querySelector(":scope>.sd-dw-t")) { const b = document.createElement("i"); b.className = "sd-dw-t"; b.setAttribute("aria-hidden", "true"); el.appendChild(b) } },      // до расчёта места: шрифт и отступы панели уже свои
+    open(el, side, close) {
+      [...dwOpen].forEach(([e, o]) => { if (e !== el && o.side === side) o.close() }); dwStop(el);
+      const o = { side, close, t: 0 }, run = () => { clearTimeout(o.t); el.classList.remove("hold"); const b = el.querySelector(":scope>.sd-dw-t"); if (b) { b.style.animation = "none"; void b.offsetWidth; b.style.animation = "" }
+        o.t = setTimeout(() => { if (dwOpen.get(el) !== o) return; if (el.querySelector("input:focus,textarea:focus,[contenteditable]:focus")) return run(); close() }, window.sdDrawer.ms) }, hold = () => { clearTimeout(o.t); el.classList.add("hold") };
+      dwOpen.set(el, o); window.sdDrawer.skin(el, side); el.classList.remove("dw-in"); if (!dwRM()) { void el.offsetWidth; el.classList.add("dw-in") }
+      el.onpointerenter = e => { if (e.pointerType === "mouse" && dwOpen.get(el) === o) hold() }; el.onpointerleave = e => { if (e.pointerType === "mouse" && dwOpen.get(el) === o) run() };
+      el.onpointerup = e => { if (e.pointerType !== "mouse" && dwOpen.get(el) === o) run() }; el.onscroll = () => { if (dwOpen.get(el) === o && !el.classList.contains("hold")) run() }; run();
+    },
+    ghost(el) { dwStop(el); if (!el.isConnected || !el.offsetWidth || dwRM()) return; const y = el.scrollTop, g = el.cloneNode(true); g.classList.remove("dw-in"); g.classList.add("dw-out"); g.setAttribute("aria-hidden", "true"); g.removeAttribute("role"); g.querySelectorAll("[id]").forEach(x => { if (!x.closest("svg")) x.removeAttribute("id") });
+      document.body.appendChild(g); g.scrollTop = y; setTimeout(() => g.remove(), 340) }
+  };
   let sdrP = null;
   const needSDR = () => window.SDR && window.SDR.rails ? Promise.resolve() : sdrP || (sdrP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "ring.js?v=8"; s.onload = s.onerror = res; document.head.appendChild(s) }));
   const railFull = () => !!window.sdRailFull || (IN_TRAINER && /^#\/(t\/|review|gram\/[^/]+|own\/pick\/go)/.test(location.hash));
@@ -441,7 +460,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Сбоку — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=65"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=66"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -4065,7 +4084,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=8", "play.js?v=106"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=8", "play.js?v=107"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
