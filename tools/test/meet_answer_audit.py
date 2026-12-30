@@ -142,7 +142,7 @@ try:
             for j, k in enumerate(IDX):
                 if os.environ.get('TYPEF'): sp.evaluate(f'() => {{ {W_}.TYPEF = 1 }}')
                 if os.environ.get('NAV'):
-                    sp.evaluate(f"(k) => {{ const b = {W_}.document.querySelector('.sd-fx-bd[data-k=\"' + k + '\"]'); if (b) b.click() }}", k); sp.wait_for_timeout(2500)
+                    sp.evaluate(f"(k) => {{ const b = {W_}.document.querySelector('.sd-gm-ck button[data-k=\"' + k + '\"]'); if (b) b.click() }}", k); sp.wait_for_timeout(2500)
                     a0, b0 = see(tp), see(sp); print(f"   ученик перешёл к {k + 1} → учитель {a0['ck'] + 1} · ученик {b0['ck'] + 1}")
                 TR = "() => { const w = %s; w.__trk = []; const t0 = Date.now(); clearInterval(w.__trkT); w.__trkT = setInterval(() => { const g = w.__gm.groups.find(x => x.el.classList.contains('gm-card')); const v = g ? g.ck : null; const L = w.__trk; if (!L.length || L[L.length - 1][1] !== v) L.push([Date.now() - t0, v]) }, 40) }" % W_
                 if os.environ.get('TRACE'): tp.evaluate(TR); sp.evaluate(TR)

@@ -382,10 +382,10 @@ html.sd-flat .smn-wb.smn-pen,html.sd-flat .smn-wb.smn-pg{clip-path:none;border-r
 html.sd-flat .smn-pcol{top:18px;max-height:calc(100% - 28px)}
 html.sd-flat .smn-pta,html.sd-flat .smn-pgt{font-size:clamp(38px,4.4vw,56px)}
 html.sd-flat .smn-icl{z-index:1}
-html.sd-flat .smn-rim .smn-rg{pointer-events:none;opacity:calc(.24*var(--mo,1));transition:opacity 4s ease,transform .8s cubic-bezier(.3,.7,.3,1)}
+html.sd-flat .smn-rim .smn-rg{pointer-events:none;opacity:calc(.24*var(--mo,1));transition:opacity .7s ease,transform .8s cubic-bezier(.3,.7,.3,1)}
 /* покачивание — одним слоем на все слова (transform у svg целиком, без перерисовки каждого кадра во время звонка) */
 html.sd-flat .smn-rim{animation:smnSway 14s ease-in-out infinite alternate;will-change:translate}
-html.sd-flat .smn-rim .smn-rg.far{opacity:calc(.18*var(--mo,1))}html.sd-flat .smn-rim .smn-rg.fresh{opacity:.42}html.sd-flat .smn-rim .smn-rg.under{opacity:.05}
+html.sd-flat .smn-rim .smn-rg.far{opacity:calc(.18*var(--mo,1))}html.sd-flat .smn-rim .smn-rg.fresh{opacity:.42}html.sd-flat .smn-rim .smn-rg.under{opacity:.05}html.sd-flat .smn-rim .smn-rg.melt:not(.under){transition-duration:4s,.8s}
 /* вдалеке — без золотой каймы и звёздочки, цвет зимней дымки; тает — mn.js meltSet */
 html.sd-flat .smn-rim .smn-rg:not(.fresh) :is(.hg,.hb,.hs){display:none}html.sd-flat .smn-rim .smn-rg:not(.fresh) .hf{fill:#4F709B;stroke-width:calc(var(--fs,30px)*.07)}
 @keyframes smnSway{0%{translate:-6px 3px}50%{translate:4px -5px}100%{translate:7px 4px}}
