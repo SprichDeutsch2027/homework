@@ -52,6 +52,7 @@ for i,L in EN.items():
     if i>100: json.dump({'id':i,'w':L},open(R+f'stadt/t/en/w{i}.json','w'),ensure_ascii=False,separators=(',',':'))
 # место урока: свой мир, общие слова с вещами места, без повторов подряд
 kopf=lambda w:re.sub(r'^(der|die|das|sich|an?|the|to|some) ','',w.lower())
+NAH={'21':[100,3,6,16,53,89],'22':[1,17,47,84,83,6],'19':[100,3,86,6,4,17],'20':[86,89,16,50,53],'12':[10,41,76,49,93,24],'11':[28,49,24,93,10],'10':[81,82,31,59,87],'23':[47,97,98,6,29],'05':[49,27,53,20,7],'16':[71,72,17,1],'17':[48,92,72,88],'24':[73,95,35,5,76],'08':[34,78,3,2,77],'04':[20,21,55,56,43]}   # миры, где своих мест мало: родственные места
 OUT={}
 for tl in('de','en'):
     P={}
@@ -64,7 +65,7 @@ for tl in('de','en'):
         if i<=100: continue
         S={kopf(w[0]) for w in (DW[i] if tl=='de' else EN[i])};txt=' '.join(S)+' '+x[1].lower();b=[]
         for p,(d,w,ort) in P.items():
-            v=(2.4 if INFO[p][2]==x[2] else 0)+1.1*sum(1 for q in d if q in S or len(q)>4 and q in txt)+.25*len(S&w)-.42*N[p]-(3 if ort in alt[-6:] else 0);b.append((v,-p,p,ort))
+            v=(2.4 if INFO[p][2]==x[2] else 2.1 if p in NAH.get(x[2],()) else 0)+1.1*sum(1 for q in d if q in S or len(q)>4 and q in txt)+.25*len(S&w)-.3*N[p]-(3 if ort in alt[-6:] else 0);b.append((v,-p,p,ort))
         v,_,p,ort=max(b);N[p]+=1;alt.append(ort);O[i]=p
     print(tl,'уроков',len(O),'мест',len(N),'больше всего',N.most_common(3))
 json.dump(OUT,open(R+'stadt/t/stunde.json','w'),separators=(',',':'))
