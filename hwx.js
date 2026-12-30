@@ -3,7 +3,7 @@
    1) ответы 1.1–2.2, 🎧 и запись голоса не пропадают при обновлении или закрытии страницы (localStorage <id>_ans → облачный черновик hwSync; запись — IndexedDB);
    2) «Проверить» с пустыми пропусками не засчитывает их ошибкой: показывает первый пустой, проверить всё равно — отдельной кнопкой;
    3) перед отправкой — список «Что осталось»; вписанное, но не проверенное, проверяется само (раньше уходило «не проверено», и все слова считались ошибками);
-   4) кнопки ä ö ü ß у полей (немецкие тесты);
+   4) ä ö ü ß — закрыты, открывает отдельная кнопка вне текста (немецкие тесты; 30.12);
    5) prog(el) — сколько в упражнении сделано: play.js не ставит «✓» пустым упражнениям.
    6) (24.12) итог теста по пунктам — в облако ученика (ключ lx_sd_hwr): связь «урок → домашка → запомнил ли» для разбора упражнений (tools/kern_hear/link.py);
       в письмо преподавателю добавляется строка «ID: <тест>» — по ней отчёт связывается с уроком (поле hw в lessons.json). Тексты писем ученика в облако не пишутся;
@@ -22,9 +22,11 @@
   let A = jget() || {}; A.v = A.v || {}; A.o = A.o || {}; A.c = A.c || {};
   const store = () => { try { const s = JSON.stringify(A); if (s !== localStorage.getItem(KEY)) localStorage.setItem(KEY, s) } catch (e) { } };
   const css = document.createElement("style"); css.textContent = `
-.hwx-um{position:fixed;z-index:960;display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(28,34,56,.25)}.hwx-um[hidden]{display:none}
-.hwx-um button{font:600 17px/1 system-ui,sans-serif;min-width:36px;height:34px;border:1px solid #D9DEEA;border-radius:9px;background:#F6F8FC;color:#26314F;cursor:pointer;touch-action:manipulation}.hwx-um button:hover{background:#E6ECFA}
-@media(pointer:coarse){.hwx-um button{min-width:46px;height:42px;font-size:20px}}
+.hwx-ur{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.hwx-um{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.hwx-ur .hwx-um{margin:0}.hwx-um[hidden],.hwx-uk[hidden]{display:none!important}
+.hwx-um button,.hwx-uk{font:600 17px/1 system-ui,sans-serif;min-width:38px;height:36px;padding:0 6px;border:1px solid #D9DEEA;border-radius:10px;background:#F6F8FC;color:#26314F;cursor:pointer;touch-action:manipulation}.hwx-uk{font-size:15px;padding:0 12px;color:#5B6680;letter-spacing:.04em}
+.hwx-um button:hover,.hwx-uk:hover{background:#E6ECFA}.hwx-uk.on{background:#26314F;border-color:#26314F;color:#fff}
+.hwx-uk.rim,.hwx-um.rim button{position:fixed;z-index:960;transform:translate(-50%,-50%);width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;font-size:17px;letter-spacing:0;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}.hwx-um.rim{display:contents}
+@media(pointer:coarse){.hwx-um:not(.rim) button{min-width:46px;height:42px;font-size:20px}.hwx-uk:not(.rim){height:40px}}
 .hwx-d{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;background:rgba(24,32,52,.45)}
 .hwx-c{width:min(440px,100%);max-height:86vh;overflow:auto;background:#fff;color:#26314F;border-radius:20px;padding:20px;font:500 16px/1.45 system-ui,sans-serif;box-shadow:0 24px 60px rgba(20,28,50,.35)}
 .hwx-c h3{margin:0 0 4px;font:700 20px/1.3 system-ui,sans-serif;color:#26314F}.hwx-c p{margin:0 0 10px;color:#5B6680;font-size:15px}
@@ -41,7 +43,7 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
 @media(max-width:560px){.wpm{gap:5px!important}.wpb{font:600 12.5px/1.2 system-ui,sans-serif!important;padding:9px 2px!important}.w0card{padding:12px 10px!important;min-height:0!important}}
 .inp.hwx-e{border-bottom-color:#E08A1E!important;background:#FFF3DC!important}
 .hwx-t{position:fixed;left:50%;bottom:92px;translate:-50% 0;z-index:1500;background:#26314F;color:#fff;border-radius:14px;padding:10px 16px;font:600 15px system-ui,sans-serif;box-shadow:0 10px 30px rgba(20,28,50,.3);max-width:88vw}
-@media print{.hwx-um,.hwx-d,.hwx-t,.hwx-n{display:none!important}}`; document.head.appendChild(css);
+@media print{.hwx-um,.hwx-ur,.hwx-uk,.hwx-d,.hwx-t,.hwx-n{display:none!important}}`; document.head.appendChild(css);
 
   /* ---------- где что лежит ---------- */
   const exOf = el => el && (el.closest(".ex") || el.closest("section,article"));
@@ -186,19 +188,34 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
   if (msgEl) new MutationObserver(() => { if (send.disabled && /✓/.test(txt(msgEl)) && !A._s) { A._s = 1; A.sent = Date.now(); const { _s, ...B } = A; try { localStorage.setItem(KEY, JSON.stringify(B)) } catch (e) { } document.dispatchEvent(new Event("hwx:change")) } }).observe(msgEl, { childList: true, characterData: true, subtree: true });
   if (A.sent && msgEl && !txt(msgEl)) msgEl.textContent = L.sentAt(when(A.sent));
 
-  /* ---------- 4. ä ö ü ß ---------- */
+  /* ---------- 4. ä ö ü ß ----------
+     30.12, решение преподавателя: «по умолчанию не показывать, отдельной кнопкой за текстом, чтобы не закрывали буквы».
+     Буквы закрыты, пока ученик не нажмёт кнопку, и никогда не лежат поверх текста: в круге кнопка и буквы стоят на ободке справа, без круга — своей строкой между строками текста. */
   if (!/^(en|be)\d/i.test(ID) && !/"speech":\s*"en/.test([...document.scripts].map(s => s.textContent.slice(0, 9000)).join(" "))) {
-    const bar = document.createElement("div"); bar.className = "hwx-um"; bar.hidden = true; bar.setAttribute("role", "toolbar"); bar.innerHTML = ["ä", "ö", "ü", "ß"].map(c => `<button type="button" tabindex="-1">${c}</button>`).join("") + `<button type="button" tabindex="-1" data-up aria-label="Ä Ö Ü">⇧</button>`; document.body.appendChild(bar);
-    let f = null, up = false; const paint = () => QA("button:not([data-up])", bar).forEach(b => { const c = b.textContent.toLowerCase(); b.textContent = up && c !== "ß" ? c.toUpperCase() : c });
+    const LB = "ä ö ü ß", mk = () => { const b = document.createElement("button"); b.type = "button"; b.tabIndex = -1; b.className = "hwx-uk"; b.setAttribute("aria-label", LB); b.setAttribute("aria-expanded", "false"); b.title = LB; return b };
+    const bar = document.createElement("div"); bar.className = "hwx-um"; bar.hidden = true; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", LB); bar.innerHTML = ["ä", "ö", "ü", "ß"].map(c => `<button type="button" tabindex="-1">${c}</button>`).join("") + `<button type="button" tabindex="-1" data-up aria-label="Ä Ö Ü">⇧</button>`;
+    const rim = mk(); rim.classList.add("rim"); rim.textContent = "ä"; rim.hidden = true; document.body.append(rim, bar);
+    let f = null, up = false, open = false; const paint = () => QA("button:not([data-up])", bar).forEach(b => { const c = b.textContent.toLowerCase(); b.textContent = up && c !== "ß" ? c.toUpperCase() : c });
     const ok = e => e && e.matches && !e.readOnly && !e.disabled && e.id !== "who" && !e.closest("#v1") && page.contains(e) && (e.matches("textarea:not(.out)") || e.matches("input") && /^(text|search|)$/.test(e.type) && !e.matches(".lt"));
-    const place = () => { if (!f || !ok(f)) { bar.hidden = true; return } const r = f.getBoundingClientRect(), v = window.visualViewport, W = innerWidth; if (!r.width || r.bottom < 0) { bar.hidden = true; return } bar.hidden = false; const w = bar.offsetWidth, h = bar.offsetHeight;
-      if (matchMedia("(pointer:coarse)").matches && v && v.height < innerHeight - 110) { bar.style.left = Math.max(6, (W - w) / 2) + "px"; bar.style.top = v.offsetTop + v.height - h - 6 + "px" }
-      else { const ta = f.matches("textarea"), y = ta ? r.bottom - h - 8 : r.bottom + 5; bar.style.left = Math.max(6, Math.min(W - w - 6, ta ? r.right - w - 12 : r.left)) + "px"; bar.style.top = Math.max(6, Math.min(innerHeight - h - 6, y)) + "px" } };
-    document.addEventListener("focusin", e => { f = ok(e.target) ? e.target : null; up = !!f && f.matches("textarea") && /(^|[.!?\n]\s*)$/.test(f.value.slice(0, f.selectionStart || 0)); paint(); setTimeout(place, 30) });
-    document.addEventListener("focusout", () => setTimeout(() => { if (!ok(document.activeElement)) { f = null; bar.hidden = true } }, 60));
-    bar.addEventListener("pointerdown", e => e.preventDefault()); bar.addEventListener("mousedown", e => e.preventDefault());
-    bar.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !f) return; if (b.dataset.up !== undefined) { up = !up; paint(); return } const s = f.selectionStart, t = f.selectionEnd; f.setRangeText(b.textContent, s, t, "end"); f.dispatchEvent(new Event("input", { bubbles: true })); if (up) { up = false; paint() } f.focus({ preventScroll: true }) });
-    page.addEventListener("click", () => setTimeout(place, 60)); addEventListener("scroll", place, true); addEventListener("resize", place); if (window.visualViewport) ["resize", "scroll"].forEach(x => visualViewport.addEventListener(x, place)); document.addEventListener("gm:ring", () => setTimeout(place, 50)) }
+    const seen = e => !!e && e.isConnected && e.getClientRects().length > 0, fields = r => QA("input,textarea", r || page).filter(ok), ring = () => { const r = window.sdRing; return r && r.on && r.R > 100 ? r : null };
+    const wipe = e => { ["left", "top"].forEach(p => e.style.removeProperty(p)) };
+    /* круг: дуга ободка справа, между компасом и верхними кнопками; радиус — как у самих кнопок ободка */
+    const onRim = r => { QA(".hwx-ur").forEach(x => { if (x.contains(bar)) document.body.appendChild(bar); x.remove() }); if (bar.parentNode !== document.body) document.body.appendChild(bar);
+      const has = fields(r.card || page).some(seen); rim.hidden = !has; bar.hidden = !has || !open; bar.classList.add("rim"); if (!has) return;
+      const s = [".sd-gm-cmp", ".sd-gm-ok", ".sd-gm-b", ".sd-gm-prev"].map(q => QA(q).find(seen)).find(Boolean), q = s && s.getBoundingClientRect(), R = q ? Math.hypot(q.x + q.width / 2 - r.cx, q.y + q.height / 2 - r.cy) : r.R + 30, st = 46 / R;
+      const put = (e, k) => { const t = .19 - st * k; e.style.left = r.cx + R * Math.cos(t) + "px"; e.style.top = r.cy + R * Math.sin(t) + "px" }; put(rim, 0); QA("button", bar).forEach((e, i, a) => put(e, a.length - i)) };
+    /* без круга: у текста — строка под окном, у пропусков — под заданием; открытые буквы — строкой под тем предложением, где стоит курсор */
+    const rowFor = e => { if (e.matches("textarea")) return e.nextElementSibling && e.nextElementSibling.matches(".hwx-ur") ? e.nextElementSibling : null; const x = e.closest(".ex") || page; return QA(".hwx-ur.q", x).find(y => (y.closest(".ex") || page) === x) || null };
+    const line = e => { const t = e.closest("table"); if (t) return t; let h = e.closest("p,li,.q"); if (!h) { h = e; while (h.parentElement && h.parentElement !== page && !h.parentElement.matches(".it,.ex") && /^(inline|contents)/.test(getComputedStyle(h).display)) h = h.parentElement } return h };
+    const inFlow = () => { rim.hidden = true; bar.classList.remove("rim"); QA("button", bar).forEach(wipe);
+      fields().forEach(e => { if (rowFor(e)) return; const w = document.createElement("div"); w.className = "hwx-ur"; const b = mk(); b.textContent = LB; w.appendChild(b); if (e.matches("textarea")) { e.after(w); return } w.classList.add("q"); line(e).before(w) });
+      bar.hidden = !open || !f || !seen(f); if (bar.hidden) { if (bar.parentNode !== document.body) document.body.appendChild(bar) } else if (f.matches("textarea")) { const w = rowFor(f); if (w && bar.parentNode !== w) w.appendChild(bar) } else { const h = line(f); if (h.nextElementSibling !== bar) h.after(bar) } };
+    const place = () => { const r = ring(); if (r) onRim(r); else inFlow(); const cur = r ? rim : open && f && seen(f) && (rowFor(f) || {}).firstElementChild; QA(".hwx-uk").forEach(b => { const on = open && b === cur; b.classList.toggle("on", on); b.setAttribute("aria-expanded", String(on)) }) };
+    document.addEventListener("focusin", e => { if (!ok(e.target)) return; f = e.target; up = f.matches("textarea") && /(^|[.!?\n]\s*)$/.test(f.value.slice(0, f.selectionStart || 0)); paint(); setTimeout(place, 30) });
+    ["pointerdown", "mousedown"].forEach(n => document.addEventListener(n, e => { if (e.target.closest && e.target.closest(".hwx-uk,.hwx-um")) e.preventDefault() }));
+    document.addEventListener("click", e => { const k = e.target.closest && e.target.closest(".hwx-uk"); if (k) { open = !k.classList.contains("on"); const w = k.closest(".hwx-ur"), r = ring(), own = w && !w.matches(".q") ? [w.previousElementSibling] : fields(w ? w.closest(".ex") || page : r && r.card || page).filter(seen); if (open && !own.includes(f)) f = own.find(x => !x.value.trim()) || own[0] || null; place(); if (f && open) f.focus({ preventScroll: true }); return }
+      const b = e.target.closest && e.target.closest(".hwx-um button"); if (!b || !f || !seen(f)) return; if (b.dataset.up !== undefined) { up = !up; paint(); return } const s = f.selectionStart, t = f.selectionEnd; f.setRangeText(b.textContent, s, t, "end"); f.dispatchEvent(new Event("input", { bubbles: true })); if (up) { up = false; paint() } f.focus({ preventScroll: true }) });
+    let pt = 0; const soon = () => { clearTimeout(pt); pt = setTimeout(place, 70) }; page.addEventListener("click", soon); addEventListener("resize", soon); document.addEventListener("gm:ring", soon); addEventListener("load", soon); setTimeout(place, 900) }
 
   window.hwx = { v: 1, prog, tryCheck, parts, jump, grab, ID };
   back(); recBack();
