@@ -1,12 +1,7 @@
 [
  {
-  "name": "r12_vxr_gk2_0",
+  "name": "r13_vxcalm_m",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_role_lilli.json /tmp/out tools/voice/g3_ref/vxr_gk2_0 prompt 3"
- },
- {
-  "name": "r12_vxr_gk1_0",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_role_lilli.json /tmp/out tools/voice/g3_ref/vxr_gk1_0 prompt 3"
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxcalm prompt 2"
  }
 ]
