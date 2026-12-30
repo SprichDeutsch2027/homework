@@ -1319,7 +1319,9 @@
     ev.preventDefault(); askOpen(words, false, () => { leaving = true; location.href = u.href });
   }
   let leaving = false;
-  function onLeaveTab(ev) { if (leaving || window.sdLeaving || document.documentElement.classList.contains("sacc-on") || !askList(true).length) return; ev.preventDefault(); ev.returnValue = "" }
+  /* 30.12: во время видеоурока не спрашиваем — преподаватель повёл ученика в другую Часть, а у ученика вставало окно браузера «Покинуть страницу?»;
+     «Отмена» — и он до конца урока оставался на старой странице (de48_U8, 18:50). Слова остаются в Корзинке, о них спросим после звонка (prevAsk). */
+  function onLeaveTab(ev) { if (leaving || window.sdLeaving || inMeetCall() || document.documentElement.classList.contains("sacc-on") || !askList(true).length) return; ev.preventDefault(); ev.returnValue = "" }
   function onRoute() {        // тренажёр: смена раздела = другая страница
     const k = pageKey(); if (k === curPage) return; const was = curPage; curPage = k;
     const words = jget("sd_basket").filter(o => o.ask && o.pid === PGID && o.pg === was);
@@ -1394,7 +1396,8 @@
     addEventListener("load", () => { mkDirty(); rmDraw() });
     mkDirty(); rmDraw();
     /* слова, о которых не спросили на прошлой странице (закрыли вкладку, перезагрузили, ушли «назад») */
-    setTimeout(() => { const prev = askList(false); if (prev.length && ask.hidden) askOpen(prev, true) }, 900);
+    const prevAsk = () => { if (inMeetCall()) return void setTimeout(prevAsk, 15000); const prev = askList(false); if (prev.length && ask.hidden) askOpen(prev, true) };      // 30.12: идёт видеоурок — спросим после него
+    setTimeout(prevAsk, 900);
   }
 
   /* ---- 🎅 шапки Санты героям: со 2 декабря по 7 января (по Киеву) картинки words/img/loc/sp/<герой>_… → sp_x/ (tools/art/hats.py) ----

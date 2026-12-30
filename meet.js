@@ -291,8 +291,15 @@
   const leadSet = on => { S.lead = on; LS(LEADK, on ? null : JSON.stringify({ c: S.code, t: Date.now() })) };
   /* открыть страницу p ученику, если он не там: d._to — куда уже отправили (его «pg» ещё в пути), иначе быстрый переход туда-обратно терялся */
   const pgOf = u => { const x = okPath(u || ""); return x ? x.pathname + x.search + x.hash : "" };
-  function pgSend(d, u, p, m) { if (!d) return false; const at = d._to && Date.now() - d._toT < 8000 ? d._to : pgOf(u); if (at === pgOf(p)) return false; d._shown = 1; d._to = pgOf(p); d._toT = Date.now(); sendTo(d, Object.assign({ t: "go", u: p, pos: posGet() }, m || {})); return true }
-  const pgGot = (d, u) => { if (d && d._to && d._to === pgOf(u)) d._to = "" };
+  function pgSend(d, u, p, m) { if (!d) return false; const at = d._to && Date.now() - d._toT < 8000 ? d._to : pgOf(u); if (at === pgOf(p)) return false; d._shown = 1; d._to = pgOf(p); d._toT = Date.now(); d._toN = 0; sendTo(d, Object.assign({ t: "go", u: p, pos: posGet() }, m || {})); return true }
+  const pgCut = u => u.split("#")[0];                                  // страница могла сама поменять хвост «#…» — это уже она
+  const pgGot = (d, u) => { if (d && d._to && pgCut(d._to) === pgCut(pgOf(u))) d._to = "" };
+  /* 30.12 (de48_U8, 18:50: преподаватель открыл Часть 2, ученик до конца урока остался на Части 1): переход отправляли один раз. Теперь — снова раз в 4 с (до 5 раз),
+     пока ученик не сообщит, что он там. Дошёл — d._to пуст; если потом ученик сам уйдёт на другую страницу, назад его не тянем. */
+  setInterval(() => { if (S.role !== "t" || !S.live || S.ended) return; const p = framePath(), now = Date.now();
+    [S.conn, S.B && S.B.conn].forEach(d => { if (!d || !d.open || !d._to || now - d._toT < 4000) return;
+      if (d._to !== pgOf(p) || (d._toN || 0) >= 5) { d._to = ""; return }
+      d._toN = (d._toN || 0) + 1; d._toT = now; mlog("ученик ещё не на моей странице — отправляю снова (" + d._toN + ")"); sendTo(d, { t: "go", u: p, pos: posGet(), lead: 1 }) }) }, 1000);
   const leadNow = () => { const p = framePath(); if (!p || !S.live || S.ended) return; pgSend(S.conn, S.sPage && S.sPage.u, p, { lead: 1 }); if (S.B) pgSend(S.B.conn, S.B.pg, p, { lead: 1 }) };
   /* 17.12 (просьба преподавателя): начало видеоурока — ученик сразу видит страницу и место преподавателя, без «📍 Показать ученику».
      Срабатывает на первое «pg» ученика по каждому соединению (ученик шлёт его, только убедившись, что на связи преподаватель) —
@@ -304,6 +311,7 @@
     if (!p || p[0] !== "/" || !fd || fd.readyState === "loading") { if ((n || 0) < 10) setTimeout(() => autoShow(d, su, (n || 0) + 1), 800); return }   // своя страница ещё грузится
     if (isHome(p) && !S.lead) return; d._shown = 1;      // 30.12: «вести» включено — и главную тоже
     const same = (() => { const a = okPath(su || ""), b = okPath(p); return !!(a && b && a.pathname + a.search + a.hash === b.pathname + b.search + b.hash) })();
+    if (!same) { d._to = pgOf(p); d._toT = Date.now(); d._toN = 0 }      // 30.12: не дошло — отправим снова
     sendTo(d, same ? { t: "go", u: p, pos: posGet(), lead: 1 } : { t: "go", u: p, pos: posGet() });
     mlog("ученику — моя страница" + (same ? " (уже там)" : "")); if (!same) toast(t("sent"));
   }
@@ -1334,7 +1342,7 @@
       cause: String(d.cause || "").slice(0, 16), ice: String(d.ice || "").slice(0, 16), rxs: isFinite(+d.rxs) ? Math.max(-1, Math.min(3600, +d.rxs)) : -1,
       pg: isFinite(+d.pg) ? Math.max(-1, Math.min(86400, Math.round(+d.pg))) : -1, age: isFinite(+d.age) ? Math.max(-1, Math.min(86400, Math.round(+d.age))) : -1 }) }   // 26.12: таймеры страницы ученика (netLost)
     else if (m.t === "rxg" && S.role === "t") boxEv({ ev: "rx_gap", ms: Math.max(0, Math.min(60000, Math.round(+m.ms) || 0)) })   // 19.12: у ученика 2–4 с не было пакетов, но связь вернулась сама
-    else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
+    else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null; pgGot(S.conn, S.sPage.u) } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x && !(m.lead && samePage(m.u) && frTyping())) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
     if (S.role === "t" && S.B && /^(hl|hlx|mn)$/.test(m.t)) sendTo(S.B.conn, m);       // 👥 мелок и пометки первого ученика — второму
     if (m.t === "hl") hlRecv(m.h);
