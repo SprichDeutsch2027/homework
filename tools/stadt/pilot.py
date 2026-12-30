@@ -6,6 +6,7 @@ P=r'''(()=>{if(window.__p)return;const L=window.__p={log:[],t:Date.now(),s:'',fa
 const tun=(name,e)=>{const x=name+'|'+(q('#unten')?.innerText||q('#kapitel')?.innerText||'').replace(/\n/g,' ').slice(0,110);if(x!==L.s){L.s=x;L.t=Date.now();L.log.push(x)}e&&e.click()};
 setInterval(()=>{n++;if(L.ende)return;if(q('.erg')){tun('erg');const wd=[...q('.erg').querySelectorAll('button')].find(b=>/мой день|мій день/i.test(b.innerText));if(wd){wd.click();return}L.ende=q('.erg').innerText.replace(/\n/g,' ');return}
 if(q('#kapitel.da button'))return tun('kapitel',q('#kapitel button'));if(q('#brief.da')){const f=q('#brief .les .ant:not(.fest) button[data-ok="1"]');if(f)return tun('lesen',f);const w=q('#brief .weiter')||(!q('#brief .zu')?.hidden&&q('#brief .zu'));if(w)return tun('brief',w);return}
+if(q('#held .haupt')){const h=q('#held .haupt');if(h.disabled)return tun('held',A('#held .hk')[n%5]);return tun('held>',h)}
 if(q('#kal .haupt'))return tun('kal',q('#kal .haupt'));if(q('#plan')){L.ende='plan '+L.log.length;return}
 if(q('.fahrt')){const f=q('.fahrt [data-f=fuss]')||q('.fahrt button');return tun('fahrt',f)}
 if(q('.dinge [data-ok="1"]:not(.ja)'))return tun('ding',q('.dinge [data-ok="1"]'));if(q('.karte .tu .haupt:not(.ok):not(:disabled)'))return tun('kauf',q('.karte .tu .haupt'));
@@ -22,7 +23,7 @@ with sync_playwright() as p:
     for i,x in enumerate(Q):
         c=b.new_context(viewport={'width':W,'height':H},has_touch=W<800,is_mobile=W<800);g=c.new_page();E=[];c.route('**/words/img/**',bilder_);c.add_init_script('window.STADT_SCHNELL=1');c.route('**/v5.json',lambda r:r.fulfill(status=200,body='[]',content_type='application/json')) if os.environ.get('FAST','1')=='1' else None
         g.on('console',lambda m:E.append('C '+m.text[:260]) if m.type=='error' and '404' not in m.text else None);g.on('pageerror',lambda e:E.append('E '+str(e)[:260]+' '+(e.stack or '')[:300]));g.on('response',lambda r:E.append('404 '+r.url.split('/',3)[-1]) if r.status==404 else None)
-        g.goto('http://localhost:8123/robots.txt');g.evaluate("([a,x])=>{localStorage.setItem('sd_taler',JSON.stringify({v:{a:[200,0]},d:['das Fahrrad'],s:200,g:210}));localStorage.setItem('st_fahrt','boot');for(const k in a)localStorage.setItem(k,typeof a[k]==='string'?a[k]:JSON.stringify(a[k]))}",[json.loads(os.environ.get('LS','{}')),x])
+        g.goto('http://localhost:8123/robots.txt');g.evaluate("([a,x])=>{localStorage.setItem('sd_taler',JSON.stringify({v:{a:[200,0]},d:['das Fahrrad'],s:200,g:210}));if(!/neu=1/.test(x))localStorage.setItem('st_fahrt','boot');for(const k in a)localStorage.setItem(k,typeof a[k]==='string'?a[k]:JSON.stringify(a[k]))}",[json.loads(os.environ.get('LS','{}')),x])
         import re as _r
         m_=_r.search(r'gs=(\d+)',x)
         if m_:
