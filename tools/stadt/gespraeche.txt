@@ -211,6 +211,694 @@ H Für jede Flasche bekommt man Geld zurück. Gibt es das bei euch auch?|You get
 ~ No, we doesn't have that.|we don't|we don't
 ~ No, we not have that.|we don't have|we don't have
 R Dann zeige ich dir jetzt den Automaten.|Then I'll show you the machine now.|Тоді зараз покажу тобі автомат.|Тогда сейчас покажу тебе автомат.
+= 15
+H Unser Bad ist klein, aber es hat ein Fenster. Duschst du lieber morgens oder abends?|Our bathroom is small, but it has a window. Do you like to shower in the morning or at night?|Ванна в нас маленька, зате з вікном. Ти любиш душ уранці чи ввечері?|Ванная у нас маленькая, зато с окном. Ты любишь душ утром или вечером?
++ Morgens, sonst werde ich nicht wach.|In the morning, or I can't wake up.|Уранці, бо інакше я не прокинуся.|Утром, иначе я не проснусь.
+- Morgens, sonst ich werde nicht wach.|sonst + дієслово: sonst werde ich|sonst + глагол: sonst werde ich
+- Morgens, sonst werde ich nicht wecken.|wecken — будити іншого, wach werden — прокидатися|wecken — будить другого, wach werden — просыпаться
+~ In the morning, or I can't to wake up.|can't + wake|can't + wake
+~ At the morning, or I can't wake up.|in the morning, at night|in the morning, at night
+R Perfekt, ich dusche abends. Dann gibt es keinen Stau vor der Tür!|Perfect, I shower at night. So no line at the door!|Чудово, я миюся ввечері. Тож черги під дверима не буде!|Отлично, я моюсь вечером. Значит, очереди под дверью не будет!
+= 16
+H Ich probiere jede Woche etwas Neues. Letzte Woche war es Töpfern. Was machst du gern?|I try something new every week. Last week it was pottery. What do you like to do?|Щотижня пробую щось нове. Минулого тижня була кераміка. А що любиш ти?|Каждую неделю пробую что-то новое. На прошлой неделе была керамика. А что любишь ты?
++ Ich höre gern Musik und gehe oft spazieren.|I like listening to music, and I often go for walks.|Люблю слухати музику й часто гуляю.|Люблю слушать музыку и часто гуляю.
+- Ich mag hören Musik und gehe oft spazieren.|„любити робити“ → дієслово + gern|„любить делать“ → глагол + gern
+- Ich höre gern Musik und spazieren oft gehe.|gehe … spazieren|gehe … spazieren
+~ I like listen to music, and I often go for walks.|like + listening|like + listening
+~ I like listening music, and I often go for walks.|listen to music|listen to music
+R Dann komm am Sonntag mit in den Park, ich bringe Musik mit!|Then come to the park with me on Sunday, I'll bring some music!|Тоді ходімо в неділю в парк, музика з мене!|Тогда пойдём в воскресенье в парк, музыка с меня!
+= 17
+H Meine Gäste wollen immer zuerst zum Rathaus. Wo triffst du dich mit Freunden?|My guests always want to see city hall first. Where do you meet your friends?|Мої гості завжди хочуть спершу до ратуші. А де ти зустрічаєшся з друзями?|Мои гости всегда хотят сначала к ратуше. А где ты встречаешься с друзьями?
++ Meistens auf dem Marktplatz, am Brunnen.|Usually on the main square, by the fountain.|Здебільшого на ринковій площі, біля фонтана.|Чаще всего на рыночной площади, у фонтана.
+- Meistens auf den Marktplatz, am Brunnen.|де? → auf dem|где? → auf dem
+- Meistens auf dem Marktplatz, an Brunnen.|an dem = am Brunnen|an dem = am Brunnen
+~ Usually in the main square, on the fountain.|біля → by the fountain|у, возле → by the fountain
+~ Usual on the main square, by the fountain.|як часто? → usually|как часто? → usually
+R Gute Idee, da kann sich niemand verlaufen!|Good idea, nobody can get lost there!|Гарна думка, там ніхто не загубиться!|Хорошая идея, там никто не потеряется!
+= 18
+H Mein Handy ist mein Kopf! Ohne finde ich nicht mal nach Hause. Und du?|My phone is my brain! Without it I can't even find my way home. What about you?|Телефон — моя голова! Без нього й додому не дійду. А ти?|Телефон — моя голова! Без него и домой не дойду. А ты?
++ Ich frage einfach die Leute auf der Straße.|I just ask people on the street.|Я просто питаю людей на вулиці.|Я просто спрашиваю людей на улице.
+- Ich frage einfach den Leuten auf der Straße.|fragen + кого: die Leute|fragen + кого: die Leute
+- Ich bitte einfach die Leute auf der Straße.|питати → fragen, просити → bitten|спрашивать → fragen, просить → bitten
+~ I just ask to people on the street.|ask + people|ask + people
+~ I just asking people on the street.|звичка → I just ask|привычка → I just ask
+R Das mache ich ja gerade, und schon habe ich Hilfe!|That's what I'm doing right now, and I've already got help!|Саме це я й роблю — і вже маю допомогу!|Именно это я и делаю — и уже есть помощь!
+= 19
+H Im Laden ziehe ich immer zehn Sachen an und kaufe nichts. Kennst du das?|I always try on ten things in the store and buy nothing. Do you know that feeling?|У крамниці завжди міряю десять речей і нічого не купую. Знайомо?|В магазине всегда меряю десять вещей и ничего не покупаю. Знакомо?
++ Ja! Und zu Hause passt dann wieder nichts zusammen.|Yes! And then at home nothing goes together.|Так! А вдома потім знову нічого не пасує одне до одного.|Да! А дома потом опять ничего не сочетается.
+- Ja! Und zu Hause passt dann wieder nicht zusammen.|„нічого“ → nichts|„ничего“ → nichts
+- Ja! Und nach Hause passt dann wieder nichts zusammen.|де? → zu Hause|где? → zu Hause
+~ Yes! And then at home nothing doesn't go together.|nothing — уже заперечення|nothing — уже отрицание
+~ Yes! And then in home nothing goes together.|вдома → at home|дома → at home
+R Dann beraten wir uns heute gegenseitig!|Then let's give each other advice today!|Тоді порадимо сьогодні одне одному!|Тогда посоветуем сегодня друг другу!
+= 20
+H Ich habe eine Kiste gehoben, und plötzlich: knack! Tut dir auch manchmal etwas weh?|I lifted a box, and suddenly: crack! Does anything ever hurt you too?|Ящик підняв, і раптом: хрусь! А в тебе іноді щось болить?|Ящик поднял, и вдруг: хрусь! А у тебя иногда что-нибудь болит?
++ Ja, nach der Arbeit tut mir oft der Nacken weh.|Yes, my neck often hurts after work.|Так, після роботи часто болить шия.|Да, после работы часто болит шея.
+- Ja, nach der Arbeit tue mir oft der Nacken weh.|der Nacken → tut … weh|der Nacken → tut … weh
+- Ja, nach der Arbeit tut mich oft der Nacken weh.|кому? → mir|кому? → mir
+~ Yes, my neck often hurt after work.|my neck → hurts|my neck → hurts
+~ Yes, my neck often is hurting me after work.|звичка → often hurts|привычка → often hurts
+R Dann nimm gleich auch einen Termin!|Then make an appointment too!|Тоді теж одразу запишися!|Тогда тоже сразу запишись!
+= 21
+H Ich habe seit drei Tagen Husten. Was machst du, wenn du krank bist?|I've had a cough for three days. What do you do when you're sick?|У мене вже три дні кашель. Що ти робиш, коли хворієш?|У меня уже три дня кашель. Что ты делаешь, когда болеешь?
++ Ich bleibe im Bett und trinke viel Tee.|I stay in bed and drink a lot of tea.|Лежу в ліжку і п’ю багато чаю.|Лежу в постели и пью много чая.
+- Ich bleibe im Bett und trinke viele Tee.|чай не лічимо → viel|чай не считаем → viel
+- Ich bleibe ins Bett und trinke viel Tee.|де? → im Bett|где? → im Bett
+~ I stay in bed and drink many tea.|чай не лічимо → a lot of|чай не считаем → a lot of
+~ I stay in the bed and drinking a lot of tea.|stay in bed and drink|stay in bed and drink
+R Meine Oma sagt: Und Hühnersuppe! Die hilft immer.|My grandma says: And chicken soup! It always helps.|Моя бабуся каже: і курячий бульйон! Він завжди допомагає.|Моя бабушка говорит: и куриный бульон! Он всегда помогает.
+= 22
+H In meinem Dorf gibt es genau einen Bus am Tag. Womit fährst du am liebsten?|In my village there's exactly one bus a day. What's your favorite way to get around?|У моєму селі рівно один автобус на день. А чим тобі найбільше подобається їздити?|В моей деревне ровно один автобус в день. А на чём тебе больше всего нравится ездить?
++ Am liebsten fahre ich mit der Straßenbahn.|I like taking the streetcar best.|Найбільше — трамваєм.|Больше всего — на трамвае.
+- Am liebsten fahre ich mit die Straßenbahn.|mit → der Straßenbahn|mit → der Straßenbahn
+- Am liebsten ich fahre mit der Straßenbahn.|am liebsten fahre ich|am liebsten fahre ich
+~ I like taking the streetcar most better.|best|best
+~ I like go by the streetcar best.|take the streetcar / go by streetcar|take the streetcar / go by streetcar
+R Die kommt alle fünf Minuten? Das ist ja Luxus!|It comes every five minutes? That's luxury!|Він ходить що п’ять хвилин? Оце розкіш!|Он ходит каждые пять минут? Вот это роскошь!
+= 23
+H Meine Schwester nimmt immer den falschen Zug. Holst du auch gern Leute ab?|My sister always takes the wrong train. Do you like picking people up too?|Моя сестра завжди сідає не в той потяг. А ти любиш когось зустрічати?|Моя сестра всегда садится не в тот поезд. А ты любишь кого-нибудь встречать?
++ Ja, auf dem Bahnsteig freuen sich alle so schön.|Yes, everyone looks so happy on the platform.|Так, на пероні всі так гарно радіють.|Да, на перроне все так красиво радуются.
+- Ja, auf dem Bahnsteig freuen alle so schön.|радіти → sich freuen|радоваться → sich freuen
+- Ja, auf den Bahnsteig freuen sich alle so schön.|де? → auf dem|где? → auf dem
+~ Yes, everyone look so happy on the platform.|everyone → looks|everyone → looks
+~ Yes, everyone looks so happily on the platform.|looks + який? → happy|looks + какой? → happy
+R Stimmt! Hoffentlich steht sie diesmal wirklich da.|True! I hope she's really there this time.|Правда! Сподіваюся, цього разу вона справді там.|Правда! Надеюсь, в этот раз она действительно там.
+= 24
+H Auf dem Markt darf man alles probieren. Kaufst du lieber hier oder im Supermarkt?|You can try everything at the market. Do you like shopping here or at the supermarket?|На ринку можна все скуштувати. Де купуєш охочіше: тут чи в супермаркеті?|На рынке можно всё попробовать. Где покупаешь охотнее: здесь или в супермаркете?
++ Lieber hier, das Obst schmeckt viel besser.|Here, the fruit tastes much better.|Тут, фрукти набагато смачніші.|Здесь, фрукты намного вкуснее.
+- Lieber hier, das Obst schmeckt viel mehr gut.|gut → besser|gut → besser
+- Lieber hier, das Obst schmecken viel besser.|das Obst — однина → schmeckt|das Obst — ед. число → schmeckt
+~ Here, the fruit tastes much more better.|much better|much better
+~ Here, the fruits tastes much better.|the fruit tastes|the fruit tastes
+R Und wer freundlich fragt, bekommt eine Orange geschenkt!|And if you ask nicely, you get a free orange!|А хто чемно попросить, тому подарують апельсин!|А кто вежливо попросит, тому подарят апельсин!
+= 25
+H Zu Hause esse ich morgens im Stehen. Was isst du zum Frühstück?|At home I eat breakfast standing up. What do you have for breakfast?|Удома я снідаю навстоячки. А що в тебе на сніданок?|Дома я завтракаю стоя. А что у тебя на завтрак?
++ Meistens nur ein Brötchen mit Käse und Kaffee.|Usually just a roll with cheese and some coffee.|Здебільшого лише булочка з сиром і кава.|Обычно только булочка с сыром и кофе.
+- Meistens nur eine Brötchen mit Käse und Kaffee.|das Brötchen → ein|das Brötchen → ein
+- Meistens nur ein Brötchen mit dem Käse und Kaffee.|загалом: mit Käse|вообще: mit Käse
+~ Usually just a roll with a cheese and some coffee.|cheese не лічимо → без a|cheese не считаем → без a
+~ Usually only roll with cheese and some coffee.|одна булочка → a roll|одна булочка → a roll
+R In der Pension gibt es heute sogar warme Waffeln!|They even have warm waffles at the inn today!|У пансіоні сьогодні навіть теплі вафлі!|В пансионе сегодня даже тёплые вафли!
+= 26
+H Am Wochenende stelle ich keinen Wecker. Wie lange schläfst du sonntags?|I don't set an alarm on weekends. How late do you sleep on Sundays?|На вихідних я не ставлю будильник. А до котрої спиш у неділю ти?|На выходных я не ставлю будильник. А до скольких спишь в воскресенье ты?
++ Bis zehn, und dann frühstücke ich ganz gemütlich.|Until ten, and then I have a nice slow breakfast.|До десятої, а потім снідаю без поспіху.|До десяти, а потом завтракаю не спеша.
+- Bis zehn, und dann ich frühstücke ganz gemütlich.|dann frühstücke ich|dann frühstücke ich
+- Seit zehn, und dann frühstücke ich ganz gemütlich.|до якого часу → bis|до какого времени → bis
+~ To ten, and then I have a nice slow breakfast.|до якого часу → until|до какого времени → until
+~ Until ten, and then I have nice slow breakfast.|a … breakfast|a … breakfast
+R Genau so muss ein Sonntag sein!|That's exactly how a Sunday should be!|Саме такою й має бути неділя!|Именно таким и должно быть воскресенье!
+= 27
+H Mein Feierabend beginnt, wenn die Schuhe aus sind. Und deiner?|My evening starts when my shoes come off. What about yours?|Мій вечір починається, коли знято взуття. А твій?|Мой вечер начинается, когда сняты ботинки. А твой?
++ Meiner beginnt, wenn das Handy aus ist.|Mine starts when my phone is off.|Мій — коли вимкнено телефон.|Мой — когда выключен телефон.
+- Meiner beginnt, wenn das Handy ist aus.|wenn … aus ist|wenn … aus ist
+- Mein beginnt, wenn das Handy aus ist.|без іменника → meiner|без существительного → meiner
+~ My starts when my phone is off.|без іменника → mine|без существительного → mine
+~ Mine starts when my phone will be off.|when + теперішній: is off|when + настоящее: is off
+R Oh, das ist noch viel schwerer als die Schuhe!|Oh, that's a lot harder than shoes!|О, це набагато важче, ніж із взуттям!|О, это намного труднее, чем с ботинками!
+= 28
+H Meine Katze heißt Frau Müller, weil sie immer so streng guckt. Hast du ein Haustier?|My cat's name is Mrs. Miller because she always looks so strict. Do you have a pet?|Мою кішку звати Пані Мюллер, бо вона завжди так суворо дивиться. А в тебе є улюбленець?|Мою кошку зовут Госпожа Мюллер, потому что она всегда так строго смотрит. А у тебя есть питомец?
++ Noch nicht, aber ich hätte gern einen Hund.|Not yet, but I'd like to have a dog.|Ще ні, але дуже хочу собаку.|Пока нет, но очень хочу собаку.
+- Noch nicht, aber ich hätte gern ein Hund.|кого? → einen Hund|кого? → einen Hund
+- Noch nichts, aber ich hätte gern einen Hund.|ще ні → noch nicht|ещё нет → noch nicht
+~ Not yet, but I like to have a dog.|хочу → I'd like|хочу → I'd like
+~ Not yet, but I'd like having a dog.|would like to have|would like to have
+R Dann führ doch erst mal den Hund von Frau Schulz aus!|Then start by walking Mrs. Schulz's dog!|Тоді спершу повигулюй собаку пані Шульц!|Тогда сначала погуляй с собакой госпожи Шульц!
+= 29
+H Fünfzig Jahre verheiratet, stell dir das vor! Wie groß ist deine Familie?|Married for fifty years, can you imagine? How big is your family?|П’ятдесят років у шлюбі, уяви! А яка в тебе родина?|Пятьдесят лет в браке, представь! А какая у тебя семья?
++ Nicht groß, aber an Festen sind immer alle da.|Not big, but everyone's always there for the holidays.|Невелика, але на свята завжди всі разом.|Небольшая, но на праздники всегда все вместе.
+- Nicht groß, aber an Festen ist immer alle da.|alle → sind|alle → sind
+- Nicht große, aber an Festen sind immer alle da.|без іменника: nicht groß|без существительного: nicht groß
+~ Not big, but everyone are always there for the holidays.|everyone → is|everyone → is
+~ Not a big, but everyone's always there for the holidays.|без іменника — без a|без существительного — без a
+R So wie bei uns! Nur dass mein Opa immer singt.|Same with us! Except that my grandpa always sings.|Як у нас! Тільки мій дідусь завжди співає.|Как у нас! Только мой дедушка всегда поёт.
+= 30
+H Moritz kommt immer zu spät. Sollen wir schon mal Popcorn kaufen?|Moritz is always late. Should we buy popcorn already?|Моріц завжди запізнюється. Може, вже купимо попкорн?|Мориц всегда опаздывает. Может, уже купим попкорн?
++ Ja, und schreib ihm, dass wir drinnen warten.|Yes, and text him that we're waiting inside.|Так, і напиши йому, що ми чекаємо всередині.|Да, и напиши ему, что мы ждём внутри.
+- Ja, und schreib ihm, dass wir warten drinnen.|dass … warten в кінці|dass … warten в конце
+- Ja, und schreib ihn, dass wir drinnen warten.|кому? → ihm|кому? → ihm
+~ Yes, and text him that we waiting inside.|we're waiting|we're waiting
+~ Yes, and text to him that we're waiting inside.|text him — без to|text him — без to
+R Schon gemacht. Er schreibt: „Fünf Minuten!“ Das sind bei ihm zwanzig.|Done. He says: "Five minutes!" With him that means twenty.|Готово. Пише: «П’ять хвилин!» У нього це двадцять.|Готово. Пишет: «Пять минут!» У него это двадцать.
+= 31
+H Ich wollte nur ein Foto vom Fluss machen, und platsch! Ist dir das auch schon passiert?|I just wanted to take a picture of the river, and splash! Has that ever happened to you?|Я лише хотіла сфотографувати річку, і бульк! З тобою таке бувало?|Я только хотела сфотографировать реку, и бульк! С тобой такое бывало?
++ Zum Glück nicht, aber mein Display ist kaputt.|Luckily not, but my screen is broken.|На щастя, ні, але в мене розбитий екран.|К счастью, нет, но у меня разбит экран.
+- Zum Glück nein, aber mein Display ist kaputt.|zum Glück nicht|zum Glück nicht
+- Zum Glück nicht, aber mein Display ist kaputte.|після ist: kaputt|после ist: kaputt
+~ Luckily not, but my screen is broke.|розбитий → broken|разбитый → broken
+~ Lucky not, but my screen is broken.|на щастя → luckily|к счастью → luckily
+R Dann nimm es gleich mit, vielleicht bekommen wir Rabatt!|Then bring it along, maybe we'll get a discount!|То бери його з собою, може, буде знижка!|Так бери его с собой, может, будет скидка!
+= 32
+H Daniel schreibt drei Stunden an einer E-Mail. Schreibst du gern auf Deutsch?|Daniel takes three hours to write an email. Do you like writing in English?|Даніель пише один лист три години. А ти любиш писати не рідною мовою?|Даниэль пишет одно письмо три часа. А ты любишь писать не на родном языке?
++ Ja, aber ich mache noch viele Fehler.|Yes, but I still make a lot of mistakes.|Так, але поки з багатьма помилками.|Да, но пока со многими ошибками.
+- Ja, aber ich mache noch viel Fehler.|der Fehler — лічимо → viele|der Fehler — считаем → viele
+- Ja, aber ich mache schon viele Fehler.|поки що → noch|пока ещё → noch
+~ Yes, but I still do a lot of mistakes.|make a mistake|make a mistake
+~ Yes, but I yet make a lot of mistakes.|поки що → still|всё ещё → still
+R Ohne Fehler lernt man nichts. Schick die Mail trotzdem ab!|You don't learn anything without mistakes. Send it anyway!|Без помилок не навчишся. Усе одно надсилай!|Без ошибок не научишься. Всё равно отправляй!
+= 33
+H Im Paket sind Lebkuchen und dicke Socken. Bekommst du gern Post?|There's gingerbread and thick socks in the package. Do you like getting mail?|У пакунку пряники й теплі шкарпетки. Любиш отримувати пошту?|В посылке пряники и тёплые носки. Любишь получать почту?
++ Ja, besonders wenn der Brief mit der Hand geschrieben ist.|Yes, especially when the letter is written by hand.|Так, особливо коли лист написано від руки.|Да, особенно когда письмо написано от руки.
+- Ja, besonders wenn der Brief ist mit der Hand geschrieben.|wenn … ist в кінці|wenn … ist в конце
+- Ja, besonders wenn der Brief mit die Hand geschrieben ist.|mit → der Hand|mit → der Hand
+~ Yes, especially when the letter is wrote by hand.|write → written|write → written
+~ Yes, especially when the letter is written with hand.|by hand|by hand
+R Dann schreibe ich dir zu Neujahr eine Karte!|Then I'll write you a New Year's card!|Тоді напишу тобі листівку на Новий рік!|Тогда напишу тебе открытку на Новый год!
+= 34
+H Ich bin so aufgeregt! Wie lernst du am besten neue Wörter?|I'm so nervous! What's your best way to learn new words?|Я так хвилююся! Як ти найкраще вчиш нові слова?|Я так волнуюсь! Как ты лучше всего учишь новые слова?
++ Ich benutze sie sofort in einem Gespräch.|I use them in a conversation right away.|Одразу вживаю їх у розмові.|Сразу использую их в разговоре.
+- Ich benutze sie sofort in ein Gespräch.|де? → in einem|где? → in einem
+- Ich benutze ihnen sofort in einem Gespräch.|що? → sie|что? → sie
+~ I use it in a conversation right away.|words → them|words → them
+~ I use them in conversation right way.|одразу → right away|сразу → right away
+R Super, dann fangen wir gleich damit an!|Great, then let's start right now!|Супер, тоді почнімо просто зараз!|Супер, тогда начнём прямо сейчас!
+= 35
+H Bei uns arbeiten achtzig Leute. Haben Sie schon mal in einer Werkstatt gearbeitet?|Eighty people work for us. Have you ever worked in a workshop?|У нас працює вісімдесят людей. Ви вже колись працювали в майстерні?|У нас работают восемьдесят человек. Вы когда-нибудь работали в мастерской?
++ Nein, aber ich repariere zu Hause vieles selbst.|No, but I fix a lot of things at home myself.|Ні, але вдома багато чого лагоджу без майстра.|Нет, но дома многое чиню без мастера.
+- Nein, aber ich repariere zu Hause viele selbst.|багато чого → vieles|многое → vieles
+- Nein, sondern ich repariere zu Hause vieles selbst.|але → aber|но → aber
+~ No, but I fix a lot of things at home self.|I … myself|I … myself
+~ No, but I fix a lot of thing at home myself.|a lot of things|a lot of things
+R Sehr gut! Solche Leute suchen wir nämlich.|Very good! That's exactly who we're looking for.|Дуже добре! Саме таких людей ми й шукаємо.|Очень хорошо! Именно таких людей мы и ищем.
+= 36
+H Montags gibt es in der Kantine immer Linsensuppe. Nimmst du dein Essen von zu Hause mit?|There's always lentil soup in the cafeteria on Mondays. Do you bring your lunch from home?|Щопонеділка в їдальні сочевичний суп. А ти береш їжу з дому?|По понедельникам в столовой всегда чечевичный суп. А ты берёшь еду из дома?
++ Manchmal, wenn abends etwas übrig geblieben ist.|Sometimes, when there's something left over from dinner.|Іноді, коли щось лишилося з вечора.|Иногда, когда что-то осталось с вечера.
+- Manchmal, als abends etwas übrig geblieben ist.|щоразу, коли → wenn|каждый раз, когда → wenn
+- Manchmal, wenn abends etwas übrig geblieben hat.|bleiben → ist geblieben|bleiben → ist geblieben
+~ Sometimes, when there's something leave over from dinner.|left over|left over
+~ Sometimes, when it's something left over from dinner.|є щось → there's|есть что-то → there's
+R Schlau! Das spart Geld und schmeckt besser.|Smart! It saves money and tastes better.|Розумно! І дешевше, і смачніше.|Умно! И дешевле, и вкуснее.
+= 37
+H Ohne Karte stehe ich da wie ein Kind! Bezahlst du bar oder mit Karte?|Without my card I'm like a little kid! Do you pay in cash or by card?|Без картки я як мала дитина! Ти платиш готівкою чи карткою?|Без карты я как ребёнок! Ты платишь наличными или картой?
++ Fast immer mit Karte, Bargeld habe ich selten dabei.|Almost always by card, I rarely have cash on me.|Майже завжди карткою, готівку ношу рідко.|Почти всегда картой, наличные ношу редко.
+- Fast immer mit Karte, Bargeld ich habe selten dabei.|Bargeld habe ich|Bargeld habe ich
+- Fast immer mit Karte, Bargeld bin ich selten dabei.|мати з собою → dabeihaben|иметь с собой → dabeihaben
+~ Almost always with card, I rarely have cash on me.|pay by card|pay by card
+~ Almost always by card, I rarely don't have cash on me.|rarely — вже заперечення|rarely — уже отрицание
+R Heute wäre Bargeld besser gewesen, glaub mir!|Today cash would have been better, believe me!|Сьогодні готівка була б кращою, повір!|Сегодня наличные были бы лучше, поверь!
+= 38
+H Mein Rezept ist von meiner Uroma. Kochst du nach Rezept?|My recipe is from my great-grandma. Do you follow recipes when you cook?|Рецепт у мене від прабабусі. А ти готуєш за рецептом?|Рецепт у меня от прабабушки. А ты готовишь по рецепту?
++ Nur beim Backen, sonst koche ich nach Gefühl.|Only for baking, otherwise I just go by feel.|Лише коли печу, а так готую на око.|Только когда пеку, а так готовлю на глаз.
+- Nur bei Backen, sonst koche ich nach Gefühl.|bei dem Backen = beim|bei dem Backen = beim
+- Nur beim Backen, sonst koche ich nach das Gefühl.|nach Gefühl — без артикля|nach Gefühl — без артикля
+~ Only for bake, otherwise I just go by feel.|for + baking|for + baking
+~ Only for baking, otherwise I just going by feel.|звичка → I just go|привычка → I just go
+R Wie meine Uroma! Sie hat nie etwas gewogen.|Just like my great-grandma! She never weighed anything.|Як моя прабабуся! Вона ніколи нічого не зважувала.|Как моя прабабушка! Она никогда ничего не взвешивала.
+= 39
+H Der Tisch am Fenster ist für uns. Isst du gern scharf?|The table by the window is ours. Do you like spicy food?|Столик біля вікна — наш. Любиш гостре?|Столик у окна — наш. Любишь острое?
++ Ein bisschen scharf schon, aber nicht zu viel.|A little spicy is fine, but not too much.|Трохи гострого — так, але не надто.|Немного острого — да, но не слишком.
+- Ein bisschen scharf schon, aber nicht so viele.|скільки? → nicht zu viel|сколько? → nicht zu viel
+- Ein bisschen scharf schon, sondern nicht zu viel.|sondern — лише після nicht|sondern — только после nicht
+~ A little spicy is fine, but not too many.|їжу не лічимо → much|еду не считаем → much
+~ A little spicy is fine, but not much too.|не надто → not too much|не слишком → not too much
+R Dann empfehle ich dir das Curry mit einem Stern.|Then I recommend the one-star curry.|Тоді раджу карі з однією зірочкою.|Тогда советую карри с одной звёздочкой.
+= 40
+H Letzte Woche ist mein weißes Hemd rosa geworden. Wie sortierst du deine Wäsche?|Last week my white shirt turned pink. How do you sort your laundry?|Минулого тижня моя біла сорочка стала рожевою. Як ти сортуєш білизну?|На прошлой неделе моя белая рубашка стала розовой. Как ты сортируешь бельё?
++ Helles und Dunkles wasche ich immer getrennt.|I always wash light and dark clothes separately.|Світле й темне завжди перу окремо.|Светлое и тёмное всегда стираю отдельно.
+- Helles und Dunkles ich wasche immer getrennt.|… wasche ich|… wasche ich
+- Helles und Dunkles wasche ich immer trennen.|окремо → getrennt|отдельно → getrennt
+~ I always wash light and dark clothes separate.|як? → separately|как? → separately
+~ I wash always light and dark clothes separately.|I always wash|I always wash
+R Das hätte mir jemand früher sagen sollen!|Someone should have told me that sooner!|От якби хтось сказав мені це раніше!|Вот бы кто-нибудь сказал мне это раньше!
+= 41
+H Vier Tonnen, vier Farben! Wohin kommt denn der Joghurtbecher?|Four bins, four colors! So where does the yogurt cup go?|Чотири баки, чотири кольори! Куди ж стаканчик від йогурту?|Четыре бака, четыре цвета! Куда же стаканчик от йогурта?
++ Der kommt in die gelbe Tonne, zum Plastik.|It goes in the yellow bin, with the plastic.|У жовтий бак, до пластику.|В жёлтый бак, к пластику.
+- Der kommt in der gelben Tonne, zum Plastik.|куди? → in die|куда? → in die
+- Das kommt in die gelbe Tonne, zum Plastik.|der Becher → der|der Becher → der
+~ It goes on the yellow bin, with the plastic.|у бак → in|в бак → in
+~ It go in the yellow bin, with the plastic.|it → goes|it → goes
+R Danke! Und ich dachte, Gelb ist für Bananen.|Thanks! And I thought yellow was for bananas.|Дякую! А я думала, жовтий — для бананів.|Спасибо! А я думала, жёлтый — для бананов.
+= 42
+H Ich übe jeden Tag Trompete. Meinst du, das stört die Nachbarn?|I practice the trumpet every day. Do you think it bothers the neighbors?|Я щодня граю на трубі. Як гадаєш, це заважає сусідам?|Я каждый день играю на трубе. Как думаешь, это мешает соседям?
++ Nach zehn Uhr abends bestimmt!|After ten at night, definitely!|Після десятої вечора — точно!|После десяти вечера — точно!
+- Nachdem zehn Uhr abends bestimmt!|nach + час, nachdem + речення|nach + время, nachdem + предложение
+- Nach zehn Uhr Abends bestimmt!|abends — з малої літери|abends — с маленькой буквы
+~ After ten in the night, definitely!|at night|at night
+~ After ten at night, definite!|точно → definitely|точно → definitely
+R Gut, dann spiele ich nur bis acht. Versprochen!|OK, then I'll only play until eight. I promise!|Добре, тоді граю лише до восьмої. Обіцяю!|Хорошо, тогда играю только до восьми. Обещаю!
+= 43
+H Ich sitze den ganzen Tag am Computer. Wie hältst du dich fit?|I sit at the computer all day. How do you stay in shape?|Я цілий день за комп’ютером. А як тримаєш форму ти?|Я целый день за компьютером. А как держишь форму ты?
++ Ich nehme nie den Aufzug, nur die Treppe.|I never take the elevator, only the stairs.|Ніколи не їжджу ліфтом, лише сходами.|Никогда не езжу на лифте, только по лестнице.
+- Ich nehme nie der Aufzug, nur die Treppe.|що? → den Aufzug|что? → den Aufzug
+- Ich nehme nicht nie den Aufzug, nur die Treppe.|nie — вже заперечення|nie — уже отрицание
+~ I never don't take the elevator, only the stairs.|never — вже заперечення|never — уже отрицание
+~ I never takes the elevator, only the stairs.|I → take|I → take
+R Und wohnst du im ersten oder im siebten Stock?|And do you live on the first floor or the seventh?|А живеш на першому чи на сьомому поверсі?|А живёшь на первом или на седьмом этаже?
+= 44
+H Diesmal kaufe ich ein richtig gutes Schloss! Ist dir schon mal etwas gestohlen worden?|This time I'm buying a really good lock! Has anything ever been stolen from you?|Цього разу куплю справді добрий замок! У тебе колись щось крали?|В этот раз куплю действительно хороший замок! У тебя когда-нибудь что-то крали?
++ Ja, mein Rucksack, und zwar im Zug.|Yes, my backpack, on the train.|Так, рюкзак, у потязі.|Да, рюкзак, в поезде.
+- Ja, mein Rucksack, und zwar in Zug.|in dem = im Zug|in dem = im Zug
+- Ja, meine Rucksack, und zwar im Zug.|der Rucksack → mein|der Rucksack → mein
+~ Yes, my backpack, in the train.|on the train|on the train
+~ Yes, mine backpack, on the train.|перед іменником → my|перед существительным → my
+R Oh nein! Hast du ihn jemals wiederbekommen?|Oh no! Did you ever get it back?|О ні! Його колись повернули?|О нет! Его когда-нибудь вернули?
+= 45
+H Ich packe immer viel zu viel ein. Was darf in deinem Koffer nicht fehlen?|I always pack way too much. What do you never travel without?|Я завжди беру забагато речей. Без чого не їдеш ти?|Я всегда беру слишком много вещей. Без чего не едешь ты?
++ Mein Ladekabel, das habe ich schon zweimal vergessen.|My charger, I've already forgotten it twice.|Без зарядки: вона вже двічі лишалася вдома.|Без зарядки: она уже дважды оставалась дома.
+- Mein Ladekabel, das ich habe schon zweimal vergessen.|das habe ich|das habe ich
+- Mein Ladekabel, das bin ich schon zweimal vergessen.|vergessen → habe|vergessen → habe
+~ My charger, I've already forgot it twice.|have + forgotten|have + forgotten
+~ My charger, I've already forgotten it two time.|двічі → twice|дважды → twice
+R Gut, dass du das sagst! Meins liegt noch auf dem Bett.|Good thing you said that! Mine's still on my bed.|Добре, що кажеш! Моя ще на ліжку.|Хорошо, что говоришь! Моя ещё на кровати.
+= 46
+H Zwei Stunden Verspätung, und jetzt noch Schnee. Übernachten Sie oft im Hotel?|Two hours late, and now snow too. Do you often stay in hotels?|Дві години запізнення, а тепер ще й сніг. Ви часто ночуєте в готелях?|Два часа опоздания, а теперь ещё и снег. Вы часто ночуете в гостиницах?
++ Selten, meistens schlafe ich bei Freunden.|Rarely, I usually stay with friends.|Рідко, здебільшого ночую в друзів.|Редко, чаще всего ночую у друзей.
+- Selten, meistens schlafe ich bei Freunde.|bei → Freunden|bei → Freunden
+- Selten, meistens schlafe ich mit Freunden.|у когось → bei|у кого-то → bei
+~ Rarely, I usually stay by friends.|у друзів → with friends|у друзей → with friends
+~ Rare, I usually stay with friends.|як часто? → rarely|как часто? → rarely
+R Das ist auch schöner. Aber im Hotel macht jemand das Bett!|That's nicer too. But in a hotel somebody makes the bed!|Так навіть приємніше. Зате в готелі хтось застеляє ліжко!|Так даже приятнее. Зато в гостинице кто-то застилает кровать!
+= 47
+H Bei uns gibt es Kartoffelsalat mit Würstchen. Was isst man bei euch zu Weihnachten?|We always have potato salad with sausages. What do people eat at Christmas where you're from?|У нас картопляний салат із сосисками. А що їдять на Різдво у вас?|У нас картофельный салат с сосисками. А что едят на Рождество у вас?
++ Bei uns stehen zwölf Gerichte auf dem Tisch.|At our house there are twelve dishes on the table.|У нас на столі дванадцять страв.|У нас на столе двенадцать блюд.
+- Bei uns stehen zwölf Gerichte auf den Tisch.|де? → auf dem|где? → auf dem
+- Bei uns stehen zwölf Gericht auf dem Tisch.|багато → Gerichte|много → Gerichte
+~ At our house there is twelve dishes on the table.|twelve dishes → there are|twelve dishes → there are
+~ At our house there are twelve dish on the table.|багато → dishes|много → dishes
+R Zwölf? Dann feiern wir nächstes Jahr bei dir!|Twelve? Then next year we'll celebrate at your place!|Дванадцять? Тоді наступного року святкуємо в тебе!|Двенадцать? Тогда в следующем году празднуем у тебя!
+= 48
+H Beeil dich! Weißt du, welche Nummer man im Notfall anruft?|Hurry! Do you know which number to call in an emergency?|Швидше! Знаєш, за яким номером телефонувати в біді?|Скорее! Знаешь, по какому номеру звонить в беде?
++ Ja, ich rufe sofort einen Krankenwagen.|Yes, I'll call an ambulance right away.|Так, я зараз викличу швидку.|Да, я сейчас вызову скорую.
+- Ja, ich rufe sofort ein Krankenwagen.|кого/що? → einen|кого/что? → einen
+- Ja, ich anrufe sofort einen Krankenwagen.|einen Krankenwagen rufen|einen Krankenwagen rufen
+~ Yes, I'll call ambulance right away.|an ambulance|an ambulance
+~ Yes, I'll call to an ambulance right away.|call an ambulance — без to|call an ambulance — без to
+R Gut! Und sag ihnen genau, wo wir sind.|Good! And tell them exactly where we are.|Добре! І скажи їм точно, де ми.|Хорошо! И скажи им точно, где мы.
+= 49
+H Am Wasser werde ich immer ruhig. Was hilft dir, wenn du traurig bist?|The water always calms me down. What helps you when you're sad?|Біля води я завжди заспокоююся. А що допомагає тобі, коли сумно?|У воды я всегда успокаиваюсь. А что помогает тебе, когда грустно?
++ Ein langes Gespräch mit einem guten Freund.|A long talk with a good friend.|Довга розмова з добрим другом.|Долгий разговор с хорошим другом.
+- Ein langes Gespräch mit einen guten Freund.|mit → einem|mit → einem
+- Ein lange Gespräch mit einem guten Freund.|das Gespräch → ein langes|das Gespräch → ein langes
+~ A long talk with a good friends.|a → friend|a → friend
+~ A long talk with good friend.|a good friend|a good friend
+R Na dann: Ich höre dir zu, so lange du willst.|Well then: I'll listen as long as you like.|Ну що ж: я слухатиму, скільки захочеш.|Ну что ж: я буду слушать, сколько захочешь.
+= 50
+H Auf einem Bild sieht man unsere Straße vor hundert Jahren. Hast du alte Familienfotos?|One picture shows our street a hundred years ago. Do you have any old family photos?|На одному знімку наша вулиця сто років тому. У тебе є старі родинні фото?|На одном снимке наша улица сто лет назад. У тебя есть старые семейные фото?
++ Ja, auf einem ist meine Oma mit zwanzig.|Yes, one of them shows my grandma at twenty.|Так, на одному моя бабуся у двадцять років.|Да, на одном моя бабушка в двадцать лет.
+- Ja, auf eins ist meine Oma mit zwanzig.|auf + де? → einem|auf + где? → einem
+- Ja, auf einem ist meine Oma mit zwanzig alt.|mit zwanzig|mit zwanzig
+~ Yes, one of them shows my grandma on twenty.|вік → at twenty|возраст → at twenty
+~ Yes, one of them show my grandma at twenty.|one → shows|one → shows
+R Bestimmt hat sie dieselben Augen wie du!|I bet she has the same eyes as you!|Певно, в неї такі самі очі, як у тебе!|Наверняка у неё такие же глаза, как у тебя!
+= 51
+H Zwei Zimmer, Balkon, bezahlbar: Gibt es das überhaupt? Was ist dir bei einer Wohnung wichtig?|Two rooms, a balcony, affordable: does that even exist? What matters to you in an apartment?|Дві кімнати, балкон, доступна ціна: таке взагалі буває? Що для тебе важливо в квартирі?|Две комнаты, балкон, доступная цена: такое вообще бывает? Что для тебя важно в квартире?
++ Sie muss hell sein und nicht zu weit vom Zentrum.|It has to be bright and not too far from downtown.|Щоб була світла й не надто далеко від центру.|Чтобы была светлая и не слишком далеко от центра.
+- Sie muss hell sein und nicht zu weit von Zentrum.|von dem = vom|von dem = vom
+- Sie muss sein hell und nicht zu weit vom Zentrum.|muss … sein|muss … sein
+~ It has to be bright and not too far of downtown.|far from|far from
+~ It have to be bright and not too far from downtown.|it → has|it → has
+R Das schreiben wir ganz oben auf die Liste.|Let's put that at the top of the list.|Запишемо це першим у списку.|Запишем это первым в списке.
+= 52
+H Bei der letzten Besichtigung waren vierzig Leute! Was fragen wir zuerst?|There were forty people at the last viewing! What should we ask first?|На останньому огляді було сорок людей! Що спитаємо спершу?|На последнем просмотре было сорок человек! Что спросим сначала?
++ Zuerst fragen wir, wie hoch die Nebenkosten sind.|First we'll ask how much the utilities are.|Спершу спитаємо, яка висока комуналка.|Сначала спросим, какая большая коммуналка.
+- Zuerst fragen wir, wie hoch sind die Nebenkosten.|непряме питання → sind в кінці|косвенный вопрос → sind в конце
+- Zuerst wir fragen, wie hoch die Nebenkosten sind.|zuerst fragen wir|zuerst fragen wir
+~ First we'll ask how much are the utilities.|непряме питання: … are|косвенный вопрос: … are
+~ First we'll ask how many the utilities are.|ціна → how much|цена → how much
+R Sehr gut, das schreibe ich mir auf die Hand!|Great, I'll write that on my hand!|Чудово, запишу собі на руці!|Отлично, запишу себе на руке!
+= 53
+H Im Stück spiele ich einen Baum. Immerhin mit Text! Hast du schon mal auf der Bühne gestanden?|I play a tree in the show. At least it's a talking tree! Have you ever been on stage?|У виставі я граю дерево. Зате зі словами! А в тебе вже був досвід на сцені?|В спектакле я играю дерево. Зато со словами! А у тебя уже был опыт на сцене?
++ Nur in der Schule, und ich hatte furchtbares Lampenfieber.|Only at school, and I had terrible stage fright.|Лише в школі, і це був жахливий страх сцени.|Только в школе, и это был ужасный страх сцены.
+- Nur in der Schule, und ich habe furchtbares Lampenfieber.|колись → hatte|когда-то → hatte
+- Nur in der Schule, und ich war furchtbares Lampenfieber.|Lampenfieber haben|Lampenfieber haben
+~ Only at school, and I was terrible stage fright.|have stage fright → had|have stage fright → had
+~ Only at school, and I have terrible stage fright.|колись → had|когда-то → had
+R Das haben alle! Ein Baum darf zum Glück zittern.|Everybody gets that! Luckily, a tree is allowed to shake.|Усі його мають! Дереву, на щастя, можна тремтіти.|Он у всех! Дереву, к счастью, можно дрожать.
+= 54
+H Mein letzter Friseur hat gesagt: nur die Spitzen. Und dann waren sie so kurz! Was soll ich sagen?|My last hairdresser said: just the ends. And then it was this short! What should I say?|Мій останній перукар сказав: лише кінчики. І стало ось так коротко! Що мені сказати?|Мой последний парикмахер сказал: только кончики. И стало вот так коротко! Что мне сказать?
++ Zeig ihm am besten ein Foto auf dem Handy.|The best thing is to show him a picture on your phone.|Найкраще покажи йому фото в телефоні.|Лучше всего покажи ему фото в телефоне.
+- Zeig ihn am besten ein Foto auf dem Handy.|кому? → ihm|кому? → ihm
+- Zeigst ihm am besten ein Foto auf dem Handy.|наказ → zeig|приказ → zeig
+~ The best thing is to show to him a picture on your phone.|show him — без to|show him — без to
+~ The better thing is to show him a picture on your phone.|найкраще → the best|лучше всего → the best
+R Stimmt, ein Bild sagt mehr als tausend Haare!|True, a picture is worth a thousand hairs!|Правда, одне фото варте тисячі волосин!|Точно, одно фото стоит тысячи волосков!
+= 55
+H Ohne Termin sitzt man da zwei Stunden! Was machst du im Wartezimmer?|You can sit there for two hours without an appointment! What do you do in the waiting room?|Без запису там сидиш дві години! Що ти робиш у чеканні?|Без записи там сидишь два часа! Что ты делаешь в ожидании?
++ Ich lese alte Zeitschriften, bis ich dran bin.|I read old magazines until it's my turn.|Читаю старі журнали, поки не моя черга.|Читаю старые журналы, пока не моя очередь.
+- Ich lese alte Zeitschriften, bis bin ich dran.|bis … bin в кінці|bis … bin в конце
+- Ich lese alten Zeitschriften, bis ich dran bin.|що? die → alte Zeitschriften|что? die → alte Zeitschriften
+~ I read old magazines until it will be my turn.|until + теперішній: it's|until + настоящее: it's
+~ I read old magazines until I am my turn.|it's my turn|it's my turn
+R Dann erfahren wir endlich, was die Stars 2019 getragen haben!|Then we'll finally find out what the stars wore in 2019!|Нарешті дізнаємося, що зірки носили 2019 року!|Наконец узнаем, что звёзды носили в 2019 году!
+= 56
+H Hatschi! Meine Nase läuft seit gestern. Was nimmst du bei Schnupfen?|Achoo! My nose has been running since yesterday. What do you take for a cold?|Апчхи! З учора нежить. А що допомагає від нього тобі?|Апчхи! Со вчерашнего дня насморк. А что помогает от него тебе?
++ Gar keine Tabletten, nur heißen Ingwertee.|No pills at all, just hot ginger tea.|Жодних таблеток, лише гарячий імбирний чай.|Никаких таблеток, только горячий имбирный чай.
+- Gar nicht Tabletten, nur heißen Ingwertee.|іменник → keine|существительное → keine
+- Gar keine Tabletten, nur heiß Ingwertee.|der Tee, що? → heißen|der Tee, что? → heißen
+~ Not pills at all, just hot ginger tea.|no + іменник|no + существительное
+~ No pills at all, just ginger hot tea.|спершу який: hot ginger tea|сначала какой: hot ginger tea
+R Ingwer? Der weckt ja Tote auf! Gut, ich probiere es.|Ginger? That wakes the dead! OK, I'll try it.|Імбир? Він і мертвого підніме! Добре, спробую.|Имбирь? Он и мёртвого поднимет! Хорошо, попробую.
+= 57
+H Die App will ständig ein neues Passwort! Machst du alles online?|The app keeps asking for a new password! Do you do everything online?|Додаток весь час хоче новий пароль! Ти робиш усе онлайн?|Приложение всё время хочет новый пароль! Ты делаешь всё онлайн?
++ Fast alles, nur Bargeld hole ich noch am Automaten.|Almost everything, I only go to the ATM for cash.|Майже все, лише по готівку ходжу до банкомата.|Почти всё, только за наличными хожу к банкомату.
+- Fast alle, nur Bargeld hole ich noch am Automaten.|усе → alles|всё → alles
+- Fast alles, nur Bargeld hole ich noch am Automat.|der Automat → am Automaten|der Automat → am Automaten
+~ Almost everything, I only go to the ATM for a cash.|cash — без a|cash — без a
+~ Almost all, I only go to the ATM for cash.|усе → everything|всё → everything
+R Dann bist du heute mein Lehrer für die App!|Then today you're my app teacher!|Тоді сьогодні вчиш мене цього додатка ти!|Тогда сегодня учишь меня этому приложению ты!
+= 58
+H Beim Bezahlen wird es immer kompliziert. Zahlst du lieber zusammen oder getrennt?|It always gets complicated when it's time to pay. Do you like one check or separate checks?|Коли треба платити, завжди складно. Тобі краще разом чи окремо?|Когда надо платить, всегда сложно. Тебе лучше вместе или отдельно?
++ Getrennt, dann gibt es keinen Streit ums Geld.|Separate, then nobody argues about money.|Окремо, тоді ніхто не сваритиметься через гроші.|Отдельно, тогда никто не поссорится из-за денег.
+- Getrennt, dann gibt es kein Streit ums Geld.|der Streit, що? → keinen|der Streit, что? → keinen
+- Getrennt, dann es gibt keinen Streit ums Geld.|dann gibt es|dann gibt es
+~ Separate, then nobody argue about money.|nobody → argues|nobody → argues
+~ Separate, then nobody doesn't argue about money.|nobody — вже заперечення|nobody — уже отрицание
+R Heute geht die erste Runde aber auf mich!|But the first round is on me today!|Але сьогодні перший раунд за мій рахунок!|Но сегодня первый круг за мой счёт!
+= 59
+H Tim hat die Überraschung an alle geschickt, auch ans Geburtstagskind! Was würdest du jetzt schreiben?|Tim sent the surprise plan to everyone, even the birthday girl! What would you write now?|Тім надіслав сюрприз усім, навіть іменинниці! Що б зараз написати?|Тим отправил сюрприз всем, даже имениннице! Что бы сейчас написать?
++ Ich würde schreiben, dass alles nur ein Scherz war.|I'd write that it was all just a joke.|Що це був просто жарт.|Что это была просто шутка.
+- Ich würde schreiben, dass alles war nur ein Scherz.|dass … war в кінці|dass … war в конце
+- Ich würde schreibe, dass alles nur ein Scherz war.|würde + schreiben|würde + schreiben
+~ I'd wrote that it was all just a joke.|would + write|would + write
+~ I'd write that it all was just joke.|a joke|a joke
+R Genial! Ich tippe es sofort ein.|Brilliant! I'm typing it right now.|Геніально! Уже набираю.|Гениально! Уже набираю.
+= 60
+H Diese Musik in der Warteschleife macht mich verrückt! Wie bleibst du da ruhig?|This hold music is driving me crazy! How do you stay calm?|Ця музика на лінії зводить мене з розуму! Як ти зберігаєш спокій?|Эта музыка на линии сводит меня с ума! Как ты сохраняешь спокойствие?
++ Ich stelle auf laut und koche nebenbei.|I put it on speaker and cook in the meantime.|Вмикаю гучний зв’язок і тим часом готую.|Включаю громкую связь и тем временем готовлю.
+- Ich stelle auf laut und koche neben.|паралельно → nebenbei|параллельно → nebenbei
+- Ich stelle auf laute und koche nebenbei.|auf laut stellen|auf laut stellen
+~ I put it on speaker and cook in the mean.|тим часом → in the meantime|тем временем → in the meantime
+~ I put it on speaker and cooking in the meantime.|put … and cook|put … and cook
+R Und ich gehe jetzt einfach persönlich hin!|And I'm just going there in person now!|А я зараз просто піду туди сама!|А я сейчас просто пойду туда сама!
+= 61
+H Den Kassenzettel habe ich noch. Hast du schon mal etwas umgetauscht?|I still have the receipt. Have you ever returned anything?|Чек у мене ще є. А тобі доводилося щось обмінювати?|Чек у меня ещё есть. А тебе приходилось что-то обменивать?
++ Ja, eine Hose, die mir zu lang war.|Yes, a pair of pants that were too long for me.|Так, штани, що були мені задовгі.|Да, брюки, которые были мне длинны.
+- Ja, eine Hose, die war mir zu lang.|…, die … war в кінці|…, die … war в конце
+- Ja, eine Hose, der mir zu lang war.|die Hose → die|die Hose → die
+~ Yes, a pant that was too long for me.|a pair of pants|a pair of pants
+~ Yes, a pair of pants that were too longer for me.|too + long|too + long
+R Hoffentlich ist die Verkäuferin heute auch so nett!|I hope the salesclerk is just as nice today!|Сподіваюся, продавчиня сьогодні теж привітна!|Надеюсь, продавщица сегодня тоже приветливая!
+= 62
+H Schön, aber furchtbar unbequem! Was ist dir bei Schuhen wichtiger: Aussehen oder Komfort?|Pretty, but so uncomfortable! What matters more to you in shoes: looks or comfort?|Гарні, але страшенно незручні! Що для тебе важливіше у взутті: вигляд чи зручність?|Красивые, но ужасно неудобные! Что для тебя важнее в обуви: вид или удобство?
++ Komfort, denn ich laufe jeden Tag sehr viel.|Comfort, because I walk a lot every day.|Зручність, бо я щодня багато ходжу.|Удобство, потому что я каждый день много хожу.
+- Komfort, denn ich jeden Tag sehr viel laufe.|denn + звичайний порядок: ich laufe|denn + обычный порядок: ich laufe
+- Komfort, weil ich laufe jeden Tag sehr viel.|weil … laufe в кінці|weil … laufe в конце
+~ Comfort, because of I walk a lot every day.|because + речення|because + предложение
+~ Comfort, because I walk much every day.|ствердження → a lot|утверждение → a lot
+R Vernünftig! Aber die roten da drüben sind doch auch schön …|Sensible! But those red ones over there are pretty too ...|Розумно! Але ж он ті червоні теж гарні…|Разумно! Но вон те красные тоже красивые…
+= 63
+H Letztes Jahr war ich genau zweimal im Fitnessstudio. Hältst du deine Vorsätze durch?|Last year I went to the gym exactly twice. Do you keep your resolutions?|Торік я був у спортзалі рівно двічі. А ти дотримуєшся своїх обіцянок собі?|В прошлом году я был в спортзале ровно два раза. А ты выполняешь свои обещания себе?
++ Nur wenn jemand mitmacht und auf mich wartet.|Only if somebody joins me and waits for me.|Лише якщо хтось іде зі мною й чекає на мене.|Только если кто-то идёт со мной и ждёт меня.
+- Nur wenn jemand mitmacht und mich wartet.|warten + auf|warten + auf
+- Nur wenn jemand macht mit und auf mich wartet.|wenn … mitmacht|wenn … mitmacht
+~ Only if somebody joins me and waits me.|wait for|wait for
+~ Only if somebody join me and waits for me.|somebody → joins|somebody → joins
+R Dann ist es abgemacht: Ich warte jeden Dienstag auf dich!|Then it's a deal: I'll wait for you every Tuesday!|Тоді домовлено: щовівторка я чекаю на тебе!|Тогда договорились: каждый вторник я жду тебя!
+= 64
+H Letzten Sonntag haben wir null zu sechs verloren. Interessierst du dich für Fußball?|Last Sunday we lost six to nothing. Are you interested in soccer?|Минулої неділі ми програли нуль — шість. Цікавишся футболом?|В прошлое воскресенье мы проиграли ноль — шесть. Интересуешься футболом?
++ Eigentlich nicht, aber die Stimmung im Stadion mag ich.|Not really, but I like the atmosphere at the stadium.|Взагалі ні, але мені подобається атмосфера на стадіоні.|Вообще нет, но мне нравится атмосфера на стадионе.
+- Eigentlich nicht, aber die Stimmung in Stadion mag ich.|in dem = im|in dem = im
+- Eigentlich nicht, aber die Stimmung im Stadion ich mag.|… mag ich|… mag ich
+~ Not really, but I like atmosphere at the stadium.|the atmosphere|the atmosphere
+~ Not really, but I'm like the atmosphere at the stadium.|I like — без am|I like — без am
+R Dann schrei einfach mit, wenn alle schreien!|Then just yell when everybody else yells!|Тоді просто кричи, коли кричать усі!|Тогда просто кричи, когда кричат все!
+= 65
+H Ich war zehn Jahre Kellnerin, jetzt will ich etwas anderes. Was wäre dein Traumberuf?|I was a waitress for ten years, now I want something different. What would your dream job be?|Я десять років була офіціанткою, тепер хочу іншого. Яка робота твоєї мрії?|Я десять лет была официанткой, теперь хочу другого. Какая работа твоей мечты?
++ Ich würde am liebsten mit Menschen arbeiten, nicht mit Papier.|I'd rather work with people than with paper.|Найбільше хочеться працювати з людьми, а не з паперами.|Больше всего хочется работать с людьми, а не с бумагами.
+- Ich würde am liebsten mit Menschen arbeite, nicht mit Papier.|würde … arbeiten|würde … arbeiten
+- Ich wurde am liebsten mit Menschen arbeiten, nicht mit Papier.|бажання → würde|желание → würde
+~ I'd rather to work with people than with paper.|would rather + work|would rather + work
+~ I'd rather work with people then with paper.|ніж → than|чем → than
+R Das sage ich gleich auch der Beraterin!|I'll tell the counselor exactly that!|Так я й скажу консультантці!|Так я и скажу консультантке!
+= 66
+H Also, los: Warum sollten wir gerade Sie einstellen? Was würdest du sagen?|OK, here goes: Why should we hire you? What would you say?|Отже: чому ми маємо взяти саме вас? Що б тут відповісти?|Итак: почему мы должны взять именно вас? Что бы тут ответить?
++ Weil ich schnell lerne und gern im Team arbeite.|Because I learn fast and like working on a team.|Бо я швидко вчуся й люблю працювати в команді.|Потому что я быстро учусь и люблю работать в команде.
+- Weil ich lerne schnell und arbeite gern im Team.|weil … lerne в кінці|weil … lerne в конце
+- Weil ich schnell lehre und gern im Team arbeite.|lehren — вчити інших, lernen — вчитися|lehren — учить других, lernen — учиться
+~ Because I learn fastly and like working on a team.|fast — і прислівник|fast — и наречие
+~ Because I'm learn fast and like working on a team.|I learn — без am|I learn — без am
+R Mensch, du bist gut! Das merke ich mir.|Wow, you're good! I'll remember that.|Слухай, чудово! Запам’ятаю.|Слушай, отлично! Запомню.
+= 67
+H Drei Pullover, und keiner passt! Bestellst du auch viel im Internet?|Three sweaters, and none of them fits! Do you order a lot online too?|Три светри, і жоден не підійшов! Ти теж багато замовляєш в інтернеті?|Три свитера, и ни один не подошёл! Ты тоже много заказываешь в интернете?
++ Nur Dinge, die ich hier nicht finde.|Only things I can't find here.|Лише те, чого не знаходжу тут.|Только то, чего не нахожу здесь.
+- Nur Dinge, die ich finde hier nicht.|…, die ich … finde|…, die ich … finde
+- Nur Dinge, das ich hier nicht finde.|die Dinge → die|die Dinge → die
+~ Only things I can't to find here.|can't + find|can't + find
+~ Only things what I can't find here.|things that|things that
+R Das spart auch viel Papier und Karton.|That saves a lot of paper and cardboard too.|Це ще й заощаджує багато паперу й картону.|Это ещё и экономит много бумаги и картона.
+= 68
+H Auf dem Zettel steht nur: „Beim Nachbarn“. Aber bei welchem? Wo lässt du deine Pakete abgeben?|The slip just says: "With a neighbor." But which one? Where do you have your packages left?|У записці лише: «У сусіда». А в якого? Де ти просиш лишати пакунки?|В записке только: «У соседа». А у какого? Где ты просишь оставлять посылки?
++ Am Kiosk, der hat bis spät abends offen.|At the newsstand, it's open until late at night.|У кіоску, він відчинений до пізнього вечора.|В киоске, он открыт до позднего вечера.
+- Am Kiosk, der hat bis spät abends öffnen.|offen haben|offen haben
+- Am Kiosk, das hat bis spät abends offen.|der Kiosk → der|der Kiosk → der
+~ At the newsstand, it opens until late at night.|стан → it's open|состояние → it's open
+~ At the newsstand, it's open until lately at night.|пізно → late|поздно → late
+R Gute Idee, das mache ich ab jetzt auch!|Good idea, I'll do that from now on too!|Гарна ідея, відтепер я теж так робитиму!|Хорошая идея, теперь я тоже так буду делать!
+= 69
+H Der Mann am Imbiss kennt mich schon: „Wie immer?“ Was nimmst du?|The guy at the snack bar knows me: "The usual?" What are you having?|Чоловік у кіоску вже знає мене: «Як завжди?» А що візьмеш ти?|Мужчина в киоске уже знает меня: «Как всегда?» А что возьмёшь ты?
++ Ich nehme einen Döner ohne Zwiebeln, bitte.|I'll have a kebab without onions, please.|Мені донер без цибулі, будь ласка.|Мне донер без лука, пожалуйста.
+- Ich nehme einen Döner ohne keine Zwiebeln, bitte.|ohne — вже „без“|ohne — уже „без“
+- Ich nehme ein Döner ohne Zwiebeln, bitte.|der Döner, що? → einen|der Döner, что? → einen
+~ I'll have a kebab without no onions, please.|without — вже „без“|without — уже „без“
+~ I have a kebab without onions, please.|замовлення → I'll have|заказ → I'll have
+R Zum Mitnehmen! Im Gehen schmeckt es am besten.|To go! It tastes best when you're walking.|Із собою! На ходу найсмачніше.|С собой! На ходу вкуснее всего.
+= 70
+H Die Suppe kocht, der Kuchen brennt gleich an! Lädst du gern Gäste ein?|The soup's boiling, the cake's about to burn! Do you like having guests?|Суп кипить, пиріг зараз підгорить! Любиш запрошувати гостей?|Суп кипит, пирог сейчас подгорит! Любишь приглашать гостей?
++ Ja, aber jeder bringt etwas zu essen mit.|Yes, but everyone brings something to eat.|Так, але кожен приносить щось до столу.|Да, но каждый приносит что-то к столу.
+- Ja, aber jeder bringt etwas essen mit.|etwas zu essen|etwas zu essen
+- Ja, aber jeder mitbringt etwas zu essen.|bringt … mit|bringt … mit
+~ Yes, but everyone brings something eat.|something to eat|something to eat
+~ Yes, but everyone bring something to eat.|everyone → brings|everyone → brings
+R Warum habe ich daran nicht gedacht? Schnell, der Ofen!|Why didn't I think of that? Quick, the oven!|Чому я про це не подумала? Мерщій, духовка!|Почему я об этом не подумала? Скорее, духовка!
+= 71
+H Ich brauche den Ausweis, das Formular und Geduld. Warst du schon mal auf dem Bürgeramt?|I need my ID, the form and patience. Have you ever been to the city office?|Потрібні паспорт, бланк і терпіння. Ти вже знаєш бюргерамт?|Нужны паспорт, бланк и терпение. Ты уже знаешь бюргерамт?
++ Ja, man sollte unbedingt vorher einen Termin buchen.|Yes, you should definitely book an appointment first.|Так, конче треба заздалегідь записатися.|Да, обязательно нужно заранее записаться.
+- Ja, man sollte unbedingt vorher einen Termin zu buchen.|sollte + buchen, без zu|sollte + buchen, без zu
+- Ja, man sollten unbedingt vorher einen Termin buchen.|man → sollte|man → sollte
+~ Yes, you should definitely to book an appointment first.|should + book|should + book
+~ Yes, you should definite book an appointment first.|як? → definitely|как? → definitely
+R Termin? Welcher Termin? Oh nein …|Appointment? What appointment? Oh no ...|Запис? Який запис? О ні…|Запись? Какая запись? О нет…
+= 72
+H „Hiermit fordern wir Sie auf …“ Wer schreibt denn so? Was machst du mit Amtsbriefen?|"You are hereby requested ..." Who writes like that? What do you do with official letters?|«Цим вимагаємо від вас…» Хто так пише? Що ти робиш з офіційними листами?|«Настоящим требуем от вас…» Кто так пишет? Что ты делаешь с официальными письмами?
++ Ich lese zuerst nach, bis wann ich antworten muss.|First I check when I have to reply by.|Спершу дивлюся, до якого числа треба відповісти.|Сначала смотрю, до какого числа нужно ответить.
+- Ich lese zuerst nach, bis wann muss ich antworten.|непряме питання → muss в кінці|косвенный вопрос → muss в конце
+- Ich lese zuerst nach, bis wenn ich antworten muss.|питання про час → wann|вопрос о времени → wann
+~ First I check when do I have to reply by.|непряме питання: I have to|косвенный вопрос: I have to
+~ First I check when I have reply by.|have to reply|have to reply
+R Klug! Die Frist steht immer irgendwo ganz klein.|Smart! The deadline is always somewhere in tiny print.|Мудро! Строк завжди десь дрібними літерами.|Умно! Срок всегда где-то мелкими буквами.
+= 73
+H Schon der dritte Platten in diesem Monat! Kannst du einen Reifen flicken?|That's my third flat this month! Can you fix a flat tire?|Уже третє пробите колесо за місяць! Умієш латати шину?|Уже третье пробитое колесо за месяц! Умеешь латать шину?
++ Ja, das hat mir mein Opa beigebracht.|Yes, my grandpa taught me how.|Так, мене навчив дідусь.|Да, меня научил дедушка.
+- Ja, das hat mich mein Opa beigebracht.|beibringen + кому: mir|beibringen + кому: mir
+- Ja, das ist mir mein Opa beigebracht.|beibringen → hat|beibringen → hat
+~ Yes, my grandpa learned me how.|вчити іншого → teach|учить другого → teach
+~ Yes, my grandpa teached me how.|teach → taught|teach → taught
+R Und warum schiebe ich dann das Rad zur Werkstatt?|Then why am I pushing my bike to the shop?|То навіщо я тоді пхаю велосипед до майстерні?|Так зачем я тогда толкаю велосипед в мастерскую?
+= 74
+H Schon wieder teurer! Lohnt sich ein Auto in der Stadt überhaupt noch?|It's gone up again! Is it even worth having a car in the city?|Знову подорожчало! Чи взагалі ще варто мати авто в місті?|Опять подорожало! Вообще стоит ещё иметь машину в городе?
++ Nur wenn man viel transportieren muss.|Only if you have to carry a lot of stuff.|Лише коли треба багато перевозити.|Только если нужно много перевозить.
+- Nur wenn man muss viel transportieren.|wenn … muss в кінці|wenn … muss в конце
+- Nur wenn man viele transportieren muss.|багато (чого) → viel|много (чего) → viel
+~ Only if you have to carry a lot stuff.|a lot of|a lot of
+~ Only if you must to carry a lot of stuff.|have to / must без to|have to / must без to
+R Ich transportiere vor allem mich selbst. Hm …|I mostly carry myself around. Hmm ...|Я перевожу переважно себе. Гм…|Я перевожу в основном себя. Гм…
+= 75
+H Zwölf Kisten Bücher, fünfter Stock, kein Aufzug! Wie oft bist du schon umgezogen?|Twelve boxes of books, fifth floor, no elevator! How many times have you moved?|Дванадцять ящиків книжок, п’ятий поверх, без ліфта! Скільки переїздів уже було в тебе?|Двенадцать ящиков книг, пятый этаж, без лифта! Сколько переездов уже было у тебя?
++ Dreimal, und jedes Mal hatte ich mehr Sachen.|Three times, and every time I had more stuff.|Три, і щоразу речей ставало більше.|Три, и каждый раз вещей становилось больше.
+- Dreimal, und jeden Mal hatte ich mehr Sachen.|das Mal → jedes|das Mal → jedes
+- Dreimal, und jedes Mal ich hatte mehr Sachen.|jedes Mal hatte ich|jedes Mal hatte ich
+~ Three time, and every time I had more stuff.|three times|three times
+~ Three times, and every times I had more stuff.|every time|every time
+R Dann weißt du ja: Zuerst die Pizza, dann die Kisten!|Then you know: pizza first, then the boxes!|Тоді ти знаєш: спершу піца, потім ящики!|Тогда ты знаешь: сначала пицца, потом ящики!
+= 76
+H Zweihundert Euro mehr als letztes Jahr! Wie sparst du Strom?|Two hundred dollars more than last year! How do you save electricity?|На двісті євро більше, ніж торік! Як ти заощаджуєш струм?|На двести евро больше, чем в прошлом году! Как ты экономишь электричество?
++ Ich schalte alle Geräte ganz aus, auch den Fernseher.|I turn all the devices off completely, even the TV.|Повністю вимикаю всі прилади, навіть телевізор.|Полностью выключаю все приборы, даже телевизор.
+- Ich ausschalte alle Geräte ganz, auch den Fernseher.|schalte … aus|schalte … aus
+- Ich schalte alle Geräte ganz aus, auch der Fernseher.|що? → den Fernseher|что? → den Fernseher
+~ I turn all the devices off complete, even the TV.|як? → completely|как? → completely
+~ I turn all the devices of completely, even the TV.|вимкнути → off|выключить → off
+R Bei mir läuft er sogar, wenn ich schlafe. Aha …|Mine's on even when I'm asleep. Aha ...|А в мене він працює, навіть коли я сплю. Ага…|А у меня он работает, даже когда я сплю. Ага…
+= 77
+H Der Kleine weint bestimmt, und ich gleich mit! Weißt du noch, wie dein erster Kita-Tag war?|The little guy will cry for sure, and so will I! Do you remember your first day at preschool?|Малий точно плакатиме, і я разом із ним! Пам’ятаєш свій перший день у садочку?|Малыш точно будет плакать, и я вместе с ним! Помнишь свой первый день в садике?
++ Ja, ich wollte nicht, dass meine Mutter geht.|Yes, I didn't want my mom to leave.|Так, мені не хотілося, щоб мама йшла.|Да, мне не хотелось, чтобы мама уходила.
+- Ja, ich wollte nicht, damit meine Mutter geht.|wollen, dass|wollen, dass
+- Ja, ich wollte nicht, dass meine Mutter gehe.|die Mutter → geht|die Mutter → geht
+~ Yes, I didn't want that my mom leaves.|want + somebody + to do|want + somebody + to do
+~ Yes, I didn't wanted my mom to leave.|didn't + want|didn't + want
+R Und am Nachmittag wollte dann keiner mehr nach Hause!|And in the afternoon nobody wanted to go home!|А пополудні вже ніхто не хотів додому!|А после обеда уже никто не хотел домой!
+= 78
+H Meine Schwester hat drei Seiten Fragen dabei. Was macht eine gute Schule aus?|My sister brought three pages of questions. What makes a good school?|У сестри три сторінки запитань. А що робить школу доброю?|У сестры три страницы вопросов. А что делает школу хорошей?
++ Lehrer, die gut zuhören und nicht nur reden.|Teachers who listen well and don't just talk.|Учителі, які вміють слухати, а не лише говорити.|Учителя, которые умеют слушать, а не только говорить.
+- Lehrer, die gut hören zu und nicht nur reden.|die … zuhören в кінці|die … zuhören в конце
+- Lehrer, der gut zuhören und nicht nur reden.|die Lehrer → die|die Lehrer → die
+~ Teachers which listen well and don't just talk.|людина → who|человек → who
+~ Teachers who listen good and don't just talk.|як? → well|как? → well
+R Das wird Frage Nummer einunddreißig!|That'll be question number thirty-one!|Це буде запитання номер тридцять один!|Это будет вопрос номер тридцать один!
+= 79
+H Zug fällt aus, Ersatzzug hat Verspätung! Bekommt man da eigentlich Geld zurück?|Train canceled, and the next one's late! Do you actually get your money back?|Потяг скасовано, заміна запізнюється! А гроші взагалі повертають?|Поезд отменён, замена опаздывает! А деньги вообще возвращают?
++ Ja, ab einer Stunde Verspätung einen Teil davon.|Yes, part of it if you're more than an hour late.|Так, від години запізнення — частину.|Да, от часа опоздания — часть.
+- Ja, ab eine Stunde Verspätung einen Teil davon.|ab → einer Stunde|ab → einer Stunde
+- Ja, ab einer Stunde Verspätung einen Teil dafür.|частина цього → davon|часть этого → davon
+~ Yes, part of it if you're more than a hour late.|an hour|an hour
+~ Yes, part of it if you'll be more than an hour late.|if + теперішній|if + настоящее
+R Dann lohnt sich das Warten wenigstens ein bisschen!|Then at least the waiting pays off a little!|Тоді чекати бодай трохи варто!|Тогда ждать хоть немного стоит!
+= 80
+H Gürtel aus, Schuhe aus, Laptop raus … Hast du etwas gegen Flugangst?|Belt off, shoes off, laptop out ... Do you know anything that helps with fear of flying?|Зняти пасок, взуття, дістати ноутбук… Знаєш щось від страху польотів?|Снять ремень, обувь, достать ноутбук… Знаешь что-нибудь от страха полётов?
++ Setz dich an den Gang und lies etwas Spannendes.|Get an aisle seat and read something exciting.|Сядь біля проходу й читай щось захопливе.|Сядь у прохода и читай что-нибудь захватывающее.
+- Setz dich an dem Gang und lies etwas Spannendes.|куди? → an den|куда? → an den
+- Setz dich an den Gang und les etwas Spannendes.|lesen → lies!|lesen → lies!
+~ Get an aisle seat and read something excited.|що захоплює → exciting|что захватывает → exciting
+~ Get an aisle seat and read exciting something.|something exciting|something exciting
+R Einen Krimi im Flugzeug? Na gut, Hauptsache Ablenkung!|A crime novel on a plane? OK, as long as it distracts me!|Детектив у літаку? Гаразд, аби відволікало!|Детектив в самолёте? Ладно, лишь бы отвлекало!
+= 81
+H Vierzig Euro im Monat, und dann ist das Datenvolumen nach zehn Tagen weg! Und bei dir?|Forty dollars a month, and my data's gone after ten days! What about you?|Сорок євро на місяць, а гігабайти закінчуються за десять днів! А в тебе?|Сорок евро в месяц, а гигабайты кончаются за десять дней! А у тебя?
++ Ich habe eine Prepaidkarte, die kann ich jederzeit kündigen.|I have a prepaid plan, I can cancel it anytime.|У мене передплата, її можна скасувати будь-коли.|У меня предоплата, её можно отменить в любое время.
+- Ich habe eine Prepaidkarte, der kann ich jederzeit kündigen.|die Karte, що? → die|die Karte, что? → die
+- Ich habe eine Prepaidkarte, die ich kann jederzeit kündigen.|die kann ich|die kann ich
+~ I have a prepaid plan, I can cancel him anytime.|plan → it|plan → it
+~ I have a prepaid plan, I can canceling it anytime.|can + cancel|can + cancel
+R Kündigen kann ich erst im Oktober. Toller Vertrag!|I can't cancel until October. Great contract!|Я зможу скасувати аж у жовтні. Чудовий договір!|Я смогу отменить только в октябре. Отличный договор!
+= 82
+H Der Bildschirm ist blau, und ich sehe rot! Was machst du, wenn der Computer nicht läuft?|My screen is blue and I'm seeing red! What do you do when your computer won't work?|Екран синій, а я вже червона від злості! Що ти робиш, коли комп’ютер не працює?|Экран синий, а я уже красная от злости! Что ты делаешь, когда компьютер не работает?
++ Ausschalten, bis zehn zählen und wieder einschalten.|Turn it off, count to ten and turn it on again.|Вимикаю, рахую до десяти й знову вмикаю.|Выключаю, считаю до десяти и снова включаю.
+- Ausschalten, bis zehn zahlen und wieder einschalten.|zahlen — платити, zählen — рахувати|zahlen — платить, zählen — считать
+- Ausschalten, bis zehn zählen und wieder ausschalten.|увімкнути → einschalten|включить → einschalten
+~ Turn off it, count to ten and turn it on again.|turn it off|turn it off
+~ Turn it off, count until ten and turn on it again.|count to ten, turn it on|count to ten, turn it on
+R Das habe ich schon elfmal gemacht. Ab zu Tim!|I've already done that eleven times. Off to Tim!|Я вже зробила це одинадцять разів. Гайда до Тіма!|Я уже сделала это одиннадцать раз. Бегом к Тиму!
+= 83
+H Jan zittert schon seit heute früh. Glaubst du an die Liebe auf den ersten Blick?|Jan has been shaking since this morning. Do you believe in love at first sight?|Ян тремтить від самого ранку. Ти віриш у кохання з першого погляду?|Ян дрожит с самого утра. Ты веришь в любовь с первого взгляда?
++ Ja, aber der zweite Blick ist genauso wichtig.|Yes, but the second look is just as important.|Так, але другий погляд так само важливий.|Да, но второй взгляд так же важен.
+- Ja, aber der zweite Blick ist genauso wichtiger.|genauso + wichtig|genauso + wichtig
+- Ja, aber der zwei Blick ist genauso wichtig.|другий → zweite|второй → zweite
+~ Yes, but the second look is just as importantly.|який? → important|какой? → important
+~ Yes, but the second look is just so important.|так само → just as|так же → just as
+R Schön gesagt! Das schreiben wir ihm auf die Karte.|Well said! Let's write that on his card.|Гарно сказано! Напишемо це йому на листівці.|Красиво сказано! Напишем это ему на открытке.
+= 84
+H Der Anzug sitzt, die Ringe sind da, nur mein Herz rast! Wie muss eine Hochzeit für dich sein?|The suit fits, the rings are here, but my heart is racing! What's a perfect wedding for you?|Костюм сидить, обручки є, лише серце калатає! Яким має бути весілля, на твою думку?|Костюм сидит, кольца есть, только сердце колотится! Какой должна быть свадьба, по-твоему?
++ Klein, laut und mit viel zu viel Kuchen.|Small, loud and with way too much cake.|Маленьким, гучним і з купою тортів.|Маленькой, шумной и с кучей тортов.
+- Klein, laut und mit viel zu viele Kuchen.|багато торта → viel zu viel|много торта → viel zu viel
+- Kleine, laut und mit viel zu viel Kuchen.|без іменника: klein|без существительного: klein
+~ Small, loud and with way too many cake.|cake не лічимо → much|cake не считаем → much
+~ Small, loudly and with way too much cake.|яке? → loud|какая? → loud
+R Kuchen! Der Kuchen! Wer hat den Kuchen abgeholt?!|Cake! The cake! Who picked up the cake?!|Торт! Торт! Хто забрав торт?!|Торт! Торт! Кто забрал торт?!
+= 85
+H Minus acht Grad, aber der Schlafsack schafft minus zwanzig. Hast du schon mal draußen geschlafen?|It's eighteen degrees out, but the sleeping bag is good to zero. Have you ever slept outside?|Мінус вісім, але спальник витримає мінус двадцять. Тобі доводилося ночувати просто неба?|Минус восемь, но спальник выдержит минус двадцать. Тебе приходилось ночевать под открытым небом?
++ Ja, im Sommer, und die Mücken haben mich aufgefressen.|Yes, in the summer, and the mosquitoes ate me alive.|Так, улітку, і мене з’їли комарі.|Да, летом, и меня съели комары.
+- Ja, im Sommer, und die Mücken haben mir aufgefressen.|кого? → mich|кого? → mich
+- Ja, in Sommer, und die Mücken haben mich aufgefressen.|пора року → im|время года → im
+~ Yes, in the summer, and the mosquitoes eat me alive.|минуле → ate|прошлое → ate
+~ Yes, at the summer, and the mosquitoes ate me alive.|in the summer|in the summer
+R Siehst du, im Winter gibt es keine Mücken! Nur Vorteile!|See, there aren't any mosquitoes in winter! It's all good!|Бачиш, узимку комарів немає! Самі переваги!|Видишь, зимой комаров нет! Одни плюсы!
+= 86
+H Ich gehe immer zuerst ins Museumscafé. Welche Bilder magst du?|I always go to the museum café first. What kind of paintings do you like?|Я завжди спершу йду до музейного кафе. Які картини подобаються тобі?|Я всегда сначала иду в музейное кафе. Какие картины нравятся тебе?
++ Alte Porträts, weil die Leute darauf so ernst gucken.|Old portraits, because the people in them look so serious.|Старі портрети, бо люди на них так серйозно дивляться.|Старые портреты, потому что люди на них так серьёзно смотрят.
+- Alte Porträts, weil die Leute gucken darauf so ernst.|weil … gucken в кінці|weil … gucken в конце
+- Alten Porträts, weil die Leute darauf so ernst gucken.|які? → alte|какие? → alte
+~ Old portraits, because the people in them look so seriously.|look + який? → serious|look + какой? → serious
+~ Old portraits, because the people in them looks so serious.|people → look|people → look
+R Stimmt! Damals musste man stundenlang stillsitzen.|True! Back then you had to sit still for hours.|Правда! Тоді доводилося годинами сидіти нерухомо.|Точно! Тогда приходилось часами сидеть неподвижно.
+= 87
+H Ich habe drei Wecker gestellt und trotzdem kaum geschlafen. Wie war dein erster Arbeitstag?|I set three alarms and still hardly slept. What was your first day at work like?|Три будильники, а я все одно майже не спала. Яким був твій перший робочий день?|Три будильника, а я всё равно почти не спала. Каким был твой первый рабочий день?
++ Ich habe mir keinen einzigen Namen gemerkt!|I didn't remember a single name!|Не вдалося запам’ятати жодного імені!|Не удалось запомнить ни одного имени!
+- Ich habe mich keinen einzigen Namen gemerkt!|sich merken + кому: mir|sich merken + кому: mir
+- Ich habe mir keinen einzigen Namen erinnert!|запам’ятати → sich merken|запомнить → sich merken
+~ I didn't remembered a single name!|didn't + remember|didn't + remember
+~ I didn't remember no single name!|одне заперечення: a single|одно отрицание: a single
+R Dann schreibe ich mir heute alles auf!|Then I'm writing everything down today!|Тоді я сьогодні все запишу!|Тогда я сегодня всё запишу!
+= 88
+H Ich wollte nur die Blumen gießen, und dann: Scherben! Bist du gut versichert?|I just wanted to water the flowers, and then: crash! Do you have good insurance?|Я лише хотіла полити квіти, і раптом: скалки! А в тебе є страховка?|Я только хотела полить цветы, и вдруг: осколки! А у тебя есть страховка?
++ Ja, ohne Haftpflicht würde ich nicht aus dem Haus gehen.|Yes, I wouldn't leave the house without liability insurance.|Так, без страхування відповідальності з дому ні ногою!|Да, без страховки ответственности из дома ни ногой!
+- Ja, ohne Haftpflicht würde ich nicht aus das Haus gehen.|aus → dem Haus|aus → dem Haus
+- Ja, ohne Haftpflicht werde ich nicht aus dem Haus gegangen.|я б не… → würde … gehen|я бы не… → würde … gehen
+~ Yes, I wouldn't left the house without liability insurance.|wouldn't + leave|wouldn't + leave
+~ Yes, I wouldn't leave the house without a liability insurance.|insurance — без a|insurance — без a
+R Die Vase war angeblich zweihundert Jahre alt. Drück mir die Daumen!|The vase was supposedly two hundred years old. Keep your fingers crossed!|Вазі нібито двісті років. Тримай за мене кулаки!|Вазе якобы двести лет. Держи за меня кулаки!
+= 89
+H Meine Nachbarn sagen, das Orchester klingt wie ein Gewitter. Welche Musik hörst du live am liebsten?|My neighbors say the orchestra sounds like a thunderstorm. What music do you like best live?|Сусіди кажуть, що оркестр звучить як гроза. Яку музику ти любиш наживо?|Соседи говорят, что оркестр звучит как гроза. Какую музыку ты любишь вживую?
++ Jazz, am liebsten in einem kleinen, dunklen Keller.|Jazz, ideally in a small, dark basement.|Джаз, найкраще в маленькому темному підвалі.|Джаз, лучше всего в маленьком тёмном подвале.
+- Jazz, am liebsten in einem kleinen, dunklem Keller.|in einem → kleinen, dunklen|in einem → kleinen, dunklen
+- Jazz, am liebsten in einen kleinen, dunklen Keller.|де? → in einem|где? → in einem
+~ Jazz, ideally at a small, dark basement.|усередині → in|внутри → in
+~ Jazz, ideally in small, dark basement.|a … basement|a … basement
+R Heute gibt es Samt und Gold statt Keller. Auch nicht schlecht!|Today it's velvet and gold instead of a basement. Not bad either!|Сьогодні замість підвалу оксамит і золото. Теж непогано!|Сегодня вместо подвала бархат и золото. Тоже неплохо!
+= 90
+H Verrate bloß nichts, ich bin erst bei Folge sieben! Schaust du Serien allein oder mit anderen?|Don't give anything away, I'm only on episode seven! Do you watch shows alone or with other people?|Тільки нічого не розповідай, я лише на сьомій серії! Ти дивишся серіали на самоті чи з кимось?|Только ничего не рассказывай, я только на седьмой серии! Ты смотришь сериалы в одиночку или с кем-то?
++ Mit anderen, dann kann man danach darüber reden.|With other people, so you can talk about it afterwards.|З кимось, тоді потім можна обговорити.|С кем-то, тогда потом можно обсудить.
+- Mit andere, dann kann man danach darüber reden.|mit → anderen|mit → anderen
+- Mit anderen, dann kann man danach damit reden.|reden über → darüber|reden über → darüber
+~ With another people, so you can talk about it afterwards.|other people|other people
+~ With other people, so you can talk it about afterwards.|talk about it|talk about it
+R Oder währenddessen, wie Felix! Der redet die ganze Zeit.|Or during it, like Felix! He talks the whole time.|Або під час, як Фелікс! Він говорить увесь час.|Или во время, как Феликс! Он говорит всё время.
+= 91
+H Wir haben nur eine Regel: Wer kocht, muss nicht spülen. Könntest du in einer WG leben?|We only have one rule: whoever cooks doesn't do the dishes. Could you live with roommates?|У нас одне правило: хто готує, той не миє посуд. Тобі підійшло б жити зі співмешканцями?|У нас одно правило: кто готовит, тот не моет посуду. Тебе подошло бы жить с соседями?
++ Ja, solange ich mein eigenes Zimmer habe.|Yes, as long as I have my own room.|Так, поки в мене є своя кімната.|Да, пока у меня есть своя комната.
+- Ja, solange ich habe mein eigenes Zimmer.|solange … habe в кінці|solange … habe в конце
+- Ja, solange ich mein eigene Zimmer habe.|das Zimmer → eigenes|das Zimmer → eigenes
+~ Yes, as long as I have mine own room.|my own|my own
+~ Yes, so long I have my own room.|as long as|as long as
+R Zwölf Quadratmeter mit Blick auf den Hof! Komm rein.|A hundred and thirty square feet with a view of the yard! Come on in.|Дванадцять метрів із вікном у двір! Заходь.|Двенадцать метров с окном во двор! Заходи.
+= 92
+H Frau Schulz ist streng, aber sie liebt Käsekuchen. Darf man bei euch laut feiern?|Mrs. Schulz is strict, but she loves cheesecake. Are you allowed to have loud parties at your place?|Пані Шульц сувора, але обожнює сирник. А у вас можна гучно святкувати?|Госпожа Шульц строгая, но обожает чизкейк. А у вас можно шумно праздновать?
++ Bis zehn schon, danach muss es ruhig sein.|Until ten, after that it has to be quiet.|До десятої так, а потім має бути тихо.|До десяти да, а потом должно быть тихо.
+- Bis zehn schon, danach es muss ruhig sein.|danach muss es|danach muss es
+- Bis zehn schon, nachdem muss es ruhig sein.|потім → danach|потом → danach
+~ Until ten, after that it have to be quiet.|it → has to|it → has to
+~ Until ten, after that it has to be quite.|тихо → quiet|тихо → quiet
+R Dann fangen wir eben schon um drei an!|Then we'll just start at three!|Тоді просто почнемо вже о третій!|Тогда просто начнём уже в три!
+= 93
+H Letzten Monat habe ich nur Nudeln gegessen. Achtest du auf gesundes Essen?|Last month I ate nothing but pasta. Do you try to eat healthy?|Минулого місяця я їла самі макарони. Ти стежиш за здоровим харчуванням?|В прошлом месяце я ела одни макароны. Ты следишь за здоровым питанием?
++ Ja, ich versuche, weniger Zucker zu essen.|Yes, I'm trying to eat less sugar.|Так, намагаюся їсти менше цукру.|Да, стараюсь есть меньше сахара.
+- Ja, ich versuche, weniger Zucker essen.|versuchen + zu essen|versuchen + zu essen
+- Ja, ich versuche, wenige Zucker zu essen.|менше → weniger|меньше → weniger
+~ Yes, I'm trying to eat fewer sugar.|sugar не лічимо → less|sugar не считаем → less
+~ Yes, I'm trying to eating less sugar.|try to eat|try to eat
+R Auf dem Hof gibt es Äpfel direkt vom Baum. Süßer geht's nicht!|At the farm there are apples straight from the tree. It doesn't get any sweeter!|На фермі яблука просто з дерева. Солодших не буває!|На ферме яблоки прямо с дерева. Слаще не бывает!
+= 94
+H Das Motto ist „Neunziger“, und ich habe nur Schwarz im Schrank! Kaufst du gebrauchte Kleidung?|The theme is "the Nineties," and all I own is black! Do you buy used clothes?|Тема — «дев’яності», а в мене в шафі саме чорне! Ти купуєш уживаний одяг?|Тема — «девяностые», а у меня в шкафу одно чёрное! Ты покупаешь ношеную одежду?
++ Ja, das ist billiger und besser für die Umwelt.|Yes, it's cheaper and better for the environment.|Так, це дешевше й краще для довкілля.|Да, это дешевле и лучше для природы.
+- Ja, das ist mehr billig und besser für die Umwelt.|billig → billiger|billig → billiger
+- Ja, das ist billiger und besser für der Umwelt.|für → die Umwelt|für → die Umwelt
+~ Yes, it's more cheap and better for the environment.|cheap → cheaper|cheap → cheaper
+~ Yes, it's cheaper and more better for the environment.|better|better
+R Und keiner hat das Gleiche an! Komm, wir suchen Glitzer.|And nobody's wearing the same thing! Come on, let's find some glitter.|І ніхто не прийде в такому самому! Ходімо шукати блискітки.|И никто не придёт в таком же! Пойдём искать блёстки.
+= 95
+H Das Wasser läuft schon in den Flur! Weißt du, was man da zuerst macht?|The water's already running into the hallway! Do you know what to do first?|Вода вже тече в коридор! Знаєш, що роблять спершу?|Вода уже течёт в коридор! Знаешь, что делают сначала?
++ Dreh sofort den Haupthahn zu!|Turn off the main valve right away!|Негайно перекрий головний кран!|Немедленно перекрой главный кран!
+- Dreh sofort den Haupthahn auf!|закрити → zu|закрыть → zu
+- Dreh sofort der Haupthahn zu!|що? → den|что? → den
+~ Turn of the main valve right away!|вимкнути → turn off|выключить → turn off
+~ Turning off the main valve right away!|наказ → turn off|приказ → turn off
+R Der Haupthahn! Natürlich! Wo ist denn der?!|The main valve! Of course! Where is it?!|Головний кран! Звісно! А де він?!|Главный кран! Конечно! А где он?!
+= 96
+H Ich springe heute vom Dreimeterbrett! Vielleicht. Seit wann kannst du schwimmen?|I'm jumping off the ten-foot board today! Maybe. When did you learn to swim?|Сьогодні стрибну з триметрової вишки! Можливо. А ти відколи вмієш плавати?|Сегодня прыгну с трёхметровой вышки! Возможно. А ты с какого возраста умеешь плавать?
++ Seit der Grundschule, aber nur im Nichtschwimmerbecken.|In elementary school, but only in the shallow end.|Ще з початкової школи, але тільки там, де мілко.|Ещё с начальной школы, но только там, где мелко.
+- Seit die Grundschule, aber nur im Nichtschwimmerbecken.|seit → der|seit → der
+- Vor der Grundschule, aber nur im Nichtschwimmerbecken.|відколи → seit|с какого времени → seit
+~ On elementary school, but only in the shallow end.|in elementary school|in elementary school
+~ In elementary school, but only on the shallow end.|усередині → in|внутри → in
+R Dann springst du nicht, sondern du filmst mich!|Then you won't jump, you'll film me!|Тоді ти не стрибаєш, а знімаєш мене!|Тогда ты не прыгаешь, а снимаешь меня!
+= 97
+H Karneval, Ostern und Sommerfest an einem Tag, nur hier in Winterstadt! Welches Fest magst du am liebsten?|Mardi Gras, Easter and a summer party all in one day, only here in Winterstadt! What's your favorite holiday?|Карнавал, Великдень і літнє свято в один день, таке лише у Вінтерштадті! Яке свято ти любиш найбільше?|Карнавал, Пасха и летний праздник в один день, такое только в Винтерштадте! Какой праздник ты любишь больше всего?
++ Silvester, weil dann alles neu beginnt.|New Year's Eve, because everything starts over.|Новий рік, бо тоді все починається заново.|Новый год, потому что тогда всё начинается заново.
+- Silvester, weil dann beginnt alles neu.|weil … beginnt в кінці|weil … beginnt в конце
+- Silvester, weil dann alle neu beginnt.|все → alles|всё → alles
+~ New Year's Eve, because everything start over.|everything → starts|everything → starts
+~ New Year's Eve, because of everything starts over.|because + речення|because + предложение
+R Oh ja! Und das Feuerwerk über dem Fluss erst!|Oh yes! And the fireworks over the river!|О так! А який феєрверк над річкою!|О да! А какой фейерверк над рекой!
+= 98
+H Er denkt, wir haben seinen Geburtstag vergessen! Magst du Überraschungen?|He thinks we forgot his birthday! Do you like surprises?|Він гадає, що ми забули про його день народження! Ти любиш сюрпризи?|Он думает, что мы забыли про его день рождения! Ты любишь сюрпризы?
++ Ja, aber lügen kann ich leider überhaupt nicht.|Yes, but unfortunately I'm a terrible liar.|Так, але брехати я, на жаль, зовсім не вмію.|Да, но врать я, к сожалению, совсем не умею.
+- Ja, aber lügen kann ich leider überhaupt nichts.|зовсім не → überhaupt nicht|совсем не → überhaupt nicht
+- Ja, aber zu lügen kann ich leider überhaupt nicht.|können + lügen, без zu|können + lügen, без zu
+~ Yes, but unfortunate I'm a terrible liar.|на жаль → unfortunately|к сожалению → unfortunately
+~ Yes, but unfortunately I'm terrible liar.|a terrible liar|a terrible liar
+R Dann sag heute am besten einfach gar nichts!|Then you'd better just say nothing at all today!|Тоді сьогодні краще просто мовчи!|Тогда сегодня лучше просто молчи!
+= 99
+H Hundert Milliliter, mehr darf nicht ins Handgepäck! Was vergisst du immer beim Packen?|Three point four ounces, that's the limit for carry-ons! What do you always forget to pack?|Сто мілілітрів, більше в ручну поклажу не можна! Що ти завжди забуваєш, коли збираєшся?|Сто миллилитров, больше в ручную кладь нельзя! Что ты всегда забываешь, когда собираешься?
++ Die Zahnbürste, die kaufe ich dann jedes Mal neu.|My toothbrush, so I buy a new one every time.|Зубну щітку, тож щоразу купую нову.|Зубную щётку, так что каждый раз покупаю новую.
+- Die Zahnbürste, die ich kaufe dann jedes Mal neu.|die kaufe ich|die kaufe ich
+- Die Zahnbürste, die kaufe ich dann jede Mal neu.|das Mal → jedes|das Mal → jedes
+~ My toothbrush, so I buy new every time.|a new one|a new one
+~ My toothbrush, so I buying a new one every time.|звичка → I buy|привычка → I buy
+R Du hast bestimmt schon eine ganze Sammlung!|You must have a whole collection by now!|У тебе вже, певно, ціла колекція!|У тебя уже, наверное, целая коллекция!
+= 100
+H Heute liest eine Autorin aus unserer Stadt. Liest du lieber auf Papier oder auf dem Handy?|A writer from our city is reading tonight. Do you like reading on paper or on your phone?|Сьогодні читає письменниця з нашого міста. Ти любиш читати з паперу чи з телефона?|Сегодня читает писательница из нашего города. Ты любишь читать с бумаги или с телефона?
++ Auf Papier, ich mag den Geruch von alten Büchern.|On paper, I like the smell of old books.|З паперу, мені подобається запах старих книжок.|С бумаги, мне нравится запах старых книг.
+- Auf Papier, ich mag den Geruch von alte Büchern.|von → alten Büchern|von → alten Büchern
+- Auf Papier, ich mag den Geruch von alten Bücher.|von → Büchern|von → Büchern
+~ On paper, I like the smell of old book.|книжки → books|книги → books
+~ On paper, I like how smell old books.|how old books smell|how old books smell
+R Dann wirst du die Bibliothek lieben! Dort riecht es nach hundert Jahren.|Then you'll love the library! It smells like a hundred years.|Тоді ти полюбиш бібліотеку! Там пахне сотнею років.|Тогда ты полюбишь библиотеку! Там пахнет сотней лет.
 = f
 H Hallo! Du siehst müde aus. Hast du gut geschlafen?|Hi! You look tired. Did you sleep well?|Привіт! У тебе втомлений вигляд. Добре спалося?|Привет! У тебя усталый вид. Хорошо спалось?
 + Nein, ich habe nur fünf Stunden geschlafen.|No, I only slept five hours.|Ні, лише п’ять годин.|Нет, всего пять часов.

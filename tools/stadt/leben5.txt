@@ -1,0 +1,82 @@
+# Вечер: дома спрашивают о письме. Группа brief/<глава>: разговор после того, как пройдены 5×глава сцен сюжета (0 — письмо только что нашлось). T f — партнёрка или мама по телефону, T m — партнёр
+B brief|0
+T f|Und was ist das für ein alter Umschlag auf dem Tisch?|So what's that old envelope on the table?|А що це за старий конверт на столі?|А что это за старый конверт на столе?
+A Er lag hinter unserem Briefkasten.|It was behind our mailbox.|Він лежав за нашою поштовою скринькою.|Он лежал за нашим почтовым ящиком.
+A Ein Liebesbrief, der nie angekommen ist.|A love letter that never arrived.|Любовний лист, який так і не дійшов.|Любовное письмо, которое так и не дошло.
+A Das ist noch ein Geheimnis!|It's still a secret!|Це поки що таємниця!|Это пока тайна!
+T m|Du liest ja schon wieder diesen alten Brief. Was steht denn drin?|You're reading that old letter again. What does it say?|Ти знову читаєш того старого листа. Що ж там?|Ты снова читаешь это старое письмо. Что же там?
+A Die Tinte ist verwischt, ich verstehe nur Wörter.|The ink is smudged, I can only make out words.|Чорнило розмилося, видно лише окремі слова.|Чернила расплылись, видны только отдельные слова.
+A Eine Frau wartet auf jemanden.|A woman is waiting for somebody.|Жінка на когось чекає.|Женщина кого-то ждёт.
+A Viel Schnee und kalter Kaffee.|A lot of snow and cold coffee.|Багато снігу й холодна кава.|Много снега и холодный кофе.
+B brief|1
+T f|Dieser Uhrmacher hat also vierzig Jahre lang nichts gewusst? Wie hat er reagiert?|So this watchmaker didn't know anything for forty years? How did he react?|То цей годинникар сорок років нічого не знав? Як він сприйняв це?|Так этот часовщик сорок лет ничего не знал? Как он это воспринял?
+A Er hat mich einfach hinausgeschickt.|He just sent me away.|Просто попросив піти.|Просто попросил уйти.
+A Ich glaube, er hat sie sehr geliebt.|I think he loved her very much.|Мабуть, він дуже її кохав.|Наверное, он её очень любил.
+A Er tut mir leid.|I feel sorry for him.|Мені його шкода.|Мне его жаль.
+T m|Ich gehe jeden Tag an diesem Uhrenladen vorbei. Was machst du jetzt als Nächstes?|I walk past that watch shop every day. What are you going to do next?|Я щодня проходжу повз ту крамницю годинників. Що далі?|Я каждый день прохожу мимо того магазина часов. Что дальше?
+A Am Sonntag frage ich Karin noch einmal.|On Sunday I'll ask Karin again.|У неділю ще раз спитаю Карін.|В воскресенье ещё раз спрошу Карин.
+A Ich will wissen, wer Elsa war.|I want to know who Elsa was.|Хочу дізнатися, ким була Ельза.|Хочу узнать, кем была Эльза.
+A Zuerst schlafe ich eine Nacht darüber.|First I'll sleep on it.|Спершу треба з цим переспати.|Сначала надо с этим переспать.
+B brief|2
+T f|Moment mal: Elsa hat früher in deinem Zimmer gewohnt? Das ist ja unheimlich!|Wait a minute: Elsa used to live in your room? That's spooky!|Стривай: Ельза колись жила у твоїй кімнаті? Аж моторошно!|Подожди: Эльза раньше жила в твоей комнате? Даже жутко!
+A Unheimlich? Ich finde es schön.|Spooky? I think it's beautiful.|Моторошно? Як на мене, це гарно.|Жутко? По-моему, это красиво.
+A Ihr Foto lag hinter der Kommode!|Her photo was behind the dresser!|Її фото лежало за комодом!|Её фото лежало за комодом!
+A Ja, und jetzt haben wir eine Adresse in Hamburg.|Yes, and now we have an address in Hamburg.|Так, і тепер є адреса в Гамбурзі.|Да, и теперь есть адрес в Гамбурге.
+T m|Sie hat bei minus fünfzehn Grad auf ihn gewartet? Hättest du das auch gemacht?|She waited for him at five degrees? Would you have done that too?|Вона чекала на нього в п’ятнадцять градусів морозу? Ти б теж так?|Она ждала его в пятнадцать градусов мороза? Ты бы тоже так?
+A Für die große Liebe? Sofort.|For true love? Right away.|Заради великого кохання? Одразу.|Ради большой любви? Сразу.
+A Eine halbe Stunde, dann hätte ich angerufen.|For half an hour, then I would have called.|Пів години, а потім — дзвінок.|Полчаса, а потом — звонок.
+A Nur mit Tee und zwei Paar Socken.|Only with tea and two pairs of socks.|Лише з чаєм і двома парами шкарпеток.|Только с чаем и двумя парами носков.
+B brief|3
+T f|Zwölf Briefe, und alle kamen ungeöffnet zurück. Wer macht denn so etwas?|Twelve letters, and they all came back unopened. Who does something like that?|Дванадцять листів, і всі повернулися нерозпечатаними. Хто таке робить?|Двенадцать писем, и все вернулись нераспечатанными. Кто так делает?
+A Jemand mit einer sehr schönen Handschrift.|Someone with very beautiful handwriting.|Хтось із дуже гарним почерком.|Кто-то с очень красивым почерком.
+A Vielleicht jemand, der eifersüchtig war.|Maybe someone who was jealous.|Може, той, хто ревнував.|Может, тот, кто ревновал.
+A Ihr Name beginnt mit K, mehr weiß ich nicht.|Her name starts with K, that's all I know.|Її ім’я починається на К, більше нічого не відомо.|Её имя начинается на К, больше ничего не известно.
+T m|Glaubst du dem Uhrmacher, dass er die Briefe nie gesehen hat?|Do you believe the watchmaker never saw the letters?|Ти віриш годинникареві, що він не бачив тих листів?|Ты веришь часовщику, что он не видел тех писем?
+A Ja, die Schrift ist ganz anders als seine.|Yes, the writing is completely different from his.|Так, почерк зовсім не схожий на його.|Да, почерк совсем не похож на его.
+A Ich bin mir noch nicht sicher.|I'm not sure yet.|Поки що не знаю напевно.|Пока не знаю наверняка.
+A Er hat vor Schreck fast geweint.|He was so shocked he almost cried.|Він мало не заплакав від потрясіння.|Он чуть не заплакал от потрясения.
+B brief|4
+T f|Karin war es? Ausgerechnet die nette Frau mit den Keksen! Bist du ihr böse?|It was Karin? The nice lady with the cookies, of all people! Are you angry with her?|То була Карін? Саме та мила жінка з печивом! Ти на неї сердишся?|Это была Карин? Именно та милая женщина с печеньем! Ты на неё сердишься?
+A Ja, sie hat drei Leben kaputt gemacht.|Yes, she ruined three lives.|Так, вона зламала три життя.|Да, она сломала три жизни.
+A Eher traurig als böse.|More sad than angry.|Швидше смуток, ніж злість.|Скорее грусть, чем злость.
+A Ich möchte zuerst wissen, warum.|First I want to know why.|Спершу хочу знати чому.|Сначала хочу знать почему.
+T m|Und Anton hat wirklich eine Tochter? Musst du ihm das sagen?|And Anton really has a daughter? Do you have to tell him?|І в Антона справді є донька? Доведеться йому сказати?|И у Антона правда есть дочь? Придётся ему сказать?
+A Natürlich, er hat ein Recht darauf.|Of course, he has a right to know.|Звісно, він має на це право.|Конечно, он имеет на это право.
+A Karin soll es ihm selbst sagen.|Karin should tell him herself.|Хай Карін сама йому скаже.|Пусть Карин сама ему скажет.
+A Ja, aber ich weiß noch nicht, wie.|Yes, but I don't know how yet.|Так, але поки не знаю як.|Да, но пока не знаю как.
+B brief|5
+T f|Ich habe gehört, die Kirchturmuhr geht wieder. Wie geht es Anton?|I heard the church clock is working again. How's Anton?|Кажуть, годинник на вежі знову йде. Як там Антон?|Говорят, часы на башне снова идут. Как там Антон?
+A Er hat mit Karin Suppe gegessen und zugehört.|He had soup with Karin and listened.|Він їв з Карін суп і слухав.|Он ел с Карин суп и слушал.
+A Er trägt jetzt ein Foto von Antonia bei sich.|He carries a photo of Antonia with him now.|Тепер він носить із собою фото Антонії.|Теперь он носит с собой фото Антонии.
+A Besser. Aber er braucht noch Zeit.|Better. But he still needs time.|Краще. Але йому ще треба часу.|Лучше. Но ему ещё нужно время.
+T m|Könntest du jemandem so etwas verzeihen?|Could you forgive somebody for something like that?|Чи можна таке комусь вибачити, як гадаєш?|Можно ли такое кому-то простить, как думаешь?
+A Verzeihen ja, vergessen nein.|Forgive, yes. Forget, no.|Вибачити — так, забути — ні.|Простить — да, забыть — нет.
+A Nur wenn der andere ehrlich ist.|Only if the other person is honest.|Лише якщо людина чесна.|Только если человек честен.
+A Ich glaube, das könnte ich nicht.|I don't think I could.|Мабуть, це було б мені не до снаги.|Наверное, это было бы мне не под силу.
+B brief|6
+T f|Mia ist also Elsas Enkelin! Und sie wohnt direkt nebenan! Hast du etwas geahnt?|So Mia is Elsa's granddaughter! And she lives right next door! Did you suspect anything?|То Мія — онука Ельзи! І живе просто поруч! Були якісь підозри?|Значит, Мия — внучка Эльзы! И живёт прямо рядом! Были какие-то подозрения?
+A Ja, sie wollte immer alles über den Brief wissen.|Yes, she always wanted to know everything about the letter.|Так, вона завжди хотіла знати все про лист.|Да, она всегда хотела знать всё о письме.
+A Überhaupt nicht! Ich war sprachlos.|Not at all! I was speechless.|Анітрохи! Мені аж мову відібрало.|Ничуть! У меня даже дар речи пропал.
+A Beim Nachnamen wurde ich langsam misstrauisch.|I started to wonder when I heard her last name.|Прізвище трохи насторожило.|Фамилия немного насторожила.
+T m|Dreißigmal stand sie auf der Brücke, und er saß dreihundert Meter weiter! Was denkst du?|She stood on that bridge thirty times, and he was three hundred yards away! What do you think?|Тридцять разів вона стояла на мосту, а він сидів за триста метрів! Що скажеш?|Тридцать раз она стояла на мосту, а он сидел в трёхстах метрах! Что скажешь?
+A Man sollte viel öfter einfach fragen.|People should just ask a lot more often.|Треба значно частіше просто питати.|Нужно гораздо чаще просто спрашивать.
+A Diesmal müssen sie sich treffen!|This time they have to meet!|Цього разу вони мають зустрітися!|В этот раз они должны встретиться!
+A Das macht mich so traurig.|That makes me so sad.|Мені від цього так сумно.|Мне от этого так грустно.
+B brief|7
+T f|Du hast Elsa wirklich getroffen! Wie ist sie denn so?|You really met Elsa! What's she like?|Справжня Ельза! І яка ж вона?|Настоящая Эльза! И какая же она?
+A Sie lacht viel und hat Angst wie wir alle.|She laughs a lot, and she's scared like all of us.|Багато сміється й боїться, як усі ми.|Много смеётся и боится, как все мы.
+A Sie bringt für alle Fälle einen Regenschirm mit.|She's bringing an umbrella just in case.|Про всяк випадок візьме парасолю.|На всякий случай возьмёт зонт.
+A Frecher, als ich gedacht habe!|Sassier than I thought!|Зухваліша, ніж можна було подумати!|Дерзче, чем можно было подумать!
+T m|Bald ist also der große Tag. Darf ich auch auf die Brücke kommen?|So the big day is coming up. Can I come to the bridge too?|Отже, скоро великий день. Мені теж можна на міст?|Значит, скоро большой день. Мне тоже можно на мост?
+A Klar, bring eine Laterne mit!|Sure, bring a lantern!|Звісно, бери ліхтар!|Конечно, бери фонарь!
+A Ja, aber versteck dich hinter einem Baum.|Yes, but hide behind a tree.|Так, але сховайся за деревом.|Да, но спрячься за деревом.
+A Nein, dieser Moment gehört nur den beiden.|No, that moment belongs to the two of them.|Ні, ця мить лише для них двох.|Нет, этот миг только для них двоих.
+B brief|8
+T f|Ich bekomme immer noch Gänsehaut, wenn ich an die Brücke denke. Und du?|I still get goosebumps when I think of that bridge. What about you?|У мене й досі мурашки, коли згадую той міст. А в тебе?|У меня до сих пор мурашки, когда вспоминаю тот мост. А у тебя?
+A Ich summe seit Tagen dieses Lied.|I've been humming that song for days.|Уже кілька днів наспівую ту пісню.|Уже несколько дней напеваю ту песню.
+A Am schönsten war, dass sie zu früh kam.|The best part was that she came too early.|Найкраще те, що вона прийшла зарано.|Лучше всего то, что она пришла слишком рано.
+A Jetzt schreibe ich selbst einen Brief.|Now I'm writing a letter myself.|Тепер моя черга писати листа.|Теперь моя очередь писать письмо.
+T m|Anton und Elsa haben uns eine Karte aus Hamburg geschickt! Sie lernen jetzt zusammen tanzen. Fahren wir sie besuchen?|Anton and Elsa sent us a card from Hamburg! They're taking dance lessons together. Should we go visit them?|Антон і Ельза надіслали нам листівку з Гамбурга! Вони разом учаться танцювати. З’їздимо до них?|Антон и Эльза прислали нам открытку из Гамбурга! Они вместе учатся танцевать. Съездим к ним?
+A Ja, und wir bringen Lakritz mit!|Yes, and we'll bring licorice!|Так, і візьмемо лакрицю!|Да, и возьмём лакрицу!
+A Erst im Frühling, lass sie tanzen.|In the spring, let them dance.|Навесні, хай потанцюють.|Весной, пусть потанцуют.
+A Schreib zurück: Wir kommen am Sonntag.|Write back: we're coming on Sunday.|Напиши у відповідь: приїдемо в неділю.|Напиши в ответ: приедем в воскресенье.

@@ -387,7 +387,7 @@ for n,l in enumerate(open(R+'tools/stadt/taten.txt',encoding='utf8'),1):
     else: E2['de' if k=='-' else 'en'][c][-1]['a'].append([0,r[0],'','',*r[1:]])
 for tl in E2:
     for c,L in E2[tl].items():
-        assert len(L)==5 and all(x['s'] and len(x['a'])==3 and len({q[1] for q in x['a']})==3 for x in L),(tl,c)
+        assert len(L) in(4,5) and all(x['s'] and len(x['a'])==3 and len({q[1] for q in x['a']})==3 for x in L),(tl,c)
         json.dump(L,open(R+f'stadt/t/{tl}/e{c:03d}.json','w'),ensure_ascii=False,separators=(',',':'))
         v='f' if 'female' in DE[c]['wirt'][0] else 'm'
         T+=[z for x in L for z in([tl,v,x['s'][0]],[tl,'f',x['w'][0]],[tl,'f',x['a'][0][1]])]
@@ -413,7 +413,7 @@ for tl in RD:
     json.dump(RD[tl],open(R+f'stadt/t/{tl}/rede.json','w'),ensure_ascii=False,separators=(',',':'))
 # своя жизнь героя (leben1–4.txt)
 LB={tl:{'g':{},'w':{}} for tl in('de','en')}
-for fn in('leben1','leben2','leben3','leben4'):
+for fn in('leben1','leben2','leben3','leben4','leben5'):
     g_=None;auf_={}
     for n,l in enumerate(open(R+f'tools/stadt/{fn}.txt',encoding='utf8'),1):
         l=l.rstrip('\n')

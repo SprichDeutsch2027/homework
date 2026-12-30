@@ -360,3 +360,293 @@ E auf den Berg_steigen|climb_the mountain|піднятися на гору|по�
 - Super, dann steigt ich auf den Berg!|ich steige|ich steige
 ~ Great, then I'll climb on the mountain up!|climb the mountain|climb the mountain
 ~ Great, then I'll climbed the mountain!|will + climb|will + climb
+@ 11
+E die Heizung_aufdrehen|turn up_the heat|увімкнути сильніше опалення|включить сильнее отопление|die Heizung
+? Oh, hier drin ist es aber kalt!|Oh, it's cold in here!|Ой, як тут холодно!|Ой, как здесь холодно!|34
++ Soll ich die Heizung aufdrehen?|Should I turn up the heat?|Увімкнути опалення сильніше?|Включить отопление сильнее?
+- Soll ich die Heizung aufdrehe?|soll + aufdrehen|soll + aufdrehen
+- Soll ich die Heizung zudrehen?|auf — сильніше, zu — вимкнути|auf — сильнее, zu — выключить
+~ Should I turn off the heat?|up — сильніше, off — вимкнути|up — сильнее, off — выключить
+~ Should I to turn up the heat?|should + turn|should + turn
+E die Wohnung_abschließen|lock_the apartment|замкнути квартиру|запереть квартиру|der Schlüssel
+? Dann gehen wir jetzt in den Keller. Haben Sie an die Tür gedacht?|Let's go down to the basement now. Did you remember the door?|Тоді йдемо в підвал. Ви не забули про двері?|Тогда идём в подвал. Вы не забыли про дверь?|14
++ Moment, ich schließe die Wohnung ab.|Just a second, I'll lock the apartment.|Хвилинку, замкну квартиру.|Минутку, запру квартиру.
+- Moment, ich abschließe die Wohnung.|abschließen → schließe … ab|abschließen → schließe … ab
+- Moment, ich schließe die Wohnung auf.|auf — відімкнути, ab — замкнути|auf — отпереть, ab — запереть
+~ Just a second, I'll unlock the apartment.|lock — замкнути, unlock — відімкнути|lock — запереть, unlock — отпереть
+~ Just a second, I'll locks the apartment.|will + lock|will + lock
+E auf den Balkon_gehen|go out_on the balcony|вийти на балкон|выйти на балкон|der Balkon
+? Von draußen sieht man bis zum Fluss!|You can see all the way to the river from outside!|Знадвору видно аж до річки!|С улицы видно до самой реки!|14
++ Darf ich kurz auf den Balkon gehen?|Can I go out on the balcony for a moment?|Можна на хвилинку на балкон?|Можно на минутку на балкон?
+- Darf ich kurz auf dem Balkon gehen?|куди? → auf den Balkon|куда? → auf den Balkon
+- Darf ich kurz auf den Balkon gehe?|darf + gehen|darf + gehen
+~ Can I go out in the balcony for a moment?|on the balcony|on the balcony
+~ Can I went out on the balcony for a moment?|can + go|can + go
+E ein Zimmer_streichen|paint_a room|пофарбувати кімнату|покрасить комнату|das Kinderzimmer
+? Die Wände im Kinderzimmer sind leider noch grau.|The walls in the kids' room are still gray, unfortunately.|Стіни в дитячій, на жаль, ще сірі.|Стены в детской, к сожалению, ещё серые.|13
++ Kein Problem, ich streiche das Zimmer gelb.|No problem, I'll paint the room yellow.|Не біда, пофарбую кімнату в жовтий.|Не беда, покрашу комнату в жёлтый.
+- Kein Problem, ich streiche den Zimmer gelb.|das Zimmer|das Zimmer
+- Kein Problem, ich streicht das Zimmer gelb.|ich streiche|ich streiche
+~ No problem, I'll paint the yellow room.|фарбую в жовтий → paint the room yellow|крашу в жёлтый → paint the room yellow
+~ No problem, I'll painting the room yellow.|will + paint|will + paint
+@ 12
+E das Licht_anmachen|turn on_the light|увімкнути світло|включить свет|die Stehlampe
+? In dieser Ecke sieht man die Farben gar nicht.|You can't even see the colors in this corner.|У цьому кутку зовсім не видно кольорів.|В этом углу совсем не видно цветов.|24
++ Warten Sie, ich mache das Licht an.|Wait, I'll turn on the light.|Зачекайте, увімкну світло.|Подождите, включу свет.
+- Warten Sie, ich mache das Licht aus.|an — увімкнути, aus — вимкнути|an — включить, aus — выключить
+- Warten Sie, ich anmache das Licht.|anmachen → mache … an|anmachen → mache … an
+~ Wait, I'll turn off the light.|on — увімкнути, off — вимкнути|on — включить, off — выключить
+~ Wait, I'll turn the light.|turn on|turn on
+E den Teppich_ausrollen|roll out_the rug|розгорнути килим|развернуть ковёр|der Teppich
+? Der rote da hinten ist drei Meter lang. Wollen Sie ihn ganz sehen?|That red one back there is ten feet long. Do you want to see all of it?|Отой червоний завдовжки три метри. Хочете побачити весь?|Вон тот красный длиной три метра. Хотите увидеть весь?|14
++ Ja, rollen wir den Teppich zusammen aus!|Yes, let's roll out the rug together!|Так, розгорнімо килим разом!|Да, развернём ковёр вместе!
+- Ja, rollen wir der Teppich zusammen aus!|кого/що: den Teppich|кого/что: den Teppich
+- Ja, ausrollen wir den Teppich zusammen!|ausrollen → rollen … aus|ausrollen → rollen … aus
+~ Yes, let's rolling out the rug together!|let's + roll|let's + roll
+~ Yes, let's roll out rug together!|the rug|the rug
+E ein Regal_aufbauen|put together_a shelf|зібрати полицю|собрать полку|das Regal
+? Das hier kommt in zwanzig Teilen, mit Schrauben.|This one comes in twenty pieces, with screws.|Ця йде у двадцяти деталях, із шурупами.|Эта идёт в двадцати деталях, с шурупами.|14
++ Ich habe schon viele Regale aufgebaut.|I've put together a lot of shelves.|Мій досвід — уже багато полиць.|Мой опыт — уже много полок.
+- Ich habe schon viele Regale aufbauen.|habe + aufgebaut|habe + aufgebaut
+- Ich bin schon viele Regale aufgebaut.|aufbauen → habe|aufbauen → habe
+~ I've putted together a lot of shelves.|put → put|put → put
+~ I've put together a lot of shelf.|багато → shelves|много → shelves
+E auf dem Bett_liegen|lie_on the bed|лежати на ліжку|лежать на кровати|das Bett
+? Eine gute Matratze muss man testen, mindestens zehn Minuten!|You have to test a good mattress, for at least ten minutes!|Добрий матрац треба випробувати, щонайменше десять хвилин!|Хороший матрас нужно испытать, минимум десять минут!|13
++ Gern! Ich liege schon auf dem Bett.|Gladly! I'm already lying on the bed.|Залюбки! Я вже лежу на ліжку.|С удовольствием! Я уже лежу на кровати.
+- Gern! Ich liege schon auf das Bett.|де? → auf dem Bett|где? → auf dem Bett
+- Gern! Ich lege schon auf dem Bett.|liegen — лежати, legen — класти|liegen — лежать, legen — класть
+~ Gladly! I'm already laying on the bed.|lie → lying, lay — класти|lie → lying, lay — класть
+~ Gladly! I'm already lie on the bed.|I'm + lying|I'm + lying
+@ 13
+E einen Einkaufswagen_holen|get_a shopping cart|взяти візок|взять тележку|der Einkaufswagen
+? Zwei Kisten Wasser und Kartoffeln? Das wird schwer!|Two cases of water and potatoes? That'll be heavy!|Два ящики води й картопля? Важко буде!|Два ящика воды и картошка? Тяжело будет!|34
++ Dann hole ich lieber einen Einkaufswagen.|Then I'd better get a shopping cart.|Тоді краще візьму візок.|Тогда лучше возьму тележку.
+- Dann hole ich lieber ein Einkaufswagen.|кого/що: einen|кого/что: einen
+- Dann ich hole lieber einen Einkaufswagen.|dann hole ich|dann hole ich
+~ Then I'd better to get a shopping cart.|had better + get|had better + get
+~ Then I'd better get shopping cart.|a shopping cart|a shopping cart
+E auf das Datum_achten|check_the date|звернути увагу на дату|обратить внимание на дату|der Joghurt
+? Der Joghurt ist heute billiger. Wissen Sie, warum?|The yogurt's cheaper today. Do you know why?|Йогурт сьогодні дешевший. Знаєте чому?|Йогурт сегодня дешевле. Знаете почему?|14
++ Ja, man muss auf das Datum achten.|Yes, you have to check the date.|Так, треба дивитися на дату.|Да, нужно смотреть на дату.
+- Ja, man muss auf dem Datum achten.|achten auf + кого/що: das Datum|achten auf + кого/что: das Datum
+- Ja, man muss für das Datum achten.|achten auf|achten auf
+~ Yes, you have check the date.|have to check|have to check
+~ Yes, you has to check the date.|you → have to|you → have to
+E den Saft_probieren|try_the juice|скуштувати сік|попробовать сок|der Saft
+? Heute gibt es hier kleine Becher, ganz umsonst!|There are little cups here today, totally free!|Сьогодні тут маленькі стаканчики, безкоштовно!|Сегодня здесь маленькие стаканчики, бесплатно!|14
++ Oh, dann probiere ich gern den Saft.|Oh, then I'd love to try the juice.|О, тоді залюбки скуштую сік.|О, тогда с удовольствием попробую сок.
+- Oh, dann probiere ich gern der Saft.|кого/що: den Saft|кого/что: den Saft
+- Oh, dann probiert ich gern den Saft.|ich probiere|ich probiere
+~ Oh, then I'd love try the juice.|I'd love to try|I'd love to try
+~ Oh, then I'd love to trying the juice.|love to + try|love to + try
+E den Apfel_abwiegen|weigh_the apple|зважити яблуко|взвесить яблоко|der Apfel
+? Obst kostet hier nach Gewicht.|Fruit is priced by weight here.|Фрукти тут продають на вагу.|Фрукты здесь продают на вес.|12
++ Gut, ich wiege die Äpfel zuerst ab.|OK, I'll weigh the apples first.|Добре, спершу зважу яблука.|Хорошо, сначала взвешу яблоки.
+- Gut, ich wiege die Apfel zuerst ab.|багато → Äpfel|много → Äpfel
+- Gut, ich abwiege die Äpfel zuerst.|abwiegen → wiege … ab|abwiegen → wiege … ab
+~ OK, I'll weight the apples first.|weight — вага, weigh — зважити|weight — вес, weigh — взвесить
+~ OK, I'll weigh the apples at first.|спершу → first|сначала → first
+@ 14
+E die Flaschen_abgeben|return_the bottles|здати пляшки|сдать бутылки|der Pfandautomat
+? Da ist ja noch eine ganze Tüte voll Leergut!|There's still a whole bag of empties!|Тут іще цілий пакет порожньої тари!|Тут ещё целый пакет пустой тары!|24
++ Ja, ich gebe zuerst die Flaschen ab.|Yes, I'll return the bottles first.|Так, спершу здам пляшки.|Да, сначала сдам бутылки.
+- Ja, ich gebe zuerst die Flasche ab.|багато → die Flaschen|много → die Flaschen
+- Ja, ich gibt zuerst die Flaschen ab.|ich gebe|ich gebe
+~ Yes, I'll return back the bottles first.|return — вже „повернути“, без back|return — уже „вернуть“, без back
+~ Yes, I'll returned the bottles first.|will + return|will + return
+E mit Karte_bezahlen|pay_by card|платити карткою|платить картой|das Kartenlesegerät
+? Das macht siebzehn Euro vierzig.|That's seventeen dollars and forty cents.|З вас сімнадцять євро сорок.|С вас семнадцать евро сорок.|14
++ Kann ich hier mit Karte bezahlen?|Can I pay by card here?|Можна заплатити карткою?|Можно заплатить картой?
+- Kann ich hier mit Karte bezahle?|kann + bezahlen|kann + bezahlen
+- Kann ich hier bei Karte bezahlen?|чим? → mit|чем? → mit
+~ Can I pay from card here?|карткою → by card|картой → by card
+~ Can I paying by card here?|can + pay|can + pay
+E die Sachen_einpacken|pack_the things|скласти речі|сложить вещи|die Stofftasche
+? Hinter Ihnen warten schon fünf Leute!|There are already five people waiting behind you!|За вами вже чекають п’ятеро людей!|За вами уже ждут пять человек!|14
++ Entschuldigung, ich packe schnell alles ein!|Sorry, I'll pack everything quickly!|Вибачте, зараз швидко все складу!|Извините, сейчас быстро всё сложу!
+- Entschuldigung, ich packe schnell alles aus!|ein — скласти, aus — вийняти|ein — сложить, aus — вынуть
+- Entschuldigung, ich packe schnell alle ein!|усе → alles|всё → alles
+~ Sorry, I'll pack everything quick!|як? → quickly|как? → quickly
+~ Sorry, I'll pack every quickly!|усе → everything|всё → everything
+E den Kassenbon_prüfen|check_the receipt|перевірити чек|проверить чек|die Kasse
+? Oh, stimmt da etwas nicht? Drei Brote?|Oh, is something wrong? Three loaves of bread?|Ой, щось не так? Три хліби?|Ой, что-то не так? Три хлеба?|13
++ Moment, ich prüfe mal den Kassenbon.|Just a moment, I'll check the receipt.|Хвилинку, перевірю чек.|Минутку, проверю чек.
+- Moment, ich prüfe mal der Kassenbon.|кого/що: den|кого/что: den
+- Moment, ich prüft mal den Kassenbon.|ich prüfe|ich prüfe
+~ Just a moment, I'll check the recipe.|recipe — рецепт, receipt — чек|recipe — рецепт, receipt — чек
+~ Just a moment, I'll checks the receipt.|will + check|will + check
+@ 15
+E den Wecker_ausschalten|turn off_the alarm|вимкнути будильник|выключить будильник|der Wecker
+? Hörst du das? Es piept seit zehn Minuten!|Do you hear that? It's been beeping for ten minutes!|Чуєш? Пищить уже десять хвилин!|Слышишь? Пищит уже десять минут!|24
++ Oh, ich schalte den Wecker sofort aus!|Oh, I'll turn off the alarm right away!|Ой, зараз вимкну будильник!|Ой, сейчас выключу будильник!
+- Oh, ich schalte den Wecker sofort ein!|aus — вимкнути, ein — увімкнути|aus — выключить, ein — включить
+- Oh, ich schalte dem Wecker sofort aus!|кого/що: den Wecker|кого/что: den Wecker
+~ Oh, I'll turn on the alarm right away!|off — вимкнути, on — увімкнути|off — выключить, on — включить
+~ Oh, I'll turn off alarm right away!|the alarm|the alarm
+E sich die Zähne_putzen|brush_your teeth|чистити зуби|чистить зубы|die Zahnbürste
+? In fünf Minuten müssen wir los. Bist du fertig?|We have to go in five minutes. Are you ready?|За п’ять хвилин виходимо. Усе готово?|Через пять минут выходим. Всё готово?|34
++ Fast, ich putze mir noch die Zähne.|Almost, I just have to brush my teeth.|Майже, ще почищу зуби.|Почти, ещё почищу зубы.
+- Fast, ich putze mich noch die Zähne.|кому? → mir|кому? → mir
+- Fast, ich putze mir noch die Zahn.|багато → Zähne|много → Zähne
+~ Almost, I just have to brush my tooths.|tooth → teeth|tooth → teeth
+~ Almost, I just have to brush me teeth.|мої → my|мои → my
+E die Haare_föhnen|dry_your hair|висушити волосся|высушить волосы|der Föhn
+? Mit nassem Kopf bei minus fünf Grad nach draußen?|Going outside with a wet head in this cold?|З мокрою головою надвір у мороз?|С мокрой головой на улицу в мороз?|14
++ Nein, ich föhne mir schnell die Haare.|No, I'll dry my hair real quick.|Ні, швидко висушу волосся.|Нет, быстро высушу волосы.
+- Nein, ich föhne mich schnell die Haare.|кому? → mir|кому? → mir
+- Nein, ich föhnt mir schnell die Haare.|ich föhne|ich föhne
+~ No, I'll dry my hairs real quick.|волосся на голові → hair|волосы на голове → hair
+~ No, I'll drying my hair real quick.|will + dry|will + dry
+E ein Bad_nehmen|take_a bath|прийняти ванну|принять ванну|die Badewanne
+? Endlich Sonntagabend! Und wir haben Lavendelöl.|Sunday evening at last! And we have lavender oil.|Нарешті недільний вечір! І є лавандова олія.|Наконец воскресный вечер! И есть лавандовое масло.|13
++ Dann nehme ich ein warmes Bad.|Then I'll take a warm bath.|Тоді прийму теплу ванну.|Тогда приму тёплую ванну.
+- Dann nehme ich eine warme Bad.|das Bad → ein warmes|das Bad → ein warmes
+- Dann nimmt ich ein warmes Bad.|ich nehme|ich nehme
+~ Then I'll take a warm bathroom.|bathroom — кімната, bath — ванна|bathroom — комната, bath — ванна
+~ Then I'll do a warm bath.|take a bath|take a bath
+@ 16
+E Gitarre_spielen|play_the guitar|грати на гітарі|играть на гитаре|die Gitarre
+? Es ist so still hier! Fehlt da nicht etwas?|It's so quiet here! Isn't something missing?|Тут так тихо! Нічого не бракує?|Здесь так тихо! Ничего не хватает?|34
++ Ich kann ein bisschen Gitarre spielen.|I can play the guitar a little.|Я трохи вмію грати на гітарі.|Я немного умею играть на гитаре.
+- Ich kann ein bisschen auf Gitarre spielen.|Gitarre spielen — без auf|Gitarre spielen — без auf
+- Ich kann ein bisschen spielen Gitarre.|kann … spielen в кінці|kann … spielen в конце
+~ I can play on the guitar a little.|play the guitar — без on|play the guitar — без on
+~ I can to play the guitar a little.|can + play|can + play
+E ein Bild_malen|paint_a picture|намалювати картину|нарисовать картину|der Pinsel
+? Meine Wand ist noch so leer.|My wall is still so empty.|Моя стіна ще така порожня.|Моя стена ещё такая пустая.|13
++ Ich male dir ein Bild mit vielen Farben!|I'll paint you a picture with lots of colors!|Намалюю тобі яскраву картину!|Нарисую тебе яркую картину!
+- Ich male dich ein Bild mit vielen Farben!|кому? → dir|кому? → dir
+- Ich male dir ein Bild mit viele Farben!|mit → vielen|mit → vielen
+~ I'll paint to you a picture with lots of colors!|paint you a picture|paint you a picture
+~ I'll painted you a picture with lots of colors!|will + paint|will + paint
+E eine Partie Schach_spielen|play_a game of chess|зіграти партію в шахи|сыграть партию в шахматы|das Schach
+? Ich habe eine Stunde Zeit und will denken, nicht rennen.|I have an hour, and I want to think, not run.|Маю годину й хочу думати, а не бігати.|У меня есть час, и хочу думать, а не бегать.|24
++ Wollen wir eine Partie Schach spielen?|Should we play a game of chess?|Зіграємо партію в шахи?|Сыграем партию в шахматы?
+- Wollen wir ein Partie Schach spielen?|die Partie → eine|die Partie → eine
+- Wollen wir eine Partie Schach zu spielen?|wollen + spielen, без zu|wollen + spielen, без zu
+~ Should we play a game of chest?|chest — груди, chess — шахи|chest — грудь, chess — шахматы
+~ Should we playing a game of chess?|should + play|should + play
+E eine Tasche_nähen|sew_a bag|пошити сумку|сшить сумку|die Nähmaschine
+? Schau mal, dieser schöne Stoff ist übrig geblieben!|Look, there's some of this pretty fabric left over!|Дивись, лишилася ця гарна тканина!|Смотри, осталась эта красивая ткань!|13
++ Daraus kann ich eine Tasche nähen.|I can sew a bag out of it.|З неї можна пошити сумку.|Из неё можно сшить сумку.
+- Davon kann ich eine Tasche nähen.|з чого? → daraus|из чего? → daraus
+- Daraus ich kann eine Tasche nähen.|daraus kann ich|daraus kann ich
+~ I can sew a bag out of him.|тканина → it|ткань → it
+~ I can sew a bag out it.|out of it|out of it
+@ 17
+E Geld_abheben|take out_money|зняти готівку|снять наличные|der Geldautomat
+? Auf dem Markt nehmen sie leider keine Karten.|Unfortunately they don't take cards at the market.|На ринку, на жаль, не беруть карток.|На рынке, к сожалению, не берут карты.|34
++ Dann muss ich noch Geld abheben.|Then I still have to take out some money.|Тоді треба ще зняти готівку.|Тогда нужно ещё снять наличные.
+- Dann muss ich noch Geld abhebe.|muss + abheben|muss + abheben
+- Dann muss ich noch Geld aufheben.|abheben — зняти, aufheben — підняти, зберегти|abheben — снять, aufheben — поднять, сохранить
+~ Then I still have to take off some money.|зняти з рахунку → take out|снять со счёта → take out
+~ Then I still have take out some money.|have to take|have to take
+E ein Rezept_einlösen|fill_a prescription|отримати ліки за рецептом|получить лекарство по рецепту|die Apotheke
+? Der Arzt hat dir doch Tabletten verschrieben, oder?|The doctor prescribed you some pills, right?|Лікар же виписав тобі таблетки, так?|Врач же выписал тебе таблетки, да?|34
++ Ja, ich muss das Rezept noch einlösen.|Yes, I still have to fill the prescription.|Так, ще треба отримати ліки за рецептом.|Да, ещё нужно получить лекарство по рецепту.
+- Ja, ich muss den Rezept noch einlösen.|das Rezept|das Rezept
+- Ja, ich muss noch einlösen das Rezept.|einlösen в кінці|einlösen в конце
+~ Yes, I still have to fill the recipe.|recipe — для кухні, prescription — від лікаря|recipe — для кухни, prescription — от врача
+~ Yes, I still have to feel the prescription.|feel — відчувати, fill — отримати|feel — чувствовать, fill — получить
+E ins Kino_gehen|go_to the movies|піти в кіно|пойти в кино|das Kino
+? Heute Abend regnet es, und um acht läuft eine Komödie.|It's raining tonight, and there's a comedy on at eight.|Увечері дощ, а о восьмій іде комедія.|Вечером дождь, а в восемь идёт комедия.|12
++ Super, dann gehen wir ins Kino!|Great, let's go to the movies then!|Супер, тоді йдемо в кіно!|Супер, тогда идём в кино!
+- Super, dann gehen wir im Kino!|куди? → ins Kino|куда? → ins Kino
+- Super, dann gehen wir nach Kino!|в заклад → ins|в заведение → ins
+~ Great, let's go in the movies then!|to the movies|to the movies
+~ Great, let's going to the movies then!|let's + go|let's + go
+E auf den Bus_warten|wait_for the bus|чекати на автобус|ждать автобус|die Haltestelle
+? Warum stehst du denn hier in der Kälte?|Why are you standing here in the cold?|Чого це ти стоїш на холоді?|Почему ты стоишь на холоде?|12
++ Ich warte seit zwanzig Minuten auf den Bus.|I've been waiting for the bus for twenty minutes.|Уже двадцять хвилин чекаю на автобус.|Уже двадцать минут жду автобус.
+- Ich warte seit zwanzig Minuten auf dem Bus.|warten auf + кого/що: den Bus|warten auf + кого/что: den Bus
+- Ich warte seit zwanzig Minuten für den Bus.|warten auf|warten auf
+~ I'm waiting for the bus since twenty minutes.|досі триває → I've been waiting … for|до сих пор → I've been waiting … for
+~ I've been waiting the bus for twenty minutes.|wait for|wait for
+@ 18
+E über die Straße_gehen|cross_the street|перейти вулицю|перейти улицу|der Zebrastreifen
+? Der Bäcker ist genau gegenüber.|The bakery is right across from here.|Пекарня якраз навпроти.|Пекарня как раз напротив.|23
++ Gut, dann gehe ich hier über die Straße.|OK, then I'll cross the street here.|Добре, тоді перейду вулицю тут.|Хорошо, тогда перейду улицу здесь.
+- Gut, dann gehe ich hier über der Straße.|куди? → über die Straße|куда? → über die Straße
+- Gut, dann ich gehe hier über die Straße.|dann gehe ich|dann gehe ich
+~ OK, then I'll across the street here.|across — навпроти, cross — перейти|across — напротив, cross — перейти
+~ OK, then I'll cross street here.|the street|the street
+E an der Ampel_abbiegen|turn_at the light|повернути на світлофорі|повернуть на светофоре|die Ampel
+? Geradeaus kommen Sie nur zur Baustelle.|If you go straight, you'll only get to the construction site.|Прямо — тільки до будмайданчика.|Прямо — только к стройке.|34
++ Also muss ich an der Ampel links abbiegen?|So I have to turn left at the light?|Тобто на світлофорі треба ліворуч?|То есть на светофоре нужно налево?
+- Also muss ich an die Ampel links abbiegen?|де? → an der Ampel|где? → an der Ampel
+- Also muss ich an der Ampel link abbiegen?|links|links
+~ So I have to turn to left at the light?|turn left — без to|turn left — без to
+~ So I have to turn left on the light?|at the light|at the light
+E einen Brief_einwerfen|mail_a letter|кинути листа в скриньку|бросить письмо в ящик|der Briefkasten
+? Sie haben ja noch einen Umschlag in der Hand!|You're still holding an envelope!|У вас іще конверт у руці!|У вас ещё конверт в руке!|12
++ Stimmt, ich muss den Brief noch einwerfen!|Right, I still have to mail the letter!|Точно, ще треба кинути листа!|Точно, ещё нужно бросить письмо!
+- Stimmt, ich muss den Brief noch einwerfe!|muss + einwerfen|muss + einwerfen
+- Stimmt, ich muss der Brief noch einwerfen!|кого/що: den Brief|кого/что: den Brief
+~ Right, I still have mail the letter!|have to mail|have to mail
+~ Right, I still has to mail the letter!|I → have to|I → have to
+E einen Parkplatz_suchen|look for_a parking space|шукати місце для авто|искать место для парковки|der Parkplatz
+? Mein Bruder kommt gleich mit dem Auto in die Innenstadt.|My brother's about to come downtown by car.|Мій брат зараз приїде автом у центр.|Мой брат сейчас приедет на машине в центр.|13
++ Da sucht er lange einen Parkplatz!|He'll be looking for a parking space for ages!|Довго ж він шукатиме місце!|Долго же он будет искать место!
+- Da sucht er lange ein Parkplatz!|кого/що: einen|кого/что: einen
+- Da suchst er lange einen Parkplatz!|er sucht|er sucht
+~ He'll be looking a parking space for ages!|look for|look for
+~ He'll looking for a parking space for ages!|will be looking|will be looking
+@ 19
+E ein Kleid_anprobieren|try on_a dress|приміряти сукню|примерить платье|die Umkleidekabine
+? Auf dem Bügel sieht man nicht, ob es passt.|You can't tell if it fits when it's on the hanger.|На вішаку не видно, чи пасує.|На вешалке не видно, подходит ли.|34
++ Darf ich das Kleid mal anprobieren?|Can I try on the dress?|Можна приміряти сукню?|Можно примерить платье?
+- Darf ich der Kleid mal anprobieren?|das Kleid|das Kleid
+- Darf ich das Kleid mal probieren an?|anprobieren в кінці разом|anprobieren в конце вместе
+~ Can I try the dress?|приміряти → try on|примерить → try on
+~ Can I trying on the dress?|can + try|can + try
+E zu der Hose_passen|go with_the pants|пасувати до штанів|подходить к брюкам|die Hose
+? Nehmen Sie den blauen Pullover oder den grünen?|Are you taking the blue sweater or the green one?|Берете синій светр чи зелений?|Берёте синий свитер или зелёный?|14
++ Den blauen, der passt gut zu meiner Hose.|The blue one, it goes well with my pants.|Синій, він добре пасує до моїх штанів.|Синий, он хорошо подходит к моим брюкам.
+- Den blauen, der passt gut zu meine Hose.|zu → meiner|zu → meiner
+- Den blauen, der passt gut mit meiner Hose.|passen zu|passen zu
+~ The blue one, it goes good with my pants.|як? → well|как? → well
+~ The blue one, it fits well my pants.|пасувати до речі → go with|подходить к вещи → go with
+E die Größe_wechseln|get_a different size|взяти інший розмір|взять другой размер|der Mantel
+? Oh, die Ärmel sind ja viel zu kurz!|Oh, the sleeves are way too short!|Ой, рукави надто короткі!|Ой, рукава слишком короткие!|24
++ Haben Sie den Mantel eine Nummer größer?|Do you have this coat one size bigger?|Чи є це пальто на розмір більше?|Есть ли это пальто на размер больше?
+- Haben Sie den Mantel eine Nummer groß?|більше → größer|больше → größer
+- Haben Sie der Mantel eine Nummer größer?|кого/що: den Mantel|кого/что: den Mantel
+~ Do you have this coat one size more big?|big → bigger|big → bigger
+~ Have you this coat one size bigger?|do you have|do you have
+E einen Schal_umbinden|put on_a scarf|пов’язати шарф|повязать шарф|der Schal
+? Der Mantel ist oben offen, da kommt der Wind rein.|The coat's open at the top, so the wind gets in.|Пальто згори відкрите, продуватиме.|Пальто сверху открыто, будет продувать.|13
++ Ich binde einfach einen Schal um.|I'll just put on a scarf.|Просто пов’яжу шарф.|Просто повяжу шарф.
+- Ich umbinde einfach einen Schal.|umbinden → binde … um|umbinden → binde … um
+- Ich binde einfach ein Schal um.|кого/що: einen|кого/что: einen
+~ I'll just put on scarf.|a scarf|a scarf
+~ I'll just putting on a scarf.|will + put|will + put
+@ 20
+E den Arm_heben|raise_your arm|підняти руку|поднять руку|der Arm
+? Zeigen Sie mal, wie weit die Schulter geht!|Show me how far your shoulder goes!|Покажіть, як рухається плече!|Покажите, как двигается плечо!|24
++ Ich kann den Arm nur bis hier heben.|I can only raise my arm up to here.|Руку можу підняти лише досюди.|Руку могу поднять только досюда.
+- Ich kann der Arm nur bis hier heben.|кого/що: den Arm|кого/что: den Arm
+- Ich kann den Arm nur bis hier hebe.|kann + heben|kann + heben
+~ I can only rise my arm up to here.|піднімати щось → raise|поднимать что-то → raise
+~ I can only to raise my arm up to here.|can + raise|can + raise
+E sich auf die Liege_legen|lie down_on the table|лягти на кушетку|лечь на кушетку|die Liege
+? So, jetzt sehe ich mir Ihren Rücken an.|OK, now I'll take a look at your back.|Так, тепер я огляну вашу спину.|Так, теперь я осмотрю вашу спину.|14
++ Soll ich mich auf die Liege legen?|Should I lie down on the table?|Мені лягти на кушетку?|Мне лечь на кушетку?
+- Soll ich mich auf der Liege legen?|куди? → auf die Liege|куда? → auf die Liege
+- Soll ich auf die Liege legen?|лягти → sich legen: mich|лечь → sich legen: mich
+~ Should I lay down on the table?|лягти → lie down|лечь → lie down
+~ Should I lie down in the table?|on the table|on the table
+E das Knie_beugen|bend_your knee|зігнути коліно|согнуть колено|das Knie
+? Tut es weh, wenn Sie Treppen steigen?|Does it hurt when you go up stairs?|Болить, коли піднімаєтеся сходами?|Болит, когда поднимаетесь по лестнице?|14
++ Ja, sobald ich das Knie beuge.|Yes, as soon as I bend my knee.|Так, щойно згинаю коліно.|Да, как только сгибаю колено.
+- Ja, sobald ich beuge das Knie.|sobald … beuge в кінці|sobald … beuge в конце
+- Ja, sobald ich das Knie beugen.|ich beuge|ich beuge
+~ Yes, as soon as I'll bend my knee.|as soon as + теперішній|as soon as + настоящее
+~ Yes, as soon I bend my knee.|as soon as|as soon as
+E eine Übung_machen|do_an exercise|зробити вправу|сделать упражнение|der Ball
+? Das müssen Sie ab jetzt jeden Morgen zu Hause wiederholen.|From now on you have to repeat this at home every morning.|Відтепер повторюйте це щоранку вдома.|Теперь повторяйте это каждое утро дома.|12
++ Gut, ich mache die Übung jeden Tag.|OK, I'll do the exercise every day.|Добре, робитиму вправу щодня.|Хорошо, буду делать упражнение каждый день.
+- Gut, ich mache die Übung jeder Tag.|коли? → jeden Tag|когда? → jeden Tag
+- Gut, ich mache der Übung jeden Tag.|die Übung|die Übung
+~ OK, I'll make the exercise every day.|do an exercise|do an exercise
+~ OK, I'll do the exercise every days.|every day|every day
