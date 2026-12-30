@@ -131,3 +131,39 @@ D 100|Am Nachmittag habe ich einer Autorin zugehört.|In the afternoon I listene
 D kauf|Ich habe für Frau Schulz eingekauft, ganz ohne Zettel.|I went shopping for Mrs. Schulz without a list.|Покупки для пані Шульц — без жодної записки.|Покупки для госпожи Шульц — без единой записки.
 D neu|Am Nachmittag habe ich viele neue Wörter gelernt.|In the afternoon I learned a lot of new words.|Удень — багато нових слів.|Днём — много новых слов.
 D nach|Ich habe jemandem eine Nachricht ausgerichtet.|I passed on a message to somebody.|Одна новина передана кому треба.|Одна новость передана кому надо.
+D pflege.1|Am Vormittag habe ich drei Verbände gewechselt.|This morning I changed three bandages.|Уранці — три перев’язки.|Утром — три перевязки.
+D pflege.2|Am Vormittag habe ich einem Patienten lange zugehört.|This morning I listened to a patient for a long time.|Уранці була довга розмова з пацієнтом.|Утром был долгий разговор с пациентом.
+D buero.1|Am Vormittag habe ich an drei Besprechungen teilgenommen.|This morning I took part in three meetings.|Уранці — три наради.|Утром — три совещания.
+D buero.2|Am Vormittag habe ich eine Tabelle für den Chef gemacht.|This morning I made a spreadsheet for my boss.|Уранці — таблиця для начальника.|Утром — таблица для начальника.
+D it.1|Am Vormittag habe ich den Server neu gestartet.|This morning I restarted the server.|Уранці — перезапуск сервера.|Утром — перезапуск сервера.
+D it.2|Am Vormittag habe ich einer Kollegin das Programm erklärt.|This morning I explained the program to a coworker.|Уранці — пояснення програми для колеги.|Утром — объяснение программы для коллеги.
+D bau.1|Am Vormittag habe ich eine ganze Wand gestrichen.|This morning I painted a whole wall.|Уранці — ціла пофарбована стіна.|Утром — целая покрашенная стена.
+D bau.2|Am Vormittag habe ich vierzig Säcke Zement getragen.|This morning I carried forty bags of cement.|Уранці — сорок мішків цементу.|Утром — сорок мешков цемента.
+D gastro.1|Am Vormittag habe ich einen Topf Suppe gerettet.|This morning I saved a pot of soup.|Уранці — порятунок каструлі супу.|Утром — спасение кастрюли супа.
+D gastro.2|Am Vormittag habe ich eine Hochzeitstorte dekoriert.|This morning I decorated a wedding cake.|Уранці — прикраси на весільний торт.|Утром — украшения на свадебный торт.
+D verkauf.1|Am Vormittag habe ich das Schaufenster dekoriert.|This morning I decorated the store window.|Уранці — нова вітрина.|Утром — новая витрина.
+D verkauf.2|Am Vormittag habe ich an der Kasse gesessen.|This morning I worked at the cash register.|Уранці — робота на касі.|Утром — работа на кассе.
+D schule.1|Am Vormittag habe ich dreißig Hefte korrigiert.|This morning I graded thirty notebooks.|Уранці — перевірка тридцяти зошитів.|Утром — проверка тридцати тетрадей.
+D schule.2|Am Vormittag habe ich mit der Klasse einen Ausflug gemacht.|This morning I went on a field trip with my class.|Уранці — екскурсія з класом.|Утром — экскурсия с классом.
+D transport.1|Am Vormittag habe ich eine Stunde im Stau gestanden.|This morning I sat in traffic for an hour.|Уранці — година в заторі.|Утром — час в пробке.
+D transport.2|Am Vormittag habe ich einen ganzen Lkw beladen.|This morning I loaded a whole truck.|Уранці — повна вантажівка.|Утром — полный грузовик.
+D salon.1|Am Vormittag habe ich einer Kundin die Haare gefärbt.|This morning I colored a customer's hair.|Уранці — фарбування волосся.|Утром — окрашивание волос.
+D salon.2|Am Vormittag habe ich mir zehn Lebensgeschichten angehört.|This morning I listened to ten life stories.|Уранці — десять чужих життєвих історій.|Утром — десять чужих жизненных историй.
+D studium.1|Am Vormittag habe ich in der Bibliothek gelernt.|This morning I studied at the library.|Уранці — бібліотека й конспекти.|Утром — библиотека и конспекты.
+D studium.2|Am Vormittag habe ich ein Referat gehalten.|This morning I gave a presentation.|Уранці — доповідь перед групою.|Утром — доклад перед группой.
+D eltern.1|Am Vormittag habe ich dreimal die Küche geputzt.|This morning I cleaned the kitchen three times.|Уранці — три прибирання кухні.|Утром — три уборки кухни.
+D eltern.2|Am Vormittag habe ich einen Turm aus Kissen gebaut.|This morning I built a tower out of pillows.|Уранці — вежа з подушок.|Утром — башня из подушек.
+D suche.1|Am Vormittag habe ich mit dem Jobcenter telefoniert.|This morning I talked to the job center on the phone.|Уранці — дзвінок до центру зайнятості.|Утром — звонок в центр занятости.
+D suche.2|Am Vormittag habe ich meinen Lebenslauf verbessert.|This morning I improved my résumé.|Уранці — нове резюме.|Утром — новое резюме.
+D fitness.1|Später habe ich hundert Kniebeugen gemacht.|Later I did a hundred squats.|Пізніше — сто присідань.|Позже — сто приседаний.
+D fussball.1|Später habe ich das entscheidende Tor geschossen.|Later I scored the winning goal.|Пізніше — вирішальний гол!|Позже — решающий гол!
+D kochen.1|Später habe ich ein neues Rezept ausprobiert.|Later I tried a new recipe.|Пізніше — новий рецепт.|Позже — новый рецепт.
+D garten.1|Später habe ich Tomaten gepflanzt.|Later I planted tomatoes.|Пізніше — посадка помідорів.|Позже — посадка помидоров.
+D lesen.1|Später habe ich meinen Krimi zu Ende gelesen.|Later I finished my mystery novel.|Пізніше — кінець детективу.|Позже — конец детектива.
+D musik.1|Später habe ich ein neues Lied geübt.|Later I practiced a new song.|Пізніше — нова пісня.|Позже — новая песня.
+D foto.1|Später habe ich ein Porträt gezeichnet.|Later I drew a portrait.|Пізніше — портрет олівцем.|Позже — портрет карандашом.
+D reisen.1|Später habe ich Fotos vom letzten Urlaub sortiert.|Later I sorted photos from my last vacation.|Пізніше — фото з останньої відпустки.|Позже — фото из последнего отпуска.
+D natur.1|Später habe ich am Fluss einen Fuchs gesehen.|Later I saw a fox by the river.|Пізніше — лисиця біля річки.|Позже — лиса у реки.
+D gaming.1|Später haben wir ein Brettspiel gespielt.|Later we played a board game.|Пізніше — настільна гра.|Позже — настольная игра.
+D basteln.1|Später habe ich ein Regal gebaut, und es steht sogar gerade.|Later I built a shelf, and it's even straight.|Пізніше — нова полиця, і навіть рівна.|Позже — новая полка, и даже ровная.
+D tanzen.1|Später habe ich einen neuen Tanz gelernt.|Later I learned a new dance.|Пізніше — новий танець.|Позже — новый танец.
