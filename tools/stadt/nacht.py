@@ -3,7 +3,7 @@
 Рамки: 0 окно, 1 стеклянная дверь, 2 световой люк, 3 небо; 4 зеркало, 5 потолок, 6 картина, 7 экран, 8 душ, 9 шкаф — мешают."""
 import glob,os,json,re,sys,cv2,numpy as np
 from PIL import Image
-AUS=set('baustelle biergarten camping dachterrasse eisbahn flohmarkt fluss1 fluss2 fluss fussballplatz gasse gedenkpark hafen haltestelle hof kreuzung markt muell nordsee park platz recyclinghof safari schiff schloss schrebergarten see segeljacht skihotel stadion suedsee tankstelle ufer unfall wald weinberg windpark zoo cabrio bauernhof bruecke land berghuette bahnhof fasching gewaechshaus wetter paketshop zeche'.split())
+AUS=set('baustelle biergarten camping dachterrasse eisbahn flohmarkt fluss1 fluss2 fluss fussballplatz gasse gedenkpark hafen haltestelle hof kreuzung markt muell nordsee park platz recyclinghof safari schiff schloss schrebergarten see segeljacht skihotel stadion suedsee tankstelle ufer unfall wald weinberg windpark zoo cabrio bauernhof bruecke land berghuette bahnhof fasching gewaechshaus wetter paketshop zeche forsthaus kreuzgang'.split())
 OHNE=set('brueckenacht raketenstart raumstation karte zug abteil tram taxi imbiss aquariumhalle'.split());W,H,K=192,108,15
 HELL=dict(x.split(':') for x in 'flughafen:.62 gate:.62 fitness:.6 hallenbad:.55 druckerei:.42 autofabrik:.4 fotostudio:.55 boerse:.2'.split())   # большие стеклянные стены: всё очень светлое выше этой доли высоты
 LICHT=set('atelier bibliothek boerse autofabrik plenarsaal werkstatt umkleide hallenbad druckerei makerspace oldtimer'.split())   # только здесь световые люки настоящие, в остальных — потолочные лампы
