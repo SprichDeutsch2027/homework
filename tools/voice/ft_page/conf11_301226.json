@@ -1,0 +1,90 @@
+[
+ {
+  "id": "de_girl",
+  "title": "Немецкий: девочка (Lilli, 9–11 лет)",
+  "takes": [
+   {
+    "id": "r12_vxr_gk2_0",
+    "f": "cast/de_girl_r12_vxr_gk2_0.wav"
+   },
+   {
+    "id": "r12_vxr_gk1_0",
+    "f": "cast/de_girl_r12_vxr_gk1_0.wav"
+   }
+  ]
+ },
+ {
+  "id": "de_oma",
+  "title": "Немецкий: бабушка (Oma Gisela)",
+  "takes": [
+   {
+    "id": "r10_vxr_go0_0",
+    "f": "cast/de_oma_r10_vxr_go0_0.wav"
+   },
+   {
+    "id": "r10_vxr_go1_1",
+    "f": "cast/de_oma_r10_vxr_go1_1.wav"
+   },
+   {
+    "id": "r10_vxr_go2_2",
+    "f": "cast/de_oma_r10_vxr_go2_2.wav"
+   }
+  ]
+ },
+ {
+  "id": "en_girl",
+  "title": "Английский: девочка (Lilli)",
+  "takes": [
+   {
+    "id": "r10_vxr_egk1_2",
+    "f": "cast/en_girl_r10_vxr_egk1_2.wav"
+   },
+   {
+    "id": "r10_vxr_egk2_1",
+    "f": "cast/en_girl_r10_vxr_egk2_1.wav"
+   }
+  ]
+ },
+ {
+  "id": "en_oma",
+  "title": "Английский: бабушка (Grandma Gisela)",
+  "takes": [
+   {
+    "id": "r11_vxr_ego1_2",
+    "f": "cast/en_oma_r11_vxr_ego1_2.wav"
+   },
+   {
+    "id": "r11_vxr_ego2_1",
+    "f": "cast/en_oma_r11_vxr_ego2_1.wav"
+   }
+  ]
+ },
+ {
+  "id": "en_woman",
+  "title": "Английский: женщина (основной голос)",
+  "takes": [
+   {
+    "id": "r14_vxe_efl2_1",
+    "f": "cast/en_woman_r14_vxe_efl2_1.wav"
+   },
+   {
+    "id": "r14_vxe_efl0_0",
+    "f": "cast/en_woman_r14_vxe_efl0_0.wav"
+   }
+  ]
+ },
+ {
+  "id": "en_man",
+  "title": "Английский: мужчина (основной голос)",
+  "takes": [
+   {
+    "id": "r10_vxe_m1",
+    "f": "cast/en_man_r10_vxe_m1.wav"
+   },
+   {
+    "id": "r10_vxe_m2",
+    "f": "cast/en_man_r10_vxe_m2.wav"
+   }
+  ]
+ }
+]
