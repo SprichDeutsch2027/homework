@@ -37,7 +37,7 @@ A Höchstens zwei, wir essen seit Tagen Zucchini.|Two at most. We've been eating
 A Bring sie zum Nachbarschaftsfest mit!|Bring them to the block party!|Принось їх на свято сусідів!|Приноси их на праздник соседей!
 B hobby|lesen|100|Lesen|reading|Читання|Чтение|100,3,7|100,163,188,232,238,264,289,314,333,339,387,412,437,462,487,537,562,637,662,687,712
 T f|Welches Buch hast du zuletzt nicht zu Ende gelesen?|What's the last book you didn't finish?|Яку книжку тобі останнім часом не вдалося дочитати?|Какую книгу тебе в последнее время не удалось дочитать?
-A Einen Krimi, der Mörder war mir zu früh klar.|A mystery. I figured out the killer too soon.|Детектив: убивця був зрозумілий зарано.|Детектив: убийца был ясен слишком рано.
+A Einen Krimi, der Mörder war mir zu früh klar.|A mystery. I figured out the killer too soon.|Детектив: надто рано зрозуміло, хто вбивця.|Детектив: слишком рано понятно, кто убийца.
 A Keins, ich lese immer alles bis zum Schluss.|None. I always read everything to the end.|Такої немає, я завжди дочитую до кінця.|Такой нет, я всегда дочитываю до конца.
 A Ein ganz dickes, es liegt neben dem Bett.|A really thick one. It's next to my bed.|Дуже товсту, вона лежить біля ліжка.|Очень толстую, она лежит у кровати.
 T m|Liest du lieber auf Papier oder am Bildschirm?|Do you prefer reading on paper or on a screen?|Тобі більше подобається читати на папері чи з екрана?|Тебе больше нравится читать на бумаге или с экрана?

@@ -84,10 +84,10 @@ T f@17|Ihr Hund hat meinen Handschuh! Hält er den für ein Spielzeug?|Your dog 
 A Entschuldigung! Bruno, gib das her!|I'm so sorry! Bruno, give it back!|Вибачте! Бруно, віддай!|Извините! Бруно, отдай!
 A Er will nur spielen, ich kaufe Ihnen neue.|He just wants to play. I'll buy you new ones.|Він лише хоче погратися, я куплю вам нові.|Он просто хочет поиграть, я куплю вам новые.
 A Er mag Sie, das macht er nicht bei jedem.|He likes you. He doesn't do that with everyone.|Ви йому подобаєтеся, він так не з усіма.|Вы ему нравитесь, он так не со всеми.
-T m@42|Bei dem Regen gehst du raus? Kein Hund will das!|You're going out in this rain? No dog wants that!|У такий дощ надвір? Жоден пес цього не хоче!|В такой дождь на улицу? Ни один пёс этого не хочет!
+T m@42|Bei dem Wetter gehst du raus? Kein Hund will das!|You're going out in this weather? No dog wants that!|У таку погоду надвір? Жоден пес цього не хоче!|В такую погоду на улицу? Ни один пёс этого не хочет!
 A Meiner schon, er wartet seit sechs an der Tür.|Mine does. He's been waiting at the door since six.|Мій хоче: з шостої чекає під дверима.|Мой хочет: с шести ждёт у двери.
 A Fünf Minuten um den Block, mehr nicht.|Five minutes around the block, no more.|П’ять хвилин навколо будинку, не більше.|Пять минут вокруг дома, не больше.
-A Kommst du mit? Ich habe zwei Schirme.|Want to come along? I have two umbrellas.|Підеш із нами? У мене дві парасолі.|Пойдёшь с нами? У меня два зонта.
+A Kommst du mit? Ich habe heißen Tee dabei.|Want to come along? I've got hot tea.|Підеш із нами? У мене є гарячий чай.|Пойдёшь с нами? У меня есть горячий чай.
 B z|katze
 T f@42|Ihre Katze sitzt wieder auf meinem Balkon. Darf ich sie füttern?|Your cat is on my balcony again. May I feed her?|Ваша кішка знову на моєму балконі. Можна її погодувати?|Ваша кошка опять на моём балконе. Можно её покормить?
 A Lieber nicht, sie ist schon rund genug.|Better not, she's round enough already.|Краще ні, вона й так кругленька.|Лучше нет, она и так кругленькая.
@@ -142,7 +142,7 @@ T f@42|Im Briefkasten liegt ein gelber Brief vom Amt. Machst du ihn auf?|-|У с
 A Lieber gleich, dann weiß ich Bescheid.|-|Краще одразу, тоді знатиму.|Лучше сразу, тогда буду знать.
 A Oh nein, habe ich etwas vergessen?|-|Ой ні, невже щось забуто?|Ой нет, неужели что-то забыто?
 A Hilfst du mir, ihn zu verstehen?|-|Допоможеш мені його зрозуміти?|Поможешь мне его понять?
-T m@42|Heute ist Sonntag. Warum bohren Sie? Es ist Ruhetag!|-|Сьогодні неділя. Чому ви свердлите? День тиші!|Сегодня воскресенье. Почему вы сверлите? День тишины!
+T m@42|Sie bohren schon wieder? Von eins bis drei ist Ruhezeit!|-|Ви знову свердлите? З першої до третьої — година тиші!|Вы опять сверлите? С часу до трёх — тихий час!
 A Entschuldigung, das wusste ich nicht!|-|Вибачте, мені це було невідомо!|Извините, мне это было неизвестно!
 A Ich höre sofort auf, versprochen.|-|Негайно припиняю, обіцяю.|Сразу прекращаю, обещаю.
 A Es war nur ein einziges Loch!|-|Це був лише один-єдиний отвір!|Это было всего одно отверстие!
@@ -166,10 +166,10 @@ T f@11|-|There's a letter from the insurance company. They don't want to pay the
 A -|I'll call them and ask why.|Зателефоную й запитаю чому.|Позвоню и спрошу почему.
 A -|First, I'll read the small print.|Спершу прочитаю дрібний шрифт.|Сначала прочитаю мелкий шрифт.
 A -|Maybe the doctor used the wrong code.|Може, лікар указав не той код.|Может, врач указал не тот код.
-T m@92|-|Hey neighbor! Your grass is getting pretty long. Need to borrow my mower?|Привіт сусідам! Трава у вас уже висока. Позичити косарку?|Привет соседям! Трава у вас уже высокая. Одолжить косилку?
+T m@92|-|Hey neighbor! That's a lot of snow on your driveway. Need to borrow my snow blower?|Привіт сусідам! Скільки снігу біля вашого гаража! Позичити снігоприбирач?|Привет соседям! Сколько снега у вашего гаража! Одолжить снегоуборщик?
 A -|That would be great, thanks!|Було б чудово, дякую!|Было бы здорово, спасибо!
-A -|Mine works. I just need the time.|Моя працює, бракує лише часу.|Моя работает, не хватает только времени.
-A -|The bees like it that way.|Бджолам так подобається.|Пчёлам так нравится.
+A -|I've got one. I just need the time.|Снігоприбирач є, бракує лише часу.|Снегоуборщик есть, не хватает только времени.
+A -|The kids like it that way.|Дітям так подобається.|Детям так нравится.
 T f@42|-|We're having a potluck on Friday. What can you bring?|У п’ятницю вечеря, на яку кожен щось приносить. Що принесеш ти?|В пятницу ужин, на который каждый что-то приносит. Что принесёшь ты?
 A -|A big salad, my grandma's recipe.|Великий салат за рецептом бабусі.|Большой салат по рецепту бабушки.
 A -|I'll bring drinks and ice.|Принесу напої та лід.|Принесу напитки и лёд.

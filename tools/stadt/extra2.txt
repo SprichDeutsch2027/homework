@@ -152,7 +152,7 @@ S Könnten Sie bitte unter den Sattel schauen?|Could you look under the seat, pl
 R Ihr Fahrrad ist nicht kaputt, Ben. Da sitzt eine Katze drin!|Your bike isn't broken, Ben. There's a cat in it!|Ваш велосипед не зламаний, Бене. Там сидить кішка!|Ваш велосипед не сломан, Бен. Там сидит кошка!
 Z Oh! Dann braucht es kein Öl, sondern Milch.|Oh! Then it doesn't need oil. It needs milk.|Ой! Тоді йому потрібна не олива, а молоко.|Ой! Тогда ему нужно не масло, а молоко.
 
-A 38:55|medical-female-01:Frau Tran|Ms. Tran|лікарська практика|врачебный кабинет|Новий час у лікаря|Новое время у врача|A2
+A 38:55|medical-female-01:Frau Tran|Ms. Tran|приймальня лікаря|врачебный кабинет|Новий час у лікаря|Новое время у врача|A2
 S -|Guten Tag, hier ist die Praxis von Doktor Weber. Wir müssen Ihren Termin am Dienstag verschieben.|Hello, this is Dr. Weber's office. We have to move your appointment on Tuesday.|Добрий день, це кабінет доктора Вебера. Мусимо перенести ваш прийом у вівторок.|Добрый день, это кабинет доктора Вебера. Нам нужно перенести ваш приём во вторник.
 + Kein Problem. Haben Sie einen neuen Termin für mich?|No problem. Do you have a new time for me?|Нічого страшного. А який час є для мене?|Ничего страшного. А какое время есть для меня?
 - Kein Problem. Haben Sie einen neuer Termin für mich?|einen → neuen|einen → neuen

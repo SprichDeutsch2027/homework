@@ -36,7 +36,7 @@ A Leg die Äpfel bitte auf die Waage!|Поклади яблука, будь ла
 A Der Herr macht Suppe. Er nimmt einen Kohl.|Пан варить суп. Він візьме капусту.|Господин варит суп. Он возьмёт капусту.|der Kohl
 Z Danke, du bist eine große Hilfe! Bis Samstag!|Дякую, ти дуже допомагаєш! До суботи!|Спасибо, ты очень помогаешь! До субботы!
 @ 021|de|praxis|tram|business-female-01:Sofia|medical-male-01:Dr. Weber
-? Hallo! Ich habe einen Termin beim Arzt. Fährst du mit?|Привіт! У мене запис до лікаря. Поїдеш зі мною?|Привет! У меня запись к врачу. Поедешь со мной?
+? Hallo! Du hast doch heute einen Termin beim Arzt. Ich komme mit, ja?|Привіт! У тебе ж сьогодні запис до лікаря. Я з тобою, добре?|Привет! У тебя же сегодня запись к врачу. Я с тобой, хорошо?
 > Hier ist die Praxis. Dr. Weber ist sehr nett.|Ось кабінет. Доктор Вебер дуже приємний.|Вот кабинет. Доктор Вебер очень приятный.
 H Guten Tag! Was fehlt Ihnen?|Добрий день! Що вас турбує?|Добрый день! Что вас беспокоит?
 + Ich habe seit gestern Husten und Fieber.|У мене з учорашнього дня кашель і температура.|У меня со вчерашнего дня кашель и температура.
@@ -108,12 +108,12 @@ A Der Gast hat Durst. Bring ihm etwas Wasser!|Гість хоче пити. Пр
 A Und zum Geburtstag? Natürlich etwas Süßes!|А на день народження? Звісно, щось солодке!|А на день рождения? Конечно, что-то сладкое!|der Kuchen
 Z Vielen Dank und bis zum nächsten Mal!|Дуже дякую і до наступного разу!|Большое спасибо и до следующего раза!
 @ 023|de|bahnhof|tram|male-adult-06:Jonas|female-adult-13:Frau Brandt
-? Hallo! Ich hole meine Schwester vom Bahnhof ab. Fährst du mit?|Привіт! Я зустрічаю сестру на вокзалі. Поїдеш зі мною?|Привет! Я встречаю сестру на вокзале. Поедешь со мной?
+? Hallo! Du fährst heute nach Köln, oder? Ich komme mit zum Bahnhof und hole meine Schwester ab.|Привіт! Ти ж сьогодні їдеш до Кельна? Я з тобою на вокзал: зустрічаю сестру.|Привет! Ты ведь сегодня едешь в Кёльн? Я с тобой на вокзал: встречаю сестру.
 > So, Gleis drei. Fragen wir mal die Dame dort.|Так, третя колія. Спитаймо он ту пані.|Так, третий путь. Спросим вон ту даму.
 H Kann ich Ihnen helfen?|Можу вам допомогти?|Могу вам помочь?
 + Ja, bitte. Von welchem Gleis fährt der Zug nach Köln?|Так, будь ласка. З якої колії їде потяг до Кельна?|Да, пожалуйста. С какого пути едет поезд в Кёльн?
 - Ja, bitte. Von welchem Gleis fährt der Zug in Köln?|Так. З якої колії їде потяг у Кельні?|Да. С какого пути едет поезд в Кёльне?|Куди? — nach Köln|Куда? — nach Köln
-- Nein, ich habe kein Gepäck.|Ні, у мене немає багажу.|Нет, у меня нет багажа.|Пропонують допомогу взагалі|Предлагают помощь вообще
+- Ja, bitte. Von welcher Gleis fährt der Zug nach Köln?|Так. З якої колії їде потяг до Кельна?|Да. С какого пути едет поезд в Кёльн?|das Gleis → von welchem|das Gleis → von welchem
 H Von Gleis fünf. Aber er hat zehn Minuten Verspätung.|З п’ятої колії. Але він запізнюється на десять хвилин.|С пятого пути. Но он опаздывает на десять минут.
 + Dann schaffe ich den Anschluss vielleicht nicht.|Тоді я, мабуть, не встигну на пересадку.|Тогда я, возможно, не успею на пересадку.
 - Dann fahre ich zehn Minuten früher.|Тоді я поїду на десять хвилин раніше.|Тогда я поеду на десять минут раньше.|Verspätung — пізніше, а не раніше|Verspätung — позже, а не раньше
@@ -708,7 +708,7 @@ A Sie möchten draußen frühstücken. Wo geht das?|Хочете снідати 
 Z Rufen Sie mich morgen an, dann machen wir den Vertrag!|Зателефонуйте мені завтра, і укладемо договір!|Позвоните мне завтра, и заключим договор!
 @ 017|de|platz|fuss|male-adult-06:Jonas|female-adult-06:Frau Yilmaz
 ? Hallo! Ich zeige heute Gästen die Stadt. Willst du mitkommen?|Привіт! Я сьогодні показую гостям місто. Хочеш зі мною?|Привет! Я сегодня показываю гостям город. Хочешь со мной?
-> Das ist der Marktplatz. Frau Yilmaz ist zum ersten Mal hier.|Це Ринкова площа. Пані Їлмаз тут уперше.|Это Рыночная площадь. Госпожа Йылмаз здесь впервые.
+> Das ist der Marktplatz. Frau Yilmaz wartet schon auf uns.|Це Ринкова площа. Пані Їлмаз уже чекає на нас.|Это Рыночная площадь. Госпожа Йылмаз уже ждёт нас.
 H Entschuldigung, gibt es hier eine Apotheke?|Перепрошую, тут є аптека?|Извините, здесь есть аптека?
 + Ja, gleich da links, neben dem Rathaus.|Так, он там ліворуч, поруч із ратушею.|Да, вон там слева, рядом с ратушей.
 - Ja, gleich da links, neben das Rathaus.|Так, он там ліворуч, поруч ратуша.|Да, вон там слева, рядом ратуша.|Wo? → neben dem Rathaus|Wo? → neben dem Rathaus
@@ -816,7 +816,7 @@ A Draußen liegt Schnee. Was zieht er an die Füße an?|Надворі сніг.
 A Ihre beste Freundin heiratet. Was zieht sie an?|Подруга виходить заміж, вона запрошена! Що вона вдягне?|Подруга выходит замуж, она приглашена! Что она наденет?|das Kleid
 Z Bleiben Sie schön warm! Umtauschen können Sie vier Wochen lang.|Не мерзніть! Обміняти можна протягом чотирьох тижнів.|Не мёрзните! Обменять можно в течение четырёх недель.
 @ 020|de|physio|tram|male-adult-10:Ben|medical-female-01:Frau Tran
-? Au, mein Rücken! Ich fahre zur Physiotherapie. Begleitest du mich?|Ой, моя спина! Я їду до фізіотерапевта. Проведеш мене?|Ой, моя спина! Я еду к физиотерапевту. Проводишь меня?
+? Au, mein Rücken! Und deiner tut auch weh, oder? Fahren wir zusammen zur Physiotherapie?|Ой, моя спина! І твоя ж теж болить? Поїдемо разом до фізіотерапевта?|Ой, моя спина! И твоя ведь тоже болит? Поедем вместе к физиотерапевту?
 > Frau Tran, heute sind wir zu zweit!|Пані Чан, сьогодні ми вдвох!|Госпожа Чан, сегодня мы вдвоём!
 H Oje! Wo tut es Ihnen denn weh?|Ой! А де у вас болить?|Ой! А где у вас болит?
 + Mein Knie tut weh, vor allem auf der Treppe.|У мене болить коліно, особливо на сходах.|У меня болит колено, особенно на лестнице.
@@ -1295,7 +1295,7 @@ A Nach der Frühschicht brauche ich etwas Starkes.|Після ранкової �
 A Ich habe Durst, aber keinen Kaffee mehr, bitte!|Хочу пити, але вже без кави!|Хочу пить, но уже без кофе!|der Wasserspender
 Z So, die Pause ist um. Schönen Feierabend später!|Ну все, перерва скінчилася. Гарного вечора потім!|Ну всё, перерыв окончен. Хорошего вечера потом!
 @ 037|de|bank|tram|male-adult-04:Samuel|business-male-02:Herr Albrecht
-? Hallo! Mein Automat hat die Karte geschluckt! Kommst du mit zur Bank?|Привіт! Банкомат проковтнув мою картку! Підеш зі мною в банк?|Привет! Банкомат проглотил мою карту! Пойдёшь со мной в банк?
+? Hallo! Du brauchst ein Konto, und der Automat hat meine Karte geschluckt. Gehen wir zur Bank?|Привіт! Тобі потрібен рахунок, а банкомат проковтнув мою картку. Ходімо в банк?|Привет! Тебе нужен счёт, а банкомат проглотил мою карту. Пойдём в банк?
 > Ganz ruhig bleiben … Da vorne ist der Berater, Herr Albrecht.|Спокійно… Он там консультант, пан Альбрехт.|Спокойно… Вон там консультант, господин Альбрехт.
 H Guten Tag! Was kann ich für Sie tun?|Добрий день! Чим можу допомогти?|Добрый день! Чем могу помочь?
 + Ich möchte ein Konto eröffnen.|Я хочу відкрити рахунок.|Я хочу открыть счёт.
@@ -1338,7 +1338,7 @@ H In kleine Würfel. Und was kommt danach in den Topf?|Дрібними куби
 + Zuerst das Öl, dann die Zwiebeln und zum Schluss die Kartoffeln.|Спершу олія, потім цибуля, а наприкінці картопля.|Сначала масло, потом лук, а в конце картофель.
 - Zum Schluss das Öl, dann die Zwiebeln und zuerst die Kartoffeln.|Наприкінці олія, потім цибуля, а спершу картопля.|В конце масло, потом лук, а сначала картофель.|zuerst → dann → zum Schluss|zuerst → dann → zum Schluss
 - Zuerst das Öl, dann die Zwiebeln und zum Schluss den Kartoffeln.|Спершу олія, потім цибуля, а наприкінці картоплі.|Сначала масло, потом лук, а в конце картофелю.|Was kommt? → die Kartoffeln|Was kommt? → die Kartoffeln
-H Perfekt. Jetzt muss alles zwanzig Minuten kochen. Probier mal!|Ідеально. Тепер хай вариться двадцять хвилин. Скуштуй!|Идеально. Теперь пусть варится двадцать минут. Попробуй!
+H So, zwanzig Minuten sind um. Probier mal!|Ну от, двадцять хвилин минуло. Скуштуй!|Ну вот, двадцать минут прошло. Попробуй!
 + Lecker! Aber es fehlt noch ein bisschen Salz.|Смачно! Але бракує трішки солі.|Вкусно! Но не хватает чуть-чуть соли.
 - Lecker! Aber es fehlt noch einen bisschen Salz.|Смачно! Але бракує трішки солі.|Вкусно! Но не хватает чуть-чуть соли.|ein bisschen — не змінюється|ein bisschen — не меняется
 - Lecker! Es ist viel zu salzig.|Смачно! Дуже пересолено.|Вкусно! Очень пересолено.|zu salzig — це не lecker|zu salzig — это не lecker
@@ -1465,7 +1465,7 @@ A Das ist die Werbung aus dem Briefkasten.|Це реклама з поштово
 A Das Marmeladenglas ist leer und ohne Pfand.|Банка від варення порожня й без застави.|Банка от варенья пустая и без залога.|der Glascontainer
 A Diese Jacke passt mir nicht mehr, aber sie ist noch gut.|Ця куртка вже замала, але ще добра.|Эта куртка уже мала, но ещё хорошая.|der Altkleidercontainer
 A Und diese Plastikverpackung?|А це пластикове пакування?|А эта пластиковая упаковка?|die Gelbe Tonne
-Z Jetzt sind Sie Profi! Schönen Tag noch, Frau Nachbarin!|Тепер ви профі! Гарного дня, сусідко!|Теперь вы профи! Хорошего дня, соседка!
+Z Jetzt sind Sie Profi! Schönen Tag noch!|Тепер ви профі! Гарного дня!|Теперь вы профи! Хорошего дня!
 @ 042|de|treppenhaus|fuss|male-adult-02:Oskar|female-alt-03:Frau Schulz
 ? Hallo! Ich bin der neue Nachbar von oben. Kommst du kurz mit ins Haus?|Привіт! Я новий сусід згори. Зайдеш на хвилинку в будинок?|Привет! Я новый сосед сверху. Зайдёшь на минутку в дом?
 > Ich wollte mich allen vorstellen. Da ist schon Frau Schulz aus dem Erdgeschoss.|Хочу з усіма познайомитися. А ось пані Шульц із першого поверху.|Хочу со всеми познакомиться. А вот госпожа Шульц с первого этажа.

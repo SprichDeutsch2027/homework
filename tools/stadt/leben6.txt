@@ -4,7 +4,7 @@ R m|Erzähl mal: Wie war dein Tag?|Tell me: how was your day?|Розкажи: я
 Z f|Das klingt nach einem guten Tag!|That sounds like a good day!|Схоже, день був добрий!|Похоже, день был хороший!
 Z m|Nicht schlecht! Morgen erzählst du weiter.|Not bad! Tell me more tomorrow.|Непогано! Завтра розкажеш далі.|Неплохо! Завтра расскажешь дальше.
 D pflege|Am Vormittag habe ich mich um meine Patienten gekümmert.|This morning I took care of my patients.|Уранці була турбота про пацієнтів.|Утром была забота о пациентах.
-D buero|Am Vormittag habe ich im Büro viele E-Mails beantwortet.|This morning I answered a lot of emails at the office.|Уранці були листи й листи в офісі.|Утром были письма и письма в офисе.
+D buero|Am Vormittag habe ich im Büro viele E-Mails beantwortet.|This morning I answered a lot of emails at the office.|Увесь ранок — листи в офісі.|Всё утро — письма в офисе.
 D it|Am Vormittag habe ich einen Fehler im Programm gefunden.|This morning I found a bug in the program.|Уранці знайшлася помилка в програмі.|Утром нашлась ошибка в программе.
 D bau|Am Vormittag habe ich auf der Baustelle gearbeitet.|This morning I worked at the construction site.|Уранці була робота на будмайданчику.|Утром была работа на стройке.
 D gastro|Am Vormittag habe ich im Restaurant zwanzig Tische bedient.|This morning I waited on twenty tables at the restaurant.|Уранці в ресторані було двадцять столиків.|Утром в ресторане было двадцать столиков.

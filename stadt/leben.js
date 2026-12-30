@@ -5,7 +5,7 @@ export const held=()=>les().h||null;
 export function leben(X,BE){
   const{el,esc,tr,ui,St,G,misch,pause,redet,leer,unten,thema,stellen,PL,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch,MUENZE,ping}=X,FD={},r_=ui==='ru'?1:0,ue=a=>a[ui==='ru'?2:1]||'',de=()=>X.TL==='de';
   const sich=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}X.Ko?.melde?.()};
-  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/leben.json?v=17`).then(r=>r.json());
+  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/leben.json?v=18`).then(r=>r.json());
   const PAAR=[['female-adult-08','Clara','f'],['female-adult-15','Emilia','f'],['female-party-02','Naomi','f'],['female-adult-06','Amira','f'],['male-adult-02','David','m'],['male-adult-12','Samuel','m'],['male-adult-20','Felix','m'],['male-adult-17','Elias','m']],
     KIND=[['female-child-01','Mila'],['male-child-01','Leo'],['female-child-02','Yasmin'],['male-child-02','Noah']],bildP=id=>`stadt/w/p-${id}.webp`;
   const N=(d,e)=>de()?d:e||d.replace(/^Frau /,'Ms. ').replace(/^Herr /,'Mr. ');
@@ -48,7 +48,7 @@ export function leben(X,BE){
   const wer=(h,g,v)=>{const[a,b]=g.split('/');if(/^partner/.test(b)||a==='brief'&&h.p){const p=PAAR.find(p=>p[0]===h.p);return[p[0],p[1]]}if(b==='kind'){const k=h.k[Math.floor(Math.random()*h.k.length)];return KIND.find(q=>q[0]===k)}const w=WER[a==='beruf'?b:a==='hobby'?'hobby':'haus'][v];return[w[0],N(w[1])]};
   // слова этой жизни: темы работы или хобби не выше уровня ученика, сначала — чего ещё не было
   async function worte(th,nr){const r=RANG(X.ALLE.find(x=>!X.W.fertig(x[0]))?.[3]||'C1'),L=X.ALLE.filter(x=>th.includes(x[0]));let F=L.filter(x=>RANG(x[3])<=Math.max(r+(r<2?1:0),1));if(F.length<2)F=L.slice(0,2);const S=[F[nr%F.length],F[(nr*3+1)%F.length]].filter((x,i,a)=>x&&a.indexOf(x)===i),out=[];
-    for(const x of S){try{const z=await fetch(de()?`welt/t/${String(x[0]).padStart(3,'0')}.json?v=17`:`stadt/t/en/${String(x[0]).padStart(3,'0')}.json?v=17`).then(r=>r.ok?r.json():null);if(z)out.push(...(z.w?.length?z.w:(z.d||[]).map(d=>[d[0],d[1],d[2],d[5],-1,0,d[6],d[7],'n'])))}catch(e){}}return out}
+    for(const x of S){try{const z=await fetch(de()?`welt/t/${String(x[0]).padStart(3,'0')}.json?v=18`:`stadt/t/en/${String(x[0]).padStart(3,'0')}.json?v=18`).then(r=>r.ok?r.json():null);if(z)out.push(...(z.w?.length?z.w:(z.d||[]).map(d=>[d[0],d[1],d[2],d[5],-1,0,d[6],d[7],'n'])))}catch(e){}}return out}
   const reihen=L=>{const r=w=>({heute:0,bald:1.2,neu:1.6,kann:4})[X.W.stand(w[0])]+Math.random()*.9;return L.filter(w=>w[3]&&X.ohneDich(w)&&w[3]!==w[0]&&w[3].length<78).map(w=>[r(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
   const NAME={z:['Zuhause','Home','Дім','Дом'],j:['Arbeit','Work','Робота','Работа'],e:['Und dann …','And then…','Раптом','Вдруг'],w:['Termin','To do','Справа','Дело'],h:['Freizeit','Free time','Хобі','Хобби'],a:['Feierabend','Evening','Вечір','Вечер'],f:['Ben braucht Hilfe','Ben needs help','Бен просить перевірити записку','Бен просит проверить записку'],t:['Das Telefon klingelt','The phone rings','Дзвонить телефон','Звонит телефон'],r:['Eine Nachricht','A message','Передай новину','Передай новость'],s:['Handeln auf dem Markt','Haggling at the market','Торг на ринку','Торг на рынке'],g:['Besuch zu Hause','A guest at home','Гість удома','Гость дома'],k:['Einkaufen für Frau Schulz','Shopping for Mrs. Schulz','Покупки для пані Шульц','Покупки для госпожи Шульц'],b:['Neues vom Brief!','News about the letter!','Новина про лист!','Новость о письме!']};
   // календарь дня: что впереди и почему
@@ -68,7 +68,7 @@ export function leben(X,BE){
     if(!fern){w.stell(p0.v[0],p0.v[1],0);X.dazu(w);await w.spiel('idle',{ein:0});w.schau('du')}X.B.schritt(.01,1);einst(hoch()?.3:.2);if(!fern)nah(w,p0.w[1]);await schw(0);zeitkarte(p,titel);await pause(900);
     if(!fern){const wx=hoch()?0:p0.w[0],wz=hoch()?zN():p0.w[1];await Promise.race([w.geh([[wx,wz]],{ende:-.04}),X.warte(4)]);nah(w,wz)}if(me!==X.lauf)return'weg';w.laune=.5;
     const a=await BE().gespraech(w,t,RD,me);if(!a||me!==X.lauf)return'weg';G.plus(a[1]>2?1:3);X.fort(1);await pause(500);leer();
-    const F=reihen(pool).slice(0,nF);for(let i=0;i<F.length;i++){await X.frage(w,F[i],pool);if(me!==X.lauf)return'weg';X.fort(2+i);leer()}
+    const F=reihen(pool).slice(0,nF);for(let i=0;i<F.length;i++){await X.frage(w,F[i],pool,0,tr('Слово дня','Слово дня'));if(me!==X.lauf)return'weg';X.fort(2+i);leer()}
     // «что было сегодня?» — свой день в Perfekt, из того, что правда было
     if(EV.length){const v=fern||/female/.test(wid)?'f':'m';w.laune=.7;await redet(w,D.r[v]);if(me!==X.lauf)return'weg';for(let i=0;i<EV.length;i++){const n=await BE().baue(w,D.d[EV[i]],me);if(me!==X.lauf)return'weg';w.spiel('listen',{ein:.5});G.plus(n>1?1:2);X.fort(2+i);await pause(350);leer()}w.laune=1;await redet(w,D.z[v]);if(me!==X.lauf)return'weg';await pause(500);leer()}
     if(typ==='j')notier(art_(D,h.b,o.n));if(typ==='h')notier(art_(D,p[2],Math.floor(o.n/2)));

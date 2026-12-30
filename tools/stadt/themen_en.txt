@@ -548,7 +548,7 @@ A What do you paint with?
 Z It was nice to have you here! See you on Monday at painting?
 @ 17|Jonas|Mrs. Yilmaz
 ? Hi! I'm showing some guests around town today. Do you want to come along?
-> This is the market square. It's Mrs. Yilmaz's first time here.
+> This is the market square. Mrs. Yilmaz is already waiting for us.
 H Excuse me, is there a pharmacy near here?
 + Yes, right there on the left, next to city hall.
 - Yes, right there on the left, next city hall.|поруч із → next to|рядом с → next to
@@ -656,7 +656,7 @@ A There's snow outside. What does he put on his feet?
 A Her best friend is getting married. What does she wear?
 Z Stay warm! You can return it for four weeks.
 @ 20|Ben|Ms. Tran
-? Ow, my back! I'm going to physical therapy. Will you come with me?
+? Ow, my back! And yours hurts too, right? Shall we go to physical therapy together?
 > Ms. Tran, there are two of us today!
 H Oh no! Where does it hurt?
 + My knee hurts, especially on the stairs.
@@ -695,7 +695,7 @@ A Please sit on the big round thing!
 A Achoo! Oh, thank you …
 Z Get well soon! And don't run down the stairs!
 @ 21|Sofia|Dr. Weber
-? Hi! I have a doctor's appointment. Will you come with me?
+? Hi! You have a doctor's appointment today, right? I'll come with you, OK?
 > Here's the doctor's office. Dr. Weber is very nice.
 H Hello! What seems to be the problem?
 + I've had a cough and a fever since yesterday.
@@ -767,7 +767,7 @@ A My coffee cup is empty.
 A I can't stand for so long.
 Z Here's your bus! Have a good trip!
 @ 23|Jonas|Ms. Brandt
-? Hi! I'm picking up my sister at the station. Want to come?
+? Hi! You're taking the train today, right? I'll come along and pick up my sister.
 > OK, platform three. Let's ask that lady.
 H Can I help you?
 + Yes, please. What platform is the train to Boston?|Так, будь ласка. З якої колії потяг до Бостона?|Да, пожалуйста. С какого пути поезд до Бостона?
@@ -1202,7 +1202,7 @@ A After the early shift I need something strong.
 A I'm thirsty, but no more coffee, please!
 Z OK, break's over. Have a nice evening later!
 @ 37|Samuel|Mr. Albrecht
-? Hi! The machine swallowed my card! Will you come to the bank with me?
+? Hi! You need an account, and the machine swallowed my card. Shall we go to the bank?
 > Stay calm … There's the advisor, Mr. Albrecht.
 H Hello! What can I do for you?
 + I'd like to open an account.

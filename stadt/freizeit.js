@@ -1,7 +1,7 @@
 // Погулять по улице самому: курьер (куда поставить → где стоит), прилавок (угадать, что нужно покупателю), фонтан желаний (выражения), двери с секретом за талеры, жители зовут к себе. Тексты — tools/stadt/freizeit.txt
-import{T,V,cl}from'./buehne.js?v=17';import{spiele}from'./spiele.js?v=17';
+import{T,V,cl}from'./buehne.js?v=18';import{spiele}from'./spiele.js?v=18';
 export function freizeit(X,GA_){const GA=()=>GA_;
-  const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,TEST,redet,leer,unten,fl}=X,FD={},ue=a=>a[ui==='ru'?2:1]||'',daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/freizeit.json?v=17`).then(r=>r.json());
+  const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,TEST,redet,leer,unten,fl}=X,FD={},ue=a=>a[ui==='ru'?2:1]||'',daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/freizeit.json?v=18`).then(r=>r.json());
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
   let box=null,wo_=[0,1,0],SP_=null;const SP=()=>SP_??=spiele(X,GA);
   // голос из телефона: говорит, но рядом его нет
@@ -24,6 +24,8 @@ export function freizeit(X,GA_){const GA=()=>GA_;
       await new Promise(ok=>{S.forEach(s=>{const k=el('button','gl',`<i style="background-image:url(stadt/w/${s[0]}.webp)"></i>`),w=W_.find(w=>w[5]===s[0]);k.dataset.ok=s===L[i]?1:0;k.setAttribute('aria-label',s[5]);k.onclick=()=>{if(g.classList.contains('fest'))return;if(s===L[i]){k.classList.add('ja');g.classList.add('fest');ping();X.W.merk(s[5],!f,SIT.auftrag);St.sprich(X.TL,s[5]).fertig.then(ok)}else if(!k.classList.contains('nein')){f++;k.classList.add('nein');X.erklaer(q,g,null,'','','',{art:'ding',l1:`„${s[5]}“ — ${esc(w?w[ui==='ru'?3:2]:'')}.`,zeig:0,sag:s[5]})}};g.append(k)});unten().append(g)});if(me!==X.lauf)return;await pause(400);g.remove();
       const h=await waehle(q,hier,'drei');if(me!==X.lauf)return;X.W.merk(name,!h,SIT.form);await pause(400);await redet(q,D.s['mpreis'+sx]);if(me!==X.lauf)return;const z=await waehle(q,geld,'drei');if(me!==X.lauf)return;al+=3;gut+=!f+!h+!z;G.plus(f+h+z?2:4);q.laune=1;leer();q.schau(null);q.geh([[4,-65],[-4,-60]]).then(()=>X.B.weg(q));await warte(.8)}
     p.stell(5,-74,0);X.dazu(p);VI.an_=p;await p.geh([[5.9,-69.8]],{ende:Math.PI/2});p.laune=1;await redet(p,D.s.mendef);G.plus(5);await pause(800);leer();X.W.sichern();p.geh([[7.6,-72.4]],{ende:-Math.PI/2});return[gut,al]}
+  // занятия extra4.js начинаются с улицы и возвращают на неё же
+  const vier_=async n=>{if(await X.extra4(n,{wo:'ab=bummel',weiter:tr('Далі гуляти','Дальше гулять')})==='ok')bummeln(1);return'weg'};
   /* ── фонтан: монета → выражение ── */
   const wl=()=>{let o={};try{o=JSON.parse(LS('st_wu')||'{}')||{}}catch(e){}return o};
   async function brunnen(me,D){const A=GA(),VI=A.VI;if(!G.minus(1))return;VI.halt=true;VI.an_=V(-7.6,.9,-71);const c=new T.Mesh(new T.CylinderGeometry(.05,.05,.012,20),new T.MeshStandardMaterial({color:'#f2c14e',metalness:.8,roughness:.3}));VI.o.g.add(c);const a=VI.p.clone().setY(1.2),e=V(-7.6+(VI.p.x+7.6)*.3,.62,-71+(VI.p.z+71)*.3);let t=0;await new Promise(ok=>{const f=d=>{t+=d*1.1;c.position.lerpVectors(a,e,Math.min(1,t)).y+=Math.sin(Math.min(1,t)*Math.PI)*1.1;c.rotation.x+=d*14;if(t>=1){X.B.tick=X.B.tick.filter(x=>x!==f);VI.o.g.remove(c);ping();ok()}};X.B.tick.push(f)});if(me!==X.lauf)return;
@@ -32,6 +34,8 @@ export function freizeit(X,GA_){const GA=()=>GA_;
   // занятия extra3.js начинаются с улицы и возвращают на неё же
   const drei_=async n=>{if(await X.extra3(n,{wo:'ab=bummel',weiter:tr('Далі гуляти','Дальше гулять')})==='ok')bummeln(1);return'weg'};
   /* ── прогулка ── */
+  // занятия extra5.js: договориться о встрече, поездка в трамвае — и обратно на улицу
+  const fuenf_=async n=>{if(await X.extra5(n,{wo:'ab=bummel',weiter:tr('Далі гуляти','Дальше гулять')})==='ok')bummeln(1);return'weg'};
   async function bummeln(neu){const me=X.neu('ab=bummel'),A=GA(),D=await daten();if(neu||X.B.ort!==A.VI?.o){await X.schw(1);X.alleWeg();await A.gasse(...wo_);X.kopf();await X.schw(0)}else X.alleWeg();const VI=A.VI,H=A.hud();X.kopf();VI.halt=false;VI.an_=null;VI.traegt=null;if(box){VI.o.g.remove(box);box=null}
     const ORT=[];A.passanten(me,X.B.lite?0:1);const ben=await X.mensch('male-adult-10','Ben'),frau=await X.mensch('female-adult-09','Frau Winter');if(me!==X.lauf)return;for(const[p,x,z,w]of[[ben,-2.55,-18.6,1.3],[frau,7.6,-72.4,-Math.PI/2]]){X.dazu(p);p.stell(x,z,w);p.spiel('idle',{ein:0})}
     ORT.push({x:-1.4,z:-18.4,t:tr('Кур’єр','Курьер'),ik:'paket',k:tr('Допомогти з пакунками','Помочь с посылками'),f:()=>kurier(ben,me,D)},{x:6.4,z:-72.3,t:tr('Ятка','Прилавок'),ik:'stand',k:tr('Постояти за прилавком','Постоять за прилавком'),f:()=>markt(frau,me,D)},{x:-5.2,z:-70.4,t:tr('Фонтан бажань','Фонтан желаний'),ik:'brunnen',r:3.4,k:`${tr('Кинути монету','Бросить монету')} · ${X.MUENZE}1`,f:()=>G.a.g<1?null:brunnen(me,D)});
@@ -39,8 +43,10 @@ export function freizeit(X,GA_){const GA=()=>GA_;
     const PLZ=[[2.3,-11.5,-.5],[-2.7,-25.4,.8],[2.4,-44.5,-.4]];X.angebote().slice(0,X.B.lite?2:3).forEach((x,i)=>{const[a,b,w]=PLZ[i];X.mensch(x[3][0],x[3][1]).then(p=>{if(me!==X.lauf||p===ben||p===frau)return;p.stell(a,b,w);p.spiel('idle',{ein:0});p.gast=1});ORT.push({x:a*.45,z:b+.4,t:x[3][1],bild:X.kl(x[1]),r:2.7,k:`${tr('Поговорити','Поговорить')}: ${x[3][1]}`,wink:x[3][0],f:async()=>{const p=await X.mensch(x[3][0],x[3][1]);if(!await A.treffen(p,me))return;const r=await X.einladen(p,x,me);if(r==='los')return'weg'}})});
     // слово меняет происходящее: дорогу подсказать, хозяина найти, Карима поправить, вещь вспомнить (spiele.js)
     const S_=SP(),SD=await S_.daten(),N=await S_.not();if(me!==X.lauf)return;let nr=0;try{nr=JSON.parse(LS('st_sz')||'{}').l||0}catch(e){}const nd=Math.floor(nr/5)%2,DAZU=[
+      ...[X.W.tag%2?{id:'female-adult-13',n:'Julia',p:[-2.6,-41.4,.8],t:tr('Домовся','Договорись'),ik:'heft',k:tr('Знайти час для зустрічі','Найти время для встречи'),f:()=>fuenf_('treffen')}:{id:'male-adult-06',n:'Tim',p:[9.3,-32.2,-.6],t:tr('Трамвай','Трамвай'),ik:'tram',k:tr('Проїхатися трамваєм','Проехать на трамвае'),f:()=>fuenf_('tram')}],
       {id:nd?'business-female-02':'male-adult-20',n:tr(nd?'Гостя міста':'Гість міста','Гость города'),p:[2.2,-20.8,-.7],t:tr('Загублений гість','Заблудился гость'),ik:'weg',k:tr('Показати дорогу','Показать дорогу'),f:p=>S_.fuehre(p,me,SD)},
       {id:'female-party-02',n:'Lilli',p:[1.2,-61.6,.1],t:tr('Чия рукавичка?','Чья перчатка?'),ik:'hand',k:tr('Знайти господаря','Найти хозяина'),f:p=>S_.wer(p,me,SD)},
+      ...[(X.W.tag>>1)%2?{id:'female-adult-05',n:'Vera',p:[2.6,-56.4,-.8],t:tr('Фотополювання','Фотоохота'),ik:'plakat',k:tr('Знімати для газети','Снимать для газеты'),f:()=>vier_('foto')}:{id:'male-adult-02',n:X.TL==='de'?'Herr Engel':'Mr. Engel',p:[-2.8,-55.8,.8],t:tr('Скажи місту','Скажи городу'),ik:'hand',k:tr('Підготувати свято','Подготовить праздник'),f:()=>vier_('anmachen')}],
       {id:'male-adult-17',n:'Karim',p:[-2.7,-48.6,.9],t:tr('Карім вчиться','Карим учится'),ik:'heft',k:tr('Виправити Каріма','Поправить Карима'),f:p=>S_.hilf(p,me,SD)},
       ...[X.W.tag%2?{id:'male-adult-07',n:X.TL==='de'?'Lukas':'Lucas',p:[6.4,-30.3,-.9],t:tr('Веди мене','Веди меня'),ik:'weg',k:tr('Провести гостя за картою','Провести гостя по карте'),f:()=>drei_('fuehren')}:{id:'chef-female-01',n:X.TL==='de'?'Frau Lindner':'Ms. Lindner',p:[-3.2,-22.7,1.2],t:tr('Хто це був?','Кто это был?'),ik:'mann',k:tr('Описати перехожого','Описать прохожего'),f:()=>drei_('beschreiben')}],
       ...(N?[{id:N.z.wirt[0],n:N.z.wirt[1],p:[-8.4,-33.4,1.1],t:N.z.wirt[1],ik:'frage',k:tr('Чим допомогти?','Чем помочь?'),f:p=>S_.braucht(p,me,SD,N)}]:[])];

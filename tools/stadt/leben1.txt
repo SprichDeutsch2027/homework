@@ -30,7 +30,7 @@ T m|Der Kunde wartet seit einer Woche auf unser Angebot. Was ist passiert?|The c
 A Es fehlt noch eine Unterschrift.|We're still missing a signature.|Бракує ще одного підпису.|Не хватает ещё одной подписи.
 A Das war mein Fehler, ich schicke es sofort.|That was my mistake, I'll send it right away.|Це моя помилка, надішлю негайно.|Это моя ошибка, отправлю сразу.
 A Die Preise haben sich gestern geändert.|The prices changed yesterday.|Ціни вчора змінилися.|Цены вчера изменились.
-T f|Sie sind jetzt ein Jahr bei uns. Womit sind Sie zufrieden, und was fehlt Ihnen?|You've been with us for a year now. What are you happy with, and what's missing?|Ви з нами вже рік. Чим ви задоволені, а чого бракує?|Вы с нами уже год. Чем вы довольны, а чего не хватает?
+T f|Kurzes Mitarbeitergespräch: Womit sind Sie zufrieden, und was fehlt Ihnen?|Time for a quick check-in: what are you happy with, and what's missing?|Коротка розмова про роботу: чим ви задоволені, а чого бракує?|Короткий разговор о работе: чем вы довольны, а чего не хватает?
 A Das Team ist großartig, aber ich möchte mehr Verantwortung.|The team is great, but I'd like more responsibility.|Команда чудова, але я хочу більше відповідальності.|Команда отличная, но я хочу больше ответственности.
 A Mir fehlt vor allem eine Weiterbildung.|What I'm missing most is training.|Насамперед мені бракує навчання.|Прежде всего мне не хватает обучения.
 A Ich würde gern über mein Gehalt sprechen.|I'd like to talk about my salary.|Мені хотілося б поговорити про зарплату.|Мне хотелось бы поговорить о зарплате.

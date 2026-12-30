@@ -112,7 +112,7 @@ H Oh ja! Und kannst du auf der Bühne laut schreien?|Oh yes! And can you shout o
 - Eigentlich bin ich schüchtern, obwohl versuche ich es.|obwohl → дієслово в кінці|obwohl → глагол в конце
 ~ I'm actually shy, but I'll trying.|I'll try|I'll try
 ~ I actually am being shy, but I'll try.|Риса характеру: I'm shy|Черта характера: I'm shy
-H Mutig! Dann bekommst du die Rolle der strengen Chefin.|That's brave! Then you get the role of the strict boss.|Сміливо! Тоді тобі роль суворої начальниці.|Смело! Тогда тебе роль строгой начальницы.
+H Mutig! Dann bekommst du die Hauptrolle: den strengen Boss.|That's brave! Then you get the lead role: the strict boss.|Сміливо! Тоді тобі головна роль: суворий бос.|Смело! Тогда тебе главная роль: строгий босс.
 + Super! Sie ist ganz anders als ich.|Great! She's completely different from me.|Супер! Вона зовсім не така, як я.|Супер! Она совсем не такая, как я.
 - Super! Sie ist ganz anders wie ich.|anders als|anders als
 - Super! Sie ist genauso streng als ich.|genauso … wie|genauso … wie
@@ -138,7 +138,7 @@ A Heute bist du faul? Dann leg dich hin!|Feeling lazy today? Then lie down!|Сь
 A Du bist neugierig, was auf dem Mond ist?|Are you curious about what's on the moon?|Цікаво, що там на Місяці?|Интересно, что там на Луне?|das Fernrohr
 Z Die Probe ist am Dienstag. Sei bitte pünktlich!|Rehearsal is on Tuesday. Please be on time!|Репетиція у вівторок. Приходь вчасно!|Репетиция во вторник. Приходи вовремя!
 @ 54|friseur|fuss|female-adult-13:Julia|female-adult-12:Nele|Julia|Nell
-? Hi! Ich brauche eine neue Frisur. Kommst du mit zum Friseur?|Hi! I need a new hairstyle. Will you come to the hairdresser with me?|Привіт! Мені потрібна нова зачіска. Підеш зі мною до перукарні?|Привет! Мне нужна новая причёска. Пойдёшь со мной в парикмахерскую?
+? Hi! Wir brauchen beide eine neue Frisur, oder? Kommst du mit zum Friseur?|Hi! We could both use a haircut, right? Want to go to the salon with me?|Привіт! Нам обом не завадить нова зачіска, правда? Ходімо до перукарні?|Привет! Нам обоим не помешает новая причёска, правда? Пойдём в парикмахерскую?
 > Kurz oder lang? Glatt oder lockig? Hilf mir!|Short or long? Straight or curly? Help me!|Коротко чи довго? Пряме чи кучеряве? Допоможи!|Коротко или длинно? Прямые или кудрявые? Помоги!
 H Hallo! Wie soll die neue Frisur aussehen?|Hi! What should the new hairstyle look like?|Привіт! Якою має бути нова зачіска?|Привет! Какой должна быть новая причёска?
 + Kürzer als jetzt und ein bisschen heller.|Shorter than now and a little lighter.|Коротша, ніж зараз, і трохи світліша.|Короче, чем сейчас, и чуть светлее.
@@ -184,7 +184,7 @@ A Für das Theater braucht er lange Haare. Schnell!|He needs long hair for the t
 A Erst waschen, dann schneiden! Wo?|First we wash, then we cut! Where?|Спершу мити, потім стригти! Де?|Сначала мыть, потом стричь! Где?|das Waschbecken
 Z Steht Ihnen super! Bis in sechs Wochen!|It looks great on you! See you in six weeks!|Вам дуже личить! До зустрічі за шість тижнів!|Вам очень идёт! До встречи через шесть недель!
 @ 55|wartezimmer|tram|female-adult-02:Olena|medical-female-01:Frau Tran|Olena|Ms. Tran
-? Hallo! Ich muss zum Arzt, habe aber keinen Termin. Kommst du mit?|Hi! I have to see a doctor, but I don't have an appointment. Will you come with me?|Привіт! Мені треба до лікаря, але я без запису. Підеш зі мною?|Привет! Мне нужно к врачу, но я без записи. Пойдёшь со мной?
+? Du hast immer noch Schmerzen? Dann ab zum Arzt, auch ohne Termin! Ich komme mit.|You're still in pain? Then let's go to the doctor, even without an appointment! I'll come with you.|Досі болить? Тоді до лікаря, навіть без запису! Я з тобою.|Всё ещё болит? Тогда к врачу, даже без записи! Я с тобой.
 > Am Telefon war immer besetzt. Fragen wir an der Anmeldung!|The line was always busy. Let's ask at the reception desk!|Телефоном було постійно зайнято. Спитаймо в реєстратурі!|По телефону было всё время занято. Спросим в регистратуре!
 H Guten Morgen! Sind Sie schon Patient bei uns?|Good morning! Have you been here before?|Доброго ранку! Ви вже були в нас?|Доброе утро! Вы уже были у нас?
 + Nein, ich bin zum ersten Mal hier.|No, this is my first time here.|Ні, я тут уперше.|Нет, я здесь впервые.
@@ -504,7 +504,7 @@ A Die Kinderabteilung ist im ersten Stock.|The children's department is upstairs
 A Meine Freundin ist zur Hochzeit eingeladen.|My friend is invited to a wedding.|Подругу запрошено на весілля.|Подругу пригласили на свадьбу.|das Kleid
 Z Der Umtausch ist bis Ende Januar möglich. Schönen Tag!|You can exchange things until the end of January. Have a nice day!|Обмін можливий до кінця січня. Гарного дня!|Обмен возможен до конца января. Хорошего дня!
 @ 62|schuhladen|fuss|female-party-02:Lilli|male-adult-02:Herr Engel|Lilly|Mr. Engel
-? Aua, meine Füße! Die neuen Schuhe drücken so. Kommst du mit ins Schuhgeschäft?|Ow, my feet! These new shoes hurt so much. Will you come to the shoe store with me?|Ой, мої ноги! Нові туфлі так тиснуть. Підеш зі мною до взуттєвого?|Ой, мои ноги! Новые туфли так жмут. Пойдёшь со мной в обувной?
+? Aua, meine Füße! Und deine Schuhe sind auch schon alt. Kommst du mit ins Schuhgeschäft?|Ow, my feet! And your shoes look pretty worn out, too. Want to come to the shoe store?|Ой, мої ноги! Та й твоє взуття вже старе. Підеш зі мною до взуттєвого?|Ой, мои ноги! Да и твоя обувь уже старая. Пойдёшь со мной в обувной?
 > Draußen liegt Schnee und ich laufe in dünnen Schuhen herum!|There's snow outside and I'm walking around in thin shoes!|Надворі сніг, а я ходжу в легкому взутті!|На улице снег, а я хожу в лёгкой обуви!
 H Guten Tag! Welche Schuhgröße haben Sie?|Hello! What's your shoe size?|Добрий день! Який у вас розмір взуття?|Добрый день! Какой у вас размер обуви?
 + Achtunddreißig, manchmal auch eine halbe Nummer größer.|Seven, sometimes half a size bigger.|Мій розмір, а іноді на пів розміру більший.|Мой размер, а иногда на полразмера больше.
@@ -1688,7 +1688,7 @@ A Ein Kunde möchte dich sprechen!|A customer wants to talk to you!|Тебе п�
 A Mittagspause! Wer gewinnt, zahlt nicht!|Lunch break! The winner doesn't pay!|Обідня перерва! Хто виграє, не платить!|Обеденный перерыв! Кто выиграет, не платит!|der Tischkicker
 A Es ist erst neun, und ich bin schon müde.|It's only nine, and I'm tired already.|Лише дев’ята, а я вже засинаю.|Всего девять, а я уже засыпаю.|die Kaffeemaschine
 A Wo finde ich die Verträge vom letzten Jahr?|Where do I find last year's contracts?|Де знайти торішні договори?|Где найти прошлогодние договоры?|der Aktenschrank
-Z Du hast den ersten Tag geschafft! Bis morgen, Kollegin!|You made it through your first day! See you tomorrow, colleague!|Перший день позаду! До завтра, колего!|Первый день позади! До завтра, коллега!
+Z Du hast den ersten Tag geschafft! Bis morgen!|You made it through your first day! See you tomorrow!|Перший день позаду! До завтра!|Первый день позади! До завтра!
 @ 88|versicherung|fuss|female-adult-12:Nele|business-male-02:Herr Albrecht|Nele|Mr. Albrecht
 ? Hallo! Mir ist etwas Dummes passiert: Die Vase meiner Nachbarin! Kommst du mit zur Versicherung?|Hi! Something stupid happened: my neighbor's vase! Will you come to the insurance office with me?|Привіт! Сталася дурниця: сусідчина ваза! Підеш зі мною до страхової?|Привет! Случилась глупость: соседкина ваза! Пойдёшь со мной в страховую?
 > Da steht der Karton mit den Scherben. Ist das peinlich!|There's the box with the pieces. This is so embarrassing!|Он коробка з уламками. Як незручно!|Вон коробка с осколками. Как неловко!
@@ -1826,7 +1826,7 @@ A Ich habe Hunger, richtig großen Hunger!|I'm hungry, really hungry!|Хочет
 A Pause! Wer spielt eine Runde gegen mich?|Break! Who'll play a round against me?|Перерва! Хто зіграє зі мною?|Перерыв! Кто сыграет со мной?|die Spielkonsole
 Z Es war doch der Gärtner! Nächste Woche fangen wir eine neue Serie an.|It was the gardener after all! Next week we're starting a new show.|Таки садівник! Наступного тижня починаємо новий серіал.|Всё-таки садовник! На следующей неделе начинаем новый сериал.
 @ 91|wg|fuss|male-adult-07:Lukas|male-adult-11:Daniel|Lucas|Daniel
-? Hallo! In unserer WG ist ein Zimmer frei. Willst du sie dir ansehen?|Hi! There's a free room in our shared apartment. Want to see it?|Привіт! У нашій спільній квартирі вільна кімната. Хочеш глянути?|Привет! В нашей общей квартире свободна комната. Хочешь посмотреть?
+? Hallo! In unserer WG ist ein Zimmer frei. Willst du es dir ansehen?|Hi! There's a free room in our shared apartment. Want to see it?|Привіт! У нашій спільній квартирі вільна кімната. Хочеш глянути?|Привет! В нашей общей квартире свободна комната. Хочешь посмотреть?
 > Ähm … normalerweise ist es hier sauberer.|Um … it's usually cleaner here.|Е-е… зазвичай тут чистіше.|Э-э… обычно здесь чище.
 H Hi! Du bist also wegen des Zimmers hier. Was machst du so?|Hi! So you're here about the room. What do you do?|Привіт! То ти щодо кімнати. Чим займаєшся?|Привет! Так ты насчёт комнаты. Чем занимаешься?
 + Ich lerne Deutsch und arbeite nebenbei.|I'm studying English and working part-time.|Вчу німецьку й трохи підробляю.|Учу немецкий и немного подрабатываю.

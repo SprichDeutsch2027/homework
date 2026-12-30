@@ -1,0 +1,789 @@
+# «Скажи городу» (anmachen) и «Фотоохота» (foto), extra4.js. Все строки — сразу на двух языках. Квадратные скобки: [верно/ошибка/ошибка]. Сила вещи: 0 — выключено, 1 — включено, больше 1 — слишком.
+# ── «Скажи городу» ──
+# A уровень|место (gasse — площадь, ногами)|модель:имя de|имя en|название de|en|цвет темноты|сделать всё светлым в конце 1/0
+# O ключ|вещь (die Lampe — из вещей места; =de/en/uk/ru@u,v — своя; на площади @x,y,z@где встать x,z; - — без имени)|вид (welt4.js)|сила в начале|настройки
+# I начало de|en|uk|ru     S ключ — шаг: вещь ищет ученик (S ключ|0 — камера идёт сама)     B просьба de|en|uk|ru
+# + ключ:сила|верно de|en|uk|ru     = ключ:сила|верно по языку, но сделает другое de|en|uk|ru     ! удивление жителя de|en|uk|ru
+# < ключ:сила|исправить de[..]|en[..]|uk|ru|почему de uk|ru|почему en uk|ru     - ошибка de|почему uk|ru     ~ ошибка en|почему uk|ru
+# Q вопрос в конце de|en|uk|ru     E ключ|что сделано de[..]|en[..]|uk|ru|почему de uk|ru|почему en uk|ru
+# V рассказ из кусочков de|en|uk|ru|лишний de|почему uk|ru|лишний en|почему uk|ru     Z спасибо de|en|uk|ru
+
+A A1|gasse|female-adult-09:Frau Winter|Mrs. Winter|Der Markt macht auf|Opening the market|#3f4d74|1
+O laterne|=die Laterne/the street lamp/ліхтар/фонарь@-7.6,3.1,-63.5@-4.9,-65.2|strasse|1|n=laterne;pp=-7.6,3.2,-63.5/7.6,3.2,-63.5/-11,3.2,-79/11,3.2,-79;r=2.8;s=.9;w=.35;boden=.4
+O kette|=die Lichterkette/the string lights/гірлянда/гирлянда@1.4,7.6,-70.6@0,-63.6|strasse|0|n=kette;pp=-7,5.6,-67/7,5.6,-67/0,5,-77;r=3.4;s=.6;w=.35;boden=.3
+O baum|=der Weihnachtsbaum/the Christmas tree/ялинка/ёлка@0,3.2,-71@.1,-67.2|strasse|0|n=tanne;pp=0,2.4,-71;r=2.8;s=.9;w=.2;g0=.3;glanz=5;boden=.15
+O brunnen|=der Brunnen/the fountain/фонтан/фонтан@-7.6,1.2,-71@-4.7,-69|wasser|0|p=-7.6,1.35,-71;jets=1;h=1.2;r=1.05
+O stand|=der Stand/the stall/ятка/прилавок@9.3,1.8,-69.5@5.9,-69.4|strasse|0|n=stand;nah=9.6,-69.5;pp=8.4,1.9,-69.5;r=1.9;s=1.1;w=.1;g0=.28;glanz=2.6;boden=.15
+O dampf|-|dampf|0|p=8.6,1.25,-69.2;h=1;b=.4
+I Schön, dass du da bist! In einer Stunde beginnt unser Weihnachtsmarkt, und hier ist noch alles dunkel.|I'm so glad you're here! Our Christmas market opens in an hour, and it's still all dark.|Як добре, що ти тут! За годину відкриваємо ярмарок, а тут іще темно.|Как хорошо, что ты здесь! Через час открываем ярмарку, а тут ещё темно.
+S kette
+B Zuerst die Lichterkette da oben. Machst du sie bitte an?|First, the string lights up there. Could you turn them on, please?|Спершу гірлянда нагорі. Увімкнеш її, будь ласка?|Сначала гирлянда наверху. Включишь её, пожалуйста?
++ kette:1|Klar, ich mache sie an!|Sure, I'll turn them on!|Звісно, зараз увімкну!|Конечно, сейчас включу!
+= laterne:0|Klar, ich mache die Laternen aus!|Sure, I'll turn off the street lamps!|Звісно, вимкну ліхтарі!|Конечно, выключу фонари!
+! Huch! Jetzt sehe ich überhaupt nichts mehr!|Whoa! Now I can't see a thing!|Ой! Тепер я зовсім нічого не бачу!|Ой! Теперь я совсем ничего не вижу!
+< laterne:1|Ich mache die Laternen wieder [an/aus/auf].|I'll turn the street lamps back [on/off/in].|Знову увімкну ліхтарі.|Снова включу фонари.|темно → an|темно → an|темно → on|темно → on
+- Klar, ich anmache sie!|приставка в кінці: mache … an|приставка в конце: mache … an
+~ Sure, I'll turn on them!|turn them on|turn them on
+S baum
+B Und jetzt der Weihnachtsbaum! Die Kinder warten schon.|And now the Christmas tree! The kids can't wait.|А тепер ялинка! Діти вже чекають.|А теперь ёлка! Дети уже ждут.
++ baum:1|Ich mache den Weihnachtsbaum an.|I'll turn on the tree lights.|Засвічу ялинку.|Зажгу ёлку.
+= kette:0|Ich mache die Lichterkette aus.|I'll turn off the string lights.|Вимкну гірлянду.|Выключу гирлянду.
+! Nein, nicht die Lichterkette! Die war doch so schön.|No, not the string lights! They were so pretty.|Ні, не гірлянду! Вона ж була така гарна.|Нет, не гирлянду! Она же была такая красивая.
+< kette:1|Ich mache die Lichterkette wieder [an/aus/zu].|I'll turn the string lights back [on/off/down].|Знову увімкну гірлянду.|Снова включу гирлянду.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Ich mache der Weihnachtsbaum an.|що? → den Weihnachtsbaum|что? → den Weihnachtsbaum
+~ I'll to turn on the tree lights.|will + turn, без to|will + turn, без to
+S brunnen
+B Der Brunnen ist noch ganz still. Hinten ist ein Hahn!|The fountain's not running yet. There's a valve in the back!|Фонтан іще мовчить. Ззаду є кран!|Фонтан ещё молчит. Сзади есть кран!
++ brunnen:1|Ich drehe das Wasser auf.|I'll turn the water on.|Відкрию воду.|Открою воду.
+= brunnen:2.2|Ich drehe das Wasser voll auf!|I'll turn the water all the way up!|Відкрию воду на повну!|Открою воду на полную!
+! Hilfe! Wir werden ja alle nass!|Help! We're getting soaked!|Рятуйте! Ми ж усі мокрі!|Спасите! Мы же все мокрые!
+< brunnen:1|Ich drehe das Wasser ein bisschen [zu/auf/an].|I'll turn the water [down/up/on] a little.|Трохи прикрию воду.|Немного прикрою воду.|менше води → zu|меньше воды → zu|менше води → down|меньше воды → down
+- Ich drehe auf das Wasser.|auf — у кінець|auf — в конец
+~ I'll turn the water in.|воду вмикають: on|воду включают: on
+S stand
+B Da kommen die ersten Gäste! Aber der Stand ist noch zu.|Here come the first guests! But the stall is still closed.|Он уже перші гості! А ятка ще зачинена.|Вон уже первые гости! А прилавок ещё закрыт.
++ stand:1,dampf:1|Ich mache den Stand auf.|I'll open up the stall.|Відчиню ятку.|Открою прилавок.
+= brunnen:0|Ich stelle das Wasser ab.|I'll shut off the water.|Перекрию воду.|Перекрою воду.
+! Und was ist jetzt mit dem Brunnen? Kein Tropfen mehr!|And what happened to the fountain? Not a drop!|А що з фонтаном? Ані краплі!|А что с фонтаном? Ни капли!
+< brunnen:1|Ich stelle das Wasser wieder [an/ab/auf].|I'll turn the water back [on/off/in].|Знову пущу воду.|Снова пущу воду.|пустити воду → an|пустить воду → an|пустити воду → on|пустить воду → on
+- Ich mache den Stand an.|відчинити → auf|открыть → auf
+~ I'll open up stall.|the stall|the stall
+Q Geschafft! Was hast du heute alles gemacht?|We did it! So, what did you do today?|Вийшло! І що сьогодні зроблено?|Получилось! И что сегодня сделано?
+E kette|Zuerst habe ich die Lichterkette [angemacht/anmachen/anmache].|First I [turned/turn/turning] on the string lights.|Спочатку — увімкнена гірлянда.|Сначала — включённая гирлянда.|habe + angemacht|habe + angemacht|минулий час: turned|прошедшее время: turned
+E brunnen|Dann habe ich das Wasser [aufgedreht/aufdrehen/aufdreht].|Then I turned the water [on/off/down].|Потім — вода у фонтані.|Потом — вода в фонтане.|habe + aufgedreht|habe + aufgedreht|вода пішла → on|вода пошла → on
+V Und am Ende / habe ich / den Stand / aufgemacht.|And in the end, / I / opened up / the stall.|А наприкінці — відчинена ятка.|А в конце — открытый прилавок.|bin|aufmachen → haben|aufmachen → haben|open up|минулий час: opened up|прошедшее время: opened up
+Z Jetzt kann das Fest beginnen! Danke, ohne dich wäre es hier noch dunkel.|Now the party can start! Thanks, without you it'd still be dark.|Тепер можна святкувати! Дякую, без тебе тут і досі було б темно.|Теперь можно праздновать! Спасибо, без тебя тут до сих пор было бы темно.
+
+A A1|kueche|female-alt-02:Tante Karin|Aunt Karin|Besuch kommt|Company's coming|-|1
+O fenster|das Fenster|fenster|1|re=.822,.15,.893,.445;li=0
+O kocher|der Wasserkocher|dampf|0|p=.118,.43;klang=kochen;h=.8;b=.5;o=1;c=#e9eef6
+O ofen|der Ofen|licht|0|c=#ff8a3a;r=.9;s=.8;w=0;g0=.72;g1=1.35;g=.9
+O kerzen|=die Kerzen/the candles/свічки/свечи@.697,.45|feuer|0|p=.697,.43;fl=.672,.418/.688,.422/.705,.42/.721,.418;fh=.11;funken=0;klang=0;g0=1;g1=1;w=0;r=.8;s=.5;g=.8
+I Gut, dass du da bist! Meine Gäste kommen gleich, und hier ist noch nichts fertig.|Thank goodness you're here! My guests are almost here, and nothing's ready.|Добре, що ти тут! Гості вже в дорозі, а в мене ще нічого не готово.|Хорошо, что ты здесь! Гости уже в пути, а у меня ещё ничего не готово.
+S fenster
+B Brrr, ist das kalt hier! Das Fenster ist ja offen.|Brrr, it's freezing in here! The window's wide open.|Бр-р, як тут холодно! Вікно ж відчинене.|Бр-р, как здесь холодно! Окно же открыто.
++ fenster:0|Ich mache das Fenster zu.|I'll close the window.|Зараз зачиню вікно.|Сейчас закрою окно.
+= fenster:1.3|Ich mache das Fenster ganz auf.|I'll open the window all the way.|Відчиню вікно навстіж.|Открою окно настежь.
+! Nein! Jetzt schneit es ja in meine Küche!|No! Now it's snowing in my kitchen!|Ні! Тепер у мене на кухні сніг іде!|Нет! Теперь у меня на кухне снег идёт!
+< fenster:0|Ich mache das Fenster schnell [zu/auf/an].|I'll push the window [shut/open/up], quick.|Швидко зачиню вікно.|Быстро закрою окно.|холодно → zu|холодно → zu|холодно → shut|холодно → shut
+- Ich mache das Fenster aus.|вікно → zu, світло → aus|окно → zu, свет → aus
+~ I'll close off the window.|close, без off|close, без off
+S kocher
+B Zuerst trinken alle Tee. Wir brauchen heißes Wasser!|Everyone will want tea first. We need hot water!|Спершу всі питимуть чай. Потрібен окріп!|Сначала все будут пить чай. Нужен кипяток!
++ kocher:1|Ich mache den Wasserkocher an.|I'll put the kettle on.|Увімкну чайник.|Включу чайник.
+= ofen:1|Ich mache den Ofen an.|I'll turn the oven on.|Увімкну духовку.|Включу духовку.
+! Den Ofen? Seit wann kommt Tee aus dem Ofen?|The oven? Since when do we bake tea?|Духовку? Відколи це чай печуть?|Духовку? С каких пор чай пекут?
+< ofen:0|Ich mache den Ofen wieder [aus/an/auf].|I'll turn the oven back [off/on/up].|Вимкну духовку.|Выключу духовку.|вимкнути → aus|выключить → aus|вимкнути → off|выключить → off
+- Ich mache der Wasserkocher an.|що? → den Wasserkocher|что? → den Wasserkocher
+~ I'll put on kettle.|the kettle|the kettle
+S ofen
+B Der Kuchen soll gleich rein, aber der Ofen ist noch kalt.|The cake has to go in soon, but the oven's still cold.|Пиріг час пекти, а духовка ще холодна.|Пирог пора печь, а духовка ещё холодная.
++ ofen:1|Dann schalte ich den Ofen ein.|Then I'll turn on the oven.|Тоді увімкну духовку.|Тогда включу духовку.
+= kocher:0|Dann schalte ich den Wasserkocher aus.|Then I'll turn off the kettle.|Тоді вимкну чайник.|Тогда выключу чайник.
+! Und der Tee? Das Wasser war doch noch gar nicht heiß!|What about the tea? The water wasn't even hot yet!|А чай? Вода ж іще й не нагрілася!|А чай? Вода же ещё и не нагрелась!
+< kocher:1|Ich schalte den Wasserkocher wieder [ein/aus/zu].|I'll turn the kettle back [on/off/in].|Знову увімкну чайник.|Снова включу чайник.|увімкнути → ein|включить → ein|увімкнути → on|включить → on
+- Dann ich schalte den Ofen ein.|dann + дієслово: schalte ich|dann + глагол: schalte ich
+~ Then I'll turn on oven.|the oven|the oven
+S kerzen
+B Fast fertig! Für ein bisschen Stimmung fehlen nur noch die Kerzen.|Almost done! All we need for a little atmosphere is the candles.|Майже готово! Для настрою бракує лише свічок.|Почти готово! Для настроения не хватает только свечей.
++ kerzen:1|Ich zünde sie an.|I'll light them.|Зараз запалю.|Сейчас зажгу.
+= ofen:0|Ich mache den Ofen aus.|I'll turn off the oven.|Вимкну духовку.|Выключу духовку.
+! Halt! Der Kuchen ist doch noch ganz roh!|Wait! The cake's still raw!|Стій! Пиріг же ще зовсім сирий!|Стой! Пирог же ещё совсем сырой!
+< ofen:1|Ich mache den Ofen wieder [an/aus/zu].|I'll turn the oven back [on/off/down].|Знову увімкну духовку.|Снова включу духовку.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Ich anzünde sie.|приставка в кінці: zünde … an|приставка в конце: zünde … an
+~ I'll light on them.|light, без on|light, без on
+Q Wunderbar! Was hast du denn alles gemacht?|Wonderful! So, what did you do?|Чудово! І що ж тепер зроблено?|Чудесно! И что же теперь сделано?
+E fenster|Zuerst habe ich das Fenster [zugemacht/zumachen/zumache].|First I [closed/close/closing] the window.|Спочатку — зачинене вікно.|Сначала — закрытое окно.|habe + zugemacht|habe + zugemacht|минулий час: closed|прошедшее время: closed
+E ofen|Dann habe ich den Ofen [eingeschaltet/einschalten/einschaltet].|Then I [turned/turn/turning] on the oven.|Потім — увімкнена духовка.|Потом — включённая духовка.|habe + eingeschaltet|habe + eingeschaltet|минулий час: turned|прошедшее время: turned
+V Zum Schluss / habe ich / die Kerzen / angezündet.|Finally, / I / lit / the candles.|Наостанок — запалені свічки.|Напоследок — зажжённые свечи.|bin|anzünden → haben|anzünden → haben|light|минулий час: lit|прошедшее время: lit
+Z Da klingelt es schon! Danke, ohne dich wäre das nichts geworden.|There's the doorbell! Thanks, I couldn't have done it without you.|Он уже дзвонять! Дякую, без тебе нічого б не вийшло.|Вон уже звонят! Спасибо, без тебя ничего бы не вышло.
+
+A A2|weihnacht|male-alt-01:Herr Winter|Mr. Winter|Die Enkel kommen|The grandkids are coming|#36415f|1
+O kranz|der Adventskranz|feuer|1|p=.836,.49;fl=.8065,.488/.8275,.502/.847,.49/.8665,.483;fh=.11;funken=0;klang=0;r=1.5;s=.7;w=.15;g0=.6;g=.9
+O baum|der Weihnachtsbaum|licht|0|pp=.25,.3/.275,.52;r=1.7;s=1;w=.45;g0=.35;g=1.7
+O kamin|der Kamin|feuer|0|p=.665,.49;r=2.2;s=1.2;w=.4;b=.25;h=.4;g=1.3
+O geschenk|=das Geschenk/the present/подарунок/подарок@.40,.735|ding|0|n=geschenk;p=.395,.74;gr=1.25
+O geschenk2|-|ding|0|n=geschenk;p=.615,.69;gr=1.25
+I Psst! In zehn Minuten kommen meine Enkel, und das Zimmer ist noch gar nicht festlich.|Shh! My grandkids get here in ten minutes, and the room doesn't look festive at all.|Тсс! За десять хвилин прийдуть онуки, а в кімнаті зовсім не святково.|Тсс! Через десять минут придут внуки, а в комнате совсем не празднично.
+S baum
+B Schau mal, der Baum! Schön geschmückt, aber er leuchtet nicht.|Look at the tree! All decorated, but it's not lit.|Глянь на ялинку! Прикрашена, а не світиться.|Глянь на ёлку! Украшена, а не светится.
++ baum:1|Ich mache die Lichter am Baum an.|I'll turn the tree lights on.|Увімкну вогники на ялинці.|Включу огоньки на ёлке.
+= kranz:0|Ich mache die Kerzen aus.|I'll blow the candles out.|Погашу свічки.|Погашу свечи.
+! He! Jetzt finde ich nicht mal mehr meine Brille!|Hey! Now I can't even find my glasses!|Гей! Тепер я й окулярів не знайду!|Эй! Теперь я и очков не найду!
+< kranz:1|Ich zünde die Kerzen wieder [an/aus/auf].|I'll get the candles [lit/light/lighting] again.|Знову запалю свічки.|Снова зажгу свечи.|запалити → anzünden|зажечь → anzünden|get + lit|get + lit
+- Ich mache die Lichter an Baum an.|an dem → am Baum|an dem → am Baum
+~ I'll turn the trees lights on.|tree lights, без -s|tree lights, без -s
+S kamin
+B Und kalt ist es! Das Holz liegt schon im Kamin.|And it's cold! There's already wood in the fireplace.|І холодно! Дрова вже в каміні.|И холодно! Дрова уже в камине.
++ kamin:1|Dann mache ich gleich Feuer an.|Then I'll get a fire going.|Тоді зараз розпалю вогонь.|Тогда сейчас разожгу огонь.
+= baum:0|Dann mache ich den Baum wieder aus.|Then I'll turn the tree back off.|Тоді вимкну ялинку.|Тогда выключу ёлку.
+! Nicht doch! Im Dunkeln wird uns auch nicht wärmer.|Please don't! Sitting in the dark won't warm us up.|Та ні! У темряві теж не потеплішає.|Да нет! В темноте тоже не потеплеет.
+< baum:1|Ich mache den Baum wieder [an/aus/zu].|I'll turn the tree back [on/off/down].|Знову увімкну ялинку.|Снова включу ёлку.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Dann ich mache gleich Feuer an.|dann + дієслово: mache ich|dann + глагол: mache ich
+~ Then I'll get a fire go.|get … going|get … going
+S geschenk|0
+B Hier ist noch ein großes Geschenk. Wohin damit?|Here's one more present, a big one. Where should it go?|Тут іще великий подарунок. Куди його?|Тут ещё большой подарок. Куда его?
++ geschenk:1|Ich stelle es unter den Baum.|I'll put it under the tree.|Поставлю його під ялинку.|Поставлю его под ёлку.
+= geschenk2:1|Ich stelle es direkt vor den Kamin.|I'll put it right in front of the fire.|Поставлю його просто перед каміном.|Поставлю его прямо перед камином.
+! Vorsicht! Da fängt es ja gleich Feuer!|Careful! It'll catch fire over there!|Обережно! Там він от-от загориться!|Осторожно! Там он вот-вот загорится!
+< geschenk2:0|Ich nehme es schnell wieder [weg/an/zu].|I'll take it [away/on/up], quick.|Швидко приберу його.|Быстро уберу его.|прибрати → weg|убрать → weg|прибрати → away|убрать → away
+- Ich stelle es unter dem Baum.|куди? → unter den Baum|куда? → unter den Baum
+~ I'll put under the tree it.|put it under …|put it under …
+S kranz
+B Komm, wir holen die Kinder am Bus ab! Aber brennende Kerzen allein lassen? Niemals!|Come on, let's go meet the kids at the bus! But we can't leave candles burning.|Ходімо зустрінемо дітей з автобуса! Але свічки без нагляду — ніколи!|Пойдём встретим детей с автобуса! Но свечи без присмотра — никогда!
++ kranz:0|Stimmt, ich puste sie aus.|Right, I'll blow them out.|Так, зараз задую.|Да, сейчас задую.
+= kamin:1.7|Stimmt, ich lege noch Holz nach.|Right, I'll put more wood on the fire.|Так, підкину ще дров.|Да, подброшу ещё дров.
+! Halt! Wir gehen doch weg, wir bauen keine Sauna!|Whoa! We're going out, not building a sauna!|Стій! Ми ж ідемо, а не сауну топимо!|Стой! Мы же уходим, а не сауну топим!
+< kamin:1|Ich nehme das Holz wieder [raus/rein/an].|I'll take the wood back [out/in/up].|Вийму дрова назад.|Выну дрова обратно.|вийняти → raus|вынуть → raus|вийняти → out|вынуть → out
+- Stimmt, ich puste aus sie.|sie … aus|sie … aus
+~ Right, I'll blow out them.|blow them out|blow them out
+Q Erzähl den Kindern mal, was du hier alles gemacht hast!|Tell the kids what you did in here!|Розкажи дітям, що тут зроблено!|Расскажи детям, что тут сделано!
+E baum|Ich habe die Lichter am Baum [angemacht/anmachen/anmacht].|I [turned/turn/turning] the tree lights on.|На ялинці — увімкнені вогники.|На ёлке — включённые огоньки.|habe + angemacht|habe + angemacht|минулий час: turned|прошедшее время: turned
+E geschenk|Dann habe ich ein Geschenk unter den Baum [gestellt/stellen/gestanden].|Then I [put/putting/puts] a present under the tree.|Потім — подарунок під ялинкою.|Потом — подарок под ёлкой.|stellen → gestellt|stellen → gestellt|put — put — put|put — put — put
+V Und zum Schluss / habe ich / die Kerzen / ausgepustet.|And then / I / blew out / the candles.|А наостанок — погашені свічки.|А напоследок — погашенные свечи.|bin|auspusten → haben|auspusten → haben|blow out|минулий час: blew out|прошедшее время: blew out
+Z Da vorne sind sie schon! Die werden Augen machen!|There they are! Just wait till they see this!|Он вони вже! Ото здивуються!|Вон они уже! Вот удивятся!
+
+A A2|party|female-adult-11:Mia|Mia|Die Überraschungsparty|The surprise party|#4d4878|0
+O licht|=das Licht/the light/світло/свет@.808,.41|licht|1|p=.808,.42;r=3.4;s=.7;w=.7;g=1.2
+O ballons|=die Luftballons/the balloons/кульки/шарики@.47,.42|ballon|0|pp=.41,.41,3.2/.455,.33,3.5/.505,.42,3.6/.565,.35,3.4/.62,.43,3.1;gr=.4
+O musik|der Lautsprecher|ton|.3|klang=radio;n=10
+O tuer|die Balkontür|fenster|0|re=.6025,.278,.6575,.615;li=1
+O disco|die Discokugel|disco|0|r=1;s=3.2
+I Lukas hat heute Geburtstag, und er weiß nichts von der Party! Hilfst du mir?|It's Lucas's birthday, and he has no idea about the party! Will you help me?|У Лукаса сьогодні день народження, і про вечірку він не знає! Допоможеш?|У Лукаса сегодня день рождения, и о вечеринке он не знает! Поможешь?
+S ballons|0
+B Hier sind noch fünf Luftballons, aber die sind ganz platt.|There are five more balloons here, but they're totally flat.|Тут іще п’ять кульок, але вони зовсім пласкі.|Тут ещё пять шариков, но они совсем плоские.
++ ballons:1|Gib her, ich blase sie auf!|Hand them over, I'll blow them up!|Давай сюди, зараз надую!|Давай сюда, сейчас надую!
+= licht:0|Gib her, ich mache das Licht aus!|Hand them over, I'll turn off the light!|Давай сюди, вимкну світло!|Давай сюда, выключу свет!
+! Noch nicht! Lukas ist doch noch gar nicht da!|Not yet! Lucas isn't even here!|Ще рано! Лукаса ж іще немає!|Ещё рано! Лукаса же ещё нет!
+< licht:1|Ich mache das Licht wieder [an/aus/auf].|I'll turn the light back [on/off/in].|Знову увімкну світло.|Снова включу свет.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Gib her, ich blase auf sie!|sie … auf|sie … auf
+~ Hand them over, I'll blow up them!|blow them up|blow them up
+S musik
+B Hörst du die Musik? Ich nämlich kaum.|Can you hear the music? Because I hardly can.|Чуєш музику? Бо я майже ні.|Слышишь музыку? Потому что я почти нет.
++ musik:1|Ich mache sie lauter.|I'll turn it up.|Зроблю гучніше.|Сделаю громче.
+= musik:0|Ich mache sie aus.|I'll turn it off.|Вимкну.|Выключу.
+! Eine Party ohne Musik? Dann können wir gleich ins Bett gehen!|A party with no music? We might as well go to bed!|Вечірка без музики? Тоді можна йти спати!|Вечеринка без музыки? Тогда можно идти спать!
+< musik:1|Ich mache die Musik wieder [an/aus/zu].|I'll turn the music back [on/off/in].|Знову увімкну музику.|Снова включу музыку.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Ich mache sie mehr laut.|laut → lauter|laut → lauter
+~ I'll turn it more loud.|гучніше → turn it up|громче → turn it up
+S tuer
+B Puh, hier drin bekommt man ja keine Luft!|Phew, there's no air in here!|Ху, тут же нема чим дихати!|Фух, тут же нечем дышать!
++ tuer:1|Ich mache die Balkontür auf.|I'll open the balcony door.|Відчиню балконні двері.|Открою балконную дверь.
+= ballons:0|Ich lasse die Luft aus den Ballons.|I'll let the air out of the balloons.|Випущу повітря з кульок.|Выпущу воздух из шариков.
+! Doch nicht diese Luft! Die Ballons brauchen wir noch!|Not that air! We still need the balloons!|Та не це повітря! Кульки нам потрібні!|Да не этот воздух! Шарики нам нужны!
+< ballons:1|Ich blase die Ballons wieder [auf/aus/an].|I'll blow the balloons back [up/out/off].|Знову надую кульки.|Снова надую шарики.|надути → aufblasen|надуть → aufblasen|надути → blow up|надуть → blow up
+- Ich mache den Balkontür auf.|die Tür → die Balkontür|die Tür → die Balkontür
+~ I'll open up of the balcony door.|open, без of|open, без of
+S disco
+B Er ist schon im Treppenhaus! Schnell, jetzt fehlt nur noch die Discokugel!|He's already on the stairs! Quick, all we need is the disco ball!|Він уже на сходах! Швидше, бракує лише диско-кулі!|Он уже на лестнице! Скорее, не хватает только диско-шара!
++ disco:1,licht:0|Ich mache das Licht aus und die Kugel an!|I'll turn the light off and the ball on!|Вимикаю світло, вмикаю кулю!|Выключаю свет, включаю шар!
+= tuer:0|Ich mache die Balkontür zu!|I'll close the balcony door!|Зачиняю балконні двері!|Закрываю балконную дверь!
+! Lass sie offen! Sonst ersticken wir, bevor er oben ist.|Leave it open! We'll suffocate before he gets up here.|Хай будуть відчинені! Бо задихнемося, доки він дійде.|Пусть будет открыта! А то задохнёмся, пока он дойдёт.
+< tuer:1|Ich mache die Tür wieder [auf/zu/an].|I'll [open/close/shut] the door again.|Знову відчиню двері.|Снова открою дверь.|відчинити → auf|открыть → auf|відчинити → open|открыть → open
+- Ich mache das Licht aus und der Kugel an!|що? → die Kugel|что? → die Kugel
+~ I'll turn the light off and on the ball!|turn the ball on|turn the ball on
+Q Hast du sein Gesicht gesehen? Was hast du alles vorbereitet?|Did you see his face? So, what did you get ready?|Видно було його обличчя? То що підготовлено?|Видно было его лицо? Так что подготовлено?
+E ballons|Ich habe die Luftballons [aufgeblasen/aufblasen/aufbläst].|I [blew/blow/blowing] up the balloons.|Надуті кульки.|Надутые шарики.|habe + aufgeblasen|habe + aufgeblasen|минулий час: blew|прошедшее время: blew
+E musik|Dann habe ich die Musik lauter [gemacht/machen/macht].|Then I turned the music [up/off/out].|Потім — гучніша музика.|Потом — музыка погромче.|habe + gemacht|habe + gemacht|гучніше → up|громче → up
+V Am Ende / habe ich / das Licht / ausgemacht / und die Discokugel / angemacht.|In the end, / I / turned off / the light / and turned on / the disco ball.|Наприкінці — світло вимкнене, диско-куля крутиться.|В конце — свет выключен, диско-шар крутится.|ausmachen|habe + ausgemacht|habe + ausgemacht|turn off|минулий час: turned off|прошедшее время: turned off
+Z Die beste Party des Jahres! Komm, wir tanzen!|Best party of the year! Come on, let's dance!|Найкраща вечірка року! Ходімо танцювати!|Лучшая вечеринка года! Пойдём танцевать!
+
+A A2|wg|male-adult-04:Samuel|Samuel|Fünf Minuten Zeit|Five minutes to go|-|1
+O herd|der Herd|dampf|1|p=.05,.655;c=#4b4d54;h=1.2;b=.9;o=1;n=15;glut=1;klang=kochen
+O fenster|=das Fenster/the window/вікно/окно@.49,.36|fenster|0|re=.4365,.252,.5455,.482;li=1
+O stiefel|=die Stiefel/the boots/чоботи/ботинки@.335,.885|ding|1|n=stiefel;p=.335,.90;gr=1.15
+O stiefel2|-|ding|0|n=stiefel;p=.60,.60;gr=.9
+O kerze|die Kerze|feuer|1|p=.558,.44;fl=.558,.425;fh=.14;funken=0;klang=0;r=.8;s=.5;w=0;g0=1;g1=1;g=.8
+I Hilfe! Unsere Vermieterin kommt in fünf Minuten, und schau dir mal diese Küche an!|Help! Our landlady will be here in five minutes, and just look at this kitchen!|Рятуй! За п’ять хвилин прийде хазяйка, а глянь на цю кухню!|Спасай! Через пять минут придёт хозяйка, а глянь на эту кухню!
+S herd
+B Riechst du das auch? Da brennt doch etwas an!|Do you smell that? Something's burning!|Чуєш запах? Щось же підгорає!|Чувствуешь запах? Что-то же подгорает!
++ herd:0|Ich mache den Herd aus.|I'll turn off the stove.|Вимкну плиту.|Выключу плиту.
+= herd:1.8|Ich stelle den Herd höher.|I'll turn up the stove.|Додам вогню.|Прибавлю огня.
+! Stopp! Das waren meine letzten Nudeln!|Stop! Those were my last noodles!|Стоп! То була моя остання локшина!|Стоп! Это была моя последняя лапша!
+< herd:0|Ich mache den Herd sofort [aus/an/auf].|I'll turn the stove [off/on/up] right now.|Зараз же вимкну плиту.|Сейчас же выключу плиту.|вимкнути → aus|выключить → aus|вимкнути → off|выключить → off
+- Ich mache der Herd aus.|що? → den Herd|что? → den Herd
+~ I'll turn of the stove.|вимкнути → off, дві f|выключить → off, две f
+S fenster
+B Und jetzt stinkt die ganze Küche. Was machen wir bloß?|And now the whole kitchen stinks. What do we do?|А тепер смердить на всю кухню. Що робити?|А теперь воняет на всю кухню. Что делать?
++ fenster:1|Ich mache das Fenster auf.|I'll open the window.|Відчиню вікно.|Открою окно.
+= herd:1|Ich mache den Herd wieder an.|I'll turn the stove back on.|Знову увімкну плиту.|Снова включу плиту.
+! Bitte nicht noch mal! Davon riecht es auch nicht besser.|Not again! That won't make it smell any better.|Тільки не знову! Краще від цього не запахне.|Только не снова! Лучше от этого не запахнет.
+< herd:0|Ich mache den Herd wieder [aus/an/zu].|I'll turn the stove back [off/on/in].|Вимкну плиту.|Выключу плиту.|вимкнути → aus|выключить → aus|вимкнути → off|выключить → off
+- Ich mache das Fenster an.|відчинити → auf|открыть → auf
+~ I'll open window.|the window|the window
+S stiefel
+B Und meine Stiefel stehen mitten im Weg!|And my boots are right in the way!|А мої чоботи стоять просто на дорозі!|А мои ботинки стоят прямо на дороге!
++ stiefel:0|Ich räume sie weg.|I'll put them away.|Приберу їх.|Уберу их.
+= stiefel:0,stiefel2:1|Ich stelle sie auf den Tisch.|I'll put them on the table.|Поставлю їх на стіл.|Поставлю их на стол.
+! Auf den Esstisch? Guten Appetit!|On the dinner table? Enjoy your meal!|На обідній стіл? Смачного!|На обеденный стол? Приятного аппетита!
+< stiefel2:0|Ich nehme sie wieder vom Tisch [runter/rauf/rein].|I'll take them [off/on/to] the table again.|Зніму їх зі столу.|Уберу их со стола.|зі столу → runter|со стола → runter|зі столу → off|со стола → off
+- Ich räume weg sie.|sie … weg|sie … weg
+~ I'll put away them.|put them away|put them away
+S kerze
+B Es klingelt! Und auf dem Tisch brennt noch eine Kerze.|There's the doorbell! And there's still a candle burning on the table.|Дзвонять! А на столі ще горить свічка.|Звонят! А на столе ещё горит свеча.
++ kerze:0|Ich puste sie schnell aus.|I'll blow it out real quick.|Швидко її задую.|Быстро её задую.
+= fenster:0|Ich mache schnell das Fenster zu.|I'll close the window real quick.|Швидко зачиню вікно.|Быстро закрою окно.
+! Und der Gestank? Lass es lieber offen!|What about the smell? Better leave it open!|А сморід? Хай краще буде відчинене!|А вонь? Пусть лучше будет открыто!
+< fenster:1|Ich mache das Fenster wieder [auf/zu/an].|I'll [open/close/shut] the window again.|Знову відчиню вікно.|Снова открою окно.|відчинити → auf|открыть → auf|відчинити → open|открыть → open
+- Ich puste ihn schnell aus.|die Kerze → sie|die Kerze → sie
+~ I'll blow out it real quick.|blow it out|blow it out
+Q Sie ist wieder weg, und sie war begeistert! Was hast du in fünf Minuten alles geschafft?|She's gone, and she loved it! What did you get done in five minutes?|Вона пішла, і їй сподобалося! Що ж вийшло зробити за п’ять хвилин?|Она ушла, и ей понравилось! Что же удалось сделать за пять минут?
+E herd|Ich habe den Herd [ausgemacht/ausmachen/ausmacht].|I [turned/turn/turning] off the stove.|Плита вимкнена.|Плита выключена.|habe + ausgemacht|habe + ausgemacht|минулий час: turned|прошедшее время: turned
+E fenster|Dann habe ich das Fenster [aufgemacht/aufmachen/aufmacht].|Then I [opened/open/opening] the window.|Потім — відчинене вікно.|Потом — открытое окно.|habe + aufgemacht|habe + aufgemacht|минулий час: opened|прошедшее время: opened
+V Danach / habe ich / die Stiefel / weggeräumt / und die Kerze / ausgepustet.|After that / I / put away / the boots / and blew out / the candle.|Після того — прибрані чоботи й погашена свічка.|После этого — убранные ботинки и погашенная свеча.|wegräumen|habe + weggeräumt|habe + weggeräumt|blow out|минулий час: blew out|прошедшее время: blew out
+Z Du hast was gut bei mir! Nur Nudeln gibt es heute leider keine mehr.|I owe you one! No noodles tonight, though.|За мною борг! Лише локшини сьогодні вже не буде.|За мной должок! Только лапши сегодня уже не будет.
+
+A B1|abendsofa|female-adult-15:Anna|Anna|Der Filmabend|Movie night|#333c5c|0
+O lampe|die Lampe|licht|1|r=2.2;s=.8;w=.5;g=1
+O kamin|der Kamin|feuer|0|p=.078,.70;r=2.4;s=1.2;w=.3;b=.25;h=.7
+O platte|der Plattenspieler|ton|1|klang=platte;n=8
+O fernseher|der Fernseher|bild|0|re=.8475,.3375,.9395,.3205,.9395,.5000,.8475,.4790;r=2.2;w=.1
+I Mach es dir bequem! Heute schauen wir endlich den Film, von dem alle reden.|Make yourself comfortable! Tonight we're finally watching the movie everyone's talking about.|Влаштовуйся зручніше! Сьогодні нарешті дивимося той фільм, про який усі говорять.|Устраивайся поудобнее! Сегодня наконец смотрим тот фильм, о котором все говорят.
+S platte
+B Aber bei dieser Musik verstehen wir ja kein Wort.|But we won't catch a word with that music playing.|Але з такою музикою ми ж ані слова не почуємо.|Но с такой музыкой мы же ни слова не услышим.
++ platte:0|Dann stelle ich den Plattenspieler ab.|Then I'll shut off the record player.|Тоді вимкну програвач.|Тогда выключу проигрыватель.
+= platte:1.7|Dann drehe ich die Musik voll auf.|Then I'll crank up the music.|Тоді увімкну музику на повну.|Тогда включу музыку на полную.
+! Was? Ich höre dich nicht! Und die Nachbarn klopfen schon!|What? I can't hear you! And the neighbors are banging on the wall!|Що? Не чую тебе! А сусіди вже стукають!|Что? Не слышу тебя! А соседи уже стучат!
+< platte:0|Keine Sorge, ich schalte ihn [aus/an/ein].|Don't worry, I'll switch it [off/on/up].|Спокійно, вимкну його.|Спокойно, выключу его.|вимкнути → aus|выключить → aus|вимкнути → off|выключить → off
+- Dann stelle ich dem Plattenspieler ab.|що? → den Plattenspieler|что? → den Plattenspieler
+~ Then I'll shutting off the record player.|will + shut|will + shut
+S kamin
+B Und ein Filmabend ohne Feuer im Kamin? Das geht nicht.|And movie night with no fire in the fireplace? No way.|А вечір кіно без вогню в каміні? Так не годиться.|А вечер кино без огня в камине? Так не годится.
++ kamin:1|Stimmt, ich zünde ihn gleich an.|You're right, I'll get it going.|Справді, зараз розпалю.|Точно, сейчас разожгу.
+= lampe:0|Stimmt, ich schalte die Lampe aus.|You're right, I'll turn off the lamp.|Справді, вимкну лампу.|Точно, выключу лампу.
+! Warte! Ich suche doch gerade die Fernbedienung!|Hold on! I'm still looking for the remote!|Чекай! Я ж саме шукаю пульт!|Подожди! Я же как раз ищу пульт!
+< lampe:1|Ich schalte die Lampe noch mal [ein/aus/auf].|I'll turn the lamp back [on/off/in].|Ще раз увімкну лампу.|Ещё раз включу лампу.|увімкнути → ein|включить → ein|увімкнути → on|включить → on
+- Stimmt, ich zünde es gleich an.|der Kamin → ihn|der Kamin → ihn
+~ You're right, I'll get going it.|get it going|get it going
+S fernseher
+B Da ist ja die Fernbedienung, unter dem Kissen! Wollen wir?|There's the remote, under the cushion! Shall we?|А ось і пульт, під подушкою! Починаємо?|А вот и пульт, под подушкой! Начинаем?
++ fernseher:1|Ja, ich schalte den Fernseher ein.|Yes, I'll switch the TV on.|Так, вмикаю телевізор.|Да, включаю телевизор.
+= kamin:0|Ja, ich lösche das Feuer.|Yes, I'll put out the fire.|Так, гашу вогонь.|Да, гашу огонь.
+! Schade! Jetzt war es gerade so gemütlich.|Aw, no! It was just getting cozy.|Шкода! Щойно стало так затишно.|Жалко! Только стало так уютно.
+< kamin:1|Ich zünde das Feuer wieder [an/aus/ab].|I'll get the fire [going/go/goes] again.|Знову розпалю вогонь.|Снова разожгу огонь.|запалити → an|зажечь → an|get + going|get + going
+- Ja, ich schalte den Fernseher auf.|einschalten → ein|einschalten → ein
+~ Yes, I'll switch TV on.|the TV|the TV
+S lampe
+B Nur die Lampe stört. Sie spiegelt sich im Bildschirm.|It's just that lamp. It's reflecting on the screen.|Лише лампа заважає. Відбивається в екрані.|Только лампа мешает. Отражается в экране.
++ lampe:0|Kein Problem, ich mache sie aus.|No problem, I'll turn it off.|Не біда, вимкну її.|Не беда, выключу её.
+= fernseher:0|Kein Problem, ich mache ihn aus.|No problem, I'll turn off the TV.|Не біда, вимкну телевізор.|Не беда, выключу телевизор.
+! Doch nicht den Film! Gerade fing es an, spannend zu werden.|Not the movie! It was just getting good.|Та не фільм! Щойно почалося найцікавіше.|Да не фильм! Только началось самое интересное.
+< fernseher:1|Ups! Ich mache den Fernseher wieder [an/aus/auf].|Oops! I'll turn the TV back [on/off/down].|Ой! Знову увімкну телевізор.|Ой! Снова включу телевизор.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Kein Problem, ich ausmache sie.|приставка в кінці: mache … aus|приставка в конце: mache … aus
+~ No problem, I'll turn off it.|turn it off|turn it off
+Q Was für ein Film! Weißt du noch, was du vorher alles gemacht hast?|What a movie! Do you remember everything you did before it started?|Оце фільм! А що було зроблено до початку, пам’ятаєш?|Вот это фильм! А что было сделано до начала, помнишь?
+E platte|Zuerst habe ich den Plattenspieler [abgestellt/abstellen/abstellt].|First I [shut/shuts/shutting] off the record player.|Спочатку — вимкнений програвач.|Сначала — выключенный проигрыватель.|habe + abgestellt|habe + abgestellt|shut — shut — shut|shut — shut — shut
+E fernseher|Danach habe ich den Fernseher [eingeschaltet/einschalten/einschaltet].|After that I [switched/switch/switching] the TV on.|Потім — увімкнений телевізор.|Потом — включённый телевизор.|habe + eingeschaltet|habe + eingeschaltet|минулий час: switched|прошедшее время: switched
+V Als / der Film / anfing, / habe ich / die Lampe / ausgemacht.|When / the movie / started, / I / turned off / the lamp.|Коли почався фільм, лампа вже не горіла.|Когда начался фильм, лампа уже не горела.|anfängt|als + минулий: anfing|als + прошедшее: anfing|starts|минулий час: started|прошедшее время: started
+Z Nächsten Freitag suchst du den Film aus!|Next Friday, you pick the movie!|Наступної п’ятниці фільм обираєш ти!|В следующую пятницу фильм выбираешь ты!
+
+A A2|gasse|male-adult-02:Herr Engel|Mr. Engel|Der Laternenumzug|The lantern parade|#3a4870|0
+O laterne|=die Laterne/the street lamp/ліхтар/фонарь@7.6,3.1,-63.5@4.9,-65.6|strasse|0|n=laterne;pp=-7.6,3.2,-63.5/7.6,3.2,-63.5;r=2.8;s=.9;w=.4;boden=.45
+O kette|=die Lichterkette/the string lights/гірлянда/гирлянда@1.4,7.6,-70.6@0,-63.6|strasse|1|n=kette;pp=-7,5.6,-67/7,5.6,-67/0,5,-77;r=3.4;s=.6;w=.45;boden=.35
+O baum|=der Weihnachtsbaum/the Christmas tree/ялинка/ёлка@0,3.2,-71@.1,-67.2|strasse|1|n=tanne;pp=0,2.4,-71;r=2.8;s=.9;w=.35;g0=.3;glanz=5;boden=.15
+O radio|-|ding|1|n=radio;p=3.55,.5,-65.62;gr=1.5
+O musik|=das Radio/the radio/радіо/радио@3.55,.75,-65.6@2.6,-68|ton|1|p=3.55,.85,-65.7;klang=kirmes;gr=.24
+O feuer|=der Feuerkorb/the fire pit/кошик для вогню/корзина для огня@-3.2,.7,-67.2@-1.6,-64.9|feuer|0|p=-3.2,.8,-67.2;r=3;s=1.4;w=.12;b=.2;h=1.3;korb=1;fl=-3.2,1.12,-67.1/-3.34,1.0,-67.05/-3.05,1.02,-67.05;fh=.72
+O umzug|-|umzug|0|
+I Gleich kommen hundert Kinder mit ihren Laternen. Dafür muss es hier richtig dunkel sein!|A hundred kids with lanterns are on their way. It has to be really dark for them!|Зараз прийде сотня дітей із ліхтариками. Для цього тут має бути темно!|Сейчас придёт сотня детей с фонариками. Для этого тут должно быть темно!
+S kette
+B Fangen wir mit der Lichterkette da oben an.|Let's start with the string lights up there.|Почнімо з гірлянди нагорі.|Начнём с гирлянды наверху.
++ kette:0|Gut, ich schalte sie aus.|Okay, I'll switch them off.|Добре, вимкну її.|Хорошо, выключу её.
+= feuer:1|Gut, ich zünde den Feuerkorb an.|Okay, I'll light the fire pit.|Добре, запалю вогонь у кошику.|Хорошо, зажгу огонь в корзине.
+! Zu früh! Das Feuer ist doch die Überraschung!|Too early! The fire is the surprise!|Зарано! Вогонь — це ж сюрприз!|Рано! Огонь — это же сюрприз!
+< feuer:0|Schade! Ich mache das Feuer wieder [aus/an/auf].|Too bad! I'll put the fire [out/on/up] again.|Шкода! Загашу вогонь.|Жаль! Погашу огонь.|загасити → aus|погасить → aus|загасити → out|погасить → out
+- Gut, ich schalte es aus.|die Lichterkette → sie|die Lichterkette → sie
+~ Okay, I'll switch off them.|switch them off|switch them off
+S baum
+B Und der Weihnachtsbaum? Der ist heller als hundert Laternen!|And the Christmas tree? It's brighter than a hundred lanterns!|А ялинка? Вона яскравіша за сотню ліхтариків!|А ёлка? Она ярче сотни фонариков!
++ baum:0|Den mache ich auch aus.|I'll turn that off, too.|Її теж вимкну.|Её тоже выключу.
+= kette:1|Ich mache die Lichterkette an.|I'll turn on the string lights.|Увімкну гірлянду.|Включу гирлянду.
+! Noch mehr Licht? Wir brauchen weniger!|Even more light? We need less!|Ще більше світла? Нам треба менше!|Ещё больше света? Нам нужно меньше!
+< kette:0|Ich mache die Lichterkette wieder [aus/an/ein].|I'll turn the string lights back [off/on/up].|Вимкну гірлянду.|Выключу гирлянду.|вимкнути → aus|выключить → aus|вимкнути → off|выключить → off
+- Den ich mache auch aus.|дієслово друге: den mache ich|глагол второй: den mache ich
+~ I'll turned that off, too.|will + turn|will + turn
+S musik
+B Und jetzt das Radio! Die Kinder wollen ja selbst singen.|And now the radio! The kids want to do the singing.|А тепер радіо! Діти ж самі хочуть співати.|А теперь радио! Дети же сами хотят петь.
++ musik:0|Ich stelle es ab.|I'll turn it off.|Вимкну його.|Выключу его.
+= musik:1.8|Ich stelle es lauter.|I'll turn it up.|Зроблю гучніше.|Сделаю громче.
+! So hört man doch kein einziges Kind!|You won't hear a single kid like that!|Так же жодної дитини не почуєш!|Так же ни одного ребёнка не услышишь!
+< musik:0|Dann mache ich das Radio lieber [aus/an/auf].|Then I'd better turn the radio [off/on/up].|Тоді краще вимкну радіо.|Тогда лучше выключу радио.|вимкнути → aus|выключить → aus|вимкнути → off|выключить → off
+- Ich abstelle es.|приставка в кінці: stelle … ab|приставка в конце: stelle … ab
+~ I'll turn off it.|turn it off|turn it off
+S feuer
+B Ich höre sie schon singen! Jetzt fehlt nur noch unser Feuerkorb.|I can hear them singing! All we need now is our fire pit.|Уже чую їхній спів! Бракує лише нашого вогню.|Уже слышу, как поют! Не хватает только нашего огня.
++ feuer:1,umzug:1|Ich zünde das Feuer an.|I'll light the fire.|Запалю вогонь.|Зажгу огонь.
+= laterne:1|Ich mache die Straßenlaternen an.|I'll turn on the street lamps.|Увімкну вуличні ліхтарі.|Включу уличные фонари.
+! Nein, nein! So sieht doch keiner die kleinen Laternen!|No, no! Nobody will see the little lanterns!|Ні-ні! Так же не видно маленьких ліхтариків!|Нет-нет! Так же не видно маленьких фонариков!
+< laterne:0|Ich mache die Laternen wieder [aus/an/zu].|I'll turn the street lamps back [off/on/in].|Вимкну ліхтарі.|Выключу фонари.|вимкнути → aus|выключить → aus|вимкнути → off|выключить → off
+- Ich zünde den Feuer an.|das Feuer → das|das Feuer → das
+~ I'll light the fire on.|light, без on|light, без on
+Q War das schön! Was hast du vor dem Umzug alles gemacht?|That was beautiful! What did you do before the parade?|Як гарно було! А що було зроблено до ходи?|Как красиво было! А что было сделано до шествия?
+E kette|Ich habe die Lichterkette [ausgeschaltet/ausschalten/ausschaltet].|I [switched/switch/switching] off the string lights.|Гірлянда вимкнена.|Гирлянда выключена.|habe + ausgeschaltet|habe + ausgeschaltet|минулий час: switched|прошедшее время: switched
+E musik|Dann habe ich das Radio [abgestellt/abstellen/abstellt].|Then I turned the radio [off/up/out].|Потім — вимкнене радіо.|Потом — выключенное радио.|habe + abgestellt|habe + abgestellt|тихо → off|тихо → off
+V Als / die Kinder / kamen, / habe ich / das Feuer / angezündet.|When / the kids / came, / I / lit / the fire.|Коли прийшли діти, загорівся вогонь.|Когда пришли дети, загорелся огонь.|kommen|als + минулий: kamen|als + прошедшее: kamen|light|минулий час: lit|прошедшее время: lit
+Z Hundert Lichter im Dunkeln! Nächstes Jahr brauchen wir dich wieder.|A hundred lights in the dark! We'll need you again next year.|Сотня вогників у темряві! Наступного року знову кличемо тебе.|Сотня огоньков в темноте! В следующем году снова зовём тебя.
+
+A B1|atelier|male-adult-03:Viktor|Victor|Gleich ist Premiere|Opening night|#474b5e|0
+O vorhang|der Vorhang|vorhang|1|re=.352,.232,.655,.528;von=.356,.25,.425,.49;min=.24
+O spiegel|der Spiegel|licht|1|pp=.175,.36/.25,.40;r=1.6;s=.8;w=.35;g=1.3
+O licht|=der Scheinwerfer/the spotlight/прожектор/прожектор@.5,.12|licht|0|pp=.5,.36/.5,.5;r=2.4;s=1.5;w=.65;c=#fff0cf;g=0
+O stuhl|=der Stuhl/the chair/стілець/стул@.5,.47|ding|0|n=stuhl;p=.5,.518;gr=1.15;nahz=1.7
+O kissen|-|ding|0|n=kissen;p=.5,.518;gr=1.15
+I In fünf Minuten kommt das Publikum, und auf der Bühne ist noch gar nichts fertig!|The audience gets here in five minutes, and nothing on stage is ready!|За п’ять хвилин прийдуть глядачі, а на сцені ще нічого не готово!|Через пять минут придут зрители, а на сцене ещё ничего не готово!
+S vorhang
+B Zuerst will ich die Bühne sehen. Der Vorhang ist ja noch zu.|First I want to see the stage. The curtain's still closed.|Спершу хочу бачити сцену. Завіса ж іще закрита.|Сначала хочу видеть сцену. Занавес же ещё закрыт.
++ vorhang:0|Ich ziehe den Vorhang auf.|I'll pull the curtain open.|Відкрию завісу.|Открою занавес.
+= spiegel:0|Ich mache die Lampen am Spiegel aus.|I'll turn off the mirror lights.|Вимкну лампи біля дзеркала.|Выключу лампы у зеркала.
+! He! Ich habe mich doch erst halb geschminkt!|Hey! I'm only half done with my makeup!|Гей! У мене ж грим лише наполовину готовий!|Эй! У меня же грим готов только наполовину!
+< spiegel:1|Ich mache die Lampen wieder [an/aus/auf].|I'll turn the mirror lights back [on/off/in].|Знову увімкну лампи.|Снова включу лампы.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Ich ziehe den Vorhang an.|anziehen — одягати; тут auf|anziehen — надевать; тут auf
+~ I'll pull the curtain opening.|pull … open|pull … open
+S stuhl|0
+B In der ersten Szene setzt sich der König. Aber worauf denn?|In the first scene, the king sits down. But on what?|У першій сцені король сідає. Але на що?|В первой сцене король садится. Но на что?
++ stuhl:1|Ich stelle ihm einen Stuhl hin.|I'll set up a chair for him.|Поставлю йому стілець.|Поставлю ему стул.
+= kissen:1|Ich lege ihm ein Kissen hin.|I'll put down a pillow for him.|Покладу йому подушку.|Положу ему подушку.
+! Der König auf dem Boden? Da lacht ja der ganze Saal!|The king on the floor? The whole house will laugh!|Король на підлозі? Та весь зал реготатиме!|Король на полу? Да весь зал будет хохотать!
+< kissen:0|Schon gut, ich nehme das Kissen wieder [weg/an/zu].|Okay, okay, I'll take the pillow [away/on/up].|Добре, приберу подушку.|Ладно, уберу подушку.|прибрати → weg|убрать → weg|прибрати → away|убрать → away
+- Ich stelle ihn einen Stuhl hin.|кому? → ihm|кому? → ihm
+~ I'll set up for him chair.|a chair for him|a chair for him
+S licht|0
+B Der Stuhl steht, aber man sieht ihn kaum.|The chair's there, but you can hardly see it.|Стілець є, але його майже не видно.|Стул есть, но его почти не видно.
++ licht:1|Dann schalte ich den Scheinwerfer ein.|Then I'll switch on the spotlight.|Тоді увімкну прожектор.|Тогда включу прожектор.
+= vorhang:1|Dann ziehe ich den Vorhang zu.|Then I'll pull the curtain shut.|Тоді закрию завісу.|Тогда закрою занавес.
+! Großartig, jetzt sieht man gar nichts mehr!|Great, now you can't see anything at all!|Чудово, тепер узагалі нічого не видно!|Прекрасно, теперь вообще ничего не видно!
+< vorhang:0|Ich ziehe den Vorhang wieder [auf/zu/an].|I'll pull the curtain back [open/shut/down].|Знову відкрию завісу.|Снова открою занавес.|відкрити → auf|открыть → auf|відкрити → open|открыть → open
+- Dann schalte ich der Scheinwerfer ein.|що? → den Scheinwerfer|что? → den Scheinwerfer
+~ Then I'll switch in the spotlight.|увімкнути → switch on|включить → switch on
+S spiegel
+B Sie kommen! Nur am Spiegel ist noch Licht, das lenkt ab.|Here they come! But the mirror lights are still on. That's distracting.|Ідуть! Лише біля дзеркала ще світло, це відволікає.|Идут! Только у зеркала ещё свет, это отвлекает.
++ spiegel:0|Gut, das schalte ich aus.|Okay, I'll switch those off.|Добре, це вимкну.|Хорошо, это выключу.
+= licht:0|Gut, den Scheinwerfer schalte ich aus.|Okay, I'll switch off the spotlight.|Добре, прожектор вимкну.|Хорошо, прожектор выключу.
+! Doch nicht den! Jetzt sitzt der König im Dunkeln.|Not that one! Now the king's sitting in the dark.|Та не його! Тепер король сидить у темряві.|Да не его! Теперь король сидит в темноте.
+< licht:1|Den Scheinwerfer schalte ich sofort wieder [ein/aus/zu].|I'll switch the spotlight right back [on/off/up].|Прожектор одразу увімкну знову.|Прожектор сразу включу снова.|увімкнути → ein|включить → ein|увімкнути → on|включить → on
+- Gut, das ich schalte aus.|дієслово друге: das schalte ich|глагол второй: das schalte ich
+~ Okay, I'll switch off those.|switch those off|switch those off
+Q Zehn Minuten Applaus! Und die Reporterin fragt: Wer hat die Bühne vorbereitet?|Ten minutes of applause! And the reporter wants to know who set up the stage.|Десять хвилин оплесків! А репортерка питає: хто готував сцену?|Десять минут аплодисментов! А журналистка спрашивает: кто готовил сцену?
+E vorhang|Ich habe zuerst den Vorhang [aufgezogen/aufziehen/aufzieht].|First I [pulled/pull/pulling] the curtain open.|Спочатку — відкрита завіса.|Сначала — открытый занавес.|habe + aufgezogen|habe + aufgezogen|минулий час: pulled|прошедшее время: pulled
+E stuhl|Dann habe ich einen Stuhl auf die Bühne [gestellt/stellen/gestanden].|Then I [set/setting/sets] up a chair on stage.|Потім — стілець на сцені.|Потом — стул на сцене.|stellen → gestellt|stellen → gestellt|set — set — set|set — set — set
+V Bevor / das Publikum / kam, / habe ich / den Scheinwerfer / eingeschaltet.|Before / the audience / came in, / I / switched on / the spotlight.|Перш ніж прийшли глядачі, прожектор уже горів.|Прежде чем пришли зрители, прожектор уже горел.|bin|einschalten → haben|einschalten → haben|comes in|минулий час: came in|прошедшее время: came in
+Z Das nächste Mal stehst du selbst auf der Bühne, einverstanden?|Next time you'll be the one on stage. Deal?|Наступного разу на сцені ти. Домовились?|В следующий раз на сцене ты. Договорились?
+
+A A2|leerewohnung|female-adult-02:Olena|Olena|Die erste Nacht|The first night|#3c4668;1.55|0
+O lampe|=die Stehlampe/the floor lamp/торшер/торшер@.585,.44|ding|1|n=stehlampe;p=.585,.66;gr=1.05;lampe=1;r=2;s=.8;w=.3
+O fenster|das Fenster|fenster|1|re=.3135,.335,.3865,.492;li=1;farbe=#8fa3c8
+O heizung|die Heizung|waerme|0|p=.345,.55;b=.35
+O birne|die Glühbirne|licht|0|neon=1;r=3.2;s=.9;w=.7;g=1.1;g0=.55
+O teppich|=der Teppich/the rug/килим/ковёр@.46,.80|teppich|0|p=.45,.80;gr2=2,1.05
+I Meine erste Nacht in der neuen Wohnung! Aber gemütlich ist es hier noch nicht.|My first night in the new apartment! It's not exactly cozy yet, though.|Моя перша ніч у новій квартирі! Тільки затишку ще немає.|Моя первая ночь в новой квартире! Только уюта ещё нет.
+S fenster
+B Es zieht! Spürst du das auch?|There's a draft! Can you feel it, too?|Протяг! Відчуваєш?|Сквозняк! Чувствуешь?
++ fenster:0|Ja, ich mache das Fenster zu.|Yeah, I'll shut the window.|Так, зачиню вікно.|Да, закрою окно.
+= lampe:0|Ja, ich räume die Stehlampe weg.|Yeah, I'll put the floor lamp away.|Так, приберу торшер.|Да, уберу торшер.
+! Na toll. Jetzt ist es kalt und dunkel.|Oh, great. Now it's cold and dark.|Чудово. Тепер і холодно, і темно.|Прекрасно. Теперь и холодно, и темно.
+< lampe:1|Ich stelle die Lampe wieder [hin/weg/aus].|I'll put the lamp [back/away/off].|Поставлю лампу назад.|Поставлю лампу обратно.|поставити → hin|поставить → hin|назад → back|обратно → back
+- Ja, ich schließe das Fenster an.|schließen — без an|schließen — без an
+~ Yeah, I'll shut up the window.|shut, без up|shut, без up
+S heizung
+B Besser! Aber die Heizung ist eiskalt.|Better! But the radiator's ice-cold.|Уже краще! Але батарея крижана.|Уже лучше! Но батарея ледяная.
++ heizung:1|Ich drehe sie auf.|I'll turn it up.|Увімкну її сильніше.|Включу её посильнее.
+= fenster:1|Ich mache das Fenster wieder auf.|I'll open the window again.|Знову відчиню вікно.|Снова открою окно.
+! Willst du hier drin einen Schneemann bauen?|Are you trying to build a snowman in here?|Хочеш зліпити тут сніговика?|Хочешь слепить тут снеговика?
+< fenster:0|Schon gut, ich mache es wieder [zu/auf/an].|Okay, okay, I'll [shut/open/raise] it again.|Добре-добре, зачиню.|Ладно-ладно, закрою.|холодно → zu|холодно → zu|холодно → shut|холодно → shut
+- Ich drehe ihn auf.|die Heizung → sie|die Heizung → sie
+~ I'll turn up it.|turn it up|turn it up
+S birne
+B Die Stehlampe allein ist zu schwach. Und die Glühbirne an der Decke?|The floor lamp isn't enough. What about the bulb on the ceiling?|Самого торшера замало. А лампочка на стелі?|Одного торшера мало. А лампочка на потолке?
++ birne:1|Moment, ich schalte sie ein.|Hang on, I'll switch it on.|Хвилинку, увімкну її.|Минутку, включу её.
+= heizung:0|Moment, ich drehe die Heizung zu.|Hang on, I'll turn off the radiator.|Хвилинку, перекрию батарею.|Минутку, перекрою батарею.
+! Hell soll es werden, nicht kalt!|I want it bright, not cold!|Має стати світло, а не холодно!|Должно стать светло, а не холодно!
+< heizung:1|Ich drehe die Heizung wieder [auf/zu/aus].|I'll turn the radiator back [on/off/in].|Знову увімкну батарею.|Снова включу батарею.|тепло → auf|тепло → auf|тепло → on|тепло → on
+- Moment, ich schalte ihr ein.|що? → sie|что? → sie
+~ Hang on, I'll switch on it.|switch it on|switch it on
+S teppich|0
+B Und hier ist mein neuer Teppich! Hilfst du mir?|And here's my new rug! Will you help me with it?|А ось мій новий килим! Допоможеш?|А вот мой новый ковёр! Поможешь?
++ teppich:1|Klar, wir rollen ihn hier aus!|Sure, let's roll it out right here!|Звісно, розстелімо його тут!|Конечно, расстелим его тут!
+= birne:0|Klar, wir machen das Licht aus!|Sure, let's turn off the light!|Звісно, вимкнімо світло!|Конечно, выключим свет!
+! Im Dunkeln fallen wir doch nur drüber!|We'd just trip over it in the dark!|У темряві ми ж об нього перечепимось!|В темноте мы же об него споткнёмся!
+< birne:1|Ich mache das Licht wieder [an/aus/zu].|I'll turn the light back [on/off/down].|Знову увімкну світло.|Снова включу свет.|увімкнути → an|включить → an|увімкнути → on|включить → on
+- Klar, wir ausrollen ihn hier!|приставка в кінці: rollen … aus|приставка в конце: rollen … aus
+~ Sure, let's rolling it out right here!|let's + roll|let's + roll
+Q Meine Mutter ist am Telefon. Erzähl ihr, was du alles gemacht hast!|My mom's on the phone. Tell her everything you did!|Телефонує моя мама. Розкажи їй, що зроблено!|Звонит моя мама. Расскажи ей, что сделано!
+E fenster|Zuerst habe ich das Fenster [zugemacht/zumachen/zumacht].|First I [shut/shuts/shutting] the window.|Спочатку — зачинене вікно.|Сначала — закрытое окно.|habe + zugemacht|habe + zugemacht|shut — shut — shut|shut — shut — shut
+E heizung|Dann habe ich die Heizung [aufgedreht/aufdrehen/aufdreht].|Then I turned the radiator [up/off/out].|Потім — тепла батарея.|Потом — тёплая батарея.|habe + aufgedreht|habe + aufgedreht|тепліше → up|теплее → up
+V Und dann / haben wir / den neuen Teppich / ausgerollt.|And then / we / rolled out / the new rug.|А тоді — розстелений новий килим.|А потом — расстеленный новый ковёр.|sind|ausrollen → haben|ausrollen → haben|roll out|минулий час: rolled out|прошедшее время: rolled out
+Z Mama sagt, du darfst jederzeit wiederkommen!|Mom says you can come back anytime!|Мама каже: приходь коли завгодно!|Мама говорит: приходи когда угодно!
+
+A B1|camping|gardener-male-01:Herr Pohl|Mr. Pohl|Die Wanderer kommen|The hikers are back|#33405f|1
+O laterne|die Laterne|licht|1|r=2.6;s=1;w=.25;g=1
+O feuer|das Lagerfeuer|feuer|0|p=.565,.67;r=3;s=1.4;w=.45;b=.35;h=1;g=2
+O topf|der Topf|dampf|0|p=.432,.55;h=1.6;b=1.1;o=1;klang=kochen
+O kette|=die Lichterkette/the string lights/гірлянда/гирлянда@.77,.42|kette|0|a=.612,.42;b=.955,.41;dh=.25;n=30;gr=.42;r=3;s=.9;w=.3
+I Gleich kommt die Wandergruppe zurück: zwanzig Leute, alle durchgefroren. Machen wir es ihnen schön!|The hikers will be back any minute: twenty people, all frozen stiff. Let's make it nice for them!|Зараз повернуться туристи: двадцять людей, усі змерзлі. Зробімо їм затишок!|Сейчас вернутся туристы: двадцать человек, все замёрзшие. Сделаем им уют!
+S feuer
+B Das Holz ist trocken, aber es brennt noch nichts.|The wood's dry, but nothing's burning yet.|Дрова сухі, але ще нічого не горить.|Дрова сухие, но ещё ничего не горит.
++ feuer:1|Dann zünde ich das Lagerfeuer an.|Then I'll light the campfire.|Тоді розпалю багаття.|Тогда разожгу костёр.
+= laterne:0|Dann mache ich die Laterne aus.|Then I'll put out the lantern.|Тоді загашу ліхтар.|Тогда погашу фонарь.
+! Na prima. Das war unser einziges Licht!|Oh, great. That was our only light!|Чудово. То було наше єдине світло!|Прекрасно. Это был наш единственный свет!
+< laterne:1|Ich mache die Laterne wieder [an/aus/ab].|I'll get the lantern [lit/light/lighting] again.|Знову запалю ліхтар.|Снова зажгу фонарь.|запалити → an|зажечь → an|get + lit|get + lit
+- Dann zünde ich das Lagerfeuer auf.|anzünden → an|anzünden → an
+~ Then I'll lighting the campfire.|will + light|will + light
+S topf
+B Im Topf ist Suppe, aber die ist inzwischen kalt.|There's soup in the pot, but it's gone cold.|У каструлі суп, але він уже холодний.|В кастрюле суп, но он уже холодный.
++ topf:1|Ich wärme sie wieder auf.|I'll heat it back up.|Підігрію його.|Подогрею его.
+= feuer:0|Ich lösche das Feuer.|I'll put out the fire.|Загашу вогонь.|Погашу огонь.
+! Und womit sollen wir jetzt kochen?|And what are we supposed to cook with now?|А на чому ж тепер варити?|А на чём же теперь варить?
+< feuer:1|Ich zünde das Feuer noch einmal [an/aus/auf].|I'll get the fire [going/go/goes] again.|Ще раз розпалю вогонь.|Ещё раз разожгу огонь.|запалити → an|зажечь → an|get + going|get + going
+- Ich wärme ihn wieder auf.|die Suppe → sie|die Suppe → sie
+~ I'll heat back up it.|heat it back up|heat it back up
+S kette|0
+B Vor der Hütte sieht man die Stufen nicht. Da stürzt noch jemand!|You can't see the steps by the cabin. Someone's going to fall!|Біля хатини не видно сходинок. Хтось іще впаде!|У домика не видно ступенек. Кто-нибудь ещё упадёт!
++ kette:1|Ich hänge eine Lichterkette auf.|I'll hang up some string lights.|Повішу гірлянду.|Повешу гирлянду.
+= topf:0|Ich stelle den Topf weg.|I'll put the pot away.|Приберу каструлю.|Уберу кастрюлю.
+! Moment, die Suppe war doch fast fertig!|Wait, the soup was almost ready!|Стривай, суп же був майже готовий!|Погоди, суп же был почти готов!
+< topf:1|Ich stelle den Topf gleich wieder [hin/weg/aus].|I'll put the pot right back [on/off/out].|Зараз поставлю каструлю назад.|Сейчас поставлю кастрюлю обратно.|поставити → hin|поставить → hin|на вогонь → on|на огонь → on
+- Ich hänge ein Lichterkette auf.|die Lichterkette → eine|die Lichterkette → eine
+~ I'll hang some string lights up of.|hang up, без of|hang up, без of
+S laterne
+B Da sind sie! Es ist jetzt hell genug, wir sparen das Öl in der Laterne.|Here they are! It's bright enough now, so let's save the lamp oil.|Ось і вони! Уже достатньо світло, збережімо гас у ліхтарі.|Вот и они! Уже достаточно светло, сбережём керосин в фонаре.
++ laterne:0|Gut, ich mache sie aus.|Okay, I'll put it out.|Добре, загашу його.|Хорошо, погашу его.
+= kette:0|Gut, ich nehme die Lichterkette ab.|Okay, I'll take down the string lights.|Добре, зніму гірлянду.|Хорошо, сниму гирлянду.
+! Nein, die brauchen wir doch! Da ist schon einer gestolpert.|No, we need those! Someone already tripped.|Ні, вона ж нам потрібна! Он уже хтось спіткнувся.|Нет, она же нам нужна! Вон уже кто-то споткнулся.
+< kette:1|Ich hänge die Lichterkette wieder [auf/ab/aus].|I'll hang the string lights back [up/down/off].|Знову повішу гірлянду.|Снова повешу гирлянду.|повісити → auf|повесить → auf|повісити → up|повесить → up
+- Gut, ich mache sie ab.|загасити → aus|погасить → aus
+~ Okay, I'll put out it.|put it out|put it out
+Q Alle fragen, wer das hier so schön gemacht hat. Erzähl ruhig!|Everyone's asking who made it so nice here. Go on, tell them!|Усі питають, звідки така краса. Розказуй!|Все спрашивают, откуда такая красота. Рассказывай!
+E feuer|Zuerst habe ich das Lagerfeuer [angezündet/anzünden/anzünde].|First I [lit/light/lighting] the campfire.|Спочатку — запалене багаття.|Сначала — разожжённый костёр.|habe + angezündet|habe + angezündet|light → lit|light → lit
+E topf|Danach habe ich die Suppe [aufgewärmt/aufwärmen/aufwärmt].|After that I [heated/heat/heating] up the soup.|Потім — гарячий суп.|Потом — горячий суп.|habe + aufgewärmt|habe + aufgewärmt|минулий час: heated|прошедшее время: heated
+V Weil / man die Stufen / nicht sah, / habe ich / eine Lichterkette / aufgehängt.|Since / you couldn't / see the steps, / I / hung up / some string lights.|Сходинок не було видно — тепер там висить гірлянда.|Ступенек не было видно — теперь там висит гирлянда.|aufgehangen|повісити щось → aufgehängt|повесить что-то → aufgehängt|hanged up|про речі: hung up|о вещах: hung up
+Z Setz dich ans Feuer! Der erste Teller Suppe gehört dir.|Have a seat by the fire! The first bowl of soup is yours.|Сідай до вогню! Перша тарілка супу — твоя.|Садись к огню! Первая тарелка супа — твоя.
+
+A B2|festsaal|female-adult-07:Frau Roth|Mrs. Roth|Goldene Hochzeit|Golden anniversary|#565169|0
+O leuchter|der Kronleuchter|licht|1|pp=.307,.11/.692,.11/.378,.22/.63,.22;r=2.8;s=.9;w=.8;g=1.4
+O kerzen|=die Kerzen/the candles/свічки/свечи@.21,.45|feuer|0|p=.21,.44;fl=.2015,.432/.2125,.428/.291,.437/.3005,.427/.3095,.44/.325,.437/.121,.452/.131,.44;fh=.16;funken=0;klang=0;r=1.9;s=.7;w=.2;g0=1;g1=1;g=1
+O mikro|das Mikrofon|ton|1|ringe=1;klang=luefter;n=5
+O gitarre|=die Gitarre/the guitar/гітара/гитара@.79,.66|ding|0|n=gitarre;p=.775,.82;gr=1.05
+O gitarre2|-|ding|0|n=gitarre;p=.50,.78;gr=1.05
+I Fünfzig Jahre verheiratet! Meine Eltern ahnen nichts, und in zehn Minuten sind sie da.|Married for fifty years! My parents don't suspect a thing, and they'll be here in ten minutes.|П’ятдесят років разом! Батьки нічого не підозрюють, а за десять хвилин вони вже тут.|Пятьдесят лет вместе! Родители ничего не подозревают, а через десять минут они уже здесь.
+S mikro
+B Hören Sie dieses Brummen? So kann doch niemand eine Rede halten!|Do you hear that humming? Nobody can give a speech like this!|Чуєте це гудіння? Так же ніхто не зможе виголосити промову!|Слышите это гудение? Так же никто не сможет произнести речь!
++ mikro:0|Am besten schalte ich das Mikrofon erst mal ab.|I'd better shut the mic off for now.|Краще поки вимкну мікрофон.|Лучше пока выключу микрофон.
+= mikro:1.8|Am besten drehe ich das Mikrofon voll auf.|I'd better turn the mic all the way up.|Краще увімкну мікрофон на повну.|Лучше включу микрофон на полную.
+! Autsch, meine Ohren! Jetzt wissen sogar die Nachbarn Bescheid.|Ouch, my ears! Now even the neighbors know.|Ой, мої вуха! Тепер навіть сусіди в курсі.|Ой, мои уши! Теперь даже соседи в курсе.
+< mikro:0|Entschuldigung, ich schalte es sofort [ab/ein/zu].|Sorry, I'll shut it [off/on/up] right away.|Вибачте, зараз же вимкну.|Извините, сейчас же выключу.|вимкнути → ab|выключить → ab|вимкнути → off|выключить → off
+- Am besten schalte ich den Mikrofon erst mal ab.|das Mikrofon → das|das Mikrofon → das
+~ I'd better to shut the mic off for now.|had better, без to|had better, без to
+S kerzen
+B Nur elektrisches Licht wirkt so kühl. Auf den Tischen fehlt noch etwas.|Electric light alone feels so cold. The tables still need something.|Саме електричне світло таке холодне. На столах чогось бракує.|Одно электричество выглядит так холодно. На столах чего-то не хватает.
++ kerzen:1|Sie haben recht, ich zünde die Kerzen an.|You're right, I'll light the candles.|Ваша правда, запалю свічки.|Вы правы, зажгу свечи.
+= leuchter:0|Sie haben recht, ich schalte die Kronleuchter aus.|You're right, I'll switch off the chandeliers.|Ваша правда, вимкну люстри.|Вы правы, выключу люстры.
+! So dunkel? Da findet ja keiner mehr die Torte!|This dark? No one's going to find the cake!|Так темно? Та ніхто й торта не знайде!|Так темно? Да никто и торта не найдёт!
+< leuchter:1|Gut, ich schalte sie wieder [ein/aus/ab].|All right, I'll switch them back [on/off/in].|Добре, знову увімкну їх.|Хорошо, снова включу их.|увімкнути → ein|включить → ein|увімкнути → on|включить → on
+- Sie haben recht, ich zünde den Kerzen an.|що? → die Kerzen|что? → die Kerzen
+~ You're right, I'll lighten the candles.|запалити → light|зажечь → light
+S gitarre|0
+B Nach den Reden spielt mein Sohn. Stellen Sie seine Gitarre so hin, dass niemand darüber fällt?|My son's playing after the speeches. Could you put his guitar somewhere no one will trip over it?|Після промов грає мій син. Поставте його гітару так, щоб ніхто не перечепився, гаразд?|После речей играет мой сын. Поставьте его гитару так, чтобы никто не споткнулся, хорошо?
++ gitarre:1|Ich stelle sie neben das Klavier.|I'll stand it next to the piano.|Поставлю її біля піаніно.|Поставлю её рядом с пианино.
+= gitarre2:1|Ich stelle sie mitten auf die Tanzfläche.|I'll put it in the middle of the dance floor.|Поставлю її посеред танцполу.|Поставлю её посреди танцпола.
+! Mitten auf die Tanzfläche? Da tanzt sie ja als Erste!|The middle of the dance floor? Is it going to dance?|Посеред танцполу? То вона танцюватиме перша!|Посреди танцпола? Так она первой и станцует!
+< gitarre2:0|Stimmt, da räume ich sie besser wieder [weg/ein/auf].|Good point, I'll get it [out of/into/onto] the way.|Справді, краще приберу її звідти.|Верно, лучше уберу её оттуда.|прибрати → weg|убрать → weg|не заважати → out of the way|не мешать → out of the way
+- Ich stelle sie neben dem Klavier.|куди? → neben das Klavier|куда? → neben das Klavier
+~ I'll stand it next the piano.|next to|next to
+S leuchter
+B Sie parken schon! Könnten wir das große Licht etwas dämpfen? Es soll feierlich aussehen.|They're parking! Could we soften the big lights a little? It should feel special.|Вони вже паркуються! Може, трохи приглушимо світло? Хай буде урочисто.|Они уже паркуются! Может, немного приглушим свет? Пусть будет торжественно.
++ leuchter:.35|Natürlich, ich drehe es etwas herunter.|Of course, I'll turn them down a bit.|Звісно, трохи його притишу.|Конечно, немного его убавлю.
+= kerzen:0|Natürlich, ich puste die Kerzen aus.|Of course, I'll blow out the candles.|Звісно, задую свічки.|Конечно, задую свечи.
+! Ach nein, die Kerzen waren doch das Schönste!|Oh no, the candles were the best part!|Ой ні, свічки ж були найгарніші!|Ой нет, свечи же были красивее всего!
+< kerzen:1|Ich zünde sie sofort wieder [an/aus/ab].|I'll light them right back [up/out/down].|Одразу запалю їх знову.|Сразу зажгу их снова.|запалити → an|зажечь → an|запалити → up|зажечь → up
+- Natürlich, ich drehe ihn etwas herunter.|das Licht → es|das Licht → es
+~ Of course, I'll turn down them a bit.|turn them down|turn them down
+Q Sie haben vor Freude geweint! Und mein Vater möchte wissen, wie Sie das geschafft haben.|They cried happy tears! And my dad wants to know how you pulled it off.|Вони плакали від щастя! І тато хоче знати, як це вам вдалося.|Они плакали от счастья! И папа хочет знать, как вам это удалось.
+E mikro|Zuerst habe ich das Mikrofon [abgeschaltet/abschalten/abschaltet].|First I [shut/shuts/shutting] off the mic.|Спочатку — вимкнений мікрофон.|Сначала — выключенный микрофон.|habe + abgeschaltet|habe + abgeschaltet|shut — shut — shut|shut — shut — shut
+E gitarre|Dann habe ich die Gitarre neben das Klavier [gestellt/stellen/gestanden].|Then I [stood/stand/standing] the guitar next to the piano.|Потім — гітара біля піаніно.|Потом — гитара рядом с пианино.|stellen → gestellt|stellen → gestellt|stand → stood|stand → stood
+V Kurz bevor / Sie / kamen, / habe ich / das Licht / heruntergedreht.|Right before / you / got here, / I / turned down / the lights.|Перед самим вашим приходом світло стало м’якшим.|Перед самым вашим приходом свет стал мягче.|herunterdrehen|habe + heruntergedreht|habe + heruntergedreht|turn down|минулий час: turned down|прошедшее время: turned down
+Z Auf die nächsten fünfzig Jahre! Und auf Sie!|Here's to the next fifty years! And to you!|За наступні п’ятдесят років! І за вас!|За следующие пятьдесят лет! И за вас!
+
+A B1|kellerstrom|construction-male-02:Herr Baumann|Mr. Baumann|Stromausfall|Blackout|#262d42|1
+O taschenlampe|die Taschenlampe|taschenlampe|0|w=.1;r=1.25;s=1.7
+O strom|der Sicherungskasten|licht|0|bei=die Glühbirne;r=3.4;s=1;w=.8;neon=1;g=1.4;g0=.25
+O wasser|das Rohr|wasser|1|h=1.75;b=.1;gr=.085;lache=1;klang=tropfen
+O heizung|die Heizung|feuer|0|p=.735,.665;r=1.3;s=1.6;w=.08;funken=0;g0=.8;g1=1.15;g=.9;laut=.5
+I Das ganze Haus ist dunkel, und oben warten vierzig Gäste aufs Essen! Hast du eine Idee?|The whole building's dark, and forty guests are waiting for dinner upstairs! Any ideas?|В усьому будинку темно, а нагорі сорок гостей чекають на вечерю! Є ідеї?|Во всём доме темно, а наверху сорок гостей ждут ужин! Есть идеи?
+S taschenlampe
+B Ich sehe die Hand vor Augen nicht. Irgendwo hier liegt eine Taschenlampe.|I can't see my hand in front of my face. There's a flashlight here somewhere.|Темно, хоч в око стрель. Десь тут лежить ліхтарик.|Темно, хоть глаз выколи. Где-то здесь лежит фонарик.
++ taschenlampe:1|Gefunden! Ich mache sie an.|Found it! I'll turn it on.|Є! Вмикаю.|Есть! Включаю.
+= wasser:1.9|Gefunden! Ich drehe den Hahn auf.|Found it! I'll open up the valve.|Є! Відкручую кран.|Есть! Откручиваю кран.
+! Das war der Wasserhahn! Jetzt habe ich nasse Füße.|That was the water valve! Now my feet are wet.|То був водяний кран! Тепер у мене мокрі ноги.|Это был водяной кран! Теперь у меня мокрые ноги.
+< wasser:1|Ich drehe den Hahn wieder ein Stück [zu/auf/an].|I'll turn the valve back [down/up/on] a bit.|Трохи прикручу кран.|Немного прикручу кран.|менше води → zu|меньше воды → zu|менше води → down|меньше воды → down
+- Gefunden! Ich mache ihn an.|die Taschenlampe → sie|die Taschenlampe → sie
+~ Found it! I'll turn on it.|turn it on|turn it on
+S strom
+B Bestimmt ist nur die Sicherung rausgeflogen.|It's probably just a tripped breaker.|Мабуть, просто вибило запобіжник.|Наверное, просто выбило предохранитель.
++ strom:1|Dann schalte ich sie wieder ein.|Then I'll flip it back on.|Тоді увімкну його знову.|Тогда включу его снова.
+= taschenlampe:0|Dann schalte ich die Taschenlampe aus.|Then I'll switch off the flashlight.|Тоді вимкну ліхтарик.|Тогда выключу фонарик.
+! Bloß nicht! Im Dunkeln fasse ich den Kasten nicht an.|Don't! I'm not touching that box in the dark.|Тільки не це! У темряві я до щитка не торкнуся.|Только не это! В темноте я к щитку не прикоснусь.
+< taschenlampe:1|Ich schalte die Taschenlampe wieder [ein/aus/auf].|I'll switch the flashlight back [on/off/up].|Знову увімкну ліхтарик.|Снова включу фонарик.|увімкнути → ein|включить → ein|увімкнути → on|включить → on
+- Dann ich schalte sie wieder ein.|dann + дієслово: schalte ich|dann + глагол: schalte ich
+~ Then I'll flip back on it.|flip it back on|flip it back on
+S wasser
+B Licht! Aber was tropft denn da die ganze Zeit?|We have light! But what's that dripping sound?|Є світло! А що ж там весь час капає?|Есть свет! А что же там всё время капает?
++ wasser:0|Das Rohr! Ich drehe das Wasser ab.|The pipe! I'll shut the water off.|Труба! Перекрию воду.|Труба! Перекрою воду.
+= strom:0|Das Rohr! Ich schalte den Strom ab.|The pipe! I'll shut the power off.|Труба! Вимкну струм.|Труба! Отключу ток.
+! Und schon ist es wieder dunkel. Hörst du die Gäste schimpfen?|And we're back in the dark. Do you hear the guests complaining?|І знову темно. Чуєш, як гості обурюються?|И снова темно. Слышишь, как гости возмущаются?
+< strom:1|Den Strom schalte ich gleich wieder [ein/aus/ab].|I'll turn the power right back [on/off/down].|Струм зараз увімкну знову.|Ток сейчас включу снова.|увімкнути → ein|включить → ein|увімкнути → on|включить → on
+- Das Rohr! Ich drehe dem Wasser ab.|що? → das Wasser|что? → das Wasser
+~ The pipe! I'll shut the water of.|вимкнути → off, дві f|выключить → off, две f
+S heizung
+B Oben frieren sie schon! Die Heizung ist nämlich auch ausgegangen.|They're freezing up there! The furnace went out, too.|Нагорі вже мерзнуть! Бо й опалення вимкнулося.|Наверху уже мёрзнут! Потому что и отопление отключилось.
++ heizung:1|Kein Problem, ich stelle sie wieder an.|No problem, I'll start it back up.|Не біда, увімкну його знову.|Не беда, включу его снова.
+= wasser:1|Kein Problem, ich drehe das Wasser wieder auf.|No problem, I'll turn the water back on.|Не біда, знову відкрию воду.|Не беда, снова открою воду.
+! Sie wollen es warm haben, nicht nass!|They want heat, not a flood!|Їм треба тепла, а не потопу!|Им нужно тепло, а не потоп!
+< wasser:0|Schon gut, ich drehe das Wasser wieder [ab/auf/an].|My bad, I'll shut the water back [off/on/up].|Гаразд, перекрию воду.|Ладно, перекрою воду.|перекрити → ab|перекрыть → ab|перекрити → off|перекрыть → off
+- Kein Problem, ich anstelle sie wieder.|приставка в кінці: stelle … an|приставка в конце: stelle … an
+~ No problem, I'll start back up it.|start it back up|start it back up
+Q Für die Hausverwaltung brauche ich noch einen Bericht. Was hast du der Reihe nach gemacht?|I need a report for the building manager. What did you do, step by step?|Для управління будинку потрібен звіт. Що було зроблено, по порядку?|Для управляющей компании нужен отчёт. Что было сделано, по порядку?
+E strom|Zuerst habe ich die Sicherung wieder [eingeschaltet/einschalten/einschaltet].|First I [flipped/flip/flipping] the breaker back on.|Спочатку — увімкнений запобіжник.|Сначала — включённый предохранитель.|habe + eingeschaltet|habe + eingeschaltet|минулий час: flipped|прошедшее время: flipped
+E wasser|Dann habe ich das Wasser [abgedreht/abdrehen/abdreht].|Then I shut the water [off/on/up].|Потім — перекрита вода.|Потом — перекрытая вода.|habe + abgedreht|habe + abgedreht|вода не тече → off|вода не течёт → off
+V Nachdem / ich das Wasser / abgedreht hatte, / habe ich / die Heizung / angestellt.|After / I had shut off / the water, / I / started up / the furnace.|Спершу — перекрита вода, а тоді вже — опалення.|Сначала — перекрытая вода, а потом уже — отопление.|abgedreht habe|nachdem … hatte|nachdem … hatte|I have shut off|до того → had shut off|до того → had shut off
+Z Vierzig Gäste sagen Danke! Oben steht ein Teller für dich.|Forty guests say thanks! There's a plate waiting for you upstairs.|Сорок гостей дякують! Нагорі на тебе чекає тарілка.|Сорок гостей говорят спасибо! Наверху тебя ждёт тарелка.
+
+# ── «Фотоохота» ──
+# F уровень|место (gasse:x,z,поворот — улица)     I задание газеты de|en|uk|ru
+# S вещи через запятую (как в месте; на улице — слова viertel.js)     B просьба de|en|uk|ru     N чего не хватает неверному снимку uk|ru
+# C вещь или *|подпись de[..]|en[..]|uk|ru|почему de uk|ru|почему en uk|ru     R ответ газеты de|en|uk|ru
+L titel|Welches Foto kommt auf die Titelseite?|Which photo goes on the front page?|Яке фото — на першу сторінку?|Какое фото — на первую полосу?
+
+F A1|oma
+I Hallo, hier ist Vera von der Winterpost! Ich brauche drei Fotos aus einem gemütlichen Wohnzimmer.|Hi, this is Vera from the Winter Post! I need three photos from a cozy living room.|Привіт, це Віра з «Вінтерпосту»! Потрібні три фото із затишної вітальні.|Привет, это Вера из «Винтерпоста»! Нужны три фото из уютной гостиной.
+S der Kuchen
+B Zuerst suche ich etwas Süßes.|First, I'm looking for something sweet.|Спершу шукаю щось солодке.|Сначала ищу что-то сладкое.
+N А мені треба солодке.|А мне нужно сладкое.
+C *|Hier ist etwas [Süßes/Süße/süß]: ein Kuchen.|Here's something [sweet/sweetly/sweets]: a cake.|Ось щось солодке: пиріг.|Вот что-то сладкое: пирог.|etwas + Süßes|etwas + Süßes|something + sweet|something + sweet
+R Mmh! Jetzt habe ich Hunger.|Mmm! Now I'm hungry.|М-м! Тепер і мені хочеться їсти.|М-м! Теперь и мне хочется есть.
+S das Kissen,das Sofa,der Sessel,der Teppich
+B Und jetzt etwas Weiches, bitte.|And now something soft, please.|А тепер щось м’яке, будь ласка.|А теперь что-нибудь мягкое, пожалуйста.
+N А має бути м’яке.|А должно быть мягкое.
+C *|Hier ist etwas [Weiches/Weiche/weich] für kalte Abende.|Here's something [soft/softly/softness] for cold evenings.|Ось щось м’яке для холодних вечорів.|Вот что-то мягкое для холодных вечеров.|etwas + Weiches|etwas + Weiches|something + soft|something + soft
+R Da will man sich gleich hinlegen!|Makes me want to lie down!|Так і хочеться прилягти!|Так и хочется прилечь!
+S das Klavier,das Radio
+B Zum Schluss etwas, das Musik macht.|Last one: something that makes music.|Наостанок — щось, від чого лунає музика.|Напоследок — что-то, от чего звучит музыка.
+N Музики від цього не буде.|Музыки от этого не будет.
+C das Klavier|Das ist ein Klavier, [das/der/die] immer noch gut klingt.|This is a piano [that/who/what] still sounds great.|Це піаніно, яке й досі гарно звучить.|Это пианино, которое до сих пор хорошо звучит.|das Klavier → das|das Klavier → das|річ → that|вещь → that
+C das Radio|Das ist ein Radio, [das/der/die] den ganzen Tag läuft.|This is a radio [that/who/what] plays all day long.|Це радіо, яке грає цілий день.|Это радио, которое играет весь день.|das Radio → das|das Radio → das|річ → that|вещь → that
+R Perfekt, das kommt in die Zeitung!|Perfect, that's going in the paper!|Чудово, це піде в газету!|Отлично, это пойдёт в газету!
+
+F A2|gasse:0,.6,0
+I Hier Vera! Heute zeigen wir unsere kleine Straße. Schau dich gut um!|It's Vera! Today we're showing off our little street. Take a good look around!|Це Віра! Сьогодні показуємо нашу вуличку. Роздивись добре!|Это Вера! Сегодня показываем нашу улочку. Оглядись хорошенько!
+S rad
+B Ich suche etwas Rotes mit zwei Rädern.|I'm looking for something red with two wheels.|Шукаю щось червоне на двох колесах.|Ищу что-то красное на двух колёсах.
+N Де ж два колеса?|Где же два колеса?
+C *|Hier ist etwas [Rotes/Rote/rot]: ein Fahrrad im Schnee.|Here's something [red/redly/reds]: a bike in the snow.|Ось щось червоне: велосипед у снігу.|Вот что-то красное: велосипед в снегу.|etwas + Rotes|etwas + Rotes|something + red|something + red
+R Rot auf Weiß, das leuchtet!|Red on white, that really pops!|Червоне на білому — аж сяє!|Красное на белом — аж сияет!
+S mann
+B Jetzt jemanden, der im Frühling verschwindet.|Now someone who'll be gone by spring.|Тепер когось, хто навесні зникне.|Теперь кого-то, кто весной исчезнет.
+N Навесні це буде на місці.|Весной это будет на месте.
+C *|Das ist ein Schneemann, [der/den/das] im Frühling verschwindet.|This is a snowman [that/what/whose] will be gone by spring.|Це сніговик, який навесні зникне.|Это снеговик, который весной исчезнет.|der Schneemann → der|der Schneemann → der|a snowman → that|a snowman → that
+R Der Arme! Unsere Leser werden ihn lieben.|Poor guy! Our readers will love him.|Бідолаха! Читачі його полюблять.|Бедняга! Читатели его полюбят.
+S bank
+B Und etwas, auf dem man sich ausruhen kann.|And something you can rest on.|І щось, на чому можна відпочити.|И что-то, на чём можно отдохнуть.
+N На цьому не відпочинеш.|На этом не отдохнёшь.
+C *|Das ist eine Bank, auf [der/die/dem] man sich ausruhen kann.|This is a bench you can rest [on/in/at].|Це лавка, на якій можна відпочити.|Это скамейка, на которой можно отдохнуть.|де? auf + die Bank → der|где? auf + die Bank → der|на чому? → on|на чём? → on
+R Danke! Und zieh dich warm an.|Thanks! And stay warm out there.|Дякую! І вдягайся тепліше.|Спасибо! И одевайся теплее.
+
+F A2|uhrmacher
+I Vera hier! Auf Seite drei geht es heute um die Zeit. Geh bitte zum Uhrmacher!|Vera here! Page three is all about time today. Head over to the watchmaker's!|Це Віра! Третя сторінка сьогодні — про час. Зазирни до годинникаря!|Это Вера! Третья страница сегодня — о времени. Загляни к часовщику!
+S der Wecker
+B Ich brauche etwas Lautes, das morgens alle weckt.|I need something loud that wakes everyone up in the morning.|Потрібне щось гучне, що вранці всіх будить.|Нужно что-то громкое, что утром всех будит.
+N Цим нікого не розбудиш.|Этим никого не разбудишь.
+C *|Das ist ein Wecker, [der/die/das] die ganze Straße weckt.|This is an alarm clock [that/who/what] wakes up the whole street.|Це будильник, який будить усю вулицю.|Это будильник, который будит всю улицу.|der Wecker → der|der Wecker → der|річ → that|вещь → that
+R Ich höre ihn bis in die Redaktion!|I can hear it all the way in the newsroom!|Чую його аж у редакції!|Слышу его аж в редакции!
+S die Armbanduhr
+B Jetzt etwas Kleines, das man am Arm trägt.|Now something small that you wear on your wrist.|Тепер щось маленьке, що носять на руці.|Теперь что-то маленькое, что носят на руке.
+N На руку це не вдягнеш.|На руку это не наденешь.
+C *|Das ist eine Uhr, [die/der/das] man am Arm trägt.|This is a watch you wear [on/in/at] your wrist.|Це годинник, який носять на руці.|Это часы, которые носят на руке.|die Uhr → die|die Uhr → die|на руці → on|на руке → on
+R Schick! So eine will ich auch.|Fancy! I want one, too.|Стильно! Я теж такий хочу.|Стильно! Я тоже такие хочу.
+S die Schere
+B Und etwas Scharfes, mit dem man schneidet.|And something sharp that you cut with.|І щось гостре, чим ріжуть.|И что-то острое, чем режут.
+N Цим не ріжуть.|Этим не режут.
+C *|Das ist eine Schere, mit [der/die/dem] man Papier schneidet.|These are scissors you cut paper [with/by/from].|Це ножиці, якими ріжуть папір.|Это ножницы, которыми режут бумагу.|mit + die Schere → der|mit + die Schere → der|чим? → with|чем? → with
+R Ein scharfes Bild! In jeder Hinsicht.|A sharp picture! In every way.|Гостре фото! В усіх сенсах.|Острое фото! Во всех смыслах.
+
+F B1|gasse:0,-61,0
+I Vera hier! Der Marktplatz kommt auf die Titelseite. Geh ruhig ein bisschen herum!|Vera here! The market square is our cover story. Feel free to walk around!|Це Віра! Ринкова площа — на першу сторінку. Походи там трохи!|Это Вера! Рыночная площадь — на первую полосу. Походи там немного!
+S rh
+B Ich suche etwas, das älter als dreihundert Jahre ist.|I'm looking for something that's more than three hundred years old.|Шукаю щось, чому понад триста років.|Ищу что-то, чему больше трёхсот лет.
+N Триста років? Замолоде.|Триста лет? Слишком молодое.
+C *|Das ist ein Rathaus, [das/der/die] fünfhundert Jahre alt ist.|This is a city hall [that/who/what] is five hundred years old.|Це ратуша, якій п’ятсот років.|Это ратуша, которой пятьсот лет.|das Rathaus → das|das Rathaus → das|будівля → that|здание → that
+R Fünfhundert Jahre und kein bisschen müde!|Five hundred years old and still going strong!|П’ятсот років, а виглядає чудово!|Пятьсот лет, а выглядит отлично!
+S brunnen
+B Jetzt etwas Nasses, in das man Münzen wirft.|Now something wet that people throw coins into.|Тепер щось мокре, куди кидають монети.|Теперь что-то мокрое, куда бросают монеты.
+N Монетам тут не місце.|Монетам тут не место.
+C *|Das ist ein Brunnen, in [den/dem/das] man Münzen wirft.|This is a fountain people throw coins [into/onto/up].|Це фонтан, у який кидають монети.|Это фонтан, в который бросают монеты.|куди? in + der Brunnen → den|куда? in + der Brunnen → den|куди? → into|куда? → into
+R Hast du dir auch etwas gewünscht?|Did you make a wish, too?|А бажання загадуєш?|А желание загадываешь?
+S tanne
+B Und etwas Leuchtendes, das man von überall sieht.|And something bright that you can see from everywhere.|І щось сяйливе, що видно звідусіль.|И что-то сияющее, что видно отовсюду.
+N Звідусіль видно не це.|Отовсюду видно не это.
+C *|Das ist etwas [Leuchtendes/Leuchtende/leuchtend], das acht Meter hoch ist.|This is something [bright/brightly/brightness] that's twenty-six feet tall.|Це щось сяйливе заввишки вісім метрів.|Это что-то сияющее высотой восемь метров.|etwas + Leuchtendes|etwas + Leuchtendes|something + bright|something + bright
+R Wunderschön! Die Druckerei wartet schon.|Gorgeous! The printer's already waiting.|Краса! Друкарня вже чекає.|Красота! Типография уже ждёт.
+
+F A1|fruehstueck
+I Guten Morgen, hier ist Vera! Unsere Leser frühstücken gern. Was gibt es bei dir?|Good morning, it's Vera! Our readers love breakfast. What have you got?|Доброго ранку, це Віра! Наші читачі люблять снідати. Що там у тебе?|Доброе утро, это Вера! Наши читатели любят завтракать. Что там у тебя?
+S die Kaffeekanne,die Tasse
+B Ich brauche etwas Warmes zum Trinken.|I need something warm to drink.|Потрібне щось тепле, щоб пити.|Нужно что-то тёплое, чтобы пить.
+N Теплого тут не нап’єшся.|Тёплого тут не попьёшь.
+C *|Hier ist etwas [Warmes/Warme/warm] zum Trinken.|Here's something [warm/warmly/warmth] to drink.|Ось щось тепле, щоб пити.|Вот что-то тёплое, чтобы пить.|etwas + Warmes|etwas + Warmes|something + warm|something + warm
+R Ich rieche den Kaffee bis hier!|I can smell the coffee from here!|Аж тут чую запах кави!|Аж здесь чувствую запах кофе!
+S die Brezel
+B Jetzt etwas Salziges aus Bayern.|Now something salty from Bavaria.|Тепер щось солоне з Баварії.|Теперь что-то солёное из Баварии.
+N Солоне з Баварії — не це.|Солёное из Баварии — не это.
+C *|Hier ist etwas [Salziges/Salzige/salzig]: eine Brezel.|Here's something [salty/salt/saltily]: a pretzel.|Ось щось солоне: брецель.|Вот что-то солёное: брецель.|etwas + Salziges|etwas + Salziges|something + salty|something + salty
+R Da fehlt nur noch die Butter.|All it needs is butter.|Бракує лише масла.|Не хватает только масла.
+S das Ei
+B Und etwas, das man fünf Minuten kocht.|And something you boil for five minutes.|І щось, що варять п’ять хвилин.|И что-то, что варят пять минут.
+N П’ять хвилин варять не це.|Пять минут варят не это.
+C *|Das ist ein Ei, [das/der/die] fünf Minuten gekocht hat.|This is an egg [that/who/what] cooked for five minutes.|Це яйце, яке варилося п’ять хвилин.|Это яйцо, которое варилось пять минут.|das Ei → das|das Ei → das|річ → that|вещь → that
+R Weich gekocht, genau wie ich es mag!|Soft-boiled, just how I like it!|Некруте, саме як я люблю!|Всмятку, как я люблю!
+
+F B1|werkstatt
+I Vera von der Winterpost! Unser Thema heute: Handwerk. Such mir drei Motive in der Werkstatt!|Vera from the Winter Post! Today's topic: working with your hands. Find me three shots in the workshop!|Віра з «Вінтерпосту»! Тема дня — ремесло. Знайди три кадри в майстерні!|Вера из «Винтерпоста»! Тема дня — ремесло. Найди три кадра в мастерской!
+S der Reifen
+B Zuerst etwas Rundes aus Gummi.|First, something round made of rubber.|Спершу щось кругле з гуми.|Сначала что-то круглое из резины.
+N Потрібне кругле.|Нужно круглое.
+C *|Hier ist etwas [Rundes/Runde/rund] aus Gummi: ein Reifen.|Here's something [round/roundly/rounds] made of rubber: a tire.|Ось щось кругле з гуми: шина.|Вот что-то круглое из резины: шина.|etwas + Rundes|etwas + Rundes|something + round|something + round
+R Eine runde Sache!|We're on a roll!|Усе йде як по маслу!|Всё идёт как по маслу!
+S die Säge
+B Jetzt etwas Scharfes, womit man Holz schneidet.|Now something sharp that you cut wood with.|Тепер щось гостре, чим ріжуть дерево.|Теперь что-то острое, чем режут дерево.
+N Дерево цим не розріжеш.|Дерево этим не распилишь.
+C *|Das ist eine Säge, mit [der/die/dem] man Holz schneidet.|This is a saw, [which/who/what] is used to cut wood.|Це пилка, якою ріжуть дерево.|Это пила, которой режут дерево.|mit + die Säge → der|mit + die Säge → der|річ, після коми → which|вещь, после запятой → which
+R Vorsicht mit den Fingern!|Watch your fingers!|Бережи пальці!|Береги пальцы!
+S der Helm
+B Und etwas, das den Kopf schützt.|And something that protects your head.|І щось, що захищає голову.|И что-то, что защищает голову.
+N Голову це не врятує.|Голову это не спасёт.
+C *|Das ist ein Helm, ohne [den/der/dem] hier niemand arbeitet.|This is a helmet nobody works here [without/with/by].|Це каска, без якої тут ніхто не працює.|Это каска, без которой здесь никто не работает.|ohne + Akk.: der → den|ohne + Akk.: der → den|без чого? → without|без чего? → without
+R Sicher ist sicher. Danke!|Better safe than sorry. Thanks!|Обережність не завадить. Дякую!|Осторожность не помешает. Спасибо!
+
+F A2|tierladen
+I Hallo, Vera hier! Unsere Kinderseite braucht Tiere. Schleich dich leise an!|Hi, Vera here! Our kids' page needs animals. Sneak up quietly!|Привіт, це Віра! Дитячій сторінці потрібні тварини. Підкрадайся тихо!|Привет, это Вера! Детской странице нужны животные. Подкрадывайся тихо!
+S der Fisch
+B Ich suche jemanden, der nie ein Wort sagt.|I'm looking for someone who never says a word.|Шукаю когось, хто ніколи не каже ані слова.|Ищу кого-то, кто никогда не говорит ни слова.
+N Шукай когось мовчазнішого.|Ищи кого-то помолчаливее.
+C *|Das ist ein Fisch, [der/den/dem] nie ein Wort sagt.|This is a fish [that/what/whose] never says a word.|Це рибка, яка ніколи не каже ані слова.|Это рыбка, которая никогда не говорит ни слова.|der Fisch → der|der Fisch → der|a fish → that|a fish → that
+R Der ideale Interviewpartner!|The perfect interview guest!|Ідеальний гість для інтерв’ю!|Идеальный гость для интервью!
+S die Schildkröte
+B Jetzt jemanden, der sein Haus immer dabeihat.|Now someone who always brings their house along.|Тепер когось, хто завжди має дім із собою.|Теперь кого-то, у кого дом всегда с собой.
+N Дому з собою тут немає.|Дома с собой тут нет.
+C *|Das ist eine Schildkröte, [die/der/das] nie umziehen muss.|This is a turtle [that/what/whose] never has to move.|Це черепаха, якій не треба переїжджати.|Это черепаха, которой не нужно переезжать.|die Schildkröte → die|die Schildkröte → die|a turtle → that|a turtle → that
+R So spart man sich die Miete!|That's one way to save on rent!|Отак і заощаджують на оренді!|Вот так и экономят на аренде!
+S die Katze
+B Und etwas Weiches, das schnurrt.|And something soft that purrs.|І щось м’яке, що муркоче.|И что-то мягкое, что мурлычет.
+N Це не муркоче.|Это не мурлычет.
+C *|Hier ist etwas [Weiches/Weiche/weich], das laut schnurrt.|Here's something [soft/softly/softness] that purrs loudly.|Ось щось м’яке, що голосно муркоче.|Вот что-то мягкое, что громко мурлычет.|etwas + Weiches|etwas + Weiches|something + soft|something + soft
+R Die ganze Redaktion ist verliebt!|The whole newsroom is in love!|Уся редакція закохалась!|Вся редакция влюбилась!
+
+F B1|fundbuero
+I Vera von der Winterpost! Im Fundbüro warten hundert Geschichten. Zeig mir drei davon!|Vera from the Winter Post! The lost and found is full of stories. Show me three!|Віра з «Вінтерпосту»! У бюро знахідок чекає сотня історій. Покажи три!|Вера из «Винтерпоста»! В бюро находок ждёт сотня историй. Покажи три!
+S die Brille
+B Etwas, ohne das jemand gerade schlecht sieht.|Something that somebody can't see well without.|Щось, без чого хтось зараз погано бачить.|Что-то, без чего кто-то сейчас плохо видит.
+N Бачити це не допоможе.|Видеть это не поможет.
+C *|Das ist eine Brille, ohne [die/der/das] jemand schlecht sieht.|These are glasses somebody can't see well [without/with/by].|Це окуляри, без яких хтось погано бачить.|Это очки, без которых кто-то плохо видит.|ohne + Akk.: die Brille → die|ohne + Akk.: die Brille → die|без чого? → without|без чего? → without
+R Hoffentlich findet er den Weg zum Fundbüro!|I hope he can find his way there!|Сподіваюся, він знайде туди дорогу!|Надеюсь, он найдёт туда дорогу!
+S der Schlüssel
+B Jetzt etwas Kleines aus Metall.|Now something small made of metal.|Тепер щось маленьке з металу.|Теперь что-то маленькое из металла.
+N Маленьке й металеве — не це.|Маленькое и металлическое — не это.
+C *|Hier ist etwas [Kleines/Kleine/klein], das eine Tür öffnet.|Here's something [small/smallest/smallness] that opens a door.|Ось щось маленьке, що відчиняє двері.|Вот что-то маленькое, что открывает дверь.|etwas + Kleines|etwas + Kleines|something + small|something + small
+R Fragt sich nur, welche Tür.|The question is which door.|Питання лиш — які двері.|Вопрос лишь — какую дверь.
+S der Teddybär
+B Und jemanden, den ein Kind sehr vermisst.|And someone a child is really missing.|І когось, за ким дуже сумує дитина.|И кого-то, по кому очень скучает ребёнок.
+N За цим дитина не плаче.|По этому ребёнок не плачет.
+C *|Das ist ein Teddybär, [den/der/dem] ein Kind verloren hat.|This is a teddy bear [that/what/whose] a kid lost.|Це ведмедик, якого загубила дитина.|Это мишка, которого потерял ребёнок.|кого? der Bär → den|кого? der Bär → den|a teddy bear → that|a teddy bear → that
+R Den bringen wir nach Hause, versprochen!|We'll get him home, I promise!|Ми повернемо його додому, обіцяю!|Мы вернём его домой, обещаю!
+
+F A2|markt
+I Vera hier! Auf dem Markt ist es so bunt. Bring mir Farbe in die Zeitung!|Vera here! The market's so colorful. Bring some color to my paper!|Це Віра! На ринку так барвисто. Додай фарб моїй газеті!|Это Вера! На рынке так ярко. Добавь красок моей газете!
+S die Orange,die Tomate,der Apfel
+B Ich brauche etwas Rundes und Gesundes.|I need something round and healthy.|Потрібне щось кругле й корисне.|Нужно что-то круглое и полезное.
+N Або не кругле, або не їстівне.|Или не круглое, или не съедобное.
+C *|Hier ist etwas [Rundes/Runde/rund], das sehr gesund ist.|Here's something [round/roundly/rounds] that's very healthy.|Ось щось кругле й дуже корисне.|Вот что-то круглое и очень полезное.|etwas + Rundes|etwas + Rundes|something + round|something + round
+R Vitamine für die Titelseite!|Vitamins for the front page!|Вітаміни на першу сторінку!|Витамины на первую полосу!
+S die Karotte
+B Jetzt etwas Langes, das Hasen lieben.|Now something long that rabbits love.|Тепер щось довге, що люблять зайці.|Теперь что-то длинное, что любят зайцы.
+N Зайці вибрали б інше.|Зайцы выбрали бы другое.
+C *|Das ist eine Karotte, [die/der/das] alle Hasen lieben.|This is a carrot, [which/who/what] every rabbit loves.|Це морквина, яку люблять усі зайці.|Это морковка, которую любят все зайцы.|die Karotte → die|die Karotte → die|річ, після коми → which|вещь, после запятой → which
+R Unser Schneemann braucht auch noch eine!|Our snowman needs one, too!|Нашому сніговику теж така потрібна!|Нашему снеговику тоже такая нужна!
+S die Waage
+B Und etwas, womit man Obst wiegt.|And something you weigh fruit with.|І щось, чим зважують фрукти.|И что-то, чем взвешивают фрукты.
+N Цим не зважиш.|Этим не взвесишь.
+C *|Das ist eine Waage, auf [die/der/dem] man das Obst legt.|This is a scale you put the fruit [on/in/at].|Це ваги, на які кладуть фрукти.|Это весы, на которые кладут фрукты.|куди? auf + die Waage → die|куда? auf + die Waage → die|на що? → on|на что? → on
+R Das Foto hat Gewicht. Danke!|That photo carries weight. Thanks!|Вагоме фото. Дякую!|Весомое фото. Спасибо!
+
+F B1|hobbyraum
+I Vera hier! Wir fragen: Was macht die Stadt nach Feierabend? Such Beweise!|Vera here! We're asking what this town does after work. Find some evidence!|Це Віра! Питаємо: що робить місто після роботи? Шукай докази!|Это Вера! Спрашиваем: чем занят город после работы? Ищи улики!
+S die Gitarre
+B Zuerst etwas mit sechs Saiten.|First, something with six strings.|Спершу щось із шістьма струнами.|Сначала что-то с шестью струнами.
+N Шести струн тут немає.|Шести струн тут нет.
+C *|Das ist eine Gitarre, auf [der/die/dem] jeden Abend gespielt wird.|This is a guitar [that/who/what] gets played every night.|Це гітара, на якій грають щовечора.|Это гитара, на которой играют каждый вечер.|auf + die Gitarre → der|auf + die Gitarre → der|річ → that|вещь → that
+R Die Nachbarn kennen bestimmt schon jedes Lied.|I bet the neighbors know every song by now.|Сусіди, мабуть, знають уже всі пісні.|Соседи, наверное, знают уже все песни.
+S der Fußball
+B Jetzt etwas Rundes, das ins Tor gehört.|Now something round that belongs in a goal.|Тепер щось кругле, чому місце у воротах.|Теперь что-то круглое, чему место в воротах.
+N У ворота це не заб’єш.|В ворота это не забьёшь.
+C *|Hier ist etwas [Rundes/Runde/rund], das ins Tor gehört.|Here's something [round/roundly/rounds] that belongs in a goal.|Ось щось кругле, чому місце у воротах.|Вот что-то круглое, чему место в воротах.|etwas + Rundes|etwas + Rundes|something + round|something + round
+R Tor! Das Foto ist drin.|Goal! That one's in.|Гол! Фото зараховано.|Гол! Фото засчитано.
+S die Nähmaschine
+B Und etwas, womit man sich ein Kleid näht.|And something you make a dress with.|І щось, чим шиють сукню.|И что-то, чем шьют платье.
+N Сукню цим не пошиєш.|Платье этим не сошьёшь.
+C *|Das ist eine Nähmaschine, mit [der/die/dem] man Kleider näht.|This is a sewing machine you make clothes [with/by/from].|Це швейна машинка, якою шиють сукні.|Это швейная машинка, которой шьют платья.|mit + die Maschine → der|mit + die Maschine → der|чим? → with|чем? → with
+R Vielleicht näht mir jemand einen Rock!|Maybe someone will make me a skirt!|Може, хтось пошиє мені спідницю!|Может, кто-нибудь сошьёт мне юбку!
+
+F B2|museum
+I Vera hier, Kulturseite! Drei Fotos aus dem Museum, aber bitte nicht das Übliche.|Vera here, culture section! Three photos from the museum, but nothing ordinary, please.|Це Віра, сторінка культури! Три фото з музею, тільки не банальні.|Это Вера, страница культуры! Три фото из музея, только не банальные.
+S der Dinosaurier
+B Etwas, das seit Millionen Jahren niemand mehr lebend gesehen hat.|Something nobody has seen alive for millions of years.|Щось, чого мільйони років ніхто не бачив живим.|Что-то, чего миллионы лет никто не видел живым.
+N Мільйони років? Не те.|Миллионы лет? Не то.
+C *|Das ist ein Dinosaurier, [dessen/deren/der] Skelett den ganzen Saal füllt.|This is a dinosaur [whose/who's/which] skeleton fills the whole hall.|Це динозавр, чий скелет займає всю залу.|Это динозавр, чей скелет занимает весь зал.|чий? der → dessen|чей? der → dessen|чий? → whose|чей? → whose
+R Zum Glück ist er schon satt.|Good thing he's already full.|Добре, що він уже ситий.|Хорошо, что он уже сытый.
+S die Rüstung
+B Jetzt etwas Schweres, das ein Ritter getragen hat.|Now something heavy that a knight once wore.|Тепер щось важке, що носив лицар.|Теперь что-то тяжёлое, что носил рыцарь.
+N Лицар цього не носив.|Рыцарь этого не носил.
+C *|Das ist eine Rüstung, in [der/die/dem] ein Ritter geschwitzt hat.|This is a suit of armor a knight once sweated [in/on/at].|Це обладунки, у яких колись пітнів лицар.|Это доспехи, в которых когда-то потел рыцарь.|де? in + die Rüstung → der|где? in + die Rüstung → der|у чому? → in|в чём? → in
+R Und ich beschwere mich über meinen Wintermantel!|And I complain about my winter coat!|А я ще нарікаю на своє зимове пальто!|А я ещё жалуюсь на своё зимнее пальто!
+S die Vase
+B Und etwas Zerbrechliches, das ein Vermögen kostet.|And something fragile that costs a fortune.|І щось крихке, що коштує статки.|И что-то хрупкое, что стоит целое состояние.
+N Крихке — це інше.|Хрупкое — это другое.
+C *|Das ist etwas [Zerbrechliches/Zerbrechliche/zerbrechlich], das ein Vermögen kostet.|This is something [fragile/fragility/fragilely] that costs a fortune.|Це щось крихке, що коштує статки.|Это что-то хрупкое, что стоит целое состояние.|etwas + Zerbrechliches|etwas + Zerbrechliches|something + fragile|something + fragile
+R Bitte ganz langsam zurückgehen!|Now please back away very slowly!|А тепер повільно відійди!|А теперь медленно отойди!
+
+F B1|lesecafe
+I Hier Vera! Wir schreiben über die alte Bibliothek. Leise fotografieren, bitte!|It's Vera! We're writing about the old library. Quiet photos, please!|Це Віра! Пишемо про стару бібліотеку. Фотографуй тихенько!|Это Вера! Пишем о старой библиотеке. Фотографируй тихонько!
+S der Globus
+B Etwas Rundes, auf das die ganze Welt passt.|Something round that the whole world fits on.|Щось кругле, на чому вміщується весь світ.|Что-то круглое, на чём помещается весь мир.
+N Світ сюди не вміститься.|Мир сюда не поместится.
+C *|Das ist ein Globus, auf [dem/den/der] man die ganze Welt sieht.|This is a globe [where/what/who] you can see the whole world.|Це глобус, на якому видно весь світ.|Это глобус, на котором виден весь мир.|де? auf + der Globus → dem|где? auf + der Globus → dem|де? → where|где? → where
+R Eine Weltreise in einem Bild!|A trip around the world in one shot!|Навколосвітня подорож в одному кадрі!|Кругосветка в одном кадре!
+S die Katze
+B Jetzt jemanden, der hier lieber schläft als liest.|Now someone who'd rather sleep here than read.|Тепер когось, хто тут радше спить, ніж читає.|Теперь кого-то, кто здесь скорее спит, чем читает.
+N Воно не спить.|Оно не спит.
+C *|Das ist eine Katze, [der/die/das] alle Bücher egal sind.|This is a cat [that/what/whose] doesn't care about books.|Це кішка, якій байдуже до книжок.|Это кошка, которой нет дела до книг.|кому? die Katze → der|кому? die Katze → der|a cat → that|a cat → that
+R Meine Lieblingskollegin!|My favorite coworker!|Моя улюблена колега!|Моя любимая коллега!
+S die Leiter
+B Und etwas Hohes, auf das man klettert.|And something tall that you climb up.|І щось високе, на що залазять.|И что-то высокое, на что залезают.
+N На це не залізеш.|На это не залезешь.
+C *|Das ist eine Leiter, auf [die/der/das] man klettert.|This is a ladder you climb [up/in/at].|Це драбина, на яку залазять.|Это лестница, на которую залезают.|куди? auf + die Leiter → die|куда? auf + die Leiter → die|угору → up|вверх → up
+R Oben stehen immer die besten Bücher.|The best books are always at the top.|Найкращі книжки завжди нагорі.|Лучшие книги всегда наверху.
+
+F B2|see
+I Vera, Winterpost! Für die Wochenendausgabe suche ich Stille, Wasser und ein bisschen Romantik.|Vera, Winter Post! For the weekend edition I want silence, water, and a little romance.|Віра, «Вінтерпост»! Для суботнього числа шукаю тишу, воду й трохи романтики.|Вера, «Винтерпост»! Для субботнего номера ищу тишину, воду и немного романтики.
+S das Boot
+B Etwas Hölzernes, das auf dem Wasser schaukelt.|Something wooden that rocks on the water.|Щось дерев’яне, що гойдається на воді.|Что-то деревянное, что качается на воде.
+N На воді воно не гойдається.|На воде оно не качается.
+C *|Das ist ein Boot, [dessen/deren/das] Besitzer gerade schläft.|This is a boat [whose/who's/which] owner is taking a nap.|Це човен, чий власник саме спить.|Это лодка, чей хозяин как раз спит.|чий? das Boot → dessen|чей? das Boot → dessen|чий? → whose|чей? → whose
+R Psst! Nicht wecken.|Shh! Don't wake him.|Тсс! Не будити.|Тсс! Не будить.
+S das Feuer
+B Jetzt etwas Heißes, an dem man sich die Hände wärmt.|Now something hot that you warm your hands by.|Тепер щось гаряче, біля чого гріють руки.|Теперь что-то горячее, у чего греют руки.
+N Рук об це не зігрієш.|Рук об это не согреешь.
+C *|Das ist ein Feuer, an [dem/das/den] man sich die Hände wärmt.|This is a fire you can warm your hands [by/of/into].|Це вогнище, біля якого гріють руки.|Это костёр, у которого греют руки.|де? an + das Feuer → dem|где? an + das Feuer → dem|біля чого? → by|у чего? → by
+R Mir wird ja schon beim Ansehen warm!|I'm getting warm just looking at it!|Аж дивитися тепло!|Аж смотреть тепло!
+S die Bank
+B Und etwas, auf dem zwei Verliebte sitzen könnten.|And something two lovers could sit on.|І щось, на чому могли б сидіти двоє закоханих.|И что-то, на чём могли бы сидеть двое влюблённых.
+N Удвох тут незручно.|Вдвоём тут неудобно.
+C *|Das ist eine Bank, auf [der/die/dem] schon viele Verliebte saßen.|This is a bench many lovers have sat [on/in/at].|Це лавка, на якій сиділо багато закоханих.|Это скамейка, на которой сидело много влюблённых.|де? auf + die Bank → der|где? auf + die Bank → der|на чому? → on|на чём? → on
+R Hach! Mein Chef hat gerade geseufzt.|Aww! My boss just sighed.|Ах! Мій шеф щойно зітхнув.|Ах! Мой шеф только что вздохнул.

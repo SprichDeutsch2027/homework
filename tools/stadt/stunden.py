@@ -73,6 +73,27 @@ if os.path.exists(R+'tools/stadt/en_neu.txt'):
         if kopf_(r[1]) in hat: continue
         hat.add(kopf_(r[1]));a,n=form(r[1],r[4]);schl+=[r[1]] if a<0 else [];EN[int(r[0])].append([r[1],r[2],r[3],r[4],a,n,r[5],r[6],r[8],r[7],''])
     if schl: print('форма не найдена:',len(schl),schl[:30])
+# свои предложения к словам тем (satz_en.txt / satz_de.txt: тема|слово|предложение с *формой*|uk|ru), верные значения (en_gloss.txt), слова вне уроков (en_weg.txt)
+def saetze(f):
+    D={}
+    if os.path.exists(R+f):
+        for l in open(R+f,encoding='utf8'):
+            r=l.rstrip('\n').split('|')
+            if len(r)!=5 or r[2].count('*')!=2: continue
+            a_=r[2].index('*');b_=r[2].index('*',a_+1);D[int(r[0]),r[1]]=[r[2].replace('*',''),a_,b_-a_-1,r[3],r[4]]
+    return D
+SE=saetze('tools/stadt/satz_en.txt');SD=saetze('tools/stadt/satz_de.txt')
+GL={l.split('|')[0]:l.rstrip('\n').split('|')[1:] for l in open(R+'tools/stadt/en_gloss.txt',encoding='utf8') if l[0]!='#' and '|' in l};ENWEG={l.strip() for l in open(R+'tools/stadt/en_weg.txt',encoding='utf8') if l[0]!='#'}
+SW_={w:v for (t,w),v in SE.items()}
+for i in EN:
+    if i<=100: continue
+    EN[i]=[e for e in EN[i] if e[0] not in ENWEG]
+    for e in EN[i]:
+        if e[0] in GL: e[1],e[2]=GL[e[0]]
+        q=SE.get((i,e[0])) or SW_.get(e[0])
+        if q: e[3:8]=q
+        elif e[3]!=e[0] and (e[6]==e[1] or e[7]==e[2]): e[3:8]=[e[0],-1,0,e[1],e[2]]   # нет перевода предложения — без предложения
+
 for i,L in EN.items():
     if i>100: json.dump({'id':i,'w':L},open(R+f'stadt/t/en/w{i}.json','w'),ensure_ascii=False,separators=(',',':'))
 # место урока: свой мир, общие слова с вещами места, без повторов подряд
@@ -164,3 +185,21 @@ print([ (INFO[i][1],[e[0] for e in EN[i][:12]]) for i in (101,212,345,500)])
 # проверка: эпохи не затёрты
 for tl in('de','en'):
     for f in glob.glob(R+f'stadt/t/{tl}/z[12]*.json'): z=json.load(open(f));assert z.get('da') and len(z['t'])==3 and len(z['r'])==4 and len(z['d'])>=12,('эпоха испорчена',f)
+
+# немецкие слова тем без предложения (или с негодным): stadt/t/de/satz<тема//25>.json {тема:{слово:[предложение,место,длина,uk,ru]}} — накладывает stunde.js
+SPR={}
+for f in glob.glob(R+'words/data/sprint/de_*.json'):
+    for r in json.load(open(f))['w']:
+        if r[4] and r[5] and r[6]: SPR.setdefault(r[0].lower(),r)
+def formd(w,s_):
+    k=re.sub(r'^(der|die|das|sich) ','',w.lower()).split(' (')[0];low=s_.lower();m=re.search(r'\b'+re.escape(k)+r'\w{0,3}\b',low) or (len(k)>5 and re.search(r'\b'+re.escape(k[:-2])+r'\w{0,4}\b',low))
+    return (m.start(),m.end()-m.start()) if m else None
+OS={};nz_=0
+for i in range(101,751):
+    for w in json.load(open(R+f'welt/t/{i:03d}.json'))['w']:
+        q=SD.get((i,w[0]))
+        if not q and not(w[3] and w[3]!=w[0] and w[4]>=0):
+            r=SPR.get(w[0].lower());f=r and formd(w[0],r[4]);q=[r[4],*f,r[5],r[6]] if f else None
+        if q: OS.setdefault(i,{})[w[0]]=q;nz_+=1
+for k in range(4,31): json.dump({i:v for i,v in OS.items() if i//25==k},open(R+f'stadt/t/de/satz{k}.json','w'),ensure_ascii=False,separators=(',',':'))
+print('немецких предложений к словам тем:',nz_)

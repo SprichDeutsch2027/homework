@@ -644,6 +644,225 @@ for tl in X3:
             g3='f' if 'female' in p else 'm';assert k3 in XB['n'][p]['k'],(p,k3)
             for v3 in 'ab': assert f'{k3} {g3} {v3}' in XB['m'] and f"{XB['n'][p]['h']} {g3} {v3}" in XB['m'],(p,k3,v3)
     json.dump(X3[tl],open(R+f'stadt/t/{tl}/extra3.json','w'),ensure_ascii=False,separators=(',',':'))
+# «Скажи городу» и «Фотоохота» (extra4.txt) → stadt/t/<язык>/extra4.json
+X4={tl:{'a':[],'f':[],'l':{}} for tl in('de','en')};a4={};s4={};art4='';th4={};WE4={'laterne','tanne','baum','saeule','brunnen','mann','stand','halt','bank','taxi','rad','karre','rh','bh','baeck','buch','tor','tuer'}
+import glob as g4
+for f4 in sorted(g4.glob(R+'stadt/t/de/[0-9][0-9][0-9].json')):
+    z4=json.load(open(f4,encoding='utf8'));e4=f4.replace('/de/','/en/')
+    if z4.get('ort') and z4.get('d') and z4['ort'] not in th4 and os.path.exists(e4): th4[z4['ort']]=(z4['d'],{tuple(d[3:5]):d for d in json.load(open(e4,encoding='utf8'))['d']})
+def ding4(ort,n,nr):   # вещь места на обоих языках
+    d=next((d for d in th4[ort][0] if d[0]==n),None);assert d,('extra4: нет вещи',nr,ort,n);return {'de':d[:8],'en':th4[ort][1][tuple(d[3:5])][:8]}
+def wert4(k,v):
+    z=lambda x:float(x)
+    if k in('pp','fl'): return [[z(x) for x in p.split(',')] for p in v.split('/')]
+    if k in('c','farbe','n','klang','bei') and not re.fullmatch(r'\d+',v): return v
+    p=[z(x) for x in v.split(',')];return p if len(p)>1 else p[0]
+def luecke4(t,u,r,w,n):
+    m=re.fullmatch(r'(.*?)\[([^\]]+)\](.*)',t);assert m,('extra4',n,t);o=m[2].split('/');assert len(o)==3 and len(set(o))==3,(n,t);return {'a':m[1],'b':m[3],'o':o,'t':[m[1]+o[0]+m[3],u,r],'w':w}
+def kraft4(t): return [[k,float(v)] for k,v in(x.split(':') for x in t.split(','))]
+for n,l in enumerate(open(R+'tools/stadt/extra4.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|')
+    if k in 'AF': art4=k
+    soll={'A':(8,),'O':(5,),'I':(4,),'S':(1,2),'B':(4,),'+':(5,),'=':(5,),'!':(4,),'<':(9,),'-':(3,),'~':(3,),'Q':(4,),'E':(9,),'V':(10,),'Z':(4,),'F':(2,),'N':(2,),'C':(9,),'R':(4,),'L':(5,)}[k];assert len(r) in soll,('extra4',n,len(r),l[:90])
+    for tl,z in(('de',0),('en',1)):
+        F4=lambda a:[a[z],a[2],a[3]];A=a4.get(tl);S=s4.get(tl);wer='f' if art4=='F' else None if k=='A' else A['x'] if A else 'f'
+        if k=='A':
+            md,nd=r[2].split(':');assert os.path.exists(R+f'stadt/p/{md}.glb'),md
+            A=a4[tl]={'lv':r[0],'ort':r[1],'w':[md,nd if not z else r[3]],'t':r[4+z],'n':'' if r[6]=='-' else r[6].split(';')[0],'v':float((r[6].split(';')+['0'])[1]),'f':int(r[7]),'o':{},'s':[],'e':[],'x':'f' if 'female' in md else 'm'};X4[tl]['a'].append(A)
+        elif k=='F': o4,_,v=r[1].partition(':');A=a4[tl]={'lv':r[0],'ort':o4,'s':[],**({'von':[float(x) for x in v.split(',')]} if v else {'d':[(d if not z else th4[o4][1][tuple(d[3:5])])[:8] for d in th4[o4][0] if tuple(d[3:5]) in th4[o4][1]]})};X4[tl]['f'].append(A)
+        elif k=='O':
+            q={a:wert4(a,b) for a,b in(x.split('=',1) for x in r[4].split(';') if x)};d=None
+            if r[1][0]=='=':
+                w,*p=r[1][1:].split('@');w=w.split('/');p=[[float(x) for x in y.split(',')] for y in p]
+                d=[w[z],w[2],w[3],*(p[0][:2] if len(p)==1 else [0,0]),*([p[0],[p[1][0],0,p[1][1]]] if len(p)>1 else [''])]
+            elif r[1]!='-': d=ding4(A['ort'],r[1],n)[tl]
+            if 'bei' in q: q['cam']=d[3:5];q['bei']=ding4(A['ort'],q['bei'],n)['de'][3:5]
+            A['o'][r[0]]=[d,r[2],float(r[3]),q]
+        elif k in 'IQZ': A[k.lower()]=F4(r);T.append([tl,wer,r[z]])
+        elif k=='S':
+            S=s4[tl]={} if art4=='F' else {'k':r[0],'k0':int(len(r)>1)};A['s'].append(S)
+            if art4=='F':
+                L4=r[0].split(',')
+                if 'von' in A: assert set(L4)<=WE4,(n,L4);S['d']=L4
+                else: S['d']=[ding4(A['ort'],x,n)[tl][0] for x in L4]
+                S['c']={}
+            else: assert r[0] in A['o'],(n,r[0])
+        elif k=='B': S['b']=F4(r);T.append([tl,wer,r[z]])
+        elif k=='+': S['jx']=kraft4(r[0]);S['j']=F4(r[1:]);T.append([tl,'f',r[1+z]])
+        elif k=='=': S['fx']=kraft4(r[0]);S['f']=F4(r[1:]);T.append([tl,'f',r[1+z]])
+        elif k=='!': S['r']=F4(r);T.append([tl,wer,r[z]])
+        elif k=='<': S['ux']=kraft4(r[0]);S['u']=luecke4(r[1+z],r[3],r[4],r[5:7] if not z else r[7:9],n);T.append([tl,'f',S['u']['t'][0]])
+        elif k==('-' if not z else '~'): S['e']=r
+        elif k=='E': assert r[0] in A['o'];A['e'].append({'k':r[0],**luecke4(r[1+z],r[3],r[4],r[5:7] if not z else r[7:9],n)});T.append([tl,'f',A['e'][-1]['t'][0]])
+        elif k=='V': b4=[x.strip() for x in r[z].split(' / ')];A['v2']={'b':b4,'t':[' '.join(b4),r[2],r[3]],'x':r[4:7] if not z else r[7:10]};T.append([tl,'f',' '.join(b4)])
+        elif k=='N': S['n']=r
+        elif k=='C': key='*' if r[0]=='*' else r[0] if 'von' in A else ding4(A['ort'],r[0],n)[tl][0];S['c'][key]=luecke4(r[1+z],r[3],r[4],r[5:7] if not z else r[7:9],n);T.append([tl,'f',S['c'][key]['t'][0]])
+        elif k=='R': S['r']=F4(r);T.append([tl,'f',r[z]])
+        elif k=='L': X4[tl]['l'][r[0]]=F4(r[1:]);T.append([tl,'f',r[1+z]])
+for tl in X4:
+    for A in X4[tl]['a']:
+        assert A['ort']=='gasse' or A['ort'] in th4,A['ort'];assert len(A['s'])==4 and len(A['e'])==2 and all(x in A for x in('i','q','z','v2')),(tl,A['t'])
+        Z4={k:v[2] for k,v in A['o'].items()}   # пройти сценарий: каждый шаг что-то меняет, после исправления мир снова как надо
+        for s in A['s']:
+            assert all(x in s for x in('b','j','f','r','u','e')) and len({s['j'][0],s['f'][0],s['e'][0]})==3,(tl,s)
+            for x in(s['jx'],s['fx'],s['ux']): assert all(k in Z4 for k,_ in x),(A['t'],x)
+            assert any(Z4[k]!=v for k,v in s['jx']) and any(Z4[k]!=v for k,v in s['fx']),(tl,A['t'],'ничего не меняется',s['j'][0],s['f'][0])
+            Z4.update(dict(s['jx']))
+    for A in X4[tl]['f']: assert len(A['s'])==3 and A.get('i') and all(s.get('b') and s.get('n') and s.get('r') and ('*' in s['c'] or set(s['d'])<=set(s['c'])) for s in A['s']),(tl,A['ort'])
+    json.dump(X4[tl],open(R+f'stadt/t/{tl}/extra4.json','w'),ensure_ascii=False,separators=(',',':'))
+# «Моя правда» и «Два соседа спорят» (extra6.txt) → stadt/t/<язык>/extra6.json
+X6={tl:{'w':{'g':[],'mo':[],'y':{},'j':[],'v':[]},'n':[]} for tl in('de','en')};w6={};q6={};n6={}
+G6=lambda m:'f' if 'female' in m or 'child' in m else 'm'
+def T6(tl,v,t):
+    for w in(('f','m') if v=='b' else (v,)): T.append([tl,w,t])
+def H6(h): a=h.split('~');return [a[0],a[-1]]                       # подсказка: одна на оба языка или uk~ru
+def L6(t):                                                          # «mit [meiner/meine/meinen] Familie» → верно целиком, начало, конец, варианты
+    if '[' not in t: return {'t':t}
+    i,j=t.index('['),t.index(']');o=t[i+1:j].split('/');assert len(o)==3 and len(set(o))==3,t
+    return {'t':t[:i]+o[0]+t[j+1:],'a':t[:i],'b':t[j+1:],'o':o}
+DU6={'de':[(r'\bmein(e[rnms]?|)\b',r'dein\1'),(r'\bmich\b','dich'),(r'\bmir\b','dir')],'en':[(r'\bmy\b','your'),(r'\bme\b','you')]}
+def D6(tl,t):
+    for a,b in DU6[tl]: t=re.sub(a,b,t)
+    return t
+for n,l in enumerate(open(R+'tools/stadt/extra6.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');soll={'M':(6,),'Y':(5,),'J':(8,),'V':(3,),'@':(4,),'E':(4,),'?':(6,),'S':(4,6),'R':(4,),'D':(1,),'.':(8,),'r':(4,),'!':(4,),'N':(7,),'A':(4,),'B':(4,),'P':(8,),'Q':(8,),'p':(4,),'q':(4,),'W':(6,),'L':(6,),'K':(6,),'X':(5,),'T':(5,),'Z':(2,4)}[k];assert len(r) in soll,('extra6',n,len(r),l[:80])
+    for tl,z in(('de',0),('en',1)):
+        F6=lambda a:[a[z],a[2],a[3]];W6,N6=X6[tl]['w'],X6[tl]['n']
+        if k=='M': W6['mo'].append([r[z],*r[2:]])
+        elif k=='Y': W6['y'][r[0]]=F6(r[1:]);('{' in r[1+z]) or T6(tl,'b',r[1+z])
+        elif k=='J': W6['j'].append({'t':[r[0+3*z],r[6],r[7]],'f':r[1+3*z],'h':H6(r[2+3*z])});T6(tl,'f',r[3*z])
+        elif k=='V': W6['v'].append({'t':r[0],'f':r[1],'h':H6(r[2])})
+        elif k=='@':
+            m,*nm=r[1].split(':');m2,*n2=r[3].split(':');w6[tl]={'ort':r[0],'wer':[m,nm[z],nm[2],nm[3]],'ort2':r[2],'wer2':[m2,n2[z],n2[2],n2[3]],'q':[]};W6['g'].append(w6[tl])
+        elif k=='Z' and len(r)==2: n6[tl]['l'][-1]['z']=r
+        elif k in 'EZ': w6[tl][k.lower()]=F6(r);T6(tl,G6(w6[tl]['wer'][0]),r[z])
+        elif k=='?': q6[tl]={'k':r[0],'lv':r[1],'f':F6(r[2:]),'o':[],'re':[]};w6[tl]['q'].append(q6[tl]);T6(tl,G6(w6[tl]['wer'][0]),r[2+z])
+        elif k=='S': q6[tl]['s']=F6(r);q6[tl]['sl']=H6(r[4+z]) if len(r)>4 and r[4+z] else 0
+        elif k=='R': q6[tl]['r']=F6(r)
+        elif k=='D': q6[tl]['d']=r[0]
+        elif k=='.':
+            c=L6(r[2+z]);assert ('o' in c)==bool(r[6+z]) and ('o' in c or '[' in q6[tl]['s'][0]),('подсказка',tl,n)
+            q6[tl]['o'].append({'p':r[0],'g':int(r[1]),**c,'u':[r[4],r[5]],**({'h':H6(r[6+z])} if 'o' in c else {})})
+        elif k=='r': q6[tl]['o'][-1]['r']=F6(r)
+        elif k=='!': q6[tl]['re'].append(F6(r));T6(tl,G6(w6[tl]['wer'][0]),r[z])
+        elif k=='N':
+            wer=[[(a:=x.split(':'))[0],a[1+z],a[3],a[4]] for x in r[3:5]];n6[tl]={'k':r[0],'lv':r[1],'ort':r[2],'wer':wer,'n':r[5+z],'P':[],'Q':[],'l':[]};N6.append(n6[tl])
+        elif k in 'AB': n6[tl][k.lower()]=F6(r);T6(tl,G6(n6[tl]['wer'][k=='B'][0]),r[z])
+        elif k in 'PQ': n6[tl][k].append([F6(r[:4]),F6(r[4:])]);T6(tl,'f',r[z]);T6(tl,G6(n6[tl]['wer'][k=='Q'][0]),r[4+z])
+        elif k in 'pq': n6[tl][k]=[r[2*z],H6(r[1+2*z])]
+        elif k in 'WK':
+            c={**L6(r[z]),'u':r[2:4],'h':H6(r[4+z])};T6(tl,'f',c['t'])
+            if k=='W': n6[tl]['w']=c
+            else: n6[tl]['l'][-1]['s']=c
+        elif k=='L': assert r[5] in('A','B');n6[tl]['l'].append({'p':r[0],'n':F6(r[1:5]),'an':int(r[5]=='B'),'x':[],'t':[]})
+        elif k in 'XT': n6[tl]['l'][-1][k.lower()].append([int(r[0]=='B'),*F6(r[1:])]);T6(tl,G6(n6[tl]['wer'][r[0]=='B'][0]),r[1+z])
+# порядковые числа: am ersten … am einunddreißigsten / first … thirty-first
+OD6=['ersten','zweiten','dritten','vierten','fünften','sechsten','siebten','achten','neunten','zehnten','elften','zwölften',*[x+'zehnten' for x in('drei','vier','fünf','sech','sieb','acht','neun')],'zwanzigsten',*[x+'undzwanzigsten' for x in('ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun')],'dreißigsten','einunddreißigsten']
+OE6='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split();CE6='one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
+OE6+=['twenty-'+x for x in OE6[:9]]+['thirtieth','thirty-first'];CE6+=['twenty-'+x for x in CE6[:9]]+['thirty','thirty-one']
+X6['de']['w']['zahl'],X6['en']['w']['zahl']=[OD6],[OE6,CE6];assert all(len(x)==31 for x in(OD6,OE6,CE6))
+for tl in X6:
+    W6,N6=X6[tl]['w'],X6[tl]['n'];KE6=set();assert len(W6['g'])==10 and len(W6['mo'])==12 and len(N6)==10
+    for x in W6['zahl'][0]: T6(tl,'f','am '+x if tl=='de' else x)
+    for m in W6['mo']: T6(tl,'f',m[0] if tl=='de' else 'on '+m[0])
+    klein=lambda t:t if tl=='en' and t[:2] in('I ',"I'") else t[0].lower()+t[1:]
+    for g in W6['g']:
+        assert g.get('e') and g.get('z') and len(g['q'])==3
+        for q in g['q']:
+            assert q['k'] not in KE6 and q.get('s') and q.get('r') and q.get('d') and q['re'];KE6.add(q['k'])
+            for t in q['s']+q['r']: assert t.count('{}')==1,t
+            v=G6(g['wer2'][0]);ja=W6['y']['stimmt'][0].replace('{N}',g['wer'][1])
+            if q['k']=='geb':
+                for i,m in enumerate(W6['mo']):
+                    f=('im ' if tl=='de' else 'in ')+m[0];T6(tl,v,ja.replace('{}',q['r'][0].replace('{}',f)));T6(tl,'f',f'Nein, ich habe gesagt, dass ich {f} Geburtstag habe.' if tl=='de' else f"{W6['v'][i%3]['t']} my birthday is {f}.")
+                continue
+            assert len(q['o'])==4 and len({o['u'][0] for o in q['o']})==4 and {o['g'] for o in q['o']}<=set(range(1,len(q['re'])+1)),(q['k'])
+            for i,o in enumerate(q['o']):
+                p6=('w/'+o['p'][2:].split('#')[0]+'.webp') if o['p'][0]=='w' else 'o/'+o['p'][2:].split('#')[0]+'_k.webp';assert os.path.exists(R+'stadt/'+p6),('картинка',p6)
+                s6=L6(q['s'][0]);voll=s6['t'].replace('{}',o['t']);o.setdefault('r',[D6(tl,o['t']),*o['u']])
+                T6(tl,'f',voll);T6(tl,v,ja.replace('{}',q['r'][0].replace('{}',o['r'][0])))
+                T6(tl,'f',f"Nein, ich habe gesagt, dass {q['d'].replace('{}',o['t'])}." if tl=='de' else f"{W6['v'][i%3]['t']} {klein(voll)}")
+    for a in N6:
+        assert all(x in a for x in('a','b','p','q','w')) and len(a['P'])==len(a['Q'])==2 and len(a['l'])==3,a['k']
+        for x in a['l']: assert len(x['x'])==2 and len(x['t'])==2 and 'z' in x and 's' in x and x['x'][0][0]==x['an'],(a['k'],x['n'])
+        for m,*_ in a['wer']: assert os.path.exists(R+f'stadt/p/{m}.glb'),m
+    json.dump(X6[tl],open(R+f'stadt/t/{tl}/extra6.json','w'),ensure_ascii=False,separators=(',',':'))
+# «Договорись» и «Трамвай живёт» (extra5.txt) → stadt/t/<язык>/extra5.json
+X5={tl:{'t':[],'tg':{},'r':[],'k':{},'y':{},'rg':{}} for tl in('de','en')};T5=[]
+def t5(tl,v,t):
+    if [tl,v,t] not in T5: T5.append([tl,v,t])
+def g5(m): return 'f' if 'female' in m else 'm'
+TAG5={'de':['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],'en':['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']};KT5='Mo Di Mi Do Fr Sa So'.split()
+def uhr5(tl,h):
+    Z=['zwölf','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf'] if tl=='de' else ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];i=int(h)%12;halb=h%1
+    return (Z[i] if not halb else 'halb '+Z[(i+1)%12]) if tl=='de' else Z[i]+(' thirty' if halb else '')
+def sag5(tl,s,d,h): return s.replace('{T}',TAG5[tl][d]).replace('{Z}',uhr5(tl,h))
+def zu5(p,d,h): return any(a==d and x<=h<y for c in p['c'] for a,x,y in c['b'])
+def zeit5(s): return [[KT5.index(q.split(' ')[0]),*map(float,q.split(' ')[1].split('-'))] for q in s.split(';')]
+def fe5(r): return [[r[i],r[i+1],r[i+2]] for i in range(0,len(r),3)]
+sek5=None
+for n,l in enumerate(open(R+'tools/stadt/extra5.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip(): continue
+    if l[0]=='#':
+        if l.startswith('# ── '): sek5='t' if 'Договорись' in l else 'r'
+        continue
+    k,r=l[0],l[2:].split('|');soll={'t':{'D':11,'P':3,'E':4,'C':9,'N':5,'J':4,'V':16,'W':10,'M':5,'Z':4,'G':5,'R':16},'r':{'F':8,'I':6,'H':6,'A':4,'X':5,'U':6,'E':4,'T':4,'+':4,'=':8,'-':3,'~':3,'D':4,'Q':16,'Z':6,'K':5,'Y':5,'S':5}}[sek5][k];assert len(r)==soll,('extra5',n,k,len(r),soll,l[:80])
+    for tl,z in(('de',0),('en',1)):
+        L5=lambda a:[a[z],a[2],a[3]];Y5=X5[tl];s5=Y5['t' if sek5=='t' else 'r'];c5=s5[-1] if s5 else None
+        if sek5=='t':
+            if k=='D': v5,b5=r[7].split('/')[0].split('-');s5.append({'lv':r[0],'n':L5(r[1:5]),'o':r[5],'d':[KT5.index(x) for x in r[6].split(',')],'v':int(v5),'b':int(b5),'s':int(r[7].split('/')[1])/60,'w':{} if r[8]=='-' else {KT5.index(x.split(':')[0]):x.split(':')[1] for x in r[8].split(',')},'dg':'' if r[9]=='-' else r[9],'kd':[] if r[10]=='-' else r[10].split(','),'p':[],'m':[]})
+            elif k=='P': m5,nd=r[0].split(':');c5['p'].append({'w':[m5,nd if not z else r[1]],'o':r[2],'c':[]})
+            elif k=='E': c5['p'][-1]['e']=L5(r);t5(tl,g5(c5['p'][-1]['w'][0]),r[z])
+            elif k=='C': p5=c5['p'][-1];p5['c'].append({'b':zeit5(r[0]),'t':L5(r[1:5]),'r':L5(r[5:9])});[t5(tl,g5(p5['w'][0]),x) for x in(r[1+z],r[5+z])]
+            elif k=='N': p5=c5['p'][-1];p5['c'].append({'b':zeit5(r[0]),'n':1,'r':L5(r[1:5])});t5(tl,g5(p5['w'][0]),r[1+z])
+            elif k=='J': c5['p'][-1]['j']=L5(r);t5(tl,g5(c5['p'][-1]['w'][0]),r[z])
+            elif k in 'VR': q5={'t':L5(r[:4]),'e':fe5(r[4:10] if not z else r[10:16])};c5.__setitem__('V',q5) if k=='V' else Y5['tg'].__setitem__('R',q5)
+            elif k=='W': c5['W']={'t':L5(r[:4]),'e':fe5(r[4:7] if not z else r[7:10])}
+            elif k=='M': i5='ab'.index(r[0]);c5['m'].append([i5,L5(r[1:])]);t5(tl,g5(c5['p'][i5]['w'][0]),r[1+z])
+            elif k=='Z': c5['z']=L5(r);t5(tl,g5(c5['p'][0]['w'][0]),r[z])
+            elif k=='G': Y5['tg'][r[0]]=L5(r[1:]);t5(tl,r[0][-1],r[1+z])
+        else:
+            if k=='F': s5.append({'lv':r[0],'ln':[r[1],r[2+z],r[4+z],[[x.split('>')[0],x.split('>')[1+z]] for x in r[7].split(';')]],'o':r[6],'h':[]});e5=None
+            elif k=='I': m5,nd=r[0].split(':');c5['i']=[[m5,nd if not z else r[1]],L5(r[2:])];t5(tl,g5(m5),r[2+z])
+            elif k=='H': c5['h'].append({'k':r[0][0],**({'x':1} if '!' in r[0] else {}),**({'w':1} if '*' in r[0] else {}),'o':r[1],'n':L5(r[2:]),**({'e':Y5['_e']} if Y5.get('_e') else {})});Y5['_e']=None
+            elif k=='A': c5['h'][-1]['a']=L5(r);t5(tl,'f',r[z])
+            elif k=='X': c5['h'][-1]['p']=[r[0],L5(r[1:])];t5(tl,g5(r[0]),r[1+z])
+            elif k=='U': c5['h'][-1]['u']=[r[0],r[1+z],r[3+z],[[x.split('>')[0],x.split('>')[1+z]] for x in r[5].split(';')]]
+            elif k=='E': m5,nd=r[1].split(':');Y5['_e']={'k':r[0],'w':[m5,nd if not z else r[2]],**({} if r[3]=='-' else {'d':r[3]})}
+            elif k=='T': Y5['_e']['t']=L5(r);t5(tl,g5(Y5['_e']['w'][0]),r[z])
+            elif k=='+': Y5['_e']['j']=L5(r);t5(tl,'f',r[z])
+            elif k=='=': Y5['_e']['g']=L5(r[:4]);Y5['_e']['r']=L5(r[4:]);t5(tl,'f',r[z]);t5(tl,g5(Y5['_e']['w'][0]),r[4+z])
+            elif k==('-' if not z else '~'): Y5['_e']['f']=r
+            elif k=='D': Y5['_e']['s']=L5(r);t5(tl,g5(Y5['_e']['w'][0]),r[z])
+            elif k=='Q': c5['q']={'t':L5(r[:4]),'e':fe5(r[4:10] if not z else r[10:16])};t5(tl,'f',r[z])
+            elif k=='Z': m5,nd=r[0].split(':');c5['z']=[[m5,nd if not z else r[1]],L5(r[2:])];t5(tl,g5(m5),r[2+z])
+            elif k in 'KY': Y5[k.lower()][r[0]]=L5(r[1:]);t5(tl,'f',r[1+z])
+            elif k=='S': Y5['rg'][r[0]]=L5(r[1:]);t5(tl,r[0][-1],r[1+z])
+for tl in X5:
+    Y5=X5[tl];Y5.pop('_e',None);R5=set()
+    for i5,D5 in enumerate(Y5['t']):
+        A5,B5=D5['p'];S5=[(d,D5['v']+j*D5['s']) for d in D5['d'] for j in range(int((D5['b']-D5['v'])/D5['s']))];frei=[x for x in S5 if not zu5(A5,*x) and not zu5(B5,*x)];assert frei and len(D5['p'])==2 and D5['V'] and D5['W'] and D5['z'] and len(D5['m'])>1,(tl,D5['n'],frei)
+        for q5 in D5['p']: assert q5['e'] and q5['j'] and os.path.exists(R+f"stadt/p/{q5['w'][0]}.glb") and os.path.exists(R+f"stadt/o/{q5['o']}.json"),q5['w']
+        if tl=='de': print('  встреча',i5,D5['lv'],D5['n'][0],[f'{KT5[d]} {h:g}' for d,h in frei])
+        # фразы ученика: предложить можно любую клетку; передать — то, на что согласился второй, и соседнее время по ошибке
+        for x in S5: t5(tl,'f',sag5(tl,D5['V']['t'][0],*x))
+        for d,h in S5:
+            if zu5(B5,d,h): continue
+            t5(tl,'f',sag5(tl,D5['W']['t'][0],d,h));R5.add(h)
+            for g in(1,-1):
+                if D5['v']<=h+g<D5['b']: t5(tl,'f',sag5(tl,D5['W']['t'][0],d,h+g))
+    for h in sorted(R5): t5(tl,'f',sag5(tl,Y5['tg']['R']['t'][0],0,h))
+    for i5,D5 in enumerate(Y5['r']):
+        H5=D5['h'];assert H5[-1]['k']=='a' and all(x['k'] in 'wau' and x['a'] and x['p'] and ('u' in x)==(x['k']=='u') and os.path.exists(R+f"stadt/o/{x['o']}.json") and os.path.exists(R+f"stadt/p/{x['p'][0]}.glb") for x in H5) and D5['q'] and D5['z'],(tl,i5)
+        for x in H5:
+            if 'e' in x: assert all(q in x['e'] for q in 'tjgrfs') and os.path.exists(R+f"stadt/p/{x['e']['w'][0]}.glb"),(tl,i5,x['e'])
+    json.dump(Y5,open(R+f'stadt/t/{tl}/extra5.json','w'),ensure_ascii=False,separators=(',',':'))
+T+=T5;print('extra5: реплик',len(T5))
 # фразы у кассы: верные из KARTE_ в stadt.js
 q=open(R+'stadt/stadt.js',encoding='utf8').read();i=q.index('const KARTE_=');k=q.index('KARTE_E=',i);e=q.index('kl_=',k)
 T+=[[l,'f',m] for l,z in(('de',q[i:k]),('en',q[k:e])) for m in re.findall(r"\w+:\[\['([^']+)'",z)]
