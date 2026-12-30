@@ -311,9 +311,9 @@
     if (!(window.SDR && window.SDR.rails)) { needSDR().then(() => { if (window.SDR && window.SDR.rails) railLay() }); return }
     window.sdOrbGeo = null; const full = railFull(), g = window.SDR.rails({ full }), H = innerHeight; R_.classList.add("sd-side", "sd-orb"); R_.style.removeProperty("--sd-sl"); window.sdSideMenu = null;
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"), tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")].filter(e => !(e.classList.contains("sb-mn") && R_.classList.contains("sd-flat")));
-    const put = (e, x, y, k) => { if (e.getAttribute("data-gs") !== k) e.setAttribute("data-gs", k); e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y) + "px" };
+    const put = (e, x, y, k) => { if (e.getAttribute("data-gs") !== k) e.setAttribute("data-gs", k); e.style.left = typeof x === "string" ? x : Math.round(x) + "px"; e.style.top = Math.round(y) + "px" }, XR = `calc(100% - ${g.d.x / 2}px)`;      // справа — от края самой полосы: полоса прокрутки окна место не сдвигает (30.12)
     const nL = Math.ceil(tabs.length / 2), L = tabs.slice(0, nL), Rt = tabs.slice(nL), ic = g.d.ic, col = (A, x, k, top) => { const st = Math.min(ic + 14, (H - top - 40) / Math.max(1, A.length)), y0 = Math.max(top + 20, H / 2 - (A.length - 1) / 2 * st); A.forEach((e, i) => put(e, x, y0 + i * st, k)) };
-    const y1 = 10 + ic / 2; if (brand) put(brand, g.xl, y1, "ob"); col(L, g.xl, "ol", y1 + ic); tools.forEach((e, i) => put(e, g.xr, y1 + i * (ic + 10), "ot")); col(Rt, g.xr, "or", y1 + tools.length * (ic + 10));
+    const y1 = 10 + ic / 2; if (brand) put(brand, g.xl, y1, "ob"); col(L, g.xl, "ol", y1 + ic); tools.forEach((e, i) => put(e, XR, y1 + i * (ic + 10), "ot")); col(Rt, XR, "or", y1 + tools.length * (ic + 10));
     window.sdStdGeo = full ? { std: { l: g.l.querySelector(".sd-rl-m"), r: g.r.querySelector(".sd-rl-m") } } : null; if (full) tipsLay(window.sdStdGeo); else if (window.sdTips) window.sdTips.lay(null);
   }
   function railOff() { if (window.SDR && window.SDR.rails && window.sdRailGeo) window.SDR.rails(null); if (window.sdStdGeo) { window.sdStdGeo = null; if (window.sdTips) window.sdTips.lay(null) } }
