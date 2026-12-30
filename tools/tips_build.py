@@ -304,6 +304,33 @@ def check(items, lang):
                 assert not CYR.search(bare), f"{lang} {x['id']}: кириллица без {{ru||uk}}: {c}"
                 for m in re.finditer(r"\{([^{}]*)\|\|([^{}]*)\}", c): assert m.group(1).strip() and m.group(2).strip(), c
 
+# 29.12 (преподаватель: «таблицы на среднем ободке должны показывать краткую шпаргалку, а не тексты и примеры»):
+# строки ВСЕХ таблиц — в tools/tips_short.txt; списки выше остались только для порядка, уровней, значков, названий и как архив примеров.
+# Правишь или добавляешь таблицу — пиши строки в tips_short.txt; без раздела там таблица не собирается.
+def short():
+    out, cur = {}, None
+    for n, ln in enumerate(open(os.path.join(ROOT, "tools", "tips_short.txt"), encoding="utf-8"), 1):
+        ln = ln.rstrip("\n")
+        if not ln.strip() or ln.startswith("# "): continue
+        if ln.startswith("## "): k = tuple(ln[3:].split()); assert k not in out, k; cur = out[k] = {"h": None, "rows": [], "t": None}; continue
+        if ln.startswith("t: "): cur["t"] = ln[3:].strip(); continue
+        head = ln.startswith("h: "); c = [x.strip() for x in re.split(r"(?:^|\s)\|(?=\s|$)", ln[3:] if head else ln)]
+        if head: cur["h"] = c
+        else: cur["rows"].append(c)
+    for x in out.values():
+        w = max(len(r) for r in x["rows"] + ([x["h"]] if x["h"] else [])); x["rows"] = [r + [""] * (w - len(r)) for r in x["rows"]]
+    return out
+SHORT = short()
+def lint(lang, x):                        # шпаргалка, а не текст
+    assert len(x["rows"]) <= (16 if x["id"] == "irr" else 10), f"{lang} {x['id']}: строк {len(x['rows'])} — больше 10"
+    for r in x["rows"]:
+        for c in r:
+            for i in (1, 2):
+                v = re.sub(r"\{([^{}]*)\|\|([^{}]*)\}", lambda m: m.group(i), c).replace("*", "")
+                assert len(v) <= 78, f"{lang} {x['id']}: длинная ячейка ({len(v)}): {v}"
+                assert not (re.match(r"[A-ZÄÖÜА-ЯІЇЄ]", v) and re.search(r"(?<!Sg)(?<!Pl)(?<!Dat)(?<!Akk)(?<!Adj)[.!?]$", v) and "…" not in v and " + " not in v and len(re.findall(r"[^\W\d]+", v)) > 4), f"{lang} {x['id']}: предложение-пример: {v}"
+            assert c.count("*") % 2 == 0, c
+
 def build(lang, base, order, icons, add=None, over=None):
     gram = {x["id"]: x for x in json.load(open(os.path.join(GRAM, lang + ".json"), encoding="utf-8"))}
     out = list(base)
@@ -317,6 +344,9 @@ def build(lang, base, order, icons, add=None, over=None):
         rows += (add or {}).get(gid, [])
         out.append(T("g-" + gid, x["lv"], icons.get(gid, gid[:3]), x["t"], x["ru"], x["uk"], h, rows, gid))
     out.sort(key=lambda x: x["lv"])          # сначала A1, потом A2 (порядок внутри уровня сохраняется)
+    for x in out:
+        k = SHORT.pop((lang, x["id"]), None); assert k, f"нет шпаргалки в tips_short.txt: {lang} {x['id']}"
+        x["h"], x["rows"] = k["h"], k["rows"]; x["t"] = k["t"] or x["t"]; lint(lang, x)
     check(out, lang)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, lang + ".json"), "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
@@ -324,3 +354,4 @@ def build(lang, base, order, icons, add=None, over=None):
 
 build("de", DE_BASE, DE_GRAM, DE_IC, DE_ADD, DE_ROWS)
 build("en", EN_BASE, EN_GRAM, EN_IC, EN_ADD, EN_ROWS)
+assert not SHORT, f"лишние разделы в tips_short.txt: {list(SHORT)}"

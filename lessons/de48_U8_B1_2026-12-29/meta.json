@@ -317,13 +317,15 @@
  ],
  "read": {
   "t": "Kaffee im vierten Stock",
-  "a": 0,
-  "v": 1
+  "a": 5,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Anruf von Herrn Krause",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de48_U8_B1_2026-12-29.html"
 }

@@ -318,14 +318,15 @@
  ],
  "read": {
   "t": "Kapitän Quak",
-  "a": 0,
-  "v": 1
+  "a": 5,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Dennis plant einen Seetag",
-  "a": 0,
-  "v": 2,
-  "n": 0
+  "a": 12,
+  "v": 4,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de96_U17_B1_2026-12-29.html"
 }

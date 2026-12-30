@@ -1642,6 +1642,8 @@
       if (!pick) {          /* 13.12: не вписывается и мельче 0,8 — не сжимаем до нечитаемого: это упражнение показываем обычной карточкой (круг вернётся на следующем) */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
         g.noRing = innerWidth + "x" + innerHeight; rgBusy = false; RG.on = true; ringOff(); ckApply(g, 0, null); upd(); stdTick();
+        /* 30.12 (преподаватель: «чтоб у ученика страничка показывалась так же, как у меня»): повторная попытка войти в круг (ниже) снимала «зеркало», и ученик видел всё упражнение вместо куска преподавателя */
+        if (IN_MEET && peerSt && peerSt.cur === cur && !!peerSt.on === ON) mirSet(g, peerSt);
         /* 24.12: Safari — при загрузке части шрифт и стили ещё не готовы, замер врёт, и первое упражнение навсегда оставалось без круга: пробуем ещё 3 раза */
         if ((g.nrTry = (g.nrTry || 0) + 1) <= 3) setTimeout(() => { if (ON && G[cur] === g && g.noRing && !STDF()) { g.noRing = null; ringFit(true) } }, [350, 1200, 3000][g.nrTry - 1]);
         return;
@@ -2425,6 +2427,7 @@
     return (+st.ck || 0) > ((g && g.ck) || 0);
   }
   let stAfter = null;
+  var peerSt = null;      // последнее состояние собеседника (var: ringFitDo может сработать раньше)
   function alignSt(st) {
     const ck = Number.isInteger(st.ck) && st.ck >= 0 && st.ck < 40 ? st.ck : 0;
     { if (ON && G[cur]) { mech(G[cur]); const g = G[cur], cp = +st.cp || 0, au = Number.isInteger(st.au) ? st.au : -1;
@@ -2461,7 +2464,7 @@
     const m = e.detail || {}; if (m.role) ROLE = m.role; PEER = true;
     if (m.st) pvSeen(m.st.pv);
     if (m.q) { if (ROLE !== "t") gmPush(true); return }
-    if (m.st) applySt(m.st);
+    if (m.st) { peerSt = m.st && typeof m.st === "object" ? m.st : null; applySt(m.st) }
     if (m.va) vShowRemote(m.va);
     if (m.rd) rdRecv(m.rd);
     if (m.hv && typeof m.hv === "object") hvRecv(m.hv);
@@ -3216,8 +3219,17 @@
     heal: (n, c) => { const g = G[cur]; if (!g || !RG.on) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layP = g.layZ || null; g.layZ = [WH, g.fx ? Math.min(rgZ, Math.max(1, rgZ * .9)) : Math.max(.78, rgZ * .9), g.ck || 0]; return true };
       let how = "fit"; if (n > 1) how = n % 2 === 0 ? (win() ? "win" : font() && "font") : (font(), "font"); g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, how !== "fit"); return how },
     undo: () => { const g = G[cur]; if (!g || !RG.on) return; g.layZ = g.layP || null; g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, true) },      // мельче не помогло — вернуть прежний шрифт
+    /* 30.12 (преподаватель: «шрифт стал мельче почему-то»): мелкий шрифт раньше оставался, даже если место уже освободилось. small — похоже ли, что шрифт мельче, чем мог бы быть;
+       grow — подобрать заново в том же делении и с теми же окнами; стало крупнее и ничего не налезло (chk) — оставить, иначе вернуть как было (всё за один кадр, без мигания) */
+    small: () => { const g = G[cur]; if (!g || !RG.on || !g.cks) return false; const WH = innerWidth + "x" + innerHeight, a = document.activeElement; if (a && a !== document.body && g.el.contains(a) && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName))) return false;
+      return !!(g.layZ && g.layZ[0] === WH) || rgZ < (g.fx ? 1.4 : 1.1) },
+    grow: chk => { const g = G[cur]; if (!g || !RG.on || rgBusy || busy) return false; const K = ["layZ", "layP", "apK", "apPi", "apZ", "fxZ", "fxZk", "fxZs", "fxOk", "vk", "vkRd", "tight", "vidOut", "noRing", "bkY"], O = {}, z0 = rgZ, pi = g.pi, ck = g.ck; K.forEach(k => O[k] = g[k]);
+      const lz = g.layZ; g.layZ = g.tight = null; g.fxZk = null; g.fxZ = undefined; if (lz) g.apK = null; if (!g.fx && !(g.ckK && (g.ckK.kind === "match" || g.ckK.bk))) rgZ = 9; ringFit(true, true);
+      if (RG.on && rgZ > z0 * 1.05 && g.pi === pi && g.ck === ck && (g.vk || 0) === (O.vk || 0) && !g.vidOut === !O.vidOut && chk()) { g.grB = O; g.grZ = z0; return true }
+      K.forEach(k => g[k] = O[k]); rgZ = z0; ringFit(true, true); return false },
+    ungrow: () => { const g = G[cur]; if (!g || !g.grB || !RG.on) return; const O = g.grB; g.grB = null; Object.keys(O).forEach(k => g[k] = O[k]); if (!g.layZ) g.layZ = [innerWidth + "x" + innerHeight, g.grZ, g.ck || 0]; g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, true) },
     cmd: k => { const g = G[cur]; if (!g) return; const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
-  ["lay.js?v=3", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
+  ["lay.js?v=4", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;

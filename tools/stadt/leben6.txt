@@ -1,0 +1,130 @@
+# «Что было сегодня?» — вечером ученик рассказывает о своём дне (Perfekt). R вопрос — кто спрашивает; D ключ|de|en|uk|ru — что было: работа, тема места (число), хобби, письмо
+R f|Und? Was hast du heute alles gemacht?|So? What did you do today?|Ну? Що сьогодні було?|Ну? Что сегодня было?
+R m|Erzähl mal: Wie war dein Tag?|Tell me: how was your day?|Розкажи: як минув день?|Расскажи: как прошёл день?
+Z f|Das klingt nach einem guten Tag!|That sounds like a good day!|Схоже, день був добрий!|Похоже, день был хороший!
+Z m|Nicht schlecht! Morgen erzählst du weiter.|Not bad! Tell me more tomorrow.|Непогано! Завтра розкажеш далі.|Неплохо! Завтра расскажешь дальше.
+D pflege|Am Vormittag habe ich mich um meine Patienten gekümmert.|This morning I took care of my patients.|Уранці була турбота про пацієнтів.|Утром была забота о пациентах.
+D buero|Am Vormittag habe ich im Büro viele E-Mails beantwortet.|This morning I answered a lot of emails at the office.|Уранці були листи й листи в офісі.|Утром были письма и письма в офисе.
+D it|Am Vormittag habe ich einen Fehler im Programm gefunden.|This morning I found a bug in the program.|Уранці знайшлася помилка в програмі.|Утром нашлась ошибка в программе.
+D bau|Am Vormittag habe ich auf der Baustelle gearbeitet.|This morning I worked at the construction site.|Уранці була робота на будмайданчику.|Утром была работа на стройке.
+D gastro|Am Vormittag habe ich im Restaurant zwanzig Tische bedient.|This morning I waited on twenty tables at the restaurant.|Уранці в ресторані було двадцять столиків.|Утром в ресторане было двадцать столиков.
+D verkauf|Am Vormittag habe ich im Laden viele Kunden beraten.|This morning I helped a lot of customers at the store.|Уранці в крамниці було багато покупців.|Утром в магазине было много покупателей.
+D schule|Am Vormittag habe ich in der Schule unterrichtet.|This morning I taught at school.|Уранці були уроки в школі.|Утром были уроки в школе.
+D transport|Am Vormittag habe ich fünfzig Pakete ausgeliefert.|This morning I delivered fifty packages.|Уранці — доставка п’ятдесяти пакунків.|Утром — доставка пятидесяти посылок.
+D salon|Am Vormittag habe ich im Salon Haare geschnitten.|This morning I cut hair at the salon.|Уранці були стрижки в салоні.|Утром были стрижки в салоне.
+D studium|Am Vormittag habe ich in der Vorlesung gesessen.|This morning I sat in a lecture.|Уранці була лекція.|Утром была лекция.
+D eltern|Am Vormittag habe ich mit den Kindern gespielt.|This morning I played with the kids.|Уранці були ігри з дітьми.|Утром были игры с детьми.
+D suche|Am Vormittag habe ich zwei Bewerbungen geschrieben.|This morning I wrote two job applications.|Уранці — дві заявки на роботу.|Утром — две заявки на работу.
+D fitness|Später habe ich eine Stunde trainiert.|Later I worked out for an hour.|Пізніше — година тренування.|Позже — час тренировки.
+D fussball|Später haben wir Fußball gespielt und verloren.|Later we played soccer and lost.|Пізніше ми грали у футбол і програли.|Позже мы играли в футбол и проиграли.
+D kochen|Später habe ich einen Kuchen gebacken.|Later I baked a cake.|Пізніше був домашній пиріг.|Позже был домашний пирог.
+D garten|Später habe ich die Pflanzen gegossen.|Later I watered the plants.|Пізніше — поливання рослин.|Позже — полив растений.
+D lesen|Später habe ich ein Kapitel in meinem Buch gelesen.|Later I read a chapter of my book.|Пізніше — розділ із моєї книжки.|Позже — глава из моей книги.
+D musik|Später habe ich Musik gemacht, und keiner hat sich beschwert.|Later I played some music, and nobody complained.|Пізніше була музика, і ніхто не скаржився.|Позже была музыка, и никто не жаловался.
+D foto|Später habe ich am Fluss Fotos gemacht.|Later I took pictures by the river.|Пізніше — фото біля річки.|Позже — фото у реки.
+D reisen|Später habe ich die nächste Reise geplant.|Later I planned my next trip.|Пізніше — план наступної подорожі.|Позже — план следующей поездки.
+D natur|Später bin ich durch den Wald gelaufen.|Later I went for a walk in the woods.|Пізніше була прогулянка лісом.|Позже была прогулка по лесу.
+D gaming|Später habe ich zwei Folgen meiner Serie gesehen.|Later I watched two episodes of my show.|Пізніше — дві серії мого серіалу.|Позже — две серии моего сериала.
+D basteln|Später habe ich die alte Lampe repariert.|Later I fixed the old lamp.|Пізніше — ремонт старої лампи.|Позже — ремонт старой лампы.
+D tanzen|Später bin ich mit Freunden tanzen gegangen.|Later I went dancing with friends.|Пізніше були танці з друзями.|Позже были танцы с друзьями.
+D brief|Und am Abend habe ich etwas Neues über den Brief erfahren.|And in the evening I found out something new about the letter.|А ввечері — новина про лист.|А вечером — новость о письме.
+D 1|Am Nachmittag habe ich die neuen Nachbarn kennengelernt.|In the afternoon I met the new neighbors.|Удень було знайомство з новими сусідами.|Днём было знакомство с новыми соседями.
+D 2|Am Nachmittag habe ich mich für den Kurs angemeldet.|In the afternoon I signed up for the class.|Удень — запис на курс.|Днём — запись на курс.
+D 3|Am Nachmittag habe ich in der Bibliothek ein Buch ausgeliehen.|In the afternoon I checked out a book at the library.|Удень — книжка з бібліотеки.|Днём — книга из библиотеки.
+D 4|Am Nachmittag habe ich auf dem Flohmarkt etwas Schönes gefunden.|In the afternoon I found something nice at the flea market.|Удень — гарна знахідка на блошиному ринку.|Днём — красивая находка на блошином рынке.
+D 5|Am Nachmittag habe ich meine Uhr abgeholt.|In the afternoon I picked up my watch.|Удень нарешті повернувся мій годинник.|Днём наконец вернулись мои часы.
+D 6|Am Nachmittag habe ich bei Oma alte Fotos angesehen.|In the afternoon I looked at old photos at Grandma's.|Удень — старі фото в бабусі.|Днём — старые фото у бабушки.
+D 7|Am Nachmittag habe ich im Café ein Stück Kuchen gegessen.|In the afternoon I had a piece of cake at the café.|Удень — шматок торта в кафе.|Днём — кусок торта в кафе.
+D 8|Am Nachmittag habe ich im Fundbüro meinen Rucksack gesucht.|In the afternoon I looked for my backpack at the lost and found.|Удень — пошуки рюкзака в бюро знахідок.|Днём — поиски рюкзака в бюро находок.
+D 9|Am Nachmittag haben wir einen Geburtstag gefeiert.|In the afternoon we celebrated a birthday.|Удень ми святкували день народження.|Днём мы праздновали день рождения.
+D 10|Am Nachmittag bin ich in der Kälte spazieren gegangen.|In the afternoon I went for a walk in the cold.|Удень була прогулянка на морозі.|Днём была прогулка на морозе.
+D 11|Am Nachmittag habe ich Gästen die Wohnung gezeigt.|In the afternoon I showed some guests the apartment.|Удень гості оглядали квартиру.|Днём гости осматривали квартиру.
+D 12|Am Nachmittag habe ich im Möbelhaus auf zehn Sofas gesessen.|In the afternoon I sat on ten sofas at the furniture store.|Удень — десять диванів у меблевому.|Днём — десять диванов в мебельном.
+D 13|Am Nachmittag habe ich für die ganze Woche eingekauft.|In the afternoon I bought groceries for the whole week.|Удень — закупи на весь тиждень.|Днём — закупки на всю неделю.
+D 14|Am Nachmittag habe ich endlich die Flaschen weggebracht.|In the afternoon I finally returned the bottles.|Удень нарешті здано всі пляшки.|Днём наконец сданы все бутылки.
+D 15|Am Nachmittag habe ich im Bad alles neu sortiert.|In the afternoon I reorganized everything in the bathroom.|Удень — новий порядок у ванній.|Днём — новый порядок в ванной.
+D 16|Am Nachmittag habe ich ein neues Hobby ausprobiert.|In the afternoon I tried out a new hobby.|Удень — проба нового хобі.|Днём — проба нового хобби.
+D 17|Am Nachmittag habe ich die Stadt erkundet.|In the afternoon I explored the city.|Удень — знайомство з містом.|Днём — знакомство с городом.
+D 18|Am Nachmittag habe ich den Weg ohne Handy gefunden.|In the afternoon I found my way without a phone.|Удень — дорога без телефона, і все вийшло.|Днём — дорога без телефона, и всё получилось.
+D 19|Am Nachmittag habe ich eine Winterjacke anprobiert.|In the afternoon I tried on a winter jacket.|Удень — примірка зимової куртки.|Днём — примерка зимней куртки.
+D 20|Am Nachmittag habe ich Übungen für den Rücken gelernt.|In the afternoon I learned some exercises for my back.|Удень — вправи для спини.|Днём — упражнения для спины.
+D 21|Am Nachmittag bin ich beim Arzt gewesen.|In the afternoon I went to the doctor.|Удень був візит до лікаря.|Днём был визит к врачу.
+D 22|Am Nachmittag habe ich eine neue Monatskarte gekauft.|In the afternoon I bought a new monthly pass.|Удень — новий проїзний на місяць.|Днём — новый проездной на месяц.
+D 23|Am Nachmittag habe ich am Bahnhof jemanden abgeholt.|In the afternoon I picked somebody up at the train station.|Удень — зустріч на вокзалі.|Днём — встреча на вокзале.
+D 24|Am Nachmittag habe ich auf dem Markt frisches Obst gekauft.|In the afternoon I bought fresh fruit at the market.|Удень — свіжі фрукти з ринку.|Днём — свежие фрукты с рынка.
+D 25|Am Nachmittag habe ich noch einmal gefrühstückt.|In the afternoon I had breakfast a second time.|Удень був другий сніданок.|Днём был второй завтрак.
+D 26|Am Nachmittag bin ich auf der Eisbahn dreimal hingefallen.|In the afternoon I fell three times at the skating rink.|Удень — ковзанка і три падіння.|Днём — каток и три падения.
+D 27|Am Nachmittag habe ich auf dem Sofa gelegen und nichts getan.|In the afternoon I lay on the sofa and did nothing.|Удень — диван і жодних справ.|Днём — диван и никаких дел.
+D 28|Am Nachmittag habe ich im Tierladen ein Kaninchen gestreichelt.|In the afternoon I petted a rabbit at the pet store.|Удень — зоокрамниця й ручний кролик.|Днём — зоомагазин и ручной кролик.
+D 29|Am Nachmittag habe ich die ganze Verwandtschaft getroffen.|In the afternoon I met all the relatives.|Удень — зустріч з усією ріднею.|Днём — встреча со всей роднёй.
+D 30|Am Nachmittag habe ich mich mit Freunden im Kino getroffen.|In the afternoon I met some friends at the movies.|Удень — кіно з друзями.|Днём — кино с друзьями.
+D 31|Am Nachmittag habe ich mein Handy zur Reparatur gebracht.|In the afternoon I took my phone to be repaired.|Удень телефон поїхав у ремонт.|Днём телефон поехал в ремонт.
+D 32|Am Nachmittag habe ich eine schwierige E-Mail geschrieben.|In the afternoon I wrote a difficult email.|Удень — один складний лист.|Днём — одно трудное письмо.
+D 33|Am Nachmittag habe ich ein Paket verschickt.|In the afternoon I sent a package.|Удень — посилка на пошті.|Днём — посылка на почте.
+D 34|Am Nachmittag habe ich im Kurs zwanzig neue Wörter gelernt.|In the afternoon I learned twenty new words in class.|Удень — двадцять нових слів на курсі.|Днём — двадцать новых слов на курсе.
+D 35|Am Nachmittag habe ich eine Werkstatt besichtigt.|In the afternoon I visited a workshop.|Удень — екскурсія майстернею.|Днём — экскурсия по мастерской.
+D 36|Am Nachmittag habe ich lange Pause gemacht.|In the afternoon I took a long break.|Удень була довга перерва.|Днём был долгий перерыв.
+D 37|Am Nachmittag habe ich bei der Bank ein Konto eröffnet.|In the afternoon I opened a bank account.|Удень — новий рахунок у банку.|Днём — новый счёт в банке.
+D 38|Am Nachmittag habe ich eine Kartoffelsuppe gekocht.|In the afternoon I made potato soup.|Удень — картопляний суп власними руками.|Днём — картофельный суп своими руками.
+D 39|Am Nachmittag habe ich im Restaurant zu viel gegessen.|In the afternoon I ate too much at the restaurant.|Удень — ресторан і забагато їжі.|Днём — ресторан и слишком много еды.
+D 40|Am Nachmittag habe ich drei Maschinen Wäsche gewaschen.|In the afternoon I did three loads of laundry.|Удень — три прання поспіль.|Днём — три стирки подряд.
+D 41|Am Nachmittag habe ich den Müll getrennt.|In the afternoon I sorted the trash.|Удень — сортування сміття.|Днём — сортировка мусора.
+D 42|Am Nachmittag habe ich im Hausflur mit allen Nachbarn geredet.|In the afternoon I talked to all the neighbors in the hallway.|Удень — розмови з усіма сусідами на сходах.|Днём — разговоры со всеми соседями на лестнице.
+D 43|Am Nachmittag habe ich einen neuen Sport ausprobiert.|In the afternoon I tried a new sport.|Удень — проба нового спорту.|Днём — проба нового спорта.
+D 44|Am Nachmittag habe ich mein Fahrrad mit einem neuen Schloss gesichert.|In the afternoon I put a new lock on my bike.|Удень — новий замок для велосипеда.|Днём — новый замок для велосипеда.
+D 45|Am Nachmittag habe ich jemanden zum Flughafen gebracht.|In the afternoon I took somebody to the airport.|Удень — проводи в аеропорту.|Днём — проводы в аэропорту.
+D 46|Am Nachmittag habe ich in einem Hotel eingecheckt.|In the afternoon I checked in at a hotel.|Удень — готель і ключ від номера.|Днём — отель и ключ от номера.
+D 47|Am Nachmittag habe ich den Weihnachtsbaum geschmückt.|In the afternoon I decorated the Christmas tree.|Удень — прикраси на ялинку.|Днём — украшения на ёлку.
+D 48|Am Nachmittag habe ich bei einem Unfall geholfen.|In the afternoon I helped at the scene of an accident.|Удень — допомога на місці аварії.|Днём — помощь на месте аварии.
+D 49|Am Nachmittag habe ich am See lange nachgedacht.|In the afternoon I did a lot of thinking by the lake.|Удень — озеро й довгі роздуми.|Днём — озеро и долгие раздумья.
+D 50|Am Nachmittag habe ich mich fotografieren lassen.|In the afternoon I had my picture taken.|Удень — знімок у фотостудії.|Днём — снимок в фотостудии.
+D 51|Am Nachmittag habe ich mit einer Maklerin gesprochen.|In the afternoon I talked to a real estate agent.|Удень — розмова з маклеркою.|Днём — разговор с риелтором.
+D 52|Am Nachmittag habe ich eine Wohnung besichtigt.|In the afternoon I looked at an apartment.|Удень — огляд квартири.|Днём — осмотр квартиры.
+D 53|Am Nachmittag habe ich im Theater eine Rolle geprobt.|In the afternoon I rehearsed a part at the theater.|Удень — репетиція ролі в театрі.|Днём — репетиция роли в театре.
+D 54|Am Nachmittag habe ich mir die Haare schneiden lassen.|In the afternoon I got my hair cut.|Удень — стрижка в перукаря.|Днём — стрижка у парикмахера.
+D 55|Am Nachmittag habe ich zwei Stunden im Wartezimmer gesessen.|In the afternoon I sat in the waiting room for two hours.|Удень — дві години в черзі до лікаря.|Днём — два часа в очереди к врачу.
+D 56|Am Nachmittag habe ich in der Apotheke Medikamente geholt.|In the afternoon I picked up some medicine at the pharmacy.|Удень — ліки з аптеки.|Днём — лекарства из аптеки.
+D 57|Am Nachmittag habe ich die Miete überwiesen.|In the afternoon I transferred the rent.|Удень — переказ за оренду.|Днём — перевод за аренду.
+D 58|Am Nachmittag habe ich mit Freunden im Biergarten gesessen.|In the afternoon I sat in a beer garden with friends.|Удень — пивний сад із друзями.|Днём — пивной сад с друзьями.
+D 59|Am Nachmittag habe ich eine Überraschung organisiert.|In the afternoon I organized a surprise.|Удень — підготовка сюрпризу.|Днём — подготовка сюрприза.
+D 60|Am Nachmittag habe ich mich über eine falsche Rechnung beschwert.|In the afternoon I complained about a wrong bill.|Удень — скарга на неправильний рахунок.|Днём — жалоба на неправильный счёт.
+D 61|Am Nachmittag habe ich einen Pullover umgetauscht.|In the afternoon I exchanged a sweater.|Удень — обмін светра.|Днём — обмен свитера.
+D 62|Am Nachmittag habe ich bequeme Schuhe gefunden.|In the afternoon I found some comfortable shoes.|Удень — нарешті зручне взуття.|Днём — наконец удобная обувь.
+D 63|Am Nachmittag habe ich ein Probetraining gemacht.|In the afternoon I did a trial workout.|Удень — пробне тренування.|Днём — пробная тренировка.
+D 64|Am Nachmittag habe ich unsere Mannschaft angefeuert.|In the afternoon I cheered for our team.|Удень — вболівання за нашу команду.|Днём — поддержка нашей команды.
+D 65|Am Nachmittag habe ich mich über Stellen informiert.|In the afternoon I found out about job openings.|Удень — нові вакансії.|Днём — новые вакансии.
+D 66|Am Nachmittag habe ich ein Vorstellungsgespräch geübt.|In the afternoon I practiced for a job interview.|Удень — підготовка до співбесіди.|Днём — подготовка к собеседованию.
+D 67|Am Nachmittag habe ich drei Pakete zurückgeschickt.|In the afternoon I returned three packages.|Удень — три посилки назад до магазину.|Днём — три посылки обратно в магазин.
+D 68|Am Nachmittag habe ich ein verlorenes Paket gefunden.|In the afternoon I found a lost package.|Удень — знахідка: загублений пакунок.|Днём — находка: потерянная посылка.
+D 69|Am Nachmittag habe ich am Imbiss einen Döner gegessen.|In the afternoon I had a kebab at the snack bar.|Удень — донер у кіоску.|Днём — донер в киоске.
+D 70|Am Nachmittag habe ich für acht Gäste gekocht.|In the afternoon I cooked for eight guests.|Удень — обід на вісьмох гостей.|Днём — обед на восьмерых гостей.
+D 71|Am Nachmittag habe ich auf dem Bürgeramt eine Nummer gezogen.|In the afternoon I took a number at the city office.|Удень — талончик і черга в бюргерамті.|Днём — талончик и очередь в бюргерамте.
+D 72|Am Nachmittag habe ich einen Brief vom Amt verstanden.|In the afternoon I understood an official letter.|Удень — офіційний лист, і все зрозуміло!|Днём — официальное письмо, и всё понятно!
+D 73|Am Nachmittag habe ich einen Reifen gewechselt.|In the afternoon I changed a tire.|Удень — заміна шини.|Днём — замена шины.
+D 74|Am Nachmittag habe ich für viel Geld getankt.|In the afternoon I spent a lot of money on gas.|Удень — заправка за великі гроші.|Днём — заправка за большие деньги.
+D 75|Am Nachmittag habe ich beim Umzug Kisten getragen.|In the afternoon I carried boxes on moving day.|Удень — переїзд і важкі ящики.|Днём — переезд и тяжёлые ящики.
+D 76|Am Nachmittag habe ich im Keller den Zähler abgelesen.|In the afternoon I read the meter in the basement.|Удень — лічильник у підвалі.|Днём — счётчик в подвале.
+D 77|Am Nachmittag habe ich in der Kita gebastelt.|In the afternoon I did crafts at the preschool.|Удень — вироби в садочку.|Днём — поделки в садике.
+D 78|Am Nachmittag habe ich eine neue Schule angesehen.|In the afternoon I looked at a new school.|Удень — огляд нової школи.|Днём — осмотр новой школы.
+D 79|Am Nachmittag habe ich meinen Zug verpasst.|In the afternoon I missed my train.|Удень поїзд пішов без мене.|Днём поезд ушёл без меня.
+D 80|Am Nachmittag bin ich am Flughafen durch die Kontrolle gegangen.|In the afternoon I went through security at the airport.|Удень — контроль в аеропорту.|Днём — контроль в аэропорту.
+D 81|Am Nachmittag habe ich einen Handyvertrag gekündigt.|In the afternoon I canceled a phone plan.|Удень — кінець дорогого тарифу.|Днём — конец дорогого тарифа.
+D 82|Am Nachmittag habe ich den Router fünfmal neu gestartet.|In the afternoon I restarted the router five times.|Удень — п’ять перезапусків роутера.|Днём — пять перезапусков роутера.
+D 83|Am Nachmittag habe ich bei einem Heiratsantrag geholfen.|In the afternoon I helped with a marriage proposal.|Удень — допомога з освідченням.|Днём — помощь с предложением руки.
+D 84|Am Nachmittag habe ich auf einer Hochzeit getanzt.|In the afternoon I danced at a wedding.|Удень — танці на весіллі.|Днём — танцы на свадьбе.
+D 85|Am Nachmittag habe ich im Schnee ein Zelt aufgebaut.|In the afternoon I put up a tent in the snow.|Удень — намет на снігу.|Днём — палатка на снегу.
+D 86|Am Nachmittag habe ich eine Ausstellung besucht.|In the afternoon I went to an exhibition.|Удень — виставка в музеї.|Днём — выставка в музее.
+D 87|Am Nachmittag habe ich ein neues Team kennengelernt.|In the afternoon I met a new team.|Удень — знайомство з новою командою.|Днём — знакомство с новой командой.
+D 88|Am Nachmittag habe ich der Versicherung einen Schaden gemeldet.|In the afternoon I reported some damage to the insurance company.|Удень — заява до страхової.|Днём — заявление в страховую.
+D 89|Am Nachmittag habe ich ein Konzert gehört.|In the afternoon I went to a concert.|Удень — концерт.|Днём — концерт.
+D 90|Am Nachmittag habe ich mit Freunden eine Serie zu Ende gesehen.|In the afternoon I finished a show with friends.|Удень — фінал серіалу з друзями.|Днём — финал сериала с друзьями.
+D 91|Am Nachmittag habe ich eine WG besucht.|In the afternoon I visited a shared apartment.|Удень — гості в спільній квартирі.|Днём — гости в общей квартире.
+D 92|Am Nachmittag habe ich die Hausordnung gelesen.|In the afternoon I read the house rules.|Удень — правила нашого будинку.|Днём — правила нашего дома.
+D 93|Am Nachmittag habe ich auf dem Bauernhof Äpfel gekauft.|In the afternoon I bought apples at the farm.|Удень — яблука просто з ферми.|Днём — яблоки прямо с фермы.
+D 94|Am Nachmittag habe ich im Secondhand-Laden gestöbert.|In the afternoon I browsed around a thrift store.|Удень — скарби в секонд-хенді.|Днём — сокровища в секонд-хенде.
+D 95|Am Nachmittag habe ich auf den Handwerker gewartet.|In the afternoon I waited for the repairman.|Удень — чекання на майстра.|Днём — ожидание мастера.
+D 96|Am Nachmittag bin ich im Hallenbad geschwommen.|In the afternoon I swam at the indoor pool.|Удень — басейн.|Днём — бассейн.
+D 97|Am Nachmittag habe ich mich verkleidet.|In the afternoon I dressed up in a costume.|Удень — карнавальний костюм.|Днём — карнавальный костюм.
+D 98|Am Nachmittag habe ich eine Überraschungsparty vorbereitet.|In the afternoon I got a surprise party ready.|Удень — вечірка-сюрприз.|Днём — вечеринка-сюрприз.
+D 99|Am Nachmittag habe ich in der Drogerie Zahnpasta gekauft.|In the afternoon I bought toothpaste at the drugstore.|Удень — зубна паста з магазину.|Днём — зубная паста из магазина.
+D 100|Am Nachmittag habe ich einer Autorin zugehört.|In the afternoon I listened to a writer read.|Удень — читання в бібліотеці.|Днём — чтения в библиотеке.

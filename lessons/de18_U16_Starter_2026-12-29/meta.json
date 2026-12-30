@@ -201,13 +201,15 @@
  ],
  "read": {
   "t": "Wo ist der Bahnhof?",
-  "a": 0,
-  "v": 2
+  "a": 3,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Wo bin ich?",
-  "a": 0,
-  "v": 2
+  "a": 12,
+  "v": 3,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de18_U16_Starter_2026-12-29.html"
 }

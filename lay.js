@@ -11,6 +11,7 @@
   const uk = () => { try { return document.documentElement.lang ? document.documentElement.lang.slice(0, 2) !== "ru" : localStorage.getItem("wr_ui_l") !== "ru" } catch (e) { return true } };
   const SKIP = "svg,script,style,.sd-gm-thr,.lx-lines,.ia-ghost,.fx-win,.sd-gm-hv,.dc-layer,.mi-ice,.dr,[hidden],.hwx-n";
   const BOX = ".ia-chip,.ia-build,.ia-opt,.gap.ia-w,.ia-slot,.fx-prev,.fx-scn,.fx-3d,img,input,textarea,button,.sd-gm-fc,.ia-ml,.ia-mr,.mi-pic,table.loto td";
+  const zm = e => e.currentCSSZoom || (window.sdRing && window.sdRing.on && e.closest(".page") ? +window.sdRing.z || 1 : 1);      // 30.12: Safari не знает currentCSSZoom — размер в 📐 был занижен
   const vis = e => { if (!e.getClientRects().length) return false; for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.visibility === "hidden" || +c.opacity < .06) return false } return true };
 
   /* видимые части текущего упражнения: рамки (BOX) и строки текста вне их */
@@ -20,10 +21,10 @@
     for (const e of [...S, ...(bank || [])]) { if (e.closest(SKIP) || (e.parentElement && e.parentElement.closest(".fx-3d,.sd-gm-fc")) || !vis(e)) continue;
       if (!(window.sdRing || {}).on && e.closest(".gm-bkt .ia-bank,.gm-hwt .box.bank")) continue;      // 29.12: без круга рамка слов прилипает к низу экрана поверх текста — так задумано
       if (e.matches(BOX)) { let r = e.getBoundingClientRect();
-        if (e.matches(".sd-fx-bank .ia-chip")) { const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, z = e.currentCSSZoom || 1, w = e.offsetWidth * z / 2 - 2, h = e.offsetHeight * z / 2 - 2; r = { left: cx - w, right: cx + w, top: cy - h, bottom: cy + h, width: 2 * w, height: 2 * h } }      // слово наклонено по дуге: берём саму плашку, а не рамку вокруг неё
-        if (r.width > 4 && r.height > 4) P.push({ e, k: e.matches(".ia-chip") ? "chip" : e.matches(".ia-build") ? "build" : e.matches("img,.mi-pic,.fx-3d,.sd-gm-fc") ? "img" : e.matches(".gap.ia-w,.ia-slot,input,textarea") ? "gap" : "box", l: r.left, t: r.top, r: r.right, b: r.bottom, f: parseFloat(getComputedStyle(e).fontSize) * (e.currentCSSZoom || 1) }); continue }
+        if (e.matches(".sd-fx-bank .ia-chip")) { const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, z = zm(e), w = e.offsetWidth * z / 2 - 2, h = e.offsetHeight * z / 2 - 2; r = { left: cx - w, right: cx + w, top: cy - h, bottom: cy + h, width: 2 * w, height: 2 * h } }      // слово наклонено по дуге: берём саму плашку, а не рамку вокруг неё
+        if (r.width > 4 && r.height > 4) P.push({ e, k: e.matches(".ia-chip") ? "chip" : e.matches(".ia-build") ? "build" : e.matches("img,.mi-pic,.fx-3d,.sd-gm-fc") ? "img" : e.matches(".gap.ia-w,.ia-slot,input,textarea") ? "gap" : "box", l: r.left, t: r.top, r: r.right, b: r.bottom, f: parseFloat(getComputedStyle(e).fontSize) * zm(e) }); continue }
       const own = e.closest(BOX); if (own && root.contains(own)) continue;
-      for (const n of e.childNodes) { if (n.nodeType !== 3 || !/[\p{L}\d]/u.test(n.data)) continue; const g = document.createRange(); g.selectNodeContents(n); const f = parseFloat(getComputedStyle(e).fontSize) * (e.currentCSSZoom || 1);
+      for (const n of e.childNodes) { if (n.nodeType !== 3 || !/[\p{L}\d]/u.test(n.data)) continue; const g = document.createRange(); g.selectNodeContents(n); const f = parseFloat(getComputedStyle(e).fontSize) * zm(e);
         for (const r of g.getClientRects()) if (r.width > 4 && r.height > 4) { const c = Math.max(0, (r.height - f * 1.05) / 2); P.push({ e, k: "text", l: r.left, t: r.top + c, r: r.right, b: r.bottom - c, f }) } } }
     return P }
 
@@ -44,14 +45,18 @@
     return { P, bad, c, fs: T.length ? Math.round(Math.min(...T.map(p => p.f)) * 10) / 10 : 0, on } }
 
   /* ---------- чинить ---------- */
-  let H = {}, last = null, sig = "", fixed = [], T0 = 0, K0 = "";
+  const GR = new Set(); let H = {}, last = null, sig = "", fixed = [], T0 = 0, K0 = "";
   const keyOf = () => { const a = A(); return a.num() + "|" + a.page() + "|" + innerWidth + "x" + innerHeight };
   function tick() {
     const a = A(); if (!a || !a.on() || !a.card() || !settled(a.card())) return; const k = keyOf(); if (k !== K0) { K0 = k; delete H[k] }      // пришли на пункт — считаем заново
     const h = H[k] || (H[k] = { n: 0, ok: 0 }), s = scan(); if (!s) return; const n = Object.values(s.c).reduce((x, y) => x + y, 0);
     if (!n) { if (h.n && !h.ok) { h.ok = 1; fixed.push(a.num()); fixed = fixed.slice(-12) } h.miss = 0 }
+    else if (h.gr === 1 && a.ungrow) { if ((h.miss = (h.miss || 0) + 1) >= 2) { h.gr = 2; GR.add(k); h.miss = 0; T0 = Date.now(); a.ungrow() } }      // 30.12: крупнее — а через секунду что-то налезло: вернуть и на этом пункте больше не пробовать
     else if (s.on && Date.now() - T0 > 700) { h.miss = (h.miss || 0) + 1; if (h.miss >= (h.n ? 3 : 2) && h.how === "font" && n >= h.b) { h.n = 9; h.how = ""; h.miss = 0; T0 = Date.now(); if (a.undo) a.undo() }      // 25.12: шрифт уменьшили, а ошибок не меньше — дело не в шрифте: вернуть и больше не мельчить
       else if (h.miss >= (h.n ? 3 : 2) && h.n < 7) { h.b = n; h.n++; h.ok = 0; h.miss = 0; T0 = Date.now(); h.how = a.heal(h.n, s.c) } }      // два замера подряд — не случайный кадр
+    /* 30.12: всё на месте, а шрифт мелкий — попробовать вернуть крупный (через 2 спокойных замера, потом ещё раз через ≈ 7 с) */
+    if (n || !s.on || !a.small || GR.has(k) || (h.gn || 0) > 2 || !a.small()) h.cl = 0;
+    else { h.cl = (h.cl || 0) + 1; if ((h.cl === 2 || h.cl === 9) && a.grow(() => { const q = scan(); return !!q && !Object.keys(q.c).length })) { h.gr = 1; h.gn = (h.gn || 0) + 1; h.cl = h.miss = 0; T0 = Date.now(); sig = "" } }
     const R = window.sdRing || {}, d = pack(s, h); last = d; const g = JSON.stringify(d); if (g !== sig) { sig = g; share(); paint() } }
   /* схема: координаты — от центра круга в долях радиуса (без круга — в долях экрана) */
   function pack(s, h) { const R = window.sdRing || {}, on = s.on, a = A(), nx = x => on ? (x - R.cx) / R.R : x / innerWidth, ny = y => on ? (y - R.cy) / R.R : y / innerHeight, q = v => Math.round(v * 1000) / 1000, V = on && a.vid();
@@ -64,7 +69,7 @@
   document.addEventListener("gm:recv", e => { const m = e.detail && e.detail.lay; if (!m || typeof m !== "object") return;
     if (role() === "t") { if (m.B) { peer = m; at = Date.now(); paint() } return }
     if (m.q) { sig = ""; return tick() }
-    if (["fit", "less", "more"].includes(m.go) && A()) { H = {}; A().cmd(m.go); setTimeout(() => { sig = ""; tick() }, 900) } });
+    if (["fit", "less", "more"].includes(m.go) && A()) { H = {}; GR.clear(); A().cmd(m.go); setTimeout(() => { sig = ""; tick() }, 900) } });
   const L = () => uk() ? { b: "Як вправа виглядає в учня (бачиш лише ти)", me: "У тебе", st: "В учня", none: "Екран учня ще не відповів", ok: "Усе на місці", fx: "Виправлено автоматично", font: "найдрібніший шрифт", other: n => `учень зараз в іншій вправі: ${n}`, noring: "без круга (телефон або мале вікно)", was: a => `За урок підправлено: ${a}`, go: { fit: "Вписати заново", less: "Менші вікна відео", more: "Більші вікна відео" }, gol: "На екрані учня:", e: { hit: "частини накладаються", out: "виходить за круг", vid: "під вікнами відео", btn: "під кнопками", cut: "обрізано краєм" } }
     : { b: "Как упражнение выглядит у ученика (видишь только ты)", me: "У тебя", st: "У ученика", none: "Экран ученика ещё не ответил", ok: "Всё на месте", fx: "Исправлено автоматически", font: "самый мелкий шрифт", other: n => `ученик сейчас в другом упражнении: ${n}`, noring: "без круга (телефон или маленькое окно)", was: a => `За урок подправлено: ${a}`, go: { fit: "Вписать заново", less: "Окна видео меньше", more: "Окна видео больше" }, gol: "На экране ученика:", e: { hit: "части налезли друг на друга", out: "выходит за круг", vid: "под окнами видео", btn: "под кнопками", cut: "обрезано краем" } };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), num = (v, a, b) => Math.max(a, Math.min(b, +v || 0));
@@ -85,7 +90,7 @@
 .ly-b{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;font-size:13px}.ly-b span{width:100%;color:#5A6B80}.ly-b button{border:1px solid #C3D0DE;border-radius:12px;background:#fff;padding:6px 11px;font:600 13px/1.2 inherit;font-family:inherit;color:#2F4763;cursor:pointer}.ly-b button:hover{background:#EEF4FA}.ly-b button:disabled{opacity:.45}
 [data-lay="bad"].sd-gm-rb{background:linear-gradient(#FFE9E6,#F7C3BC)!important;border-color:#CC5A4B!important}[data-lay="fix"].sd-gm-rb{background:linear-gradient(#FFF6DC,#FBE3A4)!important;border-color:#D9A72E!important}`; document.head.appendChild(css);
 
-  window.SdLay = { v: 2, scan, tick, state: () => ({ last, peer }), tool: show => ({ ico: "📐", t: L().b, lay: peer ? stOf(peer) : "", fn: b => { if (!peer) send({ q: 1 }); show(b, html(), 430); setTimeout(() => under(), 30) } }) };
+  window.SdLay = { v: 3, scan, tick, state: () => ({ last, peer }), tool: show => ({ ico: "📐", t: L().b, lay: peer ? stOf(peer) : "", fn: b => { if (!peer) send({ q: 1 }); show(b, html(), 430); setTimeout(() => under(), 30) } }) };
   setInterval(() => { try { tick() } catch (e) { if (window.console) console.warn("lay", e) } }, 900);
   document.addEventListener("gm:link", () => { sig = ""; if (role() === "t") send({ q: 1 }) });
   if (role() === "t") { let k = 0; const it = setInterval(() => { if (peer || ++k > 20) return clearInterval(it); send({ q: 1 }) }, 3000) }

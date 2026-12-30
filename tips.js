@@ -12,7 +12,8 @@
   const tl = () => { try { const t = window.sdTipsTL && window.sdTipsTL(); if (t === "de" || t === "en") return t } catch (e) { } return "de" };
   const TX = { uk: { more: "Детальніше в Граматиці", close: "Закрити", title: "Таблиці-підказки" }, ru: { more: "Подробнее в Грамматике", close: "Закрыть", title: "Таблицы-подсказки" } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const loc = s => esc(String(s)).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (_, ru, uk) => lang() === "ru" ? ru : uk).replace(/\n/g, "<br>");
+  const loc = s => esc(String(s)).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (_, ru, uk) => "<i>" + (lang() === "ru" ? ru : uk) + "</i>").replace(/\*([^*]+)\*/g, "<b>$1</b>")          // <i> — родной язык (в ячейках светлее), <b> — главное
+    .replace(/(^|[\s(>,])-(?=[^\s<])/g, "$1-\u2060").replace(/ · /g, "\u00a0· ").replace(/\n/g, "<br>");
   const LV = { A1: "#0E9F78", A2: "#0B8FD0", B1: "#7B55C7", B2: "#C24E83", C1: "#B5651D" };
   /* 22.12: показ по уровню урока — A1–A2 видны всегда (их открывают и на Starter), таблицы B1 и выше — на уроках этого уровня и выше,
      на страницах без уровня (Архив, тренажёр) — все; таблица выше уровня, которая зажглась на ошибке, показывается, пока горит или красная */
@@ -21,7 +22,7 @@
   const shown = x => (RK[x.lv] || 1) <= Math.max(2, pageRk()) || ERR.has(x.id) || RED.has(x.id);
   let shownKey = "";
   const DATA = {};
-  function data(t) { return DATA[t] || (DATA[t] = fetch(BASE + "words/data/tips/" + t + ".json?v=1").then(r => r.ok ? r.json() : []).catch(() => [])) }
+  function data(t) { return DATA[t] || (DATA[t] = fetch(BASE + "words/data/tips/" + t + ".json?v=2").then(r => r.ok ? r.json() : []).catch(() => [])) }
 
   const st = document.createElement("style"); st.id = "sd-tp-css";
   st.textContent = `.sd-tp{position:fixed;left:0;top:0;width:0;height:0;z-index:870}
@@ -62,6 +63,16 @@ html:not(.sd-orb):not(.sd-std) .sd-tp,html:not(.sd-orb):not(.sd-std) .sd-tp-pop{
 .sd-tp-pop td:first-child{font-weight:650;color:#2C4566;white-space:nowrap}
 .sd-tp-pop tr:last-child td{border-bottom:0}
 .sd-tp-pop tbody tr:nth-child(even) td{background:rgba(238,243,248,.55)}
+/* 29.12: краткая шпаргалка — только формы и схемы (tools/tips_short.txt): крупнее, *главное* золотом */
+.sd-tp-pop{width:max-content;padding:14px 16px 13px;border:1px solid #D9C08A;border-radius:18px;background:linear-gradient(#FFFFFF,#FBFAF7);box-shadow:0 18px 40px -14px rgba(16,28,52,.5),0 0 0 3px rgba(255,255,255,.85)}
+.sd-tp-pop table{font-size:15px;width:auto;min-width:100%}
+.sd-tp-pop th,.sd-tp-pop td{padding:5px 9px 5px 7px;border-bottom:1px solid #ECE7DB;line-height:1.3}
+.sd-tp-pop th{font-size:12.5px;color:#fff;background:#24406B}
+.sd-tp-pop tbody tr:nth-child(even) td{background:rgba(244,240,230,.6)}
+.sd-tp-pop td:first-child{color:#24406B}
+.sd-tp-pop i{font-style:normal}.sd-tp-pop td:not(:first-child) i{color:#6B7A90;font-size:.93em}
+.sd-tp-pop td b,.sd-tp-pop i b{white-space:nowrap;font-weight:750;color:#A3620A}
+html[data-ring] .sd-tp-b{border-color:#D8BC82;box-shadow:0 0 0 1px rgba(8,16,34,.35),0 3px 7px -3px rgba(8,16,34,.6)}
 .sd-tp-pop .sd-tp-x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:1px solid #D5DEE9;background:#fff;color:#3D5068;cursor:pointer;font:16px/1 system-ui;display:grid;place-items:center;padding:0}
 .sd-tp-pop .sd-tp-x:hover{background:#EEF3F8}
 .sd-tp-pop .sd-tp-more{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:600;color:#2C5B95;text-decoration:none}
@@ -150,7 +161,7 @@ html:not(.sd-orb):not(.sd-std) .sd-tp,html:not(.sd-orb):not(.sd-std) .sd-tp-pop{
     const L = lang(), T = TX[L], head = x.h ? `<thead><tr>${x.h.map(c => `<th>${loc(c)}</th>`).join("")}</tr></thead>` : "";
     const cols = Math.max(...x.rows.map(r => r.length), x.h ? x.h.length : 0);
     const body = x.rows.map(r => { const cells = r.slice(); const filled = cells.filter(c => c !== "").length;
-      if (filled === 2 && cells.length > 2 && cells.slice(2).every(c => c === "")) return `<tr><td>${loc(cells[0])}</td><td colspan="${cols - 1}">${loc(cells[1])}</td></tr>`;      // строка-пояснение на всю ширину
+      if (filled && cells[1] !== "" && cells.length > 2 && cells.slice(2).every(c => c === "")) return `<tr><td>${loc(cells[0])}</td><td colspan="${cols - 1}">${loc(cells[1])}</td></tr>`;      // строка-пояснение на всю ширину
       while (cells.length < cols) cells.push(""); return `<tr>${cells.map(c => `<td>${loc(c)}</td>`).join("")}</tr>` }).join("");
     pop = document.createElement("div"); pop.className = "sd-tp-pop" + (RM ? "" : " in"); pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", L === "ru" ? x.ru : x.uk);
     pop.innerHTML = `<button type="button" class="sd-tp-x" aria-label="${esc(T.close)}" title="${esc(T.close)}">✕</button>
@@ -171,11 +182,11 @@ html:not(.sd-orb):not(.sd-std) .sd-tp,html:not(.sd-orb):not(.sd-std) .sd-tp-pop{
       pop.style.top = Math.round(b0.top - h0 - 10 > 64 ? b0.top - h0 - 10 : Math.max(64, Math.min(innerHeight - h0 - 10, b0.bottom + 10))) + "px"; return }
     const b = x.btn.getBoundingClientRect(), W = innerWidth, H = innerHeight, bx = b.left + b.width / 2, by = b.top + b.height / 2, left = x.btn.dataset.sd === "l";
     const paper = (y0, y1) => { const far = Math.min(Math.abs(y0 - G.cy), Math.abs(y1 - G.cy)), k = y0 < G.cy && y1 > G.cy ? 0 : far; return k >= G.R ? 0 : Math.sqrt(G.R * G.R - k * k) };
-    /* ширина — сколько есть снаружи бумаги (не уже 250 px; таблица переносит строки) */
+    /* ширина — сколько есть снаружи бумаги (не уже 370 px, иначе строки шпаргалки рвутся; таблица переносит строки) */
     pop.style.maxWidth = ""; let w = pop.offsetWidth, h = pop.offsetHeight, y = Math.max(12, Math.min(H - h - 12, by - h / 2));
     for (let it = 0; it < 2; it++) { const half0 = paper(y, y + h) + 6, room = left ? G.cx - half0 - 10 : W - 10 - (G.cx + half0);
-      if (room < w) { pop.style.maxWidth = Math.max(250, Math.floor(room)) + "px"; w = pop.offsetWidth; h = pop.offsetHeight; y = Math.max(12, Math.min(H - h - 12, by - h / 2)) } }
-    if (pop.scrollWidth > pop.clientWidth + 2) { pop.style.maxWidth = ""; w = pop.offsetWidth; h = pop.offsetHeight; y = Math.max(12, Math.min(H - h - 12, by - h / 2)) }      // широкая таблица — читаемость важнее: пусть заходит на круг
+      if (room < w) { pop.style.maxWidth = Math.max(370, Math.floor(room)) + "px"; w = pop.offsetWidth; h = pop.offsetHeight; y = Math.max(12, Math.min(H - h - 12, by - h / 2)) } }
+    if (pop.scrollWidth > pop.clientWidth + 2) { pop.style.maxWidth = pop.scrollWidth + 20 + "px"; w = pop.offsetWidth; h = pop.offsetHeight; y = Math.max(12, Math.min(H - h - 12, by - h / 2)) }      // широкая таблица — читаемость важнее: пусть заходит на круг
     let X = left ? bx - 22 - w : bx + 22;
     const half = paper(y, y + h) + 6;          // половина ширины бумаги на высоте таблички
     if (left) { if (X < 10) X = 10; if (X + w > G.cx - half && 10 + w <= G.cx - half) X = G.cx - half - w } else { if (X + w > W - 10) X = W - 10 - w; if (X < G.cx + half && G.cx + half + w <= W - 10) X = G.cx + half }

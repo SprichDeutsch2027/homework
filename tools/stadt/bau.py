@@ -437,6 +437,13 @@ for fn in('leben1','leben2','leben3','leben4','leben5'):
             for tl,f in(('de',D_),('en',E_)):
                 q=f(r);assert (q[0]!='-')==auf_[tl],(fn,n,l)
                 if auf_[tl]: LB[tl]['g'][g_]['t'][-1]['a'].append(q);T.append([tl,'f',q[0]])
+# вечерний рассказ о дне (leben6.txt)
+for tl in LB: LB[tl].update(r={},z={},d={})
+for n,l in enumerate(open(R+'tools/stadt/leben6.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)==5 and k in'RZD',(n,l)
+    for tl,f in(('de',D_),('en',E_)): LB[tl][k.lower()][r[0]]=f(r[1:]);T.append([tl,r[0] if k!='D' else 'f',f(r[1:])[0]])
 for tl in LB:
     assert all(len(x['a'])==3 for g in LB[tl]['g'].values() for x in g['t']),tl
     json.dump(LB[tl],open(R+f'stadt/t/{tl}/leben.json','w'),ensure_ascii=False,separators=(',',':'))
