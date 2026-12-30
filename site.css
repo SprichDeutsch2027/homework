@@ -1060,7 +1060,7 @@ html.sd-std:not(.sd-flat) body{padding-left:calc(var(--rw,72px) + 14px)!importan
 html.sd-std .sitebar:not([style*="none"]){position:fixed!important;inset:0!important;padding:0!important;pointer-events:none!important;background:none!important;z-index:860}
 html.sd-std:not(.sd-orb) .sitebar{visibility:hidden}
 html.sd-std .sitebar :is(.cr-dock,.cr-on,.sx-garland){display:none!important}
-html.sd-std .sitebar [data-gs]{transition:box-shadow .2s,background .2s,transform .2s!important}
+html.sd-std .sitebar [data-gs]{transition:box-shadow .2s,background .2s!important}html.sd-std .sitebar [data-gs]:is(.sb-tab)>span,html.sd-std .sitebar [data-gs]>b{transition:none!important}   /* подписи не мелькают при загрузке */
 html.sd-std.sd-orb .sitebar [data-gs^="o"]{width:min(40px,calc(var(--rxw,50px) - 6px))!important;height:min(40px,calc(var(--rxw,50px) - 6px))!important}
 html.sd-std.sd-orb .sitebar [data-gs="ol"] span{right:auto!important;left:calc(100% + 10px)}
 html.sd-std.sd-orb .sitebar [data-gs="or"] span,html.sd-std.sd-orb .sitebar [data-gs="ot"]>b{left:auto!important;right:calc(100% + 10px)}
