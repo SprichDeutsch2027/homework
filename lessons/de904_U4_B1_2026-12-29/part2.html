@@ -717,10 +717,10 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
     var t = el("span"); t.appendChild(document.createTextNode(c.a));
     if (c.w) { var v = el("span", "fx-v"), w = el("span");                       // .gh — невидимое слово целиком: ширина не меняется, когда слово откроется
       if (open) c.w.split("").forEach(function (ch, k) { var q = el("span", "ch", ch === " " ? "\u00a0" : ch); q.style.setProperty("--c", k); w.appendChild(q) });
-      else { w.appendChild(document.createTextNode(c.w.charAt(0))); w.appendChild(el("i", "", c.w.slice(1).replace(/\S/g, "·"))); var gh = el("span", "gh", c.w); gh.setAttribute("aria-hidden", "true"); v.appendChild(gh) }
+      else { w.appendChild(document.createTextNode(c.w.charAt(0))); w.appendChild(el("i", "", c.w.slice(1, c.w.length > 2 ? -1 : undefined).replace(/\S/g, "·"))); if (c.w.length > 2) w.appendChild(document.createTextNode(c.w.slice(-1))); var gh = el("span", "gh", c.w); gh.setAttribute("aria-hidden", "true"); v.appendChild(gh) }
       v.appendChild(w); t.appendChild(v) }
     t.appendChild(document.createTextNode(c.z)); b.appendChild(t); return b }
-  /* фраза-вопрос (27.12, решение преподавателя): первая буква видна (в 1.9 с 30.12 — и последняя), остальное вписывают; не <input> — круг (play.js) считает поля ввода ответами упражнения */
+  /* фраза-вопрос (27.12, решение преподавателя): первая буква видна (с 30.12 — и последняя, в 1.9 и в ветках data-b), остальное вписывают; не <input> — круг (play.js) считает поля ввода ответами упражнения */
   function askChip(c, d, two) { var b = el("span", "fx-bc ask"); b.style.setProperty("--d", d + "s"); b.title = LB.t; if (c.e) b.appendChild(el("span", "be", c.e));
     var t = el("span"), v = el("span", "fx-v"), n = el("span", "in"), g = el("span", "gh", c.w), w = el("span", "fx-wi"), one = c.w.length < 2, end = two && c.w.length > 2; g.setAttribute("aria-hidden", "true");
     try { w.contentEditable = "plaintext-only" } catch (e) { w.contentEditable = "true" }
@@ -729,7 +729,7 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
   function wnz(x) { return String(x || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[’`´]/g, "'").replace(/[.,!?;:]/g, "").replace(/\s+/g, " ").trim() }
   function wTry(w, x) { x = String(x || "").replace(/\s+/g, " ").trim(); if (!x) return ""; if (wnz(x) === wnz(w) || w.length < 2) return x;      // первую букву можно написать и самому: «read» и «ead» — одно и то же
     return x.charAt(0).toLowerCase() === w.charAt(0).toLowerCase() && (w.charAt(1).toLowerCase() !== w.charAt(0).toLowerCase() || x.length >= w.length) ? x : w.charAt(0) + x }
-  function wTry2(w, x) { x = String(x || "").replace(/\s+/g, " ").trim(); if (!x || w.length < 3) return wTry(w, x); var f = w.charAt(0), l = w.slice(-1), A = [x, f + x, x + l, f + x + l], i;      // 30.12, 1.9: видны первая и последняя буквы — их можно писать или не писать
+  function wTry2(w, x) { x = String(x || "").replace(/\s+/g, " ").trim(); if (!x || w.length < 3) return wTry(w, x); var f = w.charAt(0), l = w.slice(-1), A = [x, f + x, x + l, f + x + l], i;      // 30.12: видны первая и последняя буквы — их можно писать или не писать
     for (i = 0; i < 4; i++) if (wnz(A[i]) === wnz(w)) return A[i];
     x = wTry(w, x); return x.slice(-1).toLowerCase() === l.toLowerCase() ? x : x + l }
   function llSync(w) { var W = w && w.getAttribute("data-w"), l = w && w.nextSibling, x, h; if (!W || !l) return; x = w.textContent.trim().toLowerCase(); h = x.length > 1 && x.slice(-1) === W.slice(-1).toLowerCase() && (x.length >= W.length - 1); if (l.hidden !== h) l.hidden = h }      // дописал последнюю букву сам — подсказка уступает место
@@ -756,7 +756,7 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
     var D = p.__fx, H = D.h[oi] || [], B = D.b[oi] || [], Q = D.q.length === 1 ? D.q[0] : D.q[oi] || [], sh = el("span", "fx-sh"), ss = el("span", "fx-ss"); sh.appendChild(ss); sh.__k = [];
     function add(kind) { var s = el("span", "fx-st " + kind); ss.appendChild(s); sh.__k.push(kind); return s }
     if (H.length || B.length) { var w = add("w"); H.forEach(function (x) { w.appendChild(el("u", "", x)) });
-      if (B.length) { var bl = el("span", "bl"); B.forEach(function (c, j) { var ch = c.w ? askChip(c, .12 * j + .25) : brChip(c, true, .12 * j + .25), en; ch.setAttribute("data-j", j); if (c.w) { en = el("button", "fx-en", "⏎"); en.type = "button"; en.title = "Enter"; en.setAttribute("aria-label", "Enter"); en.tabIndex = -1; ch.appendChild(en) } bl.appendChild(ch) }); w.appendChild(bl) } }
+      if (B.length) { var bl = el("span", "bl"); B.forEach(function (c, j) { var ch = c.w ? askChip(c, .12 * j + .25, 1) : brChip(c, true, .12 * j + .25), en; ch.setAttribute("data-j", j); if (c.w) { en = el("button", "fx-en", "⏎"); en.type = "button"; en.title = "Enter"; en.setAttribute("aria-label", "Enter"); en.tabIndex = -1; ch.appendChild(en) } bl.appendChild(ch) }); w.appendChild(bl) } }
     if (B.length) { var s = add("s"); var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) }
     Q.forEach(function (x) { var q = add("q"); q.appendChild(el("span", "", x)) });
     if (sh.__k.length > 1) { var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), nx = el("button", "fx-nx"), bk = backB(); nx.type = "button"; sh.__k.forEach(function () { dt.appendChild(el("i")) }); f.appendChild(bk); f.appendChild(dt); f.appendChild(nx); sh.appendChild(f) }
@@ -764,7 +764,7 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
     function on(j) { return !!((FS["b" + keyOf(p)] || 0) & (1 << (oi * 4 + j))) }
     function box(j) { return sh.querySelector('.fx-bc[data-j="' + j + '"] .fx-wi') }
     function next() { return stageOf(p, sh) ? null : sh.querySelector(".fx-bc.ask .fx-wi") }
-    function ans(j) { var k = keyOf(p), w = box(j), c = B[j], a = wTry(c.w, w && w.textContent), vk = vKey(p, sh, { j: j }), o = {}; sh.__at = Date.now();
+    function ans(j) { var k = keyOf(p), w = box(j), c = B[j], a = wTry2(c.w, w && w.textContent), vk = vKey(p, sh, { j: j }), o = {}; sh.__at = Date.now();
       if (a) o[vk] = FS[vk] = a.slice(0, 40); else if (FS[vk] != null) { delete FS[vk]; o[vk] = null } if (w) w.blur(); tell(p, sh, j, a, !!a && wnz(a) === wnz(c.w));
       o["b" + k] = FS["b" + k] = (FS["b" + k] || 0) | (1 << (oi * 4 + j)); save(); send(o); sheetPaint(p, sh); focIn(p, sh, next, 360) }
     sh.__field = function (ms) { focIn(p, sh, next, ms) };
