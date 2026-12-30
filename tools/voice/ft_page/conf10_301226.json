@@ -1,5 +1,34 @@
-{"eval": ["g3_vox_r2_291226.json", "g3_vox_r3_291226.json", "/home/claude/r4/r4a.json"],
- "dirs": {"vxb_prompt_f": "/home/claude/r4/r2_vxb_prompt_f", "vxa_prompt_m": "/home/claude/r4/r2_vxa_prompt_m", "vxbs85_prompt_f": "/home/claude/r4/r3_vxbs85_prompt_f", "vxbsym_prompt_f": "/home/claude/r4/r3_vxbsym_prompt_f", "r4_vxas85_m": "/home/claude/r4/vxas85_prompt_m"},
- "A": {"la_f": "vxb_prompt_f", "la_m": "vxa_prompt_m", "lb_f": "vxb_prompt_f", "lb_m": "vxa_prompt_m"},
- "B": {"la_f": "vxbs85_prompt_f", "la_m": "r4_vxas85_m", "lb_f": "vxbsym_prompt_f", "lb_m": "r4_vxas85_m"},
- "names": {"A": "vox_plain", "B": "vox_recipe"}}
+{
+ "eval": [
+  "g3_vox_r2_291226.json",
+  "g3_vox_r3_291226.json",
+  "/home/claude/r4/r4a.json",
+  "tools/voice/slow3.json",
+  "tools/voice/slow3f.json"
+ ],
+ "dirs": {
+  "vxb_prompt_f": "/home/claude/r4/r2_vxb_prompt_f",
+  "vxa_prompt_m": "/home/claude/r4/r2_vxa_prompt_m",
+  "vxbs85_prompt_f": "/home/claude/r4/r3_vxbs85_prompt_f",
+  "vxbsym_prompt_f": "/home/claude/r4/r3_vxbsym_prompt_f",
+  "r4_vxas85_m": "/home/claude/r4/vxas85_prompt_m",
+  "r6_slow3_m": "vox-r6_slow3_m",
+  "r6_slow3_f": "vox-r6_slow3_f"
+ },
+ "A": {
+  "la_f": "vxb_prompt_f",
+  "la_m": "vxa_prompt_m",
+  "lb_f": "vxb_prompt_f",
+  "lb_m": "vxa_prompt_m"
+ },
+ "B": {
+  "la_f": "r6_slow3_f",
+  "la_m": "r6_slow3_m",
+  "lb_f": "vxbsym_prompt_f",
+  "lb_m": "r6_slow3_m"
+ },
+ "names": {
+  "A": "vox_plain",
+  "B": "vox_recipe"
+ }
+}
