@@ -1,5 +1,5 @@
 # Худшие и недостающие записи тренажёра — голосом v5 (принят преподавателем 24.12.2026, 15:25) раньше общей очереди. Список — tools/voice/fix_parts/ (ветка feat/voice-best-…), озвучка и проверка — как voice-prod.yml ветки voice-check.
-# Запуск — правка tools/voice/fix_run.txt: строки «язык частей вид» (de 16 jall / en 8 jphr). Одновременно не больше 5 машин. На сайт не пишет, итог — артефакты fix-<язык>-<часть> (зеркало words/audio + judge_*.json).
+# Запуск — правка tools/voice/fix_run.txt: строки «язык частей вид» (de 16 jall / en 8 jphr). Одновременно на всё хранилище — 20 машин, 5 оставляем другим. На сайт не пишет, итог — артефакты fix-<язык>-<часть> (зеркало words/audio + judge_*.json).
 name: Лучшая озвучка — худшие слова новым голосом
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 10
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
