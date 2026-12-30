@@ -460,36 +460,7 @@
   addEventListener("hashchange", route);
   function netErr(again) { card(`<h1><i>!</i>${esc(t("netErr"))}</h1><button class="mt-big" data-a="r">${esc(t("retry"))}</button>`).onclick = e => { if (e.target.closest("[data-a]")) again() } }
 
-  function card(html, cls) { ui.innerHTML = `<div class="mt-back${cls ? " " + cls : ""}"><div class="mt-card" role="dialog" aria-modal="true">${html}</div></div>`; const c = $(".mt-card", ui); ringCard(c); return c }
-  /* ⭕ 13.12: окна Видеоурока (вход, кабинет, конец урока, ошибка) — в круге, как весь сайт: внутри — кнопки и поля, заголовок — надписью на ободке,
-     пояснения — под ℹ️ на ободке, ✕ — на ободке; рисунок ободка — ring.js (SDR.art) */
-  function ringCard(c) {
-    if (!c || !window.SDR) return; const back = c.parentElement; let busy = false;
-    const fit = () => { if (busy || !back.isConnected) return; busy = true; try {
-      const W = innerWidth, H = innerHeight; if (W < 760 || H < 520 || LS("sd_std") === "1") { back.classList.remove("ring"); c.style.cssText = ""; busy = false; return }
-      back.classList.add("ring"); const band = SDR.bandFor(H), R = Math.round(Math.min(H / 2 - band - 6, W / 2 - band - 110, 360)), cx = W / 2, cy = H / 2, O2 = R + band + 160;
-      let art = back.querySelector(".mt-rart"); if (!art) { art = document.createElement("div"); art.className = "mt-rart"; art.innerHTML = "<div></div><div></div><svg class=\"mt-rlab\"></svg><div class=\"mt-rrim\"></div><div class=\"mt-rpop\" hidden></div>"; back.insertBefore(art, c) }
-      const key = [W, H].join("|"); if (art._k !== key) { art._k = key; const [b0, b1] = SDR.art(R, R, O2, O2, band); art.children[0].innerHTML = b0; art.children[1].innerHTML = b1 }
-      Object.assign(art.children[0].style, { left: cx - O2 - 20 + "px", top: cy - O2 - 20 + "px" }); Object.assign(art.children[1].style, { left: cx - O2 - 20 + "px", top: cy - O2 - 20 + "px" });
-      /* заголовок — надписью; пояснения — под ℹ️; ✕ — на ободок */
-      const h1 = c.querySelector(":scope>h1"), ttl = h1 ? (h1.textContent || "").replace(/^\s*\S\s*/u, m => /\p{L}/u.test(m) ? m : "").trim() : ""; if (h1) h1.classList.add("mt-rmv");
-      const notes = [...c.querySelectorAll(":scope>p,:scope>small")].filter(x => (x.textContent || "").trim() && !x.querySelector("input,button,a,select,textarea,label") && !/err|warn|mt-st/.test(x.className)); notes.forEach(x => x.classList.add("mt-rmv"));
-      const ax = R + band / 2 + 5, P = d => [(cx + Math.sin(d / 57.3) * ax).toFixed(1), (cy - Math.cos(d / 57.3) * ax).toFixed(1)], [x0, y0] = P(-38), [x1, y1] = P(38), lab = art.querySelector(".mt-rlab");
-      lab.innerHTML = `<path id="mt-rlp" d="M${x0} ${y0}A${ax} ${ax} 0 0 1 ${x1} ${y1}" fill="none"/><text class="mt-rtx"><textPath href="#mt-rlp" startOffset="50%" text-anchor="middle">${esc(ttl.length > 40 ? ttl.slice(0, 39) + "…" : ttl)}</textPath></text>`;
-      const rim = art.querySelector(".mt-rrim"), on = (d, k) => { const a = d / 57.3, r = R + band * (k == null ? .5 : k); return [cx + Math.sin(a) * r, cy - Math.cos(a) * r] }, xb = c.querySelector(":scope>.mt-x,:scope>[data-a=close],:scope>.mt-close");
-      let h = ""; if (notes.length) { const [x, y] = on(44); h += `<button type="button" class="mt-rb" data-r="info" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" title="ℹ️">ℹ️</button>` }
-      if (xb) { xb.classList.add("mt-rmv"); const [x, y] = on(-44); h += `<button type="button" class="mt-rb" data-r="x" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" title="${esc(xb.title || "✕")}">✕</button>` }
-      rim.innerHTML = h; rim.onclick = e => { const b = e.target.closest(".mt-rb"); if (!b) return; const pop = art.querySelector(".mt-rpop");
-        if (b.dataset.r === "x") return xb.click();
-        if (!pop.hidden) { pop.hidden = true; return } pop.innerHTML = notes.map(x => `<p>${x.innerHTML}</p>`).join(""); pop.hidden = false; const r = b.getBoundingClientRect(); pop.style.left = Math.min(W - 330, r.right + 12) + "px"; pop.style.top = Math.max(10, r.top - 10) + "px" };
-      /* карточка вписана в круг: ширина — та, при которой масштаб наибольший, углы — внутри круга */
-      const Rr = R - 16; let best = null; c.style.zoom = 1;
-      for (const k of [1.6, 1.45, 1.3, 1.15]) { const w = Math.round(Rr * k); c.style.width = w + "px"; const hh = c.scrollHeight; const z = Math.min(1.12, Rr / Math.sqrt((w / 2) ** 2 + (hh / 2) ** 2)); if (!best || z > best.z + .01) best = { w, hh, z } }
-      c.style.width = best.w + "px"; c.style.zoom = best.z.toFixed(4); c.style.left = ((cx - best.w * best.z / 2) / best.z).toFixed(1) + "px"; c.style.top = ((cy - best.hh * best.z / 2) / best.z).toFixed(1) + "px";
-    } catch (e) { } busy = false };
-    requestAnimationFrame(fit); new MutationObserver(() => { clearTimeout(fit._t); fit._t = setTimeout(fit, 60) }).observe(c, { childList: true, subtree: true, characterData: true });
-    addEventListener("resize", () => { clearTimeout(fit._r); fit._r = setTimeout(fit, 120) });
-  }
+  function card(html, cls) { ui.innerHTML = `<div class="mt-back${cls ? " " + cls : ""}"><div class="mt-card" role="dialog" aria-modal="true">${html}</div></div>`; return $(".mt-card", ui) }
   function toast(s, ms) { let e = $(".mt-toast"); if (!e) { e = document.createElement("div"); e.className = "mt-toast"; document.body.appendChild(e) }
     e.textContent = s; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), ms || 2600) }
   async function copyLink(c, quiet) {                                // quiet — без тоста; true/false — скопировалось ли
@@ -1432,7 +1403,7 @@
     else if (a === "cam") { S.cam = !S.cam; if (S.cam && S.local && !S.local.getVideoTracks().length) { btnUpd(); camGain(); return }
       S.local.getVideoTracks().forEach(x => x.enabled = S.cam && canSend()); btnUpd(); sendState(); setLocal() }
     else if (a === "flip") flip();
-    else if (a === "size") { S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
+    else if (a === "size") { vSet(0, true); S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); sizeUpd(); place() }
     else if (a === "fold") uiShow(false, true)
     else if (a === "pgfold") { const e = $(".mt-pg"); if (!e) return; const f = !e.classList.contains("fold"); e.classList.toggle("fold", f); LS("sd_meet_fpg", f ? "1" : "0"); place() }
@@ -1653,42 +1624,34 @@
      (ноутбук 16 : 9, телефон или планшет «стоя» 3 : 4); видео заполняет окно (object-fit: cover), лишнее по краям обрезается. Раньше высота окна шла за камерой собеседника. */
   const vr = () => VR;
   /* ⭕ 12.12: частина уроку в режимі «круг» (play.js, window.sdRing у рамці) — вікна стають угорі кола, на його «плечах»: викладач ліворуч, учень праворуч */
-  /* ▭ 24.12: стандартный вид сайта (sd_std, site.js): окна — всегда рядом вверху посередине; страница начинается под ними (sdRingTop → std.js / site.css) */
-  const stdGeo = () => { try { const w = frame.contentWindow; return w && w.sdStdOn ? { on: true, std: 1, vin: false, vk: 0, R: 1, Rx: 1, cx: innerWidth / 2, cy: innerHeight / 2 } : null } catch (e) { return null } };
-  const ringGeo = () => { const q = stdGeo(); if (q) return q; try { const r = frame.contentWindow && frame.contentWindow.sdRing; return r && r.on && r.R > 100 ? r : null } catch (e) { return null } };
-  /* v2 (12.12): два небольших окна рядом вверху посередине (размер — кнопкой «размер» / двойным касанием: s / m / l), круг урока — ниже них:
-     высота полосы видео уходит в рамку (window.sdRingTop + событие «mt:top»), и play.js опускает круг, чтобы видео не закрывало упражнение. */
-  const RING_W = { s: 200, m: 260, l: 330 };          // 13.12: окна видео в полтора-два раза больше (преподаватель) — круг раздвигает надпись раздела и кнопки ободка
+  /* ▮ 30.12.2026 (преподаватель: «видеоокна — всегда сверху в одном положении рядом: я справа, ученик слева; и ученик и я можем их увеличивать и уменьшать, но они не мешают контенту»).
+     Место всегда одно — вверху посередине между боковыми полосами: ученик слева, преподаватель справа (у обоих одинаково). Размер — у каждого свой: уголки окон тянутся мышью или пальцем,
+     двойное нажатие и кнопка «размер» — три готовых. Высота окон уходит в рамку (sdRingTop + «mt:top»): упражнение начинается под ними, полосы и шрифт не меняются. */
+  const ringGeo = () => { try { const w = frame.contentWindow; return w && w.sdStdOn ? { rail: (w.sdRailGeo && w.sdRailGeo.w) || 0 } : null } catch (e) { return null } };
+  const RING_W = { s: [190, .22], m: [260, .3], l: [400, .44] }, VGAP = 10, VMIN = 110;
+  const vMax = rail => Math.max(VMIN, Math.floor(Math.min((innerWidth - 2 * rail - 24 - VGAP) / 2, (innerHeight - 170) / .75)));      // не шире места между полосами и не выше, чем чтобы под окнами осталось упражнение
+  const vWant = () => { const v = +LS("sd_meet_vw"); return v >= VMIN ? v : (([a, k]) => Math.min(a, innerHeight * k / .75))(RING_W[S.size] || RING_W.m) };
+  const vSet = (w, keep) => { S.vw = w; if (keep) LS("sd_meet_vw", w ? String(Math.round(w)) : null) };
   function ringUpd(d, rg) {
-    sideFrame(null); d.classList.add("side", "ring");
-    const T_ = S.role === "t", W = innerWidth, gap = 10;
-    const rT = vr($(".mt-rem video", d), 3 / 4), rM = vr($(".mt-me video", d), 3 / 4), rL = T_ ? rM : rT, rR = T_ ? rT : rM;
-    let w = RING_W[S.size] || RING_W.m; const hOf = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .3));
-    while (w > 110 && 2 * w + gap > W - 40) w -= 10;
-    if (rg.std) w = Math.min(w, Math.max(150, Math.floor((W - 560) / 2)));                    // по бокам от окон — меню и значок ученика
-    let fr = { left: 0, top: 0 }; try { fr = frame.getBoundingClientRect() } catch (e) { }
-    /* 13.12: сцена (по одному пункту в середине круга) — окна рядом в верхней части круга, целиком внутри ободка;
-       не влезают своим размером — уменьшаем, пока нижний край выше середины верхней половины круга.
-       В рамку уходят оба варианта: sdRingTop (полоса над кругом) и sdRingInTop (низ окон внутри круга) — play.js берёт нужный по режиму упражнения */
-    /* 14.12: окна — всегда внутри круга, вверху (любое упражнение, не только сцена) и крупнее: варианты от больших к меньшим
-       (нижний край — не ниже cy − f·R); play.js берёт самый крупный, с которым упражнение вписывается (sdRing.vk), и сообщает номер */
-    const IC = []; let strong = -1;      // 25.12: последний, самый маленький вариант (.5) — только когда иначе упражнение не помещается (play.js, lay.js)
-    if (!rg.std) { const m = 12, Ai = rg.Rx - m, Bi = rg.R - m, cx = fr.left + rg.cx, cy = fr.top + rg.cy, hIn = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .3)), wMax = Math.round(w * 1.3);
-      for (const f of [.04, .14, .26, .38, .5]) for (let ww = wMax; ww >= 120; ww -= 6) { const k = (ww + gap / 2) / Ai; if (k >= .96) continue;
-        const yT = Math.round(cy - Bi * Math.sqrt(1 - k * k) + 6), hL = hIn(rL, ww), hR = hIn(rR, ww);
-        if (yT + Math.max(hL, hR) <= cy - rg.R * f) { if (!IC.length || IC[IC.length - 1].w - ww >= 12) IC.push({ w: ww, y: yT, mid: cx, hL, hR }); if (f === .5) strong = IC.length - 1; break } } }
-    const inn = IC.length ? IC[Math.max(0, Math.min(IC.length - 1, +rg.vk || 0))] : null;
-    const out = { w, y: 8, mid: W / 2, hL: hOf(rL, w), hR: hOf(rR, w) }, P = rg.vin !== false && inn ? inn : out;
-    const lx = Math.round(P.mid - P.w - gap / 2), rx = Math.round(P.mid + gap / 2);
-    const L_ = { x: lx, y: P.y, h: P.hL }, R_ = { x: rx, y: P.y, h: P.hR }, me = T_ ? L_ : R_, th = T_ ? R_ : L_, band = P.y + Math.max(P.hL, P.hR) + 8;
-    const v = { "--w": P.w + "px", "--cw": (2 * P.w + gap) + "px", "--tx": th.x + "px", "--ty": th.y + "px", "--th": th.h + "px", "--mx": me.x + "px", "--my": me.y + "px", "--mh": me.h + "px", "--sx": lx + "px", "--sy": (band) + "px" };
+    sideFrame(null); d.classList.add("side", "ring"); d.classList.remove("in");
+    const T_ = S.role === "t", w = Math.round(Math.max(VMIN, Math.min(vMax(rg.rail), S.vw || vWant()))), h = Math.round(w * .75), y = 8, lx = Math.round(innerWidth / 2 - w - VGAP / 2), rx = Math.round(innerWidth / 2 + VGAP / 2), band = y + h + 8;
+    const me = T_ ? rx : lx, th = T_ ? lx : rx;                                       // преподаватель справа, ученик слева
+    const v = { "--w": w + "px", "--cw": (2 * w + VGAP) + "px", "--tx": th + "px", "--ty": y + "px", "--th": h + "px", "--mx": me + "px", "--my": y + "px", "--mh": h + "px", "--sx": lx + "px", "--sy": band + "px" };
     for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
-    d.classList.toggle("in", P === inn);
-    try { const fw = frame.contentWindow, oT = Math.round(out.y + Math.max(out.hL, out.hR) + 8 - fr.top), iT = inn ? Math.round(inn.y + Math.max(inn.hL, inn.hR) + 8 - fr.top) : 0, oW = 2 * out.w + gap, iW = inn ? 2 * inn.w + gap : 0;
-      const iC = IC.map(c => Math.round(c.y + Math.max(c.hL, c.hR) + 8 - fr.top) + ":" + (2 * c.w + gap)).join(",");
-      if (fw && (fw.sdRingTop !== oT || fw.sdRingTopW !== oW || (fw.sdRingInTop || 0) !== iT || (fw.sdRingInW || 0) !== iW || (fw.sdRingInC || "") !== iC)) { fw.sdRingInS = strong; fw.sdRingTop = oT; fw.sdRingTopW = oW; fw.sdRingInTop = iT; fw.sdRingInW = iW; fw.sdRingInC = iC; fw.document.documentElement.style.setProperty("--sd-vband", oT + "px"); fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
+    if (!d.querySelector(".mt-rsz")) ["l", "r"].forEach(sd => { const b = document.createElement("i"); b.className = "mt-rsz " + sd; b.title = lang() === "ru" ? "Потяни — окна больше или меньше" : "Потягни — вікна більші або менші"; d.appendChild(b); rszOn(b, sd) });
+    d.querySelectorAll(".mt-rsz").forEach(b => { b.style.left = (b.classList.contains("l") ? lx : rx + w) + "px"; b.style.top = (y + h) + "px" });
+    try { let ft = 0; try { ft = frame.getBoundingClientRect().top } catch (e) { } const fw = frame.contentWindow, oT = Math.round(band - ft), oW = 2 * w + VGAP;
+      if (fw && (fw.sdRingTop !== oT || fw.sdRingTopW !== oW)) { fw.sdRingTop = oT; fw.sdRingTopW = oW; fw.sdRingInTop = fw.sdRingInW = 0; fw.sdRingInC = ""; fw.document.documentElement.style.setProperty("--sd-vband", oT + "px"); fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
     return true;
   }
+  function rszOn(b, sd) {
+    let st = null; b.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); st = { x: e.clientX, y: e.clientY, w: parseFloat($(".mt-dock").style.getPropertyValue("--w")) || 200 }; try { b.setPointerCapture(e.pointerId) } catch (x) { } $(".mt-dock").classList.add("rsz") });
+    b.addEventListener("pointermove", e => { if (!st) return; const dx = (e.clientX - st.x) * (sd === "l" ? -1 : 1), dy = (e.clientY - st.y) / .75, rg = ringGeo(); vSet(Math.max(VMIN, Math.min(vMax(rg ? rg.rail : 0), st.w + (Math.abs(dx) > Math.abs(dy) ? dx : dy)))); sizeUpd() });
+    const up = () => { if (!st) return; st = null; $(".mt-dock").classList.remove("rsz"); vSet(S.vw, true); sizeUpd() }; b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
+  }
+  window.sdMeetVid = k => { const rg = ringGeo(); vSet(Math.max(VMIN, Math.min(vMax(rg ? rg.rail : 0), (S.vw || vWant()) * (k > 0 ? 1.2 : 1 / 1.2))), true); sizeUpd() };
+  /* Ctrl / ⌘ и + − 0, когда фокус на окнах видео, — размер текста упражнения, а не всей страницы */
+  addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const k = /^[+=]$/.test(e.key) ? 1 : /^[-–_]$/.test(e.key) ? -1 : e.key === "0" ? 0 : null; if (k === null) return; try { const w = frame.contentWindow; if (w.sdFs && w.sdRing && w.sdRing.on) { e.preventDefault(); w.sdFs(k) } } catch (x) { } }, true);
   function sideUpd(d) {                                                // true — вигляд «обабіч» увімкнено і розставлено
     const rg = !d.classList.contains("mini") && !PHONE() ? ringGeo() : null; if (rg) return ringUpd(d, rg);
     d.classList.remove("ring");

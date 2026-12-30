@@ -30,7 +30,7 @@
   let run = null, iv = 0;                                                     // run = {k, t0, g}: идёт один таймер
   const W = [];                                                               // {ex, n, g, box, bt: кнопка без круга}
   const gm = () => window.__gm, ck = ex => { const g = gm(), x = g && g.groups && g.groups.find(y => y.el === ex); return x && x.cks ? x.ck || 0 : 0 };
-  const key = (w, ring) => w.n + "|" + (ring ? ck(w.ex) : 0), mk = c => { const b = document.createElement("button"); b.type = "button"; b.className = "sd-mot" + (c ? " " + c : ""); return b };
+  const flat = () => !!(window.sdRing && window.sdRing.flat && window.sdRing.on), key = (w, ring) => w.n + "|" + (ring || flat() ? ck(w.ex) : 0), mk = c => { const b = document.createElement("button"); b.type = "button"; b.className = "sd-mot" + (c ? " " + c : ""); return b };
   const R_ = mk("ring"); let cur = null, sig = "";
   function face(b, k, g) { const t = T(), on = run && run.k === k, d = D[k], s = on ? Math.max(0, Math.floor((Date.now() - run.t0) / 1000)) : 0, q = on ? "o" : d ? "d" + d : "-";
     if (b._q !== k + q) { b._q = k + q; b.classList.toggle("on", !!on); b.classList.toggle("done", !on && !!d); const l = on ? t.stop : d ? t.again(d) : t.go; b.title = l; b.setAttribute("aria-label", l);
@@ -48,8 +48,9 @@
     const B = [...document.querySelectorAll("body button,body a[href]")].filter(b => b !== R_ && !b.closest(".ex,.mi-st")).map(b => b.getBoundingClientRect()).filter(r => r.width && r.height && r.width < 220 && r.bottom > R.cy);
     const free = (x, y) => y + z / 2 < innerHeight + 2 && B.every(r => { const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom); return Math.hypot(dx, dy) > z / 2 + 7 });
     for (const d of [180, 190, 170, 197, 163, 202, 158, 226, 232, 238, 244]) { const [x, y] = at(d); if (free(x, y)) return [x, y] } return null }
-  function paint() { const R = window.sdRing, ring = !!(R && R.on && R.R); cur = ring ? W.find(w => w.ex === R.card) || null : null;
+  function paint() { const R = window.sdRing, ring = !!(R && R.on && R.R && !R.flat); cur = ring ? W.find(w => w.ex === R.card) || null : null;
     if (run && ring && (!cur || key(cur, true) !== run.k)) return stop(true), paint();                                                      // ушёл с пункта — время остановилось
+    if (run && flat()) { const w = W.find(x => run.k.startsWith(x.n + "|")); if (w && (window.sdRing.card !== w.ex || key(w, true) !== run.k)) return stop(true), paint() }      // 30.12: полосы — кнопка под заданием, время своё у каждого пункта
     W.forEach(w => { if (ring) { if (w.box && w.box.isConnected) w.box.remove(); return }
       if (!w.box) { w.box = document.createElement("div"); w.box.className = "sd-mot-in"; w.bt = mk(); w.bt.style.setProperty("--mz", "58px"); w.box.appendChild(w.bt); w.bt.addEventListener("click", e => { e.preventDefault(); tap(key(w, false), w.g) }) }
       if (!w.box.isConnected) { const t = w.ex.querySelector(".task"), h = w.ex.querySelector("h2"); (t || h).after(w.box) } face(w.bt, key(w, false), w.g) });

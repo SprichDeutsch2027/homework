@@ -151,7 +151,7 @@
   const emit = f => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { mi: f === 1 ? Object.assign({ own: 1 }, S) : S } })) } catch (e) { } };
   const keep = peer => { LS(SK, JSON.stringify(S)); if (!peer) emit() };
   const V = [];                                     // виджеты: {ex, node, show(): bool, draw()}
-  function place() { const R = window.sdRing; V.forEach(v => { const on = v.show(), ring = !!(R && R.on), vis = on && (ring ? R.card === v.ex : true); if (v.vis) v.vis(vis); if (!vis) { if (v.node.isConnected) v.node.remove(); if (v.hide) v.hide(on); return }
+  function place() { const R = window.sdRing; V.forEach(v => { const on = v.show(), ring = !!(R && R.on && !R.flat), vis = on && (R && R.on ? R.card === v.ex : true); if (v.vis) v.vis(vis); if (!vis) { if (v.node.isConnected) v.node.remove(); if (v.hide) v.hide(on); return }
       if (v.hide) v.hide(true); v.node.classList.toggle("ring", ring); v.node.classList.toggle("nav", ring && R.cx - (R.Rx || R.R) < 0 /* телефон: ‹ › круга за краем экрана — свои у теста */); v.node.classList.toggle("flow", !ring);
       if (ring) { if (v.node.parentNode !== document.body) document.body.appendChild(v.node); const d = Math.floor(Math.min(R.R, R.Rx || R.R) * 2 - 8); const vt = R.vin && R.top > 0 ? Math.max(0, Math.round(R.top + 8 - (R.cy - d / 2))) : 0;      /* 25.12: окна видео внутри круга — виджет стоит под ними */
         Object.assign(v.node.style, { left: R.cx + "px", top: R.cy + "px", width: d + "px", height: d + "px", paddingTop: vt ? vt + "px" : "", paddingBottom: vt ? Math.round(d * .07) + "px" : "" }); const b = v.node.firstElementChild; if (b) { b.style.zoom = 1; const k = Math.min(1.25, d * .7 / Math.max(b.offsetWidth, 1) * 1.12, (vt ? Math.min(d * .76, Math.max(d * .3, d * .92 - vt)) : d * .76) / Math.max(b.offsetHeight, 1)); b.style.zoom = k.toFixed(3) } }
@@ -182,7 +182,7 @@
     const own = f => { const g = G(); f(g); g.c = (g.c || 0) + 1; keep(); draw(v) };
     const cards = on => { fresh = -1; own(g => { g.x = on ? 1 : 0 }); if (on && window.__gm && window.__gm.ck) window.__gm.ck(0); dispatchEvent(new Event("resize")) };
     const next = () => { if (window.__gm && window.__gm.next) window.__gm.next() };
-    const v = { ex, node, k: "g", at: () => wrap, show: () => !G().x, hide: h => { wrap.classList.toggle("mi-wait", h); wrap.style.display = h && !(window.sdRing && window.sdRing.on) ? "none" : "" },
+    const v = { ex, node, k: "g", at: () => wrap, show: () => !G().x, hide: h => { wrap.classList.toggle("mi-wait", h); wrap.style.display = h && !(window.sdRing && window.sdRing.on && !window.sdRing.flat) ? "none" : "" },
       vis: on => { document.documentElement.classList.toggle("mi-g", on); if (v.was !== on) { v.was = on; if (window.__gm && window.__gm.mi) window.__gm.mi(ex) } },
       nav(d, ck, dry) { const g = G();
         if (g.x) { if (d > 0) return !dry && Date.now() - last < 900; if (ck > 0) return false; if (!dry) cards(false); return true }      // карточки: ‹ с первой страницы — снова тест

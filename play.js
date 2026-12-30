@@ -151,7 +151,7 @@
     document.documentElement.classList.toggle("gm", ON);
     if (ON) { if (pill.parentNode) pill.remove(); document.body.appendChild(bar); render(cur, 0); window.scrollTo(0, 0) }
     else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => { g.els.forEach(e => e.classList.remove("gm-show", "gm-card")); ltPaint(g) }); recStopAll(); document.body.appendChild(pill); ringOff(); popHide() }
-    stdTick(); gmPush();
+    gmPush();
   }
 
   function render(i) {
@@ -165,12 +165,11 @@
     page.insertBefore(head, g.els[0]);
     enhance(g); if (g.mir) mirOff(g);
     g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; g.piSent = null; if (typeof popHide === "function") popHide();      // 16.12: при каждом входе своё деление сообщается заново (иначе у собеседника 4 пары на странице, у меня 2)
-    upd(); gmPush(!stAfter); ringFit(true); stdTick(); try { khEx(g) } catch (e) { }          // 15.12: своя смена упражнения уходит всегда (не глушится «тишиной» после чужого сообщения — иначе собеседник оставался на старом)          // 15.12: таблички тем упражнения (Sprich-Kern)
+    upd(); gmPush(!stAfter); ringFit(true); try { khEx(g) } catch (e) { }          // 15.12: своя смена упражнения уходит всегда (не глушится «тишиной» после чужого сообщения — иначе собеседник оставался на старом)          // 15.12: таблички тем упражнения (Sprich-Kern)
     if (stAfter) { const x = stAfter; stAfter = null; if (+x.cur === i) alignSt(x) }
   }
   function scrollToCard() {
     if (RG.on) return;
-    if (STDON()) return window.scrollTo(0, 0);
     const y = head.getBoundingClientRect().top + window.scrollY - 112;
     if (Math.abs(window.scrollY - Math.max(0, y)) > 4) window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
   }
@@ -209,9 +208,8 @@
   const navEl = document.createElement("nav"); navEl.className = "sd-gm-nav"; navEl.setAttribute("aria-label", T.menu);
   const ckEl = document.createElement("div"); ckEl.className = "sd-gm-ck";
   let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false, rot = 0, rgQ = 1, rgZ = 1;
-  const STDF = () => { try { return localStorage.getItem("sd_std") === "1" } catch (e) { return false } };      // ▭ 24.12: стандартный вид — без круга (std.js)
-  const STDON = () => ON && !RG.on && !!window.sdStdOn;
-  const ringWant = () => ON && !STDF() && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight && !miOn())) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
+  /* ▮ 30.12: на компьютере упражнение — между боковыми полосами (см. «Между полосами»); уже 760 px и на печати — обычный лист */
+  const ringWant = () => ON && (window.sdRailOk ? window.sdRailOk() : innerWidth >= 760);
   /* 14.12: окна видео — всегда внутри круга, вверху (любое упражнение); meet.js даёт варианты размера sdRingInC «низ окон:ширина,…» от больших к меньшим,
      упражнение берёт самый крупный, с которым вписывается (g.vk → sdRing.vk) */
   const vidC = () => { const s = IN_MEET && typeof window.sdRingInC === "string" ? window.sdRingInC : ""; return s ? s.split(",").map(x => x.split(":").map(Number)).filter(x => x[0] > 0) : [] };
@@ -484,13 +482,10 @@
   /* лампочки — по нижней дуге ободка внутреннего круга (между ‹ и «Далі»), цоколем к центру, на проводе вдоль ободка */
   function ckPlace() {
     const bs = [...ckEl.querySelectorAll("button[data-k]")]; if (!RG.on || !bs.length) return;
-    const pg = ckEl.querySelector(".sd-gm-pgn"); if (pg) { pg.style.left = RG.cx + "px"; pg.style.top = RG.cy + RG.R - 28 + "px" }
-    const Rm = (RG.R + RG.Rx) / 2 + BAND / 2, n = bs.length, st = Math.min(30 / Rm * DEG, 36 / Math.max(1, n - 1)), a0 = 180 + (n - 1) * st / 2;
-    bs.forEach((b, i) => { const d = a0 - i * st, [x, y] = onRim(d, .44); b.style.left = x + "px"; b.style.top = y + "px"; b.style.setProperty("--rot", (d - 180) + "deg") });
-    const w = ckEl.querySelector(".sd-gm-ckw"), ax = RG.Rx + BAND * .44 - 13, ay = RG.R + BAND * .44 - 13, A = d => [RG.cx + Math.sin(d / DEG) * ax, RG.cy - Math.cos(d / DEG) * ay], e = st * .7,
-      [x0, y0] = A(a0 + e), [x1, y1] = A(a0 - (n - 1) * st - e);
-    w.setAttribute("width", innerWidth); w.setAttribute("height", innerHeight);
-    w.querySelector("path").setAttribute("d", `M${x0.toFixed(1)} ${y0.toFixed(1)}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+    const pg = ckEl.querySelector(".sd-gm-pgn"); if (pg) { pg.style.left = RG.cx + (bs.length - 1) / 2 * Math.min(34, (RG.x1 - RG.x0 - 60) / bs.length) + 110 + "px"; pg.style.top = RG.y0 + 22 + "px" }
+    const n = bs.length, st = Math.min(34, (RG.x1 - RG.x0 - 60) / n), y = RG.y0 + 22, xa = RG.cx - (n - 1) / 2 * st;
+    bs.forEach((b, i) => { b.style.left = xa + i * st + "px"; b.style.top = y + "px"; b.style.setProperty("--rot", "0deg") });
+    const w = ckEl.querySelector(".sd-gm-ckw"); w.setAttribute("width", innerWidth); w.setAttribute("height", innerHeight); w.querySelector("path").setAttribute("d", `M${xa - 24} ${y - 15}Q${RG.cx} ${y - 8} ${xa + (n - 1) * st + 24} ${y - 15}`);
   }
   function ckGo(k, push) {
     const g = G[cur]; if (!g || !g.cks || k < 0 || k >= g.cks.length || k === g.ck) return false;
@@ -499,7 +494,7 @@
   }
   ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
   /* 13.12: колесо мыши — страницы (куски) упражнения; к следующему упражнению — стрелкой «Дальше» */
-  let whT = 0; addEventListener("wheel", e => { if (!ON || !RG.on || Math.abs(e.deltaY) < 6) return; const g = G[cur]; if (!g || !g.cks || g.cks.length < 2) return;
+  let whT = 0; addEventListener("wheel", e => { if (!ON || !RG.on || Math.abs(e.deltaY) < 6 || page.scrollHeight > page.clientHeight + 4 || e.target.closest && e.target.closest(".sd-rl,.sd-gm-pop,.sd-tp-pop,textarea")) return; const g = G[cur]; if (!g || !g.cks || g.cks.length < 2) return;
     if (e.target.closest && e.target.closest(".sd-gm-pop,textarea,.sd-gm-menu,.mt-dock,select,.smn-layer")) return; if (Date.now() - whT < 420) return;
     const k = g.ck + (e.deltaY > 0 ? 1 : -1); if (k < 0 || k >= g.cks.length) return; whT = Date.now();
     if (miOn()) return; if (e.deltaY > 0) { if (!fwdTry()) return; fwdMark() } ckGo(k) }, { passive: true });
@@ -533,17 +528,12 @@
   const lblA = () => { const e = Math.min(-26, -(vidA() + 3)); return [e - 32, e] };
   function navPaint() {
     if (!RG.on) return; if (!navEl.firstChild) navBuild();
-    const Rm = RG.R + BAND / 2, a0 = Math.min(-64, lblA()[0] - 5), room = Math.max(40, 140 + a0),
-      step = Math.min(7.2, Math.max(4.2, 92 / Math.max(1, N - 1)), room / Math.max(1, N - 1)) * Math.min(1, 40 / (Rm * 7.2 / DEG) * 1.05);
-    /* 19.12: кнопки одного размера (40 px) — шаг не меньше 44 px; не помещаются до ‹ — ‹ отходит ниже по ободку (не дальше 206°, там лампочки), потом шаг ужимается */
-    const px = DEG / Rm, n1 = Math.max(1, N - 1), want = Math.max(step, 44 * px), pA = Math.max(-154, Math.min(-146, a0 - n1 * want - 46 * px)), stp = Math.min(want, (a0 - pA - 46 * px) / n1);
-    RG.prevA = 360 + pA;
-    navEl.querySelectorAll(".sd-gm-b").forEach(b => { const k = +b.dataset.k, [x, y] = onRim(a0 - k * stp);
-      b.style.left = x + "px"; b.style.top = y + "px"; b.classList.toggle("cur", k === cur); b.classList.toggle("done", !!S.done[k]) });
+    navEl.querySelectorAll(".sd-gm-b").forEach(b => { const k = +b.dataset.k; b.classList.toggle("cur", k === cur); b.classList.toggle("done", !!S.done[k]) });
+    const c = navEl.querySelector(".sd-gm-b.cur"), box = navEl.closest(".sd-rl-n"); if (c && box && box.scrollHeight > box.clientHeight + 4) { const r = c.getBoundingClientRect(), q = box.getBoundingClientRect(); if (r.top < q.top + 10 || r.bottom > q.bottom - 60) box.scrollTop += r.top - q.top - q.height / 2 }
   }
   function barPlace() {                    // ‹ — слева снизу; Готово / Далі, Пропустити, компас — справа снизу
-    if (!RG.on) return; const at = (el, deg) => { if (!el) return; const [x, y] = onRim(deg); el.style.left = x + "px"; el.style.top = y + "px" };
-    at(bar.querySelector(".sd-gm-ok"), 146); at(bar.querySelector(".sd-gm-skip"), 127); at(bar.querySelector(".sd-gm-cmp"), 110); at(bar.querySelector(".sd-gm-prev"), RG.prevA || 214);
+    if (!RG.on) return; const GE = window.sdRailGeo, n = GE ? GE.d.n / 2 : 24, w = GE ? GE.w : 0, H = innerHeight, xl = w - n, xr = innerWidth - w + n, at = (q, x, y) => { const el = bar.querySelector(q); if (el) { el.style.left = x + "px"; el.style.top = y + "px" } };
+    at(".sd-gm-prev", xl, H - 34); at(".sd-gm-ok", xr, H - 34); at(".sd-gm-skip", xr, H - 82); at(".sd-gm-cmp", xr, H - 178);      // H − 130 — ✎ доски (mn.js)
   }
   /* ---------- ободок: надпись раздела и инструменты ---------- */
   const rimB = document.createElement("div"); rimB.className = "sd-gm-rimb";
@@ -573,6 +563,7 @@
     paint();
   }
   function popPlace(btn) {
+    if (RG.flat) { const w = Math.min(popEl._w || 340, Math.round((RG.xr - RG.xl) * .42)), y = RG.y0 + 10; Object.assign(popEl.style, { width: w + "px", maxHeight: Math.max(160, innerHeight - y - 10) + "px" }); popEl.style.left = RG.xr - w - 12 + "px"; popEl.style.top = Math.max(10, Math.min(y, innerHeight - popEl.offsetHeight - 10)) + "px"; popEl.querySelector(".sd-gm-popx").onclick = popHide; return dockLater() }
     const r = btn.getBoundingClientRect(), w = Math.min(popEl._w || 340, innerWidth - 24); popEl.style.width = w + "px";
     let x = r.right + 12, y = r.top - 10; if (x + w > innerWidth - 10) x = r.left - w - 12; popEl.style.left = Math.max(10, x) + "px";
     popEl.style.top = Math.max(10, Math.min(innerHeight - popEl.offsetHeight - 10, y)) + "px";
@@ -583,25 +574,7 @@
      ширина по хорде круга на дальнем крае картинки; не хватает места — по центру круга поверх задания (вписанный прямоугольник) */
   function picPlace(g, rb) {
     const im = popEl.querySelector(".sd-gm-pic img,.sd-gm-pic svg"); if (!im) return popPlace(rb);
-    const a = (im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.6, { cx, cy, R } = RG, A = RG.Rx - 18, B = R - 18;
-    const occ = [...g.el.querySelectorAll(".gm-lens")].concat(FX.on ? [...fxEl.querySelectorAll(".sd-fx-bd,.ia-chip")] : []).filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()).filter(r => r.height);
-    const top = occ.length ? Math.min(...occ.map(r => r.top)) : cy, bot = occ.length ? Math.max(...occ.map(r => r.bottom)) : cy;
-    const yIn0 = Math.max(cy - B, ringTop() ? ringTop() + 8 : 0), yIn1 = cy + B;
-    const half = y => { const k = (y - cy) / B; return Math.abs(k) >= 1 ? 0 : A * Math.sqrt(1 - k * k) };
-    popEl.style.width = "520px"; im.style.maxHeight = "none"; const ih = im.getBoundingClientRect().height, extra = popEl.offsetHeight - ih, padX = 34;
-    const fit = (ya, yb, up) => {          // лучший прямоугольник в полосе [ya, yb], прижатый к заданию (up — полоса над ним)
-      let best = null; for (let h = yb - ya; h >= 120; h -= 8) { const y0 = up ? yb - h : ya, far = up ? y0 : y0 + h, w = Math.min(2 * half(far) - padX, (h - extra) * a, 900);
-        if (w > 0 && (!best || w > best.w)) best = { w, y0, h } } return best };
-    const cand = [top - 14 > yIn0 + 120 ? fit(yIn0, top - 14, true) : null, yIn1 - (bot + 14) > 120 ? fit(bot + 14, yIn1, false) : null].filter(Boolean).sort((x, y) => y.w - x.w);
-    const up = !!(cand[0] && cand[0].w >= 220 && cand[0].y0 < top);
-    let w, y0;
-    if (cand[0] && cand[0].w >= 220) { w = cand[0].w; y0 = cand[0].y0 }
-    else { const hh = 1 / Math.sqrt((a / A) ** 2 + (1 / B) ** 2) * .92, ww = a * hh; w = 2 * ww - padX; y0 = cy - hh }
-    const inE = (x, y) => ((x - cx) / A) ** 2 + ((y - cy) / B) ** 2 <= 1.0001;
-    for (let i = 0; i < 12; i++) { popEl.style.width = Math.round(w + padX) + "px"; im.style.maxHeight = Math.floor(w / a) + "px";
-      const pw = popEl.offsetWidth, ph = popEl.offsetHeight, t = up ? top - 14 - ph : (cand[0] && cand[0].w >= 220 ? y0 : cy - ph / 2), l = cx - pw / 2;
-      popEl.style.left = Math.round(l) + "px"; popEl.style.top = Math.round(t) + "px";
-      if ([[l, t], [l + pw, t], [l, t + ph], [l + pw, t + ph]].every(p_ => inE(p_[0], p_[1]))) break; w *= .92 }
+    { const w = Math.min(560, Math.round((RG.xr - RG.xl) * .46)), y = RG.y0 + 10; popEl.style.width = w + "px"; im.style.maxHeight = Math.max(120, RG.y1 - y - 120) + "px"; popEl.style.maxHeight = Math.max(160, RG.y1 - y - 10) + "px"; popEl.style.left = RG.xr - popEl.offsetWidth - 12 + "px"; popEl.style.top = Math.max(10, Math.min(y, innerHeight - popEl.offsetHeight - 10)) + "px"; popEl.querySelector(".sd-gm-popx").onclick = popHide }
   }
   popEl.addEventListener("pointerdown", e => {
     if (e.button || e.target.closest("button,a,input,textarea,.ia-chip,[contenteditable]")) return; e.preventDefault();
@@ -610,7 +583,7 @@
     const up = () => { popEl.classList.remove("drag"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up) };
     addEventListener("pointermove", mv); addEventListener("pointerup", up);
   });
-  function popHide() { popEl.hidden = true; popEl._b = null; popEl._key = ""; popEl._keep = false; bankOut() }
+  function popHide() { if (!popEl.hidden) dockLater(); popEl.hidden = true; popEl._b = null; popEl._key = ""; popEl._keep = false; bankOut() }
   document.addEventListener("pointerdown", e => { const g = G[cur];          // 💡 (popEl._keep) остаётся, пока не нажмут 💡 ещё раз или ✕
     if (!popEl.hidden && !popEl._keep && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sds-t,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
   /* 💡 рамка слов (12.12, просьба преподавателя): во всплывашке — настоящие слова рамки (слой interact.py: нажать слово, потом пропуск, или перетащить);
@@ -736,7 +709,7 @@
      въезжает следующий (только у того, кто ответил; второй экран идёт следом по синхронизации кусков); неверно — пропуск вздрагивает и краснеет.
      Всё верно — по кругу проходит северное сияние, «Готово» зовёт. ☰ на ободке — все пункты списком (как раньше), ◎ — снова сцена (sd_fx). */
   const FX = { on: false, g: null, bank: null, ph: null, local: 0, aur: {} };
-  const fxEl = document.createElement("div"); fxEl.className = "sd-fx"; fxEl.innerHTML = `<div class="sd-fx-beads"></div><div class="sd-fx-bank"></div>`;
+  const fxEl = document.createElement("div"); fxEl.className = "sd-fx"; fxEl.innerHTML = `<div class="sd-fx-beads"></div><div class="sd-fx-bank"></div>`; const fxBk = fxEl.lastChild;
   const FXT = { uk: { list: "Усі пункти списком", stage: "Сцена: по одному пункту", item: "Пункт" }, ru: { list: "Все пункты списком", stage: "Сцена: по одному пункту", item: "Пункт" } }[lang()];
   const fxPref = () => LSg("sd_fx") !== "0";
   const fxBankOf = g => g.el.querySelector(".box.ia-bank") || (FX.g === g && FX.bank ? FX.bank : null);
@@ -995,14 +968,14 @@
     if (FX.bank) { if (FX.ph && FX.ph.parentNode) FX.ph.replaceWith(FX.bank); else FX.bank.remove();
       FX.bank.classList.remove("sd-fx-bk"); FX.bank.style.removeProperty("--fxs"); FX.bank.querySelectorAll(".ia-chip").forEach(c => { c.style.left = c.style.top = ""; c.style.removeProperty("--fr"); c.style.removeProperty("--fd") }) }
     if (FX.g) FX.g.el.querySelectorAll(".fx-ok:not(.ia-build),.fx-wr:not(.ia-build),.fx-win").forEach(x => x.classList.remove("fx-ok", "fx-wr", "fx-win"));      // цвет кирпичиков — свой (bkPaint)
-    FX.bank = FX.ph = FX.g = null; FX.on = false; fxEl.remove(); document.documentElement.classList.remove("fx-sel", "fx-bk");
+    FX.bank = FX.ph = FX.g = null; FX.on = false; if (fxBk.parentNode !== fxEl) fxEl.appendChild(fxBk); fxEl.remove(); document.documentElement.classList.remove("fx-sel", "fx-bk");
     if (!(RG.on && G[cur] && G[cur].fx)) document.documentElement.classList.remove("fx");
   }
   function fxLayout(g) {
     if (!RG.on || !g || !g.fx || !g.cks) return fxOut();
     const nb = g.el.querySelector(".box.ia-bank"); if (FX.g !== g || (nb && nb !== FX.bank)) fxOut();
-    if (!FX.bank) { const b = g.el.querySelector(".box.ia-bank"); if (b) { FX.ph = document.createComment("fx-bank"); b.before(FX.ph); FX.bank = b; b.classList.add("sd-fx-bk"); fxEl.lastChild.appendChild(b) } }
-    FX.g = g; FX.on = true; if (!fxEl.parentNode) document.body.appendChild(fxEl); document.documentElement.classList.add("fx");
+    if (!FX.bank) { const b = g.el.querySelector(".box.ia-bank"); if (b) { FX.ph = document.createComment("fx-bank"); b.before(FX.ph); FX.bank = b; b.classList.add("sd-fx-bk"); fxBk.appendChild(b) } }
+    fxHost(g); FX.g = g; FX.on = true; if (!fxEl.parentNode) document.body.appendChild(fxEl); document.documentElement.classList.add("fx");
     document.documentElement.classList.toggle("fx-bk", !!FX.bank);
     const P = g.cks, it = P[g.ck] && P[g.ck][0];
     if (FX.ck && FX.ck.g === g && FX.ck.k !== g.ck && P[FX.ck.k]) P[FX.ck.k][0]._seen = true;      // ушли с пункта — «просмотрен» (для вопросов без проверки)
@@ -1018,52 +991,21 @@
   }
   function fxBeads(g) {
     const box = fxEl.firstChild, P = g.cks, s = fxSent(g); if (!P || !s) { box.innerHTML = ""; return }
-    const { cx, R } = RG, n = P.length, y = s.top - (g.tight ? 24 : 40), rb = R * 1.15, step = Math.min(34, Math.min(RG.Rx, 480) / Math.max(1, n - 1));     // пологая дуга над пунктом
+    const { cx } = RG, n = P.length, y = RG.y0 + 22, st0 = Math.min(34, (RG.x1 - RG.x0 - 60) / Math.max(1, n));
     if (box.children.length !== n) box.innerHTML = P.map((_, k) => `<button type="button" class="sd-fx-bd" data-k="${k}" aria-label="${esc(FXT.item)} ${k + 1}"><i></i></button>`).join("");
-    [...box.children].forEach((b, k) => { const a = (k - (n - 1) / 2) * step / rb; b.style.left = (cx + Math.sin(a) * rb).toFixed(1) + "px"; b.style.top = (y + (1 - Math.cos(a)) * rb).toFixed(1) + "px";
+    [...box.children].forEach((b, k) => { b.style.left = (cx + (k - (n - 1) / 2) * st0).toFixed(1) + "px"; b.style.top = y + "px";
       const st = P[k][0]._fxs !== undefined ? P[k][0]._fxs : fxItem(g, P[k][0]); b.className = "sd-fx-bd" + (k === g.ck ? " cur" : "") + (st ? " s-" + st : ""); b.title = `${k + 1} / ${n}` });
   }
-  function fxChips(g) {                    // слова — на концентрических дугах под пунктом, от середины к краям; не заходят на кнопки ободка и друг на друга
-    const bank = FX.bank, s = fxSent(g); if (!bank || !s) return; const chips = [...bank.querySelectorAll(".ia-chip:not(.ia-used)")]; FX.chipSig = chips.map(c => c.textContent).join("|"); if (!chips.length) return;      /* 14.12: использованные слова исчезают — места больше оставшимся */
-    const { cx, cy, R } = RG, Rx = RG.Rx, kx = Math.min(Rx / R, 1.2);
-    const obst = [...document.querySelectorAll(".sd-gm-bar>button,.sd-gm-rimb button,.sd-gm-nav .sd-gm-b,.smn-tabs,.smn-tab")].filter(o => o.getClientRects().length).map(o => o.getBoundingClientRect()).filter(o => o.width);
-    const inE = (x, y) => ((x - cx) / (Rx - 16)) ** 2 + ((y - cy) / (R - 16)) ** 2 <= 1;
-    let best = null;
-    for (const fs of [1.3, 1.18, 1.06, .96, .86, .78]) {
-      bank.style.setProperty("--fxs", fs); const sz = chips.map(c => [c.offsetWidth, c.offsetHeight]), h = Math.max(...sz.map(x => x[1])), gp = 14 * fs, pos = [], placed = [];
-      const hit = (L, T, W, H) => obst.some(o => L < o.right + 8 && L + W > o.left - 8 && T < o.bottom + 6 && T + H > o.top - 6) || placed.some(o => L < o.right + 6 && L + W > o.left - 6 && T < o.bottom + 4 && T + H > o.top - 4);
-      /* орбиты — пологие дуги-«улыбки» (края приподняты до 22 px, слова чуть повёрнуты по дуге). Каждое слово — в первое свободное место:
-         ряд за рядом сверху вниз, в ряду — от середины к краям попеременно; ни на кнопки ободка, ни на соседей, ни за круг */
-      const top0 = s.bottom + 16, yb = cy + R - 24, rows = [], rise = dx => 22 * (dx / Rx) ** 2;
-      for (let y0 = top0 + h / 2 + 30; y0 + h / 2 <= yb; y0 += h + 12 * fs) rows.push(y0);
-      const rowL = rows.map(() => [0, 0]);          // занятая ширина ряда слева / справа от середины — следующее слово ставим вплотную снаружи
-      for (let k = 0; k < chips.length; k++) {
-        const w = sz[k][0]; let done = false;
-        for (let ri = 0; ri < rows.length && !done; ri++) {
-          const [l, r] = rowL[ri], sides = l === 0 && r === 0 ? [0] : (l <= r ? [-1, 1] : [1, -1]);
-          for (const sd of sides) {
-            const dx = sd === 0 ? 0 : sd < 0 ? -(l + gp + w / 2) : r + gp + w / 2, y0 = rows[ri], y = y0 - rise(dx);
-            const L = cx + dx - w / 2, T = y - h / 2;
-            if (T < top0 || ![[L, T], [L + w, T], [L, T + h], [L + w, T + h]].every(p_ => inE(p_[0], p_[1])) || hit(L, T, w, h)) continue;
-            pos.push([k, L, T, -Math.atan(44 * dx / (Rx * Rx)) * DEG * 1.4]); placed.push({ left: L, top: T, right: L + w, bottom: T + h });
-            if (sd === 0) rowL[ri] = [w / 2, w / 2]; else if (sd < 0) rowL[ri][0] = -dx + w / 2; else rowL[ri][1] = dx + w / 2;
-            done = true; break;
-          }
-        }
-      }
-      if (pos.length === chips.length) {     // свободное место снизу — опустить орбиты к середине свободной зоны (если всё ещё влезает)
-        const lo = Math.max(...pos.map(p_ => p_[2] + h)), sh = (yb - lo) * .4;
-        if (sh > 6 && pos.every(([k, L, T]) => { const w = sz[k][0], T2 = T + sh; return [[L, T2], [L + w, T2], [L, T2 + h], [L + w, T2 + h]].every(p_ => inE(p_[0], p_[1])) && !obst.some(o => L < o.right + 8 && L + w > o.left - 8 && T2 < o.bottom + 6 && T2 + h > o.top - 6) }))
-          pos.forEach(p_ => p_[2] += sh);
-      }
-      best = { fs, pos }; if (pos.length === chips.length) break;
-    }
-    bank.style.setProperty("--fxs", best.fs); g.bkBad = best.pos.length < chips.length;
-    const at = new Map(best.pos.map(x => [x[0], x])); let spare = 0;
-    chips.forEach((c, k) => { const p_ = at.get(k);
-      if (p_) { c.style.left = p_[1].toFixed(1) + "px"; c.style.top = p_[2].toFixed(1) + "px"; c.style.setProperty("--fr", p_[3].toFixed(2) + "deg") }
-      else { c.style.left = (cx - 60 + (spare % 3 - 1) * 130) + "px"; c.style.top = (cy + R - 90 - Math.floor(spare / 3) * 40) + "px"; c.style.setProperty("--fr", "0deg"); spare++ }
-      c.style.setProperty("--fd", (-(k * 0.73) % 4.8).toFixed(2) + "s") });
+  function fxChips(g) {                    // 30.12: слова рамки — строкой под пунктом, внизу упражнения (обычный поток: ни на что не налезают при любом шрифте)
+    if (!FX.bank) return; FX.chipSig = [...FX.bank.querySelectorAll(".ia-chip:not(.ia-used)")].map(c => c.textContent).join("|"); g.bkBad = false;
+    FX.bank.querySelectorAll(".ia-chip").forEach(c => { if (c.style.left) { c.style.left = c.style.top = "" } });
+  }
+  /* рамка слов — в .page после упражнения (до замера высоты и после) */
+  function fxHost(g) {
+    if (!g || !g.fx) { if (fxBk.parentNode !== fxEl) fxEl.appendChild(fxBk); return }
+    const nb = g.el.querySelector(".box.ia-bank"); if (FX.g !== g || (nb && nb !== FX.bank)) fxOut();
+    if (!FX.bank && nb) { FX.ph = document.createComment("fx-bank"); nb.before(FX.ph); FX.bank = nb; FX.g = g; nb.classList.add("sd-fx-bk"); fxBk.appendChild(nb) }
+    if (FX.bank) { if (fxBk.parentNode !== page) page.appendChild(fxBk) } else if (fxBk.parentNode !== fxEl) fxEl.appendChild(fxBk);
   }
   function fxMorph(g, gap, from, to) {     // слово в пропуске становится нужной формой: лишнее тает, новое окончание печатается
     // 22.12: неизменная часть слова — fx-stay, НЕ fx-k: fx-k — нитка сочетания из слоя страницы (tools/fx_layer.py), он дорисовывал в пропуске метку «1.2»
@@ -1121,7 +1063,7 @@
   /* 14.12 (вечер): слово использовано / освободилось — орбиты перекладываются (без «прыжков» при простом выборе слова) */
   let fxChT = 0; new MutationObserver(() => { if (!FX.on || !FX.bank || !FX.g) return; clearTimeout(fxChT); fxChT = setTimeout(() => {
     if (!FX.on || !FX.bank || !FX.g) return; const sig = [...FX.bank.querySelectorAll(".ia-chip:not(.ia-used)")].map(c => c.textContent).join("|"); if (sig !== FX.chipSig) fxChips(FX.g) }, 160) })
-    .observe(fxEl, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
+    .observe(fxBk, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
   const fxPulse = (el, cls, ms) => { if (!el || RM) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms) };
   /* состояние всех пунктов: переходы → анимация (верно — вспышка и снежинки, неверно — вздрагивает); пункт с курсором ввода ждёт выхода из поля */
   function fxEval(g, anim, gapNow) {
@@ -1182,11 +1124,11 @@
     const ok = bar.querySelector(".sd-gm-ok"); if (ok) { ok.classList.add("fx-call"); setTimeout(() => ok.classList.remove("fx-call"), 3200) }
   }
   fxEl.addEventListener("click", e => { const b = e.target.closest(".sd-fx-bd"); if (b) { FX.local = Date.now(); ckGo(+b.dataset.k) } });
-  ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, e => { if (FX.on && (fxEl.contains(e.target) || (FX.g && FX.g.el.contains(e.target)))) FX.local = Date.now() }, true));
+  ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, e => { if (FX.on && (fxEl.contains(e.target) || fxBk.contains(e.target) || (FX.g && FX.g.el.contains(e.target)))) FX.local = Date.now() }, true));
   document.addEventListener("click", e => {            // слово летит по дуге из орбиты в пропуск
-    if (!FX.on) return; setTimeout(() => document.documentElement.classList.toggle("fx-sel", !!fxEl.querySelector(".ia-chip.ia-sel")), 0);
+    if (!FX.on) return; setTimeout(() => document.documentElement.classList.toggle("fx-sel", !!fxBk.querySelector(".ia-chip.ia-sel")), 0);
     const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (!gap || !FX.g || !FX.g.el.contains(gap)) return;
-    const c = fxEl.querySelector(".ia-chip.ia-sel"); if (!c || RM) return;
+    const c = fxBk.querySelector(".ia-chip.ia-sel"); if (!c || RM) return;
     const r = c.getBoundingClientRect(), t = c.textContent, cs = getComputedStyle(c); gap._fly = Date.now() + 470; gap.classList.add("fx-hold");
     requestAnimationFrame(() => { const to = gap.getBoundingClientRect(), f = document.createElement("div"); f.className = "sd-fx-fly"; f.textContent = t;
       f.style.cssText = `left:${r.left}px;top:${r.top}px;font-size:${cs.fontSize};background:${cs.backgroundColor};border-color:${cs.borderTopColor}`; document.body.appendChild(f);
@@ -1283,12 +1225,8 @@
     if (g.kind !== "ex" || (g.ckK && g.ckK.kind === "match") || g.el.querySelector(".match, img.collage")) return false;
     return true;                                     // текст, пропуски, выбор, пункты с ключом — проверка; говорение — наводящие слова (15.12)
   }
-  /* ▭ стандартный вид (24.12): те же инструменты упражнения, что на ободке, — списком в правой колонке; номера упражнений — в левой. Рисует std.js (window.sdStdUI) */
-  let stdT = 0;
-  function stdTick() { clearTimeout(stdT); stdT = setTimeout(() => { if (window.sdStdUpd) window.sdStdUpd(); if (!STDON()) { if (window.sdStdUI) window.sdStdUI.off(); return }
-    if (window.sdStdUI) { window.sdStdUI.draw(); upd(); rimSync() } else if (!stdTick.ld) { stdTick.ld = 1; const sc = document.createElement("script"); sc.src = PBASE + "std.js?v=2"; sc.onload = () => stdTick(); document.head.appendChild(sc) } }, 30) }
   function rimSync() {
-    const STD = STDON(); if (!RG.on && !(STD && window.sdStdUI)) return; const g = G[cur]; if (!g) return; if (!STD && !rimB.parentNode) document.body.appendChild(rimB);
+    if (!RG.on) return; const g = G[cur]; if (!g) return;
     const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rtx textPath"); if (tp) tp.textContent = secShort(g);
     const hb = h ? [...h.querySelectorAll("button")].filter(b => !b.hidden) : [];
     if (rimFor !== h) { if (rimObs) rimObs.disconnect(); rimFor = h; if (h && window.MutationObserver) { rimObs = new MutationObserver(() => { clearTimeout(rimObs._t); rimObs._t = setTimeout(rimSync, 40) }); rimObs.observe(h, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "title", "disabled", "hidden"] }) } }
@@ -1298,11 +1236,12 @@
     const ttl = () => { if (!h) return ""; const k = h.cloneNode(true); k.querySelectorAll("button,.stars,.num,.gm-rim-x").forEach(x => x.remove());
       k.querySelectorAll("span:not([class])").forEach(x => { if (!/\p{L}/u.test(x.textContent)) x.remove() }); return txt(k).replace(/^[^\p{L}]+/u, "").trim() };
     const notes = [...g.el.querySelectorAll(".goal,.subt,.note,.tip,.intro,.meta,.lead,.sd-gm-dh,.sd-gm-fbar>span")].filter(x => txt(x).trim());       // пояснения внутри упражнения — тоже под ℹ️, не в круге
-    if (!STD && (h || task || notes.length)) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
+    tools.push({ ico: "A+", cl: "fs", t: FST.up, fn: () => fsSet(1) }, { ico: "A−", cl: "fs", t: FST.dn, fn: () => fsSet(-1) });      // 30.12: размер текста — свой у каждого, полосы и окна видео не меняются
+    if (h || task || notes.length) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     if (INFO.length) tools.push({ ico: "🎯", t: RTX.goal, fn: rb => popShow(rb, INFO.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
-    const bkR = !!(g.bkt && RG.on), bank = STD || bkR ? null : g.el.querySelector(".box.ia-bank");      // в стандартном виде рамка слов, условие и картинка — на листе
-    const H2 = STD ? [] : (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (bkR ? !x.querySelector(".ia-bank") && !x.matches(".ia-bank") : !bank || !x.contains(bank)) return x.innerHTML; if (x.matches(".ia-bank")) return ""; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
-    const pX = g.el.classList.contains("gm-picx") && RG.on, pics = pX || STD ? [] : g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));
+    const bkR = !!(g.bkt && RG.on), bank = bkR ? null : g.el.querySelector(".box.ia-bank");      // в стандартном виде рамка слов, условие и картинка — на листе
+    const H2 = (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (bkR ? !x.querySelector(".ia-bank") && !x.matches(".ia-bank") : !bank || !x.contains(bank)) return x.innerHTML; if (x.matches(".ia-bank")) return ""; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
+    const pX = g.el.classList.contains("gm-picx") && RG.on, pics = pX ? [] : g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));
     let qH = "";      // 18.12: картинка — в круге, наводящие вопросы — под 💡 (первыми)
     if (pX) { const q = g.el.querySelector(".it"); if (q && txt(q).trim()) { const k = q.cloneNode(true);
       k.querySelectorAll(".ia-pick").forEach((pk, i) => { const s = document.createElement("span"); s.className = "sd-gm-pqs"; s.innerHTML = [...pk.querySelectorAll(".ia-opt")].map((o, j) => `<span class="sd-gm-pqo" role="button" tabindex="0" data-i="${i}" data-j="${j}">${esc(txt(o))}</span>`).join(""); pk.replaceWith(s) });   // 22.12: выбор «[A / B]» — рабочие кнопки и под 💡 (было «[ / ]»: кнопки вырезались)
@@ -1310,7 +1249,7 @@
     /* 15.12 (просьба преподавателя): под 💡 сверху — ключевые слова урока (Словарь коллажа, со своим переводом из ключей; слова этого упражнения выделены),
        ниже — новые слова этого упражнения, которых раньше в уроке не было (Sprich-Kern, lwNew); дальше — как было: картинка, рамка слов, подсказки упражнения.
        Стикеры (.lk-stks) — те же ключевые слова, второй раз не показываем. В уроке 💡 есть всегда. */
-    if ((hints.length && !STD) || bank || pics.length || LESSON || qH) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, qH + (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
+    if (hints.length || bank || pics.length || LESSON || qH) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, qH + (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
       if (popEl.hidden) return; popEl._keep = true; picPick(g); if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     /* 19.12 (просьба преподавателя): 🎤 «записать голос» и ☐ «пройдено» на ободке убраны */
@@ -1327,9 +1266,8 @@
     hb.filter(b => !b.classList.contains("mk-b") && !/^\s*🎤/.test(b.textContent || "")).forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
     if (window.SdLay && IN_MEET && meetRole() === "t") tools.push(window.SdLay.tool(popShow));      // 25.12: 📐 раскладка у ученика (lay.js)
     if (window.SdPace) tools.push(window.SdPace.tool(popShow));      // 25.12: ⏱ подсказка времени — только у преподавателя в видеоуроке (pace.js)
-    if (STD) return window.sdStdUI.tools(tools);
-    rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis; if ("lay" in o) x.dataset.lay = o.lay; if ("pace" in o) { x.dataset.pace = o.pace; x.dataset.pv = o.pv }
-      const n1 = Math.max(1, tools.length - 1), p1 = 43 * DEG / ((RG.Rx || RG.R) + BAND / 2), a0 = Math.max(vidA() + 5, Math.min(34, Math.max(18, 82 - n1 * p1))), st = Math.max(5, Math.min(Math.max(6.6, p1), (82 - a0) / n1)), [px, py] = onRim(a0 + i * st);      /* 19.12: кнопки 40 px не налезают — тесно, начинаем выше (не выше 18° и окон видео) */ /* до «Доски» (90°) не доходим */ x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
+    rimB.innerHTML = ""; tools.forEach(o => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : "") + (o.cl ? " " + o.cl : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis; if ("lay" in o) x.dataset.lay = o.lay; if ("pace" in o) { x.dataset.pace = o.pace; x.dataset.pv = o.pv }
+      x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
   }
   /* ---------- пейзаж в видеоуроке: ёлочный лес, замёрзшая река; изредка — недолгий снег (раз в ~минуту, 12 с, ~26 снежинок, только transform) ---------- */
   const SCENE = !/[?&]scene=0\b/.test(location.search);        // 13.12: зимний пейзаж — везде (единый вид сайта), не только в видеоуроке
@@ -1374,6 +1312,7 @@
   const exKind = g => !g || !g.el ? "def" : g.fx ? "scene" : g.el.querySelector(".sd-gm-fg") ? "cards" : g.el.querySelector(".match") ? "match" :
     g.el.querySelector(".ia-seg,.ia-pick,.sd-pk,.ia-slot") ? "pick" : g.el.querySelector(".gap") ? "gap" : g.el.querySelector(".reading") ? "text" : "def";
   function spin(deg, ev, g) {
+    if (RG.flat) { if (ev !== "bad" && window.SDR && window.SDR.railGlint && (ev === "ok" || ev === "next" || ev === "prev")) window.SDR.railGlint(); return }
     if (window.SDR && window.SDR.turn) window.SDR.turn(ev || (deg < 0 ? "pageb" : "page"), exKind(g || G[cur]));        // 15.12: ободки поворачиваются и остаются на месте
     else { rot += deg; ringEl.style.setProperty("--bzo", (rot * 4) + "px") }
     if (!RM && window.SDR && window.SDR.lens) window.SDR.lens(deg < -1 ? -1 : null) }      // 14.12: + «объектив» (ободки в разные стороны)      // вперёд — по часовой (контур эллипса идёт против часовой)
@@ -1473,7 +1412,7 @@
   function ringOff() {
     if (!RG.on) return; RG = { on: false }; window.sdRing = RG;
     const R_ = document.documentElement; R_.classList.remove("gm-ring"); ["--rl", "--rz", "--rx", "--ry", "--rsb"].forEach(k => R_.style.removeProperty(k));
-    ringEl.remove(); navEl.remove(); ckEl.remove(); rimB.remove(); popHide(); fxOut(); sideOff(); document.documentElement.classList.remove("gm-scene");
+    R_.classList.remove("sd-flat"); ["--ry", "--rh"].forEach(k => R_.style.removeProperty(k)); window.sdRailFull = false; glassEl.remove(); dnEl.hidden = true; navEl.remove(); ckEl.remove(); rimB.remove(); popHide(); fxOut(); if (window.sdSideLay) window.sdSideLay(); document.documentElement.classList.remove("gm-scene");
     if (sceneDone) { sceneDone = false; clearTimeout(snowT) } document.querySelectorAll(".sd-gm-snow").forEach(x => x.remove());
     bar.querySelectorAll("button").forEach(b => { b.style.left = ""; b.style.top = "" });
     G.forEach(g => { g.el.querySelectorAll(".gm-ck-off,.gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-ck-off", "gm-mL", "gm-mC", "gm-mR")); g.el.querySelectorAll(".gm-lens").forEach(x => { x.classList.remove("gm-lens"); x.style.maxWidth = "" }); g.cks = null; ltPaint(g) });
@@ -1487,47 +1426,6 @@
       if (c.matches(".it,.reading" + (BT ? ",.side" : "")) || (c.tagName === "DIV" && !c.className && c.children.length && ![...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) walk(c); else out.push(c) });
     walk(g.el); return out;
   }
-  /* 25.12: низ фразы над словами рамки — как можно ниже (крупнее шрифт), но так, чтобы ВСЕ слова поместились под ней: не поместились (fxChips, g.bkBad) — граница выше, потом окна видео меньше */
-  const BKY = [.37, .31, .25, .19, .12], bkK = g => innerWidth + "x" + innerHeight + "|" + vidK(), bankY = g => BKY[g.bkY && g.bkY[0] === bkK(g) ? g.bkY[1] : 0];
-  /* 25.12 (преподаватель: «шрифт стал мельче», 1.7): под окнами видео пункт вписывался только по середине остатка круга, низ упирался в узкую хорду, а место под окнами пустовало.
-     Не вписался по середине — пробуем выше (up: 0 — середина, 1 — вплотную под бусинами) и только потом мельче */
-  function lensFit(g, q, z) { return lensFitAt(g, q, z, 0) || !!(g && g.fx && !g.fxBank && vidK() >= 0) && (lensFitAt(g, q, z, .5) || lensFitAt(g, q, z, 1)) }
-  function lensFitAt(g, q, z, up) {               // true — кусок вписан в круг (овал Rx = R·q) при zoom z
-    const R_ = document.documentElement, { cx, cy, R } = RG, Ax = R * q, Ay = R, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
-    let ytop = Math.max(cy - R + 26, ringTop() ? ringTop() + 12 : 0), ybot = Math.min(cy + R - (g && g.cks ? 46 : 26), H - (sb ? sb.offsetHeight + 22 : 64));
-    if (g && g.fx) { ytop = Math.max(ytop + (g.tight ? 34 : 50), cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * (vidK() >= 0 ? bankY(g) : .1)) }     // 14.12: окна в круге — пункт чуть ниже, орбиты уже     // сцена: над пунктом — бусины, под ним — орбиты слов
-    const yAt = h => { const m = Math.max(ytop, (ytop + ybot) / 2 - h / 2); return m - (m - ytop) * up };
-    const chord = y => { const k = (y - cy) / Ay; return Math.abs(k) >= 1 ? 0 : 2 * Ax * Math.sqrt(1 - k * k) }, pad = 26, W0 = Math.min(chord(cy) - 2 * pad, 1100);
-    R_.style.setProperty("--rz", z.toFixed(4)); R_.style.setProperty("--rl", (W0 / z).toFixed(1) + "px"); R_.style.setProperty("--rx", ((cx - W0 / 2) / z).toFixed(2) + "px");
-    const B = g ? lensBlocks(g) : []; B.forEach(b => { b.classList.add("gm-lens"); b.style.maxWidth = "" });
-    let h = 0, y0 = ytop, minW = 1e9;
-    for (let it = 0; it < 3; it++) {
-      h = page.offsetHeight * z; y0 = yAt(h); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px"); minW = 1e9;
-      B.forEach(b => { const r = b.getBoundingClientRect(); if (!r.height) return; let far = Math.max(Math.abs(r.top - cy), Math.abs(r.bottom - cy));
-        const w = chord(cy + far) - 2 * pad;
-        minW = Math.min(minW, w); b.style.maxWidth = Math.max(170, w) / z + "px" });
-    }
-    h = page.offsetHeight * z; y0 = yAt(h); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px");
-    const wide = B.some(b => { const r = b.getBoundingClientRect(), mw = parseFloat(b.style.maxWidth) * z; if (!r.height) return false;     // таблица не сжимается — вылезла бы за круг
-      const absK = b.querySelector(":scope>svg.sd-gm-thr,:scope>.lx-lines");          // слой ниток пар — absolute и не в счёт (раньше раздувал scrollWidth)
-      return (absK ? [...b.children].some(x => x !== absK && getComputedStyle(x).position !== "absolute" && x.getBoundingClientRect().right > r.left + mw + 6) : b.scrollWidth * z > mw + 6) || [...b.querySelectorAll("table,img,.ia-build,.sd-gm-fc")].some(x => x.getBoundingClientRect().right > r.left + mw + 6) });
-    /* 25.12: поверх карточек открыт тест «Вгадай!» — вписывается он (mind.js сам берёт размер), а не скрытые под ним карточки: раньше на ноутбуке с окнами видео круг из-за них пропадал */
-    if (g && miOn()) return !(vidK() >= 0 && vidK() < vidL()) || cy + R * .9 - ringTop() >= 340;
-    return y0 + h <= ybot + 1 && minW >= 230 && !wide && inLens(g, Ax, Ay);
-  }
-  /* 12.12: ничто не выходит за круг — проверяем углы всех видимых рамок, фонов и строк текста упражнения (а не только блоков) */
-  function inLens(g, Ax, Ay) {
-    if (!g) return true; const { cx, cy } = RG, m = 4, ok = (x, y) => ((x - cx) / (Ax - m)) ** 2 + ((y - cy) / (Ay - m)) ** 2 <= 1;
-    for (const e of g.el.querySelectorAll(".gm-lens, .gm-lens *")) {
-      if (e.closest("svg")) continue; const r = e.getBoundingClientRect(); if (r.width < 3 || r.height < 3) continue;
-      if (ok(r.left, r.top) && ok(r.right, r.top) && ok(r.left, r.bottom) && ok(r.right, r.bottom)) continue;
-      const cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.position === "absolute" && e.classList.contains("lx-lines")) continue;
-      const seen = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none" || parseFloat(cs.borderLeftWidth) > 0 && cs.borderLeftStyle !== "none" || cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none" || cs.boxShadow !== "none"
-        || [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) || /^(IMG|CANVAS|INPUT|TEXTAREA|BUTTON)$/.test(e.tagName);
-      if (seen) return false;
-    }
-    return true;
-  }
   /* 22.12 (жалоба преподавателя, 1.9 с карточками-ответами: «карточки становятся маленькие и видеоокна вылезли»): подбор попадал на середину CSS-перехода —
      прежняя карточка ещё закрывалась, её текст был сжат в узкую полоску, круг решал «не вписывается», брал самый мелкий шрифт (и запоминал его, g.fxZ),
      уменьшал окна видео, а потом выносил их над кругом. Теперь на время замера идущие переходы упражнения стоят в конечном положении, после — идут дальше с того же места */
@@ -1537,192 +1435,94 @@
       const e = a.effect && a.effect.getComputedTiming().endTime, t = a.currentTime; if (!isFinite(e)) return; a.pause(); a.currentTime = e; T.push([a, t]) }) } catch (e) { }
     try { return ringFitDo(force, keepPlan) } finally { T.forEach(([a, t]) => { try { if (a.playState !== "idle") { a.currentTime = t || 0; a.play() } } catch (e) { } }) }
   }
-  let rlxT = 0;
+  /* =================== ▮ Между полосами (30.12.2026, преподаватель: «круга у нас больше не будет нигде… он постоянно всё портит») ===================
+     Раньше упражнение вписывалось в круг: любое увеличение шрифта или окон видео меняло круг, деление и всё, что на ободках. Теперь размеры независимы:
+     • полосы слева и справа (ring.js SDR.rails, site.js railLay) зависят только от размера окна;
+     • окна видео — вверху, их высоту даёт meet.js (sdRingTop); упражнение начинается под ними;
+     • упражнение — обычный столбец (.page), который листается, если не помещается. Ничего не вписывается и само не мельчает.
+     Шрифт: базовый (самый крупный из ряда, с которым входят все страницы упражнения, не мельче FMIN) × свой множитель FS — у каждого на своём экране (А+ / А−, Ctrl или ⌘ и + − 0).
+     Деление на страницы одно и то же у обоих (самое крупное), от экрана не зависит. RG.on остаётся «игровой вид на компьютере», RG.flat = 1; cx, cy, R, Rx — середина и половины этого места. */
+  const FSS = [.7, .8, .9, 1, 1.12, 1.25, 1.4, 1.6, 1.8, 2, 2.3, 2.6], FST = { uk: { up: "Більший текст", dn: "Менший текст", now: "Текст" }, ru: { up: "Крупнее текст", dn: "Мельче текст", now: "Текст" } }[lang()];
+  const fsGet = () => { const v = parseFloat(LSg("sd_fs")); return FSS.includes(v) ? v : 1 };
+  function fsSet(d) { const i = FSS.indexOf(fsGet()), v = d === 0 ? 1 : FSS[Math.max(0, Math.min(FSS.length - 1, i + d))]; LSs("sd_fs", String(v)); const g = G[cur], k = page.scrollHeight > page.clientHeight + 4 ? page.scrollTop / Math.max(1, page.scrollHeight - page.clientHeight) : 0;
+    if (g) ringFit(true, true); if (k) page.scrollTop = k * (page.scrollHeight - page.clientHeight); rdToast(`${FST.now}: ${Math.round(v * 100)} %`); return v }
+  window.sdFs = fsSet;
+  document.addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || !RG.on) return; const d = /^[+=]$/.test(e.key) ? 1 : /^[-–_]$/.test(e.key) ? -1 : e.key === "0" ? 0 : null; if (d === null) return; e.preventDefault(); fsSet(d) }, true);
+  const dnEl = document.createElement("button"); dnEl.type = "button"; dnEl.className = "sd-dn"; dnEl.hidden = true;
+  function dnPaint() { const m = page.scrollHeight - page.clientHeight, on = RG.on && RG.flat && m > 6, end = page.scrollTop > m - 8; dnEl.hidden = !on; if (!on) return; if (!dnEl.parentNode) document.body.appendChild(dnEl); const c = end ? "▲" : "▼"; if (dnEl.textContent !== c) { dnEl.textContent = c; dnEl.setAttribute("aria-label", end ? (lang() === "uk" ? "Угору" : "Вверх") : (lang() === "uk" ? "Нижче є ще" : "Ниже есть ещё")) } }
+  dnEl.onclick = () => { const m = page.scrollHeight - page.clientHeight; page.scrollTo({ top: page.scrollTop > m - 8 ? 0 : page.scrollTop + page.clientHeight * .75, behavior: RM ? "auto" : "smooth" }) };
+  page.addEventListener("scroll", () => { clearTimeout(dnEl._t); dnEl._t = setTimeout(dnPaint, 60) }, { passive: true });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { clearTimeout(dnEl._r); dnEl._r = setTimeout(() => { if (RG.on && RG.flat && !rgBusy) ringFit(false, true) }, 180) }); [...page.children].forEach(c => { if (c.matches(".ex,.rule,.sheet,section")) ro.observe(c) }) }      // упражнение выросло (подсказка, ответ) — полоска «ниже» появляется / уходит
+  const glassEl = document.createElement("div"); glassEl.className = "sd-glass"; glassEl.setAttribute("aria-hidden", "true");
+  const secEl = document.createElement("span"); secEl.className = "sd-rl-sec";
+  const rlN = document.createElement("div"); rlN.className = "sd-rl-nav"; const rlT = document.createElement("div"); rlT.className = "sd-rl-tools";
+  const FLZ = g => !g || !g.fx ? [[1.5, 1.42, 1.34, 1.26, 1.18], 1.18] : [[1.8, 1.68, 1.56, 1.44, 1.34, 1.26], 1.26];
+  function flatGeo() { const W = innerWidth, H = innerHeight, w = (window.sdRailGeo || {}).w || 0, top = IN_MEET ? ringTop() : +window.sdRingTopT || 0;      /* sdRingTopT — только для проверки (tools/test/rail_audit.py) */ const F = { W, H, x0: w, x1: W - w, xl: w, xr: W - w, y0: Math.min(top, Math.round(H * .7)), y1: H };
+    /* открытая подсказка (💡, ℹ️, таблица) не ложится на упражнение: оно сдвигается и встаёт рядом; места меньше 380 px — тогда поверх, как раньше */
+    [popEl.hidden || !popEl.isConnected ? null : popEl, document.querySelector(".sd-tp-pop")].forEach(e => { if (!e || !e.offsetWidth) return; const l = e.offsetLeft, r = l + e.offsetWidth, right = (l + r) / 2 > W / 2; if (right ? l - 14 - F.x0 >= 380 : F.x1 - r - 14 >= 380) { if (right) F.x1 = Math.min(F.x1, l - 8); else F.x0 = Math.max(F.x0, r + 8) } });
+    return F }
+  const dockLater = () => { if (RG.on && RG.flat) ringLater(10, true, true) };
+  document.addEventListener("tp:pop", dockLater);
+  /* разложить показанный кусок при масштабе z; вернуть высоту содержимого в px экрана */
+  function flatLay(g, F, z) {
+    const S_ = document.documentElement.style, w = F.x1 - F.x0, row = F.row, top = F.y0 + row;
+    S_.setProperty("--rz", z.toFixed(4)); S_.setProperty("--rx", (F.x0 / z).toFixed(2) + "px"); S_.setProperty("--rl", (w / z).toFixed(2) + "px"); S_.setProperty("--ry", (top / z).toFixed(2) + "px"); S_.setProperty("--rh", (Math.max(60, F.y1 - top - (F.dn || 0)) / z).toFixed(2) + "px");
+    S_.setProperty("--gmpx", Math.max(160, F.y1 - top - 24) + "px");
+    if (g && !g.sheet) lensBlocks(g).forEach(b => { b.classList.add("gm-lens"); b.style.maxWidth = (Math.min(w - 40, Math.max(980, 640 * z)) / z).toFixed(1) + "px" });
+    /* таблица, ряд карточек или тест шире места (крупный текст, узкое окно) — уменьшается только этот блок, ровно до ширины места */
+    const W_ = w - 28; if (g) { const X = [...g.el.querySelectorAll(g.sheet ? "table" : ".gm-lens,.mi-st.flow")].filter(b => b.offsetParent !== null && !(b.parentElement.closest(".gm-lens"))); X.forEach(b => { if (b.style.zoom) b.style.zoom = "" });
+      X.forEach(b => { const r0 = b.getBoundingClientRect(); let l = r0.left, r = r0.right; for (const e of b.querySelectorAll("table,.fx-ac,.fx-as,img,button,.ia-opt,.gap,.ia-build,.sd-gm-fc,div")) { if (!e.offsetWidth || e.closest("svg,.sd-gm-thr,.lx-lines")) continue; const q = e.getBoundingClientRect(); if (q.left < l) l = q.left; if (q.right > r) r = q.right }
+        const need = Math.max(r - l, b.scrollWidth * z); if (need > W_ + 1) { const k = Math.max(.3, W_ / need * .985); b.style.zoom = k.toFixed(3); if (parseFloat(b.style.maxWidth)) b.style.maxWidth = (parseFloat(b.style.maxWidth) / k).toFixed(1) + "px" } }) }
+    let h = 0; [...page.children].forEach(c => { if (c.offsetParent !== null && getComputedStyle(c).position !== "absolute") h += c.offsetHeight + 8 }); return h * z;
+  }
   function ringFitDo(force, keepPlan) {
-    if (!ringWant()) { const was = RG.on; ringOff(); stdTick(); if (was && IN_MEET && ON) gmPush(true); return }      // 30.12: круг пропал (окно стало маленьким) — сказать собеседнику: моё деление больше не в счёт, а он пришлёт свой кусок
-    if (window.sdStdUI) window.sdStdUI.off();
+    if (!ringWant()) { const was = RG.on; ringOff(); if (was && IN_MEET && ON) gmPush(true); return }      // окно стало меньше 760 px — телефонный вид: собеседник пришлёт свой кусок
     if (rgBusy) return; const a = document.activeElement, g = G[cur]; if (g && g.mir) mirOff(g);
-    if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }     // пока пишут — шрифт не прыгает; подгоним после
-    rgBusy = true; rgPend = false;
-    const R_ = document.documentElement, W = innerWidth, H = innerHeight, first = !RG.on; R_.classList.add("gm-ring");
-    if (!ringEl.parentNode) document.body.insertBefore(ringEl, document.body.firstChild);
-    if (!navEl.parentNode) document.body.appendChild(navEl); if (!ckEl.parentNode) document.body.appendChild(ckEl);
-    BAND = Math.round(Math.max(64, Math.min(80, H * .085)));
-    const Oy = Math.floor(H / 2) - 1, R = Oy - BAND, cx = Math.round(W / 2), cy = Math.round(H / 2), qMax = Math.max(1, Math.min(1.3, (W / 2 - 150 - BAND) / R));
-    RG = Object.assign({}, RG, { on: true, cx, cy, R, Rx: R }); window.sdRing = RG;
-    let pick = null;
-    /* мерить без идущих анимаций (въезд карточки, поворот «колеса», появление реплик): на время замера их сдвиги/повороты гасим
-       важным inline-стилем (анимация его не перебивает и не перезапускается), после замера — убираем */
-    const TF = ["transform", "rotate", "translate", "scale"], AN = (() => { try { return g ? [...new Set(g.el.getAnimations({ subtree: true }).filter(a => { const t = a.effect && a.effect.getComputedTiming(); return t && isFinite(t.endTime) && a.playState !== "finished" && !(window.CSSTransition && a instanceof CSSTransition) }).map(a => a.effect.target).filter(Boolean))] : [] } catch (e) { return [] } })();
-    const AT = AN.map(el => TF.map(k => [el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]));
-    AN.forEach(el => TF.forEach(k => el.style.setProperty(k, "none", "important")));
-    if (g) {
-      const whN = W + "x" + H + "|" + (window.sdRingInC || ""); if (g.whN && g.whN !== whN && g.vkPin !== W + "x" + H) { if (g.vk) g.vk = 0; g.vkRd = null } g.whN = whN;      // 30.12: другой размер браузера или окон видео — подбираем заново, с больших (первый замер бывает ещё со старыми размерами окон)
-      const uk = ukU; let anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null; const ck0 = g.ck || 0;
-      if (!keepPlan || g.ckK === undefined) { const pU = (g.ckK || g.ckPrev || {}).U, ai = pU && anchor ? pU.findIndex(u => uk(u) === anchor) : -1;
-        g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.bkt = bkTxt(g); g.el.classList.toggle("gm-bkt", g.bkt); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null; g.fxZ = undefined;
-        /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
-        if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
-      R_.classList.toggle("fx", !!g.fx); R_.classList.toggle("gm-tight", g.tight === W + "x" + H);
-      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [2, 1.88, 1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.6, 1.48, 1.34, 1.24, 1.14, 1.04, .95];      /* 14.12: шрифт крупнее, где есть место */      /* 13.12: где есть место — крупнее */
-      if (g.ckK && g.ckK.kind === "match") Zs.splice(0, Zs.length, 1.6, 1.54, 1.48, 1.41, 1.34, 1.29, 1.24, 1.19, 1.14, 1.09, 1.04, .99, .95);      /* 29.12: у пар шаг мельче — не терять полступени */
-      if (g.fx && g.layZ && g.layZ[2] !== ck0) g.layZ = null;      /* 25.12: в сцене «мельче» — только для того пункта, где не поместилось; ушли с него — снова крупно */
-      if (!g.fx && g.layZ && g.layZ[0] === W + "x" + H) { const c = g.layZ[1]; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= c)); if (!Zs.length) Zs.push(Math.max(.78, c)) }      /* 25.12: контролёр раскладки (lay.js) попросил мельче */
-      /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
-      const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
-      const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
-      /* 14.12 (вечер): в сцене у всех пунктов упражнения один и тот же шрифт — наибольший zoom, при котором вписывается КАЖДЫЙ пункт (раньше — свой у каждого пункта,
-         и после длинного пункта короткие оставались мелкими) */
-      const fzK = W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + (g.cks ? g.cks.length : 0);
-      if (g.fx && O.length === 1 && O[0] && O[0].length > 1 && (g.fxZ === undefined || g.fxZk !== fzK)) { let best = Zs[0]; const zk = [];
-        /* 25.12 (преподаватель: «мелкий шрифт»): один длинный пункт больше не делает мелкими все остальные. Общий шрифт — наибольший, при котором вписываются пункты «от 1,4»;
-           длинный, которому нужно мельче, получает свой. Если таких не больше трети и каждый не мельче 1,1 — окна видео не уменьшаем (g.fxOk) */
-        O[0].forEach((_, k) => { g.ck = k; ckApply(g, 0, O[0]); RG.Rx = R; zk[k] = Zs[Zs.length - 1]; for (const z of Zs) { if (z > best) continue; if (lensFit(g, 1, z)) { zk[k] = z; break } } if (zk[k] >= 1.4) best = zk[k] });
-        const lowN = zk.filter(z => z < 1.4); if (lowN.length > O[0].length / 3) best = Math.min(best, Math.max(...lowN));
-        g.fxZs = zk; g.fxOk = lowN.length <= O[0].length / 3 && Math.min(...zk) >= 1.1; g.fxZ = best; g.fxZk = fzK; g.ck = ckFor(O[0]); ckApply(g, 0, O[0]); g.pi = 0 }
-      if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ, g.layZ && g.layZ[0] === W + "x" + H && g.layZ[2] === g.ck ? g.layZ[1] : 9); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
-      /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
-         «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
-      /* 29.12: у собеседника пары делятся мельче (piMin) — шрифт подбираем для ЭТОГО деления; раньше по 2 пары показывались шрифтом, рассчитанным на 4 */
-      const WH = W + "x" + H, mMin = g.ckK && g.ckK.kind === "match" ? pMin : 0;
-      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + ":" + (vidC()[vidK()] || "") + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0) + "|" + mMin;
-      if (!g.fx && O.length > 1 && g.apK !== apK) { g.apK = apK; g.apPi = O.length - 1; g.apZ = null;
-        /* 29.12: у пар шрифт не мельче 1,14 (≈ 19 px), если есть чем заплатить. Порядок: окна видео меньше (пока не 1,24 ≈ 20 px) → 3 пары вместо 4 → мельче, до 1,04 (≈ 17 px) → и только потом по 2, если это даёт хотя бы +0,1 (17.12: «снова по 2, а не по 4») */
-        const mt = !!(g.ckK && g.ckK.kind === "match"), vMore = vidK() >= 0 && vidK() < vidL() && g.vkPin !== WH, zOk = Math.min(Zs[0], vMore ? 1.24 : 1.14); let mB = null;
-        /* 29.12: текст с рамкой слов — сначала деление, при котором шрифт крупный (≥ 1,24 ≈ 20 px, потом 1,14, 1,04), и только потом любое */
-        const ix = O.map((_, i) => i).filter(i => i >= mMin), few = ix.filter(i => O[i] && O[i].length <= 4), PL = g.bkt ? [1.24, 1.14, 1.04].flatMap(m => few.map(i => [i, m])).concat(ix.map(i => [i, 1.04]), ix.map(i => [i, 0])) : ix.map(i => [i, 0]); if (g.bkt) g.el.style.removeProperty("--bkh");
-        plans: for (const [pi, zLow] of PL) { const P = O[pi]; if (!P) continue; let zm = Zs[0], hm = 0;
-          const ord = P.map((ch, k) => [k, ch.reduce((a, u) => a + txt(ukU(u)).length + (Array.isArray(u) ? txt(u[2]).length : 0), 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);      // самые длинные страницы — первыми: неподходящее деление отсеивается сразу
-          for (const k of ord) { g.ck = k; ckApply(g, 0, P); RG.Rx = R; let ok = false;
-            for (const z of Zs) { if (z > zm || z < zLow) continue; if (lensFit(g, 1, z)) { zm = z; ok = true; break } }
-            if (!ok) continue plans }
-          if (g.bkt) { const rd = g.el.querySelector(".reading"), all = f => P.every((_, k) => { g.ck = k; ckApply(g, 0, P); RG.Rx = R; return f() }); let ok = false;      // рамка — на одном месте на всех страницах: высота текста — по самой длинной
-            for (const z of Zs) { if (z > zm || z < zLow) continue; g.el.style.removeProperty("--bkh"); hm = 0; all(() => { lensFit(g, 1, z); hm = Math.max(hm, rd.offsetHeight); return true }); g.el.style.setProperty("--bkh", hm + "px"); if (all(() => lensFit(g, 1, z))) { zm = z; ok = true; break } }
-            if (!ok) { g.el.style.removeProperty("--bkh"); continue plans } }
-          if (mt && zm < zOk) { if (!mB || zm > mB.z + (P[0].length < 3 ? .09 : 0)) mB = { pi, z: zm }; if (vMore || O[pi + 1] && O[pi + 1][0].length < 3 && mB.z >= 1.04) break; continue }
-          mB = null; g.apPi = pi; g.apZ = zm; break }
-        if (mB) { g.apPi = mB.pi; g.apZ = mB.z }
-        /* 17.12 (преподаватель: «снова по 2, а не по 4»): у пар число пар на странице важнее размера окон видео — если с этими окнами
-           не влезает самое крупное деление (4 пары), сначала окна видео на ступень меньше, и только с самыми маленькими окнами — по 3 и по 2 */
-        if (g.ckK && g.ckK.kind === "match" && (g.apPi > mMin || mB && vMore) && vidK() >= 0 && vidK() < vidL()) {
-          AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-          g.vk = vidK() + 1; g.apK = null; rgBusy = false; return ringFit(true, false) }
-        g.ck = ckFor(O[g.apPi]); ckApply(g, 0, O[g.apPi]); g.pi = null }
-      /* 17.12 (жалоба преподавателя, de87_U10 ч.1, 1.3): текст с крупными окнами видео делился по одному предложению на страницу (бюджет ≤ 200 знаков) при самом крупном шрифте.
-         Для текста кусок важнее размера окон: окна на ступень меньше, пока текст не встанет кусками (деление 0–1); не помогло и с самыми маленькими — вернуть прежние окна */
-      if (!g.fx && (g.bkt ? (g.apZ || 0) < 1.24 : O.length > 2 && g.apPi >= 2) && g.el.querySelector(".reading") && vidK() >= 0) {      // 29.12: с рамкой слов — окна меньше, пока шрифт не станет крупным
-        const V = g.vkRd && g.vkRd.k === WH ? g.vkRd : (g.vkRd = { k: WH, from: vidK(), done: false });
-        const sc = g.bkt ? -(g.apZ || 0) * 100 + g.apPi : g.apPi; if (!V.best || sc < V.best.pi) V.best = { vk: vidK(), pi: sc };      // 22.12: не «вернуть самые большие окна», а окна, с которыми страниц меньше всего
-        if (!V.done && vidK() < vidL()) { AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-          g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false) }
-        if (!V.done && vidK() !== V.best.vk) { V.done = true; AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-          g.vk = V.best.vk; rgBusy = false; return ringFit(true, false) }
-      }
-      const pAll = g.fx ? 0 : Math.min(O.length - 1, g.apPi || 0);
-      if (g.ckK && (g.ckK.kind === "match" || g.ckK.bk) && g.apZ) { const zf = g.apZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf) }
-      if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;
-      /* 15.12: та же страница не влезла — сначала тот же план мельче шрифтом, и никогда не крупнее деление (иначе страница «уезжала» к другим пунктам) */
-      if (!pick && keepPlan && g.pi != null) for (const z of Zs) { if (z >= rgZ) continue; pick = tryOne(g.pi, 1, z); if (pick) break }
-      /* 14.12: с самыми крупными окнами видео — только если текст остаётся крупным; иначе окна на ступень меньше */
-      /* 25.12 (преподаватель: «мелкий шрифт», 1.5): в сцене окна видео уменьшаются, пока текст не станет крупным (≈ 23 px), а не только с самых больших окон */
-      const zMinV = vidK() >= 0 && vidK() < vidL() && g.vkPin !== W + "x" + H ? (g.fx ? (g.fxOk ? 0 : 1.4) : vidK() === 0 ? 1.14 : 0) : 0;
-      const pS = Math.min(O.length - 1, Math.max(pMin, pAll, keepPlan && g.pi != null && !g.fx ? g.pi : 0));
-      if (!pick) search: for (let pi = pS; pi < (zMinV ? Math.min(O.length, pS + (ckText_(g, g.ckK) ? 1 : 2)) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
-      if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of g.ckK && g.ckK.kind === "fc" ? [.86, .8, .74, .68, .62] /* 25.12: карточки коллажа — картинки: лучше чуть мельче, чем обычная страница вместо круга */ : [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
-      if (!pick && vidK() >= 0 && vidK() < vidC().length - 1) {      /* 14.12: окна видео отняли место — окна поменьше (но в круге) и вписать ещё раз */
-        AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-        g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false);
-      }
-      if (!pick && vidK() >= 0 && g.fx && g.tight !== W + "x" + H) {      /* 25.12: низкий экран ноутбука — сначала убрать лишнее (полоска прошлой реплики, сцена), и только потом выносить окна из круга */
-        AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-        g.tight = W + "x" + H; g.bkY = g.fxZk = null; g.fxZ = undefined; rgBusy = false; return ringFit(true, false);
-      }
-      if (!pick && vidK() >= 0) {          /* и с самыми маленькими окнами не вписалось — последнее средство: окна на полосу над кругом */
-        AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-        g.vidOut = innerWidth + "x" + innerHeight; rgBusy = false; return ringFit(true, false);
-      }
-      if (!pick) {          /* 13.12: не вписывается и мельче 0,8 — не сжимаем до нечитаемого: это упражнение показываем обычной карточкой (круг вернётся на следующем) */
-        AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-        g.noRing = innerWidth + "x" + innerHeight; rgBusy = false; RG.on = true; ringOff(); ckApply(g, 0, null); upd(); stdTick();
-        /* 30.12 (преподаватель: «чтоб у ученика страничка показывалась так же, как у меня»): повторная попытка войти в круг (ниже) снимала «зеркало», и ученик видел всё упражнение вместо куска преподавателя */
-        if (IN_MEET && peerSt && peerSt.cur === cur && !!peerSt.on === ON) mirSet(g, peerSt);
-        /* 24.12: Safari — при загрузке части шрифт и стили ещё не готовы, замер врёт, и первое упражнение навсегда оставалось без круга: пробуем ещё 3 раза */
-        if ((g.nrTry = (g.nrTry || 0) + 1) <= 3) setTimeout(() => { if (ON && G[cur] === g && g.noRing && !STDF()) { g.noRing = null; ringFit(true) } }, [350, 1200, 3000][g.nrTry - 1]);
-        return;
-      }
-      /* 13.12: перебор мог оставить применённым другое деление — применяем выбранное всегда, когда оно не то */
-      if (g.pi !== pick.pi || !keepPlan || g.cks !== O[pick.pi]) { g.ck = ckFor(O[pick.pi]); g.pi = pick.pi; ckApply(g, 0, O[pick.pi]); S.ck = S.ck || {}; S.ck[cur] = g.ck; save() }
-      rgQ = pick.q; rgZ = pick.z; RG.Rx = R * pick.q; lensFit(g, pick.q, pick.z);
-      /* 30.12: своё деление (own) — без оглядки на собеседника; изменилось в любую сторону — сообщить второму экрану */
-      { const kO = [WH, window.sdRingInC || "", g.layZ ? g.layZ[1] : "", O.length, g.ckK ? g.ckK.U.length : 0].join("|"), mt = !!(g.ckK && g.ckK.kind === "match");
-        g.own = g.fx ? 0 : pick.pi > pS ? pick.pi : mt && pMin > 0 ? (g.owK === kO ? g.ow : pAll > pMin ? pAll : 0) : keepPlan ? Math.max(pAll, Math.min(g.own || 0, pick.pi)) : pAll;
-        if (!pMin) { g.owK = kO; g.ow = g.own } }      // у пар apPi считается уже с делением собеседника (mMin) — своё помним с замера без него, иначе два экрана держали бы друг друга на мелком
-      const sg = g.pi + "/" + g.own; if ((g.piSent || "0/0") !== sg) { g.piSent = sg; gmPush(true) }
-      /* 30.12: страница временно не вписалась (окна видео переставлялись, текст вырос) — раньше мелкое деление оставалось до ухода с упражнения. Один раз пробуем вернуть крупное */
-      if (keepPlan && !g.fx && g.pi > Math.max(pAll, pMin) && g.rlx !== g.apK) { clearTimeout(rlxT); rlxT = setTimeout(() => { const a = document.activeElement;
-        if (!ON || !RG.on || G[cur] !== g || busy || rgBusy || g.rlx === g.apK || a && a.isContentEditable && g.el.contains(a)) return; g.rlx = g.apK; ringFit(false) }, 900) }
-    }
-    AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-    const Rx = RG.Rx, Ox = Rx + BAND, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
-    const key = [Rx, R, O2x, O2y, Math.round(vidA())].join("|");      // окна видео сдвигают надпись раздела — перерисовать
-    if (ringEl._R !== key) { ringEl._R = key; Object.assign(RG, { Rx, R }); const [b0, b1, b2] = ringArt(Rx, R, O2x, O2y); ringEl.children[0].innerHTML = b0; ringEl.children[1].innerHTML = b1; ringEl.children[2].innerHTML = b2 }
-    ringEl.style.left = cx - O2x - 20 + "px"; ringEl.style.top = cy - O2y - 20 + "px"; ringEl.style.width = 2 * O2x + 40 + "px"; ringEl.style.height = 2 * O2y + 40 + "px";
-    R_.style.setProperty("--rsb", "6px");      // лампочки страниц — на ободке (ckPlace)
-    rgNat = page.offsetHeight; const was = RG; RG = { on: true, cx, cy, R, Rx, Ro: R + BAND, Rox: Ox, Ro2: O2y, Ro2x: O2x, top: ringTop(), z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: vidIn(), vk: Math.max(0, vidK()) }; window.sdRing = RG;
-    sideMenu(); navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
-    if (g && g.fx && g.fxBank && g.bkBad && vidK() >= 0) { const k = bkK(g), i = g.bkY && g.bkY[0] === k ? g.bkY[1] : 0; let go = false;
-      if (i < BKY.length - 1) { g.bkY = [k, i + 1]; go = true } else if (vidK() < vidC().length - 1) { g.vk = vidK() + 1; go = true } else if (g.tight !== W + "x" + H) { g.tight = W + "x" + H; g.bkY = null; go = true }
-      if (go) { g.bkBad = false; g.fxZk = null; g.fxZ = undefined; rgBusy = false; return ringFit(true, false) } }
-    if (g && !popEl.hidden && popEl._b && popEl.querySelector(".sd-gm-pic")) picPlace(g, popEl._b);       // картинка 💡 — заново по новому кругу / куску
-    if (first || !was.card || was.card !== RG.card || was.Rx !== Rx || was.fx !== RG.fx || was.vin !== RG.vin || was.vk !== RG.vk) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } if (IN_MEET) try { window.parent.sdMeetSize && window.parent.sdMeetSize() } catch (e) { } }
-    rgBusy = false;
+    if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }
+    rgBusy = true; rgPend = false; const R_ = document.documentElement, first = !RG.on, was = RG, sheet = !!(g && g.sheet);
+    try {
+      R_.classList.add("sd-flat"); R_.classList.toggle("gm-ring", !sheet); window.sdRailFull = true; if (window.sdRailLay) window.sdRailLay();
+      const GE = window.sdRailGeo; if (!glassEl.parentNode) document.body.prepend(glassEl);
+      if (GE && rlN.parentNode !== GE.l.querySelector(".sd-rl-n")) { GE.l.querySelector(".sd-rl-n").append(secEl, rlN); GE.r.querySelector(".sd-rl-n").append(rlT) }
+      if (navEl.parentNode !== rlN) rlN.appendChild(navEl); if (rimB.parentNode !== rlT) rlT.appendChild(rimB); if (!ckEl.parentNode) document.body.appendChild(ckEl);
+      const F = flatGeo(); RG = Object.assign({}, RG, { on: true, flat: 1 }); window.sdRing = RG;
+      if (g) {
+        const uk = ukU; let anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null; const ck0 = g.ck || 0;
+        if (!keepPlan || g.ckK === undefined) { const pU = (g.ckK || g.ckPrev || {}).U, ai = pU && anchor ? pU.findIndex(u => uk(u) === anchor) : -1;
+          g.ckK = sheet ? null : ckSeen(g, ckUnits(g)); g.fx = !sheet && fxWant(g, g.ckK); g.bkt = !sheet && bkTxt(g); g.el.classList.toggle("gm-bkt", g.bkt); g.el.style.removeProperty("--bkh"); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null; g.flK = "";
+          /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
+          if (anchor && !(g.ckK && g.ckK.U.some(u => uk(u) === anchor))) anchor = ai >= 0 && g.ckK && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
+        R_.classList.toggle("fx", !!g.fx); const O = g.ckO, pi = Math.min(O.length - 1, keepPlan && g.pi != null ? g.pi : g.piMin || 0), P = O[pi];      // деление одно у обоих; мельче — только если так у собеседника со старой страницей (piMin)
+        const ckFor = () => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
+        F.row = P && P.length > 1 ? 40 : 10;
+        const key = [F.xl, F.xr, F.y1, pi, P ? P.length : 0, miOn() ? 1 : 0].join("|"), keep = g.pi === pi && g.cks === P;
+        if (g.flK !== key) { g.flK = key; const [Zs, zMin] = FLZ(g), avail = F.y1 - (IN_MEET ? Math.round(F.H * .3) + 16 : 0) - F.row - 16 /* место — при обычных окнах видео: окна тянут — шрифт не прыгает */, n = P ? P.length : 1, ks = n > 14 ? [0, Math.floor(n / 2), n - 1] : [...Array(n).keys()]; let best = Zs[0];
+          for (const k of ks) { if (P) { g.ck = k; ckApply(g, 0, P) } fxHost(g); for (const z of Zs) { if (z > best) continue; if (flatLay(g, F, z) <= avail || z <= zMin) { best = z; break } } if (best <= zMin) break }
+          g.flZ = best }
+        if (!keep || !P || g.ck !== ckFor()) { g.ck = ckFor(); g.pi = pi; ckApply(g, 0, P); S.ck = S.ck || {}; S.ck[cur] = g.ck; save() }
+        fxHost(g); rgZ = Math.round((g.flZ || 1.3) * fsGet() * 1000) / 1000; flatLay(g, F, rgZ);
+        g.own = 0; { const sg = g.pi + "/0"; if ((g.piSent || "0/0") !== sg) { g.piSent = sg; gmPush(true) } }      // своё деление всегда самое крупное (own = 0): мельче — только если у собеседника открыта старая страница
+      } else { F.row = 10; flatLay(null, F, rgZ) }
+      if (page.scrollHeight > page.clientHeight + 6) { F.dn = 28; flatLay(g, F, rgZ) }      // не помещается — листается; внизу своя полоска с «ниже есть ещё»
+      const cx = Math.round((F.x0 + F.x1) / 2), top = F.y0 + (F.row || 0), cy = Math.round((top + F.y1) / 2);
+      RG = { on: true, flat: 1, cx, cy, R: Math.round((F.y1 - top) / 2), Rx: Math.round((F.x1 - F.x0) / 2), x0: F.x0, x1: F.x1, xl: F.xl, xr: F.xr, y0: F.y0, yc: top, y1: F.y1, top: F.y0, z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: false, vk: 0 }; RG.Ro = RG.R; RG.Rox = RG.Rx; window.sdRing = RG;
+      { const n = g ? secShort(g) : "", i = { [RTX.lex]: "🔤", [RTX.gram]: "🧩", [RTX.speak]: "💬", [RTX.rep]: "🔁" }[n] || (n ? "📄" : ""); if (secEl.textContent !== i) secEl.textContent = i; secEl.title = n; secEl.setAttribute("aria-label", n) } navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
+      { const s = `${cur}|${g && g.ck || 0}`; if (page._at !== s) { page._at = s; page.scrollTop = 0 } } dnEl.style.left = cx + "px"; dnEl.style.top = F.y1 - 26 + "px"; dnPaint();
+      if (g && !popEl.hidden && popEl._b && +popEl.style.maxHeight.replace("px", "") !== Math.max(160, F.y1 - F.y0 - 20)) popEl.querySelector(".sd-gm-pic") ? picPlace(g, popEl._b) : popPlace(popEl._b);      // окна видео потянули — подсказка остаётся под ними
+      if (first || !was.card || was.card !== RG.card || was.Rx !== RG.Rx || was.R !== RG.R || was.fx !== RG.fx || was.yc !== RG.yc) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } if (IN_MEET) try { window.parent.sdMeetSize && window.parent.sdMeetSize() } catch (e) { } }
+    } finally { rgBusy = false }
   }
   /* 13.12: страховка — содержимое не должно оставаться невидимым из-за анимации появления (её могли перезапускать замеры, синхронизация, фон):
      через 2,5 с всё видимое, но прозрачное, — довести анимацию до конца */
   let seeT = 0; function seeWatch(g) { clearTimeout(seeT); seeT = setTimeout(() => { if (G[cur] !== g) return;
     for (const e of g.el.querySelectorAll("*")) { if (!e.getClientRects().length || +getComputedStyle(e).opacity > .2) continue;
       (e.getAnimations ? e.getAnimations() : []).forEach(a => { const t = a.effect && a.effect.getComputedTiming(); if (t && isFinite(t.endTime)) try { a.finish() } catch (x) { } }) } }, 2500) }
-  /* =================== 🧭 меню сайта — по бокам круга (13.12, этап 1 единого вида) ===================
-     Разделы сайта уходят с нижней панели на обе стороны круга: слева — первая половина вкладок, справа — вторая и «Заметки / Доска / Войти»;
-     каждая пилюля стоит у внешнего края ободка и вместе они повторяют его изгиб (нижние ближе к центру). Логотип — в левом верхнем углу.
-     Места сбоку мало (узкий экран) — остаётся нижняя панель. Дошечки и заметки (mn.js) ставятся над меню (window.sdSideMenu). */
-  const SIDE_T = ["transform", "rotate", "translate", "scale"];
-  function sideOff() {
-    const R_ = document.documentElement; window.sdOrbGeo = null; R_.classList.remove("sd-orb"); if (!R_.classList.contains("sd-side")) return; R_.classList.remove("sd-side"); window.sdSideMenu = null;
-    document.querySelectorAll(".sitebar [data-gs]").forEach(e => { e.style.left = e.style.top = ""; e.removeAttribute("data-gs") });
-    try { if (window.sdSideLay) window.sdSideLay(); window.dispatchEvent(new Event("resize")) } catch (e) { }       // вне круга меню раскладывает site.js
-  }
-  function sideMenu() {
-    if (window.sdOrbLay && window.SDR && RG.on) { const was = document.documentElement.classList.contains("sd-orb"); window.sdOrbLay({ cx: RG.cx, cy: RG.cy, R: RG.R, band: BAND, top: IN_MEET && !vidIn() ? ringTop() : 0 });      // 13.12: меню сайта — иконками на внешнем ободке
-      if (!was) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } ringLater(40, true, true) } return }
-    const R_ = document.documentElement, dock = document.querySelector(".sitebar .sb-dock"); if (!dock || !RG.on || IN_MEET) return sideOff();
-    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
-    if (tabs.length < 2) return sideOff();
-    const wasOn = R_.classList.contains("sd-side"); R_.classList.add("sd-side");
-    tabs.concat(tools).forEach(e => { if (!e.hasAttribute("data-gs")) e.setAttribute("data-gs", "m") });      // мерить — уже отдельными пилюлями
-    const Ro = RG.R + BAND, Rox = RG.Rx + BAND, W = innerWidth, H = innerHeight, gap = 18;
-    const nL = Math.ceil(tabs.length / 2), cols = { l: tabs.slice(0, nL).map(e => [e]), r: tabs.slice(nL).map(e => [e]) };
-    const wOf = row => row.reduce((s_, e) => s_ + e.offsetWidth, 0) + (row.length - 1) * 8, maxW = Math.max(...cols.l.concat(cols.r).map(wOf));
-    if (RG.cx - Rox - gap < maxW + 14) { if (wasOn) sideOff(); else R_.classList.remove("sd-side"); return }
-    const step = Math.max(44, Math.min(54, (H * .46) / Math.max(cols.l.length, cols.r.length))), out = {};
-    const obst = [...document.querySelectorAll(".sd-gm-bar>button,.sd-gm-rimb button,.sd-gm-nav .sd-gm-b,.smn-tab,.smn-tabs")].filter(o => o.getClientRects().length).map(o => o.getBoundingClientRect()).filter(o => o.width);
-    const hit = (x, y, w, h) => obst.some(o => x < o.right + 10 && x + w > o.left - 10 && y < o.bottom + 6 && y + h > o.top - 6);
-    ["l", "r"].forEach(sd => { const rows = cols[sd], hTot = (rows.length - 1) * step, y0 = Math.min(H - 30 - hTot, RG.cy + RG.R * .06); out[sd] = y0 - 26;
-      rows.forEach((row, k) => { const y = y0 + k * step, dy = Math.min(Ro, Math.abs(y - RG.cy)), ex = Rox * Math.sqrt(1 - (dy / Ro) ** 2), w = wOf(row);
-        let x = sd === "l" ? RG.cx - ex - gap - w : RG.cx + ex + gap; const h0 = row[0].offsetHeight || 40;
-        for (let t = 0; t < 40 && hit(x, y - h0 / 2, w, h0); t++) x += sd === "l" ? -8 : 8;       // не на кнопки ободка («Пропустить», компас…)
-        x = Math.max(10, Math.min(W - 10 - w, x));
-        row.forEach(e => { e.setAttribute("data-gs", sd); e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y - e.offsetHeight / 2) + "px"; x += e.offsetWidth + 8 }) }) });
-    if (brand) { brand.setAttribute("data-gs", "b"); brand.style.left = "18px"; brand.style.top = "16px" }
-    let tx = W - 18; [...tools].reverse().forEach(e => { e.setAttribute("data-gs", "t"); tx -= e.offsetWidth; e.style.left = Math.round(tx) + "px"; e.style.top = "16px"; tx -= 8 });     // Заметки · Доска · Войти — правый верхний угол
-    window.sdSideMenu = out; if (!wasOn) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } ringLater(40, true, true) }      // нижняя панель ушла — круг перемеряем по всей высоте
-  }
   const ringLater = (ms, force, keep) => { clearTimeout(rgT); rgT = setTimeout(() => ringFit(force, keep), ms == null ? 80 : ms) };
   addEventListener("resize", () => ringLater(120, true));
   document.addEventListener("mt:top", () => ringLater(30, true, true));
   window.sdRingFit = () => ringLater(30, true);
   document.addEventListener("focusout", () => setTimeout(() => { if (rgPend) ringFit(false, true) }, 30));
-  if (window.ResizeObserver) new ResizeObserver(() => { if (!RG.on || rgBusy) return; const h = page.offsetHeight;      // содержимое заметно выросло / уменьшилось — подогнать в том же делении
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!RG.on || RG.flat || rgBusy) return; const h = page.offsetHeight;      // содержимое заметно выросло / уменьшилось — подогнать в том же делении
     if (Math.abs(h - rgNat) > Math.max(14, rgNat * .06)) ringLater(160, false, true) }).observe(page);
   window.sdRing = RG;
   /* ---------- прогресс упражнения: всё ли заполнено ---------- */
@@ -2814,7 +2614,7 @@
     if (!was) return;
     if (sh) { if (err) RD.shFail = true; return } frost(false); if (err && RD.isAuto) RD.autoFail = true; if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
     if (!quiet) { page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") } }
-    rdSend(true); if (RG.on || STDON()) rimSync();
+    rdSend(true); if (RG.on) rimSync();
   }
   /* в видеоуроке у преподавателя 📖 всегда включает чтение у УЧЕНИКА (слушается его голос), а не свой микрофон */
   function meetRole() { try { const M = window.parent.sdMeet; return M && M.role || "" } catch (e) { return "" } }
@@ -2862,7 +2662,7 @@
     if (RD.on) return;                       // слушаю сам — место рисую своё
     frost(!!m.on, true); const g = G[cur];
     if (m.on && g && g.num === m.n) rdPaint(g, RD.peer.i); else rdPaint(g || G[0], 0);
-    if (RG.on || STDON()) rimSync();
+    if (RG.on) rimSync();
   }
   document.addEventListener("gm:recv", () => { RD.peerAt = Date.now() });
   /* «изморозь» по внутреннему краю круга, по ней скользит блик солнца; без круга — морозная кайма у карточки */
@@ -3024,7 +2824,7 @@
       s.style.left = (w / 2 + sn * (w / 2 - pad - Math.abs(sn) * sw / 2)).toFixed(1) + "px"; s.style.top = (h / 2 - cs * (h / 2 - pad - Math.abs(cs) * sh / 2)).toFixed(1) + "px" });
   }
   function hnBar() {
-    let b = document.querySelector(".sd-gm-hnbar"); const show = !RG.on && HN.words.length && document.documentElement.classList.contains("gm-rd");
+    let b = document.querySelector(".sd-gm-hnbar"); const show = (!RG.on || RG.flat) && HN.words.length && document.documentElement.classList.contains("gm-rd");
     if (!show) { if (b) b.remove(); return }
     if (!b) { b = document.createElement("div"); b.className = "sd-gm-hnbar"; document.body.appendChild(b) }
     const T = hnIsT(); b.innerHTML = HN.words.map(x => `<span class="${T ? "s-" + (x.s || HN.src || "k") : ""}${hnHitNow(x.w) ? " hit" : ""}" data-k="${esc(hnKey(x.w))}"><b>${esc(x.w)}</b>${x.tr ? ` <small>${esc(x.tr)}</small>` : ""}</span>`).join("");
@@ -3234,20 +3034,20 @@
   /* 25.12: 📐 контролёр раскладки (lay.js) — на каждом экране; здесь — чем он управляет */
   window.__gm.lay = { on: () => ON && !busy && !rgBusy, busy: () => busy || rgBusy, card: () => G[cur] && G[cur].el, num: () => G[cur] ? String(G[cur].num || "") : "", page: () => (G[cur] && G[cur].ck) || 0,
     vid: () => { if (!RG.on || !vidIn() || vidK() < 0) return null; const [b, w] = vidC()[vidK()]; return { l: RG.cx - w / 2, r: RG.cx + w / 2, t: RG.cy - RG.R, b: b - 8 } },
-    heal: (n, c) => { const g = G[cur]; if (!g || !RG.on) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layP = g.layZ || null; g.layZ = [WH, g.fx ? Math.min(rgZ, Math.max(1, rgZ * .9)) : Math.max(.78, rgZ * .9), g.ck || 0]; return true };
+    heal: (n, c) => { const g = G[cur]; if (!g || !RG.on || RG.flat) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layP = g.layZ || null; g.layZ = [WH, g.fx ? Math.min(rgZ, Math.max(1, rgZ * .9)) : Math.max(.78, rgZ * .9), g.ck || 0]; return true };
       let how = "fit"; if (n > 1) how = n % 2 === 0 ? (win() ? "win" : font() && "font") : (font(), "font"); g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, how !== "fit"); return how },
     undo: () => { const g = G[cur]; if (!g || !RG.on) return; g.layZ = g.layP || null; g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, true) },      // мельче не помогло — вернуть прежний шрифт
     /* 30.12 (преподаватель: «шрифт стал мельче почему-то»): мелкий шрифт раньше оставался, даже если место уже освободилось. small — похоже ли, что шрифт мельче, чем мог бы быть;
        grow — подобрать заново в том же делении и с теми же окнами; стало крупнее и ничего не налезло (chk) — оставить, иначе вернуть как было (всё за один кадр, без мигания) */
-    small: () => { const g = G[cur]; if (!g || !RG.on || !g.cks) return false; const WH = innerWidth + "x" + innerHeight, a = document.activeElement; if (a && a !== document.body && g.el.contains(a) && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName))) return false;
+    small: () => { const g = G[cur]; if (!g || !RG.on || RG.flat || !g.cks) return false; const WH = innerWidth + "x" + innerHeight, a = document.activeElement; if (a && a !== document.body && g.el.contains(a) && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName))) return false;
       return !!(g.layZ && g.layZ[0] === WH) || rgZ < (g.fx ? 1.4 : 1.1) },
     grow: chk => { const g = G[cur]; if (!g || !RG.on || rgBusy || busy) return false; const K = ["layZ", "layP", "apK", "apPi", "apZ", "fxZ", "fxZk", "fxZs", "fxOk", "vk", "vkRd", "tight", "vidOut", "noRing", "bkY"], O = {}, z0 = rgZ, pi = g.pi, ck = g.ck; K.forEach(k => O[k] = g[k]);
       const lz = g.layZ; g.layZ = g.tight = null; g.fxZk = null; g.fxZ = undefined; if (lz) g.apK = null; if (!g.fx && !(g.ckK && (g.ckK.kind === "match" || g.ckK.bk))) rgZ = 9; ringFit(true, true);
       if (RG.on && rgZ > z0 * 1.05 && g.pi === pi && g.ck === ck && (g.vk || 0) === (O.vk || 0) && !g.vidOut === !O.vidOut && chk()) { g.grB = O; g.grZ = z0; return true }
       K.forEach(k => g[k] = O[k]); rgZ = z0; ringFit(true, true); return false },
     ungrow: () => { const g = G[cur]; if (!g || !g.grB || !RG.on) return; const O = g.grB; g.grB = null; Object.keys(O).forEach(k => g[k] = O[k]); if (!g.layZ) g.layZ = [innerWidth + "x" + innerHeight, g.grZ, g.ck || 0]; g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, true) },
-    cmd: k => { const g = G[cur]; if (!g) return; const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
-  ["lay.js?v=4", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
+    cmd: k => { const g = G[cur]; if (!g) return; if (RG.flat) { if (k === "fit") { LSs("sd_fs", "1"); g.flK = ""; return ringFit(true) } try { window.parent.sdMeetVid(k === "less" ? -1 : 1) } catch (e) { } return } const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
+  ["lay.js?v=5", "rime.js?v=3"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;
@@ -3542,8 +3342,7 @@
     if (!GAME_OK) { ON = false; return }
     if (ON) setMode(true); else document.body.appendChild(pill);
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
-    window.__gm.std = { G, S, N, cur: () => cur, go, part: partNo, partName, navHome, navNext, title: txt(page.querySelector(".chap h1") || page.querySelector(".chap")).replace(/^\d+\s*/, ""), sec: secShort, hwt: HWT, tick: stdTick, sheet: () => setMode(false) };
-    addEventListener("sd-std", () => { stdTick(); setTimeout(() => ringFit(true), 40) }); addEventListener("resize", stdTick);
+    window.__gm.ck = k => ckGo(k); window.__gm.std = { G, S, N, cur: () => cur, go, part: partNo, partName, navHome, navNext, title: txt(page.querySelector(".chap h1") || page.querySelector(".chap")).replace(/^\d+\s*/, ""), sec: secShort, hwt: HWT, sheet: () => setMode(false) };
     window.__gm.go = go; window.__gm.next = miNext; window.__gm.ck = k => ckGo(k); window.__gm.upd = upd;
     window.__gm.mi = ex => { const g = G[cur]; upd(); if (!g || g.el !== ex) return; g.vidOut = g.noRing = g.apK = g.pi = null; g.vk = g.nrTry = 0; ringLater(20, true) };      /* 25.12: тест «Вгадай!» открылся / закрылся — круг и окна видео подбираются заново */
     window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
@@ -3667,14 +3466,14 @@ html.gm-ring .sd-gm-fg>.sd-gm-fc{width:188px;flex:0 0 188px}
 html.gm-ring .sd-gm-fb b{font-size:19px}html.gm-ring .sd-gm-fb i{font-size:15.5px}
 /* ободок: номера, инструменты, кнопки */
 .sd-gm-nav{position:fixed;left:0;top:0;width:0;height:0;z-index:840}
-html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .sd-gm-rimb,html:not(.gm-ring):not(.sd-std) .sd-gm-pop{display:none}
-.sd-gm-b,.sd-gm-rb,html.gm-ring .sd-gm-bar>button{transition:transform .2s,box-shadow .25s,background .25s,color .25s,border-color .25s}
+html:not(.gm-ring):not(.sd-flat) .sd-gm-nav,html:not(.gm-ring):not(.sd-flat) .sd-gm-ck,html:not(.gm-ring):not(.sd-flat) .sd-gm-rimb,html:not(.gm-ring):not(.sd-std) .sd-gm-pop{display:none}
+.sd-gm-b,.sd-gm-rb,html:is(.gm-ring,.sd-flat) .sd-gm-bar>button{transition:transform .2s,box-shadow .25s,background .25s,color .25s,border-color .25s}
 .sd-gm-b{position:fixed;transform:translate(-50%,-50%);width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(120,142,170,.45);white-space:nowrap;overflow:hidden;
  background:linear-gradient(#FFFFFF,#EEF2F7);color:#3D5068;font:600 12px/1 "Onest",system-ui,sans-serif;letter-spacing:0;cursor:pointer;
  box-shadow:0 1px 0 #fff inset,0 3px 8px -3px rgba(20,35,60,.35)}
 .sd-gm-b.done{color:#1F6E5C;border-color:rgba(46,139,122,.55);background:linear-gradient(#F4FBF8,#E3F2EC)}
 .sd-gm-b.cur{background:linear-gradient(#4C77A6,#2F5784);border-color:#24476E;color:#fff;box-shadow:0 0 0 2px rgba(90,140,200,.25),0 3px 8px -3px rgba(20,45,80,.55)}
-.sd-gm-b:hover,.sd-gm-rb:hover:not(:disabled),html.gm-ring .sd-gm-bar>button:hover:not(:disabled){box-shadow:0 0 0 6px rgba(140,180,225,.35),0 0 22px 2px rgba(150,195,245,.6),0 3px 8px -3px rgba(20,35,60,.35)}
+.sd-gm-b:hover,.sd-gm-rb:hover:not(:disabled),html:is(.gm-ring,.sd-flat) .sd-gm-bar>button:hover:not(:disabled){box-shadow:0 0 0 6px rgba(140,180,225,.35),0 0 22px 2px rgba(150,195,245,.6),0 3px 8px -3px rgba(20,35,60,.35)}
 .sd-gm-b:hover{transform:translate(-50%,-50%) scale(1.1)}
 .sd-gm-ck{position:fixed;left:0;top:0;width:0;height:0;z-index:850}
 .sd-gm-ck[hidden]{display:none}
@@ -3698,7 +3497,7 @@ html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .s
 @keyframes sd-gm-lit{0%{filter:brightness(2.2) drop-shadow(0 0 14px #FFD35A);transform:scale(1.35)}100%{transform:scale(1)}}
 .sd-gm-wait{position:fixed;z-index:880;transform:translate(-50%,-100%);background:rgba(36,52,74,.92);color:#fff;font:600 13px/1 "Onest",system-ui,sans-serif;padding:6px 10px;border-radius:12px;pointer-events:none;animation:gm-pop .2s ease;white-space:nowrap}
 .sd-gm-wait[hidden]{display:none}
-html.gm-ring .sd-gm-bar>.sd-gm-ok.hold,.sd-gm-ok.hold{animation:sd-gm-hold .45s ease}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>.sd-gm-ok.hold,.sd-gm-ok.hold{animation:sd-gm-hold .45s ease}
 @keyframes sd-gm-hold{20%{translate:-6px 0}40%{translate:6px 0}60%{translate:-3px 0}80%{translate:3px 0}}
 .sd-gm-o3 svg{display:block}
 .sd-gm-rtx{font:600 13px/1 "Unbounded","Onest",system-ui,sans-serif;fill:#4A5F7A;letter-spacing:.16em;text-transform:uppercase}
@@ -3899,7 +3698,7 @@ html.fx .page .gm-show .sd-gm-msg.them.fx-rv::after{content:"• • •";positi
 .sd-fx-aur{position:fixed;z-index:825;pointer-events:none;border-radius:50%;overflow:hidden}
 .sd-fx-aur i{position:absolute;inset:-25%;background:conic-gradient(from 0deg,transparent 0 12%,rgba(80,200,170,.30) 22%,rgba(120,140,240,.26) 33%,transparent 46% 62%,rgba(90,210,200,.26) 75%,rgba(170,140,240,.2) 84%,transparent 94%);filter:blur(22px);animation:fxAur 3.1s ease-out forwards}
 @keyframes fxAur{0%{opacity:0;rotate:-50deg}25%{opacity:1}100%{opacity:0;rotate:160deg}}
-html.gm-ring .sd-gm-bar>button.fx-call{animation:fxCall 1s ease-in-out 3}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>button.fx-call{animation:fxCall 1s ease-in-out 3}
 @keyframes fxCall{0%,100%{box-shadow:0 0 0 0 rgba(63,163,91,0)}50%{box-shadow:0 0 0 10px rgba(63,163,91,.28),0 0 26px rgba(63,163,91,.5)}}
 @media (prefers-reduced-motion:reduce){.sd-fx .sd-fx-bk .ia-chip{animation:none}}
 .sd-gm-pic{margin:0 0 8px;text-align:center}.sd-gm-pic img,.sd-gm-pic svg{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:10px}
@@ -3911,34 +3710,34 @@ html.gm-ring .sd-gm-bar>button.fx-call{animation:fxCall 1s ease-in-out 3}
 .sd-gm-bankslot .ia-chip{font-size:15px;cursor:pointer}
 .sd-gm-bankslot .ia-chip.ia-sel{box-shadow:0 0 0 3px rgba(62,104,150,.35);border-color:#3E6896}
 html.gm-ring .page .gm-show .ia-w{min-width:3.2em}
-html.gm-ring .sd-gm-bar{display:contents!important}
-html.gm-ring .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important}
-html.gm-ring .sd-gm-bar>button[hidden],html.gm-ring .sd-gm-bar>.sd-gm-memob{display:none!important}
-html.gm-ring .sd-gm-bar>.sd-gm-prev{width:40px;height:40px;border-radius:50%;padding:0;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
-html.gm-ring .sd-gm-bar>.sd-gm-skip{width:40px;height:40px;padding:0;display:grid;place-items:center;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;border-radius:50%;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar{display:contents!important}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>button[hidden],html:is(.gm-ring,.sd-flat) .sd-gm-bar>.sd-gm-memob{display:none!important}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>.sd-gm-prev{width:40px;height:40px;border-radius:50%;padding:0;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>.sd-gm-skip{width:40px;height:40px;padding:0;display:grid;place-items:center;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;border-radius:50%;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
 .sd-gm-i,.sd-gm-okr{display:none}
 .sd-gm-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html.gm-ring .sd-gm-skip .sd-gm-i{display:block}
-html.gm-ring .sd-gm-skt,html.gm-ring .sd-gm-ok .sd-gm-okt,html.gm-ring .sd-gm-ok .sd-gm-okn,html.gm-ring .sd-gm-ok .sd-gm-okm{display:none!important}
-html.gm-ring .sd-gm-bar>.sd-gm-ok{width:40px;height:40px;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;gap:0}
-html.gm-ring .sd-gm-ok .sd-gm-okr{display:block;position:absolute;inset:-4px;width:48px;height:48px;fill:none;stroke-width:4;overflow:visible}
-html.gm-ring .sd-gm-ok .sd-gm-okr circle{stroke:rgba(255,255,255,.55)}
-html.gm-ring .sd-gm-ok .sd-gm-okr circle.fg{stroke:#7FD1B3;stroke-linecap:round;transition:stroke-dasharray .4s}
-html.gm-ring .sd-gm-ok .sd-gm-ic{display:block;width:20px;height:20px;stroke-width:2.6}
-html.gm-ring .sd-gm-ok.more .sd-gm-ic{display:none}
-html.gm-ring .sd-gm-ok.more .sd-gm-in{display:block;width:20px;height:20px;stroke-width:2.6}
-html.gm-ring .sd-gm-bar>.sd-gm-cmp{width:40px;height:40px;background:#fff;border-radius:50%;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
-html.gm-ring .sd-gm-cmp svg{width:40px;height:40px}html.gm-ring .sd-gm-cnt{font-size:10px;right:-8px;bottom:-5px;padding:2px 4px}
-html.gm-ring .sd-gm-bar>.sd-gm-ok{background:linear-gradient(#3F8E78,#2D6F5D)!important;border-color:#255E4F!important;color:#fff!important;box-shadow:0 3px 8px -3px rgba(20,70,55,.55)}
+html:is(.gm-ring,.sd-flat) .sd-gm-skip .sd-gm-i{display:block}
+html:is(.gm-ring,.sd-flat) .sd-gm-skt,html:is(.gm-ring,.sd-flat) .sd-gm-ok .sd-gm-okt,html:is(.gm-ring,.sd-flat) .sd-gm-ok .sd-gm-okn,html:is(.gm-ring,.sd-flat) .sd-gm-ok .sd-gm-okm{display:none!important}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>.sd-gm-ok{width:40px;height:40px;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;gap:0}
+html:is(.gm-ring,.sd-flat) .sd-gm-ok .sd-gm-okr{display:block;position:absolute;inset:-4px;width:48px;height:48px;fill:none;stroke-width:4;overflow:visible}
+html:is(.gm-ring,.sd-flat) .sd-gm-ok .sd-gm-okr circle{stroke:rgba(255,255,255,.55)}
+html:is(.gm-ring,.sd-flat) .sd-gm-ok .sd-gm-okr circle.fg{stroke:#7FD1B3;stroke-linecap:round;transition:stroke-dasharray .4s}
+html:is(.gm-ring,.sd-flat) .sd-gm-ok .sd-gm-ic{display:block;width:20px;height:20px;stroke-width:2.6}
+html:is(.gm-ring,.sd-flat) .sd-gm-ok.more .sd-gm-ic{display:none}
+html:is(.gm-ring,.sd-flat) .sd-gm-ok.more .sd-gm-in{display:block;width:20px;height:20px;stroke-width:2.6}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>.sd-gm-cmp{width:40px;height:40px;background:#fff;border-radius:50%;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
+html:is(.gm-ring,.sd-flat) .sd-gm-cmp svg{width:40px;height:40px}html:is(.gm-ring,.sd-flat) .sd-gm-cnt{font-size:10px;right:-8px;bottom:-5px;padding:2px 4px}
+html:is(.gm-ring,.sd-flat) .sd-gm-bar>.sd-gm-ok{background:linear-gradient(#3F8E78,#2D6F5D)!important;border-color:#255E4F!important;color:#fff!important;box-shadow:0 3px 8px -3px rgba(20,70,55,.55)}
 .sd-gm-okm{display:none}
 .sd-gm-cb2{margin-top:6px}.sd-gm-lnk{font:600 13px/1 "Onest",system-ui,sans-serif;color:#2F5784;text-decoration:none;border:1px solid #C9D6E5;background:#fff;border-radius:16px;padding:7px 11px;white-space:nowrap}
 .sd-gm-lnk:hover{background:#EEF3F9}
 .sd-gm-ok.nx .sd-gm-okm{display:inline}
 .sd-gm-ok.nx .sd-gm-okt,.sd-gm-ok.nx .sd-gm-okn{display:none}
-html.gm-ring .sd-gm-ok.more{background:linear-gradient(#4C77A6,#2F5784)!important;border-color:#24476E!important}
+html:is(.gm-ring,.sd-flat) .sd-gm-ok.more{background:linear-gradient(#4C77A6,#2F5784)!important;border-color:#24476E!important}
 html.gm-ring .sitebar{position:fixed!important;top:auto!important;bottom:var(--rsb,6px)!important;left:0;right:0;padding:0 14px!important;z-index:860}
 html.gm-ring .sitebar .sb-dock{max-width:max-content}
-html.gm-ring .sd-gm-pill{display:none}
+html:is(.gm-ring,.sd-flat) .sd-gm-pill{display:none}
 html.gm-ring.gm-scene body{background:var(--gm-scene) center bottom/cover no-repeat fixed,#E4EEF6!important}
 .sd-gm-snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .sd-gm-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(255,255,255,.9);animation-name:sd-gm-fall;animation-timing-function:linear;animation-fill-mode:both;will-change:transform}
@@ -4193,5 +3992,54 @@ html.gm .sd-gm-said.on{background:#3FA35B;border-color:#3FA35B;color:#fff}
 .sd-rec-b:hover{background:#FFE1E8}.sd-rec-b.on{background:#D9244F;border-color:#D9244F;color:#fff;animation:gm-recb 1.4s infinite}
 @keyframes gm-recb{0%,100%{box-shadow:0 0 0 0 rgba(217,36,79,.45)}50%{box-shadow:0 0 0 7px rgba(217,36,79,0)}}
 @media print{.sd-va-b,.sd-rec-b,.sd-va-r,.sd-va-x,.sd-gm-dmic{display:none!important}}
-@media print{.sd-gm-bar,.sd-gm-pill,.sd-gm-head,.sd-gm-menu,.sd-gm-flip,.sd-gm-deck,.sd-gm-rec,.sd-gm-gauge,.sd-gm-scales,.sd-gm-said,.sd-gm-say,.sd-gm-memo,.sd-gm-end,.sd-gm-thr{display:none!important}}` }
+@media print{.sd-gm-bar,.sd-gm-pill,.sd-gm-head,.sd-gm-menu,.sd-gm-flip,.sd-gm-deck,.sd-gm-rec,.sd-gm-gauge,.sd-gm-scales,.sd-gm-said,.sd-gm-say,.sd-gm-memo,.sd-gm-end,.sd-gm-thr{display:none!important}}
+/* =================== ▮ между боковыми полосами (30.12) =================== */
+@media screen{
+html.sd-flat,html.sd-flat body{overflow:hidden!important;height:100%}
+.sd-glass{position:fixed;left:var(--rw,0);right:var(--rw,0);top:0;bottom:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 78% at 50% 54%,rgba(252,253,255,.86) 0 48%,rgba(248,251,255,.7) 80%,rgba(243,248,253,.56) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 60px rgba(255,255,255,.55)}
+html.sd-flat .page{position:fixed!important;left:var(--rx)!important;top:var(--ry)!important;width:var(--rl)!important;height:var(--rh)!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;box-sizing:border-box;zoom:var(--rz);
+ display:flex!important;flex-direction:column;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(90,120,160,.5) transparent;background:none!important;box-shadow:none!important;border:0!important;z-index:2}
+html.sd-flat .page::before,html.sd-flat .page::after{content:""!important;display:block!important;position:static!important;flex:3 1 0!important;width:0!important;height:auto!important;min-height:4px;background:none!important;border:0!important;box-shadow:none!important}
+html.sd-flat .page::before{flex-grow:1!important}html.sd-flat .page::after{min-height:12px}
+html.sd-flat .sd-gm-toast{top:auto;bottom:44px}
+.sd-dn{position:fixed;z-index:3;height:26px;transform:translateX(-50%);padding:0 22px;border:0;border-radius:13px 13px 0 0;background:#fff;color:#2F5784;font:700 15px/1 "Onest",system-ui,sans-serif;box-shadow:0 0 0 1px #CBD7E5,0 -5px 14px -8px rgba(20,40,70,.5);cursor:pointer}.sd-dn[hidden]{display:none}.sd-dn:hover{background:#EEF4FB}
+html.sd-flat .page>*{flex:none}
+html.sd-flat.gm-ring .page>.gm-show{width:100%;box-sizing:border-box}
+html.sd-flat:not(.gm-ring) .page>.gm-card{width:min(calc(100% - 28px),900px)!important;margin:6px auto!important}
+html.sd-flat:not(.gm-ring) .page>:is(.chap,.sd-gm-head,.lk-stkrow,.dc-layer){display:none!important}
+html.sd-flat .page .gm-lens{overflow-wrap:break-word}html.sd-flat.gm-ring:not(.fx) .page .gm-show .reading>p.gm-lens:not(.gm-chat):not([class*=msg]){width:100%!important}
+html.sd-flat .page .gm-lens :is(.hl,.hl-r){flex-wrap:wrap;max-width:100%;min-width:0}html.sd-flat .page .gm-lens img{max-width:100%}html.sd-flat .page .gm-lens .gap{max-width:100%;box-sizing:border-box}html.sd-flat .page .gm-lens .gap.l{margin-left:auto!important;margin-right:auto!important;min-width:0}html.sd-flat .page .gm-lens .ia-opt{white-space:normal!important;max-width:100%;box-sizing:border-box}html.sd-flat .page .gm-lens :is(.ia-pick,.ia-seg){max-width:100%;box-sizing:border-box}
+/* номера, инструменты и кнопки — на внутренней фарфоровой полосе */
+.sd-rl .sd-gm-nav,.sd-rl .sd-gm-rimb{position:static;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(3px,.8vh,8px);z-index:auto}
+.sd-rl-l .sd-rl-n{padding:8px 0 4px;bottom:58px}.sd-rl-r .sd-rl-n{padding:10px 0 4px;bottom:154px}
+.sd-rl-l .sd-rl-n::before,.sd-rl-l .sd-rl-n::after{content:"";flex:1 1 0}
+.sd-rl .sd-gm-b,.sd-rl .sd-gm-rb{--bz:min(37px,calc(var(--rn) - 7px));position:relative;left:auto;top:auto;transform:none;flex:none;width:var(--bz);height:var(--bz);padding:0}
+.sd-rl .sd-gm-b:hover,.sd-rl .sd-gm-rb:hover:not(:disabled){transform:scale(1.08)}
+.sd-rl .sd-gm-rb.fs{font:700 14px/1 "Onest",system-ui,sans-serif;color:#24406B}
+.sd-rl .sd-gm-rb [class],.sd-rl .sd-gm-rb::after{pointer-events:none}
+.sd-rl-sec{flex:none;margin:0 0 8px;font-size:19px;line-height:1;cursor:default}
+@media(max-height:719px){.sd-rl-sec{font-size:16px;margin-bottom:5px}.sd-rl .sd-gm-b,.sd-rl .sd-gm-rb{--bz:min(34px,calc(var(--rn) - 7px))}.sd-rl .sd-gm-nav,.sd-rl .sd-gm-rimb{gap:4px}}
+@media(max-height:759px){html.sd-flat .sd-gm-bar>.sd-gm-cmp{display:none!important}}@media(min-height:760px){.sd-rl-r .sd-rl-n{bottom:202px}}
+html.sd-flat .sd-gm-bar{display:contents!important}html.sd-flat .sguide:not(.open){display:none!important}
+html.sd-flat .sd-gm-pop{max-height:calc(100vh - 20px);overflow:auto;box-sizing:border-box}
+html.sd-flat .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important;width:min(38px,calc(var(--rn) - 6px))!important;height:min(38px,calc(var(--rn) - 6px))!important}
+html.sd-flat .sd-gm-bar>.sd-gm-memob,html.sd-flat .sitebar .sb-mn{display:none!important}
+/* слова рамки — под пунктом, в потоке */
+.page>.sd-fx-bank{width:100%;box-sizing:border-box;padding:12px 16px 6px}
+.page>.sd-fx-bank .sd-fx-bk{position:static!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:7px 9px;width:auto!important;max-width:min(720px,100%);margin:0 auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;font-size:15px!important}
+.page>.sd-fx-bank .sd-fx-bk::before,.page>.sd-fx-bank .sd-fx-bk::after{display:none!important}
+.page>.sd-fx-bank .ia-chip{position:relative!important;left:auto!important;top:auto!important;rotate:none!important;animation:none!important;margin:0!important;white-space:normal!important;padding:4px 13px!important;line-height:1.4!important;border-radius:999px!important;background:#fff!important;border:1.4px solid #B9C8DA!important;color:#22344C!important;box-shadow:0 5px 12px -8px rgba(27,42,68,.55)!important;cursor:pointer}
+.page>.sd-fx-bank .ia-chip.ia-used{display:none!important}
+.page>.sd-fx-bank .ia-chip:hover{background:#F0F5FB!important}.page>.sd-fx-bank .ia-chip.ia-sel{box-shadow:0 0 0 3px #6D7FD8!important}
+html.sd-flat .sd-fx-aur{border-radius:0}
+html.sd-flat .page .gm-show.gm-bkt .reading{min-height:0}
+html.sd-flat .page .gm-show.gm-bkt .box.ia-bank{position:sticky;bottom:0;z-index:4;background:rgba(250,252,255,.96)!important;border-radius:12px 12px 0 0!important}
+html.sd-flat .sd-gm-frost{border-radius:0}html.sd-flat .sd-gm-frost>*{display:none!important}html.sd-flat .sd-gm-frost{box-shadow:inset 0 0 26px 8px rgba(196,222,246,.8)!important;background:none!important;-webkit-mask:none!important;mask:none!important}html.sd-flat .sd-gm-frost::before{display:none!important}
+html.sd-flat .sd-gm-hnbar{bottom:14px;max-width:calc(100vw - 2*var(--rw) - 40px)}
+html.sd-flat .sguide.open:has(.sg-bub.exp){left:calc(var(--rw) + 12px)!important;right:auto!important}
+html.sd-flat .sd-mot-in{display:flex!important;justify-content:center;margin:2px auto 10px!important}
+html.sd-flat .sd-gm-hv{max-width:100%}
+}
+@media print{.sd-glass,.sd-dn,.sd-rl{display:none!important}}
+` }
 })();

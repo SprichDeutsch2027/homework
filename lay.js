@@ -32,7 +32,7 @@
     try { return !card.getAnimations({ subtree: true }).some(a => { const t = a.effect && a.effect.getComputedTiming(); return t && isFinite(t.endTime) && a.playState === "running" && t.endTime - (a.currentTime || 0) > 60 && t.endTime < 6000 }) } catch (e) { return true } };
 
   function scan() {
-    const a = A(), R = window.sdRing, card = a && a.card(); if (!card) return null; const P = parts(card), bad = new Map(), mark = (p, c) => { bad.set(p, (bad.get(p) || new Set()).add(c)) }, on = !!(R && R.on);
+    const a = A(), R = window.sdRing, card = a && a.card(); if (!card) return null; const P = parts(card), bad = new Map(), mark = (p, c) => { bad.set(p, (bad.get(p) || new Set()).add(c)) }, on = !!(R && R.on && !R.flat), flat = !!(R && R.on && R.flat);
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const x = P[i], y = P[j]; if (x.e === y.e || x.e.contains(y.e) || y.e.contains(x.e)) continue; if (x.k === "text" && y.k === "text") { if (Math.min(x.r, y.r) - Math.max(x.l, y.l) > 6 && Math.min(x.b, y.b) - Math.max(x.t, y.t) > Math.min(x.f, y.f) * .35) { mark(x, "hit"); mark(y, "hit") } continue }
       const w = Math.min(x.r, y.r) - Math.max(x.l, y.l), h = Math.min(x.b, y.b) - Math.max(x.t, y.t); if (w > 4 && h > 4) { mark(x, "hit"); mark(y, "hit") } }
     if (on) { const m = 2, inn = (x, y) => ((x - R.cx) / ((R.Rx || R.R) - m)) ** 2 + ((y - R.cy) / (R.R - m)) ** 2 <= 1.004, V = a.vid();
@@ -40,7 +40,7 @@
       P.forEach(p => { if (!(inn(p.l, p.t) && inn(p.r, p.t) && inn(p.l, p.b) && inn(p.r, p.b))) mark(p, "out");
         if (V && p.t < V.b - 3 && p.b > V.t + 3 && p.r > V.l + 3 && p.l < V.r - 3) mark(p, "vid");
         if (B.some(b => Math.min(p.r, b.right) - Math.max(p.l, b.left) > 5 && Math.min(p.b, b.bottom) - Math.max(p.t, b.top) > 5)) mark(p, "btn") }) }
-    else P.forEach(p => { if (p.l < -4 || p.r > innerWidth + 4) mark(p, "cut") });
+    else P.forEach(p => { if (p.l < (flat ? R.x0 : 0) - 4 || p.r > (flat ? R.x1 : innerWidth) + 4) mark(p, "cut") });
     const T = P.filter(p => p.k !== "img" && p.f && !p.e.closest(".who,.fx-prev b,.n")), c = {}; bad.forEach(s => s.forEach(x => c[x] = (c[x] || 0) + 1));
     return { P, bad, c, fs: T.length ? Math.round(Math.min(...T.map(p => p.f)) * 10) / 10 : 0, on } }
 

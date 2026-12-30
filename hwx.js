@@ -65,7 +65,7 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
   let quiet = false;
   /* объяснение ошибки: в круге — помощник слева, на телефоне и на листе — строкой под пунктом (пузырь закрывал варианты);
      карточки слов 0.1–0.3 на телефоне — без пузыря (переводы всех вариантов и так видны). Перешёл дальше — прежнее объяснение закрывается само */
-  const big = () => innerWidth >= 960 && innerHeight >= 600 && (quiet || document.documentElement.classList.contains("gm-ring")), esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const big = () => innerWidth >= 760 && (quiet || document.documentElement.classList.contains("gm-ring")), esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const exClose = () => { const x = document.querySelector(".sguide .sg-bub.exp .sg-x"); if (x) x.click() };
   if (STD && window.siteExplain) { const se = window.siteExplain; window.siteExplain = (list, o) => { if (big()) { if (!quiet) se(list, o); return }
     (list || []).forEach(x => { const el = x && x.at && $(x.at); if (!el || !x.why || (el.nextElementSibling && el.nextElementSibling.classList.contains("why"))) return;
@@ -197,7 +197,7 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
     const rim = mk(); rim.classList.add("rim"); rim.textContent = "ä"; rim.hidden = true; document.body.append(rim, bar);
     let f = null, up = false, open = false; const paint = () => QA("button:not([data-up])", bar).forEach(b => { const c = b.textContent.toLowerCase(); b.textContent = up && c !== "ß" ? c.toUpperCase() : c });
     const ok = e => e && e.matches && !e.readOnly && !e.disabled && e.id !== "who" && !e.closest("#v1") && page.contains(e) && (e.matches("textarea:not(.out)") || e.matches("input") && /^(text|search|)$/.test(e.type) && !e.matches(".lt"));
-    const seen = e => !!e && e.isConnected && e.getClientRects().length > 0, fields = r => QA("input,textarea", r || page).filter(ok), ring = () => { const r = window.sdRing; return r && r.on && r.R > 100 ? r : null };
+    const seen = e => !!e && e.isConnected && e.getClientRects().length > 0, fields = r => QA("input,textarea", r || page).filter(ok), ring = () => { const r = window.sdRing; return r && r.on && !r.flat && r.R > 100 ? r : null };
     const wipe = e => { ["left", "top"].forEach(p => e.style.removeProperty(p)) };
     /* круг: дуга ободка справа, между компасом и верхними кнопками; радиус — как у самих кнопок ободка */
     const onRim = r => { QA(".hwx-ur").forEach(x => { if (x.contains(bar)) document.body.appendChild(bar); x.remove() }); if (bar.parentNode !== document.body) document.body.appendChild(bar);

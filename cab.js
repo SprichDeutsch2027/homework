@@ -11,7 +11,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const ru = () => (window.siteLang ? window.siteLang() : LS("wr_ui_l")) === "ru";
   const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c };
-  const T = () => ru() ? { cab: "Мой кабинет", guest: "Гость", close: "Закрыть", s: { in: "Вход", stat: "Прогресс", less: "Мои уроки", voc: "Мой запас", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", set: "Язык и вид", out: "Выйти" },
+  const T = () => ru() ? { cab: "Мой кабинет", guest: "Гость", close: "Закрыть", s: { in: "Вход", stat: "Прогресс", less: "Мои уроки", voc: "Мой запас", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", set: "Язык", out: "Выйти" },
     pts: "баллов", wk: n => `за неделю: ${n}`, rank: (r, n) => `${r}-е место из ${n}`, words: "Слова за две недели", wToday: "новых слов сегодня", wDue: "ждут повторения", wAll: "слов в работе", streak: "дней подряд", lsn: "уроков пройдено", hwN: "домашек сдано",
     noW: "Здесь появится график, когда начнёшь учить слова в «Слова-спринт».", sprint: "⚡ Учить слова", board: "Рейтинг", boardAll: "Весь рейтинг", hide: "Не показывать меня в рейтинге", mine: "Открыть «Уроки»", noL: "Пока нет пройденных уроков. После урока с преподавателем он появится здесь.", noH: "Домашка ещё не сдана", hwOk: "Домашка сдана",
     vocE: "Проверка займёт около пяти минут и покажет, сколько слов ты понимаешь и сколько можешь сказать.", vocP: "понимаю", vocA: "могу сказать", vocT: d => `Последняя проверка: ${d}`, vocB: "Открыть «Мой запас»", vocGo: "Проверить свой запас", de: "Немецкий", en: "Английский",
@@ -19,7 +19,7 @@
     padP: "Пиши здесь или вставь скопированное. Перевод появится под полем.", padSave: "Сохранить в Заметки", padPin: "Закрепить на странице", padClr: "Очистить", padIns: "Вставить выделенное", padD: "Черновик хранится на этом устройстве", padOk: "Сохранено в Заметках", padE: "Сначала что-нибудь напиши", ch: n => `${n} из 5000 знаков`,
     lang: "Язык сайта", uk: "Українська", rus: "Русский", langF: "Этот урок останется на языке, на котором его сделали. Остальные страницы откроются на выбранном.", view: "Вид на компьютере", ring: "Круг", ringD: "Задание в середине, инструменты на ободке", std: "Стандартный", stdD: "Задание листом, инструменты по бокам",
     why: "Войди, и уроки, слова, заметки и баллы сохранятся на любом устройстве.", login: "Войти", reg: "Зарегистрироваться", outQ: "Выйти из аккаунта на этом устройстве? Уроки, Корзинка и заметки пропадут с экрана до следующего входа.", outY: "Да, выйти", outN: "Остаться", needIn: "Войди, чтобы увидеть этот раздел." }
-    : { cab: "Мій кабінет", guest: "Гість", close: "Закрити", s: { in: "Вхід", stat: "Прогрес", less: "Мої уроки", voc: "Мій запас", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", set: "Мова й вигляд", out: "Вийти" },
+    : { cab: "Мій кабінет", guest: "Гість", close: "Закрити", s: { in: "Вхід", stat: "Прогрес", less: "Мої уроки", voc: "Мій запас", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", set: "Мова", out: "Вийти" },
     pts: "балів", wk: n => `за тиждень: ${n}`, rank: (r, n) => `${r}-е місце з ${n}`, words: "Слова за два тижні", wToday: "нових слів сьогодні", wDue: "чекають повторення", wAll: "слів у роботі", streak: "днів поспіль", lsn: "уроків пройдено", hwN: "домашок здано",
     noW: "Тут з'явиться графік, коли почнеш вчити слова у «Слова-спринт».", sprint: "⚡ Вчити слова", board: "Рейтинг", boardAll: "Увесь рейтинг", hide: "Не показувати мене в рейтингу", mine: "Відкрити «Уроки»", noL: "Поки немає пройдених уроків. Після уроку з викладачем він з'явиться тут.", noH: "Домашку ще не здано", hwOk: "Домашку здано",
     vocE: "Перевірка триває близько п'яти хвилин і покаже, скільки слів ти розумієш і скільки можеш сказати.", vocP: "розумію", vocA: "можу сказати", vocT: d => `Остання перевірка: ${d}`, vocB: "Відкрити «Мій запас»", vocGo: "Перевірити свій запас", de: "Німецька", en: "Англійська",
@@ -109,10 +109,9 @@ in: () => `<h2>${T().s.in}</h2><div class="cab-in"></div>`,
     pad: () => { const t = T(), v = LS("sd_pad") || "", sel = C().padSel ? C().padSel() : ""; V.pad.sel = sel || "";
       return `<h2>${t.s.pad}</h2><textarea rows="9" maxlength="5000" data-f="pad" spellcheck="true" placeholder="${t.padP}">${esc(v)}</textarea><div class="snp-tr" aria-live="polite" hidden></div>
         <div class="cab-r"><button class="cab-go" data-a="padsave">${t.padSave}</button>${sel ? `<button class="cab-go g" data-a="padins">${t.padIns}</button>` : ""}<button class="cab-go g" data-a="padpin">${t.padPin}</button><button class="cab-go g" data-a="padclr">${t.padClr}</button></div><p class="cab-msg" role="status"></p><p class="cab-m" data-f="padn">${v.length ? t.ch(v.length) : t.padD}</p>` },
-    set: () => { const t = T(), l = LS("wr_ui_l") === "ru" ? "ru" : "uk", std = !!(window.sdStd && window.sdStd());
+    set: () => { const t = T(), l = LS("wr_ui_l") === "ru" ? "ru" : "uk";
       return `<h2>${t.s.set}</h2><h3 style="margin-top:0">${t.lang}</h3><div class="cab-o"><button data-a="lang" data-v="uk" lang="uk" class="${l === "uk" ? "on" : ""}" aria-pressed="${l === "uk"}">${t.uk}</button><button data-a="lang" data-v="ru" lang="ru" class="${l === "ru" ? "on" : ""}" aria-pressed="${l === "ru"}">${t.rus}</button></div>
         ${C().langFixed && C().langFixed() ? `<p class="cab-m" style="margin-top:10px">${t.langF}</p>` : ""}
-        ${innerWidth >= 900 ? `<h3>${t.view}</h3><div class="cab-o"><button data-a="view" data-v="0" class="${std ? "" : "on"}" aria-pressed="${!std}">${t.ring}<small>${t.ringD}</small></button><button data-a="view" data-v="1" class="${std ? "on" : ""}" aria-pressed="${std}">${t.std}<small>${t.stdD}</small></button></div>` : ""}
         ${acc() ? `<div class="cab-r cab-ph" style="margin-top:28px"><button class="cab-go g" data-a="out">${t.s.out}</button></div>` : ""}` },
     out: () => { const t = T(); return `<h2>${t.s.out}</h2><p>${t.outQ}</p><div class="cab-r"><button class="cab-go" data-a="stay">${t.outN}</button><button class="cab-go g" data-a="outy">${t.outY}</button></div>` }
   };
@@ -149,7 +148,6 @@ in: () => `<h2>${T().s.in}</h2><div class="cab-in"></div>`,
     const b = e.target.closest("button[data-a]"); if (!b) return; const a = b.dataset.a, ta = box.querySelector("textarea");
     if (a === "login" || a === "reg") { close(); return window.siteAcc.open(a) }
     if (a === "out") { cur = "out"; return draw() } if (a === "stay") { cur = "stat"; return draw() } if (a === "outy") return window.siteAcc.logout();
-    if (a === "view") { window.sdStdSet(b.dataset.v === "1"); return draw() }
     if (a === "lang") { const v = b.dataset.v; if ((LS("wr_ui_l") === "ru" ? "ru" : "uk") === v) return; if (C().langFixed()) { LS("wr_ui_l", v); return draw() } try { sessionStorage.setItem("sd_cab", "set") } catch (x) { } C().langSet(v); setTimeout(() => { if (!box.hidden) { try { sessionStorage.removeItem("sd_cab") } catch (x) { } draw() } }, 60); return }
     if (a === "ntadd") { const v = ta.value.trim(); if (!v) return say(t.padE, 1); b.disabled = true; const ok = await window.siteNotes.add(v); b.disabled = false; if (!ok) return say(t.err, 1); draw(); return say(t.added) }
     if (a === "padclr") { ta.value = ""; padSync(ta); box.querySelector(".snp-tr").hidden = true; return ta.focus() }

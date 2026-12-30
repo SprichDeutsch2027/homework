@@ -56,8 +56,8 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive|sprint|wortschatz|naht)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", stdT: "Вигляд без кола", ringT: "Вигляд у колі", cab: "Мій кабінет", basket: "Кошик", voc: "Мій запас", retell: "Мої тексти", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", sprint: "Слова", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", stdT: "Вид без круга", ringT: "Вид в круге", cab: "Мой кабинет", basket: "Корзинка", voc: "Мой запас", retell: "Мои тексты", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", sprint: "Слова", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", cab: "Мій кабінет", basket: "Кошик", voc: "Мій запас", retell: "Мої тексти", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", sprint: "Слова", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", cab: "Мой кабинет", basket: "Корзинка", voc: "Мой запас", retell: "Мои тексты", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", sprint: "Слова", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
   /* 24.12 (просьба преподавателя): в меню — только то, чем пользуются каждый день. Корзинка, Заметки, Блокнот, язык, статистика и баллы — разделы кабинета
      (значок ученика, cab.js); Архив — кнопкой в «Уроках»; «Экзамены» и «Нас много» убраны; «Видеоурок» — только у преподавателя (HOST), ученик заходит по ссылке */
   /* 24.12 (преподаватель: «убрать иконку обычный тренажёр, развивать молнию»): вместо Тренажёра — ⚡ «Слова» (sprint.html); страницы words/ живут по ссылке оттуда */
@@ -70,17 +70,16 @@
   const nickTaken = n => { n = String(n || "").toLowerCase(); if (!/[a-z]/.test(n)) return false;
     return n.replace(/[асеорхуіѕ]/g, c => ({ "а": "a", "с": "c", "е": "e", "о": "o", "р": "p", "х": "x", "у": "y", "і": "i", "ѕ": "s" })[c]).replace(/[^a-z0-9]/g, "").replace(/^s[li1]ava\d*$/, HOST) === HOST };
   window.siteNickTaken = nickTaken;
-  /* ▭ 24.12: стандартный вид — без круга (sd_std = 1): меню полосой сверху, упражнение листом посередине, инструменты и таблицы по бокам (std.js).
-     Он же — запасной: включается сам, если окно слишком низкое или узкое для круга. На телефоне — прежний вид. */
-  const stdFlag = () => LS("sd_std") === "1";
-  const stdFits = () => !EMBED && innerWidth >= 900;
-  function stdUpd() { const R_ = document.documentElement, low = innerWidth < 960 || innerHeight < 600, on = stdFits() && (stdFlag() || low);
+  /* ▮ 30.12.2026 (преподаватель: «круга больше не будет нигде»): вместо круга и «стандартного вида» — один вид: ровные полосы по левому и правому краю окна
+     (рисунок — ring.js SDR.rails), между ними содержимое. Полосы стоят при любом размере текста и окон видео; уже 760 px (телефон, сильное увеличение браузера) — телефонный вид.
+     html.sd-std — «без круга» для страниц сайта (ruOk / arRingOk = нет); упражнения раскладывает play.js (html.sd-flat). Прежний выбор sd_std больше ни на что не влияет. */
+  const FINE = () => { try { return matchMedia("(pointer:fine)").matches } catch (e) { return true } };
+  const railOk = () => !EMBED && innerWidth >= 760 && innerHeight >= (FINE() ? 300 : 430) && !(window.matchMedia && matchMedia("print").matches);
+  const stdFlag = () => true;
+  function stdUpd() { const R_ = document.documentElement, on = railOk();
     if (R_.classList.contains("sd-std") !== on) R_.classList.toggle("sd-std", on); window.sdStdOn = on; return on }
-  function stdSet(v) { LS("sd_std", v ? "1" : "0"); stdUpd(); try { drawBar() } catch (e) { } window.dispatchEvent(new Event("resize")); window.dispatchEvent(new CustomEvent("sd-std"));
-    if (v && location.hash === "#hw") setTimeout(() => { const h = document.getElementById("hw"); if (h) h.scrollIntoView() }, 250) }
-  window.sdStd = stdFlag; window.sdStdSet = stdSet; window.sdStdUpd = stdUpd;
+  window.sdRailOk = railOk; window.sdStdUpd = stdUpd; stdUpd();
   addEventListener("resize", stdUpd);
-  addEventListener("storage", e => { if (e.key === "sd_std") { stdUpd(); try { drawBar() } catch (x) { } window.dispatchEvent(new Event("resize")) } });
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { sprint: "#B86A00", train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", voc: "#1F7A4D", retell: "#0B8FD0", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
@@ -301,13 +300,30 @@
   let tipsP = null;
   window.sdTipsLay = g => tipsLay(g);
   function tipsLay(g) { if (!g && window.sdStdOn && window.sdStdGeo) g = window.sdStdGeo; if (window.sdTips) return window.sdTips.lay(g); if (!g) return;
-    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=7"; s.onload = s.onerror = res; document.body.appendChild(s) });
+    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=8"; s.onload = s.onerror = res; document.body.appendChild(s) });
     tipsP.then(() => window.sdTips && window.sdTips.lay(window.sdOrbGeo || window.sdStdGeo || null)) }
+  /* ▮ 30.12: меню сайта и таблицы-подсказки — на боковых полосах. full — полосы упражнения (урок, тест, тренировка): + таблицы и номера / инструменты */
+  let sdrP = null;
+  const needSDR = () => window.SDR && window.SDR.rails ? Promise.resolve() : sdrP || (sdrP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "ring.js?v=7"; s.onload = s.onerror = res; document.head.appendChild(s) }));
+  const railFull = () => !!window.sdRailFull || (IN_TRAINER && /^#\/(t\/|review|gram\/[^/]+|own\/pick\/go)/.test(location.hash));
+  function railLay() {
+    const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); if (!dock) return; if (!railOk()) return railOff();
+    if (!(window.SDR && window.SDR.rails)) { needSDR().then(() => { if (window.SDR && window.SDR.rails) railLay() }); return }
+    window.sdOrbGeo = null; const full = railFull(), g = window.SDR.rails({ full }), H = innerHeight; R_.classList.add("sd-side", "sd-orb"); R_.style.removeProperty("--sd-sl"); window.sdSideMenu = null;
+    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"), tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")].filter(e => !(e.classList.contains("sb-mn") && R_.classList.contains("sd-flat")));
+    const put = (e, x, y, k) => { if (e.getAttribute("data-gs") !== k) e.setAttribute("data-gs", k); e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y) + "px" };
+    const nL = Math.ceil(tabs.length / 2), L = tabs.slice(0, nL), Rt = tabs.slice(nL), col = (A, x, k, top) => { const st = Math.min(58, (H - top - 40) / Math.max(1, A.length)), y0 = Math.max(top + 20, H / 2 - (A.length - 1) / 2 * st); A.forEach((e, i) => put(e, x, y0 + i * st, k)) };
+    if (brand) put(brand, g.xl, 32, "ob"); col(L, g.xl, "ol", 66); tools.forEach((e, i) => put(e, g.xr, 32 + i * 50, "ot")); col(Rt, g.xr, "or", 22 + tools.length * 50);
+    window.sdStdGeo = full ? { std: { l: g.l.querySelector(".sd-rl-m"), r: g.r.querySelector(".sd-rl-m") } } : null; if (full) tipsLay(window.sdStdGeo); else if (window.sdTips) window.sdTips.lay(null);
+  }
+  function railOff() { if (window.SDR && window.SDR.rails && window.sdRailGeo) window.SDR.rails(null); if (window.sdStdGeo) { window.sdStdGeo = null; if (window.sdTips) window.sdTips.lay(null) } }
+  window.sdRailLay = railLay; addEventListener("hashchange", () => { if (railOk()) setTimeout(railLay, 30) });
   function sideLay() {
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); if (!dock) return;
+    if (stdUpd()) return railLay();
+    railOff();
     if (window.sdOrbGeo) return orbLay(window.sdOrbGeo);
     if (R_.classList.contains("gm-ring")) return;                                     // в круге урока — play.js
-    if (stdUpd()) return sideOff();                                                   // ▭ стандартный вид: меню — полосой сверху
     const W = innerWidth, H = innerHeight, tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"),
       tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc,:scope>.sb-std")];
     if (EMBED || IN_MEET || W < 1180 || H < 560 || tabs.length < 2) return sideOff();
@@ -373,7 +389,7 @@
   const WHO = { notes: "irina", basket: "lyuda", naht: "lyuda", retell: "rosa", train: "lyuda", tx: "rosa", read: "irina", arch: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
   const TIPS = {
     uk: {
-      hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
+      hub: ["Привіт! Я Даня. Збоку — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
       train: ["Я Люда. Тут вчимо слова тем: знайомство, вибір з трьох, «скажи», «напиши».", "Одна велика кнопка — і йдемо далі. Рівень можна підкрутити перемикачем."],
       map: ["Це карта тем. Зелене — пройдено, далі — наступна тема."],
       own: ["Тут твої слова з Чтива й фрази з текстів — тренуються так само, як слова тем."],
@@ -389,7 +405,7 @@
       "read-edit": ["Редактор: натисни рівень (A1, A2…) — одразу заміню важкі слова простішими, з артиклями й закінченнями.", "Помаранчеві — можна замінити вручну, ⚠ — важке речення: розбити або зробити активним."],
       "read-words": ["Усі слова тексту за рівнями. ↓ — простіший синонім, ↑ — складніший.", "«✓ Знаю» — і слово більше не підсвічується."],
       "read-sent": ["По одному реченню: оригінал, простіше, дослівно, вирази.", "Стрілками ◀ ▶ — далі; «Нові слова → у тренажер» — все нове з речення."],
-      arch: ["Я Ірина. Тут архів вправ з уроків: обери тему слів — і граматику з того самого уроку.", "Можна й навпаки: обери тему граматики — зберу вправи з усіх уроків. Кожну вправу — «Перевірити».", "Уся граматика тепер тут: у режимі 🧩 — пояснення героїв, тренування, іспити рівнів і таблиці правил. Сторінки гортай стрілками на ободку."],
+      arch: ["Я Ірина. Тут архів вправ з уроків: обери тему слів — і граматику з того самого уроку.", "Можна й навпаки: обери тему граматики — зберу вправи з усіх уроків. Кожну вправу — «Перевірити».", "Уся граматика тепер тут: у режимі 🧩 — пояснення героїв, тренування, іспити рівнів і таблиці правил."],
       goethe: ["Я Ігор. Тут підготовка до іспитів: Goethe, DTZ, MSA, RSA, ЕПД — відкривай свій урок."],
       tx: ["Я Роза. Тут короткі тексти до тем: діалог і розповідь — читати легко навіть з нуля.", "Обери тему: спершу текст, потім розбір, питання й тести. Слова з тексту можна одразу вчити в тренажері."],
       "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Двічі торкнись слова — і воно ляже в кошик унизу.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
@@ -397,9 +413,9 @@
       hw: ["Я Вітя. Тут твої уроки: дві частини й домашнє завдання. Обирай свій — найновіші зверху."],
       lesson: ["Це сторінка уроку: Частина 1, Частина 2 і домашнє завдання.", "Кнопка «🔗 Копіювати» — щоб надіслати сторінку собі або іншим.", "Незнайоме слово? Двічі торкнись його — воно ляже в кошик унизу."],
       lpart: ["Працюй на сторінці уроку — усі розділи сайту на панелі з розділами, якщо треба повторити слова чи граматику.", "Незнайоме слово? Двічі торкнись його — воно ляже в кошик унизу, а потім у тренажер."],
-      test: ["Роби тест спокійно: відповіді перевіряються одразу.", "Нагорі — всі розділи сайту, якщо захочеш повторити слова."] },
+      test: ["Роби тест спокійно: відповіді перевіряються одразу.", "Збоку — всі розділи сайту, якщо захочеш повторити слова."] },
     ru: {
-      hub: ["Привет! Я Даня. Наверху — все разделы, из любого места можно перейти в любой.", "Начни с Тренажёра: слова темы — с картинками и озвучкой.", "Дважды кликни или тапни любое немецкое слово на сайте — оно ляжет в корзинку внизу, а оттуда — в тренажёр."],
+      hub: ["Привет! Я Даня. Сбоку — все разделы, из любого места можно перейти в любой.", "Начни с Тренажёра: слова темы — с картинками и озвучкой.", "Дважды кликни или тапни любое немецкое слово на сайте — оно ляжет в корзинку внизу, а оттуда — в тренажёр."],
       train: ["Я Люда. Здесь учим слова тем: знакомство, выбор из трёх, «скажи», «напиши».", "Одна большая кнопка — и идём дальше. Уровень можно подкрутить переключателем."],
       map: ["Это карта тем. Зелёное — пройдено, дальше — следующая тема."],
       own: ["Здесь твои слова из Чтива и фразы из текстов — тренируются так же, как слова тем."],
@@ -415,7 +431,7 @@
       "read-edit": ["Редактор: нажми уровень (A1, A2…) — сразу заменю трудные слова попроще, с артиклями и окончаниями.", "Оранжевые — можно заменить вручную, ⚠ — трудная фраза: разбить или сделать активной."],
       "read-words": ["Все слова текста по уровням. ↓ — синоним попроще, ↑ — посложнее.", "«✓ Знаю» — и слово больше не подсвечивается."],
       "read-sent": ["По одному предложению: оригинал, проще, дословно, выражения.", "Стрелками ◀ ▶ — дальше; «Новые слова → в тренажёр» — всё новое из предложения."],
-      arch: ["Я Ирина. Здесь архив упражнений из уроков: выбери тему слов — и грамматику из того же урока.", "Можно и наоборот: выбери тему грамматики — соберу упражнения из всех уроков. Каждое упражнение — «Проверить».", "Вся грамматика теперь здесь: в режиме 🧩 — объяснения героев, тренировки, экзамены уровней и таблицы правил. Страницы листай стрелками на ободке."],
+      arch: ["Я Ирина. Здесь архив упражнений из уроков: выбери тему слов — и грамматику из того же урока.", "Можно и наоборот: выбери тему грамматики — соберу упражнения из всех уроков. Каждое упражнение — «Проверить».", "Вся грамматика теперь здесь: в режиме 🧩 — объяснения героев, тренировки, экзамены уровней и таблицы правил."],
       goethe: ["Я Игорь. Здесь подготовка к экзаменам: Goethe, DTZ, MSA, RSA, ЕПД — открывай свой урок."],
       tx: ["Я Роза. Здесь короткие тексты к темам: диалог и рассказ — читать легко даже с нуля.", "Выбери тему: сначала текст, потом разбор, вопросы и тесты. Слова из текста можно сразу учить в тренажёре."],
       "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Дважды тапни слово — и оно ляжет в корзинку внизу.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],
@@ -423,9 +439,9 @@
       hw: ["Я Витя. Здесь твои уроки: две части и домашнее задание. Выбирай свой — новые сверху."],
       lesson: ["Это страница урока: Часть 1, Часть 2 и домашнее задание.", "Кнопка «🔗 Копировать» — чтобы отправить страницу себе или другим.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу."],
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
-      test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
+      test: ["Делай тест спокойно: ответы проверяются сразу.", "Сбоку — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=62"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=63"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -461,9 +477,8 @@
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.filter(([k]) => k !== "meet" || isHost()).map(([k, href]) =>
-      `<a class="sb-tab${(SEC_ON[w.sec] || w.sec) === k ? " on" : ""}${k === "sprint" && !EMBED && wdGo().glow ? " glow" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}${k === "sprint" ? wdGo().q : ""}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span>${k === "sprint" ? wdNum() : ""}</a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${accBtn()}${EMBED ? "" : `<button class="sb-std" type="button" title="${stdFlag() ? t.ringT : t.stdT}" aria-label="${stdFlag() ? t.ringT : t.stdT}">${svg(stdFlag() ? "ring" : "std")}<b>${stdFlag() ? t.ringT : t.stdT}</b></button>`}</div>`;
+      `<a class="sb-tab${(SEC_ON[w.sec] || w.sec) === k ? " on" : ""}${k === "sprint" && !EMBED && wdGo().glow ? " glow" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}${k === "sprint" ? wdGo().q : ""}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span>${k === "sprint" ? wdNum() : ""}</a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${accBtn()}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) { ab.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; ab.onclick = () => cabOpen() }
-    const sb = bar.querySelector(".sb-std"); if (sb) sb.onclick = () => stdSet(!stdFlag());
     const mb = bar.querySelector(".sb-mn"); if (mb) mb.onclick = () => { if (window.siteMN) window.siteMN.menu(mb) };      // 📌 помітки на полях уроку (mn.js, §46)
     const R = document.documentElement; R.dataset.sec = w.sec || "hub"; R.style.setProperty("--c-sec", COL[w.sec] || "#1C2238");
     /* страницы сайта: значки [data-ico] и подписи на втором языке [data-ru] */
@@ -484,7 +499,7 @@
     if (!tips.length) { g.innerHTML = ""; return }
     if (w.key !== lastKey) { tipN = 0; lastKey = w.key }
     const seen = (LS("sg_seen") || "").split(",");
-    if (open === undefined) open = w.key !== "test" && !seen.includes(w.key);      // 23.12: в тесте подсказка сама не открывается — на телефоне закрывала задание
+    if (open === undefined) open = w.key !== "test" && !window.sdStdOn && !seen.includes(w.key);      /* 30.12: на компьютере подсказка открывается только по нажатию — не ложится на содержимое */      // 23.12: в тесте подсказка сама не открывается — на телефоне закрывала задание
     if (open && !seen.includes(w.key)) LS("sg_seen", seen.concat(w.key).filter(Boolean).join(","));
     const img = BASE + `words/img/loc/sp/${who}_${open ? "talk" : "idle"}.webp`;
     g.innerHTML = `${open ? `<div class="sg-bub"><button class="sg-x" title="${t.hide}">✕</button>${tips[tipN % tips.length]}${tips.length > 1 ? `<button class="sg-more">${t.more}</button>` : ""}</div>` : ""}<img class="sg-who" src="${img}" alt="" draggable="false">`;
@@ -1974,7 +1989,7 @@
   let cabP = null;
   function cabOpen(sec) {
     if (padGrab) { padSel = padGrab.slice(0, NMAX); padGrab = "" }
-    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=4"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
+    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=3"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=4"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
     cabP.then(c => c.open(sec)).catch(() => accOpen("", "", true));
   }
   function langSet(nl) { LS("wr_ui_l", nl); if (window.appSetLang) window.appSetLang(nl); else { window.sdLeaving = true; location.reload() } }      // язык интерфейса = родной язык ученика
@@ -2562,7 +2577,7 @@
     root.oninput = ev => { if (!ev.target.classList.contains("arx-find")) return; AR.q = ev.target.value; arGrid() };
     const go = () => { arShow(); addEventListener("resize", () => { clearTimeout(arShow._t); arShow._t = setTimeout(arShow, 120) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=6"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
   /* ---- 📌 Таблицы правил (12.12, просьба преподавателя): памятки-таблицы «📌 Правило урока» всех навыков (div.rule, table.rt) — по теме грамматики.
@@ -3117,7 +3132,7 @@
       new MutationObserver(ms => { if (ms.every(x => x.type === "attributes" && x.attributeName === "class" && /ru-mv|ru-lens-el|ru-lp-/.test(x.target.className || ""))) return; clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) })
         .observe(m, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=6"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function lrInit() {
     const k = where().key;
@@ -3129,7 +3144,7 @@
     const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }); addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; show() });
       ["mylessons", "lessons", "path"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=6"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* ===== 🧠 Тренажёр в круге (13.12, итерация B). Одностраничное приложение words/: на каждом экране — круг.
      Карта тем и «Экзамены» — карточками; остальные экраны (главная тренажёра, тема, эпизод: знакомство / выбор / «скажи» / «напиши», профиль, Чтиво…) —
@@ -3212,7 +3227,7 @@
       reShow._f = requestAnimationFrame(() => { try { show() } catch (e) { } R_.classList.remove("sd-rehold"); if (obs) obs.takeRecords() }) };
     const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=6"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* линза: экран приложения вписан в круг — ширину подбираем так, чтобы при наибольшем масштабе углы были внутри круга */
   function lensOff() { const R_ = document.documentElement; document.querySelectorAll(".ru-lp-off,.ru-lp-hid").forEach(x => x.classList.remove("ru-lp-off", "ru-lp-hid")); if (!R_.classList.contains("ru-lens")) return; R_.classList.remove("ru-lens"); document.querySelectorAll(".ru-lens-el").forEach(a => { a.classList.remove("ru-lens-el"); ["left", "top", "width", "zoom"].forEach(k => a.style.removeProperty(k)) }) }
@@ -4026,7 +4041,7 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=28"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=29"; s.defer = true; document.body.appendChild(s) }
   /* самопроверка ЕПД (.sc-bar, 13.12): после «Проверить» кнопка становится «Скрыть ответы» — повторное нажатие прячет ключ (раньше ответы раскрывались и не закрывались) */
   document.addEventListener("click", e => {
     const c = e.target.closest && e.target.closest(".sc-chk"); if (!c || c.disabled) return; const bar = c.closest(".sc-bar"), k = bar && bar.querySelector(".sc-key");
@@ -4038,22 +4053,22 @@
   /* 14.12: тест домашнего задания — тоже в круге (по одному заданию; «Перед началом» и «Отправить» — свои карточки) */
   /* 23.12: удобства теста (hwx.js): ответы не пропадают, «что осталось» перед отправкой, ä ö ü ß — до круга, чтобы play.js мерил уже восстановленные ответы */
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
-  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=12"; s.async = false; document.body.appendChild(s) }
+  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=13"; s.async = false; document.body.appendChild(s) }
   /* 30.12: 🎬 motor.js — таймер в заданиях по говорению, на частях уроков всех курсов */
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "motor.js?v=1"; s.async = false; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "motor.js?v=2"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
   if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=4"; s.async = false; document.body.appendChild(s) }
-  if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=6"; s.async = false; document.body.appendChild(s) }
+  if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=7"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=6", "play.js?v=102"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=7", "play.js?v=103"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
-          if (R_.classList.contains("gm") && innerWidth >= 960 && innerHeight >= 600) setTimeout(() => rel("gm"), 900); else rel("gm") };
+          if (R_.classList.contains("gm") && railOk()) setTimeout(() => rel("gm"), 900); else rel("gm") };
         chk() };
       document.body.appendChild(s) }) }
 })();
