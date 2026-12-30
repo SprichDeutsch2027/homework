@@ -1,7 +1,7 @@
 // Погулять по улице самому: курьер (куда поставить → где стоит), прилавок (угадать, что нужно покупателю), фонтан желаний (выражения), двери с секретом за талеры, жители зовут к себе. Тексты — tools/stadt/freizeit.txt
-import{passant}from'./passant.js?v=23';import{T,V,cl}from'./buehne.js?v=23';import{spiele}from'./spiele.js?v=23';
+import{passant}from'./passant.js?v=24';import{T,V,cl}from'./buehne.js?v=24';import{spiele}from'./spiele.js?v=24';
 export function freizeit(X,GA_){const GA=()=>GA_;
-  const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,TEST,redet,leer,unten,fl}=X,FD={},ue=a=>a[ui==='ru'?2:1]||'',daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/freizeit.json?v=23`).then(r=>r.json());
+  const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,TEST,redet,leer,unten,fl}=X,FD={},ue=a=>a[ui==='ru'?2:1]||'',daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/freizeit.json?v=24`).then(r=>r.json());
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
   let PA_=null;const PAs=()=>PA_??=passant(X);let mitMia=0,box=null,wo_=[0,1,0],SP_=null;const SP=()=>SP_??=spiele(X,GA);
   // голос из телефона: говорит, но рядом его нет
@@ -49,7 +49,7 @@ export function freizeit(X,GA_){const GA=()=>GA_;
       ...[(X.W.tag>>1)%2?{id:'female-adult-05',n:'Vera',p:[2.6,-56.4,-.8],t:tr('Фотополювання','Фотоохота'),ik:'plakat',k:tr('Знімати для газети','Снимать для газеты'),f:()=>vier_('foto')}:{id:'male-adult-02',n:X.TL==='de'?'Herr Engel':'Mr. Engel',p:[-2.8,-55.8,.8],t:tr('Скажи місту','Скажи городу'),ik:'hand',k:tr('Підготувати свято','Подготовить праздник'),f:()=>vier_('anmachen')}],
       {id:'male-adult-17',n:'Karim',p:[-2.7,-48.6,.9],t:tr('Карім вчиться','Карим учится'),ik:'heft',k:tr('Виправити Каріма','Поправить Карима'),f:p=>S_.hilf(p,me,SD)},
       ...[X.W.tag%2?{id:'male-adult-07',n:X.TL==='de'?'Lukas':'Lucas',p:[6.4,-30.3,-.9],t:tr('Веди мене','Веди меня'),ik:'weg',k:tr('Провести гостя за картою','Провести гостя по карте'),f:()=>drei_('fuehren')}:{id:'chef-female-01',n:X.TL==='de'?'Frau Lindner':'Ms. Lindner',p:[-3.2,-22.7,1.2],t:tr('Хто це був?','Кто это был?'),ik:'mann',k:tr('Описати перехожого','Описать прохожего'),f:()=>drei_('beschreiben')}],
-      ...(N?[{id:N.z.wirt[0],n:N.z.wirt[1],p:[-8.4,-33.4,1.1],t:N.z.wirt[1],ik:'frage',k:tr('Чим допомогти?','Чем помочь?'),f:p=>S_.braucht(p,me,SD,N)}]:[])];
+      ...(N?[{id:N.z.wirt[0],n:N.z.wirt[1],p:[-6.2,-31.9,1.1],t:N.z.wirt[1],ik:'frage',k:tr('Чим допомогти?','Чем помочь?'),f:p=>S_.braucht(p,me,SD,N)}]:[])];
     DAZU.filter((x,i)=>!X.B.lite||(i+X.W.tag)%2===0||x.ik==='frage').forEach(x=>{const[a,b,w]=x.p;X.mensch(x.id,x.n).then(p=>{if(me!==X.lauf||p===ben||p===frau)return;X.dazu(p);p.stell(a,b,w);p.spiel('idle',{ein:0});p.gast=1});ORT.push({x:a*.62,z:b+.5,t:x.t,ik:x.ik,r:2.7,k:x.k,f:async()=>x.f(await X.mensch(x.id,x.n))})});
     // двери с секретом: восемь, все в старом городе
     const GT=VI.geheime();(X.IX.ueb||[]).slice(0,8).forEach((u,i)=>{const t=GT[i],auf=LS('st_auf9'+u[0])==='1';ORT.push({x:t.v.x+t.nn.x*.5,z:t.v.z+t.nn.z*.5,t:auf?tr('Відчинено','Открыто'):tr('Таємні двері','Тайная дверь'),ik:auf?'tuer':'schloss',kl:1,k:auf?tr('Зайти ще раз','Зайти ещё раз'):`${tr('Відчинити','Открыть')} · ${X.MUENZE}10`,arm:!auf&&G.a.g<10,f:async()=>{if(!auf){if(!G.minus(10))return;LS('st_auf9'+u[0],'1');X.Ko.melde();ping()}VI.setzZiel(t,'★');await warte(.6);wo_=[VI.p.x,VI.p.z,VI.gier];const g=await X.tuerchen(u[0],me,auf);if(me!==X.lauf)return;bummeln(1);return'weg'}})});

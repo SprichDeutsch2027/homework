@@ -1,6 +1,6 @@
 // Время суток на улице: утро, день, вечер (так нарисованы фасады) и ночь. Ночью всё синеет и темнеет, а окна, фонари и витрины остаются тёплыми; днём светлее и холоднее.
 // tag: −1 ночь · 0 вечер · 1 день. По часам ученика; для проверки ?uhr=0…23.
-import{T}from'../buehne.js?v=23';
+import{T}from'../buehne.js?v=24';
 const U={uT:{value:0}},COD=`
 {vec3 c=gl_FragColor.rgb;if(uT<0.){float w=smoothstep(.1,.32,c.r-c.b*1.2)*smoothstep(.2,.48,c.r);vec3 n=c*vec3(.2,.25,.43)+vec3(.002,.004,.01)+c*w*1.15;gl_FragColor.rgb=mix(c,n,-uT);}else{HIM}}`,
  TAGH='float l=dot(c,vec3(.3,.6,.1));gl_FragColor.rgb=mix(c,mix(vec3(.42,.6,.86),vec3(.8,.87,.95),smoothstep(.2,.75,l)),uT*.9);',TAGW='gl_FragColor.rgb=mix(c,pow(c,vec3(.86))*vec3(1.2,1.25,1.33),uT);';

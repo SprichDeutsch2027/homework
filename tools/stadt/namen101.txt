@@ -38,3 +38,27 @@ gedenkpark|Gedenkpark|Memorial Park|Парк пам’яті|Парк памят
 sauna|Wellness|Spa|Спа|Спа
 druckerei|Druckerei|Print Shop|Друкарня|Типография
 park|Stadtpark|City Park|Міський парк|Городской парк
+talkstudio|Talkshow|Talk show|Ток-шоу|Ток-шоу
+konferenz2|Gipfel|Summit|Саміт|Саммит
+zoo|Zoo|Zoo|Зоопарк|Зоопарк
+seniorenheim|Seniorenheim|Senior home|Будинок для літніх|Дом для пожилых
+boerse|Börse|Stock exchange|Біржа|Биржа
+tanzschule|Tanzschule|Dance school|Школа танців|Школа танцев
+toepferei|Töpferei|Pottery|Гончарня|Гончарная
+kinderarzt|Kinderarzt|Pediatrician|Дитячий лікар|Детский врач
+optiker|Optiker|Optician|Оптика|Оптика
+rechenzentrum|Rechenzentrum|Data center|Дата-центр|Дата-центр
+vhs|Volkshochschule|Night school|Вечірні курси|Вечерние курсы
+feuerwache|Feuerwache|Fire station|Пожежна частина|Пожарная часть
+fahrschule|Fahrschule|Driving school|Автошкола|Автошкола
+kletterhalle|Kletterhalle|Climbing gym|Скеледром|Скалодром
+brauerei|Brauerei|Brewery|Броварня|Пивоварня
+metzgerei|Feinkost|Deli|Делікатеси|Деликатесы
+zahnarzt|Zahnarzt|Dentist|Стоматолог|Стоматолог
+tierarzt|Tierarzt|Vet|Ветеринар|Ветеринар
+juwelier|Juwelier|Jewelry store|Ювелір|Ювелир
+filmset|Filmstudio|Film studio|Кіностудія|Киностудия
+gaming|Gaming-Arena|Gaming arena|Ігрова арена|Игровая арена
+recyclinghof|Recyclinghof|Recycling center|Пункт переробки|Пункт переработки
+reiterhof|Reiterhof|Riding stable|Стайня|Конюшня
+leuchtturm|Leuchtturm|Lighthouse|Маяк|Маяк

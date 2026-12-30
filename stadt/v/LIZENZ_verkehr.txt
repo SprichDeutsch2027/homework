@@ -1,0 +1,10 @@
+Транспорт на улице (stadt/verkehr.js, stadt/v/verkehr.glb, auto_f.webp, auto_m.webp, bus.webp)
+
+Кузов машины и его рисунок: модель «Hatchback», Open Robotics (Nate Koenig), Gazebo Fuel
+https://fuel.gazebosim.org/1.0/OpenRobotics/models/Hatchback
+Лицензия: CC0 1.0 Universal (Public Domain) — https://creativecommons.org/publicdomain/zero/1.0/
+Изменено: сетка сглажена, окна, фары, ручки и номера перерисованы, колёса с эмблемами убраны.
+
+Колёса машины, велосипед, кузов автобуса — свои модели. Номера ST·… вымышленные.
+Картинки автобуса (сбоку, спереди, сзади) — созданы для сайта.
+Велосипедист — Microsoft Rocketbox (MIT), см. stadt/p/LIZENZ_Rocketbox.txt.

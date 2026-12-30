@@ -439,8 +439,8 @@ S Jetzt fragen meine Follower jeden Morgen, wie es der Tasse geht. Nach mir frag
 - Sein Schreibtisch voller alter Papiere|His desk covered in old papers|Його стіл зі старими паперами|Его стол со старыми бумагами
 - Sein Frühstück mit zwei Eiern|His breakfast with two eggs|Його сніданок із двома яйцями|Его завтрак с двумя яйцами
 ? 3|Wofür interessieren sich die Leute jetzt?|What are people interested in now?|Що тепер цікавить людей?|Что теперь интересует людей?
-+ Für das Geschirr, nicht für Tim|In the mug, not in Tim|Чашка, а не Тім|Чашка, а не Тим
-- Für Tims nächste große Reise|In Tim's next big trip|Наступна велика подорож Тіма|Следующее большое путешествие Тима
++ Für das Geschirr, nicht für Oskar|In the mug, not in Oskar|Чашка, а не Оскар|Чашка, а не Оскар
+- Für Oskars nächste große Reise|In Oskar's next big trip|Наступна велика подорож Оскара|Следующее большое путешествие Оскара
 - Für sein Rezept für Kaffee|In his recipe for coffee|Його рецепт кави|Его рецепт кофе
 G 138
 S Mein erster Artikel als Journalist stand in der Zeitung. Am Kiosk wartete ich darauf, dass ihn jemand liest.|As a young reporter, I finally had a news story in the paper. I waited at a newsstand to find out who would read it.|У газеті вийшла моя перша стаття. Я чекав біля кіоску, хто її читатиме.|В газете вышла моя первая статья. Я ждал у киоска, кто будет её читать.
@@ -540,16 +540,16 @@ S Daraus wurde unser Kellertanz am Freitag. Dabei wird uns warm, und die Natur f
 - Alle kauften sich eine Taschenlampe|Everyone bought a flashlight|Усі купили ліхтарики|Все купили фонарики
 G 146
 S Im Tierheim wollte ich nur Futter abgeben. Da legte mir ein alter Hund die Pfote auf den Schuh.|I was just dropping off pet food at the shelter when an old dog put his paw on my shoe.|Я лише привіз корм до притулку. Аж тут старий собака поклав лапу мені на черевик.|Я только привёз корм в приют. И тут старый пёс положил лапу мне на ботинок.
-S Der Arzt hatte ihn untersucht: gesund, aber fast taub. Deshalb wollte ihn niemand haben.|The vet said he was healthy but nearly deaf, so nobody wanted him.|Лікар оглянув його: здоровий, але майже глухий. Тому його ніхто не брав.|Врач его осмотрел: здоров, но почти глухой. Поэтому его никто не брал.
-S Für meinen Laden ist er perfekt: Die Vögel schreien den ganzen Tag, und er schläft seelenruhig.|He's perfect for my store: the birds scream all day, and he just sleeps next to the rabbits.|Для моєї крамниці він ідеальний: птахи кричать цілий день, а він спокійно спить.|Для моего магазина он идеален: птицы кричат целый день, а он спокойно спит.
+S Ich hatte ihn untersucht: gesund, aber fast taub. Deshalb wollte ihn niemand haben.|I had examined him: healthy, but almost deaf. That's why nobody wanted him.|Я оглянув його: здоровий, але майже глухий. Тому його ніхто не брав.|Я осмотрел его: здоровый, но почти глухой. Поэтому его никто не брал.
+S Für meine Praxis ist er perfekt: Der Papagei schreit den ganzen Tag, und er schläft seelenruhig.|He's perfect for my practice: the parrot screams all day, and he sleeps like a baby.|Для мого кабінету він ідеальний: папуга кричить цілий день, а він спокійно спить.|Для моего кабинета он идеальный: попугай кричит целый день, а он спокойно спит.
 ? 2|Warum hatte der Hund kein Zuhause?|Why didn't the dog have a home?|Чому собаку ніхто не брав?|Почему собаку никто не брал?
 + Er konnte kaum noch etwas hören|He could hardly hear anything|Він майже не чув|Он почти не слышал
 - Er hatte schon Leute gebissen|He had bitten people before|Він уже когось кусав|Он уже кого-то кусал
 - Er war viel zu groß|He was much too big|Він був завеликий|Он был слишком большим
-? 3|Wie geht es ihm heute im Laden?|How is he doing in the store today?|Як йому тепер у крамниці?|Как ему теперь в магазине?
+? 3|Wie geht es ihm heute in der Praxis?|How is he doing at the practice today?|Як йому тепер у кабінеті?|Как ему теперь в кабинете?
 + Der Lärm stört ihn gar nicht|The noise doesn't bother him at all|Шум йому зовсім не заважає|Шум ему совсем не мешает
-- Er passt auf die Kasse auf|He watches over the cash register|Він стереже касу|Он сторожит кассу
-- Er hat Angst vor den Vögeln|He's afraid of the birds|Він боїться птахів|Он боится птиц
+- Er jagt die Katzen|He chases the cats|Він ганяє котів|Он гоняет кошек
+- Er hat Angst vor dem Papagei|He's afraid of the parrot|Він боїться папуги|Он боится попугая
 G 147
 S Eine Kundin hat vierzig Jahre lang jeden Monat ein bisschen für die Rente gespart.|A client of mine had set aside a little every month for forty years so she could retire.|Моя клієнтка сорок років щомісяця відкладала трохи на пенсію.|Моя клиентка сорок лет каждый месяц откладывала немного на пенсию.
 S Ich dachte an eine Weltreise. Aber ihr Traum war ein großes, rotes Schlagzeug.|I thought her savings were for a trip around the world. But she wanted a big red drum set.|Я думав про навколосвітню подорож. А вона мріяла про велику червону ударну установку.|Я думал о кругосветном путешествии. А она мечтала о большой красной ударной установке.
@@ -626,7 +626,7 @@ G 153
 S Vor unserem Haus parkte tagelang ein fremder Wagen, obwohl dort ein großes Verbotsschild steht.|For days, a strange vehicle was parked on our road, although it's illegal right there.|Перед нашим будинком кілька днів стояла чужа машина, хоч там заборонено паркуватися.|Перед нашим домом несколько дней стояла чужая машина, хотя там запрещено парковаться.
 S Regel ist Regel! Also rief ich beim Ordnungsamt an, damit der Falschparker eine Strafe bekommt.|Rules are rules, so I made a call to be sure the driver would have to pay a fine.|Правила є правила! Тож я подзвонила куди слід, щоб водія оштрафували.|Правила есть правила! Поэтому я позвонила куда следует, чтобы водителя оштрафовали.
 S Abends kam mein Mann mit dem Bußgeldbescheid. Der Wagen war seine Überraschung zu meinem Geburtstag.|That night my husband came in with the ticket. The car was his surprise for my birthday.|Увечері з тим штрафом прийшов мій чоловік. Машина була сюрпризом мені на день народження.|Вечером с этим штрафом пришёл мой муж. Машина была сюрпризом мне на день рождения.
-? 2|Was hat Frau Schulz unternommen?|What did Mrs. Schulz do about it?|Що зробила пані Шульц?|Что сделала госпожа Шульц?
+? 2|Was hat Frau Aydin unternommen?|What did Ms. Aydin do about it?|Що зробила пані Айдин?|Что сделала госпожа Айдын?
 + Sie meldete das Auto beim Amt|She reported the car|Повідомила про машину владі|Сообщила о машине властям
 - Sie klebte einen Zettel ans Fenster|She stuck a note on the window|Приклеїла записку на скло|Приклеила записку на стекло
 - Sie stellte ihr Rad davor|She put her bike in front of it|Поставила перед нею велосипед|Поставила перед ней велосипед
@@ -1943,7 +1943,7 @@ S Er sang in Arbeitsschuhen und bekam Blumen. Seitdem probt er jeden Dienstag mi
 - Eine Sängerin aus der Nachbarstadt|A singer from the next town|Співачка із сусіднього міста|Певица из соседнего города
 - Ein Zuschauer aus der ersten Reihe|A guest from the front row|Глядач із першого ряду|Зритель из первого ряда
 G 263
-S Als Test schickte ich allen im Makerspace eine Phishing-Mail: „Gratis-Pizza! Nur kurz das Passwort eingeben!“|To test our cybersecurity, I sent everyone at the makerspace a fake email: “Free pizza! Just enter your password!”|Для перевірки я надіслав усім у майстерні фальшивий лист: «Безкоштовна піца! Лише введіть пароль!»|Для проверки я отправил всем в мастерской поддельное письмо: «Бесплатная пицца! Только введите пароль!»
+S Als Test schickte ich allen im Rechenzentrum eine Phishing-Mail: „Gratis-Pizza! Nur kurz das Passwort eingeben!“|To test our cybersecurity, I sent everyone at the data center a fake email: “Free pizza! Just enter your password!”|Для перевірки я надіслав усім у дата-центрі фальшивий лист: «Безкоштовна піца! Лише введіть пароль!»|Для проверки я отправил всем в дата-центре поддельное письмо: «Бесплатная пицца! Только введите пароль!»
 S Elf von zwölf Leuten erkannten den Betrug sofort. Auf den Link klickte nur unser Lehrer für IT-Sicherheit.|Eleven out of twelve people spotted the threat right away. The only one who clicked was our security teacher.|Одинадцять із дванадцяти одразу розпізнали обман. Натиснув лише наш викладач із безпеки.|Одиннадцать из двенадцати сразу распознали обман. Нажал только наш преподаватель по безопасности.
 S Er war gar nicht böse auf mich, den falschen Betrüger. Er fragte nur, wann die Pizza kommt.|He wasn't mad at me, the fake hacker. He only asked when the pizza was coming.|Він зовсім не розсердився на мене, фальшивого шахрая. Лише спитав, коли буде піца.|Он совсем не рассердился на меня, фальшивого мошенника. Только спросил, когда будет пицца.
 ? 2|Wer fiel auf die Mail herein?|Who fell for the email?|Хто попався на лист?|Кто попался на письмо?
@@ -2087,10 +2087,10 @@ S Die Lehrerin klatschte einfach weiter den Rhythmus. Der fliegende Schuh ist je
 - Es kostete sie die Rolle|It cost her the role|Через це вона втратила роль|Из-за этого она потеряла роль
 - Es blieb ihr Geheimnis|It stayed their secret|Це лишилося їхньою таємницею|Это осталось их тайной
 G 275
-S Im Naturschutzgebiet wollte ich den Bestand einer bedrohten Tierart zählen: einer kleinen, sehr scheuen Eule.|In a nature preserve, I wanted to count an endangered species close to extinction: a small, very shy owl.|У заповіднику я хотіла порахувати птахів рідкісного виду: маленьких, дуже полохливих сов.|В заповеднике я хотела посчитать птиц редкого вида: маленьких, очень пугливых сов.
-S Drei Nächte lang ahmte ich ihren Ruf nach, und jedes Mal kam eine Antwort aus dem Wald. Ich war überglücklich.|For three nights I imitated its call, and each time an answer came from the trees. I was overjoyed.|Три ночі я наслідувала їхній крик, і щоразу з лісу долинала відповідь. Я була щаслива.|Три ночи я подражала их крику, и каждый раз из леса доносился ответ. Я была счастлива.
-S In der vierten Nacht traf ich die Antwort: einen Förster, der auch Eulen zählte. Über uns saß eine echte und schwieg.|On the fourth night I met the answer: a ranger who was counting owls, too. A real one sat above us in silence.|На четверту ніч я зустріла цю «відповідь»: лісника, який теж рахував сов. А над нами мовчки сиділа справжня.|На четвёртую ночь я встретила этот «ответ»: лесника, который тоже считал сов. А над нами молча сидела настоящая.
-? 2|Warum war Vera zuerst so glücklich?|Why was Vera so happy at first?|Чому Віра спочатку так раділа?|Почему Вера сначала так радовалась?
+S Im Naturschutzgebiet wollte ich den Bestand einer bedrohten Tierart zählen: einer kleinen, sehr scheuen Eule.|In a nature preserve, I wanted to count an endangered species close to extinction: a small, very shy owl.|У заповіднику я хотів порахувати птахів рідкісного виду: маленьких, дуже полохливих сов.|В заповеднике я хотел посчитать птиц редкого вида: маленьких, очень пугливых сов.
+S Drei Nächte lang ahmte ich ihren Ruf nach, und jedes Mal kam eine Antwort aus dem Wald. Ich war überglücklich.|For three nights I imitated its call, and each time an answer came from the trees. I was overjoyed.|Три ночі я наслідував їхній крик, і щоразу з лісу долинала відповідь. Я був щасливий.|Три ночи я подражал их крику, и каждый раз из леса доносился ответ. Я был счастлив.
+S In der vierten Nacht traf ich die Antwort: einen Förster, der auch Eulen zählte. Über uns saß eine echte und schwieg.|On the fourth night I met the answer: a ranger who was counting owls, too. A real one sat above us in silence.|На четверту ніч я зустрів цю «відповідь»: лісника, який теж рахував сов. А над нами мовчки сиділа справжня.|На четвёртую ночь я встретил этот «ответ»: лесника, который тоже считал сов. А над нами молча сидела настоящая.
+? 2|Warum war Jakob zuerst so glücklich?|Why was Jakob so happy at first?|Чому Якоб спочатку так радів?|Почему Якоб сначала так радовался?
 + Auf ihren Ruf hat jemand reagiert|Something responded to her call|На її крик хтось відгукнувся|На её крик кто-то отозвался
 - Auf ihrem Foto war eine Eule|There was an owl in her photo|На її фото була сова|На её фото была сова
 - In ihrem Netz lag eine Feder|There was a feather in her net|У її сітці було перо|В её сетке было перо
@@ -2207,7 +2207,7 @@ S Dann kam das Baby. Nach zehn Sekunden war mein Hemd nass. Das hatte die Puppe 
 - Dass Babys nachts kaum schlafen|That babies hardly sleep at night|Що малюки вночі майже не сплять|Что малыши ночью почти не спят
 - Dass Babys laut schreien können|That babies can scream loudly|Що малюки вміють голосно кричати|Что малыши умеют громко кричать
 G 285
-S Nach dem Unwetter stieg der See so schnell, dass die Feuerwehr nachts um Hilfe mit den Sandsäcken bat.|After a severe storm the lake rose so fast that the firefighters asked for help with sandbags at night.|Після негоди озеро піднімалося так швидко, що вночі пожежники попросили допомогти з мішками з піском.|После непогоды озеро поднималось так быстро, что ночью пожарные попросили помочь с мешками с песком.
+S Nach dem Unwetter stieg der See so schnell, dass wir von der Feuerwehr nachts die ganze Straße um Hilfe mit den Sandsäcken baten.|After a severe storm the lake rose so fast that we firefighters asked the whole street for help with sandbags at night.|Після негоди озеро піднімалося так швидко, що ми, пожежники, вночі попросили всю вулицю допомогти з мішками з піском.|После непогоды озеро поднималось так быстро, что мы, пожарные, ночью попросили всю улицу помочь с мешками с песком.
 S Neben mir schaufelte mein Nachbar. Wir hatten seit Jahren nicht geredet, wegen eines Streits um einen Bootsplatz.|My neighbor was shoveling next to me. We hadn't spoken in years because of a fight over a boat spot.|Поруч зі мною махав лопатою сусід. Ми роками не розмовляли через сварку за місце для човна.|Рядом со мной махал лопатой сосед. Мы годами не разговаривали из-за ссоры за место для лодки.
 S Um fünf Uhr stand das Hochwasser endlich still. Er reichte mir seinen Tee. Vom Bootsplatz hat keiner mehr gesprochen.|At five in the morning the flood stopped rising. He handed me his tea. Nobody ever mentioned the boat spot again.|О п'ятій ранку вода нарешті зупинилася. Він простягнув мені свій чай. Про місце для човна більше ніхто не згадував.|В пять утра вода наконец остановилась. Он протянул мне свой чай. О месте для лодки больше никто не вспоминал.
 ? 2|Wie war das Verhältnis der beiden vorher?|What was it like between the two before?|Якими були їхні стосунки раніше?|Какими были их отношения раньше?
@@ -2267,7 +2267,7 @@ S Erst beim Drucken fiel mir auf: Der Held trug meine Brille, meinen Bart und me
 - Die letzte Seite war leer|The last page was blank|Остання сторінка була порожня|Последняя страница была пустой
 - Der Name war falsch geschrieben|The name was spelled wrong|Ім'я було написане з помилкою|Имя было написано с ошибкой
 G 290
-S Unsere Schrauben kommen von einem Familienunternehmen. Der alte Inhaber fand lange keinen Nachfolger.|We buy our screws from a small family firm. For years, the old business owner found nobody to take over.|Гвинти ми купуємо в сімейної фірми. Старий власник довго не міг знайти наступника.|Винты мы покупаем у семейной фирмы. Старый владелец долго не мог найти преемника.
+S Unsere Fässer kommen von einem Familienunternehmen. Der alte Inhaber fand lange keinen Nachfolger.|We buy our barrels from a small family firm. For years, the old business owner found nobody to take over.|Бочки ми купуємо в сімейної фірми. Старий власник довго не міг знайти наступника.|Бочки мы покупаем у семейной фирмы. Старый владелец долго не мог найти преемника.
 S Seine drei Söhne lehnten ab: Einer ist Pianist, einer Koch, einer Pilot.|His three sons all said no: one is a pianist, one is a chef, one is a pilot.|Троє його синів відмовилися: один піаніст, другий кухар, третій пілот.|Трое его сыновей отказались: один пианист, другой повар, третий пилот.
 S Dann fand seine zwölfjährige Enkelin einen Fehler in den Rechnungen. Heute ist sie erwachsen und leitet den Betrieb als Chefin.|Then his twelve-year-old granddaughter found a mistake in the bookkeeping. Today she's grown up and runs the enterprise.|Потім його дванадцятирічна онука знайшла помилку в рахунках. Тепер вона доросла й керує фірмою.|Потом его двенадцатилетняя внучка нашла ошибку в счетах. Теперь она взрослая и руководит фирмой.
 ? 2|Warum wollten die Söhne die Firma nicht?|Why didn't the sons want the company?|Чому сини не захотіли брати фірму?|Почему сыновья не захотели брать фирму?
@@ -2675,17 +2675,17 @@ S Nach vier Monaten erwischte ich ihn nachts am Kühlschrank: Er war schwach gew
 - Er versteckte seine Würste|He was hiding his sausages|Він ховав свої ковбаски|Он прятал свои колбаски
 - Er warf ihre Linsen weg|He was throwing out her lentils|Він викидав її сочевицю|Он выбрасывал её чечевицу
 G 324
-S Ein Extremsportler erzählte in meiner Hütte den ganzen Abend, er kenne keine Angst und springe von jedem Felsen.|An extreme athlete sat in my lodge all evening, bragging he'd jump off any cliff with a parachute and feared nothing.|Один екстремал цілий вечір розповідав у моїй хатині, що нічого не боїться і стрибає з будь-якої скелі.|Один экстремал весь вечер рассказывал в моей хижине, что ничего не боится и прыгает с любой скалы.
-S Um Mitternacht hörten wir einen Schrei. Er stand im Waschraum auf der Bank, unter ihm saß eine winzige Maus.|At midnight we heard a scream. He was standing on a bench in the washroom, and below him sat a tiny mouse.|Опівночі ми почули крик. Він стояв в умивальні на лавці, а під ним сиділа крихітна мишка.|В полночь мы услышали крик. Он стоял в умывальной на лавке, а под ним сидела крошечная мышка.
-S Meine Enkelin, acht, trug sie hinaus. Das koste eben Überwindung, tröstete sie ihn, so viel Mut habe nicht jeder.|My granddaughter, eight, carried it outside. “Don't worry,” she told him, “not everybody dares to take a risk like that.”|Моя восьмирічна онучка винесла її надвір. «Нічого, — втішила вона його, — не кожен має стільки сміливості».|Моя восьмилетняя внучка вынесла её на улицу. «Ничего, — утешила она его, — не у каждого столько смелости».
+S Ein Extremsportler erzählte in unserer Halle den ganzen Abend, er kenne keine Angst und springe von jedem Felsen.|An extreme athlete hung around our gym all evening, bragging he'd jump off any cliff with a parachute and feared nothing.|Один екстремал цілий вечір розповідав у нашому залі, що нічого не боїться і стрибає з будь-якої скелі.|Один экстремал весь вечер рассказывал в нашем зале, что ничего не боится и прыгает с любой скалы.
+S Kurz vor Schluss hörten wir einen Schrei. Er stand in der Umkleide auf der Bank, unter ihm saß eine winzige Maus.|Just before closing, we heard a scream. He was standing on a bench in the locker room, and below him sat a tiny mouse.|Перед самим закриттям ми почули крик. Він стояв у роздягальні на лавці, а під ним сиділа крихітна мишка.|Перед самым закрытием мы услышали крик. Он стоял в раздевалке на лавке, а под ним сидела крошечная мышка.
+S Meine Tochter, acht, trug sie hinaus. Das koste eben Überwindung, tröstete sie ihn, so viel Mut habe nicht jeder.|My daughter, eight, carried it outside. “Don't worry,” she told him, “not everybody dares to take a risk like that.”|Моя восьмирічна донька винесла її надвір. «Нічого, — втішила вона його, — не кожен має стільки сміливості».|Моя восьмилетняя дочка вынесла её на улицу. «Ничего, — утешила она его, — не у каждого столько смелости».
 ? 2|Was brachte den Sportler zum Schreien?|What made the athlete scream?|Через що спортсмен закричав?|Из-за чего спортсмен закричал?
-+ Ein kleines Tier im Waschraum|A small animal in the washroom|Маленький звірок в умивальні|Маленький зверёк в умывальной
-- Ein lautes Gewitter über der Hütte|A loud storm above the lodge|Гучна гроза над хатиною|Громкая гроза над хижиной
++ Ein kleines Tier in der Umkleide|A small animal in the locker room|Маленький звірок у роздягальні|Маленький зверёк в раздевалке
+- Ein lautes Gewitter über der Halle|A loud storm above the gym|Гучна гроза над залом|Громкая гроза над залом
 - Ein kalter Strahl aus der Dusche|An icy blast from the shower|Крижаний струмінь із душу|Ледяная струя из душа
 ? 3|Wer löste das Problem?|Who solved the problem?|Хто розв'язав проблему?|Кто решил проблему?
 + Ein Mädchen, das ihn dann beruhigte|A girl, who then comforted him|Дівчинка, яка потім його заспокоїла|Девочка, которая потом его успокоила
 - Eine Katze, die nebenan schlief|A cat that slept next door|Кішка, яка спала поруч|Кошка, которая спала рядом
-- Ein Bergführer, der gerade ankam|A mountain guide who had just arrived|Гід, який саме прийшов|Гид, который как раз пришёл
+- Ein Trainer, der gerade ankam|A coach who had just arrived|Тренер, який саме прийшов|Тренер, который как раз пришёл
 G 325
 S Auf einer Jobmesse hielt ich den Hallenplan falsch herum und landete mitten in einer Kaninchenschau.|On my way to a trade show, I held the floor plan upside down and ended up in the middle of a rabbit show.|По дорозі на ярмарок вакансій я тримав план догори дриґом і опинився посеред виставки кроликів.|По дороге на ярмарку вакансий я держал план вверх ногами и оказался посреди выставки кроликов.
 S Dort kam ich mit einem Züchter ins Gespräch, der für seine Firma seit Monaten eine Buchhalterin suchte.|There, over small talk at a booth, a breeder told me he'd been looking for a bookkeeper for his company for months.|Там я розговорився із заводчиком, який місяцями шукав бухгалтерку для своєї фірми.|Там я разговорился с заводчиком, который месяцами искал бухгалтера для своей фирмы.
@@ -2699,7 +2699,7 @@ S Ich empfahl ihm Frau Albrecht. Sie bekam die Stelle, und wir bleiben in Kontak
 - Ein Kaninchen zog bei ihm ein|A rabbit moved in with him|У нього оселився кролик|У него поселился кролик
 - Eine Messe lud ihn als Redner ein|A fair invited him as a speaker|Його запросили доповідачем|Его пригласили докладчиком
 G 326
-S Drei Witwen beschlossen, sich zu verkleinern und eine Senioren-WG zu gründen. Ich schleppte ihre Möbel die Treppe hinunter.|Three elderly widows decided to downsize and move in with each other. I hauled their furniture down the stairs.|Три вдови вирішили перебратися в менше житло й оселитися разом. Я тягав їхні меблі сходами.|Три вдовы решили перебраться в жильё поменьше и поселиться вместе. Я таскал их мебель по лестнице.
+S Drei Witwen beschlossen, sich zu verkleinern und eine Senioren-WG zu gründen. Ich schleppte ihre Möbel die Treppe hinunter.|Three elderly widows decided to downsize and move in with each other. I hauled their furniture down the stairs.|Три вдови вирішили перебратися в менше житло й оселитися разом. Я тягала їхні меблі сходами.|Три вдовы решили перебраться в жильё поменьше и поселиться вместе. Я таскала их мебель по лестнице.
 S Die neue Wohnung war barrierefrei, nur das Klavier passte nicht hinein. Es kam schließlich per Kran durchs Fenster.|The new place was wheelchair-accessible, but the piano didn't fit. In the end it came through the window by crane.|Нова квартира була безбар'єрна, от тільки піаніно не проходило. Зрештою його подали краном через вікно.|Новая квартира была безбарьерная, вот только пианино не проходило. В итоге его подали краном через окно.
 S Nun wird dort bis elf Uhr getanzt, teils mit Rollator. Beschwert haben sich bisher nur die Studenten von nebenan.|Now they dance until eleven, one of them with a walker. So far only the college students next door have complained.|Тепер там танцюють до одинадцятої, дехто з ходунками. Скаржилися поки що тільки студенти за стіною.|Теперь там танцуют до одиннадцати, кое-кто с ходунками. Жаловались пока только студенты за стеной.
 ? 2|Wie gelangte das Klavier in die Wohnung?|How did the piano get into the apartment?|Як піаніно потрапило до квартири?|Как пианино попало в квартиру?
@@ -2966,7 +2966,7 @@ G 348
 S Fürs Gartenfest kochte ich Suppe für vierzig Leute und griff im dunklen Schuppen statt zum Pfeffer zum Zimt.|For the garden party I made soup for forty people and, in the dark shed, grabbed the cinnamon instead of the pepper.|На садове свято я варив суп на сорок людей і в темній комірчині схопив замість перцю корицю.|На садовый праздник я варил суп на сорок человек и в тёмном сарае схватил вместо перца корицу.
 S Zu retten war nichts mehr. Also streute ich frischen Dill darüber und sprach geheimnisvoll von Großmutters Rezept.|There was no saving the flavor. So I threw in a handful of dill and spoke mysteriously of my grandma's recipe.|Рятувати було вже нічого. Тож я посипав суп кропом і загадково послався на бабусин рецепт.|Спасать было уже нечего. Так что я посыпал суп укропом и загадочно сослался на бабушкин рецепт.
 S Es schmeckte allen. Seitdem raten sie jedes Jahr, welches Gewürz es war, und ich sage nur: „Fast richtig.“|Everybody loved it. Every year since, they've tried to guess the spice, and I just say, “Almost.”|Усім сподобалося. Відтоді вони щороку вгадують, що то була за приправа, а я кажу лише: «Майже».|Всем понравилось. С тех пор они каждый год угадывают, что это была за приправа, а я говорю только: «Почти».
-? 1|Welcher Fehler passierte Herrn Berger?|What mistake did Mr. Berger make?|Якої помилки припустився пан Бергер?|Какую ошибку сделал господин Бергер?
+? 1|Welcher Fehler passierte Herrn Hofer?|What mistake did Mr. Hofer make?|Якої помилки припустився пан Гофер?|Какую ошибку сделал господин Хофер?
 + Er verwechselte zwei Gewürze|He mixed up two spices|Він переплутав дві приправи|Он перепутал две приправы
 - Er vergaß das Salz völlig|He completely forgot the salt|Він зовсім забув про сіль|Он совсем забыл про соль
 - Er ließ die Suppe anbrennen|He let the soup burn|У нього пригорів суп|У него пригорел суп
@@ -2978,7 +2978,7 @@ G 349
 S In meiner ersten Yogastunde landete ich versehentlich im Kurs für Fortgeschrittene und war zu stolz, um zu gehen.|For my first yoga class I walked into the advanced group by mistake and was too proud to leave.|На своє перше заняття йогою я випадково потрапила до групи досвідчених і була надто горда, щоб піти.|На своё первое занятие йогой я случайно попала в группу опытных и была слишком горда, чтобы уйти.
 S Schon bei der dritten Übung war ich so verknotet, dass ich mein Bein nicht mehr vom Rücken bekam.|By the third pose I was so tangled up in the stretch that I couldn't get my leg off my back.|Уже на третій вправі я так заплуталася, що не могла зняти ногу зі спини.|Уже на третьем упражнении я так запуталась, что не могла снять ногу со спины.
 S Die Lehrerin lobte, wie ruhig ich atme. In Wahrheit hielt ich die Luft an, aus Sorge um die Naht meiner Hose.|The teacher told everyone to breathe as calmly as I did. In fact I didn't dare inhale: my pants were about to rip.|Учителька похвалила, як спокійно я дихаю. А я затамувала подих, бо боялася, що трісне шов на штанах.|Учительница похвалила, как спокойно я дышу. А я задержала дыхание, потому что боялась, что треснет шов на штанах.
-? 1|Was war an Emmas erster Stunde falsch?|What was wrong with Emma's first class?|Що було не так із першим заняттям Емми?|Что было не так с первым занятием Эммы?
+? 1|Was war an Claras erster Stunde falsch?|What was wrong with Clara's first class?|Що було не так із першим заняттям Клари?|Что было не так с первым занятием Клары?
 + Sie saß in der falschen Gruppe|She was in the wrong group|Вона була не в тій групі|Она была не в той группе
 - Sie kam eine Stunde zu spät|She came an hour late|Вона спізнилася на годину|Она опоздала на час
 - Sie trug noch ihre Straßenschuhe|She was still wearing street shoes|Вона була у вуличному взутті|Она была в уличной обуви
@@ -3047,9 +3047,9 @@ S Wir tauschten vor dem Frühstück. Nur die Taxiquittung bekam ich nie erstatte
 - Sie verpasste ihren Rückflug|She missed her flight home|Вона спізнилася на зворотний рейс|Она опоздала на обратный рейс
 - Sie sah ihre Uniform nie wieder|She never saw her uniform again|Вона більше не побачила своєї форми|Она больше не увидела свою форму
 G 355
-S In einem Stiefel, den ich reparieren sollte, steckte eine Uhr aus Gold. Die Kundin hatte sie noch nie gesehen.|Inside a boot I was supposed to repair, I found a gold watch. The customer had never seen it before.|У чоботі, який я мав полагодити, лежав золотий годинник. Клієнтка бачила його вперше.|В сапоге, который я должен был починить, лежали золотые часы. Клиентка видела их впервые.
+S Ein Schuhmacher brachte mir eine Uhr aus Gold. Sie hatte im Stiefel einer Kundin gesteckt, und die hatte sie noch nie gesehen.|A shoemaker brought me a gold watch. It had been hidden in a customer's boot, and she had never seen it before.|Швець приніс мені золотий годинник. Він лежав у чоботі клієнтки, а вона бачила його вперше.|Сапожник принёс мне золотые часы. Они лежали в сапоге клиентки, а она видела их впервые.
 S Ihr Mann wurde blass: Er wollte sie ihr vor elf Jahren zum Hochzeitstag schenken und hatte das Versteck vergessen.|Her husband turned pale: it was meant for their anniversary eleven years ago, and he'd forgotten where he hid it.|Її чоловік зблід: він хотів подарувати його на річницю одинадцять років тому й забув, куди сховав.|Её муж побледнел: он хотел подарить их на годовщину одиннадцать лет назад и забыл, куда спрятал.
-S Der Juwelier nannte das Schmuckstück sehr wertvoll. Sie zog es auf und sagte: „Es geht nach, genau wie du.“|The jeweler called it precious. She wound it up and told her husband, “It runs late, just like you.”|Ювелір назвав річ дуже цінною. Вона завела годинник і сказала чоловікові: «Відстає, точно як ти».|Ювелир назвал вещь очень ценной. Она завела часы и сказала мужу: «Отстают, точно как ты».
+S Ich nannte ihr den Wert: Das Schmuckstück war sehr teuer. Sie zog es auf und sagte zu ihm: „Es geht nach, genau wie du.“|I told her how much the piece was worth: a fortune. She wound it up and told him, "It runs late, just like you."|Я назвав їй ціну: річ була дуже дорога. Вона завела годинник і сказала чоловікові: «Відстає, точно як ти».|Я назвал ей цену: вещь была очень дорогая. Она завела часы и сказала мужу: «Отстают, прямо как ты».
 ? 1|Wo tauchte das wertvolle Stück auf?|Where did the valuable piece turn up?|Де знайшлася цінна річ?|Где нашлась ценная вещь?
 + In einem Schuh zur Reparatur|In footwear brought in for repair|У взутті, принесеному в ремонт|В обуви, принесённой в ремонт
 - In einer Jacke vom Flohmarkt|In a jacket from the flea market|У куртці з блошиного ринку|В куртке с блошиного рынка
@@ -3155,9 +3155,9 @@ S Am nächsten Tag stellte sie mir einen Eimer Münzen auf den Schalter: „So, 
 - Mit einem Blumenstrauß als Dankeschön.|A bunch of flowers as a thank-you.|З букетом квітів на знак подяки.|С букетом цветов в знак благодарности.
 - Mit einer Beschwerde über die Karte.|A complaint about the card.|Зі скаргою на картку.|С жалобой на карту.
 G 364
-S Ich nehme anderen jeden Tag die Angst vor Schmerzen, doch um den Zahnarzt machte ich sechs Jahre lang einen Bogen.|I help people deal with pain every day, but I avoided the dentist for six years.|Я щодня допомагаю людям не боятися болю, а сама шість років обходила стоматолога.|Я каждый день помогаю людям не бояться боли, а сама шесть лет обходила стоматолога.
+S Ich nehme anderen jeden Tag die Angst vor dem Bohrer, doch um den Zahnarzt machte ich selbst sechs Jahre lang einen Bogen.|I help people get over their fear of the drill every day, but I stayed away from other dentists for six years myself.|Я щодня допомагаю людям не боятися бормашини, а сама шість років обходила інших стоматологів.|Я каждый день помогаю людям не бояться бормашины, а сама шесть лет обходила других стоматологов.
 S Dann hatte ich ein Loch im Zahn, konnte links nicht mehr kauen und bekam noch am selben Tag einen Termin.|Then I got such a toothache that I couldn't chew on the left, and they gave me an appointment that same day.|Потім так розболівся зуб, що ліворуч годі було жувати, і мене прийняли того ж дня.|Потом так разболелся зуб, что слева невозможно было жевать, и меня приняли в тот же день.
-S Er bohrte zehn Minuten, dann fasste er sich stöhnend an den Nacken, und ich behandelte ihn.|He drilled for ten minutes, then winced and grabbed his neck. So next I treated him.|Він свердлив десять хвилин, а тоді зі стогоном схопився за шию, і вже я лікувала його.|Он сверлил десять минут, а потом со стоном схватился за шею, и уже я лечила его.
+S Er bohrte zehn Minuten, dann fasste er sich stöhnend an die Backe. Er hatte auch ein Loch, und ich behandelte ihn.|He drilled for ten minutes, then grabbed his cheek with a groan. He had a cavity, too, so I treated him.|Він свердлив десять хвилин, а тоді зі стогоном схопився за щоку. У нього теж була діра в зубі, і вже я лікувала його.|Он сверлил десять минут, а потом со стоном схватился за щёку. У него тоже была дырка в зубе, и уже я лечила его.
 ? 1|Wie lange war sie nicht beim Zahnarzt gewesen?|How long had she stayed away from the dentist?|Скільки вона не була в стоматолога?|Сколько она не была у стоматолога?
 + Mehr als fünf Jahre lang.|For more than five years.|Понад п'ять років.|Больше пяти лет.
 - Nicht ganz zwei Jahre lang.|For just under two years.|Трохи менше ніж два роки.|Чуть меньше двух лет.
@@ -3242,7 +3242,7 @@ G 371
 S Im Herbst machte ich Sauerkraut. Damit das Gemüse unter der Salzlake blieb, legte ich einen Stein vom Nachbarbeet darauf.|Last fall I made sauerkraut. To keep it under the brine, I weighed it down with a round rock from my neighbor's flower bed.|Восени я квасив капусту. Щоб вона лишалася під розсолом, я притиснув її каменем із сусідської клумби.|Осенью я квасил капусту. Чтобы она оставалась под рассолом, я придавил её камнем с соседской клумбы.
 S Drei Wochen später stand der Nachbar im Regen vor seiner Tür: Der Stein war hohl, und darin lag sein Ersatzschlüssel.|Three weeks later my neighbor was locked out in the rain. The rock was hollow, and his spare key was hidden inside.|Через три тижні сусід стояв під дощем біля своїх дверей: камінь був порожнистий, і там лежав його запасний ключ.|Через три недели сосед стоял под дождём у своей двери: камень был полый, и в нём лежал его запасной ключ.
 S Wir fischten ihn aus dem Glas in meinem Keller. Die Tür ging auf, doch sein Schloss riecht bis heute sauer.|We fished it out of the jar in my cellar. The door opened, but to this day his lock smells like a pickle.|Ми виловили його з банки в моєму погребі. Двері відчинилися, але замок досі пахне квашеною капустою.|Мы выловили его из банки в моём погребе. Дверь открылась, но замок до сих пор пахнет квашеной капустой.
-? 1|Womit beschwerte Herr Berger das Kraut?|What did Mr. Berger weigh the cabbage down with?|Чим пан Бергер притиснув капусту?|Чем господин Бергер придавил капусту?
+? 1|Womit beschwerte Herr Hofer das Kraut?|What did Mr. Hofer weigh the cabbage down with?|Чим пан Гофер притиснув капусту?|Чем господин Хофер придавил капусту?
 + Mit einem Fund aus dem Nachbargarten.|Something from the yard next door.|Знахідкою із сусідського саду.|Находкой из соседского сада.
 - Mit einer Pfanne aus seiner Küche.|A frying pan from his kitchen.|Сковорідкою зі своєї кухні.|Сковородкой со своей кухни.
 - Mit einem Buch aus seinem Regal.|A book from his own shelf.|Книжкою зі своєї полиці.|Книгой со своей полки.
@@ -3459,9 +3459,9 @@ S Monatelang musste ich ständig nachfragen und fand, dass alle zu leise spreche
 S Beim Hörtest war ich dann die Beste des Tages: Meine Ohren seien tadellos, sagte der Arzt.|Then I took a hearing test and got the best score of the day. My ears were perfect, the doctor said.|А перевірка слуху показала найкращий результат дня: вуха в мене, сказав лікар, бездоганні.|А проверка слуха показала лучший результат дня: уши у меня, сказал врач, безупречные.
 S Danach redete er kurz mit meinem Mann und musste selbst fünfmal „Wie bitte?“ fragen.|Then he talked to my husband for a minute, couldn't hear him either, and said "Pardon?" five times.|Потім він хвилину поговорив із моїм чоловіком і сам п'ять разів перепитав: «Що-що?»|Потом он минуту поговорил с моим мужем и сам пять раз переспросил: «Что-что?»
 ? 2|Was ergab die Untersuchung?|What did the test show?|Що показало обстеження?|Что показало обследование?
-+ Frau Tran hört ausgezeichnet.|Ms. Tran hears extremely well.|Пані Чан чує чудово.|Госпожа Чан слышит прекрасно.
-- Frau Tran braucht ein Hörgerät.|Ms. Tran needs a hearing aid.|Пані Чан потрібен слуховий апарат.|Госпоже Чан нужен слуховой аппарат.
-- Frau Tran hört rechts viel schlechter.|Ms. Tran hears badly on the right.|Пані Чан погано чує праворуч.|Госпожа Чан плохо слышит справа.
++ Frau Winkler hört ausgezeichnet.|Ms. Winkler hears extremely well.|Пані Вінклер чує чудово.|Госпожа Винклер слышит прекрасно.
+- Frau Winkler braucht ein Hörgerät.|Ms. Winkler needs a hearing aid.|Пані Вінклер потрібен слуховий апарат.|Госпоже Винклер нужен слуховой аппарат.
+- Frau Winkler hört rechts viel schlechter.|Ms. Winkler hears badly on the right.|Пані Вінклер погано чує праворуч.|Госпожа Винклер плохо слышит справа.
 ? 3|Was bestätigte sich zum Schluss?|What turned out to be true in the end?|Що підтвердилося наприкінці?|Что подтвердилось в конце?
 + Der Mann spricht wirklich undeutlich.|Her husband really is hard to understand.|Чоловік справді говорить нерозбірливо.|Муж правда говорит неразборчиво.
 - Der Mann hört ihr einfach nie zu.|Her husband simply never listens.|Чоловік просто ніколи не слухає.|Муж просто никогда не слушает.
@@ -3666,7 +3666,7 @@ S Es war die goldene Hochzeit meiner Tante. Die Einladung lag ungeöffnet unter 
 + Zwei Stars feierten im Hotel.|Two stars were celebrating at the hotel.|У готелі святкують дві зірки.|В гостинице празднуют две звезды.
 - Das Hotel werde bald verkauft.|The hotel was about to be sold.|Готель скоро продадуть.|Гостиницу скоро продадут.
 - Im Hotel werde ein Film gedreht.|A movie was being shot at the hotel.|У готелі знімають фільм.|В гостинице снимают фильм.
-? 3|Was hatte Karim übersehen?|What had Karim missed?|Що Карім проґавив?|Что Карим проглядел?
+? 3|Was hatte Oskar übersehen?|What had Oskar missed?|Що Оскар проґавив?|Что Оскар проглядел?
 + Dass er selbst eingeladen war.|That he was invited himself.|Що його самого запросили.|Что его самого пригласили.
 - Dass seine Kamera leer war.|That his camera was out of battery.|Що камера розрядилася.|Что камера разрядилась.
 - Dass die Feier abgesagt war.|That the party had been canceled.|Що свято скасували.|Что праздник отменили.
@@ -3731,7 +3731,7 @@ S Mein Sohn hatte die Uhr unserem Hund umgebunden. Der musste danach zwei Tage s
 - Der Sohn beim Fußball.|His son at soccer practice.|Син на футболі.|Сын на футболе.
 - Die Frau beim Einkaufen.|His wife out shopping.|Дружина за покупками.|Жена за покупками.
 G 412
-S Für unseren ersten Science-Fiction-Film bauten wir im Hobbyraum aus Waschmaschinenteilen ein Raumschiff.|For our first science fiction movie, we built a spacecraft out of washing machine parts.|Для нашого першого фантастичного фільму ми збудували космічний корабель із деталей пральних машин.|Для нашего первого фантастического фильма мы построили космический корабль из деталей стиральных машин.
+S Für unseren ersten Science-Fiction-Film bauten wir hier im Studio aus Waschmaschinenteilen ein Raumschiff.|For our first science fiction movie, we built a spacecraft out of washing machine parts.|Для нашого першого фантастичного фільму ми збудували космічний корабель із деталей пральних машин.|Для нашего первого фантастического фильма мы построили космический корабль из деталей стиральных машин.
 S Mein Bruder war der Außerirdische, von Kopf bis Fuß grün, und die Farbe ging drei Tage lang nicht ab.|My brother played the alien villain, painted green all over, and for three days the paint wouldn't come off.|Мій брат грав прибульця, зеленого з голови до ніг, і фарба не змивалася три дні.|Мой брат играл пришельца, зелёного с головы до ног, и краска не смывалась три дня.
 S Genau da hatte er den Termin für sein Passfoto. Seither schauen Zöllner ihn an, als käme er von einem fremden Planeten.|That's when he had his passport photo taken. You can imagine how border officers look at him now.|Саме тоді він фотографувався на паспорт. Уявіть, як тепер на нього дивляться на кордоні.|Именно тогда он фотографировался на паспорт. Представьте, как теперь на него смотрят на границе.
 ? 1|Woraus war die Kulisse gemacht?|What was the set made of?|З чого були декорації?|Из чего были декорации?
@@ -3756,12 +3756,12 @@ S Für das Geld nannte ich ihm unsere Adresse. Sein Bote klingelte tatsächlich 
 - Zum Parkplatz am Bahnhof.|To the parking lot at the station.|На стоянку біля вокзалу.|На стоянку у вокзала.
 G 414
 S Mit drei Jahren hielt sich meine Tochter jeden Montag den Bauch: Sie sei zu krank für die Kita.|When she was three, my daughter held her tummy every Monday and said she was too sick for daycare.|У три роки моя донька щопонеділка хапалася за животик: вона, мовляв, надто хвора для садочка.|В три года моя дочка каждый понедельник хваталась за животик: она, мол, слишком больна для садика.
-S Fieber hatte sie keins, aber die Kinderärztin hörte geduldig sie und dann auch ihren Teddy ab.|She had no fever, but the pediatrician patiently used her stethoscope on her, and then on her teddy bear.|Температури не було, але лікарка терпляче послухала і її, і плюшевого ведмедика.|Температуры не было, но врач терпеливо послушала и её, и плюшевого мишку.
+S Fieber hatte sie keins, aber ich hörte geduldig erst sie und dann auch ihren Teddy ab.|She had no fever, but I patiently used my stethoscope on her, and then on her teddy bear.|Температури не було, але я терпляче послухав і її, і плюшевого ведмедика.|Температуры не было, но я терпеливо послушал и её, и плюшевого мишку.
 S Da flüsterte sie dem Bären ins Ohr, was ihr fehlte: Montags gab es immer Spinat.|To reassure him, she whispered in the bear's ear what was wrong: Mondays were spinach days.|Тоді вона прошепотіла ведмедикові на вухо, у чому річ: щопонеділка давали шпинат.|Тогда она прошептала мишке на ухо, в чём дело: по понедельникам давали шпинат.
 ? 2|Wer wurde noch untersucht?|Who else got a checkup?|Кого ще оглянули?|Кого ещё осмотрели?
 + Ihr liebstes Kuscheltier.|Her favorite stuffed animal.|Її улюблену іграшку.|Её любимую игрушку.
 - Ihr kleiner Bruder.|Her little brother.|Її молодшого братика.|Её младшего братика.
-- Ihre besorgte Mutter.|Her worried mother.|Її стурбовану маму.|Её обеспокоенную маму.
+- Ihr besorgter Vater.|Her worried father.|Її стурбованого тата.|Её обеспокоенного папу.
 ? 3|Was steckte hinter den Bauchschmerzen?|What was behind the tummy aches?|Що стояло за болем у животі?|Что стояло за болью в животе?
 + Ein Mittagessen, das sie nicht mochte.|A lunch she didn't like.|Нелюбий обід.|Нелюбимый обед.
 - Ein Junge, der sie geärgert hatte.|A boy who had been teasing her.|Хлопчик, який її дражнив.|Мальчик, который её дразнил.
@@ -3851,7 +3851,7 @@ S Also briet ich ihn, durfte ihn mir auch noch selbst liefern und gab mir ein gu
 - Sein Lehrling brachte es ihm.|His apprentice brought it to him.|Йому приніс учень.|Ему принёс ученик.
 - Er holte es beim Nachbarn ab.|He picked it up from a neighbor.|Забрав у сусіда.|Забрал у соседа.
 G 422
-S Alle sehen mich mit Gewichten, dabei ist mein wahres Hobby die kleine Eisenbahn im Keller.|Everyone sees me lifting weights, but my real passion is the train set in my basement.|Усі бачать мене з гирями, а моє справжнє захоплення — маленька залізниця в підвалі.|Все видят меня с гирями, а моё настоящее увлечение — маленькая железная дорога в подвале.
+S Alle sehen mich mit Bildern und Vasen, dabei ist mein wahres Hobby die kleine Eisenbahn im Keller.|Everyone sees me with paintings and vases, but my real passion is the train set in my basement.|Усі бачать мене з картинами й вазами, а моє справжнє захоплення — маленька залізниця в підвалі.|Все видят меня с картинами и вазами, а моё настоящее увлечение — маленькая железная дорога в подвале.
 S Einmal musste ich beim Kleben niesen, und der halbe Bausatz vom Bahnhof flog durchs Zimmer.|Once I sneezed while assembling a station, and half the kit flew across the room.|Якось я чхнув, коли клеїв вокзал, і половина деталей розлетілася по кімнаті.|Однажды я чихнул, когда клеил вокзал, и половина деталей разлетелась по комнате.
 S Mein Kurs half mit viel Geduld suchen. Den winzigen Schaffner fand einer erst Tage später im Turnschuh.|My class helped me look, and even the locomotive turned up. The tiny conductor was found days later in a sneaker.|Шукати допомагала вся моя група. Крихітного кондуктора знайшли аж за кілька днів у чиємусь кросівку.|Искать помогала вся моя группа. Крошечного кондуктора нашли только через несколько дней в чьей-то кроссовке.
 ? 2|Wodurch entstand das Chaos?|What caused the mess?|Через що здійнявся хаос?|Из-за чего случился хаос?
@@ -3859,9 +3859,9 @@ S Mein Kurs half mit viel Geduld suchen. Den winzigen Schaffner fand einer erst 
 - Durch einen offenen Fensterflügel.|A window that was open.|Через відчинене вікно.|Из-за открытого окна.
 - Durch eine neugierige Katze.|A curious cat.|Через цікаву кішку.|Из-за любопытной кошки.
 ? 3|Wo war die kleine Figur geblieben?|Where had the little figure gone?|Куди поділася маленька фігурка?|Куда делась маленькая фигурка?
-+ Im Schuh eines Teilnehmers.|Into somebody's gym shoe.|У взуття когось із групи.|В обувь кого-то из группы.
++ Im Schuh eines Teilnehmers.|Into somebody's sneaker.|У взуття когось із групи.|В обувь кого-то из группы.
 - Hinter der Heizung im Keller.|Behind the basement radiator.|За батарею в підвалі.|За батарею в подвале.
-- In der Tasche des Trainers.|Into the coach's own pocket.|У кишеню самого тренера.|В карман самого тренера.
+- In der Tasche des Lehrers.|Into the teacher's own pocket.|У кишеню самого викладача.|В карман самого преподавателя.
 G 423
 S Unser Pferd Frieda blieb jeden Sonntag vor der Bäckerei stehen und wollte keinen Schritt weiter.|Every Sunday our mare Frieda stopped in front of the bakery and refused to take another step.|Наша кобила Фріда щонеділі ставала перед пекарнею — і ні кроку далі.|Наша кобыла Фрида каждое воскресенье вставала перед пекарней — и ни шагу дальше.
 S Ich lockte sie mit Heu und rutschte dabei sogar aus dem Sattel. Sie schaute nur auf die Ladentür.|I pulled the reins, offered her hay, even fell off once. She just shook her mane and stared at the door.|Я вмовляла її, вабила сіном, навіть упала раз. А вона дивилася тільки на двері крамниці.|Я уговаривала её, манила сеном, даже упала раз. А она смотрела только на дверь магазина.
@@ -3918,7 +3918,7 @@ S Die rote Mütze war ich. Ausgerechnet der Polizist im Wagen wurde erst durch s
 + Eine ältere Dame im Wagen|An elderly woman in the car|Літня пані у вагоні|Пожилая дама в вагоне
 - Der Fahrer der U-Bahn|The driver of the train|Машиніст метро|Машинист метро
 - Zwei Freunde der Studentin|Two friends of the student|Двоє друзів студентки|Двое друзей студентки
-? 3|Was war Daniel an der Sache peinlich?|What was embarrassing for Daniel?|Через що Даніелю було ніяково?|Из-за чего Даниэлю было неловко?
+? 3|Was war Jonas an der Sache peinlich?|What was embarrassing for Jonas?|Через що Йонасу було ніяково?|Из-за чего Йонасу было неловко?
 + Er ist Polizist und hatte gezögert|He's a cop and had hesitated|Він поліцейський, але вагався|Он полицейский, но медлил
 - Er hatte die falsche Nummer gewählt|He had dialed the wrong number|Він набрав не той номер|Он набрал не тот номер
 - Er war an der Station ausgestiegen|He had gotten off at the station|Він вийшов на станції|Он вышел на станции
@@ -4055,9 +4055,9 @@ S Mein Chef sah schon den Schaden für die Firma. Dann brachte sie ihren Chor mi
 - Sein Chef erhöhte ihm das Gehalt|His boss gave him a raise|Начальник підвищив йому платню|Начальник повысил ему зарплату
 - Die Zeitung brachte ein Interview|The newspaper ran an interview|Газета надрукувала інтерв'ю|Газета напечатала интервью
 G 439
-S Nachts kam ein Bäcker mit einer Schnittwunde in die Notaufnahme. Unter dem Arm hatte er noch sein Brot.|One night a baker came to the emergency room with a cut finger and a loaf of bread under his arm.|Уночі до приймального відділення прийшов пекар із порізаним пальцем і хлібом під пахвою.|Ночью в приёмное отделение пришёл пекарь с порезанным пальцем и хлебом под мышкой.
-S Er musste stundenlang warten, weil ein Krankenwagen nach dem anderen dringendere Notfälle brachte.|He had to wait for hours because one ambulance after another arrived, sirens and all, with sicker people.|Він чекав кілька годин, бо швидка за швидкою привозила важчих пацієнтів.|Он ждал несколько часов, потому что скорая за скорой привозила более тяжёлых пациентов.
-S Als ich ihn um vier endlich versorgte, war das ganze Wartezimmer satt. Er hatte sein Brot verteilt.|By the time I closed the laceration at 4 a.m., the bleeding had stopped, and he had fed the whole waiting room.|Коли о четвертій я нарешті зашив рану, уся черга була сита: він роздав свій хліб.|Когда в четыре я наконец зашил рану, вся очередь была сыта: он раздал свой хлеб.
+S Nachts fuhren wir einen Bäcker mit einer Schnittwunde in die Notaufnahme. Unter dem Arm hatte er noch sein Brot.|One night we drove a baker to the emergency room. He had a cut finger and a loaf of bread under his arm.|Уночі ми привезли до приймального відділення пекаря з порізаним пальцем і хлібом під пахвою.|Ночью мы привезли в приёмное отделение пекаря с порезанным пальцем и хлебом под мышкой.
+S Er musste stundenlang warten, denn wir brachten mit dem Krankenwagen immer neue und viel dringendere Notfälle.|He had to wait for hours because our ambulance kept arriving, sirens and all, with much sicker people.|Він чекав кілька годин, бо ми швидкою привозили все нових, набагато важчих пацієнтів.|Он ждал несколько часов, потому что мы на скорой привозили всё новых, гораздо более тяжёлых пациентов.
+S Als er um vier endlich an der Reihe war, war das ganze Wartezimmer satt. Er hatte sein Brot verteilt.|By the time they closed the laceration at 4 a.m., the bleeding had stopped, and he had fed the whole waiting room.|Коли о четвертій нарешті дійшла його черга, увесь коридор був ситий: він роздав свій хліб.|Когда в четыре наконец подошла его очередь, весь коридор был сыт: он раздал свой хлеб.
 ? 1|Mit welchem Problem kam der Mann?|What was the man's problem?|З чим прийшов чоловік?|С чем пришёл мужчина?
 + Er hatte sich geschnitten|He had cut himself|Він порізався|Он порезался
 - Er hatte sich verbrannt|He had burned himself|Він обпікся|Он обжёгся
@@ -4163,7 +4163,7 @@ S Die Welle trug ihn bis zum Strand. Er ist nass, stolz und behauptet, der Seehu
 - Seine geduldige Frau am Strand|His patient wife on the beach|Терплячу дружину на березі|Терпеливую жену на берегу
 - Den Verkäufer im Surfladen|The clerk at the surf shop|Продавця в серф-крамниці|Продавца в сёрф-магазине
 G 448
-S Jede Nacht verschwand Futter aus der Tonne hinter meinem Laden. Ich hatte die Ratten in Verdacht.|Every night, pet food vanished from the bin behind my store. I blamed the rats.|Щоночі з бака за моєю крамницею зникав корм. Я підозрював щурів.|Каждую ночь из бака за моим магазином пропадал корм. Я подозревал крыс.
+S Jede Nacht verschwand Futter aus der Tonne hinter dem Affenhaus. Ich hatte die Ratten in Verdacht.|Every night, animal feed vanished from the bin behind the monkey house. I blamed the rats.|Щоночі з бака за мавп'ятником зникав корм. Я підозрював щурів.|Каждую ночь из бака за обезьянником пропадал корм. Я подозревал крыс.
 S Dann stellte ich eine Kamera auf: Ein Waschbär öffnete den Müll, und der Fuchs stand daneben Wache.|So I set up a camera: a raccoon was opening the lid while a fox stood guard beside him.|Тоді я поставив камеру: єнот відкривав кришку, а лисиця стояла поруч на чатах.|Тогда я поставил камеру: енот открывал крышку, а лиса стояла рядом на страже.
 S Jetzt hängt dort ein Schloss. Das Tier probiert nachts die Zahlen durch, zwei von drei stimmen schon.|Now there's a combination lock. That clever nuisance has two of the three numbers right already.|Тепер там замок із кодом. Єнот щоночі добирає цифри, дві з трьох уже правильні.|Теперь там кодовый замок. Енот каждую ночь подбирает цифры, две из трёх уже верные.
 ? 2|Wer steckte hinter den Diebstählen?|Who was behind the thefts?|Хто стояв за крадіжками?|Кто стоял за кражами?
@@ -4173,7 +4173,7 @@ S Jetzt hängt dort ein Schloss. Das Tier probiert nachts die Zahlen durch, zwei
 ? 3|Wie steht es um das Schloss?|What's the situation with the lock?|Що там із замком?|Что там с замком?
 + Der Waschbär hat es bald geknackt|The raccoon will crack it soon|Єнот його от-от відкриє|Енот его вот-вот откроет
 - Der Fuchs hat es durchgebissen|The fox has chewed through it|Лисиця його перегризла|Лиса его перегрызла
-- Der Händler hat den Code vergessen|The owner has forgotten the code|Власник забув код|Владелец забыл код
+- Der Tierpfleger hat den Code vergessen|The zookeeper has forgotten the code|Доглядач забув код|Смотритель забыл код
 G 449
 S Kurz bevor das Dach fertig war, baute eine Amsel ihr Nest mitten im Kran auf meiner Baustelle.|We had almost finished the roof when a blackbird built her nest right in the crane on my site.|Дах був майже готовий, коли дрозд звив гніздо просто на крані мого будмайданчика.|Крыша была почти готова, когда дрозд свил гнездо прямо на кране моей стройки.
 S Vier Wochen stand er still. Der Polier schimpfte, und ich musste alle Gewerke neu koordinieren.|For four weeks it couldn't move. The foreman grumbled, and I had to rebuild the whole schedule.|Чотири тижні кран стояв. Виконроб лаявся, а мені довелося переробляти весь графік.|Четыре недели кран стоял. Прораб ругался, а мне пришлось переделывать весь график.
@@ -4751,17 +4751,17 @@ S Heute füttere ich Fische, statt sie zu braten. Nur meine Frau fragt jeden Fre
 - Der Trubel auf dem Markt.|The bustle of the market.|Метушні на ринку.|Суеты на рынке.
 - Das Geld aus dem Geschäft.|The money from the business.|Грошей із торгівлі.|Денег с торговли.
 G 497
-S Bei schlechtem Wetter kam ein Bergsteiger in meine Hütte. Drei Stunden erzählte er vom Gipfel und von der steilen Wand.|One stormy night a man came into my hut. For three hours he raved about the height, the view, and the sheer rock wall.|У негоду до моєї хатини зайшов альпініст. Три години він розповідав про вершину та стрімку стіну.|В непогоду ко мне в хижину зашёл альпинист. Три часа он рассказывал о вершине и отвесной стене.
-S Nur hing an seinem Seil noch das Preisschild. Ich sagte nichts und stellte ihm eine Suppe hin.|Only the price tag was still on his rope. I didn't say anything and set a bowl of soup in front of him.|От тільки на його мотузці ще висів цінник. Я нічого не сказала й поставила перед ним суп.|Вот только на его верёвке ещё висел ценник. Я ничего не сказала и поставила перед ним суп.
-S Am Morgen gab er zu, dass er mit der Seilbahn gekommen war. Dann ging ich mit ihm klettern, zum ersten Mal in seinem Leben.|In the morning he admitted he'd taken the cable car. So I took him out for a climb, the very first one of his life.|Уранці він зізнався, що приїхав канаткою. Тоді я повела його лазити по скелях — уперше в житті.|Утром он признался, что приехал по канатке. Тогда я повела его лазать по скалам — впервые в жизни.
+S Eines Tages kam ein Bergsteiger in unsere Halle. Eine Stunde lang erzählte er vom Gipfel und von der steilen Wand.|One day a man came into our gym. For an hour he raved about the height, the view, and the sheer rock wall.|Якось до нашого залу зайшов альпініст. Цілу годину він розповідав про вершину та стрімку стіну.|Однажды в наш зал зашёл альпинист. Целый час он рассказывал о вершине и отвесной стене.
+S Nur hing an seinem Seil noch das Preisschild. Ich sagte nichts und stellte ihm einen Tee hin.|Only the price tag was still on his rope. I didn't say anything and set a cup of tea in front of him.|От тільки на його мотузці ще висів цінник. Я нічого не сказала й поставила перед ним чай.|Вот только на его верёвке ещё висел ценник. Я ничего не сказала и поставила перед ним чай.
+S Später gab er zu, dass er immer mit der Seilbahn hochfährt. Dann ging ich mit ihm klettern, zum ersten Mal in seinem Leben.|Later he admitted he always takes the cable car up. So I took him to the wall for a climb, the very first one of his life.|Згодом він зізнався, що завжди їздить нагору канаткою. Тоді я повела його лазити — уперше в житті.|Потом он признался, что всегда ездит наверх по канатке. Тогда я повела его лазать — впервые в жизни.
 ? 2|Was verriet den Gast?|What gave the guest away?|Що видало гостя?|Что выдало гостя?
 + Seine Ausrüstung war ganz neu.|His gear was brand-new.|Його спорядження було зовсім нове.|Его снаряжение было совсем новым.
-- Seine Schuhe waren völlig trocken.|His boots were completely dry.|Його черевики були зовсім сухі.|Его ботинки были совсем сухими.
+- Seine Hände waren ganz weich.|His hands were very soft.|Його руки були дуже ніжні.|Его руки были очень нежными.
 - Seine Fotos waren alle alt.|His photos were all old.|Його фотографії були старі.|Его фотографии были старыми.
 ? 3|Wie endete die Geschichte?|How did the story end?|Чим закінчилася історія?|Чем закончилась история?
 + Er lernte wirklich klettern.|He really did try climbing.|Він справді спробував лазити по скелях.|Он действительно попробовал лазать по скалам.
 - Er reiste heimlich im Dunkeln ab.|He sneaked off in the dark.|Він потай поїхав ще затемна.|Он тайком уехал ещё затемно.
-- Er kaufte der Wirtin ein Seil.|He bought the owner a rope.|Він купив господині мотузку.|Он купил хозяйке верёвку.
+- Er schenkte der Trainerin ein Seil.|He gave the coach a rope.|Він подарував тренерці мотузку.|Он подарил тренеру верёвку.
 G 498
 S Als Kind durfte ich mit Großvater zum Angeln an den See. Wir mussten ganz ruhig sein und stundenlang warten.|My grandfather was a passionate fisherman and took me to the lake. We sat in silence for hours, waiting for a trout.|У дитинстві дідусь брав мене на озеро рибалити. Треба було сидіти тихо й чекати годинами.|В детстве дедушка брал меня на озеро рыбачить. Надо было сидеть тихо и ждать часами.
 S Endlich ein Biss! Er zog und zog, und an der Angelschnur hing sein eigener Hut vom letzten Sommer.|Finally, something on the hook! He pulled and pulled, and his big catch was his own hat from the summer before.|Нарешті клює! Він тягнув і тягнув, а на гачку був його власний капелюх, загублений торік.|Наконец клюёт! Он тянул и тянул, а на крючке была его собственная шляпа, потерянная прошлым летом.
@@ -4847,16 +4847,16 @@ S Der Anker lag noch unten. Also aßen wir auf dem Deck Suppe und nennen das bis
 - Ein Freund fiel ins Wasser.|One friend fell in the water.|Один із друзів упав у воду.|Один из друзей упал в воду.
 - Ein Freund ging wieder heim.|One friend went back home.|Один із друзів пішов додому.|Один из друзей ушёл домой.
 G 505
-S Eine Kundin wollte ein Kleid anprobieren und blieb eine Stunde in der Umkleide. Draußen wartete ihr Mann mit acht Tüten.|A customer went to try on a dress and stayed in the fitting room for an hour. Her husband waited outside with eight bags.|Покупчиня пішла приміряти сукню й просиділа в кабінці годину. Зовні чекав чоловік із вісьмома пакетами.|Покупательница пошла примерить платье и просидела в кабинке час. Снаружи ждал муж с восемью пакетами.
-S Ich klopfte leise. Sie flüsterte: „Das ist der einzige ruhige Ort beim ganzen Einkaufsbummel!“|I knocked softly. "I'm just looking for some peace," she whispered. "This is the only quiet spot in the whole mall!"|Я тихенько постукала. Вона прошепотіла: «Це єдине спокійне місце за весь день покупок!»|Я тихонько постучала. Она прошептала: «Это единственное спокойное место за весь день покупок!»
+S Eine Kundin wollte nur eine Brille anprobieren und blieb eine Stunde vor dem Spiegel sitzen. Draußen wartete ihr Mann mit acht Tüten.|A customer just wanted to try on some glasses and sat in front of the mirror for an hour. Her husband waited outside with eight bags.|Покупчиня хотіла лише приміряти окуляри й просиділа перед дзеркалом годину. Надворі чекав чоловік із вісьмома пакетами.|Покупательница хотела только примерить очки и просидела перед зеркалом час. На улице ждал муж с восемью пакетами.
+S Ich fragte leise, ob ich helfen kann. Sie flüsterte: „Das ist der einzige ruhige Ort beim ganzen Einkaufsbummel!“|I quietly asked if she needed help. "I'm just looking for some peace," she whispered. "This is the only quiet spot in the whole mall!"|Я тихенько спитала, чи допомогти. Вона прошепотіла: «Це єдине спокійне місце за весь день покупок!»|Я тихонько спросила, не помочь ли. Она прошептала: «Это единственное спокойное место за весь день покупок!»
 S Ich brachte ihr einen Tee. An der Kasse war sie nie, aber sie kommt jetzt jeden Samstag, auch ohne Angebot.|I brought her tea. She's never bought a thing in my store, but she comes every Saturday now, whether we're on sale or not.|Я принесла їй чаю. Вона так нічого й не купила, зате приходить щосуботи, навіть коли нема знижок.|Я принесла ей чаю. Она так ничего и не купила, зато приходит каждую субботу, даже когда нет скидок.
 ? 2|Warum blieb die Kundin so lange?|Why did the customer stay so long?|Чому покупчиня сиділа так довго?|Почему покупательница сидела так долго?
 + Sie brauchte eine Pause.|She needed a break.|Їй потрібен був перепочинок.|Ей нужна была передышка.
-- Der Reißverschluss klemmte.|The zipper was stuck.|Заїла блискавка.|Заела молния.
+- Alle Brillen waren zu groß.|All the glasses were too big.|Усі окуляри були завеликі.|Все очки были велики.
 - Sie telefonierte mit einer Freundin.|She was on the phone with a friend.|Вона говорила телефоном із подругою.|Она говорила по телефону с подругой.
 ? 3|Was hat sie bisher gekauft?|What has she bought so far?|Що вона досі купила?|Что она до сих пор купила?
 + Kein einziges Stück.|Not a single item.|Жодної речі.|Ни одной вещи.
-- Nur das erste Kleid.|Just the first dress.|Лише ту першу сукню.|Только то первое платье.
+- Nur die erste Brille.|Just the first pair of glasses.|Лише ті перші окуляри.|Только те первые очки.
 - Jede Woche einen Schal.|A scarf every week.|Щотижня по шарфу.|Каждую неделю по шарфу.
 G 506
 S Als Praktikant beim Radio machte ich die Nachtsendung mit dem Wetter. Im ganzen Sender war außer mir kein Mensch.|As an intern in public broadcasting, I did the late radio newscast with the weather. I was the only one in the building.|Стажером на радіо я вів нічний випуск із погодою. На всій станції, крім мене, не було ні душі.|Стажёром на радио я вёл ночной выпуск с погодой. На всей станции, кроме меня, не было ни души.
@@ -5418,7 +5418,7 @@ S Mit viel Hilfe wurde Mutter gesund, und wir zogen heim. Die Frau bekommt bis h
 + Sein Tier bei sich zu haben.|Having his pet with him.|Щоб улюбленець був поруч.|Чтобы питомец был рядом.
 - Ein eigenes Zimmer zu bekommen.|Getting a room of his own.|Мати власну кімнату.|Иметь собственную комнату.
 - Die Schule nicht zu wechseln.|Not having to change schools.|Не міняти школи.|Не менять школу.
-? 3|Wie zeigt Herr Brandt seinen Dank?|How does Mr. Brandt show his thanks?|Як пан Брандт дякує?|Как господин Брандт благодарит?
+? 3|Wie zeigt Dr. Klein seinen Dank?|How does Dr. Klein show his thanks?|Як доктор Кляйн дякує?|Как доктор Кляйн благодарит?
 + Er schickt jedes Jahr Post.|He sends mail every year.|Щороку шле поштою вітання.|Каждый год шлёт по почте поздравление.
 - Er bringt sonntags Blumen.|He brings flowers on Sundays.|Приносить квіти щонеділі.|Приносит цветы по воскресеньям.
 - Er arbeitet heute im Amt.|He works at the agency now.|Сам працює в тій службі.|Сам работает в той службе.
@@ -5544,8 +5544,8 @@ S Ich war beleidigt. Ein Jahr später gewann ich mit genau dieser Idee in zwei Z
 - Der Text passte nun in die Zeitung.|The text now fit in the newspaper.|Текст тепер умістився в газету.|Текст теперь поместился в газету.
 G 563
 S Vor Jahren stellte mir ein Gründerteam seine Idee vor: einen Regenschirm, der sich meldet, wenn man ihn irgendwo vergisst.|Years ago two young founders came to me with an innovative pitch: an umbrella that calls you when you leave it behind.|Багато років тому молоді засновники показали мені свою ідею: парасольку, яка озивається, якщо її десь забути.|Много лет назад молодые основатели показали мне свою идею: зонт, который подаёт голос, если его где-то забыть.
-S Ich hielt den Markt für zu klein und das Risiko für zu groß und wollte keinen Cent in die Firma investieren.|I didn't think the business model was viable, so I told them to find another investor and didn't put in a cent.|Я вважав цю справу надто ризикованою й не вклав жодного цента.|Я счёл это дело слишком рискованным и не вложил ни цента.
-S Heute verkaufen sie in acht Ländern. Den Gewinn machen andere, und ich habe gestern meinen fünften Schirm im Zug vergessen.|Today the venture sells in eight countries. And yesterday I left my fifth ordinary umbrella on the train.|Сьогодні вони продають у восьми країнах. А я вчора забув у потязі свою п'яту звичайну парасольку.|Сегодня они продают в восьми странах. А я вчера забыл в поезде свой пятый обычный зонт.
+S Ich hielt den Markt für zu klein und das Risiko für zu groß und wollte keinen Cent in die Firma investieren.|I didn't think the business model was viable, so I told them to find another investor and didn't put in a cent.|Я вважала цю справу надто ризикованою й не вклала жодного цента.|Я сочла это дело слишком рискованным и не вложила ни цента.
+S Heute verkaufen sie in acht Ländern. Den Gewinn machen andere, und ich habe gestern meinen fünften Schirm im Zug vergessen.|Today the venture sells in eight countries. And yesterday I left my fifth ordinary umbrella on the train.|Сьогодні вони продають у восьми країнах. А я вчора забула у потязі свою п'яту звичайну парасольку.|Сегодня они продают в восьми странах. А я вчера забыла в поезде свой пятый обычный зонт.
 ? 1|Welches Produkt stellten die jungen Leute vor?|What product did the young people present?|Який виріб представили молоді люди?|Какое изделие представили молодые люди?
 + Einen Schirm, der sich bemerkbar macht|An umbrella that gets your attention|Парасольку, яка нагадує про себе|Зонт, который напоминает о себе
 - Einen Koffer, der selbst fährt|A suitcase that drives itself|Валізу, яка їздить сама|Чемодан, который ездит сам
@@ -6420,13 +6420,13 @@ S Es hängt noch heute in meinem Büro. Dreimal im Jahr will es jemand kaufen, a
 - Es war viel zu klein.|It was much too small.|Він був надто малий.|Он был слишком маленький.
 G 636
 S Ich setzte meiner Oma die VR-Brille auf und zeigte ihr die virtuelle Straße ihrer Kindheit.|I put the headset on my grandma and showed her the street where she grew up, in virtual reality.|Я надягнув бабусі VR-окуляри й показав їй віртуальну вулицю її дитинства.|Я надел бабушке VR-очки и показал ей виртуальную улицу её детства.
-S Mir wurde schon vom Zusehen schwindelig, sie aber spazierte durch die Werkstatt und grüßte alte Nachbarn.|I got motion sickness just from watching, but she strolled through the simulation, greeting old neighbors.|Мені запаморочилося вже від самого споглядання, а вона прогулювалася й віталася зі старими сусідами.|У меня закружилась голова уже от одного вида, а она прогуливалась и здоровалась со старыми соседями.
+S Mir wurde schon vom Zusehen schwindelig, sie aber spazierte durch die Halle und grüßte alte Nachbarn.|I got motion sickness just from watching, but she strolled through the simulation, greeting old neighbors.|Мені запаморочилося вже від самого споглядання, а вона прогулювалася й віталася зі старими сусідами.|У меня закружилась голова уже от одного вида, а она прогуливалась и здоровалась со старыми соседями.
 S Dann wollte sie auf einer Bank ausruhen, die nicht echt war. Seitdem trage ich ihr einen Stuhl hinterher.|Then she tried to rest on a bench that only existed virtually. Now I follow her around with a chair.|Потім вона захотіла присісти на лавку, якої насправді не було. Відтоді я ходжу за нею зі стільцем.|Потом она захотела присесть на скамейку, которой на самом деле не было. С тех пор я хожу за ней со стулом.
 ? 1|Was sah die Großmutter durch die Brille?|What did his grandmother see in the headset?|Що бабуся побачила в окулярах?|Что бабушка увидела в очках?
 + Den Ort, wo sie aufwuchs.|The place where she grew up.|Місце, де вона виросла.|Место, где она выросла.
 - Den Mond aus der Nähe.|The moon up close.|Місяць зблизька.|Луну вблизи.
 - Das Meer voller Delfine.|An ocean full of dolphins.|Море, повне дельфінів.|Море, полное дельфинов.
-? 3|Warum hat Tim jetzt einen Stuhl dabei?|Why does Tim carry a chair now?|Навіщо Тімові тепер стілець?|Зачем Тиму теперь стул?
+? 3|Warum hat Felix jetzt einen Stuhl dabei?|Why does Felix carry a chair now?|Навіщо Феліксові тепер стілець?|Зачем Феликсу теперь стул?
 + Seine Oma wollte sich ins Leere setzen.|His grandma tried to sit on thin air.|Бабуся хотіла сісти в порожнечу.|Бабушка хотела сесть в пустоту.
 - Seine Oma kommt nicht an das Regal.|His grandma can't reach the shelf.|Бабуся не дістає до полиці.|Бабушка не достаёт до полки.
 - Seine Oma schläft beim Spielen ein.|His grandma falls asleep while playing.|Бабуся засинає під час гри.|Бабушка засыпает во время игры.
@@ -6455,14 +6455,14 @@ S Neulich lud ich meine Mutter in ein teures Restaurant ein. Sie las lange die K
 - Das teuerste Gericht der Karte.|The most expensive dish they had.|Найдорожчу страву в меню.|Самое дорогое блюдо в меню.
 - Nur ein Glas Leitungswasser.|Just a glass of tap water.|Лише склянку води з-під крана.|Только стакан воды из-под крана.
 G 639
-S Eine Patientin, neunzig Jahre alt, trainierte nach einem Sturz ihr Gleichgewicht, aber nur zu Tangomusik.|A ninety-year-old patient of mine, still wobbly after breaking her hip, would only do her exercises to tango music.|Одна моя пацієнтка, дев’яносторічна, тренувала рівновагу після падіння тільки під танго.|Одна моя пациентка, девяностолетняя, тренировала равновесие после падения только под танго.
+S Eine Bewohnerin, neunzig Jahre alt, trainierte nach einem Sturz ihr Gleichgewicht, aber nur zu Tangomusik.|A ninety-year-old resident here, still wobbly after breaking her hip, would only do her exercises to tango music.|Одна наша мешканка, дев’яносторічна, тренувала рівновагу після падіння тільки під танго.|Одна наша жительница, девяностолетняя, тренировала равновесие после падения только под танго.
 S Sie wollte ohne Stock zur Hochzeit ihres Enkels gehen, und jeden Morgen hörte man sie auf der Treppe zählen.|She wanted to walk into her grandson's wedding without a cane. Every morning she counted steps, one hand on the rail.|Вона хотіла прийти на весілля онука без палиці, і щоранку було чути, як вона рахує сходинки.|Она хотела прийти на свадьбу внука без палочки, и каждое утро было слышно, как она считает ступеньки.
-S Im Mai bekam ich ein Foto: Sie tanzt, und der Bräutigam sitzt erschöpft daneben. Ihm ist schwindelig.|In May a photo arrived: she's dancing without a single stumble, and the groom is sitting there exhausted.|У травні я отримав фото: вона танцює, а виснажений наречений сидить поруч.|В мае я получил фото: она танцует, а измученный жених сидит рядом.
-? 2|Wofür trainierte die Patientin?|What was the patient training for?|Заради чого пацієнтка тренувалася?|Ради чего пациентка тренировалась?
+S Im Mai bekam ich ein Foto: Sie tanzt, und der Bräutigam sitzt erschöpft daneben. Ihm ist schwindelig.|In May a photo arrived: she's dancing without a single stumble, and the groom is sitting there exhausted.|У травні я отримала фото: вона танцює, а виснажений наречений сидить поруч.|В мае я получила фото: она танцует, а измученный жених сидит рядом.
+? 2|Wofür trainierte die alte Dame?|What was the old lady training for?|Заради чого старенька тренувалася?|Ради чего старушка тренировалась?
 + Für ein Fest in der Familie.|For a family celebration.|Заради родинного свята.|Ради семейного праздника.
 - Für eine Reise ans Meer.|For a trip to the ocean.|Заради поїздки до моря.|Ради поездки к морю.
 - Für einen Auftritt im Theater.|For a performance at a theater.|Заради виступу в театрі.|Ради выступления в театре.
-? 3|Was sah Dr. Weber auf dem Foto?|What did Dr. Weber see in the photo?|Що доктор Вебер побачив на фото?|Что доктор Вебер увидел на фото?
+? 3|Was sah Karin auf dem Foto?|What did Karin see in the photo?|Що Карін побачила на фото?|Что Карин увидела на фото?
 + Die Oma war fitter als der Enkel.|Grandma had more energy than her grandson.|Бабуся була бадьоріша за онука.|Бабушка была бодрее внука.
 - Die Oma saß neben der Musik.|Grandma was sitting next to the band.|Бабуся сиділа поруч із музикантами.|Бабушка сидела рядом с музыкантами.
 - Die Oma trug eine neue Brille.|Grandma was wearing new glasses.|Бабуся була в нових окулярах.|Бабушка была в новых очках.
@@ -6503,7 +6503,7 @@ S Im letzten Brief stand, Tante Hilde gehe endlich wieder im Park spazieren. Ich
 - Als Grund, Pakete zu schicken.|As a reason to send packages.|Як привід надсилати посилки.|Как повод отправлять посылки.
 - Als Ausrede für einen Besuch.|As an excuse for a visit.|Як привід приїхати в гості.|Как повод приехать в гости.
 G 643
-S Ein unruhiges Kind aus meiner Gruppe vergaß jede Woche etwas: die Mütze, die Schuhe, einmal sogar den kleinen Bruder.|A restless boy in my group forgot something every week: his hat, his shoes, once even his little brother.|Непосидючий хлопчик із моєї групи щотижня щось забував: шапку, черевики, а якось навіть молодшого брата.|Непоседливый мальчик из моей группы каждую неделю что-то забывал: шапку, ботинки, а однажды даже младшего брата.
+S Ein unruhiges Kind aus meiner Praxis vergaß jede Woche etwas: die Mütze, die Schuhe, einmal sogar den kleinen Bruder.|A restless boy at my practice forgot something every week: his hat, his shoes, once even his little brother.|Непосидючий хлопчик, мій пацієнт, щотижня щось забував: шапку, черевики, а якось навіть молодшого брата.|Непоседливый мальчик, мой пациент, каждую неделю что-то забывал: шапку, ботинки, а однажды даже младшего брата.
 S Listen lenkten ihn nur ab. Also malten wir seine Sachen als Monster, die alle nach Hause wollen, und das half.|A to-do list only distracted him, so we drew his things as little monsters who all want to go home. He could focus on that.|Списки його лише відволікали, тож ми намалювали його речі як монстриків, які хочуть додому.|Списки его только отвлекали, поэтому мы нарисовали его вещи как монстриков, которые хотят домой.
 S Nun achtet er sehr auf Ordnung, vor allem auf meine: Schon zweimal fand er meinen Schlüssel schneller als ich.|Now he pays close attention to things, especially mine: twice already he's found my keys before I even missed them.|Тепер він дуже уважний, особливо до моїх речей: уже двічі знайшов мої ключі раніше за мене.|Теперь он очень внимателен, особенно к моим вещам: уже дважды нашёл мои ключи раньше меня.
 ? 1|Wen vergaß der Junge einmal?|Who did the boy forget once?|Кого хлопчик якось забув?|Кого мальчик однажды забыл?
@@ -6643,9 +6643,9 @@ S Ein Beamter holte schließlich Werkzeug und meinte, einen so sicheren Pass hab
 - In einem Paar dicker Socken.|In a pair of thick socks.|У парі товстих шкарпеток.|В паре толстых носков.
 - In einer leeren Teedose.|In an empty tea tin.|У порожній бляшанці з-під чаю.|В пустой банке из-под чая.
 ? 2|Was war das Problem an der Grenze?|What was the problem at the border?|Яка проблема виникла на кордоні?|Какая проблема возникла на границе?
-+ Franzi kam nicht an ihren Pass.|Franzi couldn't get to her passport.|Франці не могла дістати паспорт.|Франци не могла достать паспорт.
-- Franzis Pass war abgelaufen.|Franzi's passport had expired.|Паспорт Франці був прострочений.|Паспорт Франци был просрочен.
-- Franzis Rad wurde gestohlen.|Franzi's bike got stolen.|У Франці вкрали велосипед.|У Франци украли велосипед.
++ Frau Aydin kam nicht an ihren Pass.|Ms. Aydin couldn't get to her passport.|Пані Айдин не могла дістати паспорт.|Госпожа Айдын не могла достать паспорт.
+- Frau Aydins Pass war abgelaufen.|Ms. Aydin's passport had expired.|Паспорт пані Айдин був прострочений.|Паспорт госпожи Айдын был просрочен.
+- Frau Aydins Rad wurde gestohlen.|Ms. Aydin's bike got stolen.|У пані Айдин вкрали велосипед.|У госпожи Айдын украли велосипед.
 G 655
 S Mit zwanzig sparte ich für eine Operation, weil mir meine Nase im Spiegel riesig vorkam.|At twenty I was saving up for a nose job, because it was all I could see when I looked at my face.|У двадцять я збирала на операцію, бо мій ніс у дзеркалі здавався мені величезним.|В двадцать я копила на операцию, потому что мой нос в зеркале казался мне огромным.
 S Einen Tag vor dem Termin beim Arzt fand ich ein Foto: Meine Uroma hatte genau dieselbe Nase und strahlte.|The day before I saw the surgeon, I found a photo: my great-grandma had the exact same nose, and she was beaming.|За день до візиту до хірурга я знайшла фото: у прабабусі був точнісінько такий самий ніс, і вона сяяла.|За день до визита к хирургу я нашла фото: у прабабушки был точно такой же нос, и она сияла.
@@ -6719,7 +6719,7 @@ S Es war das schlechteste. Eine Woche später kam es per Post zurück, mit einer
 - Sie passte nicht an seine Wand.|It didn't fit on his wall.|Вона не вмістилася на стіні.|Она не поместилась на стене.
 - Sie gehörte einem Freund von ihm.|It belonged to a friend of his.|Вона належала його другові.|Она принадлежала его другу.
 G 661
-S Eine Firma wollte unserer Werkstatt Kameras schenken, angeblich nur, damit wir uns sicher fühlen.|A company offered our workshop free surveillance cameras, supposedly just to make us feel safe.|Одна фірма хотіла подарувати нашій майстерні камери — нібито лише для нашої безпеки.|Одна фирма хотела подарить нашей мастерской камеры — якобы только для нашей безопасности.
+S Eine Firma wollte unserem Rechenzentrum Kameras schenken, angeblich nur, damit wir uns sicher fühlen.|A company offered our workshop free surveillance cameras, supposedly just to make us feel safe.|Одна фірма хотіла подарувати нашій майстерні камери — нібито лише для нашої безпеки.|Одна фирма хотела подарить нашей мастерской камеры — якобы только для нашей безопасности.
 S Ich las das Kleingedruckte. Auf Seite 39 stand, dass die Firma unsere Gesichter erkennen und private Daten verkaufen darf.|I read the fine print. Page 39 said the company could use facial recognition and sell our personal data.|Я прочитав дрібний шрифт. На сторінці 39 було сказано, що фірма може розпізнавати наші обличчя й продавати особисті дані.|Я прочитал мелкий шрифт. На странице 39 было сказано, что фирма может распознавать наши лица и продавать личные данные.
 S Wir lehnten ab und malten zwei große Augen an die Wand. Sie überwachen niemanden, aber seitdem spült jeder seine Tasse.|We turned them down and painted two big eyes on the wall. Our privacy is safe, and yet everyone washes their mug now.|Ми відмовилися й намалювали на стіні двоє великих очей. Вони ні за ким не стежать, але відтоді кожен миє свою чашку.|Мы отказались и нарисовали на стене два больших глаза. Они ни за кем не следят, но с тех пор каждый моет свою чашку.
 ? 2|Was entdeckte Tim im Vertrag?|What did Tim discover in the contract?|Що Тім виявив у договорі?|Что Тим обнаружил в договоре?
@@ -6829,14 +6829,14 @@ S Im Dorf sagte ich es stolz zur Verkäuferin. Es hieß aber „noch eine Gurke�
 G 670
 S Ich zählte für die Wissenschaft eine Stunde lang jeden Vogel im Park und meldete per App einen sehr seltenen.|As a citizen scientist, I logged every bird in the park for an hour, including a very rare one.|Я заради науки годину рахував птахів у парку й повідомив про одного дуже рідкісного.|Я ради науки час считал птиц в парке и сообщил об одной очень редкой.
 S Zwei Forscher reisten mit riesigen Fernrohren an und beobachteten drei Stunden lang frierend denselben Ast.|Two researchers drove in with huge telescopes and a field guide and spent three freezing hours watching one branch.|Приїхали двоє дослідників із величезними підзорними трубами й три години мерзли, дивлячись на одну гілку.|Приехали двое исследователей с огромными подзорными трубами и три часа мёрзли, глядя на одну ветку.
-S Die blaue Sensation war ein Wellensittich, entflogen aus meinem eigenen Laden. Freiwillig kam er nicht zurück.|My great observation turned out to be a blue parakeet, escaped from my own store. Not my finest hour in science.|Блакитна сенсація виявилася папужкою, що втік із моєї ж крамниці.|Голубая сенсация оказалась попугайчиком, который сбежал из моего же магазина.
+S Die blaue Sensation war ein Wellensittich, entflogen aus unserem eigenen Vogelhaus. Freiwillig kam er nicht zurück.|My great observation turned out to be a blue parakeet, escaped from our own birdhouse at the zoo. Not my finest hour in science.|Блакитна сенсація виявилася папужкою, що втік із нашого ж пташника.|Голубая сенсация оказалась попугайчиком, который сбежал из нашего же птичника.
 ? 2|Wer kam wegen der Meldung in den Park?|Who came to the park because of the report?|Хто приїхав у парк через це повідомлення?|Кто приехал в парк из-за этого сообщения?
 + Zwei Fachleute mit Fernrohren.|Two experts with telescopes.|Двоє фахівців із трубами.|Двое специалистов с трубами.
 - Eine Schulklasse mit Kameras.|A school class with cameras.|Шкільний клас із камерами.|Школьный класс с камерами.
 - Ein Team vom Fernsehen.|A crew from a TV station.|Група з телебачення.|Группа с телевидения.
 ? 3|Woher stammte der seltene Vogel?|Where was the rare bird from?|Звідки був рідкісний птах?|Откуда была редкая птица?
-+ Aus Herrn Kofis Geschäft.|From Mr. Kofi's store.|З крамниці пана Кофі.|Из магазина господина Кофи.
-- Aus einem Zoo in der Nähe.|From a zoo nearby.|Із сусіднього зоопарку.|Из соседнего зоопарка.
++ Aus Jakobs Vogelhaus.|From Jakob's birdhouse.|Із пташника Якоба.|Из птичника Якоба.
+- Aus einem Laden in der Nähe.|From a pet store nearby.|Із сусідньої крамниці.|Из соседнего магазина.
 - Aus einem fernen Land im Süden.|From a faraway southern country.|З далекої південної країни.|Из далёкой южной страны.
 G 671
 S Eine Woche lang wollte ich auf Zucker verzichten, was in einem eigenen Café voller Torten ziemlich mutig ist.|I wanted to do without sugar for a week, which takes willpower when you own a café full of cakes.|Я хотів тиждень обійтися без цукру, що досить сміливо, коли в тебе власне кафе з тортами.|Я хотел неделю обойтись без сахара, что довольно смело, когда у тебя собственное кафе с тортами.
@@ -6947,10 +6947,10 @@ S Mein Chef war nicht böse. Diese Technik kenne er, sagte er: Ihn habe sie alle
 - Er hatte an dem Tag frei.|He had that day off.|У нього був вихідний.|У него был выходной.
 - Er hatte das Auto programmiert.|He had programmed the car.|Він сам програмував авто.|Он сам программировал машину.
 G 680
-S Eine Kundin über achtzig kaufte jeden Monat meine teuerste Faltencreme. Also fragte ich sie, ob sie wirke.|A customer over eighty bought my most expensive wrinkle cream every month. So I asked her if it worked.|Клієнтка, якій за вісімдесят, щомісяця купувала мій найдорожчий крем від зморшок. Я спитала, чи він діє.|Клиентка, которой за восемьдесят, каждый месяц покупала мой самый дорогой крем от морщин. Я спросила, действует ли он.
+S Eine Bewohnerin über achtzig bestellte jeden Monat die teuerste Faltencreme. Also fragte ich sie, ob sie wirke.|A resident over eighty ordered the most expensive wrinkle cream every month. So I asked her if it worked.|Мешканка, якій за вісімдесят, щомісяця замовляла найдорожчий крем від зморшок. Я спитала, чи він діє.|Жительница, которой за восемьдесят, каждый месяц заказывала самый дорогой крем от морщин. Я спросила, действует ли он.
 S „Und wie!“, sagte sie und hob ihre alte Ledertasche hoch. „Sehen Sie? Sie sieht aus wie neu.“|"Best moisturizer ever!" she said, holding up her old leather purse. "Look at it. It doesn't look its age at all."|«Ще й як!» — сказала вона й підняла свою стару шкіряну сумку. «Бачите? Як нова».|«Ещё как!» — сказала она и подняла свою старую кожаную сумку. «Видите? Как новая».
 S Für die eigene Haut, verriet sie, nehme sie nur drei Dinge: Schlaf, Kirschkuchen und einen schlecht beleuchteten Spiegel.|And her own beauty secret? No cosmetics, no hair dye. Just sleep, cherry pie, and a badly lit mirror.|А для себе, зізналася вона, має три засоби: сон, вишневий пиріг і погано освітлене дзеркало.|А для себя, призналась она, у неё три средства: сон, вишнёвый пирог и плохо освещённое зеркало.
-? 2|Wofür benutzte die Kundin die Creme?|What did the customer use the cream for?|Для чого клієнтка брала крем?|Для чего клиентка брала крем?
+? 2|Wofür benutzte die alte Dame die Creme?|What did the old lady use the cream for?|Для чого старенька брала крем?|Для чего старушка брала крем?
 + Für ihre Handtasche.|For her purse.|Для своєї сумочки.|Для своей сумочки.
 - Für ihre müden Füße.|For her tired feet.|Для втомлених ніг.|Для уставших ног.
 - Für ihren alten Hund.|For her old dog.|Для свого старого собаки.|Для своей старой собаки.
@@ -7344,13 +7344,13 @@ S Sie antwortete: Alle haben richtig übersetzt. Er schneidet Zwiebeln und denkt
 - Die Seite war ein Druckfehler.|The page was a printing error.|То був друкарський брак.|Это был типографский брак.
 G 713
 S In der Wirtschaftskrise 2008 habe ich meine Arbeit bei der Bank verloren, nach vierzehn Jahren, an einem Freitag.|In the crisis of 2008 my bank collapsed, and I was jobless after fourteen years, on a Friday.|Під час кризи 2008 року я втратила роботу в банку, після чотирнадцяти років, у п'ятницю.|Во время кризиса 2008 года я потеряла работу в банке, после четырнадцати лет, в пятницу.
-S Voller Angst ums Geld ging ich in diesen Paketshop. Der Chef sah meine Kiste und fragte, ob ich am Montag anfangen kann.|It felt like a disaster. I carried my box into this shop, and the owner asked if I could start on Monday.|Налякана, я зайшла з коробкою до цього пункту посилок. Господар спитав, чи можу я вийти в понеділок.|Напуганная, я зашла с коробкой в этот пункт посылок. Хозяин спросил, могу ли я выйти в понедельник.
-S Mein erstes Paket ging an meinen alten Direktor: ein Ratgeber über das Sparen. Ich habe besonders freundlich gelächelt.|My first package was for my old director: a guidebook called "How Not to Go Bankrupt." I gave him my nicest smile.|Моя перша посилка була для колишнього директора: порадник про гроші. Усміхалася я особливо привітно.|Моя первая посылка была для бывшего директора: пособие о деньгах. Улыбалась я особенно приветливо.
-? 2|Wie fand Frau Nowak die neue Stelle?|How did Mrs. Nowak find her new job?|Як пані Новак знайшла нову роботу?|Как госпожа Новак нашла новую работу?
-+ Sie wurde im Laden spontan gefragt.|She was asked on the spot in a store.|Їй одразу запропонували в крамниці.|Ей сразу предложили в магазине.
+S Voller Angst ums Geld trug ich meine Kiste über die Straße. Vor der Börse fragte mich eine Frau, ob ich am Montag anfangen kann.|It felt like a disaster. I was carrying my box down the street when a woman outside the stock exchange asked if I could start on Monday.|Налякана, я несла свою коробку вулицею. Біля біржі якась жінка спитала, чи можу я вийти в понеділок.|Напуганная, я несла свою коробку по улице. У биржи какая-то женщина спросила, могу ли я выйти в понедельник.
+S Mein erster Brief ging an meinen alten Direktor, zusammen mit einem Ratgeber über das Sparen. Unterschrieben habe ich besonders schön.|My first letter went to my old director, along with a guidebook called "How Not to Go Bankrupt." I signed it very neatly.|Мій перший лист отримав колишній директор, разом із порадником про гроші. Підписала я його особливо гарно.|Моё первое письмо получил бывший директор, вместе с пособием о деньгах. Подписала я его особенно красиво.
+? 2|Wie fand Frau Hartmann die neue Stelle?|How did Mrs. Hartman find her new job?|Як пані Гартман знайшла нову роботу?|Как госпожа Хартман нашла новую работу?
++ Sie wurde auf der Straße spontan gefragt.|She was asked on the spot in the street.|Їй одразу запропонували на вулиці.|Ей сразу предложили на улице.
 - Sie las eine Anzeige in der Zeitung.|She read an ad in the newspaper.|Вона прочитала оголошення в газеті.|Она прочитала объявление в газете.
 - Sie wurde von einer Freundin empfohlen.|She was recommended by a friend.|Її порадила подруга.|Её посоветовала подруга.
-? 3|Wer bekam das erste Paket von ihr?|Who got her very first package?|Хто отримав від неї першу посилку?|Кто получил от неё первую посылку?
+? 3|Wer bekam den ersten Brief von ihr?|Who got her very first letter?|Хто отримав від неї перший лист?|Кто получил от неё первое письмо?
 + ihr früherer Chef|her former boss|її колишній начальник|её бывший начальник
 - ihr kranker Nachbar|her sick neighbor|її хворий сусід|её больной сосед
 - ihr jüngster Sohn|her youngest son|її наймолодший син|её младший сын
@@ -7682,7 +7682,7 @@ G 741
 S Bei einem Quiz im Dorfgasthof saß ich im Team der Klugen: zwei Lehrer, ein Arzt und ich. Allgemeinwissen war unser Hobby.|At a quiz night in the village inn, I was on the smart team: two teachers, a doctor, me, and an encyclopedia's worth of knowledge.|На вікторині в сільському шинку я була в команді розумників: двоє вчителів, лікар і я.|На викторине в деревенском трактире я была в команде умников: двое учителей, врач и я.
 S Wir wussten jede Antwort, von der Hauptstadt der Mongolei bis zum siebten Planeten. Dann kam die letzte Frage.|We knew everything, from geography to astronomy, even the seventh planet. Then came the last question.|Ми знали все: від столиці Монголії до сьомої планети. А тоді прозвучало останнє запитання.|Мы знали всё: от столицы Монголии до седьмой планеты. А потом прозвучал последний вопрос.
 S Was kostet nebenan ein Liter Milch? Niemand von uns hatte eine Ahnung. Gewonnen haben die Lehrlinge vom Supermarkt.|How much is a gallon of milk next door? Trivial, but all we could say was "I don't know." The supermarket trainees won.|Скільки коштує молоко в крамниці поруч? Ніхто з нас не знав. Перемогли практиканти із супермаркету.|Сколько стоит молоко в магазине рядом? Никто из нас не знал. Победили практиканты из супермаркета.
-? 1|Wer saß mit Frau Peters am Tisch?|Who sat at the table with Mrs. Peters?|Хто сидів за столом із пані Петерс?|Кто сидел за столом с госпожой Петерс?
+? 1|Wer saß mit Herrn Stern am Tisch?|Who sat at the table with Mr. Stern?|Хто сидів за столом із паном Штерном?|Кто сидел за столом с господином Штерном?
 + lauter studierte Leute|nothing but college graduates|самі люди з вищою освітою|сплошь люди с высшим образованием
 - lauter junge Sportler|nothing but young athletes|самі молоді спортсмени|сплошь молодые спортсмены
 - lauter alte Bauern|nothing but old farmers|самі старі селяни|сплошь старые крестьяне
@@ -7706,7 +7706,7 @@ G 743
 S Als junger Kellner wollte ich Charisma haben. Wochenlang übte ich vor dem Spiegel: tiefe Stimme, fester Blick, halbes Lächeln.|As a young waiter I wanted charisma. For weeks I practiced in the mirror: deep voice, firm gaze, half a smirk.|Молодим офіціантом я мріяв про харизму. Тижнями тренувався перед дзеркалом: низький голос, твердий погляд, півусмішка.|Молодым официантом я мечтал о харизме. Неделями тренировался перед зеркалом: низкий голос, твёрдый взгляд, полуулыбка.
 S Die Wirkung war enorm. Die erste Dame fragte besorgt, ob ich Zahnschmerzen habe, und gab mir eine Tablette.|My new presence had quite an effect. The first lady I served asked if I had a toothache and gave me a pill.|Ефект був величезний. Перша ж пані стурбовано спитала, чи не болить у мене зуб, і дала таблетку.|Эффект был огромный. Первая же дама обеспокоенно спросила, не болит ли у меня зуб, и дала таблетку.
 S Vor Schreck ließ ich das Tablett fallen und musste lachen. Seitdem sagen alle, ich habe so eine sympathische Ausstrahlung.|I was so startled that I dropped my tray, lost all my poise, and laughed. Ever since, people have called me charismatic.|З переляку я впустив тацю й розсміявся. Відтоді всі кажуть, що я такий чарівний.|С перепугу я уронил поднос и рассмеялся. С тех пор все говорят, что я такой обаятельный.
-? 1|Was trainierte Herr Lang zu Hause?|What did Mr. Lang practice at home?|Що пан Ланг тренував удома?|Что господин Ланг тренировал дома?
+? 1|Was trainierte Oskar zu Hause?|What did Oskar practice at home?|Що Оскар тренував удома?|Что Оскар тренировал дома?
 + einen eindrucksvollen Auftritt|making a strong impression|як справляти враження|как производить впечатление
 - das Tragen von vier Tellern|carrying four plates at once|як носити чотири тарілки|как носить четыре тарелки
 - das Rechnen ohne Zettel|adding up bills in his head|як рахувати без папірця|как считать без бумажки
@@ -7763,11 +7763,11 @@ S Statt am Strand war ich den Sommer hier und mähte den Rasen. So wurde ich Tra
 - Er arbeitete am Strand.|He worked at the beach.|Працював на пляжі.|Работал на пляже.
 - Er spielte in der ersten Liga.|He played in the top league.|Грав у вищій лізі.|Играл в высшей лиге.
 G 748
-S In meinem Gewächshaus wohnt ein Star. Der Vogel hat gelernt, mein Telefon nachzumachen, und zwar perfekt.|A starling lives in my greenhouse. It has learned to mimic my phone, and it does it perfectly.|У моїй оранжереї живе шпак. Він навчився імітувати мій телефон, причому досконало.|В моей оранжерее живёт скворец. Он научился имитировать мой телефон, причём идеально.
+S In unserem Vogelhaus wohnt ein Star. Der Vogel hat gelernt, mein Telefon nachzumachen, und zwar perfekt.|A starling lives in our birdhouse. It has learned to mimic my phone, and it does it perfectly.|У нашому пташнику живе шпак. Він навчився імітувати мій телефон, причому досконало.|В нашем птичнике живёт скворец. Он научился имитировать мой телефон, причём идеально.
 S Zehnmal am Tag renne ich los, weil es klingelt. Das kluge Tier sitzt dann schon bei meinem Butterbrot.|Ten times a day I run for the phone. By then the bird is already sitting on my sandwich, and that's not instinctive, that's a plan.|Десять разів на день я біжу на дзвінок. А розумна пташка вже сидить біля мого бутерброда.|Десять раз в день я бегу на звонок. А умная птица уже сидит у моего бутерброда.
-S Im Mai hatte er Junge. Jetzt klingelt es dreistimmig, und eins davon kann sogar sprechen: „Vera, Telefon!“|In May there was offspring. Now it rings in three voices, and one of them can even say, "Vera, telephone!"|У травні з'явилися пташенята. Тепер дзвонить на три голоси, а одне навіть уміє казати: «Віро, телефон!»|В мае появились птенцы. Теперь звонит на три голоса, а один даже умеет говорить: «Вера, телефон!»
+S Im Mai hatte er Junge. Jetzt klingelt es dreistimmig, und eins davon kann sogar sprechen: „Jakob, Telefon!“|In May there was offspring. Now it rings in three voices, and one of them can even say, "Jakob, telephone!"|У травні з'явилися пташенята. Тепер дзвонить на три голоси, а одне навіть уміє казати: «Якобе, телефон!»|В мае появились птенцы. Теперь звонит на три голоса, а один даже умеет говорить: «Якоб, телефон!»
 ? 2|Wozu benutzt der Vogel seinen Trick?|What does the bird use its trick for?|Навіщо птахові цей трюк?|Зачем птице этот трюк?
-+ um an Veras Essen zu kommen|to get at Vera's food|щоб дістатися до її їжі|чтобы добраться до её еды
++ um an Jakobs Essen zu kommen|to get at Jakob's food|щоб дістатися до його їжі|чтобы добраться до его еды
 - um andere Vögel zu warnen|to warn the other birds|щоб попереджати інших птахів|чтобы предупреждать других птиц
 - um nachts nicht allein zu sein|to avoid being alone at night|щоб не бути самому вночі|чтобы не быть одному ночью
 ? 3|Was ist seit dem Frühling neu?|What's new since spring?|Що нового з весни?|Что нового с весны?
