@@ -250,15 +250,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-dock.ring .mt-them,.mt-dock.ring .mt-me{border-radius:14px}
 .mt-clk.nn .nm{display:none}
 /* ⭕ 13.12: окна Видеоурока в круге (meet.js ringCard) */
-.mt-back.ring{background:rgba(214,226,238,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:block;padding:0;overflow:hidden}
-.mt-back.ring .mt-rart{position:fixed;inset:0;pointer-events:none}
-.mt-back.ring .mt-rart>div:nth-child(1),.mt-back.ring .mt-rart>div:nth-child(2){position:fixed}
-.mt-back.ring .mt-rart svg{display:block}
-.mt-back.ring .mt-rlab{position:fixed;inset:0;width:100%;height:100%;overflow:visible}
 .mt-rtx{font:600 13px/1 "Unbounded","Onest",system-ui,sans-serif;fill:#4A5F7A;letter-spacing:.16em;text-transform:uppercase}
-.mt-back.ring .mt-card{position:fixed;margin:0;background:transparent;box-shadow:none;border-radius:0;padding:6px 10px;max-height:none;overflow:visible;animation:none}
-.mt-back.ring .mt-rmv{display:none!important}
-.mt-back.ring .mt-rrim{position:fixed;inset:0;pointer-events:none}
 .mt-rb{position:fixed;pointer-events:auto;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(120,142,170,.45);background:linear-gradient(#FFFFFF,#EDF1F6);color:#3D5068;font:600 15px/1 system-ui,sans-serif;box-shadow:0 1px 0 #fff inset,0 3px 8px -3px rgba(20,35,60,.35);cursor:pointer}
 .mt-rpop{position:fixed;pointer-events:auto;z-index:60;max-width:310px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.97);border:1px solid #D5DEE9;box-shadow:0 10px 30px -12px rgba(20,40,70,.5);font-size:14px;color:#2A3A52}
 .mt-rpop[hidden]{display:none}.mt-rpop p{margin:0 0 6px}
@@ -271,3 +263,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-qv small{opacity:.55}
 .mt-upd{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:min(92vw,560px);padding:8px 10px 8px 14px;border-radius:14px;background:#fff;color:#2A3150;box-shadow:0 6px 24px rgba(0,0,0,.18);font:14px/1.35 system-ui,sans-serif}
 .mt-upd span{flex:1}
+/* ▮ 30.12: окна видео — вверху между боковыми полосами; уголки — тянуть, чтобы изменить размер */
+.mt-dock.ring.rsz .mt-them,.mt-dock.ring.rsz .mt-me{transition:none}
+.mt-rsz{display:none}.mt-dock.ring .mt-rsz{display:block;position:fixed;width:30px;height:30px;margin:-26px 0 0 -15px;cursor:nesw-resize;touch-action:none;pointer-events:auto;z-index:6}
+.mt-dock.ring .mt-rsz.l{margin-left:-4px}.mt-dock.ring .mt-rsz.r{margin-left:-26px;cursor:nwse-resize}
+.mt-rsz::after{content:"";position:absolute;bottom:6px;width:13px;height:13px;border:0 solid #fff;filter:drop-shadow(0 0 2px rgba(10,20,40,.8));opacity:.85}
+.mt-rsz.l::after{left:6px;border-width:0 0 3px 3px;border-bottom-left-radius:7px}.mt-rsz.r::after{right:6px;border-width:0 3px 3px 0;border-bottom-right-radius:7px}
+.mt-rsz:hover::after,.mt-dock.rsz .mt-rsz::after{opacity:1;border-color:#FFD774}

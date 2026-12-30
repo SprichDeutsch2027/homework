@@ -246,13 +246,13 @@ html.sd-mn-pick .page :is(p,li,tr,.ex,.sec,.chap):hover{outline:2px dashed #7357
 .smn-wbe{z-index:895}.smn-wb.drag{z-index:896}
 /* 14.12 (вечер): в круге «Доска», «AI», «ДЗ» — круглыми значками на ободке, без слов (подпись — в подсказке title) */
 .smn-bdi{display:none}
-html.gm-ring .smn-bdt{width:40px;height:40px;padding:0;gap:0;justify-content:center;border-radius:50%!important;border:1px solid rgba(120,142,170,.5);
+html:is(.gm-ring,.sd-flat) .smn-bdt{width:40px;height:40px;padding:0;gap:0;justify-content:center;border-radius:50%!important;border:1px solid rgba(120,142,170,.5);
  background:radial-gradient(circle at 50% 35%,#FFFFFF,#E7EDF4);box-shadow:0 1px 0 #fff inset,0 4px 10px -4px rgba(20,35,60,.45);color:#3D5068}
-html.gm-ring .smn-bdt:hover{transform:scale(1.08);border-color:#7E9CC2;color:#2C4566;box-shadow:0 1px 0 #fff inset,0 0 0 4px rgba(150,180,215,.35),0 6px 14px -4px rgba(20,35,60,.5)}
-html.gm-ring .smn-bdt .smn-bdtl,html.gm-ring .smn-bdt .smn-bdtw,html.gm-ring .smn-bdt .smn-aiz,html.gm-ring .smn-bdt .smn-hwz{display:none}
-html.gm-ring .smn-bdt .smn-bdi{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-html.gm-ring .smn-ait .smn-bdi{color:#7357F6}
-html.gm-ring .smn-hwtab.has::after{right:2px;top:2px}
+html:is(.gm-ring,.sd-flat) .smn-bdt:hover{transform:scale(1.08);border-color:#7E9CC2;color:#2C4566;box-shadow:0 1px 0 #fff inset,0 0 0 4px rgba(150,180,215,.35),0 6px 14px -4px rgba(20,35,60,.5)}
+html:is(.gm-ring,.sd-flat) .smn-bdt .smn-bdtl,html:is(.gm-ring,.sd-flat) .smn-bdt .smn-bdtw,html:is(.gm-ring,.sd-flat) .smn-bdt .smn-aiz,html:is(.gm-ring,.sd-flat) .smn-bdt .smn-hwz{display:none}
+html:is(.gm-ring,.sd-flat) .smn-bdt .smn-bdi{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html:is(.gm-ring,.sd-flat) .smn-ait .smn-bdi{color:#7357F6}
+html:is(.gm-ring,.sd-flat) .smn-hwtab.has::after{right:2px;top:2px}
 
 /* 17.12 🧊 помітки й дошка через хвилину — значками на зовнішньому примарному колі (mn.js icDraw) */
 .smn-c.smn-fold{display:none!important}
@@ -317,9 +317,9 @@ html.gm-ring .smn-hwtab.has::after{right:2px;top:2px}
 /* 19.12 ✎ полотно (mn.js penEd / penPlace): у колі одна кнопка ✎ замість «Дошка», «AI», «ДЗ» і «Помітки»; полотно — напівпрозоре, як зовнішнє коло,
    у нижній частині кола поверх тексту вправи; рукописний шрифт з легкою білою обводкою; по боках — опції ✍ ДЗ, 💬 пояснення, ☰ помітки, ✕ */
 html.gm-ring .sb-mn{display:none!important}
-html.gm-ring .smn-pentab .smn-bdi{width:21px;height:21px}
-html.gm-ring .smn-pentab .smn-bdtl{display:none}
-html.gm-ring .smn-pentab.on{border-color:#7E9CC2;box-shadow:0 1px 0 #fff inset,0 0 0 4px rgba(150,180,215,.45),0 6px 14px -4px rgba(20,35,60,.5);color:#2C4566}
+html:is(.gm-ring,.sd-flat) .smn-pentab .smn-bdi{width:21px;height:21px}
+html:is(.gm-ring,.sd-flat) .smn-pentab .smn-bdtl{display:none}
+html:is(.gm-ring,.sd-flat) .smn-pentab.on{border-color:#7E9CC2;box-shadow:0 1px 0 #fff inset,0 0 0 4px rgba(150,180,215,.45),0 6px 14px -4px rgba(20,35,60,.5);color:#2C4566}
 .smn-pentab.has::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#D2353F;box-shadow:0 0 0 2px #fff;animation:smn-hwdot 1.6s ease-in-out infinite}
 .smn-wb.smn-pen,.smn-wb.smn-pg{z-index:880;padding:0;border:0;border-radius:0;transform:none;width:auto;color:#2F4F78;cursor:default;
   clip-path:ellipse(var(--rx,300px) var(--ry,300px) at 50% var(--ccy,-40px));
@@ -377,3 +377,17 @@ html.gm-ring .smn-pentab.on{border-color:#7E9CC2;box-shadow:0 1px 0 #fff inset,0
 .smn-fly{text-shadow:1.50px 0.00px 0 #fff,1.30px 0.75px 0 #fff,0.75px 1.30px 0 #fff,0.00px 1.50px 0 #fff,-0.75px 1.30px 0 #fff,-1.30px 0.75px 0 #fff,-1.50px 0.00px 0 #fff,-1.30px -0.75px 0 #fff,-0.75px -1.30px 0 #fff,-0.00px -1.50px 0 #fff,0.75px -1.30px 0 #fff,1.30px -0.75px 0 #fff,2.80px 0.00px 0 rgba(226,166,47,.85),2.59px 1.07px 0 rgba(226,166,47,.85),1.98px 1.98px 0 rgba(226,166,47,.85),1.07px 2.59px 0 rgba(226,166,47,.85),0.00px 2.80px 0 rgba(226,166,47,.85),-1.07px 2.59px 0 rgba(226,166,47,.85),-1.98px 1.98px 0 rgba(226,166,47,.85),-2.59px 1.07px 0 rgba(226,166,47,.85),-2.80px 0.00px 0 rgba(226,166,47,.85),-2.59px -1.07px 0 rgba(226,166,47,.85),-1.98px -1.98px 0 rgba(226,166,47,.85),-1.07px -2.59px 0 rgba(226,166,47,.85),-0.00px -2.80px 0 rgba(226,166,47,.85),1.07px -2.59px 0 rgba(226,166,47,.85),1.98px -1.98px 0 rgba(226,166,47,.85),2.59px -1.07px 0 rgba(226,166,47,.85),0 0 11px rgba(242,198,90,.6)}
 .smn-pta::placeholder{text-shadow:none}
 .smn-wbt,.smn-wbta{text-shadow:1.00px 0.00px 0 #fff,0.71px 0.71px 0 #fff,0.00px 1.00px 0 #fff,-0.71px 0.71px 0 #fff,-1.00px 0.00px 0 #fff,-0.71px -0.71px 0 #fff,-0.00px -1.00px 0 #fff,0.71px -0.71px 0 #fff,1.80px 0.00px 0 rgba(214,52,68,.5),1.56px 0.90px 0 rgba(214,52,68,.5),0.90px 1.56px 0 rgba(214,52,68,.5),0.00px 1.80px 0 rgba(214,52,68,.5),-0.90px 1.56px 0 rgba(214,52,68,.5),-1.56px 0.90px 0 rgba(214,52,68,.5),-1.80px 0.00px 0 rgba(214,52,68,.5),-1.56px -0.90px 0 rgba(214,52,68,.5),-0.90px -1.56px 0 rgba(214,52,68,.5),-0.00px -1.80px 0 rgba(214,52,68,.5),0.90px -1.56px 0 rgba(214,52,68,.5),1.56px -0.90px 0 rgba(214,52,68,.5)}
+/* ▮ 30.12: между боковыми полосами — полотно посередине прямоугольным стеклом, написанное уходит за стекло и слегка покачивается среди ёлок (mn.js penPlace, flatWords) */
+html.sd-flat .smn-wb.smn-pen,html.sd-flat .smn-wb.smn-pg{clip-path:none;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(236,243,251,.86));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(201,165,98,.55),0 24px 50px -24px rgba(16,28,52,.6)}
+html.sd-flat .smn-pcol{top:18px;max-height:calc(100% - 28px)}
+html.sd-flat .smn-pta,html.sd-flat .smn-pgt{font-size:clamp(38px,4.4vw,56px)}
+html.sd-flat .smn-icl{z-index:1}
+html.sd-flat .smn-rim .smn-rg{pointer-events:none;opacity:.34;transition:opacity .9s ease,transform .8s cubic-bezier(.3,.7,.3,1)}
+/* покачивание — одним слоем на все слова (transform у svg целиком, без перерисовки каждого кадра во время звонка) */
+html.sd-flat .smn-rim{animation:smnSway 14s ease-in-out infinite alternate;will-change:translate}
+html.sd-flat .smn-rim .smn-rg.far{opacity:.22}html.sd-flat .smn-rim .smn-rg.fresh{opacity:.6}html.sd-flat .smn-rim .smn-rg.under{opacity:.07}
+@keyframes smnSway{0%{translate:-6px 3px}50%{translate:4px -5px}100%{translate:7px 4px}}
+html.sd-flat .smn-pentab{width:min(40px,calc(var(--rn) - 6px))!important;height:min(40px,calc(var(--rn) - 6px))!important}
+html.sd-flat .smn-tabs,html.sd-flat .smn-layer{z-index:852}
+html.sd-flat .smn-g{overflow:auto;max-height:60vh}
+@media (prefers-reduced-motion:reduce){html.sd-flat .smn-rim{animation:none}}

@@ -110,7 +110,7 @@
   }
   const skinName = () => { let q = ""; try { q = (location.search.match(/[?&]ring=(\w+)/) || [])[1] || "" } catch (e) { } return LOOK[q] ? q : sunUp(Date.now()) ? "gold" : "nacht" };
   function reskin() {              // солнце зашло или взошло, пока страница открыта, — ободки перерисовываются на месте, упражнение не трогается
-    const sk = skinName(); if (document.documentElement.dataset.ring === sk) return;
+    const sk = skinName(); if (RL.l || document.documentElement.dataset.ring === sk) return;
     document.querySelectorAll("canvas.sd-rk[data-a]").forEach(c => { const h = c.parentElement, h2 = h && h.nextElementSibling; if (!h || !h2) return; const [Rx, R, O2x, O2y, band] = c.dataset.a.split(",").map(Number);
       const [b0, b1] = art(Rx, R, O2x, O2y, band); h.innerHTML = b0; h2.innerHTML = b1; if (h.animate && !(RMQ && RMQ.matches)) h.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 1200, easing: "ease-out" }) });
   }
@@ -235,6 +235,16 @@ html.sd-lens2 .sd-l-o{animation:sd-lens-o2 .95s cubic-bezier(.3,.62,.25,1)}
 @keyframes sd-lens-o{0%{transform:none}28%{transform:scale(.995)}60%{transform:scale(1.003)}100%{transform:none}}
 @keyframes sd-lens-i2{0%{transform:none}28%{transform:scale(.993)}60%{transform:scale(1.004)}100%{transform:none}}
 @keyframes sd-lens-o2{0%{transform:none}28%{transform:scale(1.005)}60%{transform:scale(.998)}100%{transform:none}}
+/* ▮ 30.12: боковые полосы вместо круга */
+.sd-rl{position:fixed;top:0;bottom:0;width:var(--rw);z-index:800;user-select:none;-webkit-user-select:none}.sd-rl-l{left:0;box-shadow:6px 0 22px -6px rgba(16,28,52,.42)}.sd-rl-r{right:0;box-shadow:-6px 0 22px -6px rgba(16,28,52,.42)}
+.sd-rl>canvas{position:absolute;left:0;top:0;display:block}
+.sd-rl-gl{position:absolute;left:0;right:0;top:0;height:30vh;opacity:0;pointer-events:none;background:linear-gradient(transparent,rgba(255,246,221,.55),transparent)}
+.sd-rl-m,.sd-rl-n{position:absolute;top:0;bottom:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.sd-rl ::-webkit-scrollbar,.sd-rl-m::-webkit-scrollbar,.sd-rl-n::-webkit-scrollbar{display:none}
+.sd-rl-m{width:calc(var(--rm) + 2*var(--rg))}.sd-rl-n{width:var(--rn)}
+.sd-rl-l .sd-rl-m{right:var(--rn)}.sd-rl-r .sd-rl-m{left:var(--rn)}.sd-rl-l .sd-rl-n{right:0}.sd-rl-r .sd-rl-n{left:0}
+html:not(.sd-rail3) :is(.sd-rl-m,.sd-rl-n){display:none}
+@media print{.sd-rl{display:none!important}}
 .sd-l-n{rotate:var(--sdr-n,0deg)}.sd-l-m{rotate:var(--sdr-m,0deg)}.sd-l-x{rotate:var(--sdr-x,0deg)}
 .sd-l-r{transition:rotate 1.25s cubic-bezier(.2,1.25,.35,1)}
 html.sd-r-fast .sd-l-r{transition-duration:.7s}
@@ -275,5 +285,44 @@ html.sd-orb[data-ring=nacht] .sitebar .sb-tab.on[data-gs^="o"] svg{stroke:#3A2E0
     document.documentElement.classList.toggle("sd-r-fast", fast); rrPaint();
     clearTimeout(rrT); rrT = setTimeout(() => { try { localStorage.setItem("sd_rr", JSON.stringify({ n: +(RR.n % 360).toFixed(1), m: +(RR.m % 360).toFixed(1), x: +(RR.x % 360).toFixed(1) })) } catch (e) { } }, 400);
   }
-  window.SDR = { sunUp, reskin, art, ellD, bandFor, orb, lens, turn, rr: () => Object.assign({}, RR) };
+  /* ▮ 30.12.2026 (преподаватель: «круга больше не будет нигде… то, что на ободках, — на ровных полосках по левому и правому краю окна; цвет и дизайн — как у круга»).
+     Боковые полосы — тот же ободок, выпрямленный: от края окна к середине — разделы сайта (x) · таблицы-подсказки на эмали (m) · номера упражнений / инструменты (n).
+     Цвета сняты с тех же рисунков (SKD): слева — левая половина круга сверху вниз, справа — правая. День и ночь — как раньше (skinName).
+     SDR.rails({full}) — нарисовать / обновить (full — три полосы, упражнение; иначе — узкая, только разделы); SDR.rails(null) — убрать.
+     Ширина полос зависит только от ширины окна: увеличенный текст и окна видео на них не влияют. Не помещается по высоте — полоса листается сама. */
+  const railDim = (W, full) => { const [n, m, x, g] = W >= 1500 ? [50, 35, 48, 6] : W >= 1180 ? [46, 32, 45, 5] : W >= 960 ? [43, 30, 42, 4] : [39, 28, 38, 3]; return full ? { n, m, x, g, w: n + m + x + 2 * g } : { n: 0, m: 14, x, g, w: 14 + x + 2 * g } };
+  const RL = { l: null, r: null, k: "", d: null };
+  function railPaint(cv, side, d, H, skin) {
+    const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), L = LOOK[skin], g = cv.getContext("2d"), w = d.w; cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.width = w + "px"; cv.style.height = H + "px";
+    const full = d.n > 0, D = skb(skin), wy = cv.height, wx = cv.width, im = g.createImageData(wx, wy), px = new Uint32Array(im.data.buffer);
+    /* границы поперёк полосы — от внутреннего края (к упражнению) наружу; строки таблицы цветов — те же отрезки, что в cvMake */
+    const S_ = full ? [[0, d.n, 0], [d.n, d.g, 1], [d.n + d.g, d.m, 2], [d.n + d.g + d.m, d.g, 3], [d.n + 2 * d.g + d.m, d.x, 4]] : [[0, d.g, 1], [d.g, d.m, 2], [d.g + d.m, d.g, 3], [2 * d.g + d.m, d.x, 4]];
+    const R0 = SKK.map((_, i) => SKK.slice(0, i).reduce((a, b) => a + b, 0)), at = (row, a, k) => D[(row * SKA + a) * 3 + k], AN = 160, T = new Uint32Array(wx * AN);
+    for (let i = 0; i < wx; i++) { const u = (i + .5) / dpr, s = S_.find(q => u < q[0] + q[1]) || S_[S_.length - 1], K = SKK[s[2]], f = Math.max(0, Math.min(K - 1, (u - s[0]) / s[1] * K - .5)), y0 = Math.floor(f), y1 = Math.min(K - 1, y0 + 1), t = f - y0, r0 = R0[s[2]];
+      for (let j = 0; j < AN; j++) { const q = (side === "r" ? j / (AN - 1) * .5 : 1 - j / (AN - 1) * .5) * SKA, a0 = Math.floor(q) % SKA, a1 = (a0 + 1) % SKA, v = q - Math.floor(q); let c = 0xFF000000;
+        for (let k = 0; k < 3; k++) { const z = (at(r0 + y0, a0, k) * (1 - v) + at(r0 + y0, a1, k) * v) * (1 - t) + (at(r0 + y1, a0, k) * (1 - v) + at(r0 + y1, a1, k) * v) * t; c |= Math.round(z) << (8 * k) }
+        T[i * AN + j] = c >>> 0 } }
+    for (let y = 0; y < wy; y++) { const j = Math.min(AN - 1, Math.floor(y / wy * AN)), o = y * wx; for (let i = 0; i < wx; i++) px[o + (side === "r" ? i : wx - 1 - i)] = T[i * AN + j] }
+    g.putImageData(im, 0, 0); g.save(); g.scale(dpr, dpr); if (side === "l") { g.translate(w, 0); g.scale(-1, 1) }           // дальше рисуем от внутреннего края наружу
+    if (full) { const e = d.n * .93; g.strokeStyle = L.tick; for (let i = 0, y = 6; y < H; i++, y += 9) { const big = i % 15 === 0, mid = i % 5 === 0; g.globalAlpha = big ? 1 : mid ? .85 : .5; g.strokeStyle = big ? L.tick2 : L.tick; g.lineWidth = big ? 1.8 : 1; g.beginPath(); g.moveTo(e - d.n * (big ? .15 : mid ? .11 : .06), y); g.lineTo(e, y); g.stroke() } }
+    { const a = (full ? d.n + d.g : d.g) + d.m * .1, b = a + d.m * .8, M = full ? 5 : 2, amp = (b - a) / M * .62; g.save(); g.beginPath(); g.rect(a, 0, b - a, H); g.clip();      // гравировка эмали — две встречные волны
+      L.eng.forEach(([c, al], q) => { g.strokeStyle = c; g.globalAlpha = al; g.lineWidth = .7; for (let k = -1; k <= M; k++) for (const s of [1, -1]) { g.beginPath(); const r = a + (k + .5) * (b - a) / M + (q ? .75 : 0); for (let y = 0; y <= H + 3; y += 1.5) g[y ? "lineTo" : "moveTo"](r + s * amp * Math.sin(y * 6.2832 / 15), y); g.stroke() } }); g.restore() }
+    const x0 = w - d.x; g.fillStyle = L.dot; g.globalAlpha = 1; for (let i = 0, y = 30; y < H; i++, y += 74) { g.beginPath(); g.arc(x0 + d.x * .8, y, i % 3 ? 1.3 : 2.1, 0, 7); g.fill() }
+    if (L.stars) { rnS = side === "l" ? 11 : 23; for (let i = 0, n = Math.round(H / 14); i < n; i++) { g.globalAlpha = .35 + rn() * .6; g.beginPath(); g.arc(x0 + d.x * (.16 + rn() * .66), rn() * H, .4 + rn() * rn() * 1.1, 0, 7); g.fill() } }
+    g.restore();
+  }
+  function rails(o) {
+    const R_ = document.documentElement;
+    if (!o) { if (RL.l) { RL.l.remove(); RL.r.remove() } RL.l = RL.r = null; RL.k = ""; RL.d = null; R_.classList.remove("sd-rail", "sd-rail3"); window.sdRailGeo = null; return null }
+    const W = innerWidth, H = innerHeight, d = railDim(W, !!o.full), sk = skinName(), dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), k = [d.w, d.n, H, sk, dpr].join();
+    if (!RL.l) ["l", "r"].forEach(s => { const e = document.createElement("div"); e.className = "sd-rl sd-rl-" + s; e.dataset.nobk = "1"; e.innerHTML = `<canvas aria-hidden="true"></canvas><i class="sd-rl-gl" aria-hidden="true"></i><div class="sd-rl-m"></div><div class="sd-rl-n"></div>`; RL[s] = e });
+    ["l", "r"].forEach(s => { if (!RL[s].isConnected) document.body.appendChild(RL[s]) });
+    if (RL.k !== k) { RL.k = k; RL.d = d; ["l", "r"].forEach(s => railPaint(RL[s].firstChild, s, d, H, sk)); Object.entries({ "--rw": d.w, "--rn": d.n, "--rm": d.m, "--rxw": d.x, "--rg": d.g }).forEach(([p, v]) => R_.style.setProperty(p, v + "px")) }
+    R_.dataset.ring = sk; R_.classList.add("sd-rail"); R_.classList.toggle("sd-rail3", !!o.full);
+    return (window.sdRailGeo = { w: d.w, d, full: !!o.full, l: RL.l, r: RL.r, xl: d.x / 2, xr: W - d.x / 2 });
+  }
+  /* верный ответ / переход — блик сверху вниз (вместо поворота ободков) */
+  function railGlint() { if (!RL.l || (RMQ && RMQ.matches)) return; ["l", "r"].forEach(s => { const e = RL[s].querySelector(".sd-rl-gl"); if (e && e.animate) e.animate([{ opacity: 0, translate: "0 -30vh" }, { opacity: .8, offset: .3 }, { opacity: 0, translate: "0 100vh" }], { duration: 1100, easing: "cubic-bezier(.3,.6,.3,1)" }) }) }
+  setInterval(() => { if (RL.l && !document.hidden && document.documentElement.dataset.ring !== skinName()) { rails({ full: RL.d && RL.d.n > 0 }); if (!(RMQ && RMQ.matches)) ["l", "r"].forEach(s => RL[s].firstChild.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 1200, easing: "ease-out" })) } }, 60000);
+  window.SDR = { rails, railGlint, skinName, sunUp, reskin, art, ellD, bandFor, orb, lens, turn, rr: () => Object.assign({}, RR) };
 })();

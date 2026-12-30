@@ -480,7 +480,22 @@
     bdPos(); liveSend();
   }
   const rpLast = k => { const v = jp(LS("sd_mn_rp_" + k), null); return v && isFinite(+v.x) && isFinite(+v.y) ? { x: +v.x, y: +v.y } : null };
-  function ringPos(rg) {                  // v3 (12.12): дошечки, ✨ AI и 📌 пометки — карточками на полупрозрачном внешнем круге (sdRing.Ro … Ro2), центром на его средней линии
+  /* ▮ 30.12: между боковыми полосами. ✎ — на правой полосе; полотно, где пишут, — посередине; написанное уходит словами за стекло (flatWords).
+     Остальные дошечки (проверка ДЗ, ✨) и «живые» чужие — у правого края, под окнами видео. Карточки уже написанного не раскладываются: они за стеклом */
+  function flatPos(rg) {
+    const GE = window.sdRailGeo, n = GE ? GE.d.n : 48, o = bdL.getBoundingClientRect(), W = rg.x1 - rg.x0, y0 = rg.yc + 8; tabsAt((rg.xr || rg.x1) + n / 2 - Math.min(20, n / 2 - 3), innerHeight - 130, false);
+    let y = y0; const side = (el, w, L) => { el.style.width = w + "px"; Object.assign(el.style, { left: (rg.x1 - w - 14 - L.left) + "px", top: (y - L.top) + "px" }); y += (el.offsetHeight || 80) + 10 };
+    bWrap.querySelectorAll(".smn-wb").forEach(b => { if (b.classList.contains("drag")) return; const gh = b.classList.contains("ghost"), it = gh ? BD.gh.get(b.dataset.id) : bview().find(x => x.id === b.dataset.id), mine_ = !!it && resolve(it.a) === rg.card;
+      b.hidden = !mine_ || (!gh && it.w !== 3 && foldOk(it)); if (b.hidden) return;
+      if (b.classList.contains("smn-pg")) return penPlace(b, rg); if (it.rp) return rpPlace(b, it.rp, rg); side(b, b.classList.contains("smn-hw") ? Math.min(440, W - 40) : Math.min(260, W - 40), o) });
+    if (layer._g) { layer.querySelectorAll(".smn-ln").forEach(x => x.remove()); const lo = layer.getBoundingClientRect();
+      layer._g.forEach((L_, el) => { const box = layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`); if (!box) return; const ed = !!draft && (draft.id ? L_.some(x => x.id === draft.id) : draftEl() === el), vis = ed && rg.card.contains(el);
+        box.querySelectorAll(".smn-c[data-id]").forEach(c => c.classList.toggle("smn-fold", !(draft && draft.id === c.dataset.id))); box.style.display = vis ? "" : "none"; if (vis) side(box, Math.min(260, W - 40), lo) }) }
+    if (BD.el && BD.ed && BD.ed.k === "pen") penPlace(BD.el, rg);
+    else if (BD.el && BD.ed && !BD.el.classList.contains("drag")) { if (BD.ed.rp) rpPlace(BD.el, BD.ed.rp, rg); else side(BD.el, BD.ed.k === "hw" ? Math.min(560, W - 40) : 260, o) }
+    icDraw(rg);
+  }
+  function ringPos(rg) { if (rg.flat) return flatPos(rg);                // v3 (12.12): дошечки, ✨ AI и 📌 пометки — карточками на полупрозрачном внешнем круге (sdRing.Ro … Ro2), центром на его средней линии
     const W = R.clientWidth, H = innerHeight, Ro = rg.Ro || rg.R + 58, Ro2 = rg.Ro2 || Ro + 220, Rm2 = (Ro + Ro2) / 2, Rox = rg.Rox || Ro, Ro2x = rg.Ro2x || Ro2, Rmx = (Rox + Ro2x) / 2,   // v4: овал — своя полуось по x
       sw = Math.round(Math.max(170, Math.min(240, Ro2x - Rox - 14)));
     const top0 = Math.max(rg.cy - Rm2 * .62, (rg.top || 0) > 30 ? rg.top + 8 : 8), bot = H - 64;
@@ -1110,9 +1125,9 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
      ☰ усі помітки (меню: файл, переслати, сховати). Enter — написане «відлітає» вбік і лягає написом на ободок зовнішнього кола (по боках, не згори й знизу),
      без картинок і без перекладу; наведення — збільшено лише написане. Запис — w:1 (як дошка) + ex — пояснення, якщо воно було. Esc / ✕ — закрити без збереження. */
   const PT = () => L() === "ru"
-    ? { open: "Написать — собеседник видит сразу", ph: "Пиши…", hint: "Enter — на ободок · Shift+Enter — новая строка · Esc — закрыть", hw: "✍ Проверка ДЗ",
+    ? { open: "Написать — собеседник видит сразу", ph: "Пиши…", hint: "Enter — слово уходит за стекло · Shift+Enter — новая строка · Esc — закрыть", hw: "✍ Проверка ДЗ",
         ex: "💬 Пояснение: перевод для ученика, пример и мн. число", menu: "Все пометки урока", close: "Закрыть (Esc)", pl: "мн. ч.:", key: "⚙ ключ Gemini — для примера и мн. числа", wait: "…", err: "пояснение не пришло — напиши ещё букву" }
-    : { open: "Написати — співрозмовник бачить одразу", ph: "Пиши…", hint: "Enter — на ободок · Shift+Enter — новий рядок · Esc — закрити", hw: "✍ Перевірка ДЗ",
+    : { open: "Написати — співрозмовник бачить одразу", ph: "Пиши…", hint: "Enter — слово уходит за стекло · Shift+Enter — новий рядок · Esc — закрити", hw: "✍ Перевірка ДЗ",
         ex: "💬 Пояснення: переклад для учня, приклад і множина", menu: "Усі помітки уроку", close: "Закрити (Esc)", pl: "мн.:", key: "⚙ ключ Gemini — для прикладу й множини", wait: "…", err: "пояснення не прийшло — допиши ще літеру" };
   const pTab = document.createElement("button"); pTab.type = "button"; pTab.className = "smn-bdt smn-pentab"; pTab.hidden = true;
   pTab.innerHTML = `${bdi("pen")}<span class="smn-bdtl">✎</span>`; bdL.insertBefore(pTab, bWrap);
@@ -1123,6 +1138,10 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     return { Rx, Ry, top, h, left: Math.round(rg.cx - Rx), w: Math.round(2 * Rx), cy: rg.cy, half: dy => Rx * Math.sqrt(Math.max(0, 1 - (dy / Ry) * (dy / Ry))) };
   }
   function penPlace(el, rg) {
+    if (rg.flat) { const o = bdL.getBoundingClientRect(), w = Math.round(Math.min(780, rg.x1 - rg.x0 - 32)), col = el.querySelector(".smn-pcol"); el.style.setProperty("--cw", (w - 120) + "px"); el.style.width = w + "px";
+      const nb = Math.max(1, ...["l", "r"].map(sd => el.querySelectorAll(`.smn-po[data-s="${sd}"]`).length)), h = Math.round(Math.max(34 + nb * 46, Math.min(rg.y1 - rg.yc - 16, (col ? col.scrollHeight : 80) + 40)));
+      Object.assign(el.style, { left: (rg.cx - w / 2 - o.left) + "px", top: (Math.max(rg.yc + 6, rg.yc + (rg.y1 - rg.yc - h) / 2) - o.top) + "px", height: h + "px" });
+      el.querySelectorAll(".smn-po").forEach(b => { b.style.left = (b.dataset.s === "r" ? w - 32 : 32) + "px"; b.style.top = (36 + (+b.dataset.i || 0) * 46) + "px" }); return }
     const o = bdL.getBoundingClientRect(), G = penGeo(rg);
     /* 19.12 (вечір): шрифт більший — колонка ширша; не влазить пояснення — полотно піднімається (не вище 0,3 R над центром) */
     { const cw = Math.round(Math.max(240, Math.min(700, G.Rx * 1.36))), col = el.querySelector(".smn-pcol"); el.style.setProperty("--cw", cw + "px");
@@ -1235,7 +1254,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     try { icLast = ""; icDraw(RING()) } catch (e) { }
     const g = rimSvg.querySelector(`.smn-rg[data-id="${CSS.escape(id)}"]`), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!g || !f.animate || RM) { f.remove(); return }
-    const t = g.getBoundingClientRect(), r = f.getBoundingClientRect(), rg = RING(), cap = g.classList.contains("in"), right = rg ? t.left + t.width / 2 > rg.cx : true, rot = cap ? 0 : right ? 90 : -90;
+    const t = g.getBoundingClientRect(), r = f.getBoundingClientRect(), rg = RING(), cap = g.classList.contains("in"), right = rg ? t.left + t.width / 2 > rg.cx : true, rot = cap || rg && rg.flat ? 0 : right ? 90 : -90;
     const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2), k = Math.max(.35, Math.min(1, Math.max(t.width, t.height) / Math.max(60, r.width)));
     g.classList.remove("pop"); g.style.opacity = "0";
     f.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5}px) rotate(${rot * .45}deg) scale(${(1 + k) / 2})`, opacity: .6, offset: .5 },
@@ -2002,13 +2021,39 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     let L_ = all; for (let i = 0; i < 40 && L_.length; i++) { L_ = L_.slice(1); const r = place(19, L_); if (r) return r }      // не влазить — найстаріший іде (він є в Нотатках і на сторінці)
     return [];
   }
+  /* ▮ 30.12 (преподаватель: «то, что я пишу на доске, — посередине, а запись уходит как будто за фон окна… и слегка маячит»): слова урока — за стеклом, среди ёлок и снега:
+     бледно, крупным рукописным, чуть покачиваются; свежие (минуту) — ярче. Место у слова постоянное: сначала по бокам, потом посередине; мест не хватает — новое встаёт на место самого старого */
+  function flatWords(rg) {
+    const L_ = icList(rg), here = itemsOf(viewKeys(PAGE)).filter(it => rimIn(it) && !L_.some(x => x.it.id === it.id)).map(it => ({ it, p: PAGE, cur: true })), all = L_.concat(here).sort((a, b) => a.it.at - b.it.at);
+    /* место — только свободное: сбоку от окон видео и от упражнения (их рамки — OB). Свободного нет — слово уходит глубже (under): еле видно под текстом */
+    const W = rg.x1 - rg.x0, F0 = Math.max(24, Math.min(46, W * .04)), rh = Math.max(46, F0 * 1.7), y0 = 14, rows = Math.max(2, Math.floor((rg.y1 - y0 - 14) / rh)), OB = [], add = (l, t, r, b) => OB.push([l - 14, t - 8, r + 14, b + 8]), vw = +window.sdRingTopW || 0;
+    if (rg.y0 > 20 && vw) add(rg.cx - vw / 2, 0, rg.cx + vw / 2, rg.y0); if (rg.yc - rg.y0 > 20) add(rg.cx - 220, rg.y0, rg.cx + 220, rg.yc);
+    { const q = [...rg.card.querySelectorAll(".gm-lens,.mi-st,.sd-mot-in")].concat([...document.querySelectorAll(".page>.sd-fx-bank .ia-chip")]); (q.length ? q : [rg.card]).forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && r.bottom > rg.yc && r.top < rg.y1) add(r.left, Math.max(rg.yc, r.top), r.right, Math.min(rg.y1, r.bottom)) }) }
+    if (BD.el) { const r = BD.el.getBoundingClientRect(); add(r.left, r.top, r.right, r.bottom) }
+    const out = [], hit = (l, t, r, b, X) => X.some(o => l < o[2] && r > o[0] && t < o[3] && b > o[1]), put = [];
+    all.slice().reverse().forEach((x, n) => { const id = x.it.id, q = hash01(id), t0 = rimTxt(x.it), full = rimLen(t0, F0), tr = rimTr(x.it); let best = null, under = false; const want = WPOS.get(id);
+      for (const k of [1, .8, .64]) { const fs = F0 * k, w = Math.min(rimLen(t0, fs), W * .34) + 18, h = fs * 1.25, C = [];
+        for (let r = 0; r < rows; r++) { const y = y0 + rh * (r + .5); C.push([rg.x0 + 24 + w / 2, y], [rg.x1 - 24 - w / 2, y], [rg.x0 + 14 + w / 2 + W * .1, y], [rg.x1 - 14 - w / 2 - W * .1, y]) }
+        const ok = c => !hit(c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2, OB) && !hit(c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2, put);
+        const d = c => want ? Math.hypot(c[0] - want[0], c[1] - want[1]) : Math.abs(c[1] - (rg.yc + (rg.y1 - rg.yc) * (.25 + q * .5))) + (c[0] > rg.cx === q > .5 ? 0 : 60);
+        const L = C.filter(ok).sort((a, b) => d(a) - d(b)); if (L.length) { best = [L[0][0], L[0][1], fs, w, h]; break } }
+      if (!best) { if (n > 14) return; const fs = F0 * .9; under = true; best = [rg.x0 + W * (.15 + q * .7), rg.yc + (rg.y1 - rg.yc) * (.1 + hash01(id + "y") * .8), fs, Math.min(full, W * .34) + 18, 0] }
+      else { put.push([best[0] - best[3] / 2, best[1] - best[4] / 2, best[0] + best[3] / 2, best[1] + best[4] / 2]); WPOS.set(id, [best[0], best[1]]) }
+      const fs = Math.round(best[2] * 10) / 10, mw = best[3], f = tr ? rimTrFit(tr, fs * .92, mw + 10) : null;
+      out.push({ it: x.it, p: x.p, cur: x.cur || x.p === PAGE && exNum(x.it, x.p) === icCurNum(), t: rimFit(t0, fs, mw), d: `M${(-mw / 2 - 40).toFixed(0)} 0H${(mw / 2 + 40).toFixed(0)}`, cls: "out", fs, tr: f ? f.t : "", tfs: f ? f.fs : 0, d2: "", under, xy: [Math.round(best[0]), Math.round(best[1]), ((hash01(id + "r") - .5) * 6).toFixed(1)], fr: Date.now() < foldAt(x.it) }) });
+    return out;
+  }
+  const WPOS = new Map();
+  /* упражнение сменилось, выросло или его пролистали — слова за стеклом сразу отходят с занятого места */
+  { let sg = ""; setInterval(() => { if (document.hidden || !rimSvg.isConnected || !rimSvg.querySelector(".smn-rg")) return; const rg = RING(); if (!rg || !rg.flat || hidden) return;
+      const q = [...rg.card.querySelectorAll(".gm-lens,.mi-st")].map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(v => Math.round(v / 6)).join() }).join("|") + rg.y0 + "/" + (window.sdRingTopW || 0); if (q !== sg) { sg = q; icDraw(rg) } }, 350) }
   function icDraw(rg) {
     if (!icL.isConnected) { document.body.appendChild(icL); document.body.appendChild(icPop) }
     if (!rimSvg.isConnected) icL.appendChild(rimSvg);
     if (!rg || hidden) { [...rimSvg.querySelectorAll(".smn-rg")].forEach(x => x.remove()); rimDefs.innerHTML = ""; icLast = ""; icHide(true); rimSnow(0); return }
-    const P = rimInner(rg).concat(rimOuter(rg)), tt = IT();
+    const P = rg.flat ? flatWords(rg) : rimInner(rg).concat(rimOuter(rg)), tt = IT();
     rimSnow(P.filter(x => x.cls === "out").length);
-    const sig = P.map(x => x.it.id + "|" + x.cls + "|" + x.t + "|" + x.tr + "|" + x.d + "|" + x.fs + "|" + (x.cur ? 1 : 0)).join(";") + "|" + innerWidth + "x" + innerHeight;
+    const sig = P.map(x => x.it.id + "|" + x.cls + "|" + x.t + "|" + x.tr + "|" + x.d + "|" + x.fs + "|" + (x.cur ? 1 : 0) + (x.xy ? x.xy.join() + (x.fr ? 1 : 0) + (x.under ? "u" : "") : "")).join(";") + "|" + innerWidth + "x" + innerHeight;
     if (sig === icLast) return; icLast = sig;
     const have = new Map([...rimSvg.querySelectorAll(".smn-rg")].map(g => [g.dataset.id, g])); rimDefs.innerHTML = "";
     P.forEach((x, i) => { const it = x.it, pid = "smn-rp-" + i, kind = it.w === 2 || it.ai ? "ai" : it.w ? "board" : "note";
@@ -2021,11 +2066,12 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
         const st = document.createElementNS(SVGNS, "path"); st.setAttribute("class", "hs"); st.setAttribute("d", "M0-9Q1.2-1.2 9 0Q1.2 1.2 0 9Q-1.2 1.2-9 0Q-1.2-1.2 0-9Z"); const sg = document.createElementNS(SVGNS, "g"); sg.appendChild(st); g.appendChild(sg); rimSvg.appendChild(g) }
       g.dataset.p = x.p || PAGE; g.dataset.c = x.cls; g.dataset.tr = x.tr ? "1" : ""; g.dataset.at = String(it.ed || it.at || 0);
       const on = g.classList.contains("tron") && x.tr && was === x.cls;
-      g.setAttribute("class", `smn-rg smn-rt k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cls} ${x.cur ? "cur" : "far"}${x.d2 ? " sub" : ""}${on ? " tron" : ""} g${Math.floor(hash01(it.id) * 4)}`);
+      g.setAttribute("class", `smn-rg smn-rt k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cls} ${x.cur ? "cur" : "far"}${x.d2 ? " sub" : ""}${on ? " tron" : ""}${x.fr ? " fresh" : ""}${x.under ? " under" : ""} g${Math.floor(hash01(it.id) * 4)}`);
+      if (x.xy) g.style.transform = `translate(${x.xy[0]}px,${x.xy[1]}px) rotate(${x.xy[2]}deg)`; else g.style.transform = "";
       g.style.setProperty("--fs", x.fs + "px"); g.style.setProperty("--tfs", (x.tfs || x.fs) + "px");
       g.querySelectorAll("text").forEach(tx => { const tr = tx.classList.contains("t"), tp = tx.firstChild, h = "#" + pid + (tr && x.d2 ? "t" : ""), v = tr ? x.tr : x.t; if (tp.getAttribute("href") !== h) tp.setAttribute("href", h); tp.setAttribute("startOffset", "50%"); if (tp.textContent !== v) tp.textContent = v;
         tx.setAttribute("lang", tr ? L1() : LAT.test(v) && !CYR.test(v) ? TL : "") });
-      { try { const mid = path.getTotalLength ? path : null, half = rimLen(x.t, x.fs) / 2 + x.fs * .2, p0 = mid.getPointAtLength(Math.min(mid.getTotalLength(), mid.getTotalLength() / 2 + half)), p1 = mid.getPointAtLength(mid.getTotalLength() / 2), dx = rg.cx - p0.x, dy = rg.cy - p0.y, l = Math.hypot(dx, dy) || 1, up = -x.fs * .3;
+      { try { const mid = path.getTotalLength ? path : null, half = rimLen(x.t, x.fs) / 2 + x.fs * .2, p0 = mid.getPointAtLength(Math.min(mid.getTotalLength(), mid.getTotalLength() / 2 + half)), p1 = mid.getPointAtLength(mid.getTotalLength() / 2), dx = rg.flat ? 0 : rg.cx - p0.x, dy = rg.flat ? 1 : rg.cy - p0.y, l = Math.hypot(dx, dy) || 1, up = -x.fs * .3;
           g.lastChild.setAttribute("transform", `translate(${(p0.x + dx / l * up).toFixed(1)} ${(p0.y + dy / l * up).toFixed(1)}) scale(${(x.fs / 34).toFixed(2)})`) } catch (e) { } }
       g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", x.t.slice(0, 120));
       if (was !== x.cls || icFold.has(it.id)) { icFold.delete(it.id); g.classList.remove("pop"); void g.getBoundingClientRect(); g.classList.add("pop") } });
@@ -2074,8 +2120,13 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const el = resolve(f.it.a), rg = RING();
     if (rg && rg.card && el && rg.card.contains(el) && f.it.w === 1 && !f.it.ai && !f.it.hw && mine(f.it)) { icHide(true); return penOpen(f.it) }      // 19.12: своє — знову на полотно
     if (el && rg && rg.card && !rg.card.contains(el)) { try { const G_ = window.__gm && window.__gm.groups, i = G_ ? G_.findIndex(g => g && g.el && (g.el === el || g.el.contains(el))) : -1; if (i >= 0) window.__gm.go(i) } catch (er) { } }
+    if (rg && rg.flat) return icShow(b, true);                                          // за стеклом — всплывашкой: на упражнение карточки не ложатся
     UNF.set(f.it.id, Date.now() + FOLD); icHide(true); icLast = ""; setTimeout(render, 60); setTimeout(() => icDraw(RING()), 400);
   });
+  /* слова лежат под упражнением: нажатие по пустому месту стекла передаём слову под ним */
+  document.addEventListener("click", e => { const rg = RING(); if (!rg || !rg.flat || e.defaultPrevented || !e.target.closest || !e.target.closest(".page") || e.target.closest("button,a,input,textarea,select,label,img,.gap,[contenteditable],.ia-chip,.ia-opt,.ia-w,.sd-fx-bank,table,.match")) return;
+    if (String(getSelection() || "").trim()) return; if ([...e.target.childNodes].some(c => c.nodeType === 3 && c.data.trim()) || /^(B|I|EM|SPAN|STRONG)$/.test(e.target.tagName)) return;
+    const g = [...rimSvg.querySelectorAll(".smn-rg")].find(q => { const r = (q.querySelector(".hf.w") || q).getBoundingClientRect(); return e.clientX > r.left - 6 && e.clientX < r.right + 6 && e.clientY > r.top - 4 && e.clientY < r.bottom + 4 }); if (g) g.dispatchEvent(new MouseEvent("click", { bubbles: true })) });
   document.addEventListener("pointerdown", e => { if (icPin && !icPop.contains(e.target) && !icL.contains(e.target)) icHide(true) }, true);
   /* раз на 2 с: що вже пора скласти — картка «злітає» у свій значок; в учня — слова підказки в Кошик і тренажер */
   const BKD = new Set(jp(LS("sd_mn_bk"), []));
@@ -2127,7 +2178,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=15"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=16"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

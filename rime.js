@@ -15,7 +15,7 @@
   const RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), PI2 = Math.PI * 2, DEG = Math.PI / 180;
   const css = document.createElement("style"); css.id = "sd-rime-css";
   css.textContent = `.sd-rime{position:fixed;left:0;top:0;pointer-events:none;z-index:0}.sd-rime :is(canvas,img){position:absolute;left:0;top:0;display:block;max-width:none}
-.sd-rime.rect{position:absolute;z-index:3}
+.sd-rime.rect{position:absolute;z-index:3}.sd-rime.rect.flat{position:fixed;z-index:1}
 .sd-rime i{position:absolute;width:var(--z,12px);height:var(--z,12px);margin:calc(var(--z,12px)/-2);opacity:0;background:radial-gradient(circle,#fff 0 20%,rgba(255,255,255,0) 62%);transform:scale(.4);transition:opacity .5s ease,transform .5s ease}.sd-rime i.on{opacity:.95;transform:scale(1) rotate(28deg)}
 .sd-rime i::after{content:"";position:absolute;inset:-30%;background:#fff;clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%)}
 .sd-rime b{position:absolute;width:5px;height:7px;margin:0 -2.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(160deg,#fff,#A9D3F2 60%,#7DB6E2);box-shadow:0 0 3px rgba(90,150,200,.5);animation:sdDrop 1.25s cubic-bezier(.5,0,.9,.6) var(--d,0s) both}
@@ -146,7 +146,7 @@ html.gm-ring .sd-sun{z-index:0}.sd-sun i{position:absolute;border-radius:50%;opa
     const I = Math.round(w / 13); for (let i = 0; i < I; i++) { const u = i * .61803 % 1, lim = i / I * .85, z = .3 + r() * .7, k = r() * 2 - 1; if (L <= lim) continue; const len = 30 * z * (.35 + .65 * L) * sm((L - lim) / .2 + .25); icicle(c, x + 16 + u * (w - 32), y + h - 2, cl(len * .26, 3, 8), len + 2, k) }
     const top = t => (3 + 13 * L) * bump(t, 1.1) * Math.sqrt(sm(t / 30)) * Math.sqrt(sm((w - t) / 30)); c.beginPath(); c.moveTo(x + 6, y + 2); for (let t = 6; t <= w - 6; t += 5) c.lineTo(x + t, y - top(t)); c.lineTo(x + w - 6, y + 2); c.closePath();
     c.save(); c.shadowColor = "rgba(58,100,150,.4)"; c.shadowBlur = 5; c.shadowOffsetY = 1; c.fillStyle = "rgba(248,252,255,.98)"; c.fill(); c.restore();
-    const p = new Path2D(); for (let i = 0; i < 26; i++) { const lim = i / 26, s = i % 2, z = .5 + q() * .7, yy = q(), rr = rnd(1 + Math.floor(q() * 1e6)), b = (q() - .5) * .8; if (L <= lim) continue; fern(p, s ? x + w - 1 : x + 1, y + 10 + yy * (h - 20), (s ? Math.PI : 0) + b, 17 * z * (.5 + .5 * L), b, rr) } inks(c, p, 1);
+    if (h < 40) return; const p = new Path2D(); for (let i = 0; i < 26; i++) { const lim = i / 26, s = i % 2, z = .5 + q() * .7, yy = q(), rr = rnd(1 + Math.floor(q() * 1e6)), b = (q() - .5) * .8; if (L <= lim) continue; fern(p, s ? x + w - 1 : x + 1, y + 10 + yy * (h - 20), (s ? Math.PI : 0) + b, 17 * z * (.5 + .5 * L), b, rr) } inks(c, p, 1);
   }
 
   /* ---------- слои и рост ---------- */
@@ -155,13 +155,14 @@ html.gm-ring .sd-sun{z-index:0}.sd-sun i{position:absolute;border-radius:50%;opa
     return { el, cv, L: 0, to: 0, sig: "", g: null, from: 0, t0: 0, k: "" };
   }
   const A = layer("in"), B = layer("out"), C = layer("rect"); let raf = 0;
-  const ring = () => { const r = window.sdRing; return r && r.on && r.R > 90 ? r : null };
+  const ring = () => { const r = window.sdRing; return r && r.on && !r.flat && r.R > 90 ? r : null };
   function geo() {
     const r = ring(); if (!r) return null; const R = r.R, Rx = r.Rx || R, band = Math.max(40, (r.Ro || R + 78) - R), o = window.SDR && window.SDR.orb ? window.SDR.orb(R, band) : { ro: R + band + 116 }, w = innerWidth, h = innerHeight;
     return { inn: { cx: r.cx - (r.cx - Rx - 4), cy: r.cy - (r.cy - R - 4), R, Rx, w: 2 * Rx + 8, h: 2 * R + 8, x: r.cx - Rx - 4, y: r.cy - R - 4 },
       out: r.Ro2 ? { cx: r.cx, cy: r.cy, ro: o.ro + 1, dx: Rx - R, O2: r.Ro2, O2x: r.Ro2x || r.Ro2, w, h, x: 0, y: 0 } : null };
   }
   function cardGeo() {
+    { const r = window.sdRing; if (r && r.on && r.flat) { const w = r.x1 - r.x0; return { x: r.x0, y: r.y0 - 40, w, h: 150, flat: 1, card: { x: 0, y: 40, w, h: 1 } } } }      // 30.12: снег и сосульки — на верхней кромке стекла (под окнами видео), под текстом
     const g = window.__gm && window.__gm.groups, e = document.querySelector(".page .gm-show") || (g && g[0] && g[0].el); if (!e || !e.getClientRects().length) return null;
     const r = e.getBoundingClientRect(); if (r.width < 120 || r.height < 60) return null; const P = 40, x0 = Math.max(0, r.left + scrollX - P), x1 = Math.min(document.documentElement.clientWidth + scrollX, r.right + scrollX + P);      // не шире экрана — иначе у телефона появится прокрутка вбок
     return { x: x0, y: r.top + scrollY - P, w: x1 - x0, h: r.height + 2 * P, card: { x: r.left + scrollX - x0, y: P, w: r.width, h: r.height } };
@@ -215,7 +216,7 @@ html.gm-ring .sd-sun{z-index:0}.sd-sun i{position:absolute;border-radius:50%;opa
       more = put(A, G.inn, a, drawIn, null, inRing, now, () => { const n = Math.round(1 + 4 * a), o = []; for (let i = 0; i < n; i++) { const th = (i * 137.5 + 40) % 360, k = 1 - (.02 + (i % 3) * .035); o.push([G.inn.cx + G.inn.Rx * k * Math.sin(th * DEG), G.inn.cy - G.inn.R * k * Math.cos(th * DEG), 9 + i % 3 * 4]) } return o }) || more;
       more = put(B, G.out, b, drawOut, null, inRing, now, () => { const n = Math.round(1 + 4 * b), o = [], g = G.out; for (let i = 0; i < n; i++) { const th = (i % 2 ? 1 : -1) * (48 + i * 37 % 84), k = .2 + i % 4 * .2; o.push([g.cx + (g.ro + g.dx + (g.O2x - g.ro - g.dx) * k) * Math.sin(th * DEG), g.cy - (g.ro + (g.O2 - g.ro) * k) * Math.cos(th * DEG), 10 + i % 3 * 4]) } return o }) || more;
       put(C, null, 0);
-    } else { put(A, null, 0); put(B, null, 0); const g = a > 0 ? cardGeo() : null; more = put(C, g, a, (c, x, L) => drawRect(c, g.card, L), null, el => document.body.appendChild(el), now, () => []) || more }
+    } else { put(A, null, 0); put(B, null, 0); const g = a > 0 ? cardGeo() : null; more = put(C, g, a, (c, x, L) => drawRect(c, g.card, L), null, el => { document.body.appendChild(el) }, now, () => []) || more; C.el.classList.toggle("flat", !!(g && g.flat)) }
     if (more) raf = requestAnimationFrame(frame);
   }
   function go() { if (!raf) raf = requestAnimationFrame(frame) }

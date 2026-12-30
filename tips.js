@@ -154,7 +154,8 @@ html[data-ring] .sd-tp-b{border-color:#D8BC82;box-shadow:0 0 0 1px rgba(8,16,34,
 
   /* 17.12: какую таблицу открыли на уроке (ev "tipopen") — в журнал урока на Mac (только у преподавателя в видеоуроке) */
   const kbox = o => { try { const b = window.parent !== window && window.parent.sdBox; if (b && b.on && b.on()) b.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } };
-  function popClose() { if (pop) { pop.remove(); pop = null } openId = ""; items.forEach(x => x.btn.classList.remove("on")) }
+  const tell = () => document.dispatchEvent(new CustomEvent("tp:pop"));
+  function popClose() { if (pop) { pop.remove(); pop = null; tell() } openId = ""; items.forEach(x => x.btn.classList.remove("on")) }
   function popOpen(x) {
     popClose(); if (tip) tip.hidden = true; openId = x.id; x.btn.classList.add("on"); kbox({ ev: "tipopen", id: x.id, lv: x.lv || "", lit: x.btn.classList.contains("k3") ? 3 : x.btn.classList.contains("k2") ? 2 : x.btn.classList.contains("k1") ? 1 : 0 });
     if (RED.delete(x.id)) hintPaint();                     // 17.12: посмотрели — красная напоминалка гаснет
@@ -176,10 +177,9 @@ html[data-ring] .sd-tp-b{border-color:#D8BC82;box-shadow:0 0 0 1px rgba(8,16,34,
   function popPlace() {
     const x = items.find(y => y.id === openId); if (!pop || !x || !G) return;
     if (G.std) {                       // стандартный вид: поверх своей колонки, на лист упражнения заходит, только если таблице не хватает ширины
-      const L_ = x.btn.dataset.sd === "l", pg = document.querySelector(".page"), r = pg ? pg.getBoundingClientRect() : { left: innerWidth * .25, right: innerWidth * .75 }, room = (L_ ? r.left : innerWidth - r.right) - 20;
-      pop.style.maxWidth = Math.max(300, Math.floor(room)) + "px"; if (pop.scrollWidth > pop.clientWidth + 2) pop.style.maxWidth = "min(520px,60vw)";
-      const b0 = x.btn.getBoundingClientRect(), h0 = pop.offsetHeight, w0 = pop.offsetWidth; pop.style.left = Math.round(L_ ? 10 : innerWidth - 10 - w0) + "px";
-      pop.style.top = Math.round(b0.top - h0 - 10 > 64 ? b0.top - h0 - 10 : Math.max(64, Math.min(innerHeight - h0 - 10, b0.bottom + 10))) + "px"; return }
+      /* 30.12: рядом с полосой, под окнами видео; упражнение само сдвигается в сторону (play.js flatGeo, событие tp:pop) */
+      const L_ = x.btn.dataset.sd === "l", rw = (window.sdRailGeo || {}).w || 0, W = innerWidth - 2 * rw, y0 = ((window.sdRing || {}).flat ? window.sdRing.y0 : 0) + 8; pop.style.maxWidth = Math.max(300, Math.min(560, Math.round(W * .52))) + "px"; pop.style.maxHeight = Math.max(170, innerHeight - y0 - 8) + "px";
+      const b0 = x.btn.getBoundingClientRect(), h0 = pop.offsetHeight, w0 = pop.offsetWidth; pop.style.left = Math.round(L_ ? rw + 10 : innerWidth - rw - 10 - w0) + "px"; pop.style.top = Math.round(Math.max(y0, Math.min(innerHeight - h0 - 8, b0.top + 14 - h0 / 2))) + "px"; tell(); return }
     const b = x.btn.getBoundingClientRect(), W = innerWidth, H = innerHeight, bx = b.left + b.width / 2, by = b.top + b.height / 2, left = x.btn.dataset.sd === "l";
     const paper = (y0, y1) => { const far = Math.min(Math.abs(y0 - G.cy), Math.abs(y1 - G.cy)), k = y0 < G.cy && y1 > G.cy ? 0 : far; return k >= G.R ? 0 : Math.sqrt(G.R * G.R - k * k) };
     /* ширина — сколько есть снаружи бумаги (не уже 370 px, иначе строки шпаргалки рвутся; таблица переносит строки) */
