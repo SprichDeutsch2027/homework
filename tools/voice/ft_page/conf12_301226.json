@@ -1,0 +1,82 @@
+{
+ "eval": [
+  "tools/voice/act_in.json",
+  "g3_vox_r2_291226.json"
+ ],
+ "dirs": {
+  "r6_slow3_f": "vox-r6_slow3_f",
+  "r6_slow3_m": "vox-r6_slow3_m",
+  "vxb_prompt_f": "vox-r2_vxb_prompt_f",
+  "vxa_prompt_m": "vox-r2_vxa_prompt_m",
+  "line_f": "vox-line_f",
+  "line_m": "vox-line_m"
+ },
+ "A": {
+  "la_f": "r6_slow3_f",
+  "la_m": "r6_slow3_m",
+  "lb_f": "vxb_prompt_f",
+  "lb_m": "vxa_prompt_m"
+ },
+ "B": {
+  "la_f": "line_f",
+  "la_m": "line_m",
+  "lb_f": "line_f",
+  "lb_m": "line_m"
+ },
+ "picks": {
+  "line_f": {
+   "de_la00f": "de_la00f__201",
+   "de_la01f": "de_la01f__221",
+   "de_la02f": "de_la02f__220",
+   "de_la03f": "de_la03f__A",
+   "de_la04f": "de_la04f__203",
+   "de_la05f": "de_la05f__223",
+   "de_la06f": "de_la06f__222",
+   "de_la07f": "de_la07f__221",
+   "de_la08f": "de_la08f__220",
+   "de_la09f": "de_la09f__201",
+   "de_lb00f": "de_lb00f__221",
+   "de_lb01f": "de_lb01f__A",
+   "de_lb02f": "de_lb02f__A",
+   "de_lb03f": "de_lb03f__223",
+   "de_lb04f": "de_lb04f__223",
+   "de_lb05f": "de_lb05f__201",
+   "de_lb06f": "de_lb06f__221",
+   "de_lb07f": "de_lb07f__201",
+   "de_lb08f": "de_lb08f__202",
+   "de_lb09f": "de_lb09f__200"
+  },
+  "line_m": {
+   "de_la00m": "de_la00m__A",
+   "de_la01m": "de_la01m__182",
+   "de_la02m": "de_la02m__194",
+   "de_la03m": "de_la03m__195",
+   "de_la04m": "de_la04m__183",
+   "de_la05m": "de_la05m__194",
+   "de_la06m": "de_la06m__182",
+   "de_la07m": "de_la07m__180",
+   "de_la08m": "de_la08m__194",
+   "de_la09m": "de_la09m__196",
+   "de_lb00m": "de_lb00m__180",
+   "de_lb01m": "de_lb01m__A",
+   "de_lb02m": "de_lb02m__182",
+   "de_lb03m": "de_lb03m__180",
+   "de_lb04m": "de_lb04m__183",
+   "de_lb05m": "de_lb05m__196",
+   "de_lb06m": "de_lb06m__194",
+   "de_lb07m": "de_lb07m__195",
+   "de_lb08m": "de_lb08m__182",
+   "de_lb09m": "de_lb09m__182"
+  }
+ },
+ "names": {
+  "A": "now",
+  "B": "acted"
+ },
+ "seed": 301215,
+ "store": "vx3",
+ "tag": "Интонация",
+ "title": "Интонация: как сейчас или по ремаркам",
+ "intro": "Те же два диалога, те же голоса новой программы. Один вариант — как вы выбрали в прошлый раз. В другом каждая реплика сыграна по ремарке режиссёра: вопрос — с любопытством, новость — с радостью, плохая новость — с разочарованием, поддержка — тепло. Где какой, перемешано. Слушайте целиком, лучше в наушниках.",
+ "legend": "Где интонация живее и больше похожа на настоящий разговор — вопросы, радость, разочарование сыграны, а не прочитаны?"
+}
