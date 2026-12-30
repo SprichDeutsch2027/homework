@@ -1,1 +1,20 @@
-[{"name":"test_r22","ref":"vxcalm","sets":"line=52758590596:vox-r22_line_c3_vxcalm_f0"}]
+[
+{
+"name": "r23a_de_lilli",
+"ref": "vxr_gk1_0",
+"sets": "line=52801806330:vox-r23_line_de_lilli_4 none=52801806330:vox-r23_none_de_lilli",
+"act": "tools/voice/g3_lists/de_t6_lilli.json line none"
+},
+{
+"name": "r23a_de_gisela",
+"ref": "vxr_go1_1",
+"sets": "line=52801806330:vox-r23_line_de_gisela_4 none=52801806330:vox-r23_none_de_gisela",
+"act": "tools/voice/g3_lists/de_t6_gisela.json line none"
+},
+{
+"name": "r23a_en_gisela",
+"ref": "vxr_ego1_2",
+"sets": "line=52801806330:vox-r23_line_en_gisela_4 none=52801806330:vox-r23_none_en_gisela",
+"act": "tools/voice/g3_lists/en_t6_gisela.json line none"
+}
+]
