@@ -5,8 +5,25 @@
    Только чтение и только mp3 из words/audio: чужое через воркер не скачать и ничего не записать. GET / — состояние. */
 const SRC = "https://raw.githubusercontent.com/SprichDeutsch2027/homework/audio/";
 const OK = /^words\/audio\/(?:de|en|pairs)\/[a-z0-9_\/-]{1,80}\.mp3$/i;
+/* 30.12.2026: картинки, модели и звуки города — из ветки «bilder» (в сайт GitHub Pages не публикуется), ключ в R2 — «b/<путь>» */
+const BSRC = "https://raw.githubusercontent.com/SprichDeutsch2027/homework/bilder/";
+const BOK = /^(?:stadt\/(?:o|w|k|p|v|b|d|f)|words\/img|welt)\/[a-z0-9_.\/-]{1,100}\.(webp|png|jpg|glb|mp3|json|bin)$/i;
+const TYP = { webp: "image/webp", png: "image/png", jpg: "image/jpeg", glb: "model/gltf-binary", mp3: "audio/mpeg", json: "application/json", bin: "application/octet-stream" };
 const H = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Range", "Access-Control-Expose-Headers": "Content-Length, Content-Range, ETag", "X-Content-Type-Options": "nosniff" };
-let VER = "", VAT = 0;
+let VER = "", VAT = 0, BVER = "", BVAT = 0;
+async function bversion(src) { if (BVER && Date.now() - BVAT < 3e5) return BVER; BVAT = Date.now(); try { const r = await fetch(src + "v.txt"); if (r.ok) BVER = (await r.text()).trim().slice(0, 40) || BVER } catch (e) { } return BVER }
+/* картинка: в R2 → отдаём; нет или вышла новая версия — берём из ветки bilder */
+async function bild(req, env, key, typ) {
+  const src = env.BSRC || BSRC, V = await bversion(src), k = "b/" + key; let o = null; try { o = await env.AUDIO.get(k) } catch (e) { }
+  if (!o || V && (o.customMetadata || {}).v !== V) {
+    let r = null; try { r = await fetch(src + key) } catch (e) { }
+    if (r && r.ok) { const b = await r.arrayBuffer(); if (b.byteLength && b.byteLength < 25e6) { await env.AUDIO.put(k, b, { httpMetadata: { contentType: TYP[typ] }, customMetadata: { v: V } }); o = await env.AUDIO.get(k) } }
+    else if (!o) return no(r && r.status === 404 ? 404 : 502) }
+  if (!o) return no(502);
+  const h = new Headers({ ...H, "Content-Type": TYP[typ], "Cache-Control": "public, max-age=2592000, stale-while-revalidate=2592000", ETag: o.httpEtag, "Content-Length": String(o.size) });
+  if (req.headers.get("If-None-Match") === o.httpEtag) return new Response(null, { status: 304, headers: h });
+  return new Response(req.method === "HEAD" ? null : o.body, { headers: h });
+}
 /* версия озвучки: одна на всех, спрашиваем GitHub не чаще раза в 5 минут; GitHub молчит — остаётся прежняя */
 async function version(src) { if (VER && Date.now() - VAT < 3e5) return VER; VAT = Date.now(); try { const r = await fetch(src + "words/audio/v.txt"); if (r.ok) VER = (await r.text()).trim().slice(0, 40) || VER } catch (e) { } return VER }
 const no = (s, t) => new Response(t || "", { status: s, headers: { ...H, "Cache-Control": s === 404 ? "public, max-age=300" : "no-store" } });
@@ -22,6 +39,7 @@ export default {
       return new Response(JSON.stringify(c), { headers: { ...H, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
     if (!key) return new Response(JSON.stringify({ ok: true, r2: !!env.AUDIO, v: await version(src) }), { headers: { ...H, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    const bm = BOK.exec(key); if (bm && !key.includes("..")) return bild(req, env, key, bm[1].toLowerCase());
     if (!OK.test(key) || key.includes("..")) return no(404);
     const V = await version(src), rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") || ""), opt = () => rg && (rg[1] || rg[2]) ? { range: rg[1] ? { offset: +rg[1], ...(rg[2] ? { length: +rg[2] - +rg[1] + 1 } : {}) } : { suffix: +rg[2] } } : {};
     let o = null; try { o = await env.AUDIO.get(key, opt()) } catch (e) { o = await env.AUDIO.get(key).catch(() => null) }

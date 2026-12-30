@@ -597,3 +597,11 @@ x_jetzt m|Nochmal von vorn, bitte!|Again from the start, please!|Знову сп
 x_jetzt m|Kopf hoch, zweiter Versuch!|Chin up, second try!|Вище носа, друга спроба!|Выше нос, вторая попытка!
 x_jetzt m|So, jetzt aber richtig!|Okay, now for real!|Так, тепер по-справжньому!|Так, теперь по-настоящему!
 x_jetzt m|Dranbleiben, das wird schon!|Hang in there, it'll work out!|Не здаємося, все вийде!|Не сдаёмся, всё получится!
+nacherz f|Weißt du noch, was ich erzählt habe? Erzähl du!|Remember my story? You tell it this time!|Пам'ятаєш мою історію? Тепер розкажи ти!|Помнишь мою историю? Теперь расскажи ты!
+nacherz f|Meine Geschichte kennst du schon. Wie ging sie weiter?|You already know my story. How did it go?|Мою історію ти вже знаєш. Як там було далі?|Мою историю ты уже знаешь. Как там было дальше?
+nacherz f|Heute höre ich zu. Wie war das noch mal?|Today I'll listen. How did it go again?|Сьогодні слухаю я. Як воно було?|Сегодня слушаю я. Как там было?
+nacherz f|Ich vergesse so viel! Was ist damals passiert?|I forget so much! What happened back then?|Я стільки забуваю! Що тоді сталося?|Я столько забываю! Что тогда случилось?
+nacherz m|Weißt du noch, was ich erzählt habe? Erzähl du!|Remember my story? You tell it this time!|Пам'ятаєш мою історію? Тепер розкажи ти!|Помнишь мою историю? Теперь расскажи ты!
+nacherz m|Meine Geschichte kennst du schon. Wie ging sie weiter?|You already know my story. How did it go?|Мою історію ти вже знаєш. Як там було далі?|Мою историю ты уже знаешь. Как там было дальше?
+nacherz m|Heute höre ich zu. Wie war das noch mal?|Today I'll listen. How did it go again?|Сьогодні слухаю я. Як воно було?|Сегодня слушаю я. Как там было?
+nacherz m|Mein Gedächtnis ist ein Sieb. Was ist damals passiert?|My memory's like a sieve. What happened back then?|Моя пам'ять — як решето. Що тоді сталося?|Моя память — как решето. Что тогда случилось?
