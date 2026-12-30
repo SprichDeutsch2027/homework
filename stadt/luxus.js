@@ -5,7 +5,7 @@ const MIETE={loft:5,dachwohnung:10,villa:20},SCHULE={kochkurs:.1,filmschule:.2,e
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},JS=k=>{try{return JSON.parse(LS(k)||'{}')||{}}catch(e){return{}}};
 export function luxus(X,SU){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,pause,redet,leer,unten,MUENZE,TEST}=X,r_=ui==='ru'?1:0,ue=a=>a[1+r_]||a[1]||'',bild=(o,s='_k')=>window.SDX?SDX(`stadt/o/${o}${s}.webp`):`stadt/o/${o}${s}.webp`;let L=null,doppelt=0,rest=0;
-  const laden=async()=>L||(L=await fetch('stadt/t/luxus.json?v=21').then(r=>r.json()).catch(()=>[])),mein=k=>G.hat('lx_'+k),nm=x=>x[4][X.TL==='de'?0:1],ueb=x=>x[4][2+r_],fz=()=>JS('st_lx')[X.TL]||{};
+  const laden=async()=>L||(L=await fetch('stadt/t/luxus.json?v=22').then(r=>r.json()).catch(()=>[])),mein=k=>G.hat('lx_'+k),nm=x=>x[4][X.TL==='de'?0:1],ueb=x=>x[4][2+r_],fz=()=>JS('st_lx')[X.TL]||{};
   const svg=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
   // дом, где живём: последний выбранный, иначе самый дорогой из своих
   const wohnt=()=>{const w=LS('st_wohn');return w&&mein(w)?w:['villa','dachwohnung','loft'].find(mein)||''};
@@ -41,4 +41,6 @@ export function luxus(X,SU){
       mitte:(w,me,zaehl)=>besser(w,z.S,me,zaehl),mn:5,ende:async(w,me)=>{const T=nr?[z.T[nr%2]]:z.T;for(const t of T)if(!await plausch(w,t,me))return 0;return 1},
       fertig:()=>{const W_=[...z.W,...z.S.map(s=>s.slice(1))],da=W_.filter(w=>X.W.stand(w[0])!=='neu').length,a=JS('st_lx');(a[X.TL]??={})[k]=[nr+1,da];LS('st_lx',JSON.stringify(a));if(!nr)G.plus(10+Math.round(x[2]*.2));doppelt=0;return[da,W_.length]},
       knopf:[tr('Мрії','Мечты'),()=>{X.karte();wahl()}]})}finally{doppelt=0}}
-  return{laden,wahl,geh,knopf,lohn,wohnt,faehrt,morgen,mein,name:k=>{const x=L?.find(y=>y[0]===k);return x?[nm(x),ueb(x)]:['','']},heim(zimmer){const x=L?.find(y=>y[0]===wohnt());if(!x)return zimmer();blatt(x);const kn=document.querySelector('#traumb .kn'),b=el('button','neben',tr('Мої речі','Мои вещи'));b.onclick=()=>{document.querySelector('#traumb').remove();planweg();zimmer()};kn.append(b)}}}
+  // двери на улице: своё — войти, чужое — карточка с ценой; бюро путешествий и космический центр открывают весь раздел
+  const tuer={laden,zeile:k=>{const x=L?.find(y=>y[0]===k);return x?[mein(k),mein(k)?0:x[2]]:[0,0]},auf(k){const x=L?.find(y=>y[0]===k);if(!x){wahl(k==='all'?'weltraum':'urlaub');return null}if(mein(k)){geh(k);return'weg'}blatt(x);return null}};
+  return{tuer,laden,wahl,geh,knopf,lohn,wohnt,faehrt,morgen,mein,name:k=>{const x=L?.find(y=>y[0]===k);return x?[nm(x),ueb(x)]:['','']},heim(zimmer){const x=L?.find(y=>y[0]===wohnt());if(!x)return zimmer();blatt(x);const kn=document.querySelector('#traumb .kn'),b=el('button','neben',tr('Мої речі','Мои вещи'));b.onclick=()=>{document.querySelector('#traumb').remove();planweg();zimmer()};kn.append(b)}}}

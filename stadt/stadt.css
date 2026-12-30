@@ -250,3 +250,4 @@ body.kartob #unten{top:max(66px,calc(54px + env(safe-area-inset-top)));bottom:au
 /* разговор с прохожим: что сделать */
 .ant.tunw{grid-template-columns:1fr 1fr}.ant.tunw button{display:flex;align-items:center;gap:11px}.ant.tunw svg{width:23px;height:23px;flex:none;fill:none;stroke:#C98A1B;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ant.tunw button.ja svg{stroke:#fff}.ant.tunw button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
 @media(max-width:760px){.ant.tunw button{font-size:15.5px;gap:8px;padding:11px 12px}}
+#gang .oi.lx i{background:#ffd27a;border-color:#6b1026}

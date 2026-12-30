@@ -13,3 +13,7 @@ words/_gallery.html
 /words/audio/en/m/
 /words/audio/en/lex/
 /words/audio/en/ex/
+
+# картинки и люди города — в ветке bilder (склад Cloudflare, tools/stadt/bilder.py)
+/stadt/o/
+/stadt/p/

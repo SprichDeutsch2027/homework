@@ -1,5 +1,5 @@
 // Улица, по которой ходят: настоящие стены с рельефом, мостовая, ярмарка, остановка. Ученик идёт сам (клавиши, касание земли) или рядом с жителем, оглядывается кругом, садится в транспорт. Картинки — tools/stadt/viertel.py.
-import{T,V,cl,mix}from'./buehne.js?v=21';import{GEHEN2,WORT2,bauplan,tueren2,hindernisse,worte2,verteile,ORTE,DINGE,SCHWAENE}from'./v/plan.js?v=21';import{mit,neu,schilder,altBlatt,boden,bodenMaske,BO}from'./v/neu.js?v=21';mit({T,V});
+import{T,V,cl,mix}from'./buehne.js?v=22';import{GEHEN2,WORT2,bauplan,tueren2,hindernisse,worte2,verteile,ORTE,DINGE,SCHWAENE,verteileLux,LUX}from'./v/plan.js?v=22';import{mit,neu,schilder,altBlatt,boden,bodenMaske,BO}from'./v/neu.js?v=22';mit({T,V});
 const O='stadt/v/',P2=Math.PI*2,url=p=>window.SDX?SDX(p):p,wink=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // стена: текстура, левый край → правый край (как видит прохожий), часть картинки u0–u1, зеркально, грубая
 const W_=[['e',-4.6,8,-4.6,-9],['a',-4.6,-9,-4.6,-29],['c',4.6,-10.5,4.6,8,0,1,1],['b',4.6,-29,4.6,-10.5],
@@ -60,8 +60,8 @@ export class Viertel{
   bauWeiter(){const w=this.weiter;if(!w)return this.neuP;this.weiter=null;schilder(this,Object.values(this.wo).filter(t=>t.n!=='rh'&&t.n!=='bh'),this.tl,this.B.lite);return this.neuP=neu(this,this.plan,w).catch(e=>console.warn('viertel neu',e))}
   pixel(n){return bildL(O+n+'.png').then(px)}
   // у каждого места — своя дверь
-  orte(){const D=this.da||(()=>true),frei=this.tueren.filter(t=>t.n!=='bh'&&t.n!=='rh'&&!(t.id==='e0.497'&&t.p.z>-9&&t.p.x<0&&!t.neu)&&!this.geheime().includes(t)&&!(t.id==='e0.777'&&!t.neu)),wo=verteile(frei,D);for(const k in ORTE){const w=ORTE[k][2];if(!D(k))continue;if(w==='bh'||w==='rh')wo[k]=this.tueren.find(t=>t.id===w+'0.5');else if(w[0]==='@'){const[x,z]=w.slice(1).split(',').map(Number);wo[k]={p:V(x,0,z),v:V(x,0,z),ort:k,frei:1,id:'@'+k,dir:x<-74||x>60?[0,1]:[1,0]};const t=wo[k];t.p.addScaledVector(V(t.dir[0],0,t.dir[1]),.95)}}this.wo=wo}
-  name(k){return ORTE[k]?.[this.tl==='en'?1:0]||k}
+  orte(){const D=this.da||(()=>true),frei=this.tueren.filter(t=>t.n!=='bh'&&t.n!=='rh'&&!(t.id==='e0.497'&&t.p.z>-9&&t.p.x<0&&!t.neu)&&!this.geheime().includes(t)&&!(t.id==='e0.777'&&!t.neu)),wo=verteile(frei,D);for(const k in ORTE){const w=ORTE[k][2];if(!D(k))continue;if(w==='bh'||w==='rh')wo[k]=this.tueren.find(t=>t.id===w+'0.5');else if(w[0]==='@'){const[x,z]=w.slice(1).split(',').map(Number);wo[k]={p:V(x,0,z),v:V(x,0,z),ort:k,frei:1,id:'@'+k,dir:x<-74||x>60?[0,1]:[1,0]};const t=wo[k];t.p.addScaledVector(V(t.dir[0],0,t.dir[1]),.95)}}verteileLux(frei,wo);this.wo=wo}
+  name(k){return(k.startsWith('lx_')?LUX[k.slice(3)]:ORTE[k])?.[this.tl==='en'?1:0]||k}
   // скамейки: где сидеть и куда лицом
   baenke(){return[...R_.filter(q=>q[0]==='bank'),...DINGE.filter(q=>q[0]==='bank')].flatMap(([,x,z,w])=>[-.45,.45].map(s=>({x:x+Math.cos(w)*s,z:z-Math.sin(w)*s,w})))}
   // дверь открылась: тёплый свет из прихожей; человек входит и выходит через него, а не сквозь закрытую створку
