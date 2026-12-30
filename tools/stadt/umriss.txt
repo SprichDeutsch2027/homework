@@ -187,3 +187,10 @@ recyclinghof|die Waschmaschine|+1
 filmset|der Schminkspiegel|r.04
 reiterhof|der Zaun|r.05
 zahnarzt|das Bild|+1
+freundin|die Lichterkette|r.05
+forsthaus|das Fernglas|r.03
+forsthaus|der Holzstapel|+1
+kanzlei|der Füller|r.035
+kanzlei|das Gemälde|+1
+archiv|die Pinnwand|+1
+archiv|der Filmprojektor|+1

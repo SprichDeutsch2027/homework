@@ -2,14 +2,14 @@
 labor|female-adult-14|Frau Dr. Sander|Dr. Sanders|171 196 247 445 470 595 620 695 720 724
 sternwarte|male-adult-13|Paul|Paul|221 242 395 420 665 715 745
 naturmuseum|male-adult-05|Herr Krause|Mr. Krause|297 344 347 520 742
-kirchenraum|female-alt-01|Schwester Agnes|Sister Agnes|191 216 292 365 415 440 490 515 540 565 590 615
-gerichtssaal|business-male-01|Herr Dr. Vogt|Dr. Vogt|203 304 452 527 577 602 627 652 677 683 702 727
-plenarsaal|business-female-02|Frau Berger|Mrs. Berger|185 235 261 311 409 509 559 584 609 684 706
-redaktion|male-adult-17|Karim|Karim|138 182 232 308 381 531 581 631 656 681 731
-tonstudio|male-adult-10|Ben|Ben|157 161 186 385 410 435 506 535 560 610 735
+kirchenraum|female-alt-01|Schwester Agnes|Sister Agnes|191 216 292 365 515 540
+gerichtssaal|business-male-01|Herr Dr. Vogt|Dr. Vogt|652 683 727
+plenarsaal|business-female-02|Frau Berger|Mrs. Berger|185 261 311 409 509 609
+redaktion|male-adult-17|Karim|Karim|138 381 531 631 731
+tonstudio|male-adult-10|Ben|Ben|157 161 385 506 535 560
 autofabrik|male-adult-14|Herr Demir|Mr. Demir|110 225 276 288 699 725 749
 bauernhof|female-adult-01|Frau Keller|Mrs. Keller|200 224 303 323 649
-wald|gardener-male-01|Herr Pohl|Mr. Pohl|174 199 250 408 498 523 623 624 648 673 698
+wald|gardener-male-01|Herr Pohl|Mr. Pohl|174 199 250 623 648 698
 berghuette|chef-female-01|Frau Huber|Mrs. Huber|140 170 246 249 281 598 658 694
 nordsee|male-adult-09|Jan|Jan|271 331 447 544
 hafen|male-adult-03|Viktor|Victor|346 504 594 663 688
@@ -29,8 +29,8 @@ aquariumhalle|male-adult-12|Herr Kofi|Mr. Kofi|473 496 545
 zeche|male-alt-01|Herr Winter|Mr. Winter|296 442 583
 schmiede|male-adult-20|Stefan|Steven|524
 schneiderei|female-adult-07|Frau Roth|Mrs. Roth|231 251 307 455 605 705 730
-klinik|medical-male-01|Dr. Weber|Dr. Weber|108 190 316 489 514 589 614 664 689 714 739
-therapieraum|female-adult-13|Julia|Julia|194 219 233 245 295 320 345 368 393 418 518 568 593 618 668 693
+klinik|medical-male-01|Dr. Weber|Dr. Weber|108 190 514 689 739
+therapieraum|female-adult-13|Julia|Julia|518
 polizeiwache|male-adult-11|Daniel|Daniel|148 253 278 384 413 528
 backstube|female-adult-17|Teresa|Teresa|222 424 471 596 696
 schrebergarten|male-alt-03|Herr Berger|Mr. Berger|116 126 327 508
@@ -73,3 +73,15 @@ gaming|male-adult-10|Felix|Felix|386 636
 recyclinghof|male-alt-01|Herr Winter|Mr. Winter|358 511 674
 reiterhof|female-adult-01|Frau Keller|Mrs. Keller|423
 leuchtturm|male-alt-03|Kapitän Hansen|Captain Hansen|573 619
+gruppenraum|female-adult-13|Julia|Julia|219 295 368 393 568
+yogaraum|female-adult-13|Julia|Julia|245 693 194
+freundin|female-adult-13|Julia|Julia|233 320 345 418 593 618 668
+gefaengnis|business-male-01|Herr Dr. Vogt|Dr. Vogt|602 627 702
+kanzlei|business-male-01|Herr Dr. Vogt|Dr. Vogt|203 304 452 527 577 677
+opsaal|medical-male-01|Dr. Weber|Dr. Weber|614 664
+station|medical-male-01|Dr. Weber|Dr. Weber|316 489 589 714
+fraktion|business-female-02|Frau Berger|Mrs. Berger|235 559 584 684 706
+jazzclub|male-adult-10|Ben|Ben|186 410 435 610 735
+archiv|male-adult-17|Karim|Karim|182 232 308 581 656 681
+forsthaus|gardener-male-01|Herr Pohl|Mr. Pohl|408 498 523 624 673
+kreuzgang|female-alt-01|Schwester Agnes|Sister Agnes|415 440 490 565 590 615

@@ -62,3 +62,15 @@ gaming|Gaming-Arena|Gaming arena|Ігрова арена|Игровая арен
 recyclinghof|Recyclinghof|Recycling center|Пункт переробки|Пункт переработки
 reiterhof|Reiterhof|Riding stable|Стайня|Конюшня
 leuchtturm|Leuchtturm|Lighthouse|Маяк|Маяк
+gruppenraum|Gesprächsgruppe|Support group|Група підтримки|Группа поддержки
+yogaraum|Yogastudio|Yoga studio|Студія йоги|Студия йоги
+freundin|Bei einer Freundin|A friend's place|У подруги|У подруги
+gefaengnis|Gefängnis|Prison|В'язниця|Тюрьма
+kanzlei|Kanzlei|Law firm|Адвокатська контора|Адвокатская контора
+opsaal|Operationssaal|Operating room|Операційна|Операционная
+station|Krankenstation|Hospital ward|Лікарняне відділення|Больничное отделение
+fraktion|Parteibüro|Campaign office|Партійний офіс|Партийный офис
+jazzclub|Jazzclub|Jazz club|Джаз-клуб|Джаз-клуб
+archiv|Zeitungsarchiv|News archive|Газетний архів|Газетный архив
+forsthaus|Forsthaus|Forest lodge|Дім лісника|Дом лесника
+kreuzgang|Klosterhof|Cloister|Монастирський двір|Монастырский двор
