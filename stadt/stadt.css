@@ -247,3 +247,6 @@ body.kartob #unten{top:max(66px,calc(54px + env(safe-area-inset-top)));bottom:au
 .satz.best{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.satz.best .wer{flex-basis:100%}.satz.best b{opacity:.6}
 @media(max-width:760px){#traum h2{font-size:23px}#traum .tn{grid-template-columns:1fr 1fr;gap:10px;padding-inline:12px}#traum .tk,#traum .tr{padding-inline:12px}.tz{height:168px;border-radius:17px}.tz b{font-size:16px}.tz div{left:11px;right:11px;bottom:11px}.tz div span{font-size:13px}#traumb .tx{padding:15px 17px 18px}#traumb h2{font-size:22px}}
 @media(max-height:480px){#traum .tn{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.tz{height:140px}#traumb i{max-height:34dvh}}
+/* разговор с прохожим: что сделать */
+.ant.tunw{grid-template-columns:1fr 1fr}.ant.tunw button{display:flex;align-items:center;gap:11px}.ant.tunw svg{width:23px;height:23px;flex:none;fill:none;stroke:#C98A1B;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ant.tunw button.ja svg{stroke:#fff}.ant.tunw button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+@media(max-width:760px){.ant.tunw button{font-size:15.5px;gap:8px;padding:11px 12px}}

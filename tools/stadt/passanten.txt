@@ -1,0 +1,182 @@
+# Прохожие, с которыми можно познакомиться (stadt/passant.js). @ модель|имя de|имя en|du или sie
+# G — при первой встрече, N — при следующих; B работа, L живёт здесь, H сегодня, T любимое место. de|en|uk|ru
+@ male-adult-12|Herr Mensah|Mr. Mensah|sie
+G Guten Tag! Kalt heute, nicht wahr? Mein Name ist Mensah.|Hello! Cold today, isn't it? My name is Mensah.|Добрий день! Холодно сьогодні, правда? Моє прізвище Менса.|Добрый день! Холодно сегодня, правда? Моя фамилия Менса.
+N Ah, Sie wieder! Diesmal habe ich an die Handschuhe gedacht.|Oh, it's you again! This time I remembered my gloves.|О, це знову ви! Цього разу я не забув рукавиці.|О, это снова вы! В этот раз я не забыл перчатки.
+B Ich fahre Bus, Linie zwölf. Nach zwanzig Jahren kenne ich jedes Schlagloch.|I drive a bus, line twelve. After twenty years I know every pothole.|Я воджу автобус, дванадцятий маршрут. За двадцять років знаю кожну яму.|Я вожу автобус, двенадцатый маршрут. За двадцать лет знаю каждую яму.
+L Seit achtzehn Jahren. Anfangs fand ich den Winter schrecklich, heute besitze ich drei Schals.|For eighteen years. At first I hated the winter, now I own three scarves.|Вісімнадцять років. Спершу зима мене лякала, а тепер у мене три шарфи.|Восемнадцать лет. Сначала зима меня пугала, а теперь у меня три шарфа.
+H Heute habe ich frei. Meine Tochter hat Geburtstag, und ich suche noch Kerzen.|I'm off today. It's my daughter's birthday and I'm still looking for candles.|Сьогодні в мене вихідний. У доньки день народження, шукаю свічки.|Сегодня у меня выходной. У дочки день рождения, ищу свечи.
+T Der Hafen am frühen Morgen. Nur die Möwen und ich, und die Möwen reden mehr.|The harbor early in the morning. Just the seagulls and me, and they do the talking.|Гавань рано-вранці. Тільки чайки і я, і чайки балакучіші.|Гавань рано утром. Только чайки и я, и чайки разговорчивее.
+@ female-adult-15|Anna|Anna|du
+G Hi, ich bin Anna! Ich laufe schnell, aber für ein Schwätzchen habe ich immer Zeit.|Hi, I'm Anna! I walk fast, but I always have time for a chat.|Привіт, я Анна! Ходжу швидко, але побалакати завжди встигаю.|Привет, я Анна! Хожу быстро, но поболтать всегда успеваю.
+N Hey, schön, dich zu sehen! Ich habe wieder zu viel Kaffee getrunken.|Hey, nice to see you! I've had too much coffee again.|О, рада тебе бачити! Я знову перепила кави.|О, рада тебя видеть! Я опять перепила кофе.
+B Ich arbeite als Krankenschwester. Nachts gibt es bei uns den stärksten Kaffee der Stadt.|I'm a nurse. On the night shift we have the strongest coffee in town.|Я медсестра. На нічній зміні в нас найміцніша кава в місті.|Я медсестра. На ночной смене у нас самый крепкий кофе в городе.
+L Erst seit zwei Jahren. Ich bin wegen der Arbeit gekommen und wegen der Bäckerei geblieben.|Only two years. I came for the job and stayed for the bakery.|Лише два роки. Приїхала через роботу, а лишилася через пекарню.|Только два года. Приехала из-за работы, а осталась из-за пекарни.
+H Ich hole ein Paket ab, das seit einer Woche auf mich wartet.|I'm picking up a package that's been waiting for me for a week.|Забираю посилку, яка чекає на мене вже тиждень.|Забираю посылку, которая ждёт меня уже неделю.
+T Die Eisbahn! Ich falle jedes Mal hin, aber sehr elegant.|The ice rink! I fall every time, but very gracefully.|Ковзанка! Щоразу падаю, зате дуже елегантно.|Каток! Каждый раз падаю, зато очень изящно.
+@ business-male-03|Herr Fuchs|Mr. Fuchs|sie
+G Guten Tag. Fuchs mein Name, wie das Tier, nur weniger schlau.|Good afternoon. My name is Fuchs, like the fox, only not as clever.|Добрий день. Мене звати Фукс, як лис, тільки не такий хитрий.|Добрый день. Меня зовут Фукс, как лис, только не такой хитрый.
+N Guten Tag! Ich habe heute endlich meinen Regenschirm dabei, also scheint die Sonne.|Hello! I finally brought my umbrella today, so of course the sun is out.|Добрий день! Нарешті взяв парасольку, тож світить сонце.|Добрый день! Наконец взял зонт, поэтому светит солнце.
+B Ich bin Steuerberater. Auf Partys wechseln die Leute dann schnell das Thema.|I'm a tax advisor. At parties people quickly change the subject.|Я податковий консультант. На вечірках після цього швидко змінюють тему.|Я налоговый консультант. На вечеринках после этого быстро меняют тему.
+L Ich bin hier geboren. Meine Eltern haben sich in dieser Straße kennengelernt.|I was born here. My parents met on this very street.|Я тут народився. Мої батьки познайомилися на цій вулиці.|Я здесь родился. Мои родители познакомились на этой улице.
+H Um vier habe ich einen Termin beim Zahnarzt. Ich gehe deshalb sehr langsam.|I have a dentist appointment at four. That's why I'm walking very slowly.|О четвертій у мене стоматолог. Тому я йду дуже повільно.|В четыре у меня стоматолог. Поэтому я иду очень медленно.
+T Die Bibliothek. Dort ist es ruhig, und niemand fragt nach seiner Steuererklärung.|The library. It's quiet, and nobody asks about their tax return.|Бібліотека. Там тихо, і ніхто не питає про податкову декларацію.|Библиотека. Там тихо, и никто не спрашивает про налоговую декларацию.
+@ male-adult-14|Herr Demir|Mr. Demir|sie
+G Grüß Sie! Demir, freut mich. Riechen Sie das? Jemand backt Zimtschnecken.|Hello there! I'm Demir, nice to meet you. Smell that? Someone's baking cinnamon rolls.|Вітаю! Я Демір, приємно. Чуєте запах? Хтось пече булочки з корицею.|Приветствую! Я Демир, очень приятно. Чувствуете запах? Кто-то печёт булочки с корицей.
+N Da sind Sie ja! Ich habe gerade an Sie gedacht, wegen der Zimtschnecken.|There you are! I was just thinking of you, because of the cinnamon rolls.|А ось і ви! Я якраз про вас згадував, через булочки з корицею.|А вот и вы! Я как раз о вас вспоминал, из-за булочек с корицей.
+B Ich habe einen kleinen Gemüseladen. Meine Tomaten bekommen jeden Morgen gute Laune.|I run a small produce store. Every morning I cheer up my tomatoes.|У мене маленька овочева крамниця. Щоранку піднімаю настрій помідорам.|У меня маленькая овощная лавка. Каждое утро поднимаю настроение помидорам.
+L Seit meiner Kindheit. Mein Vater hat hier Brücken gebaut, ich baue Obstpyramiden.|Since I was a child. My father built bridges here, I build fruit pyramids.|З дитинства. Батько будував тут мости, а я — піраміди з фруктів.|С детства. Отец строил здесь мосты, а я — пирамиды из фруктов.
+H Ich liefere noch zwei Kisten Orangen aus, dann ist Feierabend.|I'm delivering two more crates of oranges, then I'm done for the day.|Розвезу ще два ящики апельсинів — і додому.|Развезу ещё два ящика апельсинов — и домой.
+T Der Markt am Samstag. Man hört zehn Sprachen und zahlt trotzdem in Euro.|The market on Saturdays. You hear ten languages and still pay in euros.|Ринок у суботу. Чуєш десять мов, а платиш усе одно в євро.|Рынок в субботу. Слышишь десять языков, а платишь всё равно в евро.
+@ business-female-04|Frau Peters|Ms. Peters|sie
+G Guten Tag, Peters. Entschuldigung, ich telefoniere gerade nicht, ich rede nur mit mir selbst.|Hello, I'm Ms. Peters. Sorry, I'm not on the phone, I'm just talking to myself.|Добрий день, я Петерс. Вибачте, я не по телефону, просто говорю сама із собою.|Добрый день, я Петерс. Извините, я не по телефону, просто говорю сама с собой.
+N Ach, wir kennen uns doch! Setzen Sie sich beim nächsten Mal ruhig zu mir.|Oh, we've met! Next time, come and sit with me.|О, ми ж знайомі! Наступного разу сідайте поруч.|О, мы же знакомы! В следующий раз садитесь рядом.
+B Ich leite eine Personalabteilung. Ich stelle Leute ein und erkläre ihnen den Drucker.|I run an HR department. I hire people and explain the printer to them.|Я керую відділом кадрів. Беру людей на роботу й пояснюю їм принтер.|Я руковожу отделом кадров. Беру людей на работу и объясняю им принтер.
+L Seit fünf Jahren. Vorher habe ich in Hamburg gewohnt, da war es noch nasser.|Five years. Before that I lived in Hamburg, where it was even wetter.|П'ять років. До того жила в Гамбурзі, там іще мокріше.|Пять лет. До этого жила в Гамбурге, там ещё мокрее.
+H Ich habe drei Vorstellungsgespräche geführt. Jetzt brauche ich ein Stück Kuchen.|I've done three job interviews. Now I need a piece of cake.|Провела три співбесіди. Тепер мені потрібен шматок торта.|Провела три собеседования. Теперь мне нужен кусок торта.
+T Das Lesecafé. Der Ofen ist warm und mein Chef findet mich dort nicht.|The book café. The stove is warm, and my boss can't find me there.|Книжкова кав'ярня. Там тепла піч, і шеф мене не знайде.|Книжное кафе. Там тёплая печь, и шеф меня не найдёт.
+@ male-adult-04|Samuel|Samuel|du
+G Hey, ich bin Samuel. Hast du zufällig meinen Hund gesehen? Ach nein, der ist ja zu Hause.|Hey, I'm Samuel. Have you seen my dog by any chance? Oh wait, he's at home.|Привіт, я Семюель. Чи не траплявся тобі мій пес? А, ні, він же вдома.|Привет, я Сэмюэль. Не попадался тебе мой пёс? А, нет, он же дома.
+N Hey, lange nicht gesehen! Der Hund lässt dich grüßen.|Hey, long time no see! The dog says hi.|О, давно не бачилися! Тобі привіт від пса.|О, давно не виделись! Тебе привет от пса.
+B Ich bin Musiklehrer. Mittwochs unterrichte ich elf Trompeten auf einmal.|I'm a music teacher. On Wednesdays I teach eleven trumpets at once.|Я вчитель музики. Щосереди навчаю одинадцять труб одночасно.|Я учитель музыки. По средам учу одиннадцать труб одновременно.
+L Seit dem Studium. Eigentlich wollte ich nur ein Semester bleiben.|Since college. I only meant to stay for one semester.|Ще зі студентських часів. Хотів лишитися лише на семестр.|Со студенческих времён. Хотел остаться всего на семестр.
+H Heute Abend spielen wir im Kaffeehaus. Komm vorbei, der Eintritt ist frei!|We're playing at the café tonight. Come by, it's free!|Сьогодні ввечері граємо в кав'ярні. Приходь, вхід вільний!|Сегодня вечером играем в кофейне. Приходи, вход свободный!
+T Unter der Brücke klingt jede Trompete wie ein ganzes Orchester.|Under the bridge, any trumpet sounds like a whole orchestra.|Під мостом будь-яка труба звучить як цілий оркестр.|Под мостом любая труба звучит как целый оркестр.
+@ female-alt-01|Frau Valentin|Ms. Valentin|sie
+G Einen schönen guten Tag! Endlich jemand, der nicht auf sein Handy schaut.|A very good day to you! Finally, someone who isn't staring at a phone.|Доброго вам дня! Нарешті хтось, хто не дивиться в телефон.|Добрейшего дня! Наконец кто-то, кто не смотрит в телефон.
+N Sie schon wieder, wie schön! Sie haben ein gutes Gesicht, das merke ich mir.|You again, how lovely! You have a kind face, I remember those.|Знову ви, як гарно! У вас приємне обличчя, я такі запам'ятовую.|Снова вы, как хорошо! У вас приятное лицо, я такие запоминаю.
+B Ich war vierzig Jahre Souffleuse am Theater. Ich kenne alle Rollen, nur leise.|I was a prompter at the theater for forty years. I know every part, just quietly.|Сорок років була суфлеркою в театрі. Знаю всі ролі, тільки пошепки.|Сорок лет была суфлёром в театре. Знаю все роли, только шёпотом.
+L Seit neunzehnhundertsechzig. Damals fuhr die Straßenbahn noch mit Klingel.|Since nineteen sixty. Back then the streetcar still had a bell.|Із шістдесятого року. Тоді трамвай іще їздив із дзвоником.|С шестидесятого года. Тогда трамвай ещё ездил с колокольчиком.
+H Ich gehe in die Oper. Zum zwölften Mal dasselbe Stück, ich hoffe noch immer auf ein gutes Ende.|I'm going to the opera. The same piece for the twelfth time, still hoping for a happy ending.|Іду в оперу. Та сама вистава вдванадцяте, а я досі сподіваюся на щасливий кінець.|Иду в оперу. Тот же спектакль в двенадцатый раз, а я всё надеюсь на счастливый конец.
+T Der alte Marktplatz. An dem Brunnen hat mich mein Mann gefragt, ob ich ihn heirate.|The old market square. My husband proposed to me at that fountain.|Стара ринкова площа. Біля того фонтану чоловік попросив моєї руки.|Старая рыночная площадь. У того фонтана муж сделал мне предложение.
+@ female-adult-07|Frau Roth|Ms. Roth|sie
+G Guten Tag, Roth. Ich habe leider kaum Zeit. Na gut, fünf Minuten.|Hello, I'm Ms. Roth. I'm in a bit of a hurry. Well, all right, five minutes.|Добрий день, я Рот. На жаль, поспішаю. Ну гаразд, п'ять хвилин.|Добрый день, я Рот. К сожалению, спешу. Ну ладно, пять минут.
+N Guten Tag! Heute habe ich sogar zehn Minuten.|Hello! Today I even have ten minutes.|Добрий день! Сьогодні маю аж десять хвилин.|Добрый день! Сегодня у меня целых десять минут.
+B Ich bin Anwältin. Ich lese das Kleingedruckte, damit Sie es nicht müssen.|I'm a lawyer. I read the fine print so you don't have to.|Я адвокатка. Читаю дрібний шрифт, щоб вам не доводилося.|Я адвокат. Читаю мелкий шрифт, чтобы вам не приходилось.
+L Seit der Hochzeit. Mein Mann wollte ans Wasser, ich ans Gericht. Hier gibt es beides.|Since our wedding. My husband wanted water, I wanted a courthouse. Here we have both.|Відтоді, як одружилися. Чоловік хотів до води, а я — до суду. Тут є і те, і те.|С тех пор, как поженились. Муж хотел к воде, а я — к суду. Здесь есть и то, и другое.
+H Heute habe ich einen Prozess gewonnen. Es ging um einen Apfelbaum.|I won a case today. It was about an apple tree.|Сьогодні я виграла справу. Ішлося про яблуню.|Сегодня я выиграла дело. Речь шла о яблоне.
+T Der Park, wenn es frisch geschneit hat. Dann ist sogar mein Telefon still.|The park after fresh snow. Then even my phone goes quiet.|Парк після свіжого снігу. Тоді мовчить навіть мій телефон.|Парк после свежего снега. Тогда молчит даже мой телефон.
+@ male-alt-01|Herr Winter|Mr. Winter|sie
+G Tag! Winter ist mein Name, und ja, ich friere trotzdem.|Hello! My name is Winter, and yes, I still get cold.|Добридень! Моє прізвище Вінтер, тобто «зима», і так, я все одно мерзну.|День добрый! Моя фамилия Винтер, то есть «зима», и да, я всё равно мёрзну.
+N Na, wer kommt denn da? Kommen Sie, wir gehen ein Stück zusammen.|Well, look who's here! Come on, let's walk a bit together.|А хто це йде? Ходімо, пройдемося трохи разом.|А кто это идёт? Пойдёмте, пройдёмся немного вместе.
+B Ich war Lokführer. Jetzt fahre ich nur noch die Modelleisenbahn, dafür immer pünktlich.|I was a train engineer. Now I only run my model railroad, but it's always on time.|Був машиністом. Тепер керую лише іграшковою залізницею, зате без запізнень.|Был машинистом. Теперь управляю только игрушечной железной дорогой, зато без опозданий.
+L Mein ganzes Leben. Dreiundsiebzig Jahre und ein Umzug: vom zweiten in den ersten Stock.|All my life. Seventy-three years and one move: from the third floor to the second.|Усе життя. Сімдесят три роки й один переїзд — поверхом нижче.|Всю жизнь. Семьдесят три года и один переезд — этажом ниже.
+H Ich bringe meiner Schwester Suppe. Sie sagt, sie ist krank. Ich glaube, sie mag nur die Suppe.|I'm taking my sister some soup. She says she's sick. I think she just likes the soup.|Несу сестрі суп. Каже, що хвора. А я думаю, їй просто смакує суп.|Несу сестре суп. Говорит, что болеет. А я думаю, ей просто нравится суп.
+T Der Bahnhof natürlich. Ich erkenne jeden Zug am Geräusch.|The train station, of course. I can tell every train by its sound.|Звісно, вокзал. Я кожен потяг упізнаю за звуком.|Конечно, вокзал. Я каждый поезд узнаю по звуку.
+@ male-adult-13|Paul|Paul|du
+G Hallo, ich bin Paul. Sag mal, ist heute Mittwoch oder schon Donnerstag?|Hi, I'm Paul. Tell me, is it Wednesday or already Thursday?|Привіт, я Пауль. Слухай, сьогодні середа чи вже четвер?|Привет, я Пауль. Слушай, сегодня среда или уже четверг?
+N Ah, du! Heute weiß ich sogar, welcher Tag ist.|Ah, it's you! Today I even know what day it is.|А, це ти! Сьогодні я навіть знаю, який день.|А, это ты! Сегодня я даже знаю, какой день.
+B Ich programmiere. Der Computer macht, was ich sage, und das ist oft das Problem.|I'm a programmer. The computer does what I tell it, and that's often the problem.|Я програмую. Комп'ютер робить те, що я кажу, і в цьому часто проблема.|Я программирую. Компьютер делает то, что я говорю, и в этом часто проблема.
+L Seit vier Jahren. Ich kenne alle Pizzerien und zwei Nachbarn.|Four years. I know all the pizza places and two neighbors.|Чотири роки. Знаю всі піцерії та двох сусідів.|Четыре года. Знаю все пиццерии и двух соседей.
+H Ich gehe spazieren, weil mein Rücken das so will.|I'm going for a walk because my back says so.|Іду гуляти, бо так хоче моя спина.|Иду гулять, потому что так хочет моя спина.
+T Die Sternwarte. Da oben sind meine Fehler plötzlich ganz klein.|The observatory. Up there my bugs suddenly seem tiny.|Обсерваторія. Там мої помилки раптом стають зовсім маленькими.|Обсерватория. Там мои ошибки вдруг становятся совсем маленькими.
+@ female-adult-05|Vera|Vera|du
+G Hallo! Ich bin Vera. Halt, nicht bewegen, das Licht ist gerade perfekt!|Hello! I'm Vera. Wait, don't move, the light is perfect right now!|Привіт! Я Віра. Стій, не рухайся, зараз ідеальне світло!|Привет! Я Вера. Стой, не двигайся, сейчас идеальный свет!
+N Du bist es! Das Foto von neulich ist richtig gut geworden.|It's you! That photo from the other day turned out really well.|Це ти! Минуле фото вийшло дуже гарне.|Это ты! Прошлое фото получилось очень красивым.
+B Ich fotografiere für die Zeitung. Am liebsten Leute, die gerade lachen.|I take photos for the newspaper. I like people who are laughing best.|Я фотографую для газети. Найбільше люблю тих, хто сміється.|Я фотографирую для газеты. Больше всего люблю тех, кто смеётся.
+L Seit dem Frühling. Ich habe schon viertausend Fotos und noch keine Lampe.|Since spring. I already have four thousand photos and still no lamp.|З весни. Уже маю чотири тисячі фото і досі жодної лампи.|С весны. У меня уже четыре тысячи фото и до сих пор ни одной лампы.
+H Ich warte auf Schnee. Laut Wetterbericht kommt er in zehn Minuten.|I'm waiting for snow. The forecast says ten more minutes.|Чекаю на сніг. За прогнозом — через десять хвилин.|Жду снега. По прогнозу — через десять минут.
+T Der Leuchtturm bei Sonnenuntergang. Aber psst, sonst wollen alle dorthin.|The lighthouse at sunset. But shh, or everyone will go there.|Маяк на заході сонця. Але цить, бо всі туди підуть.|Маяк на закате. Но тсс, а то все туда пойдут.
+@ female-adult-14|Frau Dr. Sander|Dr. Sanders|sie
+G Guten Tag, Sander. Sie sehen aus, als hätten Sie eine interessante Frage.|Hello, I'm Dr. Sanders. You look like you have an interesting question.|Добрий день, я Зандер. Схоже, у вас є цікаве запитання.|Добрый день, я Зандер. Похоже, у вас есть интересный вопрос.
+N Schön, dass wir uns wieder treffen. Statistisch war das recht unwahrscheinlich.|How nice to meet again. Statistically, that was rather unlikely.|Приємно зустрітися знову. За статистикою це малоймовірно.|Приятно встретиться снова. По статистике это маловероятно.
+B Ich forsche über Schneeflocken. Bisher waren wirklich alle verschieden.|I do research on snowflakes. So far they've all really been different.|Досліджую сніжинки. Поки що всі справді різні.|Исследую снежинки. Пока что все действительно разные.
+L Seit drei Jahren. Die Universität hat mich mit einem Labor gelockt.|Three years. The university lured me here with a lab.|Три роки. Університет заманив мене лабораторією.|Три года. Университет заманил меня лабораторией.
+H Ich sammle Proben. Halten Sie mal kurz das Glas? Nein, das andere.|I'm collecting samples. Could you hold this jar? No, the other one.|Збираю зразки. Потримаєте склянку? Ні, іншу.|Собираю образцы. Подержите баночку? Нет, другую.
+T Das Naturkundemuseum. Der Dinosaurier hört immer sehr geduldig zu.|The natural history museum. The dinosaur is a very patient listener.|Музей природи. Динозавр завжди дуже терпляче слухає.|Музей природы. Динозавр всегда очень терпеливо слушает.
+@ male-alt-03|Herr Berger|Mr. Berger|sie
+G Guten Tag, Berger! Haben Sie Brot dabei? Nicht für mich, für die Enten.|Hello, I'm Berger! Do you have any bread? Not for me, for the ducks.|Добрий день, я Берґер! Маєте хліб? Не мені, качкам.|Добрый день, я Бергер! У вас есть хлеб? Не мне, уткам.
+N Guten Tag! Die Enten haben nach Ihnen gefragt.|Hello! The ducks were asking about you.|Добрий день! Качки про вас питали.|Добрый день! Утки о вас спрашивали.
+B Ich bin in Rente, aber mein Garten weiß das nicht.|I'm retired, but nobody has told my garden.|Я на пенсії, але мій сад про це не знає.|Я на пенсии, но мой сад об этом не знает.
+L Seit fünfzig Jahren. Meine Frau sagt, ich rede mit jedem Baum. Das stimmt nicht, nur mit den netten.|Fifty years. My wife says I talk to every tree. Not true, only to the nice ones.|П'ятдесят років. Дружина каже, що я розмовляю з кожним деревом. Неправда, тільки з приємними.|Пятьдесят лет. Жена говорит, что я разговариваю с каждым деревом. Неправда, только с приятными.
+H Ich will eine neue Schaufel kaufen. Die alte war mir zu fleißig.|I'm going to buy a new shovel. The old one made me work too hard.|Хочу купити нову лопату. Стара була надто працьовита.|Хочу купить новую лопату. Старая была слишком трудолюбивая.
+T Mein Schrebergarten. Im Winter sieht er aus wie eine Torte.|My garden plot. In winter it looks like a cake.|Моя дачна ділянка. Узимку вона схожа на торт.|Мой дачный участок. Зимой он похож на торт.
+@ female-alt-02|Tante Karin|Aunt Karen|du
+G Hallo, mein Schatz! Ich bin die Karin. Hast du auch genug gegessen?|Hello, sweetie! I'm Karen. Have you eaten enough?|Привіт, сонечко! Я Карін. Сподіваюся, ти не з порожнім шлунком?|Привет, солнышко! Я Карин. Надеюсь, ты не на пустой желудок?
+N Da bist du ja wieder! Zieh dir bitte eine Mütze an.|There you are again! Please put on a hat.|А ось і ти знову! Одягни, будь ласка, шапку.|А вот и ты снова! Надень, пожалуйста, шапку.
+B Ich stricke Socken für die halbe Stadt. Die andere Hälfte friert noch.|I knit socks for half the town. The other half is still freezing.|Плету шкарпетки для половини міста. Друга половина ще мерзне.|Вяжу носки для половины города. Вторая половина ещё мёрзнет.
+L Ach, schon ewig. Ich kannte den Bürgermeister, als er noch auf Bäume kletterte.|Oh, forever. I knew the mayor when he was still climbing trees.|Ой, цілу вічність. Я знала мера, коли він іще лазив по деревах.|Ой, целую вечность. Я знала мэра, когда он ещё лазил по деревьям.
+H Ich backe heute drei Kuchen. Zwei sind für Gäste, einer ist für die Nerven.|I'm baking three cakes today. Two are for guests, one is for my nerves.|Сьогодні печу три пироги. Два для гостей, один для нервів.|Сегодня пеку три пирога. Два для гостей, один для нервов.
+T Die Bank vor der Post. Von dort weiß ich alles, was in der Stadt passiert.|The bench outside the post office. From there I know everything that happens in town.|Лавка біля пошти. Звідти я знаю все, що діється в місті.|Лавочка у почты. Оттуда я знаю всё, что происходит в городе.
+@ female-alt-03|Frau Schulz|Ms. Schulz|sie
+G Guten Tag! Schulz. Ich gehe jeden Tag zehntausend Schritte, das hier war Nummer sechstausend.|Hello! Ms. Schulz. I walk ten thousand steps a day. That was number six thousand.|Добрий день! Я Шульц. Щодня проходжу десять тисяч кроків, це був шеститисячний.|Добрый день! Я Шульц. Каждый день прохожу десять тысяч шагов, это был шеститысячный.
+N Guten Tag! Sie sind schuld: Gestern habe ich mich verzählt.|Hello! It's your fault: I lost count yesterday.|Добрий день! Через вас я вчора збилася з рахунку.|Добрый день! Из-за вас я вчера сбилась со счёта.
+B Ich war Mathematiklehrerin. Ich rechne immer noch alles nach, auch im Café.|I was a math teacher. I still check every bill, even at the café.|Була вчителькою математики. Досі все перераховую, навіть у кав'ярні.|Была учительницей математики. До сих пор всё пересчитываю, даже в кафе.
+L Seit zweiundvierzig Jahren, drei Monaten und einem Dienstag.|For forty-two years, three months, and a Tuesday.|Сорок два роки, три місяці й один вівторок.|Сорок два года, три месяца и один вторник.
+H Ich treffe eine ehemalige Schülerin. Sie ist jetzt Pilotin.|I'm meeting a former student. She's a pilot now.|Зустрічаюся з колишньою ученицею. Тепер вона пілотка.|Встречаюсь с бывшей ученицей. Теперь она пилот.
+T Die Uhr am Rathaus. Sie geht genau, und das beruhigt mich.|The clock on city hall. It keeps perfect time, and that calms me.|Годинник на ратуші. Він іде точно, і це мене заспокоює.|Часы на ратуше. Они идут точно, и это меня успокаивает.
+@ business-female-01|Sofia|Sofia|du
+G Hi, Sofia! Ich übe gerade eine Rede. Klinge ich überzeugend?|Hi, I'm Sofia! I'm practicing a speech. Do I sound convincing?|Привіт, я Софія! Якраз репетирую промову. Звучить переконливо?|Привет, я София! Как раз репетирую речь. Звучит убедительно?
+N Hey! Die Rede ist super gelaufen, nur das Mikrofon war aus.|Hey! The speech went great, only the microphone was off.|О! Промова пройшла чудово, тільки мікрофон був вимкнений.|О! Речь прошла отлично, только микрофон был выключен.
+B Ich habe eine kleine Firma gegründet. Wir machen Rucksäcke aus alten Zelten.|I started a small company. We make backpacks out of old tents.|Я заснувала маленьку фірму. Робимо рюкзаки зі старих наметів.|Я основала маленькую фирму. Делаем рюкзаки из старых палаток.
+L Seit einem Jahr. Ich habe die Stadt auf der Karte gesehen und Koffer gepackt.|One year. I saw the town on a map and packed my bags.|Рік. Побачила місто на карті й спакувала валізу.|Год. Увидела город на карте и собрала чемодан.
+H Ich treffe jemanden von der Bank. Drück mir die Daumen!|I'm meeting someone from the bank. Keep your fingers crossed!|Зустрічаюся з кимось із банку. Тримай за мене кулаки!|Встречаюсь с кем-то из банка. Держи за меня кулаки!
+T Der Flohmarkt! Dort findet man alles, außer einem Parkplatz.|The flea market! You can find everything there except a parking spot.|Блошиний ринок! Там знайдеш усе, крім місця для паркування.|Блошиный рынок! Там найдёшь всё, кроме места для парковки.
+@ business-female-03|Frau Sommer|Ms. Sommer|sie
+G Guten Tag, Sommer. Im Winter fragen alle, ob ich falsch abgebogen bin.|Hello, my name is Sommer, like summer. In winter everyone asks if I took a wrong turn.|Добрий день, я Зоммер, тобто «літо». Узимку всі питають, чи я не заблукала.|Добрый день, я Зоммер, то есть «лето». Зимой все спрашивают, не заблудилась ли я.
+N Wie schön, ein bekanntes Gesicht! Haben Sie sich schon eingelebt?|How nice, a familiar face! Are you settling in?|Як приємно, знайоме обличчя! Уже звикли тут?|Как приятно, знакомое лицо! Уже привыкли здесь?
+B Ich arbeite im Reisebüro. Ich verkaufe Strände und sitze selbst am Heizkörper.|I work at a travel agency. I sell beaches and sit by the radiator.|Працюю в турагенції. Продаю пляжі, а сама сиджу біля батареї.|Работаю в турагентстве. Продаю пляжи, а сама сижу у батареи.
+L Seit acht Jahren. Mein Fernweh wohnt auch hier.|Eight years. My wanderlust lives here, too.|Вісім років. Моя туга за мандрами теж живе тут.|Восемь лет. Моя тоска по путешествиям тоже живёт здесь.
+H Ich buche für eine Großfamilie neunzehn Plätze im selben Flugzeug.|I'm booking nineteen seats on one plane for a big family.|Бронюю для великої родини дев'ятнадцять місць в одному літаку.|Бронирую для большой семьи девятнадцать мест в одном самолёте.
+T Der Bootssteg. Man steht dort und ist in Gedanken schon unterwegs.|The dock. You stand there, and in your mind you're already on your way.|Причал. Стоїш там, а думками вже в дорозі.|Причал. Стоишь там, а мыслями уже в пути.
+@ business-male-01|Herr Falk|Mr. Falk|sie
+G Guten Tag, Falk. Entschuldigen Sie die Eile, ich komme immer genau zwei Minuten zu früh.|Hello, I'm Falk. Excuse the rush, I'm always exactly two minutes early.|Добрий день, я Фальк. Вибачте за поспіх, я завжди приходжу рівно на дві хвилини раніше.|Добрый день, я Фальк. Извините за спешку, я всегда прихожу ровно на две минуты раньше.
+N Guten Tag! Genau zur gleichen Zeit wie beim letzten Mal. Sehr gut.|Hello! Exactly the same time as last time. Very good.|Добрий день! Точно в той самий час, що й минулого разу. Чудово.|Добрый день! Точно в то же время, что и в прошлый раз. Отлично.
+B Ich leite eine Bankfiliale. Die Kugelschreiber bleiben trotzdem nie lange bei uns.|I manage a bank branch. Our pens still never stay with us for long.|Керую відділенням банку. Та ручки в нас однаково довго не живуть.|Руковожу отделением банка. Но ручки у нас всё равно долго не живут.
+L Seit zehn Jahren. Meine Kinder sprechen schon Dialekt, ich verstehe sie kaum.|Ten years. My kids already speak the local dialect. I can hardly understand them.|Десять років. Діти вже говорять діалектом, я їх ледве розумію.|Десять лет. Дети уже говорят на диалекте, я их едва понимаю.
+H Heute Abend koche ich. Bitte wünschen Sie meiner Familie Glück.|I'm cooking tonight. Please wish my family luck.|Сьогодні ввечері готую я. Побажайте моїй родині удачі.|Сегодня вечером готовлю я. Пожелайте моей семье удачи.
+T Das Rathaus. Die Treppe dort ist mein Fitnessstudio.|City hall. The stairs there are my gym.|Ратуша. Тамтешні сходи — мій спортзал.|Ратуша. Тамошняя лестница — мой спортзал.
+@ business-male-02|Herr Albrecht|Mr. Albrecht|sie
+G Ah, guten Tag! Albrecht. Haben Sie kurz Zeit? Ich habe zu viel davon.|Ah, hello! I'm Albrecht. Do you have a minute? I have far too many.|А, добрий день! Я Альбрехт. Маєте хвилинку? У мене їх забагато.|А, добрый день! Я Альбрехт. Есть минутка? У меня их слишком много.
+N Guten Tag! Letztes Mal haben wir so nett geplaudert, dass ich den Zug verpasst habe.|Hello! We had such a nice chat last time that I missed my train.|Добрий день! Минулого разу ми так мило балакали, що я пропустив потяг.|Добрый день! В прошлый раз мы так мило болтали, что я пропустил поезд.
+B Ich verkaufe Klaviere. Letztes Jahr waren es sieben, aber alle sehr glücklich.|I sell pianos. Last year it was seven, but all of them very happy.|Продаю піаніно. Торік сім, зате всі дуже щасливі.|Продаю пианино. В прошлом году семь, зато все очень счастливые.
+L Seit meiner Scheidung. Neue Stadt, neues Klavier, derselbe alte Hut.|Since my divorce. New town, new piano, same old hat.|Відтоді, як розлучився. Нове місто, нове піаніно, той самий старий капелюх.|С тех пор, как развёлся. Новый город, новое пианино, та же старая шляпа.
+H Ich stimme heute das Klavier im Theater. Der Bühnenkater hilft mir dabei.|I'm tuning the piano at the theater today. The stage cat is helping me.|Сьогодні настроюю піаніно в театрі. Мені допомагає театральний кіт.|Сегодня настраиваю пианино в театре. Мне помогает театральный кот.
+T Das Kaffeehaus. Dort steht ein Klavier, das nur auf mich wartet.|The old café. There's a piano there just waiting for me.|Кав'ярня. Там стоїть піаніно, яке чекає лише на мене.|Кофейня. Там стоит пианино, которое ждёт только меня.
+
+# что спрашивает ученик: F буква|du|Sie|en|uk (ти)|ru (ты)|uk (ви)|ru (вы)
+F B|Was machst du beruflich?|Was machen Sie beruflich?|What do you do for a living?|Ким ти працюєш?|Кем ты работаешь?|Ким ви працюєте?|Кем вы работаете?
+F L|Wohnst du schon lange hier?|Wohnen Sie schon lange hier?|Have you lived here long?|Ти давно тут живеш?|Ты давно здесь живёшь?|Ви давно тут живете?|Вы давно здесь живёте?
+F H|Was hast du heute noch vor?|Was haben Sie heute noch vor?|What are you up to today?|Що ти ще сьогодні плануєш?|Что ты ещё сегодня планируешь?|Що ви ще сьогодні плануєте?|Что вы ещё сегодня планируете?
+F T|Was gefällt dir hier am besten?|Was gefällt Ihnen hier am besten?|What do you like best here?|Що тобі тут найбільше подобається?|Что тебе здесь больше всего нравится?|Що вам тут найбільше подобається?|Что вам здесь больше всего нравится?
+# дорога: O место|de|en|uk|ru
+O apotheke|zur Apotheke|to the pharmacy|до аптеки|к аптеке
+O post|zur Post|to the post office|до пошти|к почте
+O bank|zur Bank|to the bank|до банку|к банку
+O bahnhof|zum Bahnhof|to the train station|до вокзалу|к вокзалу
+O supermarkt|zum Supermarkt|to the supermarket|до супермаркету|к супермаркету
+O cafe|zum Café|to the café|до кафе|к кафе
+O bibliothek|zur Bibliothek|to the library|до бібліотеки|к библиотеке
+O kino|zum Kino|to the movie theater|до кінотеатру|к кинотеатру
+O theater|zum Theater|to the theater|до театру|к театру
+O museum|zum Stadtmuseum|to the city museum|до міського музею|к городскому музею
+O klinik|zum Krankenhaus|to the hospital|до лікарні|к больнице
+O polizeiwache|zur Polizei|to the police station|до поліції|к отделению полиции
+O hotel|zum Hotel|to the hotel|до готелю|к гостинице
+O backstube|zur Backstube|to the bakery|до пекарні|к пекарне
+O friseur|zum Friseur|to the hair salon|до перукарні|к парикмахерской
+O schule|zur Schule|to the school|до школи|к школе
+O hafen|zum Hafen|to the harbor|до гавані|к гавани
+O markt|zum Markt|to the market|до ринку|к рынку
+O park|zum Stadtpark|to the city park|до міського парку|к городскому парку
+O kirchenraum|zur Kirche|to the church|до церкви|к церкви
+O praxis|zum Hausarzt|to the doctor's office|до лікаря|к врачу
+O fundbuero|zum Fundbüro|to the lost and found|до бюро знахідок|к бюро находок
+O haltestelle|zur Haltestelle|to the tram stop|до зупинки|к остановке
+O eisbahn|zur Eisbahn|to the ice rink|до ковзанки|к катку
+# куда: R сторона+даль|du|Sie|en|uk (ти)|ru (ты)|uk (ви)|ru (вы)
+R g0|Geh einfach geradeaus, du siehst es gleich.|Gehen Sie einfach geradeaus, Sie sehen es gleich.|Just go straight ahead, you'll see it right away.|Іди просто прямо, зараз побачиш.|Иди просто прямо, сейчас увидишь.|Ідіть просто прямо, зараз побачите.|Идите просто прямо, сейчас увидите.
+R g1|Geh immer geradeaus. Es ist ein Stück, aber der Weg ist schön.|Gehen Sie immer geradeaus. Es ist ein Stück, aber der Weg ist schön.|Keep going straight. It's a bit of a walk, but a nice one.|Іди весь час прямо. Трохи далеченько, зате дорога гарна.|Иди всё время прямо. Далековато, зато дорога красивая.|Ідіть весь час прямо. Трохи далеченько, зате дорога гарна.|Идите всё время прямо. Далековато, зато дорога красивая.
+R l0|Hier nach links, dann bist du fast da.|Hier nach links, dann sind Sie fast da.|Go left here, and you're almost there.|Тут ліворуч, і вже майже на місці.|Здесь налево, и уже почти на месте.|Тут ліворуч, і ви майже на місці.|Здесь налево, и вы почти на месте.
+R l1|Geh hier nach links und dann immer weiter, etwa fünf Minuten.|Gehen Sie hier nach links und dann immer weiter, etwa fünf Minuten.|Go left here and keep walking, about five minutes.|Іди тут ліворуч, а далі ще хвилин п'ять.|Иди здесь налево, а дальше ещё минут пять.|Ідіть тут ліворуч, а далі ще хвилин п'ять.|Идите здесь налево, а дальше ещё минут пять.
+R r0|Hier nach rechts, dann bist du fast da.|Hier nach rechts, dann sind Sie fast da.|Go right here, and you're almost there.|Тут праворуч, і вже майже на місці.|Здесь направо, и уже почти на месте.|Тут праворуч, і ви майже на місці.|Здесь направо, и вы почти на месте.
+R r1|Geh hier nach rechts und dann immer weiter, etwa fünf Minuten.|Gehen Sie hier nach rechts und dann immer weiter, etwa fünf Minuten.|Go right here and keep walking, about five minutes.|Іди тут праворуч, а далі ще хвилин п'ять.|Иди здесь направо, а дальше ещё минут пять.|Ідіть тут праворуч, а далі ще хвилин п'ять.|Идите здесь направо, а дальше ещё минут пять.
+R z0|Dreh dich um, es ist direkt hinter dir.|Drehen Sie sich um, es ist direkt hinter Ihnen.|Turn around, it's right behind you.|Обернися, це просто за тобою.|Обернись, это прямо за тобой.|Оберніться, це просто за вами.|Обернитесь, это прямо за вами.
+R z1|Du musst zurück, das ist die andere Richtung.|Sie müssen zurück, das ist die andere Richtung.|You have to go back, it's in the other direction.|Тобі треба назад, це в інший бік.|Тебе нужно назад, это в другую сторону.|Вам треба назад, це в інший бік.|Вам нужно назад, это в другую сторону.
+# прощание: V du|Sie|en|uk|ru
+V Mach's gut! Bis zum nächsten Mal!|Auf Wiedersehen! Bis zum nächsten Mal!|Take care! See you next time!|Бувай! До наступного разу!|Пока! До следующего раза!
+V Hat mich gefreut! Einen schönen Tag noch!|Hat mich gefreut! Einen schönen Tag noch!|It was nice talking to you! Have a great day!|Приємно було поговорити! Гарного дня!|Приятно было поговорить! Хорошего дня!
+V Dann bis bald! Pass auf, es ist glatt!|Dann bis bald! Seien Sie vorsichtig, es ist glatt!|See you soon, then! Be careful, it's slippery!|Тоді до зустрічі! Обережно, слизько!|Тогда до встречи! Осторожно, скользко!
+# ученик прощается
+W Schönen Tag noch!|Have a nice day!|Гарного дня!|Хорошего дня!
+W Vielen Dank für das Gespräch!|Thanks for the chat!|Дякую за розмову!|Спасибо за разговор!

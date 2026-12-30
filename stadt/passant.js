@@ -1,0 +1,27 @@
+// Поговорить с любым прохожим: коснулся человека — он останавливается. Познакомиться (4 вопроса ученик собирает сам), спросить дорогу (путь потом светится на земле), поболтать на тему.
+// Кого знаешь — тот узнаёт тебя. Память: localStorage st_bek {de|en:{модель:[встреч,'BLHT']}}. Тексты: tools/stadt/passanten.txt → bau_passant.py.
+import{besuch}from'./besuch.js?v=21';
+const K='st_bek',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}};
+export function passant(X){
+  const{el,esc,tr,ui,St,G,misch,ping,pause,redet,leer,unten}=X,ueW=a=>a[ui==='ru'?2:1]||'',DAT={};let BE=null,ziel=null;const zug=(k,L)=>{const o=les(),n=(o['_'+k]||0)%L.length;o['_'+k]=n+1;localStorage.setItem(K,JSON.stringify(o));return L[n]};
+  const daten=async()=>DAT[X.TL]??=await fetch(`stadt/t/${X.TL}/passant.json?v=21`).then(r=>r.json()),kennt=()=>Object.values(les()[X.TL]||{}).filter(a=>a[1].length>3).length;
+  const IK={B:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',L:'M3.500 11.500 12 4l8.500 7.500M6 10v10h12V10',H:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',T:'M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z',O:'M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',R:'M4 5h16v11H10l-4 4v-4H4z',W:'M9 5H5v14h4M14 8l4 4-4 4M18 12H9'},ic=k=>`<svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg>`;
+  const NM=()=>({B:tr('Про роботу','О работе'),L:tr('Чи давно тут','Давно ли здесь'),H:tr('Плани на сьогодні','Планы на сегодня'),T:tr('Улюблене місце','Любимое место')});
+  // куда идти, если смотреть глазами ученика
+  function richtung(VI,t){const L=VI.weg(VI.p,t.v),n=L.reduce((s,q,i)=>{const a=i?L[i-1]:VI.p;return s+Math.hypot(q.x-a.x,q.z-a.z)},0),e=L.find(q=>Math.hypot(q.x-VI.p.x,q.z-VI.p.z)>5)||L[L.length-1],dx=e.x-VI.p.x,dz=e.z-VI.p.z,s=Math.sin(VI.gier),c=Math.cos(VI.gier),a=Math.atan2(dx*c-dz*s,-dx*s-dz*c),b=Math.abs(a);return(b<.65?'g':b>2.35?'z':a>0?'r':'l')+(n>38?1:0)}
+  /* разговор: p — человек, VI — улица; вернёт 1, если всё закончено как надо */
+  async function rede(p,me,VI,treffen){const D=await daten(),P=D.P[p.wer];if(!P||me!==X.lauf)return 0;BE??=besuch(X);const RD=await BE.daten();if(me!==X.lauf)return 0;p.name=P.n;if(!await treffen(p,me))return 0;const du=P.du?'du':'sie',o0=les(),alt=o0[X.TL]?.[p.wer]||[0,''],merk=(n,q)=>{const o=les(),a=(o[X.TL]??={})[p.wer]||[0,''];o[X.TL][p.wer]=[a[0]+n,a[1]+(q&&!a[1].includes(q)?q:'')];localStorage.setItem(K,JSON.stringify(o));return o[X.TL][p.wer]};
+    merk(1);p.laune=.8;p.spiel('wink',{mal:1});await redet(p,alt[0]?P.N:P.G);if(me!==X.lauf)return 0;await pause(350);
+    const v=/female/.test(p.wer)?'f':'m',da=new Set;let n=0,wegDa=0;const thema=()=>{const A=X.ALLE.filter(x=>RD.t[x[0]]?.v===v&&!da.has(x[0])),f=A.filter(x=>X.W.fertig(x[0]));return misch(f.length?f:A.slice(0,30))[0]};
+    for(;;){const q=[...'BLHT'].filter(k=>!(les()[X.TL]?.[p.wer]?.[1]||'').includes(k)&&!da.has(k)),t=thema(),L=[];for(const k of q.slice(0,2))L.push([k,NM()[k]]);if(!wegDa)L.push(['O',tr('Спитати дорогу','Спросить дорогу')]);if(t)L.push(['R',`${tr('Поговорити','Поболтать')}: <span lang="${X.TL}">${esc(t[1].split(':')[0])}</span>`]);
+      let w;if(n>4)w='W';else{leer();w=await new Promise(ok=>{const b=X.wahl([...L,['W',tr('Попрощатися','Попрощаться')]].map(([k,h])=>({ok:k!=='W',h:`${ic(k)}<span>${h}</span>`,f:e=>{if(b.classList.contains('fest'))return;b.classList.add('fest');e.className='ja';ping();setTimeout(()=>ok(k),260)}})),'tunw')})}
+      if(me!==X.lauf)return 0;leer();n++;
+      if(w==='W'){const s=zug('w',D.W);X.satz(s,tr('Ти','Ты'),{stumm:1}).classList.add('ich');await St.sprich(X.TL,s[0]).fertig;if(me!==X.lauf)return 0;leer();p.spiel('wink',{mal:1});await redet(p,zug('v',D.V[du]));if(me!==X.lauf)return 0;await pause(500);leer();return 1}
+      if(w==='O'){const O=misch(D.O.filter(x=>VI.wo?.[x[0]])).slice(0,3);if(!O.length)continue;const z=await new Promise(ok=>{const b=X.wahl(O.map(x=>({ok:1,h:`<span>${esc(ueW([0,x[2],x[3]]))}</span>`,f:e=>{if(b.classList.contains('fest'))return;b.classList.add('fest');e.className='ja';setTimeout(()=>ok(x),260)}})))});if(me!==X.lauf)return 0;const f=await BE.baue(p,z.slice(1),me);if(me!==X.lauf)return 0;leer();const r=richtung(VI,VI.wo[z[0]]);if(r[0]!=='g')p.spiel(r[0]==='l'&&v==='m'?'zeigl':'zeigr',{mal:1});await redet(p,D.R[du][r]);if(me!==X.lauf)return 0;G.plus(f?1:2);ziel={k:z[0],t:VI.wo[z[0]],tag:X.TL};wegDa=1;await pause(700);continue}
+      if(w==='R'){da.add(t[0]);const g=await BE.gespraech(p,RD.t[t[0]],RD,me);if(!g||me!==X.lauf)return 0;G.plus(g[1]>2?1:3);await pause(600);continue}
+      da.add(w);const f=await BE.baue(p,D.F[du][w],me);if(me!==X.lauf)return 0;leer();p.laune=.9;await redet(p,P[w]);if(me!==X.lauf)return 0;const a=merk(0,w);G.plus(f?1:2);await pause(500);
+      if(a[1].length===4){G.plus(5);const e=el('div','gl aufg',`<i>★</i><span>${esc(P.n)} · ${tr('знайомі','знакомые')} ${kennt()}/${Object.keys(D.P).length}</span>`);unten().append(e);await pause(1700)}}}
+  /* дорога, которую подсказали: светится, пока не дойдёшь */
+  function fuehre(VI){if(!ziel||ziel.tag!==X.TL){ziel=null;return}const t=VI.wo?.[ziel.k];if(!t)return;VI.setzZiel(t,VI.name(ziel.k));let L=null,n=0;VI.weiseL=()=>{if(!L||++n%24===0)L=VI.weg(VI.p,t.v);return L}}
+  const da=VI=>{if(!ziel)return 0;const t=VI.wo?.[ziel.k];if(!t||Math.hypot(t.v.x-VI.p.x,t.v.z-VI.p.z)>3)return 0;ziel=null;VI.weiseL=null;VI.setzZiel(null);G.plus(3);ping();return 1};
+  return{rede,daten,fuehre,da,kennt,get ziel(){return ziel}}}

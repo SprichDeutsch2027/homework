@@ -24,7 +24,9 @@ export function leute(B,w,o={}){
   const geh=(m,P,tempo)=>{const p=m.p;p.schau(null);m.ziel=P[P.length-1];return new Promise(ok=>{m.ab=()=>ok(0);p.geh(P,{tempo:tempo||m.tempo}).then(()=>ok(1))})};
   const drosseln=m=>{const p=m.p,q=p.weg;if(q&&!q.k_){q.k_=1;q.v*=m.k}if(q&&!p.wart&&p.nm!=='walk')p.spiel('walk',{ein:.2,tempo:m.tempo})};
   async function hin(m,x,z){m.z='geht';const P=weg(m.p.o.position,{x,z});if(!P.length)return 0;return geh(m,P)}
-  const lebtM=m=>!aus&&L.includes(m);
+  const lebtM=m=>!aus&&L.includes(m)&&m.z!=='reden';
+  // ученик заговорил: человек останавливается; los — идёт дальше по своим делам
+  const mit=p=>L.find(m=>m.p===p),halt=p=>{const m=mit(p);if(!m||m.z==='tuer'||m.z==='reden')return m?.z==='reden';const saß=m.z==='sitzt';m.z='reden';m.dann=null;m.gleit=null;p.weg=null;p.wart=0;m.ab?.();m.ab=null;if(saß){const r=p.o.rotation.y;m.gleit={a:p.o.position.clone(),b:V(p.o.position.x+Math.sin(r)*.8,p.o.position.z+Math.cos(r)*.8),t:0,d:.7}}p.spiel('idle',{ein:.4});return true},los=p=>{const m=mit(p);if(!m||m.z!=='reden')return;p.schau(null);p.laune=.2;m.z='steht';m.t=.6;m.dann=()=>naechst(m)};
   async function naechst(m){if(!lebtM(m))return;const p=m.p,q=p.o.position,was=m.plan.shift()||'heim';besetzt.delete(m.ort);m.ort=null;
     if(was==='heim'){const t=tor(q,6,40)||tor(q,2,90);if(!t)return raus(m);if(!await hin(m,t.x+(t.nx||0)*.5,t.z+(t.nz||0)*.5)||!lebtM(m))return;m.z='tuer';if(t.nx!=null){w.oeffne?.(t);if(w.oeffne){p.ruhe();await new Promise(r=>setTimeout(r,420));if(!lebtM(m))return}await geh(m,[V(t.x-t.nx*1.1,t.z-t.nz*1.1)])}return lebtM(m)&&raus(m)}
     if(was==='telefon'){const a=Math.random()*6.283;let z=null;for(let i=0;i<10&&!z;i++){const l=zz(6,14),x=q.x+Math.sin(a+i)*l,y=q.z+Math.cos(a+i)*l;if(platz(x,y,p)&&frei(x,y,.9)===true)z=[x,y]}if(!z)return naechst(m);if(!await hin(m,...z)||!lebtM(m))return;return steh(m,'handy',zz(6,12),null)}
@@ -32,7 +34,7 @@ export function leute(B,w,o={}){
     if(was==='laden'){if(!await hin(m,k.x,k.z)||!lebtM(m))return;await p.dreh(Math.atan2(k.bx-k.x,k.bz-k.z),500);if(!lebtM(m))return;p.schau({isVector3:true,x:k.bx,y:1.35,z:k.bz});return steh(m,Math.random()<.25?'handy':'idle',zz(4,9),null,1)}
     // скамейка: подойти спереди, развернуться, сесть
     const vx=k.x+Math.sin(k.w)*.82,vz=k.z+Math.cos(k.w)*.82;if(!await hin(m,vx,vz)||!lebtM(m))return;await p.dreh(k.w,520);if(!lebtM(m))return;m.z='sitzt';const a=p.o.position.clone(),b=V(k.x+Math.sin(k.w)*.03,k.z+Math.cos(k.w)*.03);await p.spiel('sitz',{ein:.8});m.gleit={a,b,t:0,d:.8};m.t=zz(9,20);m.dann=async()=>{m.gleit={a:p.o.position.clone(),b:a,t:0,d:.7};await p.spiel('idle',{ein:.7});m.z='steht';m.t=.8;m.dann=()=>naechst(m)}}
-  async function steh(m,clip,t,blick,halt){m.z='steht';if(!halt)m.p.schau(blick);await m.p.spiel(clip,{ein:.45,ab:Math.random()*6});m.t=t;m.dann=()=>naechst(m)}
+  async function steh(m,clip,t,blick,halt){if(!lebtM(m))return;m.z='steht';if(!halt)m.p.schau(blick);await m.p.spiel(clip,{ein:.45,ab:Math.random()*6});m.t=t;m.dann=()=>naechst(m)}
   /* обойти: кто-то впереди ближе полутора метров — шаг вправо и дальше своей дорогой; некуда — подождать */
   function ausweichen(m,d){const p=m.p,q=p.o.position,g=p.weg;if(!g||m.z==='tuer')return;const r=p.o.rotation.y,sx=Math.sin(r),sz=Math.cos(r),e=ich(),O=andere(p);if(e)O.push(e);let v=null;for(const a of O){const dx=a.x-q.x,dz=a.z-q.z,l=hyp(dx,dz),f=dx*sx+dz*sz,s=dx*sz-dz*sx;if(f>-.05&&l<(a===e?1.9:1.55)&&Math.abs(s)<.62&&(!v||l<v.l))v={l,f,s,a}}
     if(w.gefahr?.(q.x+sx*1.6,q.z+sz*1.6)||w.gefahr?.(q.x+sx*.8,q.z+sz*.8)){if(!w.gefahr(q.x,q.z)){warte_(m);return}}
@@ -62,4 +64,4 @@ export function leute(B,w,o={}){
     if(++n%6)return;begegnung(d*6);wart-=d*6;if(!laedt&&wart<=0&&L.length<N){wart=zz(2.5,7);neu()}
     if(o.bekannt&&!gerufen&&ich()){if(o.ruhig?.())ruf=Math.max(ruf,6);else if((ruf-=d*6)<=0)kommt()}};
   const stop=()=>{if(aus)return;aus=1;B.tick=B.tick.filter(f=>f!==tick);for(const m of L.splice(0))ent(m.p)};
-  B.tick.push(tick);return{stop,alle:L,begleite,get bekannt(){return bek}}}
+  B.tick.push(tick);return{stop,alle:L,begleite,halt,los,get bekannt(){return bek}}}
