@@ -1,10 +1,10 @@
 // Свободный визит: зайти в любое место города и просто побыть там — подойти к вещи вплотную, поговорить с жителем на любую из 200 тем списка (rede*.txt), остаться сколько хочется.
 // Разговор честный: ученик выбирает, что хочет сказать (на своём языке), и сам собирает эту фразу из слов.
-import{V,cl}from'./buehne.js?v=28';import{frei,stift}from'./frei.js?v=28';
+import{V,cl}from'./buehne.js?v=29';import{frei,stift}from'./frei.js?v=29';
 const SP='<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg>',ST='<svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>',HA='<svg viewBox="0 0 24 24"><path d="M8 20v-5l-3-4 1.500-1.200L9 12V5.500a1.300 1.300 0 0 1 2.600 0V4.500a1.300 1.300 0 0 1 2.600 0v1a1.300 1.300 0 0 1 2.600 0V14l-1.800 6z"/></svg>',LU='<svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M8 10.500h5M10.500 8v5"/></svg>',LK='<svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M8 10.500h5"/></svg>';
 export function besuch(X){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,redet,leer,unten,thema,punkte,stellen,PL,art,dasIst,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch}=X,FD={},RK='st_rd';
-  let FR=null;const daten=async()=>FD[X.TL]??=await Promise.all(['rede','rede2'].map(n=>fetch(`stadt/t/${X.TL}/${n}.json?v=28`).then(r=>r.json()))).then(([a,b])=>({s:a.s,t:{...a.t,...b}}));
+  let FR=null;const daten=async()=>FD[X.TL]??=await Promise.all(['rede','rede2'].map(n=>fetch(`stadt/t/${X.TL}/${n}.json?v=29`).then(r=>r.json()))).then(([a,b])=>({s:a.s,t:{...a.t,...b}}));
   const rd=()=>{try{return JSON.parse(localStorage.getItem(RK)||'{}')||{}}catch(e){return{}}},rdM=id=>{const o=rd(),k=X.TL;(o[k]??={})[id]=(o[k][id]||0)+1;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}},ueW=a=>a[ui==='ru'?2:1]||'';
   const zufall=(L,k)=>{const n=(rd()['_'+k]||0)%L.length,o=rd();o['_'+k]=n+1;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}return L[n]};
   // темы: сначала — об этом месте, потом случайные и полный список с поиском
@@ -37,7 +37,7 @@ export function besuch(X){
     const frei=(x,zz)=>[0,-.3,.3].every(d=>ort.boden(V(x+d,0,zz))),SPT=[];for(let zz=-3;zz>=-7;zz-=.5)for(let x=-2.6;x<=2.6;x+=.4)if(frei(x,zz)&&ort.z(ort.bild(V(x,1,zz)).u,ort.bild(V(x,1,zz)).v)>-zz*1.02)SPT.push([x,zz]);
     function wandern(p,sofort){const s=misch(SPT.filter(s=>wer.every(o=>o===p||Math.hypot(o.o.position.x-s[0],o.o.position.z-s[1])>1.1)))[0];if(!s)return;p.schau(null);p.geh([s],{tempo:.85}).then(()=>{if(me!==X.lauf||beschaeftigt)return;const d=P.map(k=>[Math.hypot(k.p.x-p.o.position.x,k.p.z-p.o.position.z),k]).sort((a,b)=>a[0]-b[0])[0];if(d){p.dreh(Math.atan2(d[1].p.x-p.o.position.x,d[1].p.z-p.o.position.z)*.8,600);p.schau(Math.random()<.4?'du':d[1].p)}})}
     leiste();let n=0;const iv=setInterval(()=>{if(me!==X.lauf){clearInterval(iv);P.weg();document.querySelector('#rede')?.remove();return}if(document.hidden||beschaeftigt)return;if(++n%9===0)wandern(wer[(n/9)%2])},1000);if(o.rede)sprechen(o.rede)}
-  return{geh,daten,gespraech,baue,zahl:()=>Object.keys(rd()[X.TL]||{}).length}}
+  return{geh,daten,gespraech,baue,get frei(){return FR??=frei(X)},zahl:()=>Object.keys(rd()[X.TL]||{}).length}}
 /* ── журнал квестов: что за дело, где уже был, что получил ── */
 const AR={krimi:['Детектив','Детектив','#8a4fc4'],sammeln:['Збирання','Сбор','#c98a2b'],tausch:['Обмін','Обмен','#3c8f5b'],raetsel:['Загадки','Загадки','#3e63b8'],hilfe:['Допомога','Помощь','#c2567e'],reporter:['Репортаж','Репортаж','#2b86a8'],abenteuer:['Пригода','Приключение','#c0562c'],zeit:['Минуле','Прошлое','#7a6a4a'],bote:['Доручення','Поручение','#5b647c']};
 export function journal({el,esc,tr,ui,TL,IX,MUENZE,bild,onauf,gross}){document.querySelector('#journal')?.remove();const o=el('div','');o.id='journal';const b=el('div','gl');o.append(b);document.body.append(o);const L=(TL==='de'?IX.auf:IX.auf_en)||[],f=a=>{try{return localStorage.getItem('st_auf'+a[0])==='1'}catch(e){return false}},n=L.filter(f).length,r=ui==='ru'?1:0;o.onclick=e=>{if(e.target===o||e.target.closest('.zu'))o.remove()};

@@ -4,7 +4,7 @@ const K='sd_stadt_g',J=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},misch=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 export const stand=tl=>({s:0,f:[],g:[],z:[],v:[],...J()[tl]});
 export const sichern=(tl,o)=>{const a=J();a[tl]=o;try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
-const T={};export const text=tl=>T[tl]||(T[tl]=fetch(`stadt/t/${tl}/brief.json?v=28`).then(r=>r.json()));
+const T={};export const text=tl=>T[tl]||(T[tl]=fetch(`stadt/t/${tl}/brief.json?v=29`).then(r=>r.json()));
 // 1 — письмо, 2 — последняя страница из записной книжки Эльзы (со сцены 6)
 export const kap=tl=>Math.min(8,Math.max(1,Math.ceil(stand(tl).s/5)));
 // страницы глав: название (укр, рус), дата, обращение, подпись — немецкий и английский

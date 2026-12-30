@@ -1,6 +1,6 @@
 // Мир, который меняется от сказанного (extra4.js): свет по глубине снимка и на улице, огонь, пар, вода, музыка, гирлянды, шары, окно, занавес, вещи из рук.
 // Свет: каждый пиксель сцены знает своё место в мире, поэтому погашенная лампа темнит именно свой угол. Предмет (контур umriss) гаснет и загорается сам.
-import{T,V,cl,mix}from'./buehne.js?v=28';import*as Kl from'./klang.js?v=28';import{laden as atlas}from'./ding.js?v=28';
+import{T,V,cl,mix}from'./buehne.js?v=29';import*as Kl from'./klang.js?v=29';import{laden as atlas}from'./ding.js?v=29';
 const LN=10,ON=8,C=c=>new T.Color(c),W3=c=>{const k=C(c);return V(k.r,k.g,k.b)},rnd=(a,b)=>a+Math.random()*(b-a);
 const leer=(()=>{let t;return()=>{if(!t){t=new T.DataTexture(new Uint8Array([0]),1,1,T.RedFormat);t.needsUpdate=true}return t}})();
 const bildT=(b,h,f)=>{const c=document.createElement('canvas');c.width=b;c.height=h;f(c.getContext('2d'),b,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t},TX={};
