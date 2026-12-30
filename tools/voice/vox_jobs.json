@@ -1,12 +1,12 @@
 [
  {
-  "name": "r16c_vxr_egk1_2",
+  "name": "r17_vxd_fl1_1",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_calmref_f.json /tmp/out tools/voice/g3_ref/vxr_egk1_2 prompt 4"
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxd_fl1_1 prompt 2"
  },
  {
-  "name": "r16c_vxr_egk2_1",
+  "name": "r17_vxd_fl1_2",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_calmref_f.json /tmp/out tools/voice/g3_ref/vxr_egk2_1 prompt 4"
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxd_fl1_2 prompt 2"
  }
 ]
