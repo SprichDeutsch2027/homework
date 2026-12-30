@@ -1,0 +1,322 @@
+# «Веди меня» (fuehren) и «Опиши прохожего» (beschreiben), extra3.js. Все строки — сразу на двух языках. Квадратные скобки: [верно/ошибка/ошибка].
+# ── дорога ──
+# O точка|x|z|куда смотрит x|z|что видит гость, когда пришёл не туда: de|en|uk|ru (- — сюда приходят только по верной дороге)
+# W фраза гостя (обоими голосами) ключ|de|en|uk|ru     U поправка: ключ|du|Sie|en|uk|ru|ошибка du|ошибка Sie|почему uk|ru|ошибка en|почему uk|ru
+# R откуда:куда повёрнут (n — к ратуше, s — к снеговику, o — к вокзалу, w — к такси)|модель:имя de|имя en|du/Sie|цель на карте uk|ru|предмет цели     I первая фраза de|en|uk|ru
+# S точка:поворот — следующий шаг     + верно de|en|uk|ru     = куда уйдёт|верно по языку, но не туда de|en|uk|ru     - ошибка de|почему uk|ru     ~ ошибка en|почему uk|ru
+# Z спасибо de|en|uk|ru     V пересказ в прошедшем времени: начало / кусочки de|en|uk|ru|лишний кусочек de|почему uk|ru|лишний en|почему uk|ru
+O start|.4|-5|0|-20|-
+O schnee|1.2|-4.6|2.9|-2.6|Vor mir steht ein Schneemann mit Schal. Ist das mein Ziel?|There's a snowman with a scarf in front of me. Is this where I'm going?|Переді мною сніговик із шарфом. Мені сюди?|Передо мной снеговик с шарфом. Мне сюда?
+O rad|2|-7.4|3.55|-7.2|Hier steht nur ein rotes Fahrrad. Bin ich hier richtig?|There's just a red bike here. Is this the right place?|Тут лише червоний велосипед. Це точно тут?|Здесь только красный велосипед. Это точно здесь?
+O bank1|-2|-13.2|-3.75|-13.2|Ich stehe vor einer Bank voller Schnee. Ist das richtig?|I'm standing in front of a snowy bench. Is this right?|Я перед засніженою лавкою. Це правильно?|Я перед заснеженной скамейкой. Это правильно?
+O baeck|-2.7|-23.4|-4.6|-22.6|Ich sehe ein Schaufenster voller Brot. Ist das richtig?|I see a shop window full of bread. Is this right?|Бачу вітрину, повну хліба. Це правильно?|Вижу витрину, полную хлеба. Это правильно?
+O ecke|.3|-28.4|0|-60|-
+O ecke_o|7|-31.3|30|-31.3|-
+O ecke_w|3.6|-31.3|-30|-31.3|-
+O kreuz|1.8|-31.5|-30|-31.5|-
+O saeule|-6.5|-32.2|-8|-30.9|Hier ist eine Säule mit Plakaten. Muss ich hierhin?|There's a column with posters here. Is this where I need to be?|Тут тумба з плакатами. Мені сюди?|Здесь тумба с плакатами. Мне сюда?
+O halt|11|-31.8|12|-30.25|Das ist eine Straßenbahnhaltestelle. Wollte ich wirklich hierhin?|This is a tram stop. Is this really where I wanted to go?|Це трамвайна зупинка. Мені точно сюди?|Это трамвайная остановка. Мне точно сюда?
+O lat20|18.4|-31.7|20|-30.4|Ich stehe allein unter einer Laterne. Ist das richtig?|I'm standing all alone under a street lamp. Is this right?|Тут лише ліхтар і я. Це правильно?|Здесь только фонарь и я. Это правильно?
+O bahnhof|14.6|-37.3|14.6|-40|Vor mir ist ein großer Bahnhof. Stimmt das so?|There's a big train station in front of me. Is that right?|Переді мною великий вокзал. Усе правильно?|Передо мной большой вокзал. Всё правильно?
+O taxi|-7|-36.8|-9.5|-38.35|Hier wartet ein Taxi. Soll ich etwa einsteigen?|There's a taxi waiting here. Am I supposed to get in?|Тут чекає таксі. Мені що, сідати?|Здесь ждёт такси. Мне что, садиться?
+O ecke_b|7|-38.5|14.6|-40|-
+O ecke2|-2|-38.6|-4.6|-45|-
+O gleise|.2|-40.2|0|-34|Vor mir sind nur Straßenbahnschienen. Stimmt das?|All I see is tram tracks. Is that right?|Переді мною лише трамвайні колії. Це правильно?|Передо мной только трамвайные рельсы. Это правильно?
+O strasse|.2|-43.5|0|-60|-
+O lat43|-2.3|-44|-3.9|-43.5|Ich stehe unter einer alten Laterne. Und hier soll es sein?|I'm standing under an old street lamp. Is this supposed to be it?|Я під старим ліхтарем. Це має бути тут?|Я под старым фонарём. Это должно быть здесь?
+O bank47|2|-47|3.75|-47|Hier ist nur eine Bank. Soll ich mich etwa setzen?|There's just a bench here. Am I supposed to sit down?|Тут лише лавка. Мені що, сісти?|Здесь только скамейка. Мне что, сесть?
+O lat51|2.3|-50.6|3.9|-51|Ich stehe unter einer Laterne. War das alles?|I'm standing under a street lamp. Is that it?|Я під ліхтарем. Це все?|Я под фонарём. Это всё?
+O gasse|.2|-57|0|-40|-
+O platz|0|-61.2|0|-72.5|-
+O baum|0|-68.6|0|-72.5|-
+O bank65|2.6|-67.3|3.4|-65.5|Ich stehe vor einer Bank voller Schnee. Ist das richtig?|I'm standing in front of a snowy bench. Is this right?|Я перед засніженою лавкою. Це правильно?|Я перед заснеженной скамейкой. Это правильно?
+O brunnen|-4.9|-69.4|-7.6|-71|Ich stehe vor einem Brunnen. Ist das richtig?|I'm standing in front of a fountain. Is this right?|Я стою перед фонтаном. Це правильно?|Я стою перед фонтаном. Это правильно?
+O stand|7.2|-69.2|9.6|-69.5|Hier hängen lauter Lebkuchenherzen. Bin ich hier richtig?|There are gingerbread hearts everywhere. Is this the right place?|Тут самі пряникові серця. Мені точно сюди?|Здесь сплошные пряничные сердца. Мне точно сюда?
+O stand2|7.2|-76|9.6|-76|Hier hängen lauter Lebkuchenherzen. Bin ich hier richtig?|There are gingerbread hearts everywhere. Is this the right place?|Тут самі пряникові серця. Мені точно сюди?|Здесь сплошные пряничные сердца. Мне точно сюда?
+O rathaus|0|-80.8|0|-84|Ich stehe vor dem Rathaus. Bin ich hier richtig?|I'm standing in front of the city hall. Is this the right place?|Я стою перед ратушею. Це правильно?|Я стою перед ратушей. Это правильно?
+W 0|Wohin muss ich zuerst?|Which way do I go first?|Куди мені спершу?|Куда мне сначала?
+W 1|Gut. Und jetzt?|Okay. Now what?|Добре. А тепер?|Хорошо. А теперь?
+W 2|Und wie geht es hier weiter?|And where do I go from here?|А звідси куди?|А отсюда куда?
+W 3|Ist es noch weit? Wohin jetzt?|Is it much farther? Which way now?|Ще далеко? Куди тепер?|Ещё далеко? Куда теперь?
+W nochmal|So, da bin ich wieder. Wohin also?|All right, I'm back. So which way?|Ну ось, я знову тут. То куди ж?|Ну вот, я снова здесь. Так куда же?
+W ja|Wirklich? Das sieht aber nicht so aus.|Really? It doesn't look like it.|Справді? Щось не схоже.|Правда? Что-то не похоже.
+W wie|Wie sind wir eigentlich gegangen? Ich will es mir merken.|How did we get here again? I want to remember the way.|А як ми йшли? Хочу запам’ятати дорогу.|А как мы шли? Хочу запомнить дорогу.
+U a|Nein, das ist falsch. Dreh dich um und geh zurück!|Nein, das ist falsch. Drehen Sie sich um und gehen Sie zurück!|No, that's not it. Turn around and go back!|Ні, не туди. Треба розвернутися й піти назад!|Нет, не туда. Надо развернуться и пойти назад!|Nein, das ist falsch. Dreh dir um und geh zurück!|Nein, das ist falsch. Drehen Sie Ihnen um und gehen Sie zurück!|sich umdrehen → dich / sich|sich umdrehen → dich / sich|No, that's not it. Turn around and go to back!|go back, без to|go back, без to
+U b|Nein, leider nicht. Komm zurück, wir versuchen es noch einmal!|Nein, leider nicht. Kommen Sie zurück, wir versuchen es noch einmal!|No, I'm afraid not. Come back, and we'll try again!|На жаль, ні. Треба назад, спробуємо ще раз!|К сожалению, нет. Надо назад, попробуем ещё раз!|Nein, leider nicht. Kommst zurück, wir versuchen es noch einmal!|Nein, leider nicht. Kommen zurück, wir versuchen es noch einmal!|наказ: komm / kommen Sie|приказ: komm / kommen Sie|No, I'm afraid not. Come back, and we'll trying again!|will + try|will + try
+U ja|Ja, genau, das ist es!|Ja, genau, das ist es!|Yes, that's it!|Так, саме воно!|Да, это оно!
+
+R start:n|male-adult-07:Lukas|Lucas|du|Зупинка|Остановка|halt
+I Hallo, ich bin Lukas! In fünf Minuten kommt meine Straßenbahn. Wo ist die Haltestelle?|Hi, I'm Lucas! My tram leaves in five minutes. Where's the tram stop?|Привіт, я Лукас! За п’ять хвилин мій трамвай. Де тут зупинка?|Привет, я Лукас! Через пять минут мой трамвай. Где здесь остановка?
+S ecke:n
++ Geh geradeaus, an der Bäckerei vorbei!|Go straight, past the bakery!|Іди прямо, повз пекарню!|Иди прямо, мимо пекарни!
+= bank1|Geh zu der Bank auf der linken Seite!|Go to the bench on the left!|Іди до лавки ліворуч!|Иди к скамейке слева!
+= rad|Geh zu dem roten Fahrrad da drüben!|Go to that red bike over there!|Іди до того червоного велосипеда!|Иди к тому красному велосипеду!
+- Geh geradeaus, an die Bäckerei vorbei!|vorbei an + Dativ: an der|vorbei an + Dativ: an der
+~ Go straight, past from the bakery!|past, без from|past, без from
+S ecke_o:o
++ Bieg an der Ecke rechts ab!|Turn right at the corner!|На розі поверни праворуч!|На углу поверни направо!
+= saeule|Bieg an der Ecke links ab!|Turn left at the corner!|На розі поверни ліворуч!|На углу поверни налево!
+= lat43|Geh über die Gleise und in die kleine Straße!|Cross the tracks and go into the small street!|Перейди колії та йди в маленьку вуличку!|Перейди рельсы и иди в маленькую улочку!
+- Biegen an der Ecke rechts ab!|наказ: bieg … ab|приказ: bieg … ab
+~ Turn to right at the corner!|turn right, без to|turn right, без to
+S halt:o
++ Geh noch ein Stück weiter, bis zur Haltestelle!|Keep going until you get to the tram stop!|Пройди ще трохи, до зупинки!|Пройди ещё немного, до остановки!
+= bahnhof|Geh über die Gleise zum Bahnhof!|Cross the tracks to the train station!|Іди через колії до вокзалу!|Иди через рельсы к вокзалу!
+= lat20|Geh an der Haltestelle vorbei bis zur Laterne!|Go past the tram stop to the street lamp!|Іди повз зупинку до ліхтаря!|Иди мимо остановки до фонаря!
+- Geh noch ein Stück weiter, bis zum Haltestelle!|die Haltestelle → bis zur|die Haltestelle → bis zur
+~ Keep going until you will get to the tram stop!|після until — теперішній час: get|после until — настоящее время: get
+Z Da kommt sie schon! Danke, ohne dich wäre sie jetzt weg.|Here it comes! Thanks, I would've missed it without you.|Он він уже їде! Дякую, без тебе я б не встиг.|Вон он уже едет! Спасибо, без тебя я бы не успел.
+V Wir / sind / an der Bäckerei / vorbeigegangen / und dann / rechts abgebogen.|We / went / past the bakery / and then / turned right.|Ми пройшли повз пекарню, а потім повернули праворуч.|Мы прошли мимо пекарни, а потом повернули направо.|haben|gehen → sind|gehen → sind|turn right|минулий час: turned|прошедшее время: turned
+
+R bahnhof:s|female-adult-09:Frau Winter|Mrs. Winter|Sie|Пекарня|Пекарня|baeck
+I Endlich angekommen! Aber ich habe solchen Hunger. Gibt es hier eine Bäckerei?|Finally here! But I'm so hungry. Is there a bakery around here?|Нарешті приїхала! Але така голодна. Тут є пекарня?|Наконец приехала! Но такая голодная. Здесь есть пекарня?
+S halt:s
++ Gehen Sie über die Gleise zur Haltestelle!|Cross the tracks to the tram stop!|Перейдіть колії до зупинки!|Перейдите рельсы к остановке!
+= taxi|Gehen Sie nach rechts zum Taxi!|Go right, to the taxi!|Ідіть праворуч, до таксі!|Идите направо, к такси!
+= bank47|Gehen Sie zu der Bank in der kleinen Straße!|Go to the bench in the small street!|Ідіть до лавки в маленькій вуличці!|Идите к скамейке в маленькой улочке!
+- Gehen Sie über den Gleisen zur Haltestelle!|куди? → über die Gleise|куда? → über die Gleise
+~ Cross the tracks to the stop of tram!|порядок слів: the tram stop|порядок слов: the tram stop
+S ecke_w:w
++ Biegen Sie an der Haltestelle rechts ab!|Turn right at the tram stop!|На зупинці поверніть праворуч!|На остановке поверните направо!
+= lat20|Biegen Sie an der Haltestelle links ab!|Turn left at the tram stop!|На зупинці поверніть ліворуч!|На остановке поверните налево!
+= bahnhof|Gehen Sie wieder zum Bahnhof zurück!|Go back to the train station!|Поверніться до вокзалу!|Вернитесь к вокзалу!
+- Biegen Sie an die Haltestelle rechts ab!|де? → an der Haltestelle|где? → an der Haltestelle
+~ Turn on the right at the tram stop!|turn right, без on the|turn right, без on the
+S ecke:s
++ Biegen Sie an der nächsten Ecke links ab!|Turn left at the next corner!|На наступному розі поверніть ліворуч!|На следующем углу поверните налево!
+= saeule|Gehen Sie geradeaus bis zu der Säule mit den Plakaten!|Go straight to the column with the posters!|Ідіть прямо до тумби з плакатами!|Идите прямо до тумбы с плакатами!
+= lat43|Gehen Sie über die Gleise in die kleine Straße!|Cross the tracks into the small street!|Перейдіть колії в маленьку вуличку!|Перейдите рельсы в маленькую улочку!
+- Biegen Sie an der nächster Ecke links ab!|an der → nächsten|an der → nächsten
+~ Turn left at next corner!|at the next corner|at the next corner
+S baeck:s
++ Gehen Sie zu dem Schaufenster mit den Broten!|Go to the shop window with all the bread!|Ідіть до вітрини з хлібом!|Идите к витрине с хлебом!
+= schnee|Gehen Sie ganz durch, bis zum Schneemann!|Go all the way to the snowman!|Ідіть до самого кінця, до сніговика!|Идите до самого конца, до снеговика!
+= rad|Gehen Sie weiter bis zu dem roten Fahrrad!|Keep going to the red bike!|Ідіть далі, до червоного велосипеда!|Идите дальше, до красного велосипеда!
+- Gehen Sie zu das Schaufenster mit den Broten!|zu + Dativ: zu dem|zu + Dativ: zu dem
+~ Go to the shop window with all the breads!|bread — без -s|bread — без -s
+Z Mm, es riecht nach frischem Brot! Kommen Sie, ich lade Sie ein.|Mm, it smells like fresh bread! Come on in, it's my treat.|Мм, пахне свіжим хлібом! Ходімо, я пригощаю.|Мм, пахнет свежим хлебом! Идёмте, я угощаю.
+V Wir / sind / über die Gleise / gegangen / und an der Ecke / links abgebogen.|We / crossed / the tracks / and turned left / at the corner.|Ми перейшли колії та на розі повернули ліворуч.|Мы перешли рельсы и на углу повернули налево.|haben|gehen → sind|gehen → sind|have cross|минулий час: crossed|прошедшее время: crossed
+
+R rathaus:s|male-adult-07:Lukas|Lucas|du|Сніговик|Снеговик|mann
+I Mein Schal ist noch beim Schneemann, und ich friere! Wie komme ich zu ihm?|The snowman still has my scarf, and I'm freezing! How do I get to him?|Мій шарф лишився на сніговику, і я мерзну! Як до нього дійти?|Мой шарф остался на снеговике, и я мёрзну! Как к нему пройти?
+S bank65:s
++ Geh am Weihnachtsbaum vorbei bis zur Bank!|Walk past the Christmas tree to the bench!|Іди повз ялинку до лавки!|Иди мимо ёлки до скамейки!
+= brunnen|Geh zu dem Brunnen auf der rechten Seite!|Go to the fountain on the right!|Іди до фонтана праворуч!|Иди к фонтану справа!
+= stand2|Geh nach links zu den Ständen!|Go left, to the stalls!|Іди ліворуч, до яток!|Иди налево, к прилавкам!
+- Geh an den Weihnachtsbaum vorbei bis zur Bank!|vorbei an + Dativ: am|vorbei an + Dativ: am
+~ Walk past the Christmas tree until the bench!|дійти до місця → to|дойти до места → to
+S gleise:s
++ Geh durch die enge Straße bis zu den Gleisen!|Go down the narrow street to the tracks!|Іди вузькою вулицею до колій!|Иди по узкой улице до рельсов!
+= rathaus|Geh noch einmal zum Rathaus zurück!|Go back to the city hall!|Повернися до ратуші!|Вернись к ратуше!
+= lat51|Geh in die enge Straße, aber nur bis zur ersten Laterne!|Go down the narrow street, but only to the first street lamp!|Іди у вузьку вулицю, але лише до першого ліхтаря!|Иди в узкую улицу, но только до первого фонаря!
+- Geh durch die enge Straße bis zu die Gleise!|zu + Dativ: zu den Gleisen|zu + Dativ: zu den Gleisen
+~ Go down the street narrow to the tracks!|прикметник перед іменником: narrow street|прилагательное перед существительным: narrow street
+S ecke:s
++ Geh über die Gleise, aber schau nach links und rechts!|Cross the tracks, but look both ways!|Перейди колії, але подивися ліворуч і праворуч!|Перейди рельсы, но посмотри налево и направо!
+= taxi|Bleib auf dieser Seite und geh rechts zum Taxi!|Stay on this side and go right, to the taxi!|Лишайся на цьому боці та йди праворуч, до таксі!|Останься на этой стороне и иди направо, к такси!
+= bahnhof|Bleib auf dieser Seite und geh links zum Bahnhof!|Stay on this side and go left, to the train station!|Лишайся на цьому боці та йди ліворуч, до вокзалу!|Останься на этой стороне и иди налево, к вокзалу!
+- Geh über die Gleise, aber schaust nach links und rechts!|наказ: schau|приказ: schau
+~ Cross the tracks, but look at both ways!|look both ways, без at|look both ways, без at
+S schnee:s
++ Geh immer geradeaus bis zum Ende der Straße!|Go straight to the end of the street!|Іди весь час прямо, до кінця вулиці!|Иди всё время прямо, до конца улицы!
+= baeck|Geh auf die rechte Seite zur Bäckerei!|Go to the bakery on the right!|Іди до пекарні праворуч!|Иди к пекарне справа!
+= bank1|Geh nur bis zu der Bank auf der rechten Seite!|Only go as far as the bench on the right!|Іди лише до лавки праворуч!|Иди только до скамейки справа!
+- Geh immer geradeaus bis zum Ende die Straße!|чого? → der Straße|чего? → der Straße
+~ Go straight to the end from the street!|кінець чогось → of|конец чего-то → of
+Z Da ist er ja! Er sieht gut aus mit meinem Schal. Er darf ihn behalten.|There he is! My scarf looks good on him. He can keep it.|А ось і він! Мій шарф йому личить. Хай лишає собі.|А вот и он! Мой шарф ему идёт. Пусть оставит себе.
+V Wir / sind / durch die enge Straße / gegangen / und haben / die Gleise überquert.|We / went down / the narrow street / and crossed / the tracks.|Ми пройшли вузькою вулицею і перейшли колії.|Мы прошли по узкой улице и перешли рельсы.|sind … gehen|Perfekt: sind … gegangen|Perfekt: sind … gegangen|and cross|минулий час: crossed|прошедшее время: crossed
+
+R halt:w|female-adult-09:Frau Winter|Mrs. Winter|Sie|Фонтан|Фонтан|brunnen
+I Guten Tag! Meine Schwester wartet am Brunnen auf mich. Wie komme ich dorthin?|Good afternoon! My sister is waiting for me at the fountain. How do I get there?|Добрий день! Моя сестра чекає на мене біля фонтана. Як туди дійти?|Добрый день! Моя сестра ждёт меня у фонтана. Как туда пройти?
+S kreuz:w
++ Gehen Sie die Straße entlang bis zur Kreuzung!|Walk along the street to the intersection!|Ідіть уздовж вулиці до перехрестя!|Идите вдоль улицы до перекрёстка!
+= bahnhof|Gehen Sie über die Gleise zum Bahnhof!|Cross the tracks to the train station!|Ідіть через колії до вокзалу!|Идите через рельсы к вокзалу!
+= saeule|Gehen Sie geradeaus bis zu der Säule mit den Plakaten!|Go straight to the column with the posters!|Ідіть прямо до тумби з плакатами!|Идите прямо до тумбы с плакатами!
+- Gehen Sie die Straße entlang bis der Kreuzung!|bis zur Kreuzung|bis zur Kreuzung
+~ Walk along the street to intersection!|to the intersection|to the intersection
+S strasse:n
++ Biegen Sie an der Kreuzung rechts ab!|Turn right at the intersection!|На перехресті поверніть праворуч!|На перекрёстке поверните направо!
+= baeck|Biegen Sie an der Kreuzung links ab!|Turn left at the intersection!|На перехресті поверніть ліворуч!|На перекрёстке поверните налево!
+= taxi|Gehen Sie weiter bis zum Taxi!|Keep going to the taxi!|Ідіть далі, до таксі!|Идите дальше, до такси!
+- Biegen Sie an die Kreuzung rechts ab!|де? → an der Kreuzung|где? → an der Kreuzung
+~ Turn right on the intersection!|перехрестя → at|перекрёсток → at
+S baum:n
++ Gehen Sie durch die Straße bis zum Weihnachtsbaum!|Walk down the street to the Christmas tree!|Ідіть цією вулицею до ялинки!|Идите по этой улице до ёлки!
+= bank47|Setzen Sie sich kurz auf die Bank!|Sit down on the bench for a moment!|Сядьте на хвилинку на лавку!|Присядьте на минутку на скамейку!
+= bahnhof|Drehen Sie um und gehen Sie zum Bahnhof!|Turn around and go to the train station!|Розверніться та йдіть до вокзалу!|Развернитесь и идите к вокзалу!
+- Gehen Sie durch der Straße bis zum Weihnachtsbaum!|durch + Akkusativ: die Straße|durch + Akkusativ: die Straße
+~ Walk down the street to Christmas tree!|to the Christmas tree|to the Christmas tree
+S brunnen:w
++ Biegen Sie vor dem Weihnachtsbaum links ab!|Turn left in front of the Christmas tree!|Перед ялинкою поверніть ліворуч!|Перед ёлкой поверните налево!
+= stand|Biegen Sie vor dem Weihnachtsbaum rechts ab!|Turn right in front of the Christmas tree!|Перед ялинкою поверніть праворуч!|Перед ёлкой поверните направо!
+= rathaus|Gehen Sie um den Weihnachtsbaum herum zum Rathaus!|Walk around the Christmas tree to the city hall!|Обійдіть ялинку та йдіть до ратуші!|Обойдите ёлку и идите к ратуше!
+- Biegen Sie vor den Weihnachtsbaum links ab!|де? → vor dem|где? → vor dem
+~ Turn left in front the Christmas tree!|in front of|in front of
+Z Ich höre schon das Wasser! Ohne Sie stünde ich noch an der Haltestelle.|I can already hear the water! Without you I'd still be at the tram stop.|Уже чую воду! Без вас я б і досі стояла на зупинці.|Уже слышу воду! Без вас я бы до сих пор стояла на остановке.
+V Wir / sind / an der Kreuzung / rechts abgebogen / und bis zum Weihnachtsbaum / gegangen.|We / turned right / at the intersection / and walked / to the Christmas tree.|На перехресті ми повернули праворуч і дійшли до ялинки.|На перекрёстке мы повернули направо и дошли до ёлки.|gehen|Perfekt: sind … gegangen|Perfekt: sind … gegangen|and walk|минулий час: walked|прошедшее время: walked
+
+R brunnen:s|male-adult-07:Lukas|Lucas|du|Вокзал|Вокзал|bh
+I Mein Zug fährt in zehn Minuten, und ich bin noch auf dem Marktplatz! Wo ist der Bahnhof?|My train leaves in ten minutes, and I'm still at the market square! Where's the train station?|Мій потяг за десять хвилин, а я ще на ринковій площі! Де вокзал?|Мой поезд через десять минут, а я ещё на рыночной площади! Где вокзал?
+S gasse:s
++ Geh in die Straße zwischen den Häusern!|Go into the street between the houses!|Іди на вулицю між будинками!|Иди на улицу между домами!
+= bank65|Geh nach links zu der Bank!|Go left, to the bench!|Іди ліворуч, до лавки!|Иди налево, к скамейке!
+= rathaus|Geh zum Rathaus hinter dem Weihnachtsbaum!|Go to the city hall behind the Christmas tree!|Іди до ратуші за ялинкою!|Иди к ратуше за ёлкой!
+- Geh in der Straße zwischen den Häusern!|куди? → in die Straße|куда? → in die Straße
+~ Go into the street between of the houses!|between, без of|between, без of
+S lat43:s
++ Geh bis zur letzten Laterne vor den Gleisen!|Go to the last street lamp before the tracks!|Іди до останнього ліхтаря перед коліями!|Иди до последнего фонаря перед рельсами!
+= lat51|Geh bis zur ersten Laterne!|Go to the first street lamp!|Іди до першого ліхтаря!|Иди до первого фонаря!
+= bank47|Setz dich auf die Bank und mach eine Pause!|Sit down on the bench and take a break!|Сядь на лавку й перепочинь!|Сядь на скамейку и передохни!
+- Geh bis zur letzten Laterne vor die Gleise!|де? → vor den Gleisen|где? → vor den Gleisen
+~ Go to the latest street lamp before the tracks!|latest — найновіший, а last — останній|latest — самый новый, а last — последний
+S ecke_b:o
++ Bieg vor den Gleisen links ab!|Turn left before the tracks!|Перед коліями поверни ліворуч!|Перед рельсами поверни налево!
+= taxi|Bieg vor den Gleisen rechts ab!|Turn right before the tracks!|Перед коліями поверни праворуч!|Перед рельсами поверни направо!
+= baeck|Geh über die Gleise und weiter bis zur Bäckerei!|Cross the tracks and keep going to the bakery!|Перейди колії та йди далі, до пекарні!|Перейди рельсы и иди дальше, до пекарни!
+- Bieg vor den Gleise links ab!|vor den → Gleisen|vor den → Gleisen
+~ Turn left before to the tracks!|before, без to|before, без to
+S bahnhof:o
++ Geh zu dem Eingang unter der großen Uhr!|Go to the entrance under the big clock!|Іди до входу під великим годинником!|Иди ко входу под большими часами!
+= halt|Geh über die Gleise zur Haltestelle!|Cross the tracks to the tram stop!|Іди через колії до зупинки!|Иди через рельсы к остановке!
+= taxi|Dreh um und nimm lieber das Taxi!|Turn around and take the taxi instead!|Розвертайся та краще їдь на таксі!|Разворачивайся и лучше возьми такси!
+- Geh zu dem Eingang unter die große Uhr!|де? → unter der Uhr|где? → unter der Uhr
+~ Go to the entrance under the big watch!|watch — на руці, а clock — на стіні|watch — на руке, а clock — на стене
+Z Geschafft, noch sieben Minuten! Dafür schicke ich dir eine Postkarte.|Made it, with seven minutes to spare! I'll send you a postcard for this.|Встигаю, ще сім хвилин! За це надішлю тобі листівку.|Успеваю, ещё семь минут! За это пришлю тебе открытку.
+V Wir / sind / vor den Gleisen / links abgebogen / und zum Bahnhof / gelaufen.|We / turned left / before the tracks / and went / to the train station.|Перед коліями ми повернули ліворуч і дійшли до вокзалу.|Перед рельсами мы повернули налево и дошли до вокзала.|haben|abbiegen → sind|abbiegen → sind|and go|минулий час: went|прошедшее время: went
+
+R taxi:o|female-adult-09:Frau Winter|Mrs. Winter|Sie|Ятка з пряниками|Прилавок с пряниками|stand
+I Seit gestern verkaufe ich Lebkuchen auf dem Markt. Aber wo war nur mein Stand?|I've been selling gingerbread at the market since yesterday. But where was my stall?|Від учора продаю на ринку пряники. Але де ж моя ятка?|Со вчерашнего дня продаю на рынке пряники. Но где же мой прилавок?
+S ecke2:o
++ Gehen Sie geradeaus bis zur Ecke!|Go straight until you reach the corner!|Ідіть прямо до рогу!|Идите прямо до угла!
+= saeule|Gehen Sie über die Gleise zu der Säule mit den Plakaten!|Cross the tracks to the column with the posters!|Ідіть через колії до тумби з плакатами!|Идите через рельсы к тумбе с плакатами!
+= bahnhof|Gehen Sie geradeaus bis zum Bahnhof!|Go straight to the train station!|Ідіть прямо до вокзалу!|Идите прямо до вокзала!
+- Gehen Sie geradeaus bis zum Ecke!|die Ecke → bis zur|die Ecke → bis zur
+~ Go straight until you reach to the corner!|reach, без to|reach, без to
+S strasse:n
++ Biegen Sie an der Ecke links ab!|Turn left at the corner!|На розі поверніть ліворуч!|На углу поверните налево!
+= baeck|Biegen Sie an der Ecke rechts ab und gehen Sie über die Gleise!|Turn right at the corner and cross the tracks!|На розі поверніть праворуч і перейдіть колії!|На углу поверните направо и перейдите рельсы!
+= taxi|Gehen Sie zum Taxi zurück!|Go back to the taxi!|Поверніться до таксі!|Вернитесь к такси!
+- Biegen Sie am Ecke links ab!|die Ecke → an der|die Ecke → an der
+~ Turn left in the corner!|на розі → at|на углу → at
+S platz:n
++ Gehen Sie an der Bank vorbei bis zum Marktplatz!|Go past the bench to the market square!|Ідіть повз лавку до ринкової площі!|Идите мимо скамейки до рыночной площади!
+= bank47|Setzen Sie sich auf die Bank und warten Sie!|Sit down on the bench and wait!|Сядьте на лавку й почекайте!|Сядьте на скамейку и подождите!
+= gleise|Drehen Sie um und gehen Sie zu den Gleisen!|Turn around and go to the tracks!|Розверніться та йдіть до колій!|Развернитесь и идите к рельсам!
+- Gehen Sie an der Bank vorbei bis zur Marktplatz!|der Marktplatz → bis zum|der Marktplatz → bis zum
+~ Go past the bench to the square market!|порядок слів: the market square|порядок слов: the market square
+S stand:o
++ Gehen Sie nach rechts zu dem Stand mit den Lebkuchenherzen!|Go right, to the stall with the gingerbread hearts!|Ідіть праворуч, до ятки з пряниковими серцями!|Идите направо, к прилавку с пряничными сердцами!
+= brunnen|Gehen Sie nach links zum Brunnen!|Go left, to the fountain!|Ідіть ліворуч, до фонтана!|Идите налево, к фонтану!
+= rathaus|Gehen Sie am Weihnachtsbaum vorbei zum Rathaus!|Go past the Christmas tree to the city hall!|Ідіть повз ялинку до ратуші!|Идите мимо ёлки к ратуше!
+- Gehen Sie nach rechts zu den Stand mit den Lebkuchenherzen!|zu + Dativ: zu dem Stand|zu + Dativ: zu dem Stand
+~ Go to right, to the stall with the gingerbread hearts!|go right, без to|go right, без to
+Z Mein Stand! Und niemand hat genascht. Hier, das größte Herz ist für Sie!|My stall! And nobody took a bite. Here, the biggest heart is for you!|Моя ятка! І ніхто нічого не надкусив. Тримайте, найбільше серце — вам!|Мой прилавок! И никто ничего не надкусил. Держите, самое большое сердце — вам!
+V Wir / sind / an der Ecke / links abgebogen / und über den Marktplatz / gegangen.|We / turned left / at the corner / and walked / across the market square.|На розі ми повернули ліворуч і пройшли через ринкову площу.|На углу мы повернули налево и прошли через рыночную площадь.|haben|gehen → sind|gehen → sind|and walk|минулий час: walked|прошедшее время: walked
+
+# ── прохожие ──
+# L ключ|de|en|uk|ru — Frau Lindner     C что забыли de|en|uk|ru     D спасибо хозяина (обоими голосами) de|en|uk|ru
+# N модель|приметы одежды|волосы|как назвать de|en|uk|ru|если остались двое: de|en|uk|ru — таблица примет, снято с моделей
+# K примета|кусочек de|en|uk|ru     M примета пол вариант|фраза de|en|uk|ru|почему de uk|ru|почему en uk|ru
+# G прохожие|кого искать|примета одежды для первой фразы
+L wer|Haben Sie gesehen, wer das war? Was trägt die Person?|Did you see who it was? What's the person wearing?|Ви бачили, хто це був? Що на цій людині?|Вы видели, кто это был? Что на этом человеке?
+L haarm|Aha! Und was für Haare hat er?|I see! And what's his hair like?|Ага! А яке в нього волосся?|Ага! А какие у него волосы?
+L haarf|Aha! Und was für Haare hat sie?|I see! And what's her hair like?|Ага! А яке в неї волосся?|Ага! А какие у неё волосы?
+L tutm|Und was macht er gerade?|And what's he doing right now?|А що він зараз робить?|А что он сейчас делает?
+L tutf|Und was macht sie gerade?|And what's she doing right now?|А що вона зараз робить?|А что она сейчас делает?
+L dam|Ah, jetzt sehe ich ihn! Vielen Dank!|Oh, now I see him! Thank you so much!|А, тепер я його бачу! Щиро дякую!|А, теперь я его вижу! Большое спасибо!
+L daf|Ah, jetzt sehe ich sie! Vielen Dank!|Oh, now I see her! Thank you so much!|А, тепер я її бачу! Щиро дякую!|А, теперь я её вижу! Большое спасибо!
+L gib|Entschuldigung, gehört das Ihnen?|Excuse me, is this yours?|Перепрошую, це ваше?|Извините, это ваше?
+C In meiner Bäckerei liegt ein Schal! Jemand hat ihn gerade vergessen.|There's a scarf in my bakery! Somebody just left it behind.|У моїй пекарні лежить шарф! Хтось щойно його забув.|В моей пекарне лежит шарф! Кто-то только что его забыл.
+D Mein Schal! Den suche ich schon den ganzen Tag.|My scarf! I've been looking for it all day.|Мій шарф! Шукаю його цілий день.|Мой шарф! Ищу его целый день.
+C Neben der Kasse lag ein Portemonnaie. Darin ist nur ein Foto von einem Hund!|I found a wallet by the register. All it has inside is a picture of a dog!|Біля каси лежав гаманець. А в ньому лише фото собаки!|Возле кассы лежал кошелёк. А в нём только фото собаки!
+D Das ist mein Bello! Das Foto ist mir wichtiger als Geld.|That's my Buddy! That picture means more to me than money.|Це мій Белло! Це фото мені дорожче за гроші.|Это мой Белло! Это фото мне дороже денег.
+C Zwischen den Münzen lag ein Hausschlüssel! Wer bezahlt denn damit?|There was a house key in with the coins! Who pays with that?|Серед монет лежав ключ від дому! Хто ж таким платить?|Среди монет лежал ключ от дома! Кто же таким платит?
+D Mein Schlüssel! Sonst hätte ich heute auf der Bank geschlafen.|My key! I would've had to sleep on a bench tonight.|Мій ключ! А то довелося б сьогодні ночувати на лавці.|Мой ключ! А то пришлось бы сегодня ночевать на скамейке.
+C Jemand hat seine Brille auf den Kuchen gelegt und ist gegangen!|Somebody put their glasses on a cake and walked off!|Хтось поклав окуляри на торт і пішов!|Кто-то положил очки на торт и ушёл!
+D Ach so! Ich dachte schon, heute ist Nebel.|Oh! I thought it was just foggy today.|А, он воно що! А я думаю, звідки сьогодні туман.|А, вот оно что! А я думаю, откуда сегодня туман.
+C Dieser rote Regenschirm stand noch an der Tür, ganz allein.|This red umbrella was still standing by the door, all alone.|Ця червона парасолька так і стояла біля дверей, геть самотня.|Этот красный зонт так и стоял у двери, совсем один.
+D Mein Glücksschirm! Wenn ich ihn dabeihabe, regnet es nie.|My lucky umbrella! It never rains when I have it with me.|Моя щаслива парасолька! Коли вона зі мною, дощу не буває.|Мой счастливый зонт! Когда он со мной, дождя не бывает.
+C Auf dem Tisch liegt ein Geschenk. Auf der Karte steht nur: Für Mama.|There's a gift on the table. The card just says: For Mom.|На столі лежить подарунок. На листівці лише: «Для мами».|На столе лежит подарок. На открытке только: «Для мамы».
+D Zum Glück! Meine Mutter wartet schon seit drei Uhr.|Thank goodness! My mom has been waiting since three o'clock.|Яке щастя! Мама чекає ще з третьої.|Какое счастье! Мама ждёт ещё с трёх.
+N business-male-01|anzug|dunkel|der Mann mit der roten Krawatte|the man with the red tie|чоловік із червоною краваткою|мужчина с красным галстуком
+N business-male-03|anzug|dunkel|der Mann mit der grünen Krawatte|the man with the green tie|чоловік із зеленою краваткою|мужчина с зелёным галстуком
+N male-alt-03|anzug|grau|der Mann mit den grauen Haaren|the man with the gray hair|сивий чоловік|седой мужчина
+N male-adult-06|pulli_rot,jeans|braun|der Mann mit dem roten Pullover|the man in the red sweater|чоловік у червоному светрі|мужчина в красном свитере
+N male-adult-12|jeansjacke,jeans|dunkel|der Mann mit der Jeansjacke|the man in the denim jacket|чоловік у джинсовій куртці|мужчина в джинсовой куртке
+N male-adult-13|strick,jeans|braun|der Mann mit der grauen Strickjacke|the man in the gray cardigan|чоловік у сірій кофті|мужчина в серой кофте|der jüngere Mann|the younger man|молодший чоловік|мужчина помоложе
+N male-alt-01|strick,jeans|grau|der ältere Mann|the older man|старший чоловік|мужчина постарше
+N male-adult-17|jacke_blau,jeans|dunkel|der Mann mit der Mütze|the man with the cap|чоловік у кепці|мужчина в кепке
+N female-adult-06|kopftuch|-|die Frau mit dem weißen Kopftuch|the woman with the white headscarf|жінка в білій хустці|женщина в белом платке
+N female-adult-04|jacke_braun|blond|die Frau mit den blonden Haaren|the woman with the blond hair|білява жінка|светловолосая женщина
+N female-adult-07|jacke_braun|dunkel|die Frau mit der braunen Jacke|the woman in the brown jacket|жінка в коричневій куртці|женщина в коричневой куртке
+N business-female-03|jacke_braun|dunkel|die Frau mit dem braunen Rock|the woman in the brown skirt|жінка в коричневій спідниці|женщина в коричневой юбке
+N female-adult-05|jacke_rosa,jeans|dunkel|die Frau mit der rosa Jacke|the woman in the pink jacket|жінка в рожевому піджаку|женщина в розовом пиджаке
+N female-adult-02|pulli_hell|dunkel|die Frau mit dem hellen Pullover|the woman in the light-colored sweater|жінка у світлому светрі|женщина в светлом свитере|die jüngere Frau|the younger woman|молодша жінка|женщина помоложе
+N female-alt-01|pulli_hell|grau|die ältere Frau|the older woman|старша жінка|женщина постарше
+N female-alt-04|kostuem|grau|die Frau mit dem lila Rock|the woman in the purple skirt|жінка в бузковій спідниці|женщина в лиловой юбке
+N female-adult-01|bluse_rosa,jeans|blond|die Frau mit der rosa Bluse|the woman in the pink blouse|жінка в рожевій блузці|женщина в розовой блузке
+N female-adult-17|shirt_gruen,jeans|blond|die Frau mit dem grünen T-Shirt|the woman in the green T-shirt|жінка в зеленій футболці|женщина в зелёной футболке
+K anzug|Anzug · schwarz|black suit|чорний костюм|чёрный костюм
+K jeans|Jeans · blau|blue jeans|сині джинси|синие джинсы
+K pulli_rot|Pullover · rot|red sweater|червоний светр|красный свитер
+K jeansjacke|Jeansjacke|denim jacket|джинсова куртка|джинсовая куртка
+K strick|Strickjacke · grau|gray cardigan|сіра кофта на блискавці|серая кофта на молнии
+K jacke_blau|Mütze · schwarz|black cap|чорна кепка|чёрная кепка
+K kopftuch|Kopftuch · weiß|white headscarf|біла хустка|белый платок
+K jacke_braun|Jacke · braun|brown jacket|коричнева куртка|коричневая куртка
+K jacke_rosa|Jacke · rosa|pink jacket|рожевий піджак|розовый пиджак
+K pulli_hell|Pullover · hell|light sweater|світлий светр|светлый свитер
+K kostuem|Rock · lila|purple skirt|бузкова спідниця|лиловая юбка
+K bluse_rosa|Bluse · rosa|pink blouse|рожева блузка|розовая блузка
+K shirt_gruen|T-Shirt · grün|green T-shirt|зелена футболка|зелёная футболка
+K dunkel|Haare · dunkel|dark hair|темне волосся|тёмные волосы
+K grau|Haare · grau|gray hair|сиве волосся|седые волосы
+K blond|Haare · blond|blond hair|світле волосся|светлые волосы
+K braun|Haare · braun|brown hair|каштанове волосся|каштановые волосы
+K handy|Handy · schauen|phone · look|дивитися в телефон|смотреть в телефон
+K wink|winken|wave|махати рукою|махать рукой
+K geht|hin und her · laufen|back and forth · walk|ходити туди-сюди|ходить туда-сюда
+K sucht|Boden · suchen|ground · search|шукати щось на землі|искать что-то на земле
+K sitzt|Bank · sitzen|bench · sit|сидіти на лавці|сидеть на скамейке
+K denkt|nachdenken|think|думати|думать
+M anzug m a|Er trägt einen [schwarzen/schwarzer/schwarze] Anzug.|He's wearing [a black suit/black suit/a suit black].|На ньому чорний костюм.|На нём чёрный костюм.|der Anzug → einen schwarzen|der Anzug → einen schwarzen|артикль і порядок: a black suit|артикль и порядок: a black suit
+M anzug m b|Es war ein Mann in einem [schwarzen/schwarzem/schwarze] Anzug.|It was a man [in/on/at] a black suit.|Це був чоловік у чорному костюмі.|Это был мужчина в чёрном костюме.|in einem → schwarzen|in einem → schwarzen|одяг → in|одежда → in
+M jacke_braun f a|Sie trägt eine [braune/braunen/braunes] Jacke.|She's [wearing/wears/wear] a brown jacket.|На ній коричнева куртка.|На ней коричневая куртка.|die Jacke → eine braune|die Jacke → eine braune|she's + wearing|she's + wearing
+M jacke_braun f b|Es war eine Frau mit einer [braunen/braune/brauner] Jacke.|It was a woman in [a brown jacket/brown jacket/a jacket brown].|Це була жінка в коричневій куртці.|Это была женщина в коричневой куртке.|mit einer → braunen|mit einer → braunen|артикль і порядок: a brown jacket|артикль и порядок: a brown jacket
+M pulli_hell f a|Sie trägt einen [hellen/heller/helle] Pullover.|She's wearing [a light-colored/an light-colored/light-colored] sweater.|На ній світлий светр.|На ней светлый свитер.|der Pullover → einen hellen|der Pullover → einen hellen|приголосний звук → a|согласный звук → a
+M pulli_hell f b|Es war eine Frau in [einem hellen/einen hellen/ein heller] Pullover.|It was a woman [in/on/at] a light-colored sweater.|Це була жінка у світлому светрі.|Это была женщина в светлом свитере.|де? → in einem|где? → in einem|одяг → in|одежда → in
+M jeans f a|Sie trägt eine [blaue/blauen/blaues] Jeans.|She's wearing [blue jeans/a blue jeans/blue jean].|На ній сині джинси.|На ней синие джинсы.|die Jeans → eine blaue|die Jeans → eine blaue|jeans — множина, без a|jeans — множественное число, без a
+M jeans f b|Es war eine Frau mit einer [blauen/blaue/blauer] Jeans.|It was [a woman/an woman/woman] in blue jeans.|Це була жінка в синіх джинсах.|Это была женщина в синих джинсах.|mit einer → blauen|mit einer → blauen|приголосний звук → a|согласный звук → a
+M jeans m a|Er trägt [eine blaue/einen blauen/ein blaues] Jeans.|He's [wearing/wears/wear] blue jeans.|На ньому сині джинси.|На нём синие джинсы.|die Jeans → eine blaue|die Jeans → eine blaue|he's + wearing|he's + wearing
+M jeans m b|Es war ein Mann mit [einer blauen/eine blaue/einem blauen] Jeans.|It was a man in [blue jeans/a blue jeans/blue jean].|Це був чоловік у синіх джинсах.|Это был мужчина в синих джинсах.|mit + Dativ: einer blauen|mit + Dativ: einer blauen|jeans — множина, без a|jeans — множественное число, без a
+M strick m a|Er trägt eine [graue/grauen/graues] Strickjacke.|He's wearing [a gray cardigan/an gray cardigan/gray cardigan].|На ньому сіра кофта.|На нём серая кофта.|die Strickjacke → eine graue|die Strickjacke → eine graue|приголосний звук → a|согласный звук → a
+M strick m b|Es war ein Mann in einer [grauen/graue/grauer] Strickjacke.|It was a man [in/on/at] a gray cardigan.|Це був чоловік у сірій кофті.|Это был мужчина в серой кофте.|in einer → grauen|in einer → grauen|одяг → in|одежда → in
+M dunkel m a|Er hat kurze [dunkle/dunklen/dunkler] Haare.|He has short dark [hair/hairs/a hair].|У нього коротке темне волосся.|У него короткие тёмные волосы.|die Haare → kurze dunkle|die Haare → kurze dunkle|волосся → hair (без -s)|волосы → hair (без -s)
+M dunkel m b|Das ist der Mann mit den kurzen [dunklen/dunkle/dunkler] Haaren.|He's the man [with/from/at] short dark hair.|Це той чоловік із коротким темним волоссям.|Это тот мужчина с короткими тёмными волосами.|mit den → dunklen|mit den → dunklen|з волоссям → with|с волосами → with
+M dunkel f a|Sie hat [dunkle/dunklen/dunkles] Haare.|She [has/have/is] dark hair.|У неї темне волосся.|У неё тёмные волосы.|die Haare → dunkle|die Haare → dunkle|she → has|she → has
+M dunkel f b|Das ist die Frau mit den dunklen [Haaren/Haare/Haar].|She's the woman with [dark hair/dark hairs/a dark hair].|Це та жінка з темним волоссям.|Это та женщина с тёмными волосами.|mit + Dativ: den Haaren|mit + Dativ: den Haaren|волосся → hair (без -s)|волосы → hair (без -s)
+M grau f a|Sie hat [graue/grauen/graues] Haare.|She [has/have/is] gray hair.|У неї сиве волосся.|У неё седые волосы.|die Haare → graue|die Haare → graue|she → has|she → has
+M grau f b|Das ist die Frau mit den [grauen/graue/grauer] Haaren.|She's the woman [with/from/at] gray hair.|Це та жінка із сивим волоссям.|Это та женщина с седыми волосами.|mit den → grauen|mit den → grauen|з волоссям → with|с волосами → with
+M grau m a|Er hat [graue/grauen/grauer] Haare.|He has [gray hair/gray hairs/a gray hair].|У нього сиве волосся.|У него седые волосы.|die Haare → graue|die Haare → graue|волосся → hair (без -s)|волосы → hair (без -s)
+M grau m b|Das ist der Mann mit [den grauen/die grauen/dem grauen] Haaren.|He's the man [with/from/at] gray hair.|Це той чоловік із сивим волоссям.|Это тот мужчина с седыми волосами.|mit + Dativ: den Haaren|mit + Dativ: den Haaren|з волоссям → with|с волосами → with
+M blond f a|Sie hat [blonde/blonden/blondes] Haare.|She has [blond hair/blond hairs/a blond hair].|У неї світле волосся.|У неё светлые волосы.|die Haare → blonde|die Haare → blonde|волосся → hair (без -s)|волосы → hair (без -s)
+M blond f b|Ihre [blonden/blonde/blonder] Haare sind zusammengebunden.|Her blond hair [is/are/be] tied back.|Її світле волосся зібране.|Её светлые волосы собраны.|ihre … Haare → blonden|ihre … Haare → blonden|hair → is|hair → is
+M braun m a|Er hat [braune/braunen/brauner] Haare.|He [has/have/is] brown hair.|У нього каштанове волосся.|У него каштановые волосы.|die Haare → braune|die Haare → braune|he → has|he → has
+M braun m b|Das ist der Mann mit den [braunen/braune/brauner] Haaren.|He's the man with [brown hair/brown hairs/a brown hair].|Це той чоловік із каштановим волоссям.|Это тот мужчина с каштановыми волосами.|mit den → braunen|mit den → braunen|волосся → hair (без -s)|волосы → hair (без -s)
+M handy m a|Er schaut gerade auf [sein/seinem/seinen] Handy.|He's looking [at/to/of] his phone.|Він саме дивиться в телефон.|Он как раз смотрит в телефон.|куди? → auf sein Handy|куда? → auf sein Handy|look at|look at
+M handy f a|Sie schaut gerade auf [ihr/ihrem/ihren] Handy.|She's looking at [her/his/she] phone.|Вона саме дивиться в телефон.|Она как раз смотрит в телефон.|куди? → auf ihr Handy|куда? → auf ihr Handy|she → her|she → her
+M wink m a|Er winkt gerade [jemandem/jemanden/jemand] zu.|He's [waving/wave/waves] at someone.|Він саме комусь махає.|Он как раз кому-то машет.|кому? → jemandem|кому? → jemandem|he's + waving|he's + waving
+M wink f a|Sie winkt gerade [jemandem/jemanden/jemand] zu.|She's waving [at/in/on] someone.|Вона саме комусь махає.|Она как раз кому-то машет.|кому? → jemandem|кому? → jemandem|wave at|wave at
+M geht m a|Er [läuft/lauft/laufe] die ganze Zeit hin und her.|He's walking [back and forth/forth and back/back and front].|Він увесь час ходить туди-сюди.|Он всё время ходит туда-сюда.|er → läuft|er → läuft|порядок слів: back and forth|порядок слов: back and forth
+M geht f a|Sie [läuft/lauft/laufe] die ganze Zeit hin und her.|She's [walking/walk/walks] back and forth.|Вона весь час ходить туди-сюди.|Она всё время ходит туда-сюда.|sie → läuft|sie → läuft|she's + walking|she's + walking
+M sucht m a|Er sucht etwas auf [dem/den/das] Boden.|He's looking [for/to/of] something on the ground.|Він щось шукає на землі.|Он что-то ищет на земле.|де? → auf dem Boden|где? → auf dem Boden|шукати → look for|искать → look for
+M sucht f a|Sie sucht etwas auf [dem/den/das] Boden.|She's looking for something [on/in/at] the ground.|Вона щось шукає на землі.|Она что-то ищет на земле.|де? → auf dem Boden|где? → auf dem Boden|на землі → on|на земле → on
+M sitzt m a|Er sitzt auf [der/die/dem] Bank.|He's [sitting/sit/sits] on the bench.|Він сидить на лавці.|Он сидит на скамейке.|де? → auf der Bank|где? → auf der Bank|he's + sitting|he's + sitting
+M sitzt f a|Sie sitzt auf [der/die/dem] Bank.|She's sitting [on/in/to] the bench.|Вона сидить на лавці.|Она сидит на скамейке.|де? → auf der Bank|где? → auf der Bank|на лавці → on|на скамейке → on
+M denkt m a|Er steht da und [denkt nach/nachdenkt/denken nach].|He's thinking [about/for/at] something.|Він стоїть і про щось думає.|Он стоит и о чём-то думает.|nachdenken → denkt … nach|nachdenken → denkt … nach|think about|think about
+G business-male-01,business-male-03,male-alt-03,male-adult-06,female-adult-06|business-male-01,business-male-03|anzug
+G female-adult-04,female-adult-07,business-female-03,female-adult-05,male-adult-17|female-adult-07,business-female-03|jacke_braun
+G male-adult-06,male-adult-13,male-adult-12,male-alt-03,female-adult-06|male-adult-06,male-adult-13|jeans
+G female-adult-02,female-alt-01,female-alt-04,male-adult-13,male-adult-06|female-alt-01,female-adult-02|pulli_hell
+G female-adult-01,female-adult-05,female-adult-17,female-alt-04,male-adult-17|female-adult-17,female-adult-01|jeans
+G male-alt-01,male-adult-13,male-adult-17,female-adult-02,female-adult-01|male-alt-01,male-adult-13|strick

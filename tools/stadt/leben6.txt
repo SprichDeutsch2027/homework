@@ -132,6 +132,8 @@ D kauf|Ich habe für Frau Schulz eingekauft, ganz ohne Zettel.|I went shopping f
 D neu|Am Nachmittag habe ich viele neue Wörter gelernt.|In the afternoon I learned a lot of new words.|Удень — багато нових слів.|Днём — много новых слов.
 D basar|Auf dem Markt habe ich gehandelt und Geld gespart.|I haggled at the market and saved some money.|На ринку вдалося збити ціну.|На рынке удалось сбить цену.
 D gast|Ich hatte Besuch, und es wurde sehr lustig.|I had a guest over, and it got pretty funny.|У мене були гості, і було дуже весело.|У меня были гости, и было очень весело.
+D ben|Ich habe Ben geholfen, einen Zettel zu korrigieren.|I helped Ben fix a note he wrote.|Була допомога Бенові: у записці тепер немає помилок.|Была помощь Бену: в записке теперь нет ошибок.
+D anruf|Ich habe lange telefoniert und alles Wichtige aufgeschrieben.|I had a long phone call and wrote down everything important.|Була довга розмова телефоном, усе важливе записано.|Был долгий разговор по телефону, всё важное записано.
 D nach|Ich habe jemandem eine Nachricht ausgerichtet.|I passed on a message to somebody.|Одна новина передана кому треба.|Одна новость передана кому надо.
 D pflege.1|Am Vormittag habe ich drei Verbände gewechselt.|This morning I changed three bandages.|Уранці — три перев’язки.|Утром — три перевязки.
 D pflege.2|Am Vormittag habe ich einem Patienten lange zugehört.|This morning I listened to a patient for a long time.|Уранці була довга розмова з пацієнтом.|Утром был долгий разговор с пациентом.

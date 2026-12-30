@@ -219,3 +219,84 @@ S g m|Ah, Besuch! Schau dich in Ruhe um.|Ah, a visitor! Take your time looking a
 S g m|Schön, dich zu sehen! Reden wir ein bisschen?|Good to see you! Shall we talk a little?|Радий тебе бачити! Поговоримо трохи?|Рад тебя видеть! Поговорим немного?
 S u f|Und was ist mit dir, das würde mich wirklich interessieren!|And what about you, I'd really like to know!|А як у тебе, мені справді цікаво!|А как у тебя, мне правда интересно!
 S u m|Jetzt bin ich aber neugierig!|Now I'm really curious!|Тепер мені аж цікаво!|Теперь мне прямо интересно!
+# r — отклик на любой честный ответ; g — приглашение при входе
+S r f|Ach, das kommt mir bekannt vor!|Oh, that sounds familiar!|О, щось знайоме!|О, что-то знакомое!
+S r f|Ehrliche Antwort, das mag ich.|An honest answer, I like that.|Чесна відповідь, мені подобається.|Честный ответ, мне нравится.
+S r f|Oh, davon will ich mehr hören!|Oh, I want to hear more about that!|О, хочу почути про це більше!|О, хочу услышать об этом больше!
+S r f|Meine beste Freundin sagt genau dasselbe.|My best friend says exactly the same.|Моя найкраща подруга каже те саме.|Моя лучшая подруга говорит то же самое.
+S r f|Da muss ich ein bisschen schmunzeln.|That makes me smile a little.|Я аж усміхнулася.|Я даже улыбнулась.
+S r f|Spannend, jeder Mensch ist anders.|Fascinating, everyone's different.|Цікаво, усі люди різні.|Занятно, все люди разные.
+S r f|Okay, das ist nachvollziehbar.|Okay, that makes sense.|Гаразд, це зрозуміло.|Ладно, это понятно.
+S r f|Gut zu wissen!|Good to know!|Буду знати!|Буду знать!
+S r f|Hm, darüber habe ich nie nachgedacht.|Hm, I've never thought about it.|Гм, я ніколи про це не замислювалась.|Гм, я никогда об этом не задумывалась.
+S r f|Das erzähle ich meiner Schwester!|I'm telling my sister about this!|Розповім про це сестрі!|Расскажу об этом сестре!
+S r f|Oh, eine klare Ansage!|Oh, that's a clear answer!|О, сказано чітко!|О, сказано чётко!
+S r f|Früher war das bei mir genauso.|It used to be the same for me.|Раніше в мене було так само.|Раньше у меня было так же.
+S r f|Das ist ja ein Ding!|Well, that's something!|Оце так новина!|Вот так новость!
+S r f|Danke für die offenen Worte.|Thanks for being so open.|Дякую за відвертість.|Спасибо за откровенность.
+S r f|Dann sind wir schon zu zweit.|Then that makes two of us.|Тоді нас уже двоє.|Тогда нас уже двое.
+S r f|Na ja, warum eigentlich nicht?|Well, why not, actually?|Ну, а чому б і ні?|Ну, а почему бы и нет?
+S r f|Klingt nach einer guten Geschichte.|Sounds like a good story.|Схоже, за цим ціла історія.|Похоже, за этим целая история.
+S r f|Das glaube ich sofort.|I can totally believe that.|Охоче вірю.|Охотно верю.
+S r f|Mein Mann behauptet immer das Gegenteil.|My husband always claims the opposite.|Мій чоловік завжди твердить протилежне.|Мой муж всегда утверждает обратное.
+S r f|Hihi, das bleibt unter uns.|Hee-hee, that stays between us.|Хі-хі, це лишиться між нами.|Хи-хи, это останется между нами.
+S r f|Jetzt weiß ich wieder etwas Neues.|Now I've learned something new.|Тепер я знаю щось нове.|Теперь я знаю кое-что новое.
+S r f|Genau solche Gespräche mag ich.|I love conversations like this.|Люблю такі розмови.|Люблю такие разговоры.
+S r f|Ach so, jetzt verstehe ich!|Oh, now I get it!|А, тепер зрозуміло!|А, теперь понятно!
+S r f|Wunderbar gesagt, danke!|Beautifully said, thank you!|Чудово сказано, дякую!|Прекрасно сказано, спасибо!
+S r m|Aha. Damit habe ich nicht gerechnet.|Aha. I didn't expect that.|Ага. Такого я не очікував.|Ага. Такого я не ожидал.
+S r m|Kann ich gut nachfühlen.|I can relate to that.|Добре це розумію.|Хорошо это понимаю.
+S r m|Das schreibe ich mir auf!|I'm writing that down!|Запишу собі!|Запишу себе!
+S r m|Mein Großvater war da genauso.|My grandfather was just the same.|Мій дід був такий самий.|Мой дед был таким же.
+S r m|Klar und deutlich, so muss es sein.|Loud and clear, as it should be.|Чітко і ясно, так і треба.|Чётко и ясно, так и надо.
+S r m|Dazu fällt mir nichts mehr ein.|I have nothing to add to that.|Тут мені й додати нічого.|Тут мне и добавить нечего.
+S r m|Interessant, ich hätte anders geantwortet.|Interesting, I'd have answered differently.|Цікаво, я відповів би інакше.|Любопытно, я ответил бы иначе.
+S r m|Jeder, wie er mag!|To each their own!|Кожному своє!|Каждому своё!
+S r m|Hm, da ist was dran.|Hm, there's something to that.|Гм, у цьому щось є.|Гм, в этом что-то есть.
+S r m|Sympathisch, sehr sympathisch!|I like it, I really like it!|Симпатично, дуже симпатично!|Симпатично, очень симпатично!
+S r m|Meine Kollegen würden jetzt staunen.|My coworkers would be amazed.|Мої колеги здивувалися б.|Мои коллеги удивились бы.
+S r m|Alles klar, keine weiteren Fragen.|All right, no further questions.|Зрозуміло, більше питань не маю.|Понятно, вопросов больше нет.
+S r m|Na, das nenne ich ehrlich.|Now that's what I call honest.|Оце я називаю чесно.|Вот это я называю честно.
+S r m|Das habe ich mir fast gedacht.|I kind of figured.|Я так і думав.|Я так и думал.
+S r m|Darüber könnten wir stundenlang reden.|We could talk about this for hours.|Про це можна говорити годинами.|Об этом можно говорить часами.
+S r m|Wer hätte das gedacht!|Who would have thought!|Хто б міг подумати!|Кто бы мог подумать!
+S r m|Vernünftig, da lerne ich noch was.|Sensible, I can still learn something.|Розумно, мені є чого повчитися.|Разумно, мне есть чему поучиться.
+S r m|Oh, jetzt werde ich nachdenklich.|Oh, now that's got me thinking.|О, тепер і я замислився.|О, теперь и я задумался.
+S r m|Bei uns zu Hause gäbe das Diskussionen!|At my house, that would start a debate!|У нас удома через це сперечалися б!|У нас дома из-за этого спорили бы!
+S r m|Kurz gesagt: Ich bin beeindruckt.|In short: I'm impressed.|Коротше кажучи, я вражений.|Короче говоря, я впечатлён.
+S r m|So einfach kann das Leben sein.|Life can be that simple.|Життя буває таким простим.|Жизнь бывает такой простой.
+S r m|Das muss ich erst mal verdauen.|I'll have to let that sink in.|Це ще треба осмислити.|Это ещё надо переварить.
+S r m|Tja, so ist das eben.|Well, that's just how it is.|Що ж, так воно і є.|Что ж, так оно и есть.
+S r m|Schön, dass wir darüber sprechen.|Nice that we're talking about this.|Добре, що ми про це говоримо.|Хорошо, что мы об этом говорим.
+S g f|Schön! Umsehen ist hier ausdrücklich erlaubt.|Great! Looking around is absolutely allowed here.|Чудово! Роздивлятися тут можна досхочу.|Чудесно! Осматриваться здесь можно сколько угодно.
+S g f|Ich freue mich über ein bisschen Gesellschaft.|I'm happy to have some company.|Я рада компанії.|Я рада компании.
+S g f|Themen habe ich genug, Zeit auch!|I've got plenty of topics and time!|Тем у мене вистачає, часу теж!|Тем у меня хватает, времени тоже!
+S g f|Ganz in Ruhe, hier läuft nichts weg.|Take your time, nothing's running away.|Без поспіху, тут ніщо не втече.|Без спешки, тут ничего не убежит.
+S g f|Ach, wie schön, ich plaudere so gern!|Oh, lovely, I enjoy chatting so much!|Ой, як гарно, я так люблю балакати!|Ой, как хорошо, я так люблю поболтать!
+S g f|Hallo! Fragen sind hier immer willkommen.|Hi! Questions are always welcome here.|Привіт! Запитанням тут завжди раді.|Привет! Вопросам тут всегда рады.
+S g f|Erst schauen, dann reden, oder umgekehrt?|Look first, then talk, or vice versa?|Спершу подивимося, потім поговоримо — чи навпаки?|Сначала посмотрим, потом поговорим — или наоборот?
+S g f|Über diesen Ort erzähle ich gern etwas.|I'd love to tell you about this place.|Залюбки розповім про це місце.|С удовольствием расскажу об этом месте.
+S g f|Besuch ohne Termin ist der beste Besuch!|Unannounced visits are the best visits!|Найкращі гості — без запису!|Лучшие гости — без записи!
+S g f|Hier hat jedes Ding seine Geschichte.|Everything here has its own story.|Тут у кожної речі своя історія.|Здесь у каждой вещи своя история.
+S g f|Heute ist ein guter Tag zum Plaudern.|Today's a good day for a chat.|Сьогодні гарний день для балачок.|Сегодня хороший день для болтовни.
+S g f|Oh, Besuch! Und ich bin nicht gekämmt.|Oh, a visitor! And my hair's a mess.|Ой, гості! А я незачесана.|Ой, гости! А я непричёсанная.
+S g f|Worüber reden wir denn heute?|So, what are we talking about today?|То про що сьогодні поговоримо?|Так о чём сегодня поговорим?
+S g f|Hallo! Endlich mal jemand ohne Stress.|Hi! Finally, someone who isn't stressed.|Привіт! Нарешті хтось без поспіху.|Привет! Наконец-то кто-то без спешки.
+S g f|Ein kleiner Plausch wäre jetzt genau richtig.|A little chat would be perfect now.|Трохи побалакати — саме те, що треба.|Немного поболтать — самое то.
+S g f|Herzlich willkommen, es gibt viel zu entdecken!|A warm welcome, there's lots to discover!|Ласкаво просимо, тут є на що подивитися!|Добро пожаловать, тут есть на что посмотреть!
+S g m|Tag! Umschauen kostet nichts.|Hi! Looking around is free.|Вітаю! Дивитися можна безкоштовно.|Здрасьте! Смотреть можно бесплатно.
+S g m|Ich habe gerade nichts vor. Perfekt!|I've got nothing planned right now. Perfect!|Я саме нічим не зайнятий. Ідеально!|Я как раз ничем не занят. Идеально!
+S g m|Gute Gespräche sind mir lieber als Arbeit.|I prefer good conversations to work.|Добра розмова мені миліша за роботу.|Хороший разговор мне милее работы.
+S g m|Wenn etwas unklar ist: einfach fragen!|If anything's unclear, just ask!|Якщо щось незрозуміло — є я.|Если что-то непонятно — есть я.
+S g m|Hier darf man bleiben, solange man will.|You can stay here as long as you like.|Тут можна бути скільки завгодно.|Здесь можно быть сколько угодно.
+S g m|Hallo! Ein Schwätzchen geht immer.|Hi! There's always time for a chat.|Привіт! На балачку час завжди є.|Привет! На болтовню время всегда есть.
+S g m|Keine Führung, kein Programm, einfach gucken.|No tour, no schedule, just looking.|Без екскурсії, без програми, просто подивитися.|Без экскурсии, без программы, просто посмотреть.
+S g m|Na, worum geht es heute?|So, what's on the agenda today?|Ну, яка сьогодні тема?|Ну, какая сегодня тема?
+S g m|Willkommen! Ich rede viel, nur zur Warnung.|Welcome! I talk a lot, just a warning.|Вітаю! Попереджаю: я багато говорю.|Добро пожаловать! Предупреждаю: я много говорю.
+S g m|Genug geschwiegen. Jetzt wird geplaudert!|Enough silence. Time for a chat!|Помовчали — і досить. Поговорімо!|Помолчали — и хватит. Поговорим!
+S g m|Ich zeige gern, was es hier gibt.|I'm happy to show what's here.|Залюбки покажу, що тут є.|Охотно покажу, что тут есть.
+S g m|Kein Stress, ich bin den ganzen Tag hier.|No stress, I'm here all day.|Без стресу, я тут цілий день.|Без стресса, я тут целый день.
+S g m|Oh, ein Gast! Das ist mir eine Ehre.|Oh, a guest! It's an honor.|О, гості! Це честь для мене.|О, гости! Для меня это честь.
+S g m|Smalltalk kann ich nicht, aber ich übe.|I'm bad at small talk, but I'm practicing.|Світські бесіди — не моє, але я вчуся.|Светские беседы — не моё, но я учусь.
+S g m|Neugier ist hier herzlich willkommen.|Curiosity is very welcome here.|Цікавість тут вітається.|Любопытство здесь приветствуется.
+S g m|Bitte sehr, alles steht zur Besichtigung bereit.|Here you go, everything's ready for viewing.|Прошу, усе відкрито для огляду.|Прошу, всё открыто для осмотра.

@@ -118,3 +118,6 @@ tonstudio|der Teppich|+2
 bauernhof|die Scheune|+1
 berghuette|der Wegweiser|-1
 schiff|der Rettungsring|r.035
+park|der Weg|r.05
+park|der Baum|-1
+galerie|der Fußboden|r.06

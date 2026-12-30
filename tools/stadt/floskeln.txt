@@ -80,3 +80,520 @@ da f|So, da sind wir!|Here we are!|Ну ось, ми на місці!|Ну во�
 da m|Hier ist es schon!|This is it!|Ось ми й прийшли!|Вот мы и пришли!
 karte f|Moment, wir brauchen noch Fahrkarten!|Wait, we still need tickets!|Хвилинку, нам ще потрібні квитки!|Минутку, нам ещё нужны билеты!
 karte m|Fahrkarten nicht vergessen!|Don't forget the tickets!|Не забудьмо про квитки!|Не забудем про билеты!
+# варианты, чтобы дежурные фразы не повторялись
+hilf f|Oh je, das Wort ist weg!|Oh no, the word is gone!|Ой лишенько, слово зникло!|Ой-ой, слово пропало!
+hilf f|Es liegt mir auf der Zunge!|It's on the tip of my tongue!|Крутиться на язиці!|Вертится на языке!
+hilf f|Gestern wusste ich es noch!|I still knew it yesterday!|Ще вчора я це знала!|Ещё вчера я это знала!
+hilf f|Na toll, schon wieder eine Gedächtnislücke.|Great, another hole in my memory.|Чудово, знову провал у пам’яті.|Отлично, опять провал в памяти.
+hilf f|Wie war das noch?|How did that go again?|Як же воно було?|Как же там было?
+hilf f|Peinlich, ich habe es vergessen.|This is embarrassing, I forgot it.|Незручно вийшло, я забула.|Неловко вышло, я забыла.
+hilf f|Ich komme einfach nicht drauf!|I just can't come up with it!|Ніяк не пригадаю!|Никак не вспомню!
+hilf f|Dieses Wort versteckt sich vor mir.|That word is hiding from me.|Це слово від мене ховається.|Это слово от меня прячется.
+hilf f|Es klingt wie … nein, doch nicht.|It sounds like … no, never mind.|Звучить як… ні, не те.|Звучит как… нет, не то.
+hilf f|Kleiner Blackout, Entschuldigung!|Sorry, my mind just went blank!|Ой, у голові порожньо, перепрошую!|Ой, в голове пусто, прошу прощения!
+hilf f|Meine Mutter sagt dieses Wort ständig!|My mom says this word all the time!|Моя мама весь час каже це слово!|Моя мама постоянно говорит это слово!
+hilf f|Ein kleiner Tipp wäre jetzt schön.|A little hint would be nice now.|Зараз би маленьку підказку.|Сейчас бы маленькую подсказку.
+hilf f|Hilfe, mir fehlt der wichtigste Teil!|Help, the most important part is missing!|Ґвалт, бракує найголовнішого!|Караул, не хватает самого главного!
+hilf f|Nein, nicht vorsagen! Oder doch?|No, don't tell me! Or maybe do?|Ні, не підказувати! Чи все-таки?|Нет, не подсказывать! Или всё-таки?
+hilf f|Da fehlt doch was, oder?|There's something missing, isn't there?|Тут чогось бракує, правда?|Тут чего-то не хватает, правда?
+hilf f|Warum ist dieses Wort so schwierig?|Why is this word so difficult?|Чому це слово таке складне?|Почему это слово такое трудное?
+hilf f|Gleich habe ich es … gleich …|I've almost got it … almost …|Зараз згадаю… зараз…|Сейчас вспомню… сейчас…
+hilf f|Mein Kopf macht gerade Pause.|My brain is taking a break.|Моя голова саме на перерві.|Моя голова сейчас на перерыве.
+hilf f|Zu viel Kaffee, zu wenige Wörter.|Too much coffee, not enough words.|Забагато кави, замало слів.|Слишком много кофе, слишком мало слов.
+hilf f|Ich und mein Gedächtnis, ein Trauerspiel!|Me and my memory, what a tragedy!|Я і моя пам’ять — це трагедія!|Я и моя память — это трагедия!
+hilf f|Verflixt, wo ist das Wort hin?|Darn, where did that word go?|От халепа, куди поділося слово?|Вот незадача, куда делось слово?
+hilf f|Zweimal nachgeschlagen und wieder weg!|I looked it up twice, gone again!|Двічі дивилася в словнику — і знову забула!|Дважды смотрела в словаре — и опять забыла!
+hilf m|Mist, das Wort ist mir entfallen.|Shoot, the word slipped my mind.|От прикрість, слово вилетіло з голови.|Вот досада, слово вылетело из головы.
+hilf m|So ein einfaches Wort, und ich stocke.|Such a simple word, and I'm stuck.|Таке просте слово, а я застряг.|Такое простое слово, а я застрял.
+hilf m|Jetzt ein Wörterbuch, das wäre gut.|A dictionary would come in handy now.|Зараз би словник.|Сейчас бы словарь.
+hilf m|Ich stehe gerade auf dem Schlauch.|I'm drawing a blank here.|Щось мене заклинило.|Что-то меня заклинило.
+hilf m|Das kenne ich doch eigentlich!|I actually know this one!|Та я ж це знаю!|Да я же это знаю!
+hilf m|Nicht lachen, aber das Wort fehlt mir.|Don't laugh, but I can't find the word.|Тільки без сміху: слово не згадується.|Только без смеха: слово не вспоминается.
+hilf m|Mein Bruder wüsste das sofort.|My brother would know this right away.|Мій брат згадав би це відразу.|Мой брат вспомнил бы это сразу.
+hilf m|Mitten im Satz ist Schluss bei mir.|I'm stuck right in the middle of it.|Затнувся просто посеред речення.|Запнулся прямо посреди предложения.
+hilf m|Wo bleibt bloß das richtige Wort?|Where on earth is the right word?|І де ж те правильне слово?|И где же нужное слово?
+hilf m|Drei Sprachen im Kopf, alle durcheinander!|Three languages in my head, all mixed up!|Три мови в голові, і все перемішалося!|Три языка в голове, и всё перемешалось!
+hilf m|Ich bin doch kein Lexikon!|I'm not a walking dictionary!|Я ж не ходяча енциклопедія!|Я же не ходячая энциклопедия!
+hilf m|Den ersten Buchstaben weiß ich noch. Fast.|I remember the first letter. Almost.|Першу літеру пам’ятаю. Майже.|Первую букву помню. Почти.
+hilf m|Kurz hängen geblieben, kommt gleich.|I froze up, it'll come to me.|Трохи завис, зараз згадаю.|Немного завис, сейчас вспомню.
+hilf m|Zum Glück bin ich nicht allein.|Good thing I'm not alone.|Добре, що я тут не один.|Хорошо, что я тут не один.
+hilf m|Was wollte ich gerade sagen?|What was I about to say?|Що я хотів сказати?|Что я хотел сказать?
+hilf m|Wort gesucht, Finderlohn garantiert!|Word wanted, reward guaranteed!|Розшукується слово, винагорода гарантована!|Разыскивается слово, вознаграждение гарантировано!
+hilf m|In der Schule konnte ich das perfekt.|Back in school I knew this perfectly.|У школі я знав це назубок.|В школе я знал это назубок.
+hilf m|Das Wort, na, dieses Dingsda!|That word, the whatchamacallit!|Ну те слово, як його там!|Ну то слово, как его там!
+hilf m|Ohne Hilfe wird das heute nichts.|Without help, this isn't happening today.|Без допомоги сьогодні ніяк.|Без помощи сегодня никак.
+hilf m|Lücke im Satz, Lücke im Kopf.|A gap in the sentence, a gap upstairs.|Пропуск у реченні, пропуск у голові.|Пропуск в предложении, пропуск в голове.
+hilf m|Achtung, jetzt wird es peinlich für mich.|Watch out, I'm about to embarrass myself.|Увага, зараз мені буде соромно.|Внимание, сейчас мне будет стыдно.
+hilf m|Ehrlich gesagt, ich rate hier nur.|Honestly, I'm just guessing here.|Чесно кажучи, я просто вгадую.|Честно говоря, я просто угадываю.
+gut f|Ach ja, natürlich!|Oh yes, of course!|Ах так, звичайно!|Ах да, конечно!
+gut f|Endlich! Das hat mich verrückt gemacht.|Finally! That was driving me crazy.|Нарешті! Я мало не збожеволіла.|Наконец-то! Я чуть с ума не сошла.
+gut f|Da fällt mir ein Stein vom Herzen!|That's a load off my mind!|Аж камінь із душі!|Прямо камень с души!
+gut f|Perfekt, jetzt schreibe ich es auf.|Perfect, now I'm writing it down.|Ідеально, тепер запишу.|Идеально, теперь запишу.
+gut f|Super, das klingt richtig gut!|Great, that sounds really good!|Супер, звучить чудово!|Супер, звучит отлично!
+gut f|Wunderbar, jetzt passt alles zusammen.|Wonderful, now everything fits.|Прекрасно, тепер усе сходиться.|Прекрасно, теперь всё сходится.
+gut f|Bravo! Dafür gibt es einen Keks.|Bravo! That deserves a cookie.|Браво! За це належить печиво.|Браво! За это полагается печенье.
+gut f|Das Wort habe ich gesucht!|That's the word I was looking for!|Саме це слово я й шукала!|Именно это слово я и искала!
+gut f|Na bitte, geht doch!|There we go, that works!|Ну от, усе виходить!|Ну вот, всё получается!
+gut f|Ganz genau so heißt es.|That's exactly how you say it.|Саме так і кажуть.|Именно так и говорят.
+gut f|Toll, besser als mein Wörterbuch!|Wow, better than my dictionary!|Клас, краще за мій словник!|Класс, лучше моего словаря!
+gut f|Gerettet! Vielen, vielen Dank!|Saved! Thank you so much!|Врятовано! Щиро дякую!|Спасение! Огромное спасибо!
+gut f|Oh, wie peinlich einfach!|Oh, how embarrassingly simple!|Ой, аж соромно, як просто!|Ой, даже стыдно, как просто!
+gut f|Jawohl, eins zu null für uns!|Yes, one to nothing for us!|Є, один — нуль на нашу користь!|Есть, один — ноль в нашу пользу!
+gut f|Darauf wäre ich nie gekommen.|I never would have thought of that.|Сама я б не здогадалася.|Сама я бы не догадалась.
+gut f|Eben, das wollte ich sagen!|Right, that's what I meant to say!|От-от, це я й хотіла сказати!|Вот-вот, это я и хотела сказать!
+gut f|Hurra, wieder ein Problem weniger!|Hooray, one less problem!|Ура, однією проблемою менше!|Ура, одной проблемой меньше!
+gut f|Klar! Wie konnte ich das vergessen?|Of course! How could I forget?|Ну звісно! І як я могла забути?|Ну конечно! И как я могла забыть?
+gut f|Hm, stimmt. Nicht schlecht!|Hm, that's right. Not bad!|Гм, правильно. Непогано!|Гм, верно. Неплохо!
+gut f|Einverstanden, so lassen wir das.|Agreed, let's leave it like that.|Згодна, так і залишимо.|Согласна, так и оставим.
+gut f|Applaus, bitte! Das war richtig.|Applause, please! That was right.|Оплески! Усе правильно.|Аплодисменты! Всё верно.
+gut f|Herrlich, es geht voran!|Lovely, we're making progress!|Чудово, справа рухається!|Прекрасно, дело движется!
+gut m|Volltreffer, würde ich sagen!|Bull's-eye, I'd say!|Влучно, нічого не скажеш!|В точку, ничего не скажешь!
+gut m|Na also, da ist es ja!|Well, there it is!|Ну от, знайшлося!|Ну вот, нашлось!
+gut m|Korrekt. Weiter im Text!|Correct. Let's move on!|Правильно. Їдемо далі!|Верно. Едем дальше!
+gut m|Passt, vielen Dank!|That works, thanks a lot!|Годиться, дуже дякую!|Годится, большое спасибо!
+gut m|Oh Mann, klar! Danke!|Oh man, of course! Thanks!|Ну я й даю, звісно! Дякую!|Ну я даю, конечно! Спасибо!
+gut m|Einwandfrei, da kann ich nichts sagen.|Flawless, I have nothing to add.|Бездоганно, тут нема чого додати.|Безупречно, тут нечего добавить.
+gut m|Hut ab, das sitzt!|Hats off, nailed it!|Знімаю капелюха, саме воно!|Снимаю шляпу, то, что надо!
+gut m|Kurz und richtig, so mag ich das.|Short and correct, just how I like it.|Коротко і правильно, як я люблю.|Коротко и верно, как я люблю.
+gut m|Jetzt klingelt es bei mir!|Now it rings a bell!|О, тепер згадав!|О, теперь вспомнил!
+gut m|Das war's, endlich Ruhe im Kopf.|That's it, peace of mind at last.|Воно! Нарешті в голові спокій.|Оно! Наконец в голове покой.
+gut m|Klasse, das spart mir eine Stunde.|Great, that saves me an hour.|Клас, я зекономив годину.|Класс, я сэкономил час.
+gut m|Logisch! Warum wusste ich das nicht?|Makes sense! Why didn't I know that?|Логічно! І чому я цього не знав?|Логично! И почему я этого не знал?
+gut m|Hundert Punkte, keine Frage.|A hundred points, no question.|Сто балів, без питань.|Сто баллов, без вопросов.
+gut m|Respekt! Ich hätte länger gebraucht.|Respect! I would have needed longer.|Респект! Я думав би довше.|Респект! Я бы думал дольше.
+gut m|Ja, ja, genau das meine ich!|Yes, yes, that's exactly what I mean!|Так-так, саме про це я!|Да-да, именно об этом я!
+gut m|Treffer! Und ich habe schon gezweifelt.|Got it! And I was starting to doubt.|Є! А я вже почав сумніватися.|Есть! А я уже начал сомневаться.
+gut m|Alles klar, das behalte ich jetzt.|All right, I'll keep that in mind.|Зрозуміло, тепер не забуду.|Понятно, теперь не забуду.
+gut m|Das Leben ist gleich viel leichter.|Life just got a lot easier.|Жити одразу стало легше.|Жить сразу стало легче.
+gut m|Uff, das war knapp. Danke!|Phew, that was close. Thank you!|Ху, ледь викрутилися. Дякую!|Уф, еле выкрутились. Спасибо!
+gut m|Besser kann man es nicht sagen.|You couldn't say it any better.|Краще й не скажеш.|Лучше и не скажешь.
+gut m|Sauber! Das gibt ein Sternchen.|Nice! That gets a gold star.|Чисто! За це зірочка.|Чисто! За это звёздочка.
+gut m|Natürlich, und ich grüble die ganze Zeit!|Of course, and I kept racking my brain!|Звичайно ж, а я все голову ламаю!|Конечно же, а я всё голову ломаю!
+wie f|Entschuldigung, wie war das?|Sorry, what was that?|Перепрошую, як-як?|Прошу прощения, как-как?
+wie f|Oh, das ging mir zu schnell.|Oh, that was too fast for me.|Ой, для мене це зашвидко.|Ой, для меня это слишком быстро.
+wie f|Hm, jetzt bin ich verwirrt.|Hm, now I'm confused.|Гм, тепер я заплуталася.|Гм, теперь я запуталась.
+wie f|Noch einmal langsam, bitte.|Once more, slowly, please.|Ще раз повільно, будь ласка.|Ещё раз помедленнее, пожалуйста.
+wie f|Das ist bei mir nicht angekommen.|I missed that completely.|До мене це не дійшло.|До меня это не дошло.
+wie f|Ich habe nur die Hälfte gehört.|I only caught half of that.|Я почула тільки половину.|Я услышала только половину.
+wie f|Was genau ist gemeint?|What exactly does that mean?|Що саме мається на увазі?|Что именно имеется в виду?
+wie f|Moment, da komme ich nicht mit.|Hold on, I'm not following.|Хвилинку, я не встигаю за думкою.|Минутку, я не успеваю за мыслью.
+wie f|Ups, meine Ohren schlafen noch.|Oops, my ears are still asleep.|Ой, мої вуха ще сплять.|Ой, мои уши ещё спят.
+wie f|Klingt interessant, aber was heißt das?|Sounds interesting, but what does it mean?|Звучить цікаво, але що це означає?|Звучит интересно, но что это значит?
+wie f|Leider verstehe ich nur Bahnhof.|Sorry, it's all Greek to me.|На жаль, для мене це темний ліс.|Увы, для меня это тёмный лес.
+wie f|Vielleicht ein bisschen lauter?|Maybe a little louder?|Може, трохи голосніше?|Может, чуть погромче?
+wie f|Nein, so ergibt das keinen Sinn.|No, that doesn't make sense.|Ні, так виходить нісенітниця.|Нет, так выходит бессмыслица.
+wie f|Geht das auch in einfachen Worten?|Could we have that in simple words?|А простими словами можна?|А простыми словами можно?
+wie m|Bitte was?|Say what?|Що-що?|Что-что?
+wie m|Akustisch kam da nichts an.|I didn't hear that properly.|Я не розчув.|Я не расслышал.
+wie m|Wie ist das gemeint?|In what sense?|У якому сенсі?|В каком смысле?
+wie m|Stopp, einmal zurückspulen, bitte!|Stop, rewind, please!|Стоп, перемотаймо назад!|Стоп, перемотаем назад!
+wie m|Da stehe ich auf der Leitung.|I'm a bit slow on the uptake today.|Щось до мене довго доходить.|Что-то до меня долго доходит.
+wie m|Mein Kopf macht da nicht mit.|My head can't keep up.|Голова відмовляється це розуміти.|Голова отказывается это понимать.
+wie m|Ehrlich? Kein Wort verstanden.|Honestly? I didn't understand a word.|Чесно? Не зрозумів ані слова.|Честно? Не понял ни слова.
+wie m|Das erste Wort kenne ich. Und dann?|I know the first word. And then?|Перше слово знаю. А далі?|Первое слово знаю. А дальше?
+wie m|Ganz von vorn, bitte!|From the top, please!|Із самого початку, будь ласка!|С самого начала, пожалуйста!
+wie m|War das eine Frage?|Was that a question?|Це було запитання?|Это был вопрос?
+wie m|Äh, worum geht es jetzt?|Uh, what are we talking about?|Е-е, а про що мова?|Э-э, а о чём речь?
+wie m|Ich glaube, ich habe mich verhört.|I think I misheard that.|Здається, мені почулося.|Кажется, я ослышался.
+wie m|Nicht so schnell, ich bin langsam.|Not so fast, I'm slow.|Не так швидко, я повільний.|Не так быстро, я медлительный.
+wie m|Jetzt stehe ich vor einem Rätsel.|Well, that's a mystery to me.|Тепер це для мене загадка.|Теперь это для меня загадка.
+und f|Und das hier, was ist das?|And this one here, what is it?|А ось це що таке?|А вот это что такое?
+und f|Hm, und was haben wir hier?|Hm, and what do we have here?|Гм, а що в нас тут?|Гм, а что у нас тут?
+und f|Kleine Prüfung! Was ist das?|Pop quiz! What's this?|Маленький іспит! Що це?|Маленький экзамен! Что это?
+und f|Dieses Ding da, was ist das noch?|That thing there, what is it again?|А оця річ — що ж це таке?|А эта вещь — что же это такое?
+und f|Jetzt kommt das hier. Was ist es?|Now this one. What is it?|Тепер оце. Що це?|Теперь вот это. Что это?
+und f|Das kam schon vor! Was ist es?|We've seen this before! What is it?|Це вже було! Що це?|Это уже было! Что это?
+und f|Ich zeige, und dann kommt der Name.|I point, and then comes the name.|Я показую, а далі — назва.|Я показываю, а дальше — название.
+und f|Neugierige Frage: Was ist das?|I'm curious: what's this?|Цікаво, а що це?|Любопытно, а что это?
+und f|Wie nennt man so etwas?|What do you call something like this?|Як називають таку річ?|Как называют такую вещь?
+und f|Und dieses schöne Stück?|And this lovely piece?|А ця чудова річ?|А эта чудесная вещь?
+und m|So, und das da?|Okay, and that one?|Так, а оте?|Так, а вон то?
+und m|Mal sehen: Was ist das hier?|Let's see: what's this here?|Подивимося: що це тут?|Посмотрим: что это тут?
+und m|Kurze Frage, kurze Antwort: Was ist das?|Quick question, quick answer: what's this?|Коротке питання, коротка відповідь: що це?|Короткий вопрос, короткий ответ: что это?
+und m|Da, genau da! Was ist das?|There, right there! What is it?|Он там, саме там! Що це?|Вон там, именно там! Что это?
+und m|Das vergesse ich ständig. Was ist das?|I always forget this. What is it?|Постійно це забуваю. Що це?|Постоянно это забываю. Что это?
+und m|Ein Rätsel: Was zeige ich gerade?|Here's a riddle: what am I pointing at?|Загадка: на що я показую?|Загадка: на что я показываю?
+und m|Weiter geht's mit dem hier.|Let's go on with this one.|Далі — ось це.|Дальше — вот это.
+und m|Jetzt das Ding dort.|Now that thing over there.|Тепер ота штука.|Теперь вон та штука.
+und m|Na, und das hier?|Well, and this?|Ну, а це?|Ну, а это?
+und m|Wer weiß, was das ist?|Who knows what this is?|Хто знає, що це?|Кто знает, что это?
+sag f|Und jetzt mal ganze Sätze!|And now whole sentences!|А тепер цілими реченнями!|А теперь целыми предложениями!
+sag f|Genug gehört, jetzt wird gesprochen!|Enough listening, now it's time to talk!|Наслухалися, тепер говоримо!|Наслушались, теперь говорим!
+sag f|Ein paar Sätze noch, ganz ohne Stress.|Just a few more sentences, no stress.|Ще кілька речень, без стресу.|Ещё несколько предложений, без стресса.
+sag f|Ich bin gespannt, wie das klingt!|I can't wait to hear this!|Цікаво, як це прозвучить!|Интересно, как это прозвучит!
+sag f|Die Wörter kennen wir, jetzt die Sätze.|We know the words, now the sentences.|Слова знаємо, тепер речення.|Слова знаем, теперь предложения.
+sag f|So, und jetzt laut, bitte!|Okay, now out loud, please!|Так, а тепер — уголос!|Так, а теперь — вслух!
+sag f|Da fehlt überall ein Wort. Welches?|There's a word missing everywhere. Which one?|Усюди бракує слова. Якого?|Везде не хватает слова. Какого?
+sag f|Mut zur Lücke! Wir füllen sie.|Don't mind the gaps, we'll fill them!|Пропусків не боїмося! Заповнюємо.|Пропусков не боимся! Заполняем.
+sag f|Meine Lieblingsübung kommt jetzt.|Now comes my favorite exercise.|А зараз моя улюблена вправа.|А сейчас моё любимое упражнение.
+sag f|Wie sagt man das denn richtig?|So what's the right way to say it?|А як це сказати правильно?|А как это сказать правильно?
+sag m|Jetzt sind die Sätze dran!|Now it's time for sentences!|Тепер черга речень!|Теперь очередь предложений!
+sag m|Bereit? Dann machen wir Sätze daraus.|Ready? Then let's make some sentences.|Починаємо? Тоді складаємо речення.|Начинаем? Тогда составляем предложения.
+sag m|Reden ist Gold, sage ich immer.|Talking is golden, I always say.|Говорити — золото, я завжди це кажу.|Говорить — золото, я всегда это повторяю.
+sag m|Zuhören war leicht, jetzt wird's ernst.|Listening was easy, now it gets serious.|Слухати було легко, тепер усе серйозно.|Слушать было легко, теперь всё серьёзно.
+sag m|Ich höre zu und bin ganz Ohr!|I'm listening, I'm all ears!|Слухаю, я весь увага!|Слушаю, я весь внимание!
+sag m|Übung macht den Meister, also los!|Practice makes perfect, so let's go!|Майстерність приходить із практикою, тож уперед!|Мастерство приходит с практикой, так что вперёд!
+sag m|Nur ein Wort pro Satz, mehr nicht.|Just one word per sentence, that's all.|Лише одне слово на речення, не більше.|Всего одно слово на предложение, не больше.
+sag m|Welches Wort passt wohl in den Satz?|I wonder which word fits the sentence.|Яке ж слово підійде до речення?|Какое же слово подойдёт к предложению?
+sag m|Schluss mit Zeigen, jetzt wird geredet!|No more pointing, now we talk!|Досить показувати, тепер розмовляємо!|Хватит показывать, теперь разговариваем!
+sag m|Lust zu reden? Ich schon!|In the mood to talk? I am!|Поговоримо? Я готовий!|Поговорим? Я готов!
+noch f|Zurück zu meiner Frage von vorhin!|Back to my question from before!|Повернімося до мого запитання!|Вернёмся к моему вопросу!
+noch f|Da war doch noch was!|Wait, there was something else!|Там ще щось було!|Там ещё что-то было!
+noch f|Eine Sache lässt mir keine Ruhe.|One thing is still bugging me.|Одне мені не дає спокою.|Одно не даёт мне покоя.
+noch f|Ach, das wollte ich noch fragen!|Oh, I still wanted to ask this!|Ой, я ж іще хотіла спитати!|Ой, я же ещё хотела спросить!
+noch f|Darf ich noch einmal nachfragen?|Can I ask that one more time?|Можна, я перепитаю?|Можно, я переспрошу?
+noch f|Bevor ich es vergesse: eine Kleinigkeit!|Before I forget: one little thing!|Поки не забула: ще дрібничка!|Пока не забыла: ещё мелочь!
+noch f|Die eine Antwort fehlt mir noch.|I'm still missing one answer.|Мені бракує ще однієї відповіді.|Мне не хватает ещё одного ответа.
+noch f|Nur ganz kurz, dann ist Schluss.|Just real quick, then we're done.|Лише хвилинку, і на цьому все.|Всего минутку, и на этом всё.
+noch f|Etwas müssen wir noch klären.|There's something we still need to clear up.|Дещо треба ще з’ясувати.|Кое-что нужно ещё выяснить.
+noch f|Zweiter Anlauf für eine alte Frage!|Second try at an old question!|Друга спроба для старого запитання!|Вторая попытка для старого вопроса!
+noch m|Halt, etwas habe ich vergessen!|Wait, I forgot something!|Стоп, я дещо забув!|Стоп, я кое-что забыл!
+noch m|Vorhin war es schwer, jetzt wird's leicht.|It was tricky before, now it'll be easy.|Тоді було складно, тепер буде легко.|Тогда было сложно, теперь будет легко.
+noch m|Die Frage von vorhin, noch einmal!|That question from before, one more time!|Те запитання — ще раз!|Тот вопрос — ещё раз!
+noch m|Nicht weglaufen, ich bin noch neugierig.|Don't run off, I'm still curious.|Не тікати, мені ще цікаво.|Не убегать, мне ещё любопытно.
+noch m|Moment mal, das war noch nicht alles.|Hang on, that wasn't everything.|Хвилинку, це ще не все.|Минутку, это ещё не всё.
+noch m|Wo waren wir? Ach, richtig!|Where were we? Oh, right!|На чому ми зупинилися? А, точно!|На чём мы остановились? А, точно!
+noch m|Letzte Runde, versprochen!|Last round, I promise!|Останній раунд, обіцяю!|Последний раунд, обещаю!
+noch m|Das hier üben wir noch einmal.|Let's practice this one again.|Оце повторимо ще раз.|Вот это повторим ещё раз.
+noch m|Eins steht noch auf meiner Liste.|There's one more on my list.|У моєму списку лишився один пункт.|В моём списке остался один пункт.
+noch m|Ein Punkt ist noch offen.|One point is still open.|Одне питання ще відкрите.|Один вопрос ещё открыт.
+ich f|Was ist denn das?|What is this thing?|Що це таке?|Что это такое?
+ich f|Wie heißt das auf Deutsch?|What's this called in English?|Як це називається?|Как это называется?
+ich f|Ach, hier ist es ja!|Oh, here it is!|О, ось воно!|О, вот оно!
+ich f|Wofür braucht man das?|So what is this for?|Для чого це?|Для чего это?
+ich f|Gefunden, hier liegt es!|Found it, it's right here!|Знайшлося, ось де лежить!|Нашлось, вот где лежит!
+ich f|Ist es das hier?|Is it this one?|Оце воно?|Это оно?
+ich f|Einen Moment, ich suche noch.|One moment, I'm still looking.|Хвилинку, ще шукаю.|Минутку, ещё ищу.
+ich f|Und wie spricht man das aus?|And how do you pronounce that?|А як це вимовляється?|А как это произносится?
+ich f|Da drüben ist es!|It's over there!|Он воно де!|Вон оно где!
+ich f|Das kenne ich, glaube ich.|I think I know this one.|Здається, я це знаю.|Кажется, я это знаю.
+los f|Hier lang, bitte!|This way, please!|Сюди, будь ласка!|Сюда, пожалуйста!
+los f|Ein kleiner Spaziergang tut gut.|A little walk will do us good.|Невеличка прогулянка на користь.|Небольшая прогулка на пользу.
+los f|Ich kenne den Weg, keine Sorge.|I know the way, don't worry.|Я знаю дорогу, усе під контролем.|Я знаю дорогу, всё под контролем.
+los f|Auf geht's, ich gehe vor!|Off we go, I'll lead the way!|Рушаймо, я попереду!|В путь, я впереди!
+los f|Unterwegs können wir ein bisschen reden.|We can chat a little on the way.|Дорогою трохи поговоримо.|По дороге немного поговорим.
+los f|Die Schuhe sitzen? Dann los!|Shoes tied? Then let's go!|Взуття зручне? Тоді вперед!|Обувь удобная? Тогда вперёд!
+los f|Zu Fuß sieht man am meisten.|You see the most on foot.|Пішки видно найбільше.|Пешком видно больше всего.
+los f|Nur ein paar Schritte, dann sind wir da.|Just a few steps, and we're there.|Кілька кроків — і ми на місці.|Пара шагов — и мы на месте.
+los f|Gemeinsam geht es sich besser.|Walking together is nicer.|Разом іти веселіше.|Вместе идти веселее.
+los f|Wunderbar, dann machen wir uns auf den Weg.|Wonderful, then let's be on our way.|Чудово, тоді вирушаємо.|Чудесно, тогда отправляемся.
+los m|Immer mir nach!|Just follow me!|За мною!|За мной!
+los m|Bewegung hält fit, sagt mein Arzt.|Walking keeps us fit, my doctor says.|Рух — це здоров’я, каже мій лікар.|Движение — это здоровье, говорит мой врач.
+los m|Nicht trödeln, wir haben was vor!|No dawdling, we've got plans!|Не баритися, в нас справи!|Не копаться, у нас дела!
+los m|Die Strecke gehe ich im Schlaf.|I could walk this route in my sleep.|Цю дорогу я пройду й уві сні.|Эту дорогу я пройду и во сне.
+los m|Ganz gemütlich, wir haben Zeit.|Nice and easy, we've got time.|Спокійно, час у нас є.|Спокойно, время у нас есть.
+los m|Schritt für Schritt kommen wir an.|Step by step, we'll get there.|Крок за кроком — і дійдемо.|Шаг за шагом — и дойдём.
+los m|Na dann, Abmarsch!|All right then, forward march!|Ну що ж, кроком руш!|Ну что ж, шагом марш!
+los m|Dort hinten müssen wir hin.|We need to get over there.|Нам он туди.|Нам вон туда.
+los m|Frische Luft schadet nie.|Fresh air never hurts.|Свіже повітря ніколи не завадить.|Свежий воздух никогда не помешает.
+los m|Ich bin kein Navi, aber fast.|I'm no GPS, but close.|Я не навігатор, але майже.|Я не навигатор, но почти.
+fern f|So weit laufe ich nicht. Zur Bahn!|I'm not walking that far. To the tram!|Так далеко я не піду. До трамвая!|Так далеко я не пойду. К трамваю!
+fern f|Fahren wir lieber, es ist weit.|Let's ride, it's a long way.|Краще поїдьмо, це далеко.|Лучше поедем, это далеко.
+fern f|Meine Füße sagen: Straßenbahn!|My feet say: streetcar!|Мої ноги кажуть: трамвай!|Мои ноги говорят: трамвай!
+fern f|Das ist am anderen Ende der Stadt.|It's on the other side of town.|Це на іншому кінці міста.|Это на другом конце города.
+fern f|Zum Glück gibt es die Tram.|Good thing there's a tram.|Добре, що є трамвай.|Хорошо, что есть трамвай.
+fern f|Mit der Bahn geht es schneller.|It's faster by tram.|Трамваєм швидше.|На трамвае быстрее.
+fern f|Erst zur Haltestelle, dann fahren wir.|First to the stop, then we ride.|Спершу на зупинку, потім поїдемо.|Сначала на остановку, потом поедем.
+fern f|Puh, das wären tausend Schritte zu viel.|Phew, that's a thousand steps too many.|Ох, це на тисячу кроків забагато.|Ох, это на тысячу шагов больше, чем надо.
+fern f|Straßenbahn oder Blasen an den Füßen?|Streetcar or blisters on our feet?|Трамвай чи мозолі на ногах?|Трамвай или мозоли на ногах?
+fern f|Einsteigen, sitzen, ankommen, so reise ich gern.|Get on, sit down, arrive, my kind of trip.|Сісти, поїхати, приїхати — так я люблю.|Сесть, поехать, приехать — так я люблю.
+fern m|Laufen? Da kommen wir morgen an.|Walk? We'd get there tomorrow.|Пішки? Дійдемо аж завтра.|Пешком? Дойдём только завтра.
+fern m|Die Haltestelle ist gleich da vorne.|The stop is right up ahead.|Зупинка зовсім поруч.|Остановка совсем рядом.
+fern m|Das schaffen wir nur mit der Bahn.|We'll only make it by tram.|Тут без трамвая ніяк.|Тут без трамвая никак.
+fern m|Heute gönnen wir uns die Straßenbahn.|Let's treat ourselves to the streetcar.|Сьогодні дозволимо собі трамвай.|Сегодня позволим себе трамвай.
+fern m|Ein ganz schön langer Weg. Fahren wir?|That's quite a distance. Shall we ride?|Чимала відстань. Поїдемо?|Немалое расстояние. Поедем?
+fern m|Warum laufen, wenn Schienen da sind?|Why walk when there are tracks?|Навіщо йти, якщо є рейки?|Зачем идти, если есть рельсы?
+fern m|In der Bahn kann man wenigstens sitzen.|At least you can sit on the tram.|У трамваї хоч посидіти можна.|В трамвае хоть посидеть можно.
+fern m|Mein Vorschlag: Tram statt Marathon.|My suggestion: tram instead of marathon.|Моя пропозиція: трамвай замість марафону.|Моё предложение: трамвай вместо марафона.
+fern m|Die Tram kennt den Weg besser.|The tram knows the way better.|Трамвай знає дорогу краще.|Трамвай знает дорогу лучше.
+fern m|Das zieht sich. Ab zur Haltestelle!|It's a haul. Off to the stop!|Дорога довга. Гайда на зупинку!|Дорога длинная. Айда на остановку!
+wart f|Huhu, hier drüben!|Yoo-hoo, over here!|Агов, я тут!|Ау, я здесь!
+wart f|Keine Eile, ich warte hier.|No rush, I'll wait right here.|Без поспіху, я зачекаю.|Без спешки, я подожду.
+wart f|Alles in Ordnung da hinten?|Everything all right back there?|Там усе добре?|Там всё хорошо?
+wart f|War ich zu schnell?|Was I going too fast?|Я надто швидко йшла?|Я слишком быстро шла?
+wart f|Wo bleibt denn meine Begleitung?|Where did my company go?|А де ж моя компанія?|А где же моя компания?
+wart f|Hier spielt die Musik!|The action is over here!|Усе найцікавіше — тут!|Всё самое интересное — здесь!
+wart f|Ohne Gesellschaft gehe ich nicht weiter.|I'm not going on without company.|Без компанії далі не піду.|Без компании дальше не пойду.
+wart f|Ich winke schon die ganze Zeit!|I've been waving this whole time!|Я вже стільки махаю!|Я уже столько машу!
+wart f|Na, gibt es da etwas Interessantes?|So, anything interesting over there?|Ну що, там щось цікаве?|Ну что, там что-то интересное?
+wart f|So lange war ich noch nie allein!|I've never been alone this long!|Я ще ніколи так довго не була сама!|Я ещё никогда так долго не была одна!
+wart m|Hallo? Ich stehe hier!|Hello? I'm standing right here!|Агов! Я стою ось тут!|Алло! Я стою вот здесь!
+wart m|Nicht verloren gehen, bitte!|No getting lost, please!|Не губитися, будь ласка!|Не теряться, пожалуйста!
+wart m|Langsam ist okay, stehen bleiben nicht.|Slow is fine, stopping isn't.|Повільно — можна, стояти — ні.|Медленно — можно, стоять — нет.
+wart m|Ich drehe mich um, und keiner da!|I turn around and nobody's there!|Обертаюся — а нікого немає!|Оборачиваюсь — а никого нет!
+wart m|Der Weg geht in meine Richtung!|The way is toward me!|Дорога — у мій бік!|Дорога — в мою сторону!
+wart m|Brauchen wir eine Pause?|Do we need a break?|Нам потрібна перерва?|Нам нужен перерыв?
+wart m|Meine Beine schlafen gleich ein!|My legs are falling asleep!|У мене зараз ноги затерпнуть!|У меня сейчас ноги затекут!
+wart m|Hierher, bitte, nicht träumen!|Over here, please, no daydreaming!|Сюди, будь ласка, не мріяти!|Сюда, пожалуйста, не мечтать!
+wart m|Keine Panik, ich laufe nicht weg.|Don't panic, I'm not running away.|Без паніки, я не втечу.|Без паники, я не убегу.
+wart m|Zu mir ist es nicht weit!|I'm not that far away!|До мене тут недалеко!|До меня тут недалеко!
+da f|Angekommen! Das ging schnell.|We made it! That was quick.|Прийшли! Швидко вийшло.|Дошли! Быстро получилось.
+da f|Hier sind wir richtig.|This is the right place.|Нам саме сюди.|Нам именно сюда.
+da f|Geschafft! Kurz durchatmen.|Made it! Let's catch our breath.|Дійшли! Переведемо подих.|Дошли! Переведём дух.
+da f|Endstation, alle aussteigen!|End of the line, everybody off!|Кінцева, усі виходимо!|Конечная, все выходим!
+da f|Da ist ja unser Ziel!|There's our destination!|А ось і наша мета!|А вот и наша цель!
+da f|Und schon sind wir am Ziel.|And just like that, we're here.|Раз — і вже прийшли.|Раз — и уже пришли.
+da f|Mein Orientierungssinn ist gar nicht so schlecht!|My sense of direction isn't so bad!|А я непогано орієнтуюся!|А я неплохо ориентируюсь!
+da f|Hier wollte ich hin.|This is where I wanted to go.|Саме сюди я й хотіла.|Именно сюда я и хотела.
+da f|Weiter müssen wir nicht, zum Glück.|Luckily, we don't have to go any farther.|Далі йти не треба, на щастя.|Дальше идти не надо, к счастью.
+da f|Schön, genau die richtige Adresse!|Great, exactly the right address!|Гарно, адреса та сама!|Отлично, адрес тот самый!
+da m|Na bitte, nicht verlaufen!|Look at that, we didn't get lost!|Ну от, не заблукали!|Ну вот, не заблудились!
+da m|Ziel erreicht, würde das Navi sagen.|Destination reached, the GPS would say.|Маршрут завершено, сказав би навігатор.|Маршрут завершён, сказал бы навигатор.
+da m|Das war's auch schon.|And that's it already.|От і все, прийшли.|Вот и всё, пришли.
+da m|Stopp, nicht vorbeilaufen!|Stop, don't walk past it!|Стоп, не пройдімо повз!|Стоп, не пройдём мимо!
+da m|Meine Füße danken, wir sind da.|My feet are grateful, we're here.|Ноги дякують, ми на місці.|Ноги благодарят, мы на месте.
+da m|Gar nicht so weit, oder?|Not that far, was it?|Не так і далеко, правда?|Не так уж и далеко, правда?
+da m|Pünktlich wie die Uhr!|Right on the dot!|Точно як годинник!|Точно как часы!
+da m|Genau hier muss es sein.|It has to be right here.|Має бути саме тут.|Должно быть именно здесь.
+da m|Wir haben es gefunden!|We found it!|Знайшли!|Нашли!
+da m|Kleine Stadt, kurze Wege.|Small town, short walks.|Мале місто — короткі дороги.|Маленький город — короткие дороги.
+karte f|Ohne Fahrkarte fahren wir nicht!|We're not riding without a ticket!|Без квитка не поїдемо!|Без билета не поедем!
+karte f|Erst bezahlen, dann einsteigen.|Pay first, then get on.|Спершу платимо, потім сідаємо.|Сначала платим, потом садимся.
+karte f|Wer kauft heute die Tickets?|Who's buying the tickets today?|Хто сьогодні купує квитки?|Кто сегодня покупает билеты?
+karte f|Der Kontrolleur versteht keinen Spaß.|The ticket inspector doesn't joke around.|Контролер жартів не розуміє.|Контролёр шуток не понимает.
+karte f|Schwarzfahren ist mir zu peinlich.|Riding without a ticket is too embarrassing.|Їхати зайцем мені соромно.|Ехать зайцем мне стыдно.
+karte f|Schnell noch zum Automaten!|Quick, to the ticket machine!|Швиденько до автомата!|Быстренько к автомату!
+karte f|Wo habe ich nur mein Kleingeld?|Where did I put my change?|І де ж мої дрібні?|И где же моя мелочь?
+karte f|Ein Ticket brauchen wir schon.|We do need a ticket.|Квиток усе-таки потрібен.|Билет всё-таки нужен.
+karte f|Lieber eine Fahrkarte als eine Strafe.|Better a ticket than a fine.|Краще квиток, ніж штраф.|Лучше билет, чем штраф.
+karte f|Stopp, haben wir überhaupt Tickets?|Hold on, do we even have tickets?|Стоп, а квитки в нас узагалі є?|Стоп, а билеты у нас вообще есть?
+karte m|Umsonst fährt hier leider niemand.|Nobody rides for free here, sadly.|Безкоштовно тут, на жаль, не возять.|Бесплатно здесь, увы, не возят.
+karte m|Einmal kaufen, bitte, dann geht's los.|One quick purchase, then we're off.|Купуємо — і вперед.|Покупаем — и вперёд.
+karte m|Ich habe schon mal Strafe bezahlt.|I've paid a fine before.|Я вже якось платив штраф.|Я уже как-то платил штраф.
+karte m|Das Ticket kostet nicht die Welt.|The ticket won't cost a fortune.|Квиток коштує недорого.|Билет стоит недорого.
+karte m|Fahrschein, bitte! So heißt es gleich.|Tickets, please! That's what we'll hear.|«Квитки, будь ласка!» — зараз почуємо.|«Билеты, пожалуйста!» — сейчас услышим.
+karte m|Fehlt nur noch der Fahrschein.|All we need now is a ticket.|Лишилося взяти квиток.|Осталось взять билет.
+karte m|Der Automat wartet schon auf uns.|The machine is already waiting for us.|Автомат уже чекає на нас.|Автомат уже ждёт нас.
+karte m|Ehrliche Leute kaufen eine Karte.|Honest people buy a ticket.|Чесні люди купують квиток.|Честные люди покупают билет.
+karte m|Hoffentlich reicht das Kleingeld.|Hopefully we have enough change.|Сподіваюся, дрібних вистачить.|Надеюсь, мелочи хватит.
+karte m|Moment, das Wichtigste fehlt: die Karte!|Wait, the most important thing: the ticket!|Хвилинку, головне — квиток!|Минутку, главное — билет!
+x_wo f|Ein Ort! Also nehmen wir den Dativ.|We're talking about a place here.|Ідеться про місце — отже, Dativ.|Речь о месте — значит, Dativ.
+x_wo f|Hier bewegt sich nichts: Dativ, bitte.|Nothing is moving here, so where is it?|Тут ніщо не рухається: Dativ.|Здесь ничего не движется: Dativ.
+x_wo f|„Wo“ und Dativ sind gute Freunde.|"Where" needs a different form here.|«Де» і Dativ — добрі друзі.|«Где» и Dativ — хорошие друзья.
+x_wo f|Das ist schon dort, also Dativ.|It's already there, not on its way.|Воно вже там, отже, Dativ.|Оно уже там, значит, Dativ.
+x_wo f|Kleine Falle! Bei „wo“ kommt der Dativ.|Little trap! It's "where," not "where to."|Маленька пастка! На «де» — Dativ.|Маленькая ловушка! На «где» — Dativ.
+x_wo m|Wo ist es? Im Dativ!|Where is it? That's the question!|Де це? У Dativ!|Где это? В Dativ!
+x_wo m|Ein fester Platz verlangt den Dativ.|A fixed place needs other words.|Сталому місцю потрібен Dativ.|Постоянному месту нужен Dativ.
+x_wo m|Denkfehler: kein Weg, sondern ein Ort. Dativ!|Not a direction, but a place!|Не шлях, а місце. Dativ!|Не путь, а место. Dativ!
+x_wo m|Ohne Bewegung bleibt es beim Dativ.|No movement, so it stays in place.|Без руху лишається Dativ.|Без движения остаётся Dativ.
+x_wo m|Da steht oder liegt etwas: Dativ!|Something is standing or lying there.|Щось там стоїть чи лежить: Dativ!|Что-то там стоит или лежит: Dativ!
+x_wohin f|Hier geht es irgendwohin: Akkusativ, bitte.|Something's going somewhere here.|Тут рух кудись: Akkusativ.|Здесь движение куда-то: Akkusativ.
+x_wohin f|Bewegung! Dann nehmen wir den Akkusativ.|There's movement here, so where to?|Рух! Тоді беремо Akkusativ.|Движение! Тогда берём Akkusativ.
+x_wohin f|„Wohin“ ruft immer den Akkusativ.|With "where to," it needs a different form here.|«Куди» завжди кличе Akkusativ.|«Куда» всегда зовёт Akkusativ.
+x_wohin f|Noch ist es nicht dort. Also Akkusativ!|It's not there yet, it's on its way!|Воно ще не там. Отже, Akkusativ!|Оно ещё не там. Значит, Akkusativ!
+x_wohin f|Ein Ziel? Dafür gibt es den Akkusativ.|A destination? We say that differently.|Є мета? Для цього існує Akkusativ.|Есть цель? Для этого существует Akkusativ.
+x_wohin m|Wohin denn? In den Akkusativ!|Where to? That's the question!|А куди? В Akkusativ!|А куда? В Akkusativ!
+x_wohin m|Von hier nach dort heißt Akkusativ.|From here to there sounds different.|Звідси туди — це Akkusativ.|Отсюда туда — это Akkusativ.
+x_wohin m|Kein Ort, sondern eine Richtung. Akkusativ!|Not a place, but a direction!|Не місце, а напрямок. Akkusativ!|Не место, а направление. Akkusativ!
+x_wohin m|Da bewegt sich was, also Akkusativ.|Something is moving there, so it changes.|Щось рухається, отже, Akkusativ.|Что-то движется, значит, Akkusativ.
+x_wohin m|Richtung stimmt, Form nicht: Akkusativ!|Right direction, wrong form!|Напрямок правильний, форма — ні: Akkusativ!|Направление верное, форма — нет: Akkusativ!
+x_wem f|Wem denn? Da hilft der Dativ.|To whom? The little word changes.|Кому ж? Тут допоможе Dativ.|Кому же? Тут поможет Dativ.
+x_wem f|Hier geht es um die Frage „wem“.|This is about "to whom."|Тут ідеться про питання «кому?».|Здесь речь о вопросе «кому?».
+x_wem f|Kleine Frage, große Wirkung: wem?|Small question, big difference: to whom?|Маленьке питання, велика різниця: кому?|Маленький вопрос, большая разница: кому?
+x_wem f|Da muss der Dativ ran!|We need another form for this one!|Тут потрібна форма «кому?»: Dativ!|Здесь нужна форма «кому?»: Dativ!
+x_wem f|Ich frage immer erst: wem?|I always ask first: to whom?|Я завжди спершу питаю: кому?|Я всегда сначала спрашиваю: кому?
+x_wem m|Wem oder wen? Hier eindeutig wem!|Who or to whom? Here, to whom!|Кому чи кого? Тут точно «кому»!|Кому или кого? Здесь точно «кому»!
+x_wem m|Dativ gesucht! Die Frage heißt: wem?|Wrong form! The question is: to whom?|Потрібен Dativ! Питання: кому?|Нужен Dativ! Вопрос: кому?
+x_wem m|Mit „wem“ klappt es sofort.|Think "to whom," and it works.|Із «кому?» все вийде.|С «кому?» всё получится.
+x_wem m|Die Person steht hier im Dativ.|The person needs another form here.|Особа тут стоїть у Dativ.|Лицо здесь стоит в Dativ.
+x_wem m|Der dritte Fall, ganz klar: wem?|A different form, clearly: to whom?|Давальний відмінок, ясно: кому?|Дательный падеж, ясно: кому?
+x_wen f|Wen denn? Da kommt der Akkusativ.|Whom? That word needs to change.|Кого ж? Тут буде Akkusativ.|Кого же? Здесь будет Akkusativ.
+x_wen f|Wir fragen: was? Dann folgt der Akkusativ.|We ask: what? Then the form changes.|Питаємо: що? Далі Akkusativ.|Спрашиваем: что? Дальше Akkusativ.
+x_wen f|Zu diesem Verb gehört der Akkusativ.|This verb takes another form.|До цього дієслова — Akkusativ.|К этому глаголу — Akkusativ.
+x_wen f|Kleiner Trick: „wen oder was“ fragen!|Little trick: ask "who or what?"|Маленька хитрість: питаємо «кого? що?»|Маленькая хитрость: спрашиваем «кого? что?»
+x_wen f|Der Akkusativ hat sich versteckt!|The right form is hiding!|Akkusativ сховався!|Akkusativ спрятался!
+x_wen m|Wen oder wem? Hier eindeutig wen!|Who or whom? Here, definitely whom!|Кого чи кому? Тут точно «кого»!|Кого или кому? Здесь точно «кого»!
+x_wen m|Vierter Fall! Die Frage ist: was?|Different form! The question is: what?|Знахідний відмінок! Питання: що?|Винительный падеж! Вопрос: что?
+x_wen m|Mit „wen oder was“ wird es klar.|Ask "who or what," and it's clear.|Із «кого? що?» усе стане ясно.|С «кого? что?» всё станет ясно.
+x_wen m|Akkusativ heißt hier das Zauberwort.|Magic word: the right form!|Чарівне слово тут — Akkusativ.|Волшебное слово здесь — Akkusativ.
+x_wen m|Das Objekt verlangt hier den Akkusativ.|The object needs another form here.|Додатку тут потрібен Akkusativ.|Дополнению здесь нужен Akkusativ.
+x_dat f|Das kleine Wort bestimmt: Dativ!|The little word decides the form!|Вирішує маленьке слово: Dativ!|Решает маленькое слово: Dativ!
+x_dat f|Hinter diesem Wörtchen wohnt der Dativ.|Another form lives behind this little word.|За цим слівцем живе Dativ.|За этим словечком живёт Dativ.
+x_dat f|Diese Präposition bleibt dem Dativ treu.|This preposition is loyal to one form.|Цей прийменник вірний Dativ.|Этот предлог верен Dativ.
+x_dat f|Den Dativ hat dieses Wörtchen fest gebucht.|This little word has reserved another form.|Це слівце забронювало Dativ.|Это словечко забронировало Dativ.
+x_dat f|Ach, der Dativ! Den vergessen viele.|Oh, that form! Lots of people forget it.|Ох, цей Dativ! Його багато хто забуває.|Ох, этот Dativ! Его многие забывают.
+x_dat m|Achtung, Präposition! Danach kommt der Dativ.|Watch the preposition! The next word changes.|Увага, прийменник! Далі Dativ.|Внимание, предлог! Дальше Dativ.
+x_dat m|Auswendig lernen hilft: Dieses Wort will Dativ.|Worth memorizing: this word wants another form.|Варто вивчити: це слово хоче Dativ.|Стоит выучить: это слово хочет Dativ.
+x_dat m|Da gibt es keine Wahl: Dativ.|There's no choice here: another form.|Тут без варіантів: Dativ.|Тут без вариантов: Dativ.
+x_dat m|Regel ist Regel: hier Dativ.|A rule's a rule: different form here.|Правило є правило: тут Dativ.|Правило есть правило: здесь Dativ.
+x_dat m|Dativ, immer wieder der Dativ!|That form, always that form!|Dativ, знову цей Dativ!|Dativ, опять этот Dativ!
+x_akk f|Nach diesem Wörtchen folgt der Akkusativ.|A different form follows this little word.|Після цього слівця йде Akkusativ.|После этого словечка идёт Akkusativ.
+x_akk f|Dieses kleine Wort liebt den Akkusativ.|This little word loves another form.|Це маленьке слово любить Akkusativ.|Это маленькое слово любит Akkusativ.
+x_akk f|Akkusativ, bitte! Das Wörtchen besteht darauf.|Another form, please! The little word insists.|Akkusativ, будь ласка! Слівце наполягає.|Akkusativ, пожалуйста! Словечко настаивает.
+x_akk f|Der Akkusativ gehört einfach dazu.|The other form simply belongs here.|Akkusativ тут просто обов’язковий.|Akkusativ здесь просто обязателен.
+x_akk f|Das verwechselt man leicht: hier Akkusativ.|Easy to mix up: another form here.|Легко сплутати: тут Akkusativ.|Легко спутать: здесь Akkusativ.
+x_akk m|Eine Präposition! Dann kommt der Akkusativ.|A preposition! Then the form changes.|Прийменник! Отже, далі Akkusativ.|Предлог! Значит, дальше Akkusativ.
+x_akk m|Ein strenges Wörtchen: nur mit Akkusativ!|A strict little word: only one form!|Суворе слівце: тільки з Akkusativ!|Строгое словечко: только с Akkusativ!
+x_akk m|Merksatz: dieses Wort plus Akkusativ.|Rule of thumb: the next word changes.|На пам’ять: це слово плюс Akkusativ.|На память: это слово плюс Akkusativ.
+x_akk m|Das Wörtchen macht den Akkusativ zur Pflicht.|With this little word, the change is mandatory.|Це слівце вимагає Akkusativ.|Это словечко требует Akkusativ.
+x_akk m|Akkusativ, sonst klingt es schief.|Change the form, or it sounds off.|Akkusativ, інакше звучить криво.|Akkusativ, иначе звучит криво.
+x_art f|Welcher Artikel denn? Da liegt es.|Which little word? That's the issue.|Який же артикль? Річ у ньому.|Какой же артикль? Дело в нём.
+x_art f|Das Wort ist gut, der Artikel nicht.|Good word, wrong little word before it.|Слово гарне, артикль — ні.|Слово хорошее, артикль — нет.
+x_art f|Diese Artikel sind wirklich gemein!|Those little words are really mean!|Ці артиклі таки підступні!|Эти артикли и правда коварные!
+x_art f|Beim Artikel lohnt sich ein zweiter Blick.|The little word deserves a second look.|На артикль варто глянути ще раз.|На артикль стоит взглянуть ещё раз.
+x_art f|Ein anderer Artikel, und es passt.|Another little word, and it fits.|Інший артикль — і все гаразд.|Другой артикль — и всё в порядке.
+x_art m|Falscher Artikel, richtiges Wort.|Wrong article, right word.|Артикль хибний, слово правильне.|Артикль неверный, слово верное.
+x_art m|Jedes Wort hat seinen eigenen Artikel.|Every word has its own little partner.|Кожне слово має свій артикль.|У каждого слова свой артикль.
+x_art m|Mit dem Artikel stimmt etwas nicht.|Something's off with the article.|З артиклем щось не те.|С артиклем что-то не то.
+x_art m|Vorne klemmt es, beim Artikel.|It's stuck up front, at the article.|Заїло спереду, на артиклі.|Заело впереди, на артикле.
+x_art m|Artikel lernt man am besten gleich mit.|It's best to learn the article too.|Артикль краще вчити разом зі словом.|Артикль лучше учить вместе со словом.
+x_zwei f|Platz zwei ist für das Verb reserviert.|The verb has its own spot here.|Друге місце зарезервоване для дієслова.|Второе место зарезервировано для глагола.
+x_zwei f|Das Verb sitzt auf dem falschen Stuhl.|That verb is in the wrong seat.|Дієслово сіло не на той стілець, його місце — друге.|Глагол сел не на тот стул, его место — второе.
+x_zwei f|Erst ein Teil, dann sofort das Verb.|One part first, then the verb.|Спершу одна частина, потім одразу дієслово.|Сначала одна часть, потом сразу глагол.
+x_zwei f|Hier kommt das Verb gleich als Zweites.|In this sentence, the verb moves.|Дієслово тут одразу друге.|Глагол здесь сразу второй.
+x_zwei f|Eins: der Anfang. Zwei: das Verb!|One: the start. Two: the verb!|Один: початок. Два: дієслово!|Один: начало. Два: глагол!
+x_zwei m|Verben warten ungern: gleich an zweiter Stelle!|Verbs don't like waiting: move it!|Дієслово не любить чекати: одразу друге місце!|Глагол не любит ждать: сразу второе место!
+x_zwei m|Da hat sich das Verb verlaufen.|Looks like the verb got lost.|Дієслово тут заблукало, йому на друге місце.|Глагол здесь заблудился, ему на второе место.
+x_zwei m|Silbermedaille für das Verb: Position zwei!|Silver medal! The verb wants another position.|Дієслову — срібло: друга позиція!|Глаголу — серебро: вторая позиция!
+x_zwei m|Bitte umstellen: Verb auf Position zwei.|Please rearrange: the verb moves.|Треба переставити: дієслово на друге місце.|Надо переставить: глагол на второе место.
+x_zwei m|Satzanfang, Verb, dann der Rest.|Beginning, verb, then the rest.|Початок, дієслово, потім решта.|Начало, глагол, потом остальное.
+x_ende f|Geduld, das Verb kommt zuletzt!|Patience, the verb comes last!|Терпіння, дієслово буде останнім!|Терпение, глагол будет последним!
+x_ende f|Als Letztes macht das Verb das Licht aus.|Last one out is the verb: lights off!|Дієслово тут останнє — воно вимикає світло.|Глагол здесь последний — он выключает свет.
+x_ende f|Ganz hinten ist noch Platz fürs Verb.|There's room for the verb at the back.|У самому кінці є місце для дієслова.|В самом конце есть место для глагола.
+x_ende f|Nach so einem Anfang rutscht das Verb ans Ende.|After this start, the verb slides back.|Після такого початку дієслово їде в кінець.|После такого начала глагол уезжает в конец.
+x_ende f|Zum Schluss das Verb, dann der Punkt.|Verb at the end, then the period.|Наприкінці дієслово, потім крапка.|В конце глагол, потом точка.
+x_ende m|Das Verb ist hier das Schlusslicht.|The verb brings up the rear here.|Дієслово тут замикає колону.|Глагол здесь замыкает колонну.
+x_ende m|Zu früh! Das Verb muss nach hinten.|Too early! The verb goes further back.|Зарано! Дієслову треба в кінець.|Рано! Глаголу надо в конец.
+x_ende m|Ende gut, Verb gut: ganz nach hinten.|All's well that ends with the verb.|Кінець — справі вінець: дієслово туди.|Конец — делу венец: глагол туда.
+x_ende m|Wer steht am Ende? Das Verb!|Who's at the end? The verb!|Хто в кінці? Дієслово!|Кто в конце? Глагол!
+x_ende m|Hier kommt das Verb immer als Letztes.|Here the verb always arrives last.|Дієслово тут завжди приходить останнім.|Глагол здесь всегда приходит последним.
+x_frage f|So eine Frage baut man anders.|You build a question differently.|Питання будують інакше.|Вопрос строят иначе.
+x_frage f|Das klingt noch nicht wie eine Frage.|That doesn't sound like a question yet.|Це ще не звучить як питання.|Это ещё не звучит как вопрос.
+x_frage f|Oh, in Fragen tanzen die Wörter anders!|Oh, words dance differently in questions!|О, у питанні слова танцюють інакше!|О, в вопросе слова танцуют иначе!
+x_frage f|Fragen haben ihre eigene Ordnung.|Questions have their own order.|У питань свій порядок.|У вопросов свой порядок.
+x_frage f|Umstellen, dann wird es eine Frage.|Flip it around, and it's a question.|Переставити — і вийде питання.|Переставить — и получится вопрос.
+x_frage m|Fragezeichen hinten, neue Ordnung vorne.|Question mark at the end, new order first.|Знак питання в кінці — і порядок інший.|Вопросительный знак в конце — и порядок другой.
+x_frage m|Als Aussage gut, als Frage nicht.|Fine as a statement, not as a question.|Для розповіді годиться, для питання — ні.|Для рассказа годится, для вопроса — нет.
+x_frage m|Wer fragt, muss umbauen!|Asking means rearranging!|Хто питає, той переставляє!|Кто спрашивает, тот переставляет!
+x_frage m|Bei Fragen steht das Verb woanders.|In questions, the verb stands elsewhere.|У питаннях дієслово стоїть деінде.|В вопросах глагол стоит в другом месте.
+x_frage m|Gute Frage, nur falsch gebaut.|Good question, just built wrong.|Гарне питання, тільки збудоване не так.|Хороший вопрос, только построен не так.
+x_trenn f|Das Verb will sich hier trennen.|Here the verb wants to split up.|Дієслово тут хоче розділитися.|Глагол здесь хочет разделиться.
+x_trenn f|Vorsicht, trennbar! Ein Stück muss nach hinten.|Careful, it splits! One piece moves back.|Обережно, відокремлюється! Шматочок іде в кінець.|Осторожно, отделяется! Кусочек идёт в конец.
+x_trenn f|Die Vorsilbe gehört ans Satzende.|That little part belongs at the end.|Префікс має стояти в кінці.|Приставка должна стоять в конце.
+x_trenn f|Ein Verb, zwei Plätze im Satz.|One verb, two places in the sentence.|Одне дієслово, два місця в реченні.|Один глагол, два места в предложении.
+x_trenn f|Schnipp, schnapp! Das Verb wird geteilt.|Snip, snap! The verb gets divided.|Чик-чик! Дієслово ділиться.|Чик-чик! Глагол делится.
+x_trenn m|Der erste Teil wandert ans Ende.|The first part moves to the end.|Перша частина мандрує в кінець.|Первая часть переезжает в конец.
+x_trenn m|So ein Verb lebt getrennt.|A verb like this lives apart.|Частини такого дієслова живуть окремо.|Части такого глагола живут отдельно.
+x_trenn m|Hinten gehört noch ein kleines Stück hin.|A little piece belongs at the back.|У кінці має бути ще шматочок.|В конце должен быть ещё кусочек.
+x_trenn m|Zusammen geht nicht, das Verb wird zerlegt.|Not together, this verb comes in pieces.|Разом не можна, дієслово розбираємо.|Вместе нельзя, глагол разбираем.
+x_trenn m|Trennbares Verb! Vorne Verb, hinten Vorsilbe.|Split verb! One half here, one there.|Дієслово спереду, префікс позаду!|Глагол впереди, приставка сзади!
+x_hilfs f|Das andere Hilfsverb, bitte!|The other helping verb, please!|Інше допоміжне дієслово, будь ласка!|Другой вспомогательный глагол, пожалуйста!
+x_hilfs f|Haben, sein, ach, dieses ewige Problem!|Have, be, oh, that eternal problem!|Haben, sein — ох, вічна проблема!|Haben, sein — ох, вечная проблема!
+x_hilfs f|Die Vergangenheit braucht hier das andere Verb.|The past needs the other verb here.|Минулому часу тут потрібне інше дієслово.|Прошедшему времени здесь нужен другой глагол.
+x_hilfs f|Mit haben oder mit sein? Umgekehrt!|With have or with be? Vice versa!|З haben чи з sein? Навпаки!|С haben или с sein? Наоборот!
+x_hilfs f|Beim Perfekt verwechselt man das leicht.|It's easy to mix those up here.|У Perfekt це легко сплутати.|В Perfekt это легко спутать.
+x_hilfs m|Nicht dieses Hilfsverb, sondern sein Bruder.|Not this helper, but its brother.|Не це допоміжне дієслово, а його брат.|Не этот вспомогательный глагол, а его брат.
+x_hilfs m|Falscher Helfer! Haben und sein tauschen.|Wrong helper! Swap have and be.|Не той помічник! Міняємо haben і sein.|Не тот помощник! Меняем haben и sein.
+x_hilfs m|Zwei Hilfsverben, und es war das andere.|Two helpers, and it was the other one.|Є два помічники, і потрібен був інший.|Есть два помощника, и нужен был другой.
+x_hilfs m|Sein oder haben, das ist die Frage!|To have or to be, that is the question!|Haben чи sein — ось у чім питання!|Haben или sein — вот в чём вопрос!
+x_hilfs m|Das Hilfsverb klemmt, der Rest ist gut.|The helper's stuck, the rest is fine.|Заїло на допоміжному, решта гаразд.|Заело на вспомогательном, остальное в порядке.
+x_inf f|Nach so einem Verb kommt der Infinitiv.|After a verb like this, keep it simple.|Після такого дієслова йде інфінітив.|После такого глагола идёт инфинитив.
+x_inf f|Weniger ist mehr: einfach die Grundform.|Less is more: just the basic form.|Менше — краще: просто початкова форма.|Меньше — лучше: просто начальная форма.
+x_inf f|So wie im Wörterbuch, bitte!|Just like in the dictionary, please!|Так, як у словнику, будь ласка!|Так, как в словаре, пожалуйста!
+x_inf f|Hier braucht das Verb keine Extraform.|The verb needs no special form here.|Дієслову тут не потрібна особлива форма.|Глаголу здесь не нужна особая форма.
+x_inf f|Nur ein Verb wird verändert, nicht beide.|Only one verb changes, not both.|Змінюється тільки одне дієслово, не обидва.|Меняется только один глагол, не оба.
+x_inf m|Der Infinitiv gehört hierher.|The infinitive belongs here.|Тут місце інфінітиву.|Здесь место инфинитиву.
+x_inf m|Das hintere Verb bleibt, wie es ist.|The later verb stays as it is.|Останнє дієслово лишається як є.|Последний глагол остаётся как есть.
+x_inf m|Zu viel Grammatik! Die Grundform reicht.|Too much grammar! The basic form is enough.|Забагато граматики! Вистачить початкової форми.|Слишком много грамматики! Хватит начальной формы.
+x_inf m|Ein Verb arbeitet, das andere ruht sich aus.|One verb works, the other takes it easy.|Одне дієслово працює, друге відпочиває.|Один глагол работает, другой отдыхает.
+x_inf m|Grundform, bitte! Ohne Extras.|Basic form, please! No extras.|Початкова форма, будь ласка! Без додатків.|Начальная форма, пожалуйста! Без добавок.
+x_form f|Das Wort stimmt, die Form noch nicht.|Right word, not quite the right form.|Слово те, форма ще ні.|Слово то, форма ещё нет.
+x_form f|Da braucht ein Wort ein anderes Kleid.|One word needs a different outfit.|Одному слову потрібна інша сукня.|Одному слову нужно другое платье.
+x_form f|Nur eine Kleinigkeit: die Form!|Just a little thing: the form!|Тільки дрібниця: форма!|Только мелочь: форма!
+x_form f|Inhalt super, Form fast.|Great meaning, form almost there.|Зміст супер, форма майже.|Смысл супер, форма почти.
+x_form f|Ein paar Buchstaben sind anders.|A few letters are different.|Кілька літер інші.|Несколько букв другие.
+x_form m|Eine winzige Korrektur, dann sitzt es.|One tiny fix, and it's right.|Крихітна правка — і буде точно.|Крошечная правка — и будет точно.
+x_form m|Da stimmt eine Form nicht.|One form isn't right there.|Тут одна форма неправильна.|Здесь одна форма неверная.
+x_form m|Der Sinn ist klar, die Form hinkt.|The meaning's clear, the form is limping.|Сенс ясний, форма кульгає.|Смысл ясен, форма хромает.
+x_form m|Haarscharf daneben! Ein Wort ändert sich.|Missed by a hair! One word changes.|На волосинку повз! Одне слово змінюється.|На волосок мимо! Одно слово меняется.
+x_form m|Grammatik-Alarm, aber nur ein kleiner.|Grammar alert, but just a small one.|Граматична тривога, але невелика.|Грамматическая тревога, но небольшая.
+x_prae f|Das kleine Wort davor stimmt nicht.|The little word before it is off.|Мале слово попереду не те.|Маленькое слово впереди не то.
+x_prae f|Präpositionen sind launisch, hier passt eine andere.|Prepositions are moody, this needs another one.|Прийменники примхливі, тут потрібен інший.|Предлоги капризные, здесь нужен другой.
+x_prae f|Andere Präposition, gleicher Satz.|Different preposition, same sentence.|Інший прийменник, те саме речення.|Другой предлог, то же предложение.
+x_prae f|In, an, auf, zu: Welche passt wirklich?|In, on, at, to: which one fits?|Прийменників багато, який же підходить?|Предлогов много, какой же подходит?
+x_prae f|Klein, aber wichtig: die Präposition!|Small but important: the preposition!|Малий, але важливий: прийменник!|Маленький, но важный: предлог!
+x_prae m|Auf die Präposition kommt es an.|It all depends on the preposition.|Усе залежить від прийменника.|Всё зависит от предлога.
+x_prae m|Das Wörtchen gehört zu einem anderen Satz.|That little word belongs in another sentence.|Це слівце з іншого речення.|Это словечко из другого предложения.
+x_prae m|Präpositionen muss man sich einfach merken.|You just have to memorize prepositions.|Прийменники треба просто запам’ятати.|Предлоги надо просто запомнить.
+x_prae m|Da steht die falsche Präposition.|That's the wrong preposition there.|Тут не той прийменник.|Здесь не тот предлог.
+x_prae m|Tauschen wir nur das kleine Wort.|Let's just swap the little word.|Замінімо лише маленьке слово.|Заменим только маленькое слово.
+x_ohne f|Da hat sich ein Wort eingeschmuggelt.|An extra word snuck in!|Тут заховалося зайве слово.|Здесь спряталось лишнее слово.
+x_ohne f|Weg damit, das Wort stört nur!|Out with it, that word's in the way!|Геть його, це слово лише заважає!|Долой его, это слово только мешает!
+x_ohne f|Kürzer klingt es besser.|It sounds better shorter.|Коротше звучить краще.|Короче звучит лучше.
+x_ohne f|Ohne dieses Wort ist es richtig.|Without that word, it's right.|Без цього слова все правильно.|Без этого слова всё верно.
+x_ohne f|Eines der Wörter darf nach Hause gehen.|One of those words can go home.|Одне слово може йти додому.|Одно слово может идти домой.
+x_ohne m|Hier ist ein Wort überflüssig.|There's an unnecessary word here.|Тут одне слово непотрібне.|Здесь одно слово ненужное.
+x_ohne m|Einmal kürzen, bitte!|Trim it a little, please!|Трохи скоротити, будь ласка!|Немного сократить, пожалуйста!
+x_ohne m|Weniger Wörter, mehr Sinn.|Fewer words, more sense.|Менше слів — більше сенсу.|Меньше слов — больше смысла.
+x_ohne m|Da sitzt ein blinder Passagier im Satz.|There's a stowaway in that sentence.|У реченні їде заєць: зайве слово.|В предложении едет заяц: лишнее слово.
+x_ohne m|Das streichen wir, dann passt es.|We cross that out, then it fits.|Це викреслимо — і буде добре.|Это вычеркнем — и будет хорошо.
+x_zahl f|Ist das einer oder sind es mehrere?|Is that one, or several?|Це один чи кілька?|Это один или несколько?
+x_zahl f|Die Anzahl stimmt noch nicht.|The number isn't right yet.|Кількість іще не та.|Количество ещё не то.
+x_zahl f|Einzahl und Mehrzahl sind vertauscht.|Singular and plural got swapped.|Однина і множина переплутані.|Единственное и множественное число перепутаны.
+x_zahl f|Zählen wir kurz nach!|Let's count again real quick!|Перелічімо ще раз!|Пересчитаем ещё раз!
+x_zahl f|Auf die Menge achten, bitte!|Mind the quantity, please!|Увага на кількість!|Внимание на количество!
+x_zahl m|Allein oder im Rudel? Die Form verrät es.|Alone or in a pack? The form tells.|Поодинці чи зграєю? Форма підкаже.|В одиночку или стаей? Форма подскажет.
+x_zahl m|Singular, Plural, da ging etwas schief.|Singular, plural, something went wrong there.|Однина, множина — щось пішло не так.|Единственное, множественное — что-то пошло не так.
+x_zahl m|Eins, zwei, viele: Welche Form passt?|One, two, many: which form fits?|Один, два, багато: яка форма підходить?|Один, два, много: какая форма подходит?
+x_zahl m|Die Zahl und das Wort streiten sich.|Number and word are having an argument.|Число і слово сваряться.|Число и слово ссорятся.
+x_zahl m|Mathe-Frage: Geht es um mehr als eins?|Math question: is it more than one?|Задачка: тут більше ніж один?|Задачка: здесь больше одного?
+x_platz f|Die Wörter müssen nur umziehen.|The words just need to move.|Словам треба лише переїхати.|Словам нужно только переехать.
+x_platz f|Alles da, nur kreuz und quer.|It's all there, just jumbled up.|Усе є, тільки впереміш.|Всё есть, только вперемешку.
+x_platz f|Bitte einmal umsortieren!|Please shuffle them around!|Треба переставити слова!|Надо переставить слова!
+x_platz f|Ein Wort steht am falschen Ort.|One word's in the wrong spot.|Одне слово стоїть не там.|Одно слово стоит не там.
+x_platz f|Im Satz ist Unordnung.|The sentence is untidy.|У реченні безлад.|В предложении беспорядок.
+x_platz m|Die Reihenfolge macht hier den Unterschied.|The order makes the difference here.|Тут вирішує порядок слів.|Здесь решает порядок слов.
+x_platz m|Alles richtig, nur verdreht.|All correct, just twisted around.|Усе правильно, тільки навиворіт.|Всё верно, только шиворот-навыворот.
+x_platz m|Zwei Wörter sind falsch abgebogen.|A couple of words took a wrong turn.|Кілька слів звернули не туди.|Пара слов свернула не туда.
+x_platz m|Andersherum wird ein Satz daraus.|Turn it around, and it's a sentence.|Навпаки — і вийде речення.|Наоборот — и получится предложение.
+x_platz m|Wie beim Puzzle: Die Teile stimmen schon.|Like a puzzle: the pieces are right.|Як пазл: деталі вже правильні.|Как пазл: детали уже верные.
+x_wort f|Knapp! Dieses Wort meint etwas anderes.|Close! This word means another thing.|Близько! Це слово про інше.|Близко! Это слово о другом.
+x_wort f|Ein gutes Wort, nur nicht hier.|A good word, just not here.|Гарне слово, тільки не тут.|Хорошее слово, только не здесь.
+x_wort f|Die zwei verwechselt man gern.|People often mix those two up.|Ці два слова часто плутають.|Эти два слова часто путают.
+x_wort f|Dieses Wort brauchen wir ein andermal.|We'll need that word another time.|Це слово знадобиться іншим разом.|Это слово пригодится в другой раз.
+x_wort f|Der Satz möchte ein anderes Wort.|The sentence wants a different word.|Речення хоче інше слово.|Предложение хочет другое слово.
+x_wort m|Falsches Wort erwischt, kommt vor.|Wrong word, it happens.|Не те слово, буває.|Не то слово, бывает.
+x_wort m|Damit bekommt der Satz eine andere Bedeutung.|That gives the sentence a different meaning.|Так речення означає зовсім інше.|Так предложение значит совсем другое.
+x_wort m|Das Wort kenne ich, es passt nur nicht.|I know that word, it just doesn't fit.|Слово знаю, але воно не звідси.|Слово знаю, но оно не отсюда.
+x_wort m|Von der Bedeutung her passt es nicht.|Meaning-wise, it doesn't fit.|За змістом не підходить.|По смыслу не подходит.
+x_wort m|Da ist ein anderes Wort gefragt.|We're after a different word there.|Сюди проситься інше слово.|Сюда просится другое слово.
+x_sinn f|Tja, das ist eine andere Geschichte.|Well, that's a different story.|Що ж, це вже інша історія.|Что ж, это уже другая история.
+x_sinn f|Nett, aber darum geht es nicht.|Nice, but that's not the point.|Мило, але йдеться не про це.|Мило, но речь не об этом.
+x_sinn f|Da reden wir aneinander vorbei.|We're talking past each other.|Ми говоримо про різне.|Мы говорим о разном.
+x_sinn f|Oje, das wäre eine komische Idee!|Oh dear, that would be a funny idea!|Ой, оце була б дивна ідея!|Ой, это была бы странная идея!
+x_sinn f|In dieser Situation passt etwas anderes.|This situation calls for something else.|У цій ситуації підходить інше.|В этой ситуации подходит другое.
+x_sinn m|Klingt gut, ist aber unlogisch.|Sounds good, but it isn't logical.|Звучить гарно, але нелогічно.|Звучит хорошо, но нелогично.
+x_sinn m|Äh, was hat das damit zu tun?|Uh, what does that have to do with it?|Е-е, а до чого тут це?|Э-э, а при чём тут это?
+x_sinn m|Das hilft uns gerade nicht weiter.|That's not helping us right now.|Це нам зараз не допоможе.|Это нам сейчас не поможет.
+x_sinn m|Kurz überlegen: Ergibt das Sinn?|Quick check: does that make sense?|Подумаймо: чи є в цьому сенс?|Подумаем: есть ли в этом смысл?
+x_sinn m|Irgendwie ist das jetzt seltsam.|Somehow, that's a little strange.|Якось дивно виходить.|Как-то странно выходит.
+x_rest f|Da ist noch ein kleiner Haken.|There's still a small catch.|Є ще одна заковика.|Есть ещё одна загвоздка.
+x_rest f|Nicht schlimm, so lernt man es.|No big deal, that's how we learn.|Не страшно, так і вчаться.|Не страшно, так и учатся.
+x_rest f|Ein kleiner Fehler, mehr nicht.|A small mistake, that's all.|Маленька помилка, та й годі.|Маленькая ошибка, и только.
+x_rest f|Hoppla, da stimmt etwas nicht.|Oops, something's not right there.|Овва, щось тут не те.|Опля, что-то тут не то.
+x_rest f|Vielleicht hilft noch einmal zuhören.|Maybe listening again will help.|Може, допоможе послухати ще раз.|Может, поможет послушать ещё раз.
+x_rest m|Schon nah dran, aber noch nicht ganz.|Getting close, but not there yet.|Уже близько, але ще не зовсім.|Уже близко, но ещё не совсем.
+x_rest m|Das passiert mir auch ständig.|That happens to me all the time.|Зі мною таке теж постійно буває.|Со мной такое тоже постоянно бывает.
+x_rest m|Den Satz sagt man ein wenig anders.|We say this sentence a bit differently.|Це речення кажуть трішки інакше.|Это предложение говорят чуть иначе.
+x_rest m|Halb so wild, wir üben ja.|No worries, we're just practicing.|Пусте, ми ж тренуємося.|Пустяки, мы же тренируемся.
+x_rest m|Kurz stoppen und genau hinhören.|Let's stop for a second and listen closely.|Зупинімося й прислухаймося.|Остановимся и прислушаемся.
+x_ding f|Knapp daneben! Ich suche etwas anderes.|Close! I'm looking for something else.|Трохи повз! Я шукаю інше.|Чуть мимо! Я ищу другое.
+x_ding f|Das ist auch schön, aber falsch.|That's nice too, but it's wrong.|Це теж гарне, але не те.|Это тоже красивое, но не то.
+x_ding f|Oh, da habe ich anderes gemeint.|Oh, I meant a different one.|Ой, я мала на увазі інше.|Ой, я имела в виду другое.
+x_ding f|Kalt, ganz kalt! Das ist es nicht.|Cold, very cold! That's not it.|Холодно, дуже холодно! Не те.|Холодно, совсем холодно! Не то.
+x_ding f|Fast ein Treffer, aber leider nein.|Almost a hit, but sadly no.|Майже влучно, та, на жаль, ні.|Почти попадание, но, увы, нет.
+x_ding m|Falsches Ding, richtige Idee!|Wrong thing, right idea!|Річ не та, ідея гарна!|Вещь не та, идея хорошая!
+x_ding m|Damit kann ich leider nichts anfangen.|I can't do much with that, sorry.|На жаль, мені від цього мало користі.|Увы, мне от этого мало пользы.
+x_ding m|Hm, das heißt aber anders.|Hm, but that's called something else.|Гм, але це називається інакше.|Гм, но это называется иначе.
+x_ding m|Daneben! Da müssen wir weitersuchen.|Missed! We'll have to keep looking.|Повз! Треба шукати далі.|Мимо! Надо искать дальше.
+x_ding m|Ach, das lassen wir mal dort.|Oh, let's leave that where it is.|Ет, це залишмо на місці.|Эх, это оставим на месте.
+x_jetzt f|Auf ein Neues!|Here we go again!|Спробуймо знову!|Попробуем снова!
+x_jetzt f|Gleich noch mal, jetzt klappt es.|Right away again, this time it'll work.|Одразу ще раз, тепер вийде.|Сразу ещё раз, теперь получится.
+x_jetzt f|Neuer Versuch, neues Glück!|New try, new luck!|Нова спроба — нове щастя!|Новая попытка — новое счастье!
+x_jetzt f|Beim zweiten Mal ist es leichter.|It's easier the second time.|Удруге легше.|Во второй раз легче.
+x_jetzt f|Und bitte, die Bühne ist frei!|And action, the stage is open!|Прошу, сцена вільна!|Прошу, сцена свободна!
+x_jetzt m|Einmal noch, ganz entspannt.|Once more, nice and relaxed.|Ще разок, спокійно.|Ещё разок, спокойно.
+x_jetzt m|Nochmal von vorn, bitte!|Again from the start, please!|Знову спочатку, будь ласка!|Снова сначала, пожалуйста!
+x_jetzt m|Kopf hoch, zweiter Versuch!|Chin up, second try!|Вище носа, друга спроба!|Выше нос, вторая попытка!
+x_jetzt m|So, jetzt aber richtig!|Okay, now for real!|Так, тепер по-справжньому!|Так, теперь по-настоящему!
+x_jetzt m|Dranbleiben, das wird schon!|Hang in there, it'll work out!|Не здаємося, все вийде!|Не сдаёмся, всё получится!

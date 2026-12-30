@@ -1,0 +1,393 @@
+# «Поправь Бена» (B) и «Звонок» (A). Одна история — сразу на двух языках, ошибки у языков свои.
+# P ключ|de|en|uk|ru — короткие слова Бена: ok — слово не то, nein — форма ещё не та, gut — понял
+# B тема (место)|второй житель модель:имя de|имя en|название uk|ru
+# E просьба Бена de|en|uk|ru        S верное предложение de|en|uk|ru (три подряд)
+# - ошибка de, ~ ошибка en: начало [как у Бена=верно=другая форма=другая форма] конец|вид ошибки|причина uk|ru|ложная причина uk|ru. В куске из нескольких слов * стоит перед словом, которое надо коснуться.
+#   вид — те же слова, что в fehler.js: wo wohin dat akk wem wen art zwei ende trenn hilfs inf form prae ohne zahl platz wort
+# R ответ второго жителя de|en|uk|ru        Z последнее слово Бена de|en|uk|ru
+# A место (где ученик):тема слов|кто звонит модель:имя de|имя en|кто это uk|ru|название uk|ru|уровень|1 — номер незнакомый
+# S - + ~ ! X Z — как в extra.txt: ! верно по форме, но не то по смыслу; X ответ на недоразумение
+# N значок|верно de|en|другое de|en|другое de|en — «запиши главное» (uhr ort wer sache tel geld zug tuer)
+P ok|Das Wort stimmt, glaube ich.|I think that word is right.|Це слово, здається, правильне.|Это слово, кажется, правильное.
+P nein|Hm, das klingt noch nicht richtig.|Hmm, that still doesn't sound right.|Гм, ще якось не так.|Гм, ещё как-то не так.
+P gut|Ach so! Jetzt habe ich es verstanden.|Oh, I see! Now I get it.|А, он як! Тепер зрозуміло.|А, вот как! Теперь понятно.
+
+B 39|male-alt-03:Herr Berger|Mr. Berger|Дуже простий салат|Очень простой салат
+E Kannst du kurz auf meinen Zettel schauen? Ich möchte heute alles richtig bestellen.|Can you take a quick look at my note? I want to order everything right today.|Глянеш на мою записку? Хочу сьогодні замовити все правильно.|Глянешь на мою записку? Хочу сегодня заказать всё правильно.
+S Ich möchte einen Salat ohne Tomaten und ohne Gurken.|I'd like to order a salad without tomatoes or cucumbers.|Я хочу салат без помідорів і без огірків.|Я хочу салат без помидоров и без огурцов.
+- Ich möchte [ein=einen=einem=einer] Salat ohne Tomaten und ohne Gurken.|wen|кого? що? der → einen|кого? что? der → einen|хто? що? der → ein|кто? что? der → ein
+~ I'd like [order=to order=ordering=ordered] a salad without tomatoes or cucumbers.|inf|I'd like + to|I'd like + to|I'd like + -ing|I'd like + -ing
+S Ich esse keinen Käse, weil ich keine Milch vertrage.|I don't eat cheese because milk doesn't agree with me.|Я не їм сиру, бо не переношу молока.|Я не ем сыр, потому что не переношу молоко.
+- Ich esse keinen Käse, weil [ich *vertrage keine Milch=ich keine Milch vertrage=vertrage ich keine Milch=ich keine vertrage Milch].|ende|weil → дієслово в кінці|weil → глагол в конце|weil → дієслово на 2-му місці|weil → глагол на 2-м месте
+~ I don't eat cheese because milk [don't=doesn't=isn't=hasn't] agree with me.|form|milk = it → doesn't|milk = it → doesn't|milk = they → don't|milk = they → don't
+S Dazu nehme ich ein Glas Wasser ohne Eis.|And a glass of water without ice, please.|До цього — склянка води без льоду.|К этому — стакан воды без льда.
+- Dazu [ich *nehme ein Glas Wasser=nehme ich ein Glas Wasser=ein Glas Wasser ich nehme=ich ein Glas Wasser nehme] ohne Eis.|zwei|дієслово — на 2-му місці|глагол — на 2-м месте|ich — завжди перше|ich — всегда первое
+~ And a glass [from=of=off=for] water without ice, please.|prae|склянка чого? → of|стакан чего? → of|звідки? → from|откуда? → from
+R Einen Salat ohne Salat, gern. Möchten Sie einen Teller, oder stört der auch?|A salad without the salad, sure. Would you like a plate, or is that a problem, too?|Салат без салату, прошу. Тарілку подати чи вона теж заважає?|Салат без салата, пожалуйста. Тарелку подать или она тоже мешает?
+Z Den Teller nehme ich. Aber bitte ohne Zwiebeln!|I'll take the plate. But no onions, please!|Тарілку візьму. Але, будь ласка, без цибулі!|Тарелку возьму. Но, пожалуйста, без лука!
+
+B 42|female-alt-03:Frau Schulz|Mrs. Schulz|Велосипед і двері|Велосипед и дверь
+E Ich habe Frau Schulz etwas geschrieben. Das ist mir ein bisschen peinlich.|I wrote something for Mrs. Schulz. It's a little embarrassing.|Я дещо написав пані Шульц. Мені трохи ніяково.|Я кое-что написал госпоже Шульц. Мне немного неловко.
+S Liebe Frau Schulz, ich bin gestern mit dem Rad gegen Ihre Tür gefahren.|Dear Mrs. Schulz, yesterday I rode my bike into your door.|Люба пані Шульц, учора я в’їхав велосипедом у ваші двері.|Дорогая госпожа Шульц, вчера я въехал на велосипеде в вашу дверь.
+- Liebe Frau Schulz, ich [habe=bin=hatte=werde] gestern mit dem Rad gegen Ihre Tür gefahren.|hilfs|рух → sein|движение → sein|стан → haben|состояние → haben
+~ Dear Mrs. Schulz, yesterday I [ride=rode=ridden=riding] my bike into your door.|form|yesterday → rode|yesterday → rode|щодня → ride|каждый день → ride
+S Der Tür geht es gut, aber dem Fahrrad nicht.|The door is fine, but my bike isn't.|З дверима все гаразд, а от із велосипедом — ні.|С дверью всё хорошо, а вот с велосипедом — нет.
+- [Die=Der=Den=Das] Tür geht es gut, aber dem Fahrrad nicht.|wem|wie geht es — кому? → der|wie geht es — кому? → der|хто? що? → die|кто? что? → die
+~ The door is fine, but my bike [not=isn't=doesn't=hasn't].|form|потрібне is: isn't|нужно is: isn't|is тут зайве|is здесь лишнее
+S Zur Entschuldigung stelle ich Ihnen einen Kuchen vor die Tür.|To say sorry, I'm leaving a cake in front of your door.|На знак вибачення ставлю вам під двері пиріг.|В знак извинения ставлю вам под дверь пирог.
+- Zur Entschuldigung stelle ich Ihnen einen Kuchen vor [der=die=dem=den] Tür.|wohin|куди? → die|куда? → die|де? → der|где? → der
+~ To [saying=say=said=says] sorry, I'm leaving a cake in front of your door.|inf|to + say|to + say|to + -ing|to + -ing
+R Ach, Sie waren das! Ich dachte, jemand klopft, und habe „Herein!“ gerufen.|Oh, that was you! I thought someone was knocking, so I said, "Come in!"|А, то були ви! Я думала, хтось стукає, і гукнула: «Заходьте!»|А, это были вы! Я думала, кто-то стучит, и крикнула: «Войдите!»
+Z Ich war ja schon drin, Frau Schulz. Mit dem halben Fahrrad.|I was already in, Mrs. Schulz. Well, half of my bike was.|Я вже й так був усередині, пані Шульц. З половиною велосипеда.|Я уже и так был внутри, госпожа Шульц. С половиной велосипеда.
+
+B 98|male-adult-02:Moritz|Moritz|Тост із запитанням|Тост с вопросом
+E Gleich halte ich eine Rede für Moritz! Sind da noch Fehler drin?|I'm about to give a speech for Moritz! Are there any mistakes in it?|Зараз я виголошу промову для Моріца! Там є помилки?|Сейчас я скажу речь для Морица! Там есть ошибки?
+S Lieber Moritz, wir kennen uns schon seit einem Jahr.|Dear Moritz, we've known each other for a year.|Любий Моріце, ми знаємо один одного вже рік.|Дорогой Мориц, мы знаем друг друга уже год.
+- Lieber Moritz, wir kennen uns schon seit [ein=einem=einen=einer] Jahr.|dat|seit + Dativ → einem|seit + Dativ → einem|seit + Akkusativ → ein|seit + Akkusativ → ein
+~ Dear Moritz, we've known each other [since=for=from=during] a year.|prae|як довго? → for|как долго? → for|відколи? → since|с какого времени? → since
+S Ich freue mich, dass du so viele Freunde hast.|I'm happy that you have so many friends.|Я радий, що в тебе так багато друзів.|Я рад, что у тебя так много друзей.
+- Ich freue mich, dass [du *hast so viele Freunde=du so viele Freunde hast=hast du so viele Freunde=du so viele hast Freunde].|ende|dass → дієслово в кінці|dass → глагол в конце|dass → дієслово після du|dass → глагол после du
+~ I'm happy that you have so [much=many=more=most] friends.|zahl|можна порахувати → many|можно посчитать → many|не рахуємо → much|не считаем → much
+S Und jetzt möchte ich wissen: Wer hat meinen Kuchen gegessen?|And now I want to know: who has eaten my cake?|А тепер я хочу знати: хто з’їв мій торт?|А теперь я хочу знать: кто съел мой торт?
+- Und jetzt möchte ich wissen: Wer hat [mein=meinen=meinem=meiner] Kuchen gegessen?|wen|кого? що? → meinen|кого? что? → meinen|хто? що? → mein|кто? что? → mein
+~ And now I want to know: who has [ate=eaten=eat=eating] my cake?|form|has + 3-тя форма → eaten|has + 3-я форма → eaten|has + 2-га форма → ate|has + 2-я форма → ate
+R Äh … hebt bitte alle euer Glas! Und schaut nicht auf meinen Pullover.|Uh … everybody, raise your glasses! And please don't look at my sweater.|Е-е… підніміть усі склянки! І не дивіться на мій светр.|Э-э… поднимите все стаканы! И не смотрите на мой свитер.
+Z Da hängt noch Schokolade dran! Alles Gute, Moritz.|There's still chocolate on it! Happy birthday, Moritz.|На ньому ще шоколад! З днем народження, Моріце.|На нём ещё шоколад! С днём рождения, Мориц.
+
+B 28|male-adult-12:Herr Kofi|Mr. Kofi|Папуга, який багато знає|Попугай, который много знает
+E Mein Papagei ist weg! Hilf mir bitte schnell mit dem Zettel.|My parrot is gone! Please help me with this notice, quick.|Мій папуга зник! Допоможи мені швиденько з оголошенням.|Мой попугай пропал! Помоги мне поскорее с объявлением.
+S Mein Papagei ist gestern aus dem Fenster geflogen.|My parrot flew out the window yesterday.|Мій папуга вчора вилетів у вікно.|Мой попугай вчера вылетел в окно.
+- Mein Papagei ist gestern aus [das=dem=den=der] Fenster geflogen.|dat|aus + Dativ → dem|aus + Dativ → dem|aus + Akkusativ → das|aus + Akkusativ → das
+~ My parrot [fly=flew=flown=flying] out the window yesterday.|form|yesterday: fly → flew|yesterday: fly → flew|yesterday: fly → flown|yesterday: fly → flown
+S Er hat grüne Federn und einen gelben Schnabel.|He has green feathers and a yellow beak.|У нього зелене пір’я і жовтий дзьоб.|У него зелёные перья и жёлтый клюв.
+- Er hat grüne Federn und einen [gelber=gelben=gelbe=gelbem] Schnabel.|form|після einen → -en|после einen → -en|після ein → -er|после ein → -er
+~ He [have=has=having=is] green feathers and a yellow beak.|form|he, she, it → has|he, she, it → has|I, you, they → have|I, you, they → have
+S Bitte rufen Sie mich sofort an!|Please call me right away!|Будь ласка, зателефонуйте мені негайно!|Пожалуйста, позвоните мне немедленно!
+- Bitte [*anrufen Sie mich sofort=rufen Sie mich sofort an=an rufen Sie mich sofort=rufen an Sie mich sofort]!|trenn|an іде в самий кінець|an идёт в самый конец|anrufen не розділяється|anrufen не разделяется
+~ Please call [*to me=me=mine=I] right away!|ohne|call me, без to|call me, без to|call + to + кому|call + to + кому
+R Er sitzt seit gestern bei mir und ruft: „Ben, räum endlich auf!“|He's been here since yesterday, yelling, "Ben, clean up your room!"|Він від учора сидить у мене й кричить: «Бене, прибери нарешті!»|Он со вчера сидит у меня и кричит: «Бен, убери наконец!»
+Z Das ist er! Den Satz hat er von meiner Mutter.|That's him! He got that from my mother.|Це він! Цю фразу він узяв у моєї мами.|Это он! Эту фразу он взял у моей мамы.
+
+B 46|business-female-03:Frau Sommer|Mrs. Summer|Хто хропе за стіною|Кто храпит за стеной
+E Ich möchte mich an der Rezeption beschweren. Aber höflich!|I want to complain at the front desk. But politely!|Я хочу поскаржитися на рецепції. Але чемно!|Я хочу пожаловаться на ресепшене. Но вежливо!
+S Entschuldigung, ich habe heute Nacht sehr schlecht geschlafen.|Excuse me, I slept very badly last night.|Перепрошую, я цієї ночі дуже погано спав.|Извините, я этой ночью очень плохо спал.
+- Entschuldigung, ich [bin=habe=werde=wurde] heute Nacht sehr schlecht geschlafen.|hilfs|спати — не рух → haben|спать — не движение → haben|рух → sein|движение → sein
+~ Excuse me, I slept very [bad=badly=worse=worst] last night.|form|спати як? → badly|спать как? → badly|сон який? → bad|сон какой? → bad
+S Im Zimmer nebenan hat jemand laut geschnarcht.|Somebody in the next room was snoring loudly.|У сусідньому номері хтось гучно хропів.|В соседнем номере кто-то громко храпел.
+- [In=Im=Ins=Am] Zimmer nebenan hat jemand laut geschnarcht.|wo|in + dem → im|in + dem → im|in — без артикля|in — без артикля
+~ Somebody in the next room [were=was=been=be] snoring loudly.|form|somebody = один → was|somebody = один → was|somebody = багато → were|somebody = много → were
+S Können Sie mir bitte ein anderes Zimmer geben?|Could you give me another room, please?|Чи не могли б ви дати мені інший номер?|Не могли бы вы дать мне другой номер?
+- Können Sie [mich=mir=mein=ich] bitte ein anderes Zimmer geben?|wem|geben — кому? → mir|geben — кому? → mir|geben — кого? → mich|geben — кого? → mich
+~ Could you give me [other=another=others=the others] room, please?|art|одна кімната → another|одна комната → another|одна кімната → other|одна комната → other
+R Das Zimmer nebenan ist leer, Ben. Sie haben sich selbst gehört!|The next room is empty, Ben. You heard yourself!|Сусідній номер порожній, Бене. Ви чули самі себе!|Соседний номер пустой, Бен. Вы слышали сами себя!
+Z Ich? Dann brauche ich kein Zimmer, sondern Ohrstöpsel.|Me? Then I don't need another room. I need earplugs.|Я? Тоді мені потрібен не номер, а беруші.|Я? Тогда мне нужен не номер, а беруши.
+
+B 91|male-adult-11:Daniel|Daniel|Пательня, що співала|Сковорода, которая пела
+E Ich schreibe meinem Mitbewohner. Es gab da ein kleines Problem.|I'm writing to my roommate. There was a small problem.|Пишу своєму сусідові по квартирі. Сталася маленька проблема.|Пишу своему соседу по квартире. Случилась маленькая проблема.
+S Hallo Daniel, ich habe heute Morgen das ganze Geschirr gespült.|Hi Daniel, I washed all the dishes this morning.|Привіт, Даніелю, я зранку помив увесь посуд.|Привет, Даниэль, я утром помыл всю посуду.
+- Hallo Daniel, ich habe heute Morgen das [ganzes=ganze=ganzer=ganz] Geschirr gespült.|form|після das → -e|после das → -e|після ein → -es|после ein → -es
+~ Hi Daniel, I washed all the [dish=dishes=dish's=dishing] this morning.|zahl|all the → багато: dishes|all the → много: dishes|all the → один: dish|all the → один: dish
+S Die Pfanne liegt jetzt im Hof, weil sie gebrannt hat.|The frying pan is out in the yard because it was on fire.|Пательня тепер лежить у дворі, бо вона горіла.|Сковорода теперь лежит во дворе, потому что она горела.
+- Die Pfanne liegt jetzt im Hof, weil [sie *hat gebrannt=sie gebrannt hat=hat sie gebrannt=gebrannt sie hat].|ende|weil → hat у кінці|weil → hat в конце|weil → hat після sie|weil → hat после sie
+~ The frying pan is out in the yard because it was [in=on=at=to] fire.|prae|горіти → on fire|гореть → on fire|усередині → in|внутри → in
+S Morgen kaufe ich uns eine neue Pfanne.|Tomorrow I'll buy us a new one.|Завтра я куплю нам нову пательню.|Завтра я куплю нам новую сковороду.
+- Morgen [ich *kaufe uns=kaufe ich uns=uns ich kaufe=ich uns kaufe] eine neue Pfanne.|zwei|після morgen — дієслово|после morgen — глагол|після morgen — ich|после morgen — ich
+~ Tomorrow I'll buy us a new [ones=one=once=any].|zahl|одна → one|одна → one|багато → ones|много → ones
+R Ben … das war keine Pfanne. Das war meine Schallplatte!|Ben … that wasn't a frying pan. That was my record!|Бене… то була не пательня. То була моя платівка!|Бен… это была не сковорода. Это была моя пластинка!
+Z Ach, deshalb haben die Eier so schön geklungen!|Oh, so that's why my eggs sounded so good!|А, то ось чому яєчня так гарно звучала!|А, так вот почему яичница так красиво звучала!
+
+B 100|male-adult-02:Herr Engel|Mr. Engel|Книжка з холодильника|Книга из холодильника
+E Herr Engel ist sicher sauer. Ist meine Entschuldigung so richtig?|Mr. Engel must be mad at me. Does my apology look right?|Пан Енгель, мабуть, сердиться. Моє вибачення написане правильно?|Господин Энгель, наверное, сердится. Моё извинение написано правильно?
+S Heute bringe ich das Buch endlich zurück.|Today I'm finally bringing the book back.|Сьогодні я нарешті повертаю книжку.|Сегодня я наконец возвращаю книгу.
+- Heute [*zurückbringe ich das Buch endlich=bringe ich das Buch endlich zurück=ich bringe das Buch endlich zurück=zurück bringe ich das Buch endlich].|trenn|zurück іде в кінець|zurück идёт в конец|zurück стоїть перед дієсловом|zurück стоит перед глаголом
+~ Today I'm finally [bring=bringing=brought=to bring] the book back.|form|I'm + -ing|I'm + -ing|I'm + проста форма|I'm + простая форма
+S Es hat leider zwei Jahre in meinem Kühlschrank gelegen.|Unfortunately, it was in my fridge for two years.|На жаль, вона два роки лежала в моєму холодильнику.|К сожалению, она два года лежала в моём холодильнике.
+- Es hat leider zwei Jahre in [meinen=meinem=mein=meiner] Kühlschrank gelegen.|wo|де? → meinem|где? → meinem|куди? → meinen|куда? → meinen
+~ Unfortunately, it was in my fridge for two [year=years=year's=yearly].|zahl|two → years|two → years|після for → year|после for → year
+S Ich habe es beim Kochen gelesen und dann vergessen.|I read it while I was cooking, and then I forgot about it.|Я читав її, коли готував, а потім забув про неї.|Я читал её, когда готовил, а потом забыл о ней.
+- Ich habe es [bei=beim=am=vom] Kochen gelesen und dann vergessen.|art|bei + dem → beim|bei + dem → beim|bei — без артикля|bei — без артикля
+~ I read it while I was cooking, and then I [forget=forgot=forgotten=forgetting] about it.|form|минуле → forgot|прошедшее → forgot|звичка → forget|привычка → forget
+R Das erklärt die Käsescheibe auf Seite vierzig!|That explains the slice of cheese on page forty!|Це пояснює скибку сиру на сороковій сторінці!|Это объясняет ломтик сыра на сороковой странице!
+Z Das ist mein Lesezeichen! Weiter bin ich nicht gekommen.|That's my bookmark! That's as far as I got.|Це моя закладка! Далі я не дочитав.|Это моя закладка! Дальше я не дочитал.
+
+B 43|sports-male-04:Coach Marco|Coach Marco|Хворий із піцою|Больной с пиццей
+E Ich schreibe Marco, dass ich krank bin. Klingt das echt?|I'm telling Marco that I'm sick. Does it sound real?|Пишу Марко, що я хворий. Звучить правдиво?|Пишу Марко, что я болен. Звучит правдиво?
+S Lieber Marco, ich kann heute nicht zum Training kommen.|Hi Marco, I can't come to practice today.|Любий Марко, я сьогодні не можу прийти на тренування.|Дорогой Марко, я сегодня не могу прийти на тренировку.
+- Lieber Marco, ich kann heute nicht [zur=zum=zu=im] Training kommen.|art|das Training → zum|das Training → zum|die Training → zur|die Training → zur
+~ Hi Marco, I can't [*to come=come=coming=came] to practice today.|inf|can't + come|can't + come|can't + to|can't + to
+S Mein Arzt sagt, dass ich viel schlafen muss.|My doctor says that I need lots of sleep.|Мій лікар каже, що мені треба багато спати.|Мой врач говорит, что мне надо много спать.
+- Mein Arzt sagt, dass [ich *muss viel schlafen=ich viel schlafen muss=muss ich viel schlafen=ich viel muss schlafen].|ende|dass → muss у кінці|dass → muss в конце|dass → muss після ich|dass → muss после ich
+~ My doctor [say=says=saying=to say] that I need lots of sleep.|form|he, she → says|he, she → says|I, you → say|I, you → say
+S Deshalb liege ich seit drei Tagen auf dem Sofa.|That's why I've been on the couch for three days.|Тому я вже три дні лежу на дивані.|Поэтому я уже три дня лежу на диване.
+- Deshalb liege ich seit drei [Tage=Tagen=Tag=Tages] auf dem Sofa.|dat|seit + Dativ → Tagen|seit + Dativ → Tagen|drei → завжди Tage|drei → всегда Tage
+~ That's why I've [be=been=being=was] on the couch for three days.|form|I've + been|I've + been|I've + be|I've + be
+R Seit drei Tagen? Und warum stehst du dann hier und isst Pizza?|Three days? Then why are you standing here eating pizza?|Три дні? А чого ж ти стоїш тут і їси піцу?|Три дня? А почему же ты стоишь тут и ешь пиццу?
+Z Das ist keine Pizza, Marco. Das ist meine Medizin!|That's not pizza, Marco. That's my medicine!|Це не піца, Марко. Це мої ліки!|Это не пицца, Марко. Это моё лекарство!
+
+B 29|female-alt-02:Tante Karin|Aunt Karin|Светр для собаки|Свитер для собаки
+E Tante Karin hat mir etwas geschenkt. Schau mal, so bedanke ich mich!|Aunt Karin gave me a present. Look, here's my thank-you card!|Тітка Карін мені дещо подарувала. Глянь, як я дякую!|Тётя Карин мне кое-что подарила. Смотри, как я благодарю!
+S Liebe Tante Karin, danke für den warmen Pullover!|Dear Aunt Karin, thank you for the warm sweater!|Люба тітко Карін, дякую за теплий светр!|Дорогая тётя Карин, спасибо за тёплый свитер!
+- Liebe Tante Karin, danke für [dem=den=der=des] warmen Pullover!|akk|für + Akkusativ → den|für + Akkusativ → den|für + Dativ → dem|für + Dativ → dem
+~ Dear Aunt Karin, thank you [of=for=by=from] the warm sweater!|prae|дякувати за → for|благодарить за → for|дякувати чого? → of|благодарить чего? → of
+S Er passt meinem Hund sehr gut.|It fits my dog perfectly.|Він чудово пасує моєму собаці.|Он отлично подошёл моей собаке.
+- Er passt [meinen=meinem=mein=meiner] Hund sehr gut.|wem|passen — кому? → meinem|passen — кому? → meinem|passen — кого? → meinen|passen — кого? → meinen
+~ It [fit=fits=fitting=to fit] my dog perfectly.|form|it → fits|it → fits|it → fit, без -s|it → fit, без -s
+S Er ist damit ganz stolz durch den Park gelaufen.|He walked proudly through the park in it.|Він гордо пройшовся в ньому парком.|Она гордо прошлась в нём по парку.
+- Er [hat=ist=hatte=wird] damit ganz stolz durch den Park gelaufen.|hilfs|laufen: рух → sein|laufen: движение → sein|laufen: дія → haben|laufen: действие → haben
+~ He walked proudly [throw=through=though=thought] the park in it.|wort|крізь, через → through|сквозь, через → through|кидати → throw|бросать → throw
+R Der Pullover war doch für dich, Ben! Wie groß ist denn dein Hund?|But the sweater was for you, Ben! How big is your dog, anyway?|Але ж светр був для тебе, Бене! Який же завбільшки твій собака?|Но свитер был для тебя, Бен! Какого же размера твоя собака?
+Z So groß wie ich. Morgen darf ich ihn anziehen!|As big as me. Tomorrow it's my turn to wear it!|Такий, як я. Завтра моя черга його вдягати!|Такая, как я. Завтра моя очередь его надевать!
+
+B 73|male-adult-12:Herr Mensah|Mr. Mensah|Що нявчить у велосипеді|Что мяукает в велосипеде
+E Mit meinem Rad stimmt etwas nicht. Ich habe alles aufgeschrieben.|Something's wrong with my bike. I wrote everything down.|З моїм велосипедом щось не те. Я все записав.|С моим велосипедом что-то не то. Я всё записал.
+S Guten Tag, mein Fahrrad macht seit gestern komische Geräusche.|Hello, my bike makes a funny noise when I ride it.|Добрий день, мій велосипед видає дивні звуки.|Добрый день, мой велосипед издаёт странные звуки.
+- Guten Tag, mein Fahrrad macht seit gestern [komischen=komische=komischer=komisches] Geräusche.|form|без артикля → komische|без артикля → komische|після die → -en|после die → -en
+~ Hello, my bike makes [an=a=many=these] funny noise when I ride it.|art|перед f → a|перед f → a|noise на голосний → an|noise на гласный → an
+S Manchmal klingt es sogar wie eine Katze.|Sometimes it even sounds like a cat.|Іноді це звучить навіть як кішка.|Иногда это звучит даже как кошка.
+- Manchmal [es *klingt=klingt es=es klingen=klingen es] sogar wie eine Katze.|zwei|після manchmal — дієслово|после manchmal — глагол|після manchmal — es|после manchmal — es
+~ Sometimes it even sounds [as=like=than=alike] a cat.|prae|схоже на → like|похоже на → like|у ролі кого? → as|в роли кого? → as
+S Könnten Sie bitte unter den Sattel schauen?|Could you look under the seat, please?|Чи не могли б ви глянути під сідло?|Не могли бы вы заглянуть под седло?
+- Könnten Sie bitte unter [dem=den=der=das] Sattel schauen?|wohin|глянути куди? → den|заглянуть куда? → den|лежати де? → dem|лежать где? → dem
+~ Could you [looking=look=looked=to look] under the seat, please?|inf|could + look|could + look|could + -ing|could + -ing
+R Ihr Fahrrad ist nicht kaputt, Ben. Da sitzt eine Katze drin!|Your bike isn't broken, Ben. There's a cat in it!|Ваш велосипед не зламаний, Бене. Там сидить кішка!|Ваш велосипед не сломан, Бен. Там сидит кошка!
+Z Oh! Dann braucht es kein Öl, sondern Milch.|Oh! Then it doesn't need oil. It needs milk.|Ой! Тоді йому потрібна не олива, а молоко.|Ой! Тогда ему нужно не масло, а молоко.
+
+A 38:55|medical-female-01:Frau Tran|Ms. Tran|лікарська практика|врачебный кабинет|Новий час у лікаря|Новое время у врача|A2
+S -|Guten Tag, hier ist die Praxis von Doktor Weber. Wir müssen Ihren Termin am Dienstag verschieben.|Hello, this is Dr. Weber's office. We have to move your appointment on Tuesday.|Добрий день, це кабінет доктора Вебера. Мусимо перенести ваш прийом у вівторок.|Добрый день, это кабинет доктора Вебера. Нам нужно перенести ваш приём во вторник.
++ Kein Problem. Haben Sie einen neuen Termin für mich?|No problem. Do you have a new time for me?|Нічого страшного. А який час є для мене?|Ничего страшного. А какое время есть для меня?
+- Kein Problem. Haben Sie einen neuer Termin für mich?|einen → neuen|einen → neuen
+~ No problem. Are you have a new time for me?|have → Do you have …?|have → Do you have …?
+! -|Gut, dann komme ich am Dienstag wie geplant.|OK, then I'll come on Tuesday as planned.|Добре, тоді прийду у вівторок, як і планувалося.|Хорошо, тогда приду во вторник, как и планировалось.
+X Nein, bitte nicht am Dienstag! Da ist der Doktor selbst beim Arzt.|No, please, not on Tuesday! The doctor's seeing a doctor himself that day.|Ні, тільки не у вівторок! Того дня доктор сам іде до лікаря.|Нет, только не во вторник! В этот день доктор сам идёт к врачу.
+S -|Donnerstag um Viertel nach drei oder Freitag um acht. Was passt Ihnen besser?|Thursday at three fifteen or Friday at eight. Which is better for you?|Четвер, чверть на четверту, або п’ятниця, восьма. Що вам зручніше?|Четверг, четверть четвёртого, или пятница, восемь. Что вам удобнее?
++ Donnerstag passt mir gut. Also um Viertel nach drei.|Thursday works for me. So, three fifteen.|Четвер мені підходить. Отже, о чверть на четверту.|Четверг мне подходит. Значит, в четверть четвёртого.
+- Donnerstag passt mich gut. Also um Viertel nach drei.|кому? → mir|кому? → mir
+~ Thursday work for me. So, three fifteen.|Thursday = it → works|Thursday = it → works
+! -|Donnerstag passt mir gut. Also um Viertel vor drei.|Thursday works for me. So, two forty-five.|Четвер мені підходить. Отже, за чверть третя.|Четверг мне подходит. Значит, без четверти три.
+X Nach drei, nicht vor drei! Um Viertel vor drei macht der Doktor Mittagsschlaf.|Three fifteen, not two forty-five! That's when the doctor takes his nap.|Чверть на четверту, а не за чверть третя! Тоді доктор ще дрімає.|Четверть четвёртого, а не без четверти три! Тогда доктор ещё дремлет.
+S -|Sehr gut. Und wir sind umgezogen: Gartenstraße zwölf, im zweiten Stock.|Great. And we've moved: 12 Garden Street, on the third floor.|Чудово. І ми переїхали: Ґартенштрасе, дванадцять, третій поверх.|Отлично. И мы переехали: Гартенштрассе, двенадцать, третий этаж.
++ Gartenstraße zwölf, alles klar. Gibt es dort einen Aufzug?|12 Garden Street, got it. Is there an elevator?|Ґартенштрасе, дванадцять, зрозуміло. Там є ліфт?|Гартенштрассе, двенадцать, понятно. Там есть лифт?
+- Gartenstraße zwölf, alles klar. Gibt es dort ein Aufzug?|es gibt + Akkusativ: einen|es gibt + Akkusativ: einen
+~ 12 Garden Street, got it. Is there elevator?|один ліфт → an elevator|один лифт → an elevator
+! -|Alles klar, dann komme ich wieder in die alte Praxis.|All right, then I'll come to the old office again.|Зрозуміло, тоді прийду знову на стару адресу.|Понятно, тогда приду снова по старому адресу.
+X Bitte nicht! Dort ist jetzt ein Friseur. Der hat zwar eine Schere, aber keine Ahnung.|Please don't! That's a hair salon now. They have scissors, but no medicine.|Не треба! Там тепер перукарня. Ножиці є, а лікаря немає.|Не надо! Там теперь парикмахерская. Ножницы есть, а врача нет.
+S -|Ja, den gibt es. Und bringen Sie bitte Ihre Versichertenkarte mit!|Yes, there is. And please bring your insurance card!|Так, є. І візьміть, будь ласка, картку страхування!|Да, есть. И возьмите, пожалуйста, карту страховки!
++ Die Karte bringe ich mit. Vielen Dank für den Anruf!|I'll bring the card. Thank you for calling!|Картку візьму. Дуже дякую за дзвінок!|Карту возьму. Большое спасибо за звонок!
+- Die Karte ich bringe mit. Vielen Dank für den Anruf!|дієслово друге: bringe ich|глагол второй: bringe ich
+~ I'll bring the card. Thank you for call!|for + calling|for + calling
+! -|Eine Karte? Gern, ich habe noch eine aus Spanien. Mit Strand.|A card? Sure, I still have one from Spain. With a beach on it.|Картку? Залюбки, у мене є ще листівка з Іспанії. З пляжем.|Карту? С радостью, у меня есть ещё открытка из Испании. С пляжем.
+X Wie nett! Aber ich brauche die von der Krankenkasse, ohne Strand.|How nice! But I need the one from your insurance company. No beach.|Як мило! Але мені треба картка страхування, без пляжу.|Как мило! Но мне нужна карта страховки, без пляжа.
+Z Wunderbar. Bis dann, und bleiben Sie gesund!|Wonderful. See you then, and stay healthy!|Чудово. До зустрічі й бувайте здорові!|Чудесно. До встречи и будьте здоровы!
+N uhr|Do. 15:15|Thu 3:15 p.m.|Do. 14:45|Thu 2:45 p.m.|Fr. 15:15|Fri 3:15 p.m.
+N ort|Gartenstraße 12|12 Garden Street|Gartenstraße 2|2 Garden Street|Marktstraße 12|12 Market Street
+N sache|Versichertenkarte|insurance card|Postkarte|postcard|Bankkarte|bank card
+
+A 25:87|male-adult-20:Stefan|Stefan|колега|коллега|Колега захворів|Коллега заболел|A2
+S -|Hallo, hier ist Stefan. Ich bin krank und kann heute nicht zur Arbeit kommen.|Hi, it's Stefan. I'm sick, so I can't come in to work today.|Привіт, це Штефан. Я захворів і не можу сьогодні прийти на роботу.|Привет, это Штефан. Я заболел и не могу сегодня прийти на работу.
++ Oh je, gute Besserung! Kann ich etwas für dich tun?|Oh no, feel better soon! Can I do anything for you?|Ой, одужуй! Можу щось для тебе зробити?|Ой, выздоравливай! Могу что-то для тебя сделать?
+- Oh je, gute Besserung! Kann ich etwas für dir tun?|für + Akkusativ: dich|für + Akkusativ: dich
+~ Oh no, feel better soon! Can I to do anything for you?|can + do, без to|can + do, без to
+! -|Super, dann bis gleich im Büro!|Great, see you at the office in a minute!|Супер, тоді до зустрічі в офісі!|Супер, тогда до встречи в офисе!
+X Im Büro? Ich liege im Bett, mit drei Decken und einer Suppe!|At the office? I'm in bed with three blankets and a bowl of soup!|В офісі? Я лежу в ліжку, під трьома ковдрами й із супом!|В офисе? Я лежу в кровати, под тремя одеялами и с супом!
+S -|Ja, bitte! Um elf kommt eine Kundin, Frau Lorenz. Kannst du mit ihr sprechen?|Yes, please! A client is coming at eleven, Ms. Lorenz. Could you talk to her?|Так, будь ласка! Об одинадцятій прийде клієнтка, пані Лоренц. Поговориш із нею?|Да, пожалуйста! В одиннадцать придёт клиентка, госпожа Лоренц. Поговоришь с ней?
++ Klar. Worüber soll ich mit ihr sprechen?|Sure. What should I talk to her about?|Звісно. Про що мені з нею говорити?|Конечно. О чём мне с ней говорить?
+- Klar. Worüber soll ich mit sie sprechen?|mit + Dativ: ihr|mit + Dativ: ihr
+~ Sure. What I should talk to her about?|питання: What should I …?|вопрос: What should I …?
+! -|Klar, ich rufe sie heute Abend um elf an.|Sure, I'll call her tonight at eleven.|Звісно, зателефоную їй сьогодні ввечері об одинадцятій.|Конечно, позвоню ей сегодня вечером в одиннадцать.
+X Nein, sie kommt ins Büro, und zwar heute Vormittag! Abends um elf schläft sie.|No, she's coming to the office, this morning! At eleven at night, she's asleep.|Ні, вона прийде в офіс, і то зранку! Об одинадцятій вечора вона спить.|Нет, она придёт в офис, причём утром! В одиннадцать вечера она спит.
+S -|Über den neuen Vertrag. Er liegt in meiner Schublade, unter den Keksen.|About the new contract. It's in my drawer, under the cookies.|Про новий договір. Він у моїй шухляді, під печивом.|О новом договоре. Он в моём ящике, под печеньем.
++ Gut, ich hole ihn aus der Schublade.|OK, I'll get it out of the drawer.|Добре, дістану його із шухляди.|Хорошо, достану его из ящика.
+- Gut, ich hole es aus der Schublade.|der Vertrag → ihn|der Vertrag → ihn
+~ OK, I'll get them out of the drawer.|один договір → it|один договор → it
+! -|Danke, dann habe ich ja ein Frühstück!|Thanks, that's my breakfast, then!|Дякую, отже, сніданок у мене вже є!|Спасибо, значит, завтрак у меня уже есть!
+X Finger weg von den Keksen! Die sind für Frau Lorenz. Du brauchst nur den Vertrag.|Hands off the cookies! They're for Ms. Lorenz. You just need the contract.|Руки геть від печива! Воно для пані Лоренц. Тобі потрібен лише договір.|Руки прочь от печенья! Оно для госпожи Лоренц. Тебе нужен только договор.
+S -|Danke, du rettest mir den Tag! Am Montag bin ich bestimmt wieder da.|Thanks, you're saving my day! I'll be back on Monday for sure.|Дякую, ти рятуєш мій день! У понеділок я точно повернуся.|Спасибо, ты спасаешь мой день! В понедельник я точно вернусь.
++ Ruh dich aus, und trink viel Tee!|Get some rest, and drink lots of tea!|Відпочивай і пий багато чаю!|Отдыхай и пей много чая!
+- Ruh dir aus, und trink viel Tee!|кого? → dich|кого? → dich
+~ Get some rest, and drink many tea!|чай не рахуємо → lots of|чай не считаем → lots of
+! -|Erst in einem Monat? So lange bist du weg?|Not for a month? You'll be gone that long?|Аж за місяць? Так довго тебе не буде?|Только через месяц? Так долго тебя не будет?
+X Am Montag, nicht in einem Monat! So krank bin ich auch wieder nicht.|On Monday, not in a month! I'm not that sick.|У понеділок, а не за місяць! Не такий уже я й хворий.|В понедельник, а не через месяц! Не настолько уж я и болен.
+Z Mache ich. Und die Kekse habe ich gezählt: Es sind zwölf!|Will do. And I counted the cookies: there are twelve!|Гаразд. А печиво я порахував: дванадцять штук!|Хорошо. А печенье я посчитал: двенадцать штук!
+N uhr|11:00|11 a.m.|23:00|11 p.m.|12:00|12 p.m.
+N wer|Frau Lorenz|Ms. Lorenz|Frau Lohmann|Ms. Lohmann|Herr Lorenz|Mr. Lorenz
+N sache|Vertrag|contract|Rechnung|bill|Rezept|recipe
+
+A 11:68|male-adult-04:Malik|Malik|служба доставки|служба доставки|Пакунок не біля тих дверей|Посылка не у той двери|A2
+S -|Hallo, hier ist Malik vom Paketdienst. Ich stehe vor Ihrer Tür, aber niemand macht auf.|Hi, this is Malik with your package. I'm at your door, but nobody's answering.|Вітаю, це Малік зі служби доставки. Я біля ваших дверей, але ніхто не відчиняє.|Здравствуйте, это Малик из службы доставки. Я у вашей двери, но никто не открывает.
++ Komisch, ich bin zu Hause. Was steht denn an der Klingel?|That's strange, I'm at home. What does it say on the doorbell?|Дивно, я вдома. А що написано на дзвінку?|Странно, я дома. А что написано на звонке?
+- Komisch, ich bin nach Hause. Was steht denn an der Klingel?|де? → zu Hause|где? → zu Hause
+~ That's strange, I'm at home. What it says on the doorbell?|питання: does it say|вопрос: does it say
+! -|Schön, dann mache ich jetzt auch niemandem auf.|Great, then I won't open the door for anybody, either.|Чудово, тоді я теж нікому не відчиню.|Отлично, тогда я тоже никому не открою.
+X Doch, mir bitte! Ich habe hier ein Paket, und es ist schwer!|Please open it for me! I have a package here, and it's heavy!|Ні, мені відчиніть, прошу! У мене тут пакунок, і він важкий!|Нет, мне откройте, пожалуйста! У меня тут посылка, и она тяжёлая!
+S -|Hier steht „Vogel“. Und ein Hund bellt. Er klingt nicht freundlich.|It says "Vogel." And there's a dog barking. He doesn't sound friendly.|Тут написано «Фоґель». І гавкає собака. Не дуже привітно.|Тут написано «Фогель». И лает собака. Не очень приветливо.
++ Das ist die falsche Tür. Ich wohne einen Stock höher.|That's the wrong door. I live one floor up.|Це не ті двері. Я живу поверхом вище.|Это не та дверь. Я живу этажом выше.
+- Das ist die falsch Tür. Ich wohne einen Stock höher.|die → falsche|die → falsche
+~ That's the wrong door. I live one floors up.|один → floor|один → floor
+! -|Prima, dann geben Sie das Paket bitte dem Hund.|Great, then please give the package to the dog.|Чудово, тоді віддайте, будь ласка, пакунок собаці.|Отлично, тогда отдайте, пожалуйста, посылку собаке.
+X Dem Hund? Der frisst gerade meine Mütze! Wo wohnen Sie denn wirklich?|The dog? He's eating my hat right now! So where do you really live?|Собаці? Він саме їсть мою шапку! То де ж ви насправді живете?|Собаке? Она как раз ест мою шапку! Так где же вы на самом деле живёте?
+S -|Noch ein Stock? Das Paket wiegt zwanzig Kilo! Was ist denn da drin?|Another floor? This package weighs forty pounds! What's in it?|Ще один поверх? Пакунок важить двадцять кіло! Що там таке?|Ещё один этаж? Посылка весит двадцать кило! Что там такое?
++ Nur Bücher. Warten Sie, ich komme runter und helfe Ihnen.|Just books. Wait, I'll come down and help you.|Лише книжки. Зачекайте, я спущуся й допоможу вам.|Всего лишь книги. Подождите, я спущусь и помогу вам.
+- Nur Bücher. Warten Sie, ich komme runter und helfe Sie.|кому? → Ihnen|кому? → Ihnen
+~ Just books. Wait, I'll come down and help to you.|help you, без to|help you, без to
+! -|Nur Bücher. Lesen Sie ruhig schon mal das erste!|Just books. Feel free to read the first one!|Лише книжки. Можете поки прочитати першу!|Всего лишь книги. Можете пока прочитать первую!
+X Lesen? Ich habe noch dreißig Pakete im Auto! Holen Sie das hier ab?|Read? I have thirty more packages in my van! Can you come and get this one?|Читати? У мене в машині ще тридцять пакунків! Заберете цей?|Читать? У меня в машине ещё тридцать посылок! Заберёте эту?
+S -|Sie sind ein Engel! Ich warte am Aufzug. Und ich brauche noch eine Unterschrift.|You're an angel! I'll wait by the elevator. And I'll need a signature.|Ви просто янгол! Чекаю біля ліфта. І ще потрібен підпис.|Вы просто ангел! Жду у лифта. И ещё нужна подпись.
++ Natürlich. In einer Minute bin ich unten.|Of course. I'll be down in a minute.|Звісно. Буду внизу за хвилину.|Конечно. Буду внизу через минуту.
+- Natürlich. In eine Minute bin ich unten.|коли? in + Dativ: einer|когда? in + Dativ: einer
+~ Of course. I'll to be down in a minute.|will + be, без to|will + be, без to
+! -|Gut, dann treffen wir uns im Keller.|OK, then let's meet in the basement.|Добре, тоді зустрінемося в підвалі.|Хорошо, тогда встретимся в подвале.
+X Im Keller? Nein, am Aufzug! Noch tiefer trage ich das nicht.|The basement? No, by the elevator! I'm not carrying this down there, too.|У підвалі? Ні, біля ліфта! Ще нижче я це не понесу.|В подвале? Нет, у лифта! Ещё ниже я это не понесу.
+Z Bis gleich! Und falls Sie eine Mütze haben: Meine ist jetzt weg.|See you in a minute! And if you have a hat to spare: mine's gone now.|До зустрічі! І якщо у вас є зайва шапка: моєї вже немає.|До встречи! И если у вас есть лишняя шапка: моей уже нет.
+N tuer|Vogel|Vogel|Vogt|Vogt|Voss|Voss
+N ort|am Aufzug|by the elevator|im Keller|in the basement|im Auto|in the van
+N sache|Bücher, 20 kg|books, 40 lbs|Schuhe, 20 kg|shoes, 40 lbs|Bücher, 12 kg|books, 14 lbs
+
+A 32:77|female-adult-05:Frau Krüger|Mrs. Krueger|дитячий садок|детский сад|Художник чекає в садку|Художник ждёт в садике|B1
+S -|Guten Tag, hier ist die Kita. Leos Mutter steht im Stau. Könnten Sie ihn abholen?|Hello, this is the daycare. Leo's mom is stuck in traffic. Could you pick him up?|Добрий день, це дитячий садок. Мама Лео стоїть у заторі. Могли б ви його забрати?|Добрый день, это детский сад. Мама Лео стоит в пробке. Могли бы вы его забрать?
++ Ja, natürlich. Bis wann haben Sie geöffnet?|Yes, of course. How late are you open?|Так, звичайно. До котрої ви відчинені?|Да, конечно. До скольких вы открыты?
+- Ja, natürlich. Bis wann Sie haben geöffnet?|питання: haben Sie|вопрос: haben Sie
+~ Yes, of course. How late you are open?|питання: are you|вопрос: are you
+! -|Ich? Nein, ich stehe nicht im Stau.|Me? No, I'm not stuck in traffic.|Я? Ні, я не стою в заторі.|Я? Нет, я не стою в пробке.
+X Nicht Sie, Leos Mutter! Und Leo steht hier schon mit Mütze und Rucksack.|Not you, Leo's mom! And Leo's already waiting here with his hat and backpack.|Не ви, а мама Лео! А Лео вже стоїть тут у шапці й з рюкзаком.|Не вы, а мама Лео! А Лео уже стоит тут в шапке и с рюкзаком.
+S -|Bis halb fünf. Er wartet in der roten Gruppe, gleich neben dem Eingang.|Until four thirty. He's in the red room, right by the entrance.|До пів на п’яту. Він чекає в червоній групі, одразу біля входу.|До половины пятого. Он ждёт в красной группе, сразу у входа.
++ Gut, ich bin um Viertel nach vier da.|OK, I'll be there at four fifteen.|Добре, буду о чверть на п’яту.|Хорошо, буду в четверть пятого.
+- Gut, ich bin am Viertel nach vier da.|година → um|время на часах → um
+~ OK, I'll be there in four fifteen.|година → at|время на часах → at
+! -|Bis halb sechs? Das schaffe ich leicht.|Until five thirty? That's easy.|До пів на шосту? Легко встигну.|До половины шестого? Легко успею.
+X Halb fünf, nicht halb sechs! Um fünf gehe ich selbst nach Hause.|Four thirty, not five thirty! I go home myself at five.|Пів на п’яту, а не пів на шосту! О п’ятій я сама йду додому.|Половина пятого, а не шестого! В пять я сама ухожу домой.
+S -|Wunderbar. Er hat heute gemalt. Leider nicht nur auf Papier.|Wonderful. He did some painting today. Unfortunately, not just on paper.|Чудово. Він сьогодні малював. На жаль, не лише на папері.|Чудесно. Он сегодня рисовал. К сожалению, не только на бумаге.
++ Oh! Soll ich frische Kleidung mitbringen?|Oh! Should I bring some clean clothes?|Ой! Принести чистий одяг?|Ой! Принести чистую одежду?
+- Oh! Soll ich frischen Kleidung mitbringen?|die Kleidung → frische|die Kleidung → frische
+~ Oh! Should I bring a clean clothes?|clothes — множина, без a|clothes — множественное, без a
+! -|Wie schön! Das Papier hänge ich an die Wand.|How nice! I'll hang the paper on the wall.|Як гарно! Папір повішу на стіну.|Как красиво! Бумагу повешу на стену.
+X Dann müssen Sie Leo aufhängen. Er ist das Bild!|Then you'll have to hang up Leo. He is the painting!|Тоді доведеться вішати Лео. Картина — це він!|Тогда придётся вешать Лео. Картина — это он!
+S -|Das wäre klug. Und vergessen Sie bitte Ihren Ausweis nicht!|That would be smart. And please don't forget your ID!|Було б розумно. І не забудьте, будь ласка, посвідчення!|Было бы разумно. И не забудьте, пожалуйста, удостоверение!
++ Den Ausweis habe ich immer dabei. Bis gleich!|I always have my ID with me. See you soon!|Посвідчення в мене завжди із собою. До зустрічі!|Удостоверение у меня всегда с собой. До встречи!
+- Der Ausweis habe ich immer dabei. Bis gleich!|кого? що? → den Ausweis|кого? что? → den Ausweis
+~ I have always my ID with me. See you soon!|I always have|I always have
+! -|Aber Leo hat doch noch gar keinen Ausweis.|But Leo doesn't even have an ID yet.|Але ж Лео ще не має посвідчення.|Но у Лео ведь ещё нет удостоверения.
+X Nicht seinen, Ihren! Ich muss wissen, wem ich den kleinen Künstler gebe.|Not his, yours! I need to know who I'm giving our little artist to.|Не його, а ваше! Я маю знати, кому віддаю маленького художника.|Не его, а ваше! Я должна знать, кому отдаю маленького художника.
+Z Er winkt Ihnen schon! Mit einer blauen Hand.|He's already waving at you! With a blue hand.|Він вам уже махає! Синьою рукою.|Он вам уже машет! Синей рукой.
+N uhr|bis 16:30|by 4:30 p.m.|bis 17:30|by 5:30 p.m.|bis 15:30|by 3:30 p.m.
+N ort|rote Gruppe|red room|blaue Gruppe|blue room|grüne Gruppe|green room
+N sache|Ausweis + Kleidung|ID + clothes|Ausweis + Papier|ID + paper|Farben + Kleidung|paint + clothes
+
+A 27:79|male-adult-09:Jan|Jan|друг|друг|Ян, кішка й вокзал|Ян, кошка и вокзал|B1
+S -|Hi, hier ist Jan! Ich sitze am Bahnhof fest. Mein Zug ist ohne mich gefahren.|Hi, it's Jan! I'm stuck at the train station. My train left without me.|Привіт, це Ян! Я застряг на вокзалі. Мій потяг поїхав без мене.|Привет, это Ян! Я застрял на вокзале. Мой поезд уехал без меня.
++ Oh nein! Wann fährt denn der nächste Zug?|Oh no! When does the next train leave?|О ні! А коли наступний потяг?|О нет! А когда следующий поезд?
+- Oh nein! Wann fährt denn den nächsten Zug?|хто? що? → der nächste|кто? что? → der nächste
+~ Oh no! When the next train leaves?|питання: does … leave|вопрос: does … leave
+! -|Toll, dann bist du ja bald zu Hause!|Great, so you'll be home soon!|Чудово, тоді ти скоро будеш удома!|Отлично, тогда ты скоро будешь дома!
+X Zu Hause? Ich habe mir nur einen Kaffee geholt, und der Zug war weg!|Home? I just went to get a coffee, and the train was gone!|Удома? Я лише пішов по каву, а потяга вже немає!|Дома? Я только пошёл за кофе, а поезда уже нет!
+S -|Erst um zweiundzwanzig Uhr vierzig! Und hier sitzen nur eine Katze und ich.|Not until ten forty tonight! And it's just me and a cat here.|Аж о двадцять другій сорок! І тут лише кішка та я.|Только в двадцать два сорок! И тут только кошка и я.
++ Soll ich dich mit dem Auto abholen?|Do you want me to pick you up?|Приїхати по тебе машиною?|Приехать за тобой на машине?
+- Soll ich dich mit das Auto abholen?|mit + Dativ: dem Auto|mit + Dativ: dem Auto
+~ Do you want that I pick you up?|want me to pick up|want me to pick up
+! -|Prima, dann fährt er ja in zwanzig Minuten.|Great, so it leaves in twenty minutes.|Чудово, то він їде вже за двадцять хвилин.|Отлично, так он едет уже через двадцать минут.
+X Nein, erst heute Nacht! Bis dahin bin ich ein Eiszapfen.|No, not until late tonight! I'll be an icicle by then.|Ні, аж уночі! Доти я стану бурулькою.|Нет, только ночью! К тому времени я стану сосулькой.
+S -|Das würdest du machen? Ich warte am Ausgang Süd, unter der großen Uhr.|You'd do that? I'll wait at the south exit, under the big clock.|Справді? Чекатиму біля південного виходу, під великим годинником.|Правда? Буду ждать у южного выхода, под большими часами.
++ Alles klar. In einer Stunde bin ich bei dir.|Got it. I'll be there in an hour.|Зрозуміло. Буду за годину.|Понятно. Буду через час.
+- Alles klar. In einer Stunde bin ich bei dich.|bei + Dativ: dir|bei + Dativ: dir
+~ Got it. I'll be there after an hour.|через годину → in an hour|через час → in an hour
+! -|Gut, dann komme ich direkt zum Gleis.|OK, I'll come straight to the platform.|Добре, тоді йду просто на платформу.|Хорошо, тогда иду прямо на платформу.
+X Am Gleis stehe ich aber nicht! Ich bin draußen, am Ausgang Süd.|But I won't be on the platform! I'll be outside, at the south exit.|Але на платформі мене не буде! Я надворі, біля південного виходу.|Но на платформе меня не будет! Я на улице, у южного выхода.
+S -|Du rettest mich! Ach ja: Die Katze sitzt jetzt auf meinem Koffer. Darf sie mit?|You're a lifesaver! Oh, and the cat's sitting on my suitcase now. Can she come, too?|Ти мене рятуєш! До речі, кішка вже сидить на моїй валізі. Можна її взяти?|Ты меня спасаешь! Кстати, кошка уже сидит на моём чемодане. Можно её взять?
++ Na gut, aber sie muss hinten sitzen.|All right, but she has to sit in the back.|Ну добре, але вона сидітиме ззаду.|Ну хорошо, но она будет сидеть сзади.
+- Na gut, aber sie muss hinten sitzt.|muss + sitzen|muss + sitzen
+~ All right, but she have to sit in the back.|she → has|she → has
+! -|Ja, der Koffer passt in mein Auto.|Yes, the suitcase will fit in my car.|Так, валіза влізе в мою машину.|Да, чемодан влезет в мою машину.
+X Der Koffer sowieso! Ich meine die Katze.|The suitcase, sure! I mean the cat.|Валіза — звісно! Я про кішку.|Чемодан — конечно! Я про кошку.
+Z Sie schnurrt! Das heißt wohl Ja. Bis gleich!|She's purring! I think that's a yes. See you soon!|Вона муркоче! Мабуть, це «так». До зустрічі!|Она мурлычет! Наверное, это «да». До встречи!
+N zug|22:40|10:40 p.m.|22:14|10:14 p.m.|20:40|8:40 p.m.
+N ort|Ausgang Süd|south exit|Ausgang Nord|north exit|Gleis 4|platform 4
+N wer|Jan + Katze|Jan + cat|Jan + Hund|Jan + dog|Jan + Freundin|Jan + girlfriend
+
+A 90:92|business-male-01:Herr Falk|Mr. Falk|власник квартири|хозяин квартиры|Хто свердлить уночі|Кто сверлит ночью|B1
+S -|Guten Abend, Falk hier, Ihr Vermieter. Die Nachbarn sagen, bei Ihnen wird nachts gebohrt!|Good evening, this is Mr. Falk, your landlord. The neighbors say you're drilling at night!|Добрий вечір, це Фальк, власник квартири. Сусіди кажуть, що у вас уночі свердлять!|Добрый вечер, это Фальк, хозяин квартиры. Соседи говорят, что у вас ночью сверлят!
++ Nachts schlafe ich. Vielleicht kommt das Geräusch aus dem Keller.|I sleep at night. Maybe the noise is coming from the basement.|Уночі я сплю. Може, цей звук іде з підвалу.|Ночью я сплю. Может, этот звук идёт из подвала.
+- Nachts schlafe ich. Vielleicht kommt das Geräusch aus den Keller.|aus + Dativ: dem Keller|aus + Dativ: dem Keller
+~ I sleep at night. Maybe the noise is come from the basement.|is + coming|is + coming
+! -|Stimmt, nachts bohrt es sich einfach schöner.|That's right, drilling is just nicer at night.|Так, уночі свердлити якось приємніше.|Да, ночью сверлить как-то приятнее.
+X Schöner? Frau Schulz ist aus dem Bett gefallen! Woher kommt denn der Lärm?|Nicer? Mrs. Schulz fell out of bed! So where is that noise coming from?|Приємніше? Пані Шульц упала з ліжка! То звідки ж цей шум?|Приятнее? Госпожа Шульц упала с кровати! Так откуда же этот шум?
+S -|Aus dem Keller? Da steht meine alte Waschmaschine! Haben Sie morgen um sechs Zeit?|The basement? My old washing machine is down there! Are you free tomorrow at six?|З підвалу? Там стоїть моя стара пралка! Маєте час завтра о шостій?|Из подвала? Там стоит моя старая стиральная машина! У вас есть время завтра в шесть?
++ Ja, ich arbeite morgen nur bis fünf Uhr.|Yes, I only work until five tomorrow.|Так, завтра я працюю лише до п’ятої.|Да, завтра я работаю только до пяти.
+- Ja, ich arbeite morgen nur bis fünf Uhren.|час на годиннику → Uhr|время на часах → Uhr
+~ Yes, I only working until five tomorrow.|I work, без -ing|I work, без -ing
+! -|Um sechs Uhr morgens? Da schlafe ich noch.|At six in the morning? I'll still be asleep.|О шостій ранку? Я ще спатиму.|В шесть утра? Я ещё буду спать.
+X Um sechs Uhr abends! Ich bin Vermieter, kein Bäcker.|Six in the evening! I'm a landlord, not a baker.|О шостій вечора! Я здаю квартири, а не печу булки.|В шесть вечера! Я сдаю квартиры, а не пеку булки.
+S -|Gut. Und noch etwas: Ab März kostet die Wohnung dreißig Euro mehr.|Good. And one more thing: starting in March, the rent goes up by thirty euros.|Добре. І ще одне: від березня квартира коштуватиме на тридцять євро більше.|Хорошо. И ещё одно: с марта квартира будет стоить на тридцать евро больше.
++ Könnten Sie mir das bitte schriftlich schicken?|Could you send me that in writing, please?|Чи не могли б ви надіслати мені це письмово?|Не могли бы вы прислать мне это письменно?
+- Könnten Sie mir das bitte schriftlich schickt?|könnten + schicken|könnten + schicken
+~ Could you sending me that in writing, please?|could + send|could + send
+! -|Dreißig Euro weniger? Das ist aber nett von Ihnen!|Thirty euros less? That's so nice of you!|На тридцять євро менше? Як це мило з вашого боку!|На тридцать евро меньше? Как это мило с вашей стороны!
+X Mehr, nicht weniger! So nett bin ich nun auch wieder nicht.|More, not less! I'm not that nice.|Більше, а не менше! Не такий уже я й милий.|Больше, а не меньше! Не такой уж я и милый.
+S -|Natürlich, der Brief kommt nächste Woche. Und was machen wir mit der Waschmaschine?|Of course, you'll get a letter next week. And what do we do about the washing machine?|Звісно, лист прийде наступного тижня. А що робити з пралкою?|Конечно, письмо придёт на следующей неделе. А что делать со стиральной машиной?
++ Wenn sie so laut ist, sollten wir sie ausschalten.|If it's that loud, we should turn it off.|Якщо вона така гучна, варто її вимкнути.|Если она такая громкая, стоит её выключить.
+- Wenn sie ist so laut, sollten wir sie ausschalten.|wenn → дієслово в кінці|wenn → глагол в конце
+~ If it's that loud, we should to turn it off.|should + turn|should + turn
+! -|Vielen Dank, ich habe schon eine Waschmaschine.|Thank you, but I already have a washing machine.|Дуже дякую, пралка в мене вже є.|Большое спасибо, стиральная машина у меня уже есть.
+X Das ist kein Geschenk! Sie macht Lärm, und das Haus schläft nicht.|It's not a gift! It's making noise, and nobody in the building can sleep.|Це не подарунок! Вона гримить, і весь будинок не спить.|Это не подарок! Она гремит, и весь дом не спит.
+Z Gute Idee. Bis morgen! Und verzeihen Sie mir die Sache mit dem Bohren.|Good idea. See you tomorrow! And sorry about the drilling thing.|Гарна думка. До завтра! І вибачте за історію зі свердлінням.|Хорошая мысль. До завтра! И простите за историю со сверлением.
+N uhr|morgen 18:00|tomorrow 6 p.m.|morgen 6:00|tomorrow 6 a.m.|heute 18:00|today 6 p.m.
+N ort|Keller|basement|Dachboden|attic|Küche|kitchen
+N geld|+30 € ab März|+€30 from March|+13 € ab März|+€13 from March|+30 € ab Mai|+€30 from May
+
+A 70:95|construction-male-02:Herr Baumann|Mr. Baumann|майстер з опалення|мастер по отоплению|Опалення, що стукає|Отопление, которое стучит|B2
+S -|Baumann, Heizung und Sanitär. Sie haben geschrieben, Ihre Heizung macht Geräusche. Was hören Sie denn?|Baumann Heating and Plumbing. You wrote that your heater's making noises. What do you hear?|Бауман, опалення й сантехніка. Ви писали, що батарея шумить. Що саме ви чуєте?|Бауман, отопление и сантехника. Вы писали, что батарея шумит. Что именно вы слышите?
++ Sie klopft, besonders nachts, und sie wird nicht warm.|It knocks, especially at night, and it doesn't get warm.|Вона стукає, особливо вночі, і не гріє.|Она стучит, особенно ночью, и не греет.
+- Sie klopft, besonders nachts, und er wird nicht warm.|die Heizung → sie|die Heizung → sie
+~ It knocks, especially at night, and it don't get warm.|it → doesn't|it → doesn't
+! -|Am liebsten Klassik, aber manchmal auch Jazz.|Mostly classical music, but sometimes jazz, too.|Найчастіше класику, але іноді й джаз.|Чаще всего классику, но иногда и джаз.
+X Ich auch! Aber was hören Sie aus der Heizung?|Me too! But what do you hear from the heater?|Я теж! Але що ви чуєте з батареї?|Я тоже! Но что вы слышите из батареи?
+S -|Dann ist wahrscheinlich Luft drin. Haben Sie die Luft schon rausgelassen?|Then there's probably air in it. Have you tried letting the air out?|Тоді там, мабуть, повітря. Ви вже пробували його випустити?|Тогда там, наверное, воздух. Вы уже пробовали его выпустить?
++ Nein, ich weiß nicht, wie das geht.|No, I don't know how to do that.|Ні, я не знаю, як це робиться.|Нет, я не знаю, как это делается.
+- Nein, ich weiß nicht, wie geht das.|непряме питання: wie das geht|косвенный вопрос: wie das geht
+~ No, I don't know how do that.|how + to do|how + to do
+! -|Ja, ich mache jeden Morgen das Fenster auf.|Yes, I open the window every morning.|Так, я щоранку відчиняю вікно.|Да, я каждое утро открываю окно.
+X Das ist gesund! Aber ich meine die Luft in der Heizung.|That's healthy! But I mean the air in the heater.|Це корисно! Але я про повітря в батареї.|Это полезно! Но я о воздухе в батарее.
+S -|Kein Problem. Ich komme am Mittwoch zwischen neun und elf. Passt das?|No problem. I'll come by on Wednesday morning between nine and eleven. Does that work?|Нічого страшного. Я прийду в середу між дев’ятою й одинадцятою. Підходить?|Ничего страшного. Я приду в среду между девятью и одиннадцатью. Подходит?
++ Ja, aber könnten Sie vorher kurz anrufen?|Yes, but could you call me before you come?|Так, але чи могли б ви перед тим зателефонувати?|Да, но могли бы вы перед этим позвонить?
+- Ja, aber könnten Sie vorher kurz rufen an?|könnten … anrufen — в кінці разом|könnten … anrufen — в конце вместе
+~ Yes, but could you call me before you will come?|before you come, без will|before you come, без will
+! -|Gut, dann warte ich am Mittwochabend auf Sie.|OK, I'll be waiting for you on Wednesday evening.|Добре, чекатиму на вас у середу ввечері.|Хорошо, буду ждать вас в среду вечером.
+X Am Vormittag! Abends repariere ich nur noch mein Abendessen.|In the morning! The only thing I fix in the evening is dinner.|Зранку! Увечері я ремонтую хіба що свою вечерю.|Утром! Вечером я ремонтирую разве что свой ужин.
+S -|Mache ich. Und stellen Sie bitte einen Eimer hin. Den größten, den Sie haben!|Will do. And please have a bucket ready. The biggest one you've got!|Гаразд. І поставте, будь ласка, відро. Найбільше, яке маєте!|Хорошо. И поставьте, пожалуйста, ведро. Самое большое, какое есть!
++ Einen Eimer? Muss ich mir Sorgen machen?|A bucket? Should I be worried?|Відро? Мені варто хвилюватися?|Ведро? Мне стоит волноваться?
+- Einen Eimer? Muss ich mich Sorgen machen?|sich Sorgen machen → mir|sich Sorgen machen → mir
+~ A bucket? Should I worried?|should + be worried|should + be worried
+! -|Gern. Trinken Sie den Kaffee mit Milch?|Sure. Do you take milk in your coffee?|Залюбки. Ви п’єте каву з молоком?|С удовольствием. Вы пьёте кофе с молоком?
+X Kaffee aus dem Eimer? So müde bin ich nicht! Der ist für das Wasser.|Coffee from a bucket? I'm not that tired! It's for the water.|Каву з відра? Не такий я й втомлений! Воно для води.|Кофе из ведра? Не настолько я устал! Оно для воды.
+Z Ach was! Beim letzten Mal war nur der Teppich nass. Bis Mittwoch!|Oh, no! Last time, only the carpet got wet. See you Wednesday!|Та ні! Минулого разу намок лише килим. До середи!|Да нет! В прошлый раз намок только ковёр. До среды!
+N uhr|Mi. 9–11 Uhr|Wed 9–11 a.m.|Mi. 19–21 Uhr|Wed 7–9 p.m.|Fr. 9–11 Uhr|Fri 9–11 a.m.
+N sache|Eimer|bucket|Teppich|carpet|Leiter|ladder
+N tel|ruft vorher an|will call first|schreibt vorher|will text first|kommt ohne Anruf|won't call first
+
+A 72:84|female-alt-02:Frau Becker|Mrs. Becker|незнайомий номер|незнакомый номер|Торт із конем|Торт с конём|B2|1
+S -|Endlich! Ich brauche bis Samstag eine Torte für achtzig Personen. Mit einem Pferd drauf!|Finally! I need a cake for eighty people by Saturday. With a horse on it!|Нарешті! Мені треба до суботи торт на вісімдесят людей. Із конем нагорі!|Наконец-то! Мне нужен к субботе торт на восемьдесят человек. С конём наверху!
++ Ich glaube, Sie haben sich verwählt. Hier ist keine Bäckerei.|I think you have the wrong number. This isn't a bakery.|Здається, ви помилилися номером. Це не пекарня.|Кажется, вы ошиблись номером. Это не пекарня.
+- Ich glaube, Sie haben sich verwählt. Hier ist kein Bäckerei.|die Bäckerei → keine|die Bäckerei → keine
+~ I think you have the wrong number. This not a bakery.|потрібне is: isn't|нужно is: isn't
+! -|Ein Pferd für achtzig Personen? Das reicht doch nie.|One horse for eighty people? That's never enough.|Один кінь на вісімдесят людей? Цього ж замало.|Один конь на восемьдесят человек? Этого же мало.
+X Aber das Pferd ist doch aus Zucker! Sie sind mir ja ein komischer Bäcker.|But the horse is made of sugar! You're a strange kind of bakery.|Але ж кінь із цукру! Дивна у вас якась пекарня.|Но конь же из сахара! Странная у вас какая-то пекарня.
+S -|Keine Bäckerei? Aber Sie klingen so nett! Kennen Sie wenigstens Herrn Krümel?|Not a bakery? But you sound so nice! Do you at least know Mr. Crumb?|Не пекарня? Але у вас такий приємний голос! Ви хоч пана Крюмеля знаєте?|Не пекарня? Но у вас такой приятный голос! Вы хоть господина Крюмеля знаете?
++ Nein, ich kenne niemanden, der so heißt.|No, I don't know anybody by that name.|Ні, я не знаю нікого з таким прізвищем.|Нет, я не знаю никого с такой фамилией.
+- Nein, ich kenne niemanden, der heißt so.|der … heißt — дієслово в кінці|der … heißt — глагол в конце
+~ No, I don't know nobody by that name.|одне заперечення → anybody|одно отрицание → anybody
+! -|Ja, Krümel habe ich genug, unter dem Tisch.|Sure, I have plenty of crumbs, under my table.|Так, крихт у мене досить, під столом.|Да, крошек у меня хватает, под столом.
+X Nein, Krümel ist sein Name! Er backt seit vierzig Jahren.|No, Crumb is his name! He's been baking for forty years.|Ні, Крюмель — це його прізвище! Він пече вже сорок років.|Нет, Крюмель — это его фамилия! Он печёт уже сорок лет.
+S -|Oje! Meine Enkelin heiratet, und ich habe die Nummer ohne Brille gelesen.|Oh dear! My granddaughter's getting married, and I read the number without my glasses.|Ой лишенько! Моя онука виходить заміж, а я читала номер без окулярів.|Ой, беда! Моя внучка выходит замуж, а я читала номер без очков.
++ Soll ich die richtige Nummer für Sie suchen?|Would you like me to find the right number for you?|Пошукати для вас правильний номер?|Поискать для вас правильный номер?
+- Soll ich die richtigen Nummer für Sie suchen?|die Nummer → die richtige|die Nummer → die richtige
+~ Would you like me find the right number for you?|like me + to find|like me + to find
+! -|Herzlichen Glückwunsch! Und wie heißt Ihr Mann?|Congratulations! And what's your husband's name?|Щиро вітаю! А як звати вашого чоловіка?|Сердечно поздравляю! А как зовут вашего мужа?
+X Doch nicht ich! Meine Enkelin heiratet. Ich bin dreiundachtzig!|Not me! It's my granddaughter's wedding. I'm eighty-three!|Та не я! Заміж виходить онука. Мені вісімдесят три!|Да не я! Замуж выходит внучка. Мне восемьдесят три!
+S -|Wie lieb! Wissen Sie was? Kommen Sie am Samstag doch auch! Um drei, im Schloss.|How sweet! You know what? Come on Saturday, too! At three, at the castle.|Як мило! Знаєте що? Приходьте в суботу теж! О третій, у замку.|Как мило! Знаете что? Приходите в субботу тоже! В три, в замке.
++ Wenn ich darf, komme ich sehr gern!|If that's OK, I'd love to come!|Якщо можна, прийду залюбки!|Если можно, приду с удовольствием!
+- Wenn darf ich, komme ich sehr gern!|wenn → дієслово в кінці|wenn → глагол в конце
+~ If that's OK, I'd love come!|I'd love + to come|I'd love + to come
+! -|Danke, aber ich möchte noch nicht heiraten.|Thanks, but I don't want to get married yet.|Дякую, але я ще не хочу одружуватися.|Спасибо, но мне пока рано вступать в брак.
+X Sie sollen ja nur Kuchen essen! Heiraten macht meine Enkelin.|You just have to eat cake! My granddaughter's doing the marrying.|Та вам треба лише їсти торт! Заміж виходить онука.|Да вам нужно только есть торт! Замуж выходит внучка.
+Z Dann sind es einundachtzig Personen! Ich bestelle ein größeres Pferd.|That makes eighty-one people! I'll order a bigger horse.|Тоді вже вісімдесят одна людина! Замовлю більшого коня.|Тогда уже восемьдесят один человек! Закажу коня побольше.
+N uhr|Sa. 15:00|Sat 3 p.m.|Sa. 13:00|Sat 1 p.m.|So. 15:00|Sun 3 p.m.
+N ort|Schloss|castle|Kirche|church|Bäckerei|bakery
+N wer|Enkelin heiratet|granddaughter's wedding|Tochter heiratet|daughter's wedding|Sohn heiratet|son's wedding

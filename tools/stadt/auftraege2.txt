@@ -387,3 +387,121 @@ H Das mache ich. Und wohin fährst du?|I will. And where are you going?|Так �
 ~ Downtown, to went shopping.|to + go|to + go
 P Danke für den Tipp! Hier, das schenke ich dir.|Thanks for the tip! Here, this is for you.|Дякую за пораду! Ось, дарую тобі.|Спасибо за совет! Вот, дарю тебе.
 Z Da kommt die nächste! Tschüss!|Here comes the next one! Bye!|А ось і наступний! Бувай!|А вот и следующий! Пока!
+# в файл tools/stadt/auftraege2.txt. V/U — приветствия; M идут парами: нечётная строка — перед остановкой 2, чётная — перед сюрпризом (остановка 3)
+V f|Hallo! In meinem Kopf ist Chaos!|Hi! My head is a mess!|Привіт! У голові суцільний безлад!|Привет! В голове сплошной бардак!
+V f|Ah, Rettung! Ich bin völlig sprachlos.|Ah, rescue! I'm completely speechless.|О, порятунок! Мені геть забракло слів.|О, спасение! У меня совсем кончились слова.
+V f|Guten Tag! Nicht wundern, ich übe gerade.|Hello! Don't mind me, I'm practicing.|Добрий день! Тут у мене тренування.|Добрый день! Тут у меня тренировка.
+V f|Na endlich jemand mit Ahnung!|Finally, someone who knows things!|Нарешті хтось тямущий!|Наконец кто-то толковый!
+V f|Hallöchen! Ich rede schon mit mir selbst.|Hi there! I'm already talking to myself.|Привітик! Я вже сама з собою розмовляю.|Приветик! Я уже сама с собой разговариваю.
+V f|Schönen Tag! Mein Gedächtnis macht Urlaub.|Good day! My memory is on vacation.|Гарного дня! Моя пам’ять у відпустці.|Хорошего дня! Моя память в отпуске.
+V f|Oh, hallo! Ich war gerade in Gedanken.|Oh, hi! I was lost in thought.|Ой, привіт! Я задумалася.|Ой, привет! Я задумалась.
+V f|Hurra, Besuch! Meine Wörter sind weg.|Hooray, company! My words are gone.|Ура, гості! А мої слова втекли.|Ура, гости! А мои слова сбежали.
+V f|Hallo, hallo! Ich brauche dringend Unterstützung!|Hello, hello! I urgently need backup!|Привіт-привіт! Терміново потрібна підмога!|Привет-привет! Срочно нужна подмога!
+V f|Wie gut, ich komme allein nicht weiter!|Oh good, I can't do this alone!|Як добре, сама я не впораюся!|Как хорошо, одна я не справлюсь!
+V f|Psst, ich habe schon wieder alles vergessen.|Psst, I forgot everything again.|Тсс, я знову все забула.|Тсс, я опять всё забыла.
+V f|Tag! Nicht erschrecken, ich suche nur Wörter.|Hi! Don't worry, I'm just hunting for words.|Вітаннячко! Без паніки, я просто шукаю слова.|Здрасьте! Без паники, я просто ищу слова.
+V f|Da bin ich aber froh! Allein ist langweilig.|I'm so glad! It's boring alone.|Яка я рада! Самій нудно.|Как я рада! Одной скучно.
+V f|Hallo! Heute bin ich etwas zerstreut.|Hi! I'm a little scatterbrained today.|Привіт! Сьогодні я трохи неуважна.|Привет! Сегодня я немного рассеянная.
+V f|Perfektes Timing! Ich verliere den Faden.|Perfect timing! I'm losing my train of thought.|Дуже вчасно! Я гублю нитку.|Очень вовремя! Я теряю нить.
+V f|Schön, ein freundliches Gesicht!|How nice, a friendly face!|Як приємно, привітне обличчя!|Как приятно, приветливое лицо!
+V f|Ach, hallo! Ich bin ein bisschen müde.|Oh, hi there! I'm a little tired.|О, привіт! Я трохи втомилася.|О, привет! Я немного устала.
+V f|Willkommen! Zusammen fallen uns alle Wörter ein.|Welcome! Together we'll remember every word.|Вітаю! Разом згадаємо всі слова.|Добро пожаловать! Вместе вспомним все слова.
+V f|Hey! Ich hatte schon auf Besuch gehofft.|Hey! I was hoping for a visitor.|Гей! А я так сподівалася на гостей.|Эй! А я так надеялась на гостей.
+V f|Guten Tag! Mein Wörterbuch ist spurlos verschwunden.|Hello! My dictionary has vanished without a trace.|Добрий день! Мій словник безслідно зник.|Добрый день! Мой словарь бесследно исчез.
+V f|Moment, ich sortiere kurz meine Gedanken.|One second, I'm sorting my thoughts.|Секундочку, упорядкую думки.|Секундочку, приведу мысли в порядок.
+V f|Entschuldigung, ich bin heute etwas nervös.|Sorry, I'm a bit nervous today.|Перепрошую, я сьогодні трохи хвилююся.|Прошу прощения, я сегодня немного волнуюсь.
+V f|Freut mich sehr! Es gibt viel zu tun.|So glad! There's lots to do.|Дуже рада! Роботи повно.|Очень рада! Дел полно.
+V f|Juhu, jetzt wird es lustig!|Yay, now it'll be fun!|Юху, зараз буде весело!|Юху, сейчас будет весело!
+V m|Tag! Ich bin nicht faul, nur vergesslich.|Hi! I'm not lazy, just forgetful.|Вітаю! Я не ледачий, просто забудькуватий.|Здрасьте! Я не ленивый, просто забывчивый.
+V m|Hallo! Ich glaube, mein Akku ist leer.|Hi! I think my battery is dead.|Привіт! Здається, мої батарейки сіли.|Привет! Кажется, мои батарейки сели.
+V m|Aha, Verstärkung! Das kommt wie gerufen.|Aha, reinforcements! Just what I needed.|Ага, підкріплення! Дуже до речі.|Ага, подкрепление! Очень кстати.
+V m|Guten Tag! Zwei Köpfe sind besser als einer.|Hello! Two heads are better than one.|Добрий день! Одна голова добре, а дві краще.|Добрый день! Одна голова хорошо, а две лучше.
+V m|Na so ein Glück, genau im richtigen Moment!|What luck, right at the perfect moment!|Оце пощастило, у найслушнішу мить!|Вот повезло, в самый нужный момент!
+V m|Hallo! Alle Namen habe ich durcheinandergebracht.|Hi! I've mixed up all the names.|Привіт! Я переплутав усі назви.|Привет! Я перепутал все названия.
+V m|Äh, hallo! Ich war kurz woanders.|Uh, hi! My mind was elsewhere.|Е-е, привіт! Я трохи відволікся.|Э-э, привет! Я немного отвлёкся.
+V m|Oh, Gesellschaft! Das freut mich.|Oh, company! That makes me happy.|О, компанія! Мені приємно.|О, компания! Мне приятно.
+V m|Schönen guten Tag! Sprechen ist heute schwer.|Good day! Talking is hard today.|Доброго дня! Говорити сьогодні важко.|Доброго дня! Говорить сегодня трудно.
+V m|Endlich! Ich rede seit Stunden mit Gegenständen.|Finally! I've been talking to objects for hours.|Нарешті! Я годинами розмовляю з речами.|Наконец-то! Я часами разговариваю с вещами.
+V m|Hallo! Keine Angst, ich bin nur verwirrt.|Hello! Don't worry, I'm just confused.|Привіт! Не страшно, я просто розгублений.|Привет! Не страшно, я просто растерян.
+V m|Willkommen im Club der Vergesslichen!|Welcome to the forgetful club!|Ласкаво просимо до клубу забудькуватих!|Добро пожаловать в клуб забывчивых!
+V m|Hey, gut! Ich brauche ein zweites Gehirn.|Hey, good! I need a second brain.|О, чудово! Мені потрібен ще один мозок.|О, отлично! Мне нужен ещё один мозг.
+V m|Hallihallo! Heute habe ich gute Laune.|Hey hey! I'm in a good mood today.|Салют! Настрій сьогодні чудовий.|Салют! Настроение сегодня отличное.
+V m|Guten Tag! Wer findet meine verlorenen Wörter?|Hello! Who can find my lost words?|Добрий день! Хто знайде мої загублені слова?|Добрый день! Кто найдёт мои потерянные слова?
+V m|Ach, gut! Ich wollte gerade verzweifeln.|Oh good! I was about to give up.|О, добре! Я вже мало не впав у відчай.|О, хорошо! Я уже почти отчаялся.
+V m|Nanu, so schnell Besuch?|Well, a visitor so soon?|Ого, гості так швидко?|Ого, гости так скоро?
+V m|Hallo! Ich bin heute kein großer Redner.|Hi! Not much of a talker today, sorry.|Привіт! Сьогодні з мене поганий оратор.|Привет! Сегодня из меня плохой оратор.
+V m|Herzlich willkommen! Hier ist Mitdenken gefragt.|A warm welcome! We need brains here.|Щиро вітаю! Тут треба думати разом.|Сердечно приветствую! Тут нужно думать вместе.
+V m|Puh, hallo! Was für ein Tag!|Phew, hi! What a day!|Ох, привіт! Ну й день!|Ох, привет! Ну и день!
+V m|Schön! Dann fangen wir gleich an.|Nice! Then let's get started.|Гарно! Тоді одразу й почнемо.|Прекрасно! Тогда сразу и начнём.
+V m|Oh, ertappt! Ich habe geträumt.|Oh, busted! I was daydreaming.|Ой, попався! Я замріявся.|Ой, попался! Я замечтался.
+V m|Hallo! Mein Kopf ist wie ein Sieb.|Hi! My memory is like a sieve.|Привіт! Голова як решето.|Привет! Голова как решето.
+V m|Na, das ist aber eine nette Überraschung!|Well, what a nice surprise!|Ну, оце приємна несподіванка!|Ну, вот это приятная неожиданность!
+U f|Da freue ich mich aber!|This makes me so happy!|Оце я рада!|Вот это я рада!
+U f|Schön, dass hier wieder etwas los ist!|Nice to have some life here again!|Гарно, що тут знову жваво!|Хорошо, что тут снова оживлённо!
+U f|Oh, gerade habe ich an Besuch gedacht!|Oh, I was just thinking about visitors!|Ой, я саме думала про гостей!|Ой, я как раз думала о гостях!
+U f|Willkommen! Es hat sich viel getan.|Welcome! A lot has happened.|Вітаю! Тут багато новин.|Добро пожаловать! Тут много новостей.
+U f|So schnell sieht man sich wieder!|We meet again so soon!|Як швидко ми знову бачимося!|Как скоро мы снова видимся!
+U f|Ich habe gehofft, dass jemand kommt!|I was hoping someone would come!|Я сподівалася, що хтось прийде!|Я надеялась, что кто-то придёт!
+U f|Hallo! Heute machen wir etwas Neues.|Hi! Today we'll do something new.|Привіт! Сьогодні буде щось новеньке.|Привет! Сегодня будет кое-что новенькое.
+U f|Wie schön! Zu zweit macht alles mehr Spaß.|How lovely! Everything's more fun together.|Як гарно! Удвох усе веселіше.|Как чудесно! Вдвоём всё веселее.
+U f|Ah, da kommt ja meine Hilfe!|Ah, here comes my helper!|А, ось і моя підмога!|А, вот и моя подмога!
+U f|Guten Tag! Es ist viel liegen geblieben.|Hello! There's a lot left to do.|Добрий день! Справ назбиралося чимало.|Добрый день! Дел накопилось немало.
+U f|Grüße! Hier geht es gleich weiter.|Greetings! We'll pick up right here.|Вітання! Зараз продовжимо.|Приветствую! Сейчас продолжим.
+U f|Immer wieder gern gesehen!|Always a welcome sight!|Таким гостям тут завжди раді!|Таким гостям тут всегда рады!
+U f|Oh, wie nett! Ich mache gerade Pause.|Oh, how nice! I'm just taking a break.|О, як мило! У мене саме перерва.|О, как мило! У меня как раз перерыв.
+U f|Hallo! Ich bin heute richtig gut drauf.|Hi! I'm in a really great mood.|Привіт! Я сьогодні в чудовому гуморі.|Привет! Я сегодня в отличном настроении.
+U f|Zweite Runde? Ich bin dabei!|Round two? Count me in!|Друге коло? Я за!|Второй круг? Я за!
+U f|Ach, was für eine Freude!|Oh, what a joy!|Ах, яка радість!|Ах, какая радость!
+U f|Endlich jemand zum Reden!|Finally, someone to talk to!|Нарешті є з ким поговорити!|Наконец-то есть с кем поговорить!
+U f|Huch, hab ich mich erschrocken! Hallo!|Oh, that startled me! Hello!|Ой, я аж злякалася! Привіт!|Ой, я даже испугалась! Привет!
+U f|Hallo noch mal! Wo waren wir stehen geblieben?|Hello again! Where did we leave off?|Ще раз привіт! На чому ми спинилися?|Ещё раз привет! На чём мы остановились?
+U f|Das trifft sich gut, ich brauche Rat.|Good timing, I could use some advice.|Дуже доречно, мені потрібна порада.|Очень кстати, мне нужен совет.
+U f|Na, neugierig? Ich auch!|So, curious? Me too!|Що, вже цікаво? Мені теж!|Что, уже любопытно? Мне тоже!
+U f|Freut mich! Hier ist alles beim Alten.|Good to see you! Everything's the same here.|Дуже приємно! Тут усе по-старому.|Очень приятно! Тут всё по-старому.
+U f|Hallo! Bitte nicht auf das Chaos achten.|Hi! Please ignore the mess.|Привіт! На безлад не зважаємо.|Привет! На беспорядок не обращаем внимания.
+U f|Treue Gäste sind mir die liebsten!|Loyal guests are my favorite!|Найбільше люблю вірних гостей!|Больше всего люблю верных гостей!
+U m|Na, auch wieder unterwegs?|Well, out and about again?|Ну що, знову в дорозі?|Ну что, снова в пути?
+U m|Hallo! Der Kaffee ist leider alle.|Hi! We're out of coffee, sadly.|Привіт! Кава, на жаль, скінчилася.|Привет! Кофе, к сожалению, закончился.
+U m|Gut, gut! Dann legen wir los.|Good, good! Then let's get going.|Добре, добре! Тоді до справи.|Хорошо, хорошо! Тогда за дело.
+U m|Oh, mein Lieblingsbesuch!|Oh, my favorite visitor!|О, улюблені гості!|О, любимые гости!
+U m|Guten Tag! Arbeit gibt es genug.|Hello! There's plenty of work.|Добрий день! Роботи вистачає.|Добрый день! Работы хватает.
+U m|Hallo! Mir war schon langweilig.|Hi! I was getting bored.|Привіт! А я вже нудьгував.|Привет! А я уже скучал.
+U m|Wer kommt denn da? Herzlich willkommen!|Who do we have here? Welcome!|Хто це до нас? Ласкаво просимо!|Кто это к нам? Добро пожаловать!
+U m|Nur keine Scheu, hier beißt niemand!|Don't be shy, nobody bites here!|Без церемоній, тут ніхто не кусається!|Без церемоний, тут никто не кусается!
+U m|Tag! Alles wie immer, nur lauter.|Hi! Same as always, just louder.|Вітаю! Усе як завжди, тільки гучніше.|Здрасьте! Всё как обычно, только громче.
+U m|Prima, jetzt sind wir wieder komplett!|Great, the team's complete again!|Чудово, команда знову в зборі!|Отлично, команда снова в сборе!
+U m|Ich habe mich schon gefragt, wer kommt.|I was wondering who'd show up.|А я все гадав, хто ж прийде.|А я всё гадал, кто же придёт.
+U m|Hallo! Heute bin ich besser vorbereitet.|Hi! I'm better prepared today.|Привіт! Сьогодні я підготувався краще.|Привет! Сегодня я подготовился лучше.
+U m|Zum Glück! Ohne Publikum macht es keinen Spaß.|Thank goodness! It's no fun without an audience.|На щастя! Без глядачів нецікаво.|К счастью! Без зрителей неинтересно.
+U m|Na, dann machen wir mal weiter!|Well, let's carry on then!|Ну, тоді продовжуймо!|Ну, тогда продолжаем!
+U m|Oh, hallo! Ich tue nur so beschäftigt.|Oh, hi! I'm only pretending to be busy.|О, привіт! Я лише вдаю, що зайнятий.|О, привет! Я только делаю вид, что занят.
+U m|Guten Tag! Ohne Eile, alles mit der Ruhe.|Hello! No hurry, let's take it easy.|Добрий день! Без поспіху, усе спокійно.|Добрый день! Без спешки, всё спокойно.
+U m|Respekt, so viel Ausdauer!|Impressive, such stamina!|Респект, оце витримка!|Респект, вот это выдержка!
+U m|Ha, ich wusste es! Besuch!|Ha, I knew it! A visitor!|Ха, так я і знав! Гості!|Ха, так я и знал! Гости!
+U m|Ich freue mich. Das sieht man nur nicht.|I'm happy. It just doesn't show.|Я радий. Просто по мені не видно.|Я рад. Просто по мне не видно.
+U m|Hallo! Es gibt wieder etwas zu erzählen.|Hi! I've got stories to tell again.|Привіт! Знову є що розповісти.|Привет! Снова есть что рассказать.
+U m|Moment, ich räume nur schnell auf.|One moment, let me tidy up quickly.|Хвилинку, тільки швидко приберу.|Минутку, только быстро приберу.
+U m|Hallo! Die Welt ist doch klein.|Hi! It's a small world, isn't it?|Привіт! Світ таки тісний.|Привет! Мир всё-таки тесен.
+U m|Bestens! Genau jetzt habe ich Zeit.|Excellent! I have time right now.|Чудово! Саме зараз маю час.|Отлично! Как раз сейчас есть время.
+U m|Aha, der Tag ist gerettet!|Aha, the day is saved!|Ага, день врятовано!|Ага, день спасён!
+M Die erste Station war prima. Weiter zur zweiten!|Stop one went great. On to number two!|Перша зупинка — чудово. Далі друга!|Первая остановка — отлично. Дальше вторая!
+M Psst, das nächste Ziel ist geheim.|Psst, our next destination is a secret.|Тсс, куди тепер — таємниця.|Тсс, куда теперь — секрет.
+M Noch fit? Dann auf zur nächsten Station!|Still going strong? Then on to the next stop!|Сили ще є? Тоді до наступної зупинки!|Силы ещё есть? Тогда к следующей остановке!
+M Das Beste kommt zum Schluss!|We saved the best for last!|Найкраще — наостанок!|Лучшее — напоследок!
+M Bald ist Halbzeit, nicht schlappmachen!|Almost halfway, no giving up now!|Скоро половина, не здаємося!|Скоро половина, не сдаёмся!
+M Letzte Station! Ich verrate nichts.|Last stop! I'm not telling.|Остання зупинка! Я нічого не скажу.|Последняя остановка! Я ничего не скажу.
+M An der zweiten Station braucht jemand Hilfe.|Someone needs help at the second stop.|На другій зупинці комусь потрібна допомога.|На второй остановке кому-то нужна помощь.
+M Ich platze gleich vor Neugier!|I'm bursting with curiosity!|Я зараз лусну від цікавості!|Я сейчас лопну от любопытства!
+M Station zwei ist kurz, versprochen!|Stop two is short, I promise!|Друга зупинка коротка, обіцяю!|Вторая остановка короткая, обещаю!
+M Die dritte Station kenne ich selbst nicht.|Even I don't know stop three.|Третю зупинку я й сама не знаю.|Третью остановку я и сама не знаю.
+M Jetzt besuchen wir jemanden, der Wörter vergisst.|Next, we're visiting someone who forgets words.|Зараз завітаємо до того, хто забуває слова.|Сейчас заглянем к тому, кто забывает слова.
+M Augen auf, jetzt wird es spannend!|Eyes open, it's getting exciting!|Пильнуймо, зараз буде цікаво!|Смотрим в оба, сейчас будет интересно!
+M Mein Plan sagt: Nummer zwei ist dran.|My plan says: number two is up.|Мій план каже: черга номера два.|Мой план говорит: очередь номера два.
+M Am Ende wartet noch ein Geschenk.|There's a gift waiting at the end.|Наприкінці ще чекає подарунок.|В конце ещё ждёт подарок.
+M Ich kenne da noch eine nette Adresse.|I know another nice address.|Знаю ще одну приємну адресу.|Знаю ещё один приятный адрес.
+M Zum Abschluss habe ich etwas Besonderes.|I've got something special to finish with.|На завершення в мене дещо особливе.|На завершение у меня кое-что особенное.
+M Weiter, weiter, solange die Beine wollen!|Onward, as long as our legs agree!|Далі, далі, поки ноги несуть!|Дальше, дальше, пока ноги несут!
+M Jemand wartet schon auf uns. Aber wer?|Someone's already waiting for us. But who?|Хтось уже чекає на нас. Але хто?|Кто-то уже ждёт нас. Но кто?
+M Eins geschafft, zwei fehlen noch.|One down, two to go.|Одна є, лишилося дві.|Одна есть, осталось две.
+M Noch ein Abenteuer, dann ist Feierabend!|One more adventure, then we're done!|Ще одна пригода — і відпочинок!|Ещё одно приключение — и отдых!
+B 86:das Gemälde|.06

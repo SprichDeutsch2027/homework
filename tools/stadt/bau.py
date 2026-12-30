@@ -222,6 +222,13 @@ for tl in PL: json.dump(PL[tl],open(R+f'stadt/t/{tl}/plausch.json','w'),ensure_a
 os.makedirs(R+'stadt/w',exist_ok=True);DD={(c['id'],d[0]):(c['ort'],d) for c in X2 if c['tl']=='de' for d in c['d']}
 def schnitt(name,ort,u,v,b):
     im=cv2.imread(R+f'stadt/o/{ort}.webp');H,W=im.shape[:2];q=int(b*W);x,y=int(u*W),int(v*H);x=min(max(x,q),W-q);y=min(max(y,q),H-q);cv2.imwrite(R+f'stadt/w/{name}.webp',cv2.resize(im[y-q:y+q,x-q:x+q],(220,220),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,80])
+U_=R+'stadt/o/umriss/'
+def halb(ort,u,v):   # рамка вещи по её контуру (umriss.py): середина и полуширина
+    try:
+        m=cv2.imread(U_+ort+'.png',cv2.IMREAD_UNCHANGED);m=m[...,0] if m.ndim>2 else m;P=json.load(open(U_+'i.json'))[ort];i=min(range(len(P)),key=lambda i:abs(P[i][0]-u)+abs(P[i][1]-v))
+        if abs(P[i][0]-u)+abs(P[i][1]-v)>.02: return u,v,.05
+        ys,xs=(m==i+1).nonzero();H,W=m.shape;x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max();return (x0+x1)/2/W,(y0+y1)/2/H,min(.2,max(.026,max(x1-x0,y1-y0)/2/W*1.18))
+    except Exception: return u,v,.05
 name=lambda w:re.sub(r'[^a-z]','',w.split(' ',1)[1].lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss'))
 WA=[];ENW={(c['id'],DE[c['id']]['d'][i][0]):e[0] for c in X2 if c['tl']=='en' for i,e in enumerate(c['d'])}
 json.dump({**{t['id']:t['name'] for t in json.load(open(R+'words/data_en/meta.json'))['topics']},**{i+101:l.strip() for i,l in enumerate(open(R+'tools/stadt/namen_en.txt',encoding='utf8'))}},open(R+'stadt/t/en/namen.json','w'),ensure_ascii=False,separators=(',',':'))
@@ -231,8 +238,11 @@ for l in open(R+'tools/stadt/waren.txt',encoding='utf8'):
 for r in BILD: t,w=r[0].split(':');o,d=DD[(int(t),w)];schnitt(name(w),o,d[3],d[4],float(r[1]))
 for a in A:
     if a['bild']: t,w=a['bild'].split(':');o,d=DD[(int(t),w)];os.path.exists(R+f'stadt/w/{name(w)}.webp') or schnitt(name(w),o,d[3],d[4],.045);a['bild']=name(w)
-    for x in [x for h in a['halt'] for s in h['s'] if s[0] in 'NKWF' for x in [s[2] if s[0] in 'FW' else s[1]]]:
-        if not os.path.exists(R+f'stadt/w/{name(x)}.webp'): print('нет картинки вещи',x)
+    for h_,x in [(h['ort'],x) for h in a['halt'] for s in h['s'] if s[0] in 'NKWF' for x in [s[2] if s[0] in 'FW' else s[1]]]:
+        if not os.path.exists(R+f'stadt/w/{name(x)}.webp'):   # вырезать по контуру: сначала из этого места, иначе из любого
+            K=[(o,d) for (i,w),(o,d) in DD.items() if w==x];K.sort(key=lambda k:k[0]!=h_)
+            if K: schnitt(name(x),K[0][0],*halb(K[0][0],K[0][1][3],K[0][1][4]));print('вырезано',x,K[0][0])
+            else: print('нет картинки вещи',x)
     tl=a.pop('tl',None) or('en' if a['id']>100 else 'de');a['dinge']={x:[name(x),*next(d[1:3] for (i,w),(o,d) in DD.items() if w==x)] for x in {s[2] if s[0] in 'FW' else s[1] for h in a['halt'] for s in h['s'] if s[0] in 'FWNK'}}
     if tl=='en':
         en=lambda x:next(e for (i,w),e in ENW.items() if w==x);a['dinge']={en(x):[*y,x] for x,y in a['dinge'].items()}
@@ -411,6 +421,10 @@ for fn in('rede1','rede2','rede3'):
 for tl in RD:
     assert len(RD[tl]['t'])==200 and all(len(x['a'])==3 for x in RD[tl]['t'].values()),[k for k,x in RD[tl]['t'].items() if len(x['a'])!=3]
     json.dump(RD[tl],open(R+f'stadt/t/{tl}/rede.json','w'),ensure_ascii=False,separators=(',',':'))
+I=json.load(open(R+'stadt/t/index_.json'))
+for tl in RD:
+    for v in 'fm': I['weg'][tl][v+'1']=[x for x in RD[tl]['s']['g'+v] if '?' not in x[0]]   # первый визит на урок
+json.dump(I,open(R+'stadt/t/index_.json','w'),ensure_ascii=False,separators=(',',':'))
 # своя жизнь героя (leben1–4.txt)
 LB={tl:{'g':{},'w':{}} for tl in('de','en')}
 for fn in('leben1','leben2','leben3','leben4','leben5'):
@@ -547,6 +561,89 @@ for n,l in enumerate(open(R+'tools/stadt/extra.txt',encoding='utf8'),1):
 for tl in XT:
     for z in XT[tl]['b']+XT[tl]['g']: assert z.get('z') and len(z['s'])==(4 if 'p' in z else 5) and all(sorted(a[0] for a in s['a'])==[0,1,2] and len({a[1] for a in s['a']})==3 and 'x' in s for s in z['s']) and ('p' not in z or z['p']+sum(s.get('p',0) for s in z['s'])>0),(tl,z['wer'])
     json.dump(XT[tl],open(R+f'stadt/t/{tl}/extra.json','w'),ensure_ascii=False,separators=(',',':'))
+# «Поправь Бена» и «Звонок» (extra2.txt) → stadt/t/<язык>/extra2.json
+XT2={tl:{'p':{},'b':[],'a':[]} for tl in('de','en')};x_=None
+def fehl_(tl,r,s,n):
+    m=re.fullmatch(r'(.*?)\[([^\]]+)\](.*)',r[0]);assert m,('extra2',n,r[0]);v,k,h=m.groups();k=k.split('=');f=k[0].split(' ');i=next((i for i,w in enumerate(f) if w[0]=='*'),0)
+    assert len(k)==4 and len(set(k))==4 and (len(f)==1 or '*' in k[0]) and v+k[1]+h==s,('extra2',n,v+k[1]+h,s);return {'v':v,'f':k[0].replace('*',''),'i':i,'o':k[1:],'h':h,'y':r[1],'g':[r[2:4],r[4:6]]}
+for n,l in enumerate(open(R+'tools/stadt/extra2.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|')
+    if k in 'BA': art_=k;md,nd=r[1].split(':');v2='f' if 'female' in md else 'm';assert os.path.exists(R+f'stadt/p/{md}.glb'),md
+    soll={'P':5,'B':5,'A':len(r) if len(r) in(8,9) else 8,'E':4,'S':4 if art_=='B' else 5,'+':4,'-':6 if art_=='B' else 3,'~':6 if art_=='B' else 3,'!':5,'X':4,'R':4,'Z':4,'N':7}[k] if k!='P' else 5
+    assert len(r)==soll,('extra2',n,len(r),l[:70])
+    if k in 'BA':
+        x_={}
+        for tl in XT2: x_[tl]={'o':int(r[0].split(':')[0]),'th':int(r[0].split(':')[-1]),'wer':[md,nd if tl=='de' else r[2]],'s':[]};XT2[tl][k.lower()].append(x_[tl]);x_[tl].update({'n':r[3:5]} if k=='B' else {'r':r[3:5],'n':r[5:7],'lv':r[7],'q':[],**({'u':1} if len(r)>8 else {})})
+        if k=='A': assert os.path.exists(R+f'stadt/w/p-{md}.webp'),md
+        continue
+    for tl,f in(('de',D_),('en',E_)):
+        if k=='P': XT2[tl]['p'][r[0]]=f(r[1:]);T.append([tl,'m',f(r[1:])[0]]);continue
+        z=x_[tl]
+        if k in 'ERZ': z[k.lower()]=f(r);T.append([tl,'m' if k=='E' or k=='Z' and art_=='B' else v2,f(r)[0]])
+        elif k=='S' and art_=='B': z['s'].append({'t':f(r)});T.append([tl,'m',f(r)[0]])
+        elif k=='S': z['s'].append({'t':f(r[1:]),'a':[]});T.append([tl,v2,f(r[1:])[0]])
+        elif k in '-~':
+            if k!=('-' if tl=='de' else '~'): continue
+            if art_=='B': z['s'][-1].update(fehl_(tl,r,z['s'][-1]['t'][0],n))
+            else: z['s'][-1]['a'].append([0,r[0],'','',r[1],r[2]])
+        elif k=='+': z['s'][-1]['a'].append([1,*f(r)]);T.append([tl,'f',f(r)[0]])
+        elif k=='!': z['s'][-1]['a'].append([2,*f(r[1:])]);T.append([tl,'f',f(r[1:])[0]])
+        elif k=='X': z['s'][-1]['x']=f(r);T.append([tl,v2,f(r)[0]])
+        elif k=='N': j=0 if tl=='de' else 1;z['q'].append([r[0],[r[1+j],r[3+j],r[5+j]]])
+for tl in XT2:
+    assert len(XT2[tl]['p'])==3 and all('e' in z and 'r' in z and 'z' in z and len(z['s'])==3 and all('o' in s for s in z['s']) for z in XT2[tl]['b']),tl
+    for z in XT2[tl]['a']: assert z.get('z') and len(z['s'])==4 and len(z['q'])==3 and all(sorted(a[0] for a in s['a'])==[0,1,2] and len({a[1] for a in s['a']})==3 and 'x' in s for s in z['s']) and all(len(set(q[1]))==3 for q in z['q']),(tl,z['wer'])
+    json.dump(XT2[tl],open(R+f'stadt/t/{tl}/extra2.json','w'),ensure_ascii=False,separators=(',',':'))
+# «Веди меня» и «Опиши прохожего» (extra3.txt) → stadt/t/<язык>/extra3.json
+X3={tl:{'f':{'o':{},'w':{},'u':{},'r':[]},'b':{'l':{},'c':[],'d':[],'n':{},'k':{},'m':{},'g':[]}} for tl in('de','en')};s3={};bei3=[];o3={}
+def T3(tl,v,t):
+    for w in(('f','m') if v=='b' else (v,)): T.append([tl,w,t])
+def nie3(np,k): return {'de':(f'Dann ist es nicht {np[0]}.',f'Und {np[0]} auch nicht.'),'en':(f"Then it's not {np[1]}.",f"And it's not {np[1]} either."),'uk':(f'Тоді це не {np[2]}.',f'І {np[2]} теж не підходить.'),'ru':(f'Тогда это не {np[3]}.',f'И {np[3]} тоже не подходит.')}[k]
+for n,l in enumerate(open(R+'tools/stadt/extra3.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');soll={'O':(6,9),'W':(5,),'U':(6,13),'R':(7,),'I':(4,),'S':(1,),'+':(4,),'=':(5,),'-':(3,),'~':(3,),'Z':(4,),'V':(10,),'L':(5,),'C':(4,),'D':(4,),'N':(7,11),'K':(5,),'M':(9,),'G':(3,)}[k];assert len(r) in soll,('extra3',n,len(r),l[:80])
+    for tl,z in(('de',0),('en',1)):
+        F3=lambda a:[a[z],a[2],a[3]];XF,XB=X3[tl]['f'],X3[tl]['b']
+        if k=='O': XF['o'][r[0]]=[*map(float,r[1:5]),F3(r[5:]) if len(r)>6 else 0]
+        elif k=='W': XF['w'][r[0]]=F3(r[1:]);T3(tl,'b',r[1+z])
+        elif k=='U':
+            a=[r[1],r[2]] if not z else [r[3],r[3]];XF['u'][r[0]]={'t':[[x,r[4],r[5]] for x in a],**({'e':[[x,*(r[8:10] if not z else r[11:13])] for x in (r[6:8] if not z else [r[10]]*2)]} if len(r)>6 else {})}
+            for x in dict.fromkeys(a): T3(tl,'f',x)
+        elif k=='R':
+            if not z: assert r[3] in('du','Sie')
+            von,di=r[0].split(':');m3,nd=r[1].split(':');s3[tl]={'v':von,'g':di,'wer':[m3,nd if not z else r[2]],'sie':int(r[3]=='Sie'),'n':r[4:6],'s':[],'st':'f' if 'female' in m3 else 'm'};XF['r'].append(s3[tl])
+        elif k in 'IZ': s3[tl][k.lower()]=F3(r);T3(tl,s3[tl]['st'],r[z])
+        elif k=='S': p3,di=r[0].split(':');s3[tl]['s'].append({'p':p3,'g':di,'k':[]})
+        elif k=='+': s3[tl]['s'][-1]['j']=F3(r);T3(tl,'f',r[z])
+        elif k=='=':
+            assert (r[0] in XF['o'] and XF['o'][r[0]][4]),('куда?',n,r[0]);s3[tl]['s'][-1]['k'].append([r[0],F3(r[1:])]);T3(tl,'f',r[1+z]);T3(tl,s3[tl]['st'],XF['o'][r[0]][4][0])
+        elif k==('-' if not z else '~'): s3[tl]['s'][-1]['e']=r
+        elif k=='V': b3=[x.strip() for x in r[z].split(' / ')];s3[tl]['v2']={'b':b3,'t':[' '.join(b3),r[2],r[3]],'x':r[4:7] if not z else r[7:10]};T3(tl,'f',' '.join(b3))
+        elif k=='L': XB['l'][r[0]]=F3(r[1:]);T3(tl,'f',r[1+z])
+        elif k in 'CD': XB[k.lower()].append(F3(r));T3(tl,'f' if k=='C' else 'b',r[z])
+        elif k=='N':
+            XB['n'][r[0]]={'k':r[1].split(','),'h':r[2],'n':[[[nie3(q,x)[i] for x in(tl,'uk','ru')] for i in(0,1)] for q in(r[3:7],r[7:]) if q]}
+            for q in XB['n'][r[0]]['n']:
+                for a in q: T3(tl,'f',a[0])
+        elif k=='K': XB['k'][r[0]]=F3(r[1:])
+        elif k=='M':
+            t=r[1+z];i,j=t.index('['),t.index(']');o_=t[i+1:j].split('/');assert len(o_)==3 and len(set(o_))==3,(n,t);XB['m'][r[0]]={'a':t[:i],'b':t[j+1:],'o':o_,'t':[t[:i]+o_[0]+t[j+1:],r[3],r[4]],'w':r[5:7] if not z else r[7:9]};T3(tl,'f',t[:i]+o_[0]+t[j+1:])
+        elif k=='G': XB['g'].append([r[0].split(','),r[1].split(','),r[2]])
+for tl in X3:
+    XF,XB=X3[tl]['f'],X3[tl]['b']
+    for a in XF['r']:
+        assert a.get('i') and a.get('z') and a.get('v2') and 3<=len(a['s'])<=4 and a['v'] in XF['o'],a['wer']
+        for s in a['s']: assert s['p'] in XF['o'] and len(s['k'])==2 and 'j' in s and len({s['j'][0],s['e'][0],*(x[1][0] for x in s['k'])})==4,(tl,s)
+    for L3,Z3,k3 in XB['g']:
+        assert len(L3)==5 and set(Z3)<=set(L3)
+        for p in L3: assert p in XB['n'] and os.path.exists(R+f'stadt/p/{p}.glb'),p
+        for p in Z3:
+            g3='f' if 'female' in p else 'm';assert k3 in XB['n'][p]['k'],(p,k3)
+            for v3 in 'ab': assert f'{k3} {g3} {v3}' in XB['m'] and f"{XB['n'][p]['h']} {g3} {v3}" in XB['m'],(p,k3,v3)
+    json.dump(X3[tl],open(R+f'stadt/t/{tl}/extra3.json','w'),ensure_ascii=False,separators=(',',':'))
 # фразы у кассы: верные из KARTE_ в stadt.js
 q=open(R+'stadt/stadt.js',encoding='utf8').read();i=q.index('const KARTE_=');k=q.index('KARTE_E=',i);e=q.index('kl_=',k)
 T+=[[l,'f',m] for l,z in(('de',q[i:k]),('en',q[k:e])) for m in re.findall(r"\w+:\[\['([^']+)'",z)]
