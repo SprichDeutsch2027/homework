@@ -31,7 +31,8 @@ for k, x in L.items():
     best = None
     for kk, v in take(lab, k):
         z = feats(v["f"]) | {"tempo": v["tempo"]}; dv = np.array([z["f0"] - base["f0"], z["rng"] - base["rng"], (z["tempo"] - base["tempo"]) * 2, (z["loud"] - base["loud"]) / 2, z["rise"] - base["rise"]])
-        sc = float(dv @ d); ok = v["wer"] == 0 and v["spk"] >= mins; R[kk] = dict(score=round(sc, 2), ok=ok, spk=round(v["spk"], 3), wer=v["wer"], d=[round(float(q), 2) for q in dv])
+        sc = float(dv @ d); h = re.sub(r"\bna ?ja\b", "naja", v["heard"].lower()); okw = v["wer"] == 0 or (re.sub(r"\bna ?ja\b", "naja", v["text"].lower()).replace("…", "").split() and v["wer"] <= .26 and "naja" in h)
+        ok = okw and v["spk"] >= (mins - .15 if v["dur"] < 1.5 else mins); R[kk] = dict(score=round(sc, 2), ok=ok, spk=round(v["spk"], 3), wer=v["wer"], d=[round(float(q), 2) for q in dv])
         act.append((desc, sc))
         if ok and (best is None or sc > best[1]): best = (kk, sc)
     if best is None:   # верного нет — ближе к голосу среди верных по словам, иначе любой

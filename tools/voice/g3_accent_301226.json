@@ -1,0 +1,58 @@
+{
+"g3_ref/v4/ref_en_f.wav": {
+"cos_us": 0.742,
+"top": "us",
+"p_top": 1.0,
+"p_us": 1.0,
+"p_canada": 0.0
+},
+"g3_ref/v2/ref_en_m.wav": {
+"cos_us": 0.704,
+"top": "us",
+"p_top": 1.0,
+"p_us": 1.0,
+"p_canada": 0.0
+},
+"g3_ref/v5/ref_en_f.wav": {
+"cos_us": 0.658,
+"top": "us",
+"p_top": 1.0,
+"p_us": 1.0,
+"p_canada": 0.0
+},
+"g3_ref/v5/ref_en_m.wav": {
+"cos_us": 0.728,
+"top": "us",
+"p_top": 0.997,
+"p_us": 0.997,
+"p_canada": 0.003
+},
+"g3_ref/vxe_m1/ref_en_m.wav": {
+"cos_us": 0.78,
+"top": "us",
+"p_top": 1.0,
+"p_us": 1.0,
+"p_canada": 0.0
+},
+"g3_ref/vxe_m2/ref_en_m.wav": {
+"cos_us": 0.704,
+"top": "us",
+"p_top": 1.0,
+"p_us": 1.0,
+"p_canada": 0.0
+},
+"g3_ref/vxe_efl0_0/ref_en_f.wav": {
+"cos_us": 0.796,
+"top": "us",
+"p_top": 1.0,
+"p_us": 1.0,
+"p_canada": 0.0
+},
+"g3_ref/vxe_efl2_1/ref_en_f.wav": {
+"cos_us": 0.707,
+"top": "us",
+"p_top": 1.0,
+"p_us": 1.0,
+"p_canada": 0.0
+}
+}
