@@ -30,11 +30,11 @@ with sync_playwright() as p:
             nx.click(); g.wait_for_timeout(700)
     N=s0.locator('.fx-st').count(); bk=s0.locator('.fx-bk'); nx=s0.locator('.fx-nx'); shot(); h()
     ck(not bk.is_visible(),'на первом шаге «назад» нет'); ck(s0.locator('.fx-st.now .fx-tk').count()==1,'вопрос задаёт собеседник',now()); ck(g.locator('p.fx-say').count()==3,'карточек три',g.locator('p.fx-say').count()); ck(s0.locator('.fx-st.qa').count()==3 and N==4,'внутри три вопроса и «всё вместе»',N); ck(all(x.strip().endswith('?') for x in s0.evaluate("p=>[...p.querySelectorAll('.fx-st.qa .fx-bc')].map(e=>e.textContent)")),'каждый шаг — вопрос'); ck(okb.count()==0 and wi.count()==1,'слово закрыто, есть поле'); w0=word()
-    ck(s0.locator('.fx-st.now .fl').text_content()==w0[0],'первая буква видна'); ck(nx.inner_text()=='⏎ Enter','кнопка «⏎ Enter»',nx.inner_text())
+    ck(s0.locator('.fx-st.now .fl').text_content()==w0[0],'первая буква видна'); ck(len(w0)<3 or s0.locator('.fx-st.now .ll').text_content()==w0[-1],'последняя буква видна'); ck(g.locator('p.fx-say').first.evaluate("p=>![...p.closest('.ex').querySelectorAll('.n')].some(n=>/^0/.test(n.textContent.trim()))"),'образца «0.» нет'); ck(nx.inner_text()=='⏎ Enter','кнопка «⏎ Enter»',nx.inner_text())
     ck(('fx-wi' in foc())==(not mob),'курсор в слове — только на компьютере',foc())
     if mob: wi.click()
-    # 1) верно: дописал без первой буквы
-    g.keyboard.type(w0[1:],delay=25); g.wait_for_timeout(400); shot(); h(); ck(okb.count()==0,'до Enter ничего не решено'); ck(any(t=='gm:send' and any(str(z).startswith('v') and v==w0[1:] for z,v in (d.get('fx') or {}).items()) for t,d in g.evaluate('__ev')),'собеседник видит, что пишут')
+    # 1) верно: дописал только середину
+    mid=w0[1:-1] if len(w0)>2 else w0[1:]; g.keyboard.type(mid,delay=25); g.wait_for_timeout(400); shot(); h(); ck(okb.count()==0,'до Enter ничего не решено'); ck(any(t=='gm:send' and any(str(z).startswith('v') and v==mid for z,v in (d.get('fx') or {}).items()) for t,d in g.evaluate('__ev')),'собеседник видит, что пишут')
     g.keyboard.press('Enter'); g.wait_for_timeout(500); ck(okb.count()==1 and s0.locator('.fx-st.now .sh').count()==0 and s0.locator('.fx-st.now .mk').inner_text()=='✓','верно — зелёное'); ck(w0 in now(),'слово целиком',now()); ck(any(t=='sd:good' for t,_ in g.evaluate('__ev')),'верный ответ засчитан'); shot(); h()
     g.wait_for_timeout(3200); ck(at()==0,'вопрос ждёт ответа, сам не ушёл',at()); ck(s0.locator('.fx-st .say').count()==0,'надписи «Ответь вслух» нет'); nx.click(); g.wait_for_timeout(900); ck(at()==1,'дальше — кнопкой',at())
     bk.click(); g.wait_for_timeout(700); ck(at()==0 and okb.count()==1,'«‹» — назад, слово открыто'); g.wait_for_timeout(2500); ck(at()==0,'сам вперёд не убежал'); nx.click(); g.wait_for_timeout(900)

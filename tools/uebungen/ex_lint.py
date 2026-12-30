@@ -231,6 +231,9 @@ def labels(t, out):
             if num[:1] == "2" and RULEQ.search(q) and not CYR.search(q): out.append(("✗", num, f"п. {k}: правило и вопрос о форме — на языке ученика: «{RULEQ.search(q).group(0)} …»"))
             if re.search(r"fx-(?:rolle|takes|aim|pre|own|ear)", at) or 'class="fx-tr"' in x or not re.search(r'data-au=|\[[^\[\]]*/[^\[\]]*\]', x): continue
             s = re.sub(r"<i>.*?</i>", " ", x, flags=re.S); s = txt(re.sub(r"«[^»]*»", " ", s)); s = re.sub(r"\[[^\[\]]*/[^\[\]]*\]", " ", s)
+            if "data-au=" in x or num in ("1.8", "3.1", "3.3"):      # 30.12: варианты ответа в пунктах с записью — на изучаемом языке, на всех уровнях
+                for o in options(q):
+                    if any(CYR.search(z) for z in o): out.append(("✗", num, f"п. {k}: варианты на языке ученика: «{' / '.join(o)[:70]}» — напиши на изучаемом (REGELN, раздел 6)"))
             c = CMD.search(s)
             if c: out.append(("✗", num, f"п. {k}: команда «{c.group(0)}» лишняя — это видно по кнопкам и пропуску"))
             elif CYR.search(s): out.append(("✗", num, f"п. {k}: надпись на языке ученика: «{' '.join(re.findall(r'[А-Яа-яЁёІіЇїЄєҐґ’-]+', s))[:60]}» — напиши на изучаемом"))
