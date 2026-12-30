@@ -5,7 +5,7 @@ const MIETE={loft:5,dachwohnung:10,villa:20},SCHULE={kochkurs:.1,filmschule:.2,e
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},JS=k=>{try{return JSON.parse(LS(k)||'{}')||{}}catch(e){return{}}};
 export function luxus(X,SU){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,pause,redet,leer,unten,MUENZE,TEST}=X,r_=ui==='ru'?1:0,ue=a=>a[1+r_]||a[1]||'',bild=(o,s='_k')=>window.SDX?SDX(`stadt/o/${o}${s}.webp`):`stadt/o/${o}${s}.webp`;let L=null,doppelt=0,rest=0;
-  const laden=async()=>L||(L=await fetch('stadt/t/luxus.json?v=19').then(r=>r.json()).catch(()=>[])),mein=k=>G.hat('lx_'+k),nm=x=>x[4][X.TL==='de'?0:1],ueb=x=>x[4][2+r_],fz=()=>JS('st_lx')[X.TL]||{};
+  const laden=async()=>L||(L=await fetch('stadt/t/luxus.json?v=20').then(r=>r.json()).catch(()=>[])),mein=k=>G.hat('lx_'+k),nm=x=>x[4][X.TL==='de'?0:1],ueb=x=>x[4][2+r_],fz=()=>JS('st_lx')[X.TL]||{};
   const svg=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
   // дом, где живём: последний выбранный, иначе самый дорогой из своих
   const wohnt=()=>{const w=LS('st_wohn');return w&&mein(w)?w:['villa','dachwohnung','loft'].find(mein)||''};
