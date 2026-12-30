@@ -1,0 +1,56 @@
+name: Голос — оценка проб VoxCPM2
+# 30.12 (запуск 19:20): Hugging Face в среде Claude отвечает 429 — оценка g3_vox_eval.py + выбор «сыгранного» дубля g3_act.py здесь.
+# Задания — tools/voice/vox_eval_jobs.json: [{name, ref (папка образца в g3_ref), sets: "метка=RUN:шаблон артефакта …", act: "СПИСОК.json МЕТКА НЕЙТР_МЕТКА" (необязательно)}]
+# Запуск — изменение tools/voice/vox_eval_run.txt в ветке voice-check. Итог — артефакт voxeval-<name>: eval.json, act.json.
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/vox_eval_run.txt]
+permissions: {contents: read, actions: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: tools/voice/vox_eval_jobs.json}
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/vox_eval_jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  eval:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: {include: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: tools/voice/}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Зависимости
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q faster-whisper speechbrain soundfile scipy numpy praat-parselmouth
+      - name: Сбор записей
+        run: |
+          A=""
+          for s in ${{ matrix.sets }}; do
+            lab="${s%%=*}"; src="${s#*=}"; run="${src%%:*}"; pat="${src#*:}"
+            mkdir -p "/tmp/dl/$lab" "/tmp/in/$lab"
+            gh run download "$run" -R "${{ github.repository }}" -p "$pat" -D "/tmp/dl/$lab"
+            find "/tmp/dl/$lab" -type f \( -name '*.wav' -o -name 'meta_*.json' \) -exec cp {} "/tmp/in/$lab/" \;
+            echo "$lab: $(ls /tmp/in/$lab/*.wav | wc -l) записей"
+            A="$A $lab=/tmp/in/$lab"
+          done
+          echo "ARGS=$A" >> "$GITHUB_ENV"
+      - name: Оценка
+        env: {REF: "${{ github.workspace }}/tools/voice/g3_ref/${{ matrix.ref }}", OMP_NUM_THREADS: "4"}
+        run: |
+          mkdir -p /tmp/out
+          python3 tools/voice/g3_vox_eval.py /tmp/out/eval.json $ARGS
+          if [ -n "${{ matrix.act }}" ]; then set -- ${{ matrix.act }}; python3 tools/voice/g3_act.py /tmp/out/eval.json "$2" "$3" "$1" /tmp/out/act.json | tee /tmp/out/act.txt; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "voxeval-${{ matrix.name }}", path: /tmp/out/}
