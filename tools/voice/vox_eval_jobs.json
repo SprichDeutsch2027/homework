@@ -1,20 +1,26 @@
 [
 {
-"name": "r24a_de_rosa",
+"name": "r23_de_lilli",
+"ref": "vxr_gk1_0",
+"sets": "line=52801806330:vox-r23_line_de_lilli_* none=52801806330:vox-r23_none_de_lilli",
+"act": "tools/voice/g3_lists/de_t6_lilli.json line none"
+},
+{
+"name": "r23_en_lilli",
+"ref": "vxr_egk1_2",
+"sets": "line=52801806330:vox-r23_line_en_lilli_* none=52801806330:vox-r23_none_en_lilli",
+"act": "tools/voice/g3_lists/en_t6_lilli.json line none"
+},
+{
+"name": "r23_en_gisela",
+"ref": "vxr_ego1_2",
+"sets": "line=52801806330:vox-r23_line_en_gisela_* none=52801806330:vox-r23_none_en_gisela",
+"act": "tools/voice/g3_lists/en_t6_gisela.json line none"
+},
+{
+"name": "r24_de_rosa",
 "ref": "vxcalm",
-"sets": "line=52801962941:vox-r24_line_de_rosa_0 none=52801962941:vox-r24_none_de_rosa",
+"sets": "line=52801962941:vox-r24_line_de_rosa* none=52801962941:vox-r24_none_de_rosa",
 "act": "tools/voice/g3_lists/de_t1_rosa.json line none"
-},
-{
-"name": "r24_de_amir",
-"ref": "vxslow3",
-"sets": "line=52801962941:vox-r24_line_de_amir* none=52801962941:vox-r24_none_de_amir",
-"act": "tools/voice/g3_lists/de_t1_amir.json line none"
-},
-{
-"name": "r24_de_brandl",
-"ref": "vxr_go1_1",
-"sets": "line=52801962941:vox-r24_line_de_brandl* none=52801962941:vox-r24_none_de_brandl",
-"act": "tools/voice/g3_lists/de_t1_brandl.json line none"
 }
 ]
