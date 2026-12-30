@@ -1,0 +1,331 @@
+# «Торг у прилавка» (B) и «Гости дома» (G). Одна история — сразу на двух языках.
+# B тема (место)|вещь de|вещь en|uk|ru|картинка (x_… — вырезать из места, полуширина)|продавец модель:имя de|имя en        G тема (место)|гость модель:имя de|имя en|название uk|ru
+# S цена или шаг цены|de|en|uk|ru — что говорит продавец (первое число — начальная цена, дальше — на сколько меняет). У гостей: S -|…
+# + верно de|en|uk|ru   - ошибка de|почему uk|ru   ~ ошибка en|почему uk|ru   ! на сколько дороже (гости: -)|верно, но грубо или невыгодно de|en|uk|ru   X ответ на грубость de|en|uk|ru
+# Z последние слова de|en|uk|ru
+B 4|die Kamera|the camera|фотоапарат|фотоаппарат|x_kamera:.036|male-adult-05:Herr Krause|Mr. Krause
+S 60|Sechzig Euro, und keinen Cent weniger! Das ist echte Qualität aus den Siebzigern.|Sixty euros, and not a cent less! That's real quality from the seventies.|Шістдесят євро, і ні цента менше! Це справжня якість із сімдесятих.|Шестьдесят евро, и ни цента меньше! Это настоящее качество из семидесятых.
++ Sie ist schön, aber das ist mir zu teuer.|It's beautiful, but that's too expensive for me.|Гарний, але для мене це задорого.|Красивый, но для меня это слишком дорого.
+- Sie ist schön, aber das ist mich zu teuer.|кому? → mir|кому? → mir
+~ It's beautiful, but that's too much expensive for me.|too expensive, без much|too expensive, без much
+! 10|Sechzig Euro für diesen Schrott? Sie träumen wohl!|Sixty euros for this junk? You must be dreaming!|Шістдесят євро за цей мотлох? Ну ви й мрійник!|Шестьдесят евро за этот хлам? Ну вы и мечтатель!
+X Schrott? Damit hat mein Vater fotografiert! Jetzt kostet sie zehn Euro mehr.|Junk? My father took pictures with it! Now it's ten euros more.|Мотлох? Ним фотографував мій батько! Тепер на десять євро дорожче.|Хлам? Им фотографировал мой отец! Теперь на десять евро дороже.
+S -10|Hm, da ist ein Kratzer, das stimmt. Zehn Euro weniger. Aber sie funktioniert!|Well, it does have a scratch. Ten euros off. But it works!|Гм, подряпина є, це правда. На десять євро менше. Зате він працює!|Гм, царапина есть, это правда. На десять евро меньше. Зато он работает!
++ Könnten Sie mir noch etwas entgegenkommen?|Could you come down a little more?|Чи не могли б ви ще трохи скинути?|Не могли бы вы ещё немного уступить?
+- Könnten Sie mich noch etwas entgegenkommen?|entgegenkommen + Dativ: mir|entgegenkommen + Dativ: mir
+~ Could you to come down a little more?|could + come|could + come
+! 5|Egal, ich brauche sie unbedingt, am liebsten sofort!|Whatever, I absolutely need it, right now if possible!|Байдуже, він мені конче потрібен, бажано просто зараз!|Неважно, он мне срочно нужен, лучше прямо сейчас!
+X Unbedingt? Interessant! Dann sind es natürlich fünf Euro mehr.|Absolutely? Interesting! Then it's five euros more, of course.|Конче? Цікаво! Тоді, звісно, на п’ять євро більше.|Срочно? Интересно! Тогда, конечно, на пять евро больше.
+S -10|Na gut, noch zehn Euro weniger. Oh! Da ist ja noch ein Film drin!|OK, another ten euros off. Oh! There's still film in it!|Ну гаразд, ще мінус десять євро. Ой! Там і досі плівка!|Ну ладно, ещё минус десять евро. Ой! Там до сих пор плёнка!
++ Ihr Nachbar hat eine ähnliche Kamera, und die ist billiger.|Your neighbor has a similar camera, and it's cheaper.|У вашого сусіда схожий фотоапарат, і він дешевший.|У вашего соседа похожий фотоаппарат, и он дешевле.
+- Ihr Nachbar hat eine ähnliche Kamera, und die ist mehr billig.|billig → billiger|billig → billiger
+~ Your neighbor has a similar camera, and it's more cheap.|cheap → cheaper|cheap → cheaper
+! 5|Ihr Nachbar ist übrigens viel netter als Sie.|By the way, your neighbor is much nicer than you.|А ваш сусід, до речі, набагато привітніший за вас.|А ваш сосед, кстати, гораздо приветливее вас.
+X Dann gehen Sie doch zu ihm! Bei mir sind es jetzt fünf Euro mehr.|Then go to him! Here it's five euros more now.|То йдіть до нього! А в мене тепер на п’ять євро більше.|Ну и идите к нему! А у меня теперь на пять евро больше.
+S -5|Der? Der hat keinen Film drin! Fünf Euro weniger, und der Film gehört Ihnen.|Him? His doesn't have any film in it! Five euros off, and the film is yours.|У нього? Там немає плівки! Мінус п’ять євро, і плівка ваша.|У него? Там нет плёнки! Минус пять евро, и плёнка ваша.
++ Abgemacht! Ich würde Ihnen dann gern die Fotos zeigen.|Deal! I'd love to show you the pictures then.|Домовилися! Потім залюбки покажу вам фотографії.|Договорились! Потом с удовольствием покажу вам фотографии.
+- Abgemacht! Ich würde Ihnen dann gern die Fotos zeige.|würde + zeigen|würde + zeigen
+~ Deal! I'd love show you the pictures then.|I'd love + to show|I'd love + to show
+! 5|Fotos von fremden Leuten? Werfen Sie den Film weg!|Pictures of strangers? Throw that film away!|Фото чужих людей? Викиньте цю плівку!|Фото чужих людей? Выбросьте эту плёнку!
+X Wegwerfen? Das sind Erinnerungen! Fünf Euro mehr, zur Strafe.|Throw it away? Those are memories! Five euros more, as a penalty.|Викинути? Це ж спогади! За це плюс п’ять євро.|Выбросить? Это же воспоминания! За это плюс пять евро.
+Z Vielleicht ist meine Mutter auf dem Film. Viel Freude damit!|My mother might be on that film. Enjoy it!|Може, на тій плівці моя мама. Хай він вас тішить!|Может, на той плёнке моя мама. Пусть он вас радует!
+
+B 4|der Teddybär|the teddy bear|плюшевий ведмедик|плюшевый мишка|x_teddy:.044|female-alt-02:Frau Becker|Mrs. Becker
+S 20|Der Teddy heißt Oskar und kostet zwanzig Euro. Aber ich gebe ihn nicht jedem!|His name is Oscar, and he's twenty euros. But I don't give him to just anyone!|Ведмедика звати Оскар, він коштує двадцять євро. Але я не кожному його віддам!|Мишку зовут Оскар, он стоит двадцать евро. Но я не каждому его отдам!
++ Er ist süß! Wären Sie auch mit fünfzehn Euro zufrieden?|He's so cute! Would you be happy with fifteen euros?|Він такий милий! Може, вистачить п’ятнадцяти євро?|Он такой милый! Может, хватит пятнадцати евро?
+- Er ist süß! Wären Sie auch für fünfzehn Euro zufrieden?|zufrieden + mit|zufrieden + mit
+~ He's so cute! Would you be happy for fifteen euros?|happy + with|happy + with
+! 5|Ein Ohr ist fast ab, und er riecht nach Keller.|One ear's almost off, and he smells like a basement.|Одне вухо майже відпало, і тхне від нього підвалом.|Одно ухо почти отвалилось, и пахнет от него подвалом.
+X Oskar hört das! Jetzt ist er beleidigt. Fünf Euro mehr, als Trost.|Oscar can hear you! Now he's offended. Five euros more, to comfort him.|Оскар усе чує! Тепер він образився. Плюс п’ять євро, щоб його втішити.|Оскар всё слышит! Теперь он обиделся. Плюс пять евро, чтобы его утешить.
+S -3|Fünfzehn? Hm. Drei Euro weniger, weil Sie so nett fragen. Für wen ist er denn?|Fifteen? Hmm. Three euros off, because you asked so nicely. Who's he for?|П’ятнадцять? Гм. Мінус три євро за ввічливість. А для кого він?|Пятнадцать? Гм. Минус три евро за вежливость. А для кого он?
++ Für meine Nichte. Sie sucht einen Bären, der Geschichten kennt.|For my niece. She's looking for a bear who knows stories.|Для моєї племінниці. Вона шукає ведмедика, який знає історії.|Для моей племянницы. Она ищет мишку, который знает истории.
+- Für meine Nichte. Sie sucht einen Bären, der Geschichten kennen.|der Bär → kennt|der Bär → kennt
+~ For my niece. She's looking for a bear who know stories.|a bear → knows|a bear → knows
+! 3|Für niemanden. Ich verkaufe ihn morgen teurer im Internet.|For nobody. I'm selling him online tomorrow for more.|Ні для кого. Завтра продам його в інтернеті дорожче.|Ни для кого. Завтра продам его в интернете дороже.
+X Verkaufen? Oskar ist doch keine Ware! Drei Euro mehr!|Sell him? Oscar's not merchandise! Three euros more!|Продати? Оскар — це вам не товар! Плюс три євро!|Продать? Оскар — это вам не товар! Плюс три евро!
+S -3|Oh, er kennt sehr viele! Noch drei Euro weniger. Und wo wird er schlafen?|Oh, he knows lots of them! Another three euros off. And where will he sleep?|О, він знає їх безліч! Ще мінус три євро. А де він спатиме?|О, он знает их множество! Ещё минус три евро. А где он будет спать?
++ Im Bett, da ist es wärmer als im Regal.|In her bed. It's warmer there than on a shelf.|У ліжку, там тепліше, ніж на полиці.|В кровати, там теплее, чем на полке.
+- Im Bett, da ist es warmer als im Regal.|warm → wärmer|warm → wärmer
+~ In her bed. It's more warmer there than on a shelf.|warmer, без more|warmer, без more
+! 3|Im Keller, da stört er keinen.|In the basement, where he won't bother anybody.|У підвалі, там він нікому не заважатиме.|В подвале, там он никому не помешает.
+X Im Keller? Da kommt er doch gerade her! Drei Euro mehr.|The basement? That's where he just came from! Three euros more.|У підвалі? Та він щойно звідти! Плюс три євро.|В подвале? Да он только что оттуда! Плюс три евро.
+S -2|Im Bett! Das gefällt ihm. Zwei Euro weniger. Versprechen Sie mir etwas?|In a bed! He likes that. Two euros off. Will you promise me something?|У ліжку! Йому це до вподоби. Мінус два євро. Пообіцяєте мені дещо?|В кровати! Ему это по душе. Минус два евро. Пообещаете мне кое-что?
++ Natürlich. Ich könnte Ihnen sogar Fotos schicken.|Of course. I could even send you pictures.|Звісно. Можу навіть надсилати вам фото.|Конечно. Могу даже присылать вам фото.
+- Natürlich. Ich könnte Sie sogar Fotos schicken.|кому? → Ihnen|кому? → Ihnen
+~ Of course. I could even sent you pictures.|could + send|could + send
+! 2|Versprechen? Das ist doch nur ein Stofftier.|Promise? He's just a stuffed animal.|Пообіцяти? Це ж просто м’яка іграшка.|Пообещать? Это же просто мягкая игрушка.
+X Nur? Er hat mir bei jedem Umzug geholfen! Zwei Euro mehr!|Just? He's helped me through every move! Two euros more!|Просто? Він допомагав мені з кожним переїздом! Плюс два євро!|Просто? Он помогал мне при каждом переезде! Плюс два евро!
+Z Fotos! Abgemacht. Tschüss, Oskar, und benimm dich!|Pictures! It's a deal. Bye, Oscar, and behave yourself!|Фото! Домовилися. Бувай, Оскаре, і поводься чемно!|Фото! Договорились. Пока, Оскар, и веди себя хорошо!
+
+B 4|die Schallplatte|the record|платівка|пластинка|x_platte:.045|male-alt-01:Herr Fuchs|Mr. Fuchs
+S 25|Fünfundzwanzig Euro! Von dieser Platte gibt es in der Stadt nur zwei.|Twenty-five euros! There are only two copies of this record in the whole city.|Двадцять п’ять євро! Таких платівок у місті лише дві.|Двадцать пять евро! Таких пластинок в городе всего две.
++ Wäre es möglich, sie vorher anzuhören?|Would it be possible to listen to it first?|А можна її спершу послухати?|А можно её сначала послушать?
+- Wäre es möglich, sie vorher anhören?|möglich + zu: anzuhören|möglich + zu: anzuhören
+~ Would it be possible listen to it first?|possible + to listen|possible + to listen
+! 5|Das sagen alle Verkäufer. Ich glaube Ihnen kein Wort.|That's what all sellers say. I don't believe a word of it.|Так кажуть усі продавці. Не вірю жодному слову.|Так говорят все продавцы. Не верю ни единому слову.
+X Ich und lügen? Fragen Sie den ganzen Markt! Fünf Euro mehr.|Me, lying? Ask anybody at this market! Five euros more.|Я — і брехати? Спитайте весь ринок! Плюс п’ять євро.|Я — и врать? Спросите весь рынок! Плюс пять евро.
+S -4|Natürlich! Hören Sie? Oh, da springt sie ein bisschen. Vier Euro weniger.|Sure! Hear that? Oh, it skips a little there. Four euros off.|Звичайно! Чуєте? Ой, тут вона трохи заїдає. Мінус чотири євро.|Конечно! Слышите? Ой, тут она немного заедает. Минус четыре евро.
++ Der Kratzer ist größer, als ich dachte. Könnten Sie noch etwas nachlassen?|The scratch is bigger than I thought. Could you take a little more off?|Подряпина більша, ніж здавалося. Може, скинете ще трохи?|Царапина больше, чем казалось. Может, скинете ещё немного?
+- Der Kratzer ist größer, als ich dachte. Konnten Sie noch etwas nachlassen?|ввічливе прохання → könnten|вежливая просьба → könnten
+~ The scratch is more big than I thought. Could you take a little more off?|big → bigger|big → bigger
+! 5|Kratzer sind mir egal, ich liebe dieses Lied über alles!|I don't care about scratches, I love this song more than anything!|Подряпини мене не обходять, я цю пісню просто обожнюю!|Царапины меня не волнуют, я эту песню просто обожаю!
+X Ach, so sehr? Dann ist Ihnen das Lied sicher fünf Euro mehr wert.|Oh, that much? Then I'm sure the song is worth five euros more to you.|О, аж так? Тоді пісня, певно, варта для вас ще п’яти євро.|О, даже так? Тогда песня наверняка стоит для вас ещё пяти евро.
+S -5|Sie haben gute Ohren. Fünf Euro weniger. Woher kennen Sie das Lied?|You've got good ears. Five euros off. How do you know this song?|Маєте добрий слух. Мінус п’ять євро. Звідки знаєте цю пісню?|У вас хороший слух. Минус пять евро. Откуда знаете эту песню?
++ Meine Oma hat in der Küche immer dazu getanzt.|My grandma always used to dance to it in the kitchen.|Моя бабуся завжди танцювала під неї на кухні.|Моя бабушка всегда танцевала под неё на кухне.
+- Meine Oma ist in der Küche immer dazu getanzt.|tanzen → hat|tanzen → hat
+~ My grandma always used to dancing to it in the kitchen.|used to + dance|used to + dance
+! 3|Gar nicht. Aber die Hülle passt gut zu meinem Sofa.|I don't. But the cover goes well with my couch.|Нізвідки. Зате обкладинка пасує до мого дивана.|Ниоткуда. Зато обложка подходит к моему дивану.
+X Zum Sofa? Das ist Musik, kein Kissen! Drei Euro mehr.|Your couch? That's music, not a pillow! Three euros more.|До дивана? Це музика, а не подушка! Плюс три євро.|К дивану? Это музыка, а не подушка! Плюс три евро.
+S -3|Meine Frau auch, im Nachthemd! Drei Euro weniger. Nehmen Sie sie mit?|So did my wife, in her nightgown! Three euros off. Will you take it?|Моя дружина теж, у нічній сорочці! Мінус три євро. Берете?|Моя жена тоже, в ночной рубашке! Минус три евро. Берёте?
++ Ja, gern. Könnten Sie sie bitte einpacken?|Yes, please. Could you wrap it up for me?|Так, залюбки. Загорніть її, будь ласка.|Да, с удовольствием. Заверните её, пожалуйста.
+- Ja, gern. Könnten Sie sie bitte eingepackt?|könnten + einpacken|könnten + einpacken
+~ Yes, please. Could you wrapped it up for me?|could + wrap|could + wrap
+! 3|Wenn es sein muss. Werfen Sie sie einfach in eine Tüte.|If I have to. Just toss it in a bag.|Ну, якщо вже треба. Киньте її в якийсь пакет.|Ну, раз уж надо. Бросьте её в какой-нибудь пакет.
+X Werfen? Drei Euro mehr, für mein gebrochenes Herz!|Toss it? Three euros more, for my broken heart!|Киньте? Плюс три євро за моє розбите серце!|Бросьте? Плюс три евро за моё разбитое сердце!
+Z Sogar mit Schleife! Und heute Abend tanzen Sie, versprochen?|I'll even put a bow on it! And tonight you'll dance, promise?|Навіть із бантиком! А ввечері танцюйте, домовилися?|Даже с бантиком! А вечером танцуйте, договорились?
+
+B 94|der Koffer|the suitcase|валіза|чемодан|x_koffer:.05|female-adult-06:Frau Yilmaz|Mrs. Yilmaz
+S 45|Fünfundvierzig Euro. Der Schlüssel ist weg, aber hören Sie mal: Da klappert etwas!|Forty-five euros. The key's gone, but listen: something's rattling in there!|Сорок п’ять євро. Ключа немає, але послухайте: там щось торохтить!|Сорок пять евро. Ключа нет, но послушайте: там что-то гремит!
++ Ohne den Schlüssel ist er weniger wert, finden Sie nicht?|Without the key, it's worth less, don't you think?|Без ключа вона коштує менше, хіба ні?|Без ключа он стоит меньше, разве нет?
+- Ohne der Schlüssel ist er weniger wert, finden Sie nicht?|ohne + Akkusativ: den Schlüssel|ohne + Akkusativ: den Schlüssel
+~ Without the key, it's worth fewer, don't you think?|less — про ціну, fewer — про кількість речей|less — о цене, fewer — о количестве вещей
+! 5|Was klappert denn da? Ihre alten Zähne?|What's that rattling? Your old teeth?|Що ж там торохтить? Ваші старі зуби?|Что же там гремит? Ваши старые зубы?
+X Meine Zähne sind alle noch da! Und der Preis steigt um fünf Euro.|My teeth are all right where they belong! And the price just went up five euros.|Мої зуби всі на місці! А ціна зростає на п’ять євро.|Мои зубы все на месте! А цена растёт на пять евро.
+S -5|Da haben Sie recht. Fünf Euro weniger. Aber vielleicht ist ein Schatz drin!|You're right about that. Five euros off. But maybe there's a treasure inside!|Ваша правда. Мінус п’ять євро. Але раптом там скарб!|Ваша правда. Минус пять евро. Но вдруг там сокровище!
++ Oder nur ein alter Schuh. Dreißig Euro wären fairer.|Or just an old shoe. Thirty euros would be fairer.|Або просто старий черевик. Тридцять євро було б чесніше.|Или просто старый ботинок. Тридцать евро было бы честнее.
+- Oder nur ein alter Schuh. Dreißig Euro wären mehr fair.|fair → fairer|fair → fairer
+~ Or just an old shoe. Thirty euros would fairer.|would be fairer|would be fairer
+! 5|Ein Schatz? Dann nehme ich ihn sofort, egal zu welchem Preis!|A treasure? Then I'll take it right now, at any price!|Скарб? Тоді беру негайно, за будь-яку ціну!|Сокровище? Тогда беру сейчас же, за любую цену!
+X Egal zu welchem Preis? Das höre ich gern! Fünf Euro mehr, bitte.|At any price? That's what I like to hear! Five euros more, please.|За будь-яку? Оце мені до душі! Плюс п’ять євро, будь ласка.|За любую? Вот это мне нравится! Плюс пять евро, пожалуйста.
+S -5|Dreißig? Nein! Fünf Euro lasse ich nach, aber mehr geht wirklich nicht.|Thirty? No! I'll take five euros off, but that's really as low as I can go.|Тридцять? Ні! П’ять євро скину, але більше справді не можу.|Тридцать? Нет! Пять евро скину, но больше правда не могу.
++ Wenn Sie mir entgegenkämen, könnten wir ihn zusammen öffnen.|If you came down a little, we could open it together.|Якби ви поступилися, ми могли б відчинити її разом.|Если бы вы уступили, мы могли бы открыть его вместе.
+- Wenn Sie mir entgegenkämen, wir könnten ihn zusammen öffnen.|після wenn-частини одразу könnten|после части с wenn сразу könnten
+~ If you came down a little, we could opened it together.|could + open|could + open
+! 5|Dann behalten Sie Ihren Schatz eben selbst.|Fine, then keep your treasure.|То й лишайте свій скарб собі.|Ну и оставьте своё сокровище себе.
+X Vielleicht mache ich das! Oder Sie zahlen fünf Euro mehr.|Maybe I will! Or you pay five euros more.|Може, так і зроблю! Або ви платите на п’ять євро більше.|Может, так и сделаю! Или вы платите на пять евро больше.
+S -7|Zusammen? Jetzt bin ich auch neugierig! Sieben Euro weniger. Haben Sie Werkzeug?|Together? Now I'm curious too! Seven euros off. Do you have any tools?|Разом? Тепер і мені цікаво! Мінус сім євро. Маєте інструмент?|Вместе? Теперь и мне любопытно! Минус семь евро. Инструмент есть?
++ Ich habe eine Büroklammer. Dürfte ich es versuchen?|I have a paper clip. May I give it a try?|Є скріпка. Можна спробувати?|Есть скрепка. Можно попробовать?
+- Ich habe eine Büroklammer. Dürfte ich es zu versuchen?|dürfte, без zu|dürfte, без zu
+~ I have a paper clip. May I to give it a try?|may, без to|may, без to
+! 5|Ich trete einfach dagegen, das geht schneller.|I'll just kick it, that's faster.|Просто стукну по ній ногою, так швидше.|Просто стукну по нему ногой, так быстрее.
+X Finger weg, und Füße auch! Fünf Euro mehr.|Hands off, and feet too! Five euros more.|Руки геть, і ноги теж! Плюс п’ять євро.|Руки прочь, и ноги тоже! Плюс пять евро.
+Z Klick! Ein Kuckuck aus Holz! Der wohnt im Koffer, nehmen Sie ihn mit.|Click! A wooden cuckoo! It lives in the suitcase, so take it along.|Клац! Дерев’яна зозуля! Вона живе у валізі, забирайте разом.|Щёлк! Деревянная кукушка! Она живёт в чемодане, забирайте вместе.
+
+B 94|der Hut|the hat|капелюх|шляпа|x_hut:.04|male-alt-03:Herr Vogel|Mr. Vogel
+S 35|Fünfunddreißig Euro. Das war mein Zauberhut, mit dem war ich berühmt!|Thirty-five euros. This was my magic hat. It made me famous!|Тридцять п’ять євро. Це мій чарівний капелюх, з ним я був знаменитий!|Тридцать пять евро. Это моя волшебная шляпа, с ней я был знаменит!
++ Dürfte ich ihn kurz aufsetzen?|Could I try it on for a second?|Можна його на хвилинку приміряти?|Можно её на минутку примерить?
+- Dürfte ich ihm kurz aufsetzen?|кого? → ihn|кого? → ihn
+~ Could I try on it for a second?|try it on|try it on
+! 5|Berühmt? Ich höre Ihren Namen zum ersten Mal.|Famous? This is the first time I've heard your name.|Знаменитий? Уперше чую ваше ім’я.|Знаменит? Впервые слышу ваше имя.
+X Dann fragen Sie Ihre Großeltern! Und zahlen Sie fünf Euro mehr.|Then ask your grandparents! And pay five euros more.|То спитайте в бабусі з дідусем! І платіть на п’ять євро більше.|Тогда спросите у бабушки с дедушкой! И платите на пять евро больше.
+S -5|Bitte! Oh, er rutscht Ihnen über die Augen. Fünf Euro weniger.|Go ahead! Oh, it's sliding down over your eyes. Five euros off.|Прошу! Ой, він з’їжджає вам на очі. Мінус п’ять євро.|Прошу! Ой, она сползает вам на глаза. Минус пять евро.
++ Hätten Sie vielleicht einen kleineren Hut?|Would you have a smaller hat, by any chance?|А немає часом меншого капелюха?|А нет ли случайно шляпы поменьше?
+- Hätten Sie vielleicht einen kleiner Hut?|der Hut → einen kleineren|der Hut → einen kleineren
+~ Would you have a more small hat, by any chance?|small → smaller|small → smaller
+! 5|Ich sehe nichts mehr, aber ich kaufe ihn sofort!|I can't see a thing, but I'll buy it right now!|Нічого не видно, але купую негайно!|Ничего не видно, но покупаю немедленно!
+X Sofort? Wunderbar! Dann verschwindet der Rabatt. Simsalabim!|Right now? Wonderful! Then the discount disappears. Abracadabra!|Негайно? Чудово! Тоді знижка зникає. Абракадабра!|Немедленно? Чудесно! Тогда скидка исчезает. Абракадабра!
+S -6|Kleiner? Nein, der ist einmalig. Sechs Euro weniger, und ein Trick ist inklusive!|Smaller? No, it's one of a kind. Six euros off, and one trick is included!|Меншого? Ні, цей єдиний. Мінус шість євро, і фокус у подарунок!|Поменьше? Нет, эта единственная. Минус шесть евро, и фокус в подарок!
++ Toll! Würden Sie mir den Trick jetzt gleich beibringen?|Great! Would you teach me the trick right now?|Чудово! А навчите мене цього фокуса просто зараз?|Здорово! А научите меня этому фокусу прямо сейчас?
+- Toll! Würden Sie mir den Trick jetzt gleich beigebracht?|würden + beibringen|würden + beibringen
+~ Great! Would you learn me the trick right now?|teach — навчати, learn — вчитися|teach — учить кого-то, learn — учиться
+! 5|Einen Trick? Das ist doch nur was für Kinder.|A trick? That's just kid stuff.|Фокус? Це ж лише для дітей.|Фокус? Это же только для детей.
+X Für Kinder? Dann passen Sie mal auf: Fünf Euro mehr!|Kid stuff? Then watch this: five euros more!|Для дітей? То дивіться уважно: плюс п’ять євро!|Для детей? Тогда смотрите внимательно: плюс пять евро!
+S -3|Schauen Sie: Der Hut ist leer, und der Preis ist plötzlich drei Euro niedriger!|Look: the hat's empty, and the price is suddenly three euros lower!|Дивіться: капелюх порожній, а ціна раптом на три євро нижча!|Смотрите: шляпа пустая, а цена вдруг на три евро ниже!
++ Unglaublich! Wie haben Sie das gemacht?|Unbelievable! How did you do that?|Неймовірно! Як ви це зробили?|Невероятно! Как вы это сделали?
+- Unglaublich! Wie sind Sie das gemacht?|machen → haben|machen → haben
+~ Unbelievable! How did you did that?|did + do|did + do
+! 3|Alles klar, das alte Preisschild steckt in Ihrem Ärmel.|I get it, the old price tag is up your sleeve.|Усе ясно, старий цінник у вас у рукаві.|Всё ясно, старый ценник у вас в рукаве.
+X Psst! Nicht so laut! Das kostet Sie drei Euro.|Shh! Not so loud! That'll cost you three euros.|Цсс! Не так голосно! Це вам коштуватиме три євро.|Тсс! Не так громко! Это обойдётся вам в три евро.
+Z Ein Zauberer verrät nichts. Viel Glück mit dem Hut!|A magician never tells. Good luck with the hat!|Чарівник не видає секретів. Щасти вам із капелюхом!|Волшебник секретов не выдаёт. Удачи вам со шляпой!
+
+B 24|der Weihnachtsbaum|the Christmas tree|ялинка|ёлка|weihnachtsbaum|female-adult-01:Frau Keller|Mrs. Keller
+S 40|Vierzig Euro für den letzten Baum! In zehn Minuten mache ich zu.|Forty euros for the last tree! I'm closing in ten minutes.|Сорок євро за останню ялинку! За десять хвилин зачиняюся.|Сорок евро за последнюю ёлку! Через десять минут закрываюсь.
++ Er ist ein bisschen krumm. Könnten Sie am Preis noch etwas machen?|It's a little crooked. Could you do something about the price?|Вона трохи крива. Можна щось зробити з ціною?|Она немного кривая. Можно что-то сделать с ценой?
+- Er ist ein bisschen krumm. Könnten Sie am Preis noch etwas macht?|könnten + machen|könnten + machen
+~ It's a little crooked. Could you make something about the price?|do something|do something
+! 5|So einen krummen Besen will doch keiner!|Nobody wants a crooked old broom like that!|Та кому потрібна така крива мітла!|Да кому нужна такая кривая метла!
+X Besen? Der Baum hat Gefühle! Fünf Euro mehr.|Broom? This tree has feelings! Five euros more.|Мітла? У ялинки теж є почуття! Плюс п’ять євро.|Метла? У ёлки тоже есть чувства! Плюс пять евро.
+S -5|Krumm? Er tanzt nur! Na gut, fünf Euro weniger.|Crooked? It's just dancing! All right, five euros off.|Крива? Та вона танцює! Ну гаразд, мінус п’ять євро.|Кривая? Да она танцует! Ну ладно, минус пять евро.
++ In zehn Minuten wäre er sicher noch billiger, oder?|In ten minutes, it would probably be even cheaper, right?|За десять хвилин вона, певно, була б іще дешевша, еге ж?|Через десять минут она, наверное, была бы ещё дешевле, правда?
+- In zehn Minuten wären er sicher noch billiger, oder?|er wäre|er wäre
+~ In ten minutes, it would probably is even cheaper, right?|would + be|would + be
+! 5|Ich nehme ihn auf jeden Fall, ohne Baum darf ich nicht nach Hause!|I'll take it no matter what. I can't go home without a tree!|Беру в будь-якому разі, без ялинки мені додому не можна!|Беру в любом случае, без ёлки мне домой нельзя!
+X Ach, so ernst ist die Lage? Dann kostet er fünf Euro mehr.|Oh, it's that serious? Then it's five euros more.|О, усе так серйозно? Тоді на п’ять євро дорожче.|О, всё так серьёзно? Тогда на пять евро дороже.
+S -8|Erwischt! Acht Euro weniger. Meine Füße sind sowieso schon Eis.|You got me! Eight euros off. My feet are ice already anyway.|Викрито! Мінус вісім євро. У мене й так ноги крижані.|Раскусили! Минус восемь евро. У меня и так ноги ледяные.
++ Würde Ihnen ein heißer Tee helfen? Ich hole Ihnen einen.|Would a hot tea help? I'll get you one.|Може, допоміг би гарячий чай? Зараз принесу.|Может, помог бы горячий чай? Сейчас принесу.
+- Würde Sie ein heißer Tee helfen? Ich hole Ihnen einen.|helfen + Dativ: Ihnen|helfen + Dativ: Ihnen
+~ Would a hot tea helps? I'll get you one.|would + help|would + help
+! 5|Dann hätten Sie eben dickere Socken anziehen sollen.|Well, you should've put on thicker socks.|То треба було вдягти тепліші шкарпетки.|Так надо было надеть носки потеплее.
+X Ich trage schon drei Paar! Fünf Euro mehr, für das vierte.|I'm already wearing three pairs! Five euros more, for the fourth.|На мені вже три пари! Плюс п’ять євро на четверту.|На мне уже три пары! Плюс пять евро на четвёртую.
+S -7|Ein Tee! Sie sind ein Engel! Sieben Euro weniger. Wie kommt der Baum nach Hause?|A tea! You're an angel! Seven euros off. How are you getting the tree home?|Чай! Ви просто янгол! Мінус сім євро. А як ялинка поїде додому?|Чай! Вы просто ангел! Минус семь евро. А как ёлка поедет домой?
++ Zu Fuß. Könnten Sie mir helfen, ihn auf die Schulter zu heben?|On foot. Could you help me lift it onto my shoulder?|Пішки. Допоможете підняти її мені на плече?|Пешком. Поможете поднять её мне на плечо?
+- Zu Fuß. Könnten Sie mir helfen, ihn auf der Schulter zu heben?|куди? → auf die Schulter|куда? → auf die Schulter
+~ On foot. Could you help me lifting it onto my shoulder?|help + lift|help + lift
+! 5|Den tragen natürlich Sie mir nach Hause.|You'll be carrying it home for me, of course.|Нести додому, звісно, будете ви.|Нести домой, конечно, будете вы.
+X Natürlich? Die Lieferung kostet fünf Euro extra!|Of course? Delivery is five euros extra!|Звісно? Доставка — ще п’ять євро!|Конечно? Доставка — ещё пять евро!
+Z Eins, zwei, hopp! Jetzt sehen Sie aus wie ein Wald mit Beinen.|One, two, up! Now you look like a forest with legs.|Раз, два, гоп! Тепер ви схожі на ліс із ногами.|Раз, два, оп! Теперь вы похожи на лес с ногами.
+
+G 11|female-adult-11:Mia|Mia|Мія та хліб із сіллю|Мия и хлеб с солью
+S -|Hallo! Endlich sehe ich deine Wohnung. Das ist für dich: Brot und Salz!|Hi! I finally get to see your place. This is for you: bread and salt!|Привіт! Нарешті побачу твоє житло. Це тобі: хліб і сіль!|Привет! Наконец-то увижу твоё жильё. Это тебе: хлеб и соль!
++ Wie lieb von dir! Komm rein, ich nehme dir die Jacke ab.|How sweet of you! Come in, let me take your jacket.|Як мило! Заходь, давай сюди куртку.|Как мило! Заходи, давай сюда куртку.
+- Wie lieb von dir! Komm rein, ich nehme dich die Jacke ab.|кому? → dir|кому? → dir
+~ How sweet of you! Come in, let me to take your jacket.|let me take, без to|let me take, без to
+! -|Brot? Ich habe schon Brot.|Bread? I already have bread.|Хліб? У мене вже є хліб.|Хлеб? У меня уже есть хлеб.
+X Oh! Das ist so eine Tradition. Na ja, dann esse ich es eben selbst.|Oh! It's kind of a tradition. Well, I guess I'll eat it myself.|Ой! Це така традиція. Ну що ж, з’їм його сама.|Ой! Это такая традиция. Ну что ж, съем его сама.
+S -|Puh, vier Stockwerke ohne Aufzug! Ich bin ganz außer Atem.|Phew, four floors and no elevator! I'm completely out of breath.|Ху, чотири поверхи без ліфта! Мені аж дух забило.|Уф, четыре этажа без лифта! Еле дышу.
++ Setz dich! Möchtest du lieber Wasser oder Tee?|Have a seat! Would you rather have water or tea?|Сідай! Що тобі краще: воду чи чай?|Садись! Что тебе лучше: воду или чай?
+- Setz dir! Möchtest du lieber Wasser oder Tee?|кого? → dich|кого? → dich
+~ Have a seat! Would you rather to have water or tea?|would rather + have|would rather + have
+! -|Du solltest wirklich mehr Sport machen.|You should really work out more.|Тобі справді варто більше займатися спортом.|Тебе правда стоит больше заниматься спортом.
+X Danke für den Tipp. Ein Glas Wasser wäre mir jetzt lieber.|Thanks for the tip. I'd rather have a glass of water right now.|Дякую за пораду. Мені б зараз краще склянку води.|Спасибо за совет. Мне бы сейчас лучше стакан воды.
+S -|Tee, gern! Und so hohe Decken! Wie hast du die Wohnung gefunden?|Tea, please! And such high ceilings! How did you find this place?|Чай, залюбки! А які високі стелі! Як тобі трапилася ця квартира?|Чай, с удовольствием! А какие высокие потолки! Как тебе попалась эта квартира?
++ Durch Zufall, über eine Anzeige im Café.|By chance, through an ad at the café.|Випадково, через оголошення в кав’ярні.|Случайно, через объявление в кафе.
+- Durch Zufall, über einer Anzeige im Café.|über + Akkusativ: eine Anzeige|über + Akkusativ: eine Anzeige
+~ On chance, through an ad at the café.|by chance|by chance
+! -|Lange Geschichte. Reden wir über etwas anderes.|Long story. Let's talk about something else.|Довга історія. Поговорімо про щось інше.|Длинная история. Поговорим о чём-нибудь другом.
+X Schade! Ich mag lange Geschichten.|Too bad! I love long stories.|Шкода! Я люблю довгі історії.|Жаль! Я люблю длинные истории.
+S -|Oh nein, meine Socke hat ein Loch! Schau bitte nicht hin!|Oh no, there's a hole in my sock! Please don't look!|О ні, у мене дірка в шкарпетці! Не дивися, будь ласка!|О нет, у меня дырка в носке! Не смотри, пожалуйста!
++ Kein Problem, hier sind warme Hausschuhe für dich.|No problem, here are some warm slippers for you.|Нічого страшного, ось тобі теплі капці.|Ничего страшного, вот тебе тёплые тапочки.
+- Kein Problem, hier sind warmen Hausschuhe für dich.|die Hausschuhe → warme|die Hausschuhe → warme
+~ No problem, here is some warm slippers for you.|slippers → are|slippers → are
+! -|Ein Loch? Das ist ja riesig! Darf ich ein Foto machen?|A hole? It's huge! Can I take a picture?|Дірка? Та вона величезна! Можна сфотографувати?|Дырка? Да она огромная! Можно сфотографировать?
+X Untersteh dich! Das bleibt unter uns.|Don't you dare! This stays between us.|Не смій! Це залишиться між нами.|Не смей! Это останется между нами.
+S -|So, ich muss los, sonst verpasse ich die letzte Straßenbahn.|Well, I have to run, or I'll miss the last streetcar.|Ну, мені час, бо не встигну на останній трамвай.|Ну, мне пора, а то не успею на последний трамвай.
++ Schön, dass du da warst! Komm gut nach Hause.|It was great to see you! Get home safe.|Добре, що ти в мене в гостях! Щасливо дістатися додому.|Хорошо, что ты у меня в гостях! Счастливо добраться домой.
+- Schön, dass du warst da! Komm gut nach Hause.|dass … da warst|dass … da warst
+~ It was great see you! Get home safe.|great + to see|great + to see
+! -|Endlich! Ich will schon lange ins Bett.|Finally! I've been wanting to go to bed for ages.|Нарешті! Мені вже давно хочеться спати.|Наконец-то! Мне уже давно хочется спать.
+X Oh. Das nächste Mal bringe ich nur Salz mit.|Oh. Next time I'm only bringing salt.|Ой. Наступного разу принесу лише сіль.|Ой. В следующий раз принесу только соль.
+Z Die Hausschuhe behalte ich gleich an. Nur Spaß! Bis bald!|I'm keeping the slippers on. Just kidding! See you soon!|А капці я вже не знімаю. Жартую! До зустрічі!|А тапочки я уже не снимаю. Шучу! До встречи!
+
+G 38|male-alt-03:Herr Vogel|Mr. Vogel|Сусід знизу|Сосед снизу
+S -|Guten Abend. Ich wohne unter Ihnen, und bei mir wackelt die Lampe.|Good evening. I live right below you, and my lamp keeps shaking.|Добрий вечір. Я живу під вами, і в мене хитається люстра.|Добрый вечер. Я живу под вами, и у меня качается люстра.
++ Oh, das tut mir leid! Kommen Sie doch kurz herein.|Oh, I'm so sorry! Please come in for a minute.|Ой, мені дуже шкода! Зайдіть на хвилинку.|Ой, мне очень жаль! Зайдите на минутку.
+- Oh, das tut mich leid! Kommen Sie doch kurz herein.|кому? → mir|кому? → mir
+~ Oh, I'm so sorry! Please come in for a minutes.|a → minute|a → minute
+! -|Dann kaufen Sie sich doch eine andere Lampe.|Then buy yourself a different lamp.|То купіть собі іншу люстру.|Так купите себе другую люстру.
+X Wie bitte? Diese Lampe ist älter als das ganze Haus!|Excuse me? That lamp is older than this whole building!|Перепрошую? Ця люстра старша за весь будинок!|Простите? Эта люстра старше всего дома!
+S -|Hm, hier riecht es nach Kaffee. Um diese Zeit?|Hm, I smell coffee. At this hour?|Гм, тут пахне кавою. О такій порі?|Гм, здесь пахнет кофе. В такое время?
++ Für Sie hätte ich auch einen Kräutertee.|I could make you some herbal tea, too.|Для вас знайдеться і трав’яний чай.|Для вас найдётся и травяной чай.
+- Für Sie hatte ich auch einen Kräutertee.|ввічлива пропозиція → hätte|вежливое предложение → hätte
+~ I could made you some herbal tea, too.|could + make|could + make
+! -|Ja, und der ist nur für mich.|Yes, and it's just for me.|Так, і вона лише для мене.|Да, и он только для меня.
+X Aha. Die Gastfreundschaft wohnt also woanders.|I see. Hospitality must live somewhere else.|Он як. Отже, гостинність живе деінде.|Вот как. Значит, гостеприимство живёт где-то ещё.
+S -|Kräutertee, sehr vernünftig. Wohnen Sie schon lange hier?|Herbal tea, very sensible. Have you been living here long?|Трав’яний чай, дуже розумно. Давно тут живете?|Травяной чай, очень разумно. Давно здесь живёте?
++ Seit drei Monaten, und es gefällt mir sehr.|For three months, and I really like it.|Три місяці, і мені дуже подобається.|Три месяца, и мне очень нравится.
+- Seit drei Monate, und es gefällt mir sehr.|seit + Dativ: drei Monaten|seit + Dativ: drei Monaten
+~ Since three months, and I really like it.|for — скільки часу, since — з якого моменту|for — сколько времени, since — с какого момента
+! -|Das geht Sie eigentlich nichts an.|That's really none of your business.|Це, власне, не ваша справа.|Это, вообще-то, не ваше дело.
+X Ich frage ja nur. So lernt man seine Nachbarn kennen.|I'm just asking. That's how people get to know their neighbors.|Я ж просто питаю. Так і знайомляться із сусідами.|Я же просто спрашиваю. Так и знакомятся с соседями.
+S -|Der Kuchen ist köstlich! Moment, sind da Nüsse drin? Ich bin allergisch!|This cake is delicious! Wait, are there nuts in it? I'm allergic!|Пиріг чудовий! Стривайте, там є горіхи? У мене алергія!|Пирог чудесный! Погодите, там есть орехи? У меня аллергия!
++ Keine Sorge, da sind nur Äpfel und Zimt drin.|Don't worry, it's just apples and cinnamon.|Не хвилюйтеся, там лише яблука й кориця.|Не волнуйтесь, там только яблоки и корица.
+- Keine Sorge, da ist nur Äpfel und Zimt drin.|Äpfel und Zimt → sind|Äpfel und Zimt → sind
+~ Not worry, it's just apples and cinnamon.|don't worry|don't worry
+! -|Das hätten Sie vielleicht vorher sagen sollen.|Maybe you should've said so earlier.|Мабуть, про це варто було сказати раніше.|Наверное, об этом стоило сказать раньше.
+X Vorher? Meine Zunge kribbelt schon! Nüsse, ja oder nein?|Earlier? My tongue's already tingling! Nuts, yes or no?|Раніше? У мене вже язик поколює! Горіхи: так чи ні?|Раньше? У меня уже язык покалывает! Орехи: да или нет?
+S -|Zum Glück! So, ich gehe. Die Lampe stört mich gar nicht mehr.|Thank goodness! Well, I'll be going. I don't even mind the lamp anymore.|На щастя! Ну, я піду. Люстра мені вже й не заважає.|К счастью! Ну, я пойду. Люстра мне уже и не мешает.
++ Ich bringe Sie noch zur Tür. Kommen Sie gern wieder!|I'll walk you to the door. Come back anytime!|Проведу вас до дверей. Приходьте ще!|Провожу вас до двери. Приходите ещё!
+- Ich bringe Sie noch zum Tür. Kommen Sie gern wieder!|die Tür → zur Tür|die Tür → zur Tür
+~ I'll walk you at the door. Come back anytime!|куди? → to the door|куда? → to the door
+! -|Vergessen Sie Ihren Schirm nicht, ich trage ihn nicht runter.|Don't forget your umbrella, I'm not carrying it down.|Не забудьте парасольку, вниз я її не понесу.|Не забудьте зонт, вниз я его не понесу.
+X Keine Angst, ich vergesse nichts. Auch das nicht.|Don't worry, I never forget a thing. Including this.|Не бійтеся, я нічого не забуваю. І цього теж.|Не бойтесь, я ничего не забываю. И этого тоже.
+Z Nächsten Sonntag bei mir! Aber bitte mit leisen Schuhen.|Next Sunday at my place! But please wear quiet shoes.|Наступної неділі в мене! Тільки в тихому взутті, будь ласка.|В следующее воскресенье у меня! Только в тихой обуви, пожалуйста.
+
+G 70|female-alt-03:Frau Schulz|Mrs. Schulz|Шалик від пані Шульц|Шарф от госпожи Шульц
+S -|Guten Tag! Ich habe Ihnen einen Schal gestrickt. Orange und Lila, ganz modern!|Hello! I knitted you a scarf. Orange and purple, very modern!|Добрий день! Я сплела вам шалик. Помаранчевий із фіолетовим, дуже модно!|Добрый день! Я связала вам шарф. Оранжевый с фиолетовым, очень модно!
++ Vielen Dank, der hält bestimmt wunderbar warm!|Thank you so much, I bet it's wonderfully warm!|Дуже дякую, він, певно, чудово гріє!|Большое спасибо, он наверняка чудесно греет!
+- Vielen Dank, die hält bestimmt wunderbar warm!|der Schal → der|der Schal → der
+~ Thank you so much, I bet they're wonderfully warm!|один шалик → it's|один шарф → it's
+! -|Orange und Lila? Haben Sie den im Dunkeln gestrickt?|Orange and purple? Did you knit that in the dark?|Помаранчевий із фіолетовим? Ви його в темряві плели?|Оранжевый с фиолетовым? Вы его в темноте вязали?
+X Drei Wochen habe ich daran gesessen! Bei Tageslicht!|I worked on it for three weeks! In broad daylight!|Я три тижні над ним сиділа! При денному світлі!|Я три недели над ним сидела! При дневном свете!
+S -|Ach, bei Ihnen ist es so gemütlich. Darf ich mich setzen?|Oh, it's so cozy here. May I sit down?|Ох, у вас так затишно. Можна сісти?|Ох, у вас так уютно. Можно присесть?
++ Natürlich! Darf ich Ihnen etwas zu trinken anbieten?|Of course! Can I offer you something to drink?|Звичайно! Запропонувати вам щось випити?|Конечно! Предложить вам что-нибудь попить?
+- Natürlich! Darf ich Ihnen etwas trinken anbieten?|etwas + zu trinken|etwas + zu trinken
+~ Of course! Can I offer you something drink?|something + to drink|something + to drink
+! -|Bitte, aber nicht zu lange, ich erwarte noch jemanden.|Sure, but not for too long, I'm expecting someone else.|Прошу, але ненадовго, я ще когось чекаю.|Пожалуйста, но ненадолго, я ещё кое-кого жду.
+X Ach so. Und ich dachte, der Besuch bin ich.|Oh, I see. And I thought I was the guest.|Он воно що. А я гадала, що гостя — це я.|Вот оно что. А я думала, что гостья — это я.
+S -|Einen Tee, bitte. Was für ein Wetter! Gestern bin ich fast weggeflogen.|Tea, please. What weather! I almost blew away yesterday.|Чай, будь ласка. Ну й погода! Учора мене мало не здуло.|Чай, пожалуйста. Ну и погода! Вчера меня чуть не сдуло.
++ Ja, so windig war es schon lange nicht mehr.|Yes, it hasn't been this windy in a long time.|Так, давно вже не було такого вітру.|Да, давно уже не было такого ветра.
+- Ja, so windig hat es schon lange nicht mehr.|es war windig|es war windig
+~ Yes, it hasn't been this wind in a long time.|wind → windy|wind → windy
+! -|Über das Wetter reden nur Leute ohne Thema.|Only people with nothing to say talk about the weather.|Про погоду говорять лише ті, кому нема чого сказати.|О погоде говорят только те, кому нечего сказать.
+X So? Dann schweigen wir eben zusammen.|Is that so? Then we'll just sit here in silence.|Справді? Тоді помовчимо разом.|Правда? Тогда помолчим вместе.
+S -|Oh je! Der ganze Tee! Jetzt habe ich Ihre schöne Tischdecke ruiniert!|Oh dear! All that tea! Now I've ruined your beautiful tablecloth!|Ой лишенько! Увесь чай! Тепер я зіпсувала вашу гарну скатертину!|Ой, беда! Весь чай! Теперь я испортила вашу красивую скатерть!
++ Halb so schlimm! Haben Sie sich verbrannt?|It's not that bad! Did you burn yourself?|Нічого страшного! Ви не обпеклися?|Ничего страшного! Вы не обожглись?
+- Halb so schlimm! Haben Sie sich verbrennt?|verbrennen → verbrannt|verbrennen → verbrannt
+~ It's not that bad! Did you burned yourself?|did + burn|did + burn
+! -|Na toll. Die war ein Geschenk von meiner Mutter.|Oh, great. That was a gift from my mother.|Ну чудово. Це був подарунок від моєї мами.|Ну здорово. Это был подарок от моей мамы.
+X Das ist mir furchtbar peinlich. Ich bezahle die Reinigung!|I'm so embarrassed. I'll pay for the cleaning!|Мені страшенно незручно. Я заплачу за хімчистку!|Мне ужасно неловко. Я заплачу за химчистку!
+S -|Nur meine Finger, halb so wild. Aber jetzt muss ich los, meine Katze wartet.|Just my fingers, no big deal. But I have to go now, my cat's waiting.|Лише пальці, дрібниці. Але мені вже час, моя кішка чекає.|Только пальцы, пустяки. Но мне уже пора, моя кошка ждёт.
++ Grüßen Sie Ihre Katze! Und danke für den Schal.|Say hi to your cat! And thanks for the scarf.|Вітання вашій кішці! І дякую за шалик.|Привет вашей кошке! И спасибо за шарф.
+- Grüßen Sie Ihrer Katze! Und danke für den Schal.|grüßen + Akkusativ: Ihre Katze|grüßen + Akkusativ: Ihre Katze
+~ Say hi your cat! And thanks for the scarf.|say hi + to|say hi + to
+! -|Nehmen Sie den Schal wieder mit, der passt besser zur Katze.|Take the scarf back, it'd look better on the cat.|Заберіть шалик, кішці він пасує більше.|Заберите шарф, кошке он идёт больше.
+X Meine Katze trägt nur Blau! Den Schal behalten Sie.|My cat only wears blue! You're keeping that scarf.|Моя кішка носить лише синє! Шалик лишається вам.|Моя кошка носит только синее! Шарф остаётся вам.
+Z Nächste Woche stricke ich Ihnen die passende Mütze dazu!|Next week I'll knit you a matching hat!|А наступного тижня сплету вам до нього шапку!|А на следующей неделе свяжу вам к нему шапку!
+
+G 27|construction-male-02:Kemal|Kemal|Гість на день раніше|Гость на день раньше
+S -|Überraschung! Bin ich der Erste? Ich habe Nudelsalat für zwanzig Leute dabei!|Surprise! Am I the first one here? I brought pasta salad for twenty people!|Сюрприз! Я перший? У мене салат із макаронами на двадцять людей!|Сюрприз! Я первый? У меня салат с макаронами на двадцать человек!
++ Du bist wirklich der Erste! Die Party ist nämlich erst morgen.|You really are the first! The party isn't until tomorrow.|Ти справді перший! Бо вечірка аж завтра.|Ты и правда первый! Потому что вечеринка только завтра.
+- Du bist wirklich der Erster! Die Party ist nämlich erst morgen.|→ der Erste|→ der Erste
+~ You really are the first! The party isn't by tomorrow.|not until tomorrow|not until tomorrow
+! -|Morgen, Kemal! Kannst du keinen Kalender lesen?|It's tomorrow, Kemal! Can't you read a calendar?|Завтра, Кемалю! Ти що, не вмієш читати календар?|Завтра, Кемаль! Ты что, не умеешь читать календарь?
+X Doch! Aber manchmal halte ich ihn falsch herum.|I can! I just hold it upside down sometimes.|Умію! Але часом тримаю його догори дриґом.|Умею! Но иногда держу его вверх ногами.
+S -|Morgen?! Oh, wie peinlich! Soll ich wieder gehen?|Tomorrow?! Oh, how embarrassing! Should I leave?|Завтра?! Ой, як незручно! Мені піти?|Завтра?! Ой, как неловко! Мне уйти?
++ Auf keinen Fall! Was möchtest du trinken?|No way! What would you like to drink?|У жодному разі! Що будеш пити?|Ни в коем случае! Что будешь пить?
+- Auf keinem Fall! Was möchtest du trinken?|auf keinen Fall|auf keinen Fall
+~ No way! What would you like drink?|like + to drink|like + to drink
+! -|Ja, aber lass den Salat bitte hier.|Yes, but please leave the salad here.|Так, але салат лиши тут, будь ласка.|Да, но салат оставь здесь, пожалуйста.
+X Den Salat? Uns gibt es nur zusammen!|The salad? We're a package deal!|Салат? Ми ходимо лише разом!|Салат? Мы ходим только вместе!
+S -|Einen Saft, bitte. Wow, so viele Bücher! Welches würdest du mir empfehlen?|Juice, please. Wow, so many books! Which one would you recommend?|Сік, будь ласка. Ого, скільки книжок! Яку ти мені порадиш?|Сок, пожалуйста. Ого, сколько книг! Какую ты мне посоветуешь?
++ Den Krimi da. Der ist spannender als jeder Film.|That mystery there. It's more exciting than any movie.|Он той детектив. Він цікавіший за будь-який фільм.|Вон тот детектив. Он интереснее любого фильма.
+- Den Krimi da. Der ist spannend als jeder Film.|spannend → spannender|spannend → spannender
+~ That mystery there. It's more excited than any movie.|excited — про людину, exciting — про книжку|excited — о человеке, exciting — о книге
+! -|Keins. Du würdest es mir nie zurückgeben.|None of them. You'd never give it back.|Жодної. Ти ж її ніколи не повернеш.|Никакую. Ты же её никогда не вернёшь.
+X Stimmt nicht! Das letzte kam schon nach drei Jahren zurück.|Not true! You got the last one back after only three years.|Неправда! Остання повернулася вже за три роки.|Неправда! Последняя вернулась уже через три года.
+S -|Oh! Was hat da geknackt? Ich glaube, ich stehe auf deiner Brille.|Uh-oh! What was that crack? I think I'm standing on your glasses.|Ой! Що це хруснуло? Здається, я стою на твоїх окулярах.|Ой! Что это хрустнуло? Кажется, я стою на твоих очках.
++ Macht nichts, das ist nur meine alte.|It's OK, those are just my old ones.|Нічого, це лише старі.|Ничего, это всего лишь старые.
+- Macht nichts, das ist nur mein alte.|die Brille → meine|die Brille → meine
+~ It's OK, that's just my old ones.|glasses → those are|glasses → those are
+! -|Typisch! Wo du bist, geht immer etwas kaputt.|Typical! Something always breaks when you're around.|Як завжди! Де ти, там щось ламається.|Как всегда! Где ты, там что-нибудь ломается.
+X Immer? Es waren nur zwei Stühle und ein Klavier!|Always? It was only two chairs and a piano!|Завжди? То були лише два стільці й піаніно!|Всегда? Это были всего два стула и пианино!
+S -|Bei dir kann man sich entspannen! So, dann komme ich morgen noch mal.|It's so relaxing at your place! OK, I'll come back tomorrow, then.|З тобою так легко! Ну, тоді я прийду завтра ще раз.|С тобой так легко! Ну, тогда я приду завтра ещё раз.
++ Ich freue mich auf dich! Um sieben geht es los.|I'm looking forward to it! It starts at seven.|Чекатиму на тебе! Починаємо о сьомій.|Буду ждать тебя! Начинаем в семь.
+- Ich freue mich auf dir! Um sieben geht es los.|freuen auf + Akkusativ: dich|freuen auf + Akkusativ: dich
+~ I'm looking forward for it! It starts at seven.|looking forward to it|looking forward to it
+! -|Morgen, nicht übermorgen! Soll ich es dir aufschreiben?|Tomorrow, not the day after! Should I write it down for you?|Завтра, а не післязавтра! Може, тобі записати?|Завтра, а не послезавтра! Может, тебе записать?
+X Sehr witzig. Ich stelle mir drei Wecker!|Very funny. I'll set three alarms!|Дуже смішно. Поставлю три будильники!|Очень смешно. Поставлю три будильника!
+Z Der Salat bleibt hier. Der kennt jetzt den Weg!|The salad's staying here. It knows the way now!|Салат лишається тут. Він тепер знає дорогу!|Салат остаётся здесь. Он теперь знает дорогу!
+
+G 32|business-female-02:Frau Berger|Mrs. Berger|Хазяйка та крісло|Хозяйка и кресло
+S -|Guten Tag! Ich wollte mir nur kurz Ihre Heizung ansehen.|Hello! I just wanted to take a quick look at your heater.|Добрий день! Я лише хотіла глянути на ваше опалення.|Добрый день! Я только хотела взглянуть на ваше отопление.
++ Guten Tag, Frau Berger! Schön, dass Sie Zeit haben.|Hello, Mrs. Berger! Thanks for making the time.|Добрий день, пані Бергер! Добре, що ви знайшли час.|Добрый день, госпожа Бергер! Хорошо, что вы нашли время.
+- Guten Tag, Frau Berger! Schön, dass Sie haben Zeit.|dass … Zeit haben|dass … Zeit haben
+~ Hello, Mrs. Berger! Thanks for make the time.|for + making|for + making
+! -|Heute? Sie hätten wirklich vorher anrufen können.|Today? You really could have called first.|Сьогодні? Могли б і зателефонувати спершу.|Сегодня? Могли бы и позвонить сначала.
+X Ich habe dreimal angerufen! Dreimal kam nur die Mailbox.|I called three times! I got your voicemail three times.|Я телефонувала тричі! І тричі — автовідповідач.|Я звонила трижды! И трижды — автоответчик.
+S -|Es dauert nicht lange. Draußen ist es ja eiskalt!|It won't take long. It's freezing out there!|Це недовго. Надворі такий мороз!|Это недолго. На улице такой мороз!
++ Dann trinken Sie doch erst einen heißen Kakao!|Then have a cup of hot chocolate first!|Тоді випийте спершу гарячого какао!|Тогда выпейте сначала горячего какао!
+- Dann trinken Sie doch erst einen heißer Kakao!|der Kakao → einen heißen|der Kakao → einen heißen
+~ Then have a cup from hot chocolate first!|a cup of hot chocolate|a cup of hot chocolate
+! -|Hier drin auch. Das ist ja Ihr Problem.|It is in here, too. That's your problem, isn't it?|Тут теж. І це, до речі, ваша проблема.|Здесь тоже. И это, кстати, ваша проблема.
+X Genau deshalb bin ich hier. Ein bisschen Geduld, bitte!|That's exactly why I'm here. A little patience, please!|Саме тому я й тут. Трохи терпіння, будь ласка!|Именно поэтому я и здесь. Немного терпения, пожалуйста!
+S -|Kakao, wie früher bei Oma! Und was machen Sie so den ganzen Tag?|Hot chocolate, just like at Grandma's! So what do you do all day?|Какао, як колись у бабусі! А що ви робите цілими днями?|Какао, как когда-то у бабушки! А чем вы заняты целыми днями?
++ Im Moment mache ich einen Sprachkurs.|Right now, I'm taking a language class.|Зараз ходжу на мовні курси.|Сейчас хожу на языковые курсы.
+- Im Moment ich mache einen Sprachkurs.|дієслово друге: mache ich|глагол второй: mache ich
+~ Right now, I'm take a language class.|I'm taking|I'm taking
+! -|Ich warte auf Leute, die meine Heizung reparieren.|I wait for people to fix my heater.|Чекаю на людей, які полагодять моє опалення.|Жду людей, которые починят моё отопление.
+X Touché. Ich hoffe, das Warten war wenigstens gemütlich.|Touché. I hope the wait was at least cozy.|Туше. Сподіваюся, чекати було хоча б затишно.|Туше. Надеюсь, ждать было хотя бы уютно.
+S -|Moment! Das ist ja mein alter Sessel! Den habe ich auf die Straße gestellt.|Wait! That's my old armchair! I put that out on the curb.|Стривайте! Це ж моє старе крісло! Я виставила його на вулицю.|Погодите! Это же моё старое кресло! Я выставила его на улицу.
++ Es tut mir leid, ich hätte Sie vorher fragen sollen.|I'm sorry, I should have asked you first.|Вибачте, треба було спершу спитати у вас.|Извините, надо было сначала спросить у вас.
+- Es tut mir leid, ich hätte Sie vorher fragen gesollt.|hätte … fragen sollen|hätte … fragen sollen
+~ I'm sorry, I should have ask you first.|should have + asked|should have + asked
+! -|Sie haben ihn weggeworfen, also gehört er jetzt mir.|You threw it out, so it's mine now.|Ви його викинули, тож тепер воно моє.|Вы его выбросили, так что теперь оно моё.
+X Rechtlich gesehen vielleicht. Höflich ist es nicht.|Legally, maybe. It's still not polite.|З погляду права — можливо. Але це неввічливо.|С точки зрения закона — возможно. Но это невежливо.
+S -|Ach was! Hier steht er viel besser. So, die Heizung läuft wieder!|Oh, never mind! It looks much better here. There, the heat's back on!|Та пусте! Тут йому значно краще. Ну от, опалення знову працює!|Да ладно! Здесь ему гораздо лучше. Ну вот, отопление снова работает!
++ Vielen Dank für Ihre Hilfe! Kommen Sie gut nach Hause.|Thank you so much for your help! Get home safely.|Дуже дякую за допомогу! Щасливо дістатися додому.|Большое спасибо за помощь! Счастливо добраться домой.
+- Vielen Dank für Ihrer Hilfe! Kommen Sie gut nach Hause.|für + Akkusativ: Ihre Hilfe|für + Akkusativ: Ihre Hilfe
+~ Thank you so much of your help! Get home safely.|thank you for|thank you for
+! -|Na endlich. Das hat ja auch nur zwei Monate gedauert.|Finally. And it only took two months.|Нарешті. І двох місяців не минуло. А, ні, минуло.|Наконец-то. И двух месяцев не прошло. А, нет, прошло.
+X Dann kommt die Rechnung auch erst in zwei Monaten. Aber sie kommt!|Then the bill will take two months, too. But it's coming!|То й рахунок прийде аж за два місяці. Але прийде!|Тогда и счёт придёт только через два месяца. Но придёт!
+Z Und falls Sie ein Sofa brauchen: Am Dienstag stelle ich eins raus!|And if you need a couch: I'm putting one out on Tuesday!|А якщо вам потрібен диван: у вівторок виставляю один на вулицю!|А если вам нужен диван: во вторник выставляю один на улицу!

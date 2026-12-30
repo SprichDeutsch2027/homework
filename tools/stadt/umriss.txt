@@ -104,3 +104,17 @@ z2200|die Zapfsäule|+1
 z2200|das Lenkrad|-1
 z2200|der Wald|+1
 z2160|die Kuppel|r.06
+labor|das Waschbecken|r.028
+sternwarte|das Fernrohr|r.03
+naturmuseum|der Marmorboden|+2
+kirchenraum|die Kirchenbank|+2
+kirchenraum|das Gewölbe|r.05
+gerichtssaal|der Richtertisch|+2
+plenarsaal|der Lautsprecher|r.016
+plenarsaal|die Glaskuppel|+2
+redaktion|die Weltkarte|+2
+tonstudio|das Mikrofon|r.03
+tonstudio|der Teppich|+2
+bauernhof|die Scheune|+1
+berghuette|der Wegweiser|-1
+schiff|der Rettungsring|r.035

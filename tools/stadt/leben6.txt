@@ -56,7 +56,7 @@ D 25|Am Nachmittag habe ich noch einmal gefrühstückt.|In the afternoon I had b
 D 26|Am Nachmittag bin ich auf der Eisbahn dreimal hingefallen.|In the afternoon I fell three times at the skating rink.|Удень — ковзанка і три падіння.|Днём — каток и три падения.
 D 27|Am Nachmittag habe ich auf dem Sofa gelegen und nichts getan.|In the afternoon I lay on the sofa and did nothing.|Удень — диван і жодних справ.|Днём — диван и никаких дел.
 D 28|Am Nachmittag habe ich im Tierladen ein Kaninchen gestreichelt.|In the afternoon I petted a rabbit at the pet store.|Удень — зоокрамниця й ручний кролик.|Днём — зоомагазин и ручной кролик.
-D 29|Am Nachmittag habe ich die ganze Verwandtschaft getroffen.|In the afternoon I met all the relatives.|Удень — зустріч з усією ріднею.|Днём — встреча со всей роднёй.
+D 29|Am Nachmittag habe ich die ganze Verwandtschaft getroffen.|In the afternoon I got together with all my relatives.|Удень — зустріч з усією ріднею.|Днём — встреча со всей роднёй.
 D 30|Am Nachmittag habe ich mich mit Freunden im Kino getroffen.|In the afternoon I met some friends at the movies.|Удень — кіно з друзями.|Днём — кино с друзьями.
 D 31|Am Nachmittag habe ich mein Handy zur Reparatur gebracht.|In the afternoon I took my phone to be repaired.|Удень телефон поїхав у ремонт.|Днём телефон поехал в ремонт.
 D 32|Am Nachmittag habe ich eine schwierige E-Mail geschrieben.|In the afternoon I wrote a difficult email.|Удень — один складний лист.|Днём — одно трудное письмо.
@@ -130,6 +130,8 @@ D 99|Am Nachmittag habe ich in der Drogerie Zahnpasta gekauft.|In the afternoon 
 D 100|Am Nachmittag habe ich einer Autorin zugehört.|In the afternoon I listened to a writer read.|Удень — читання в бібліотеці.|Днём — чтения в библиотеке.
 D kauf|Ich habe für Frau Schulz eingekauft, ganz ohne Zettel.|I went shopping for Mrs. Schulz without a list.|Покупки для пані Шульц — без жодної записки.|Покупки для госпожи Шульц — без единой записки.
 D neu|Am Nachmittag habe ich viele neue Wörter gelernt.|In the afternoon I learned a lot of new words.|Удень — багато нових слів.|Днём — много новых слов.
+D basar|Auf dem Markt habe ich gehandelt und Geld gespart.|I haggled at the market and saved some money.|На ринку вдалося збити ціну.|На рынке удалось сбить цену.
+D gast|Ich hatte Besuch, und es wurde sehr lustig.|I had a guest over, and it got pretty funny.|У мене були гості, і було дуже весело.|У меня были гости, и было очень весело.
 D nach|Ich habe jemandem eine Nachricht ausgerichtet.|I passed on a message to somebody.|Одна новина передана кому треба.|Одна новость передана кому надо.
 D pflege.1|Am Vormittag habe ich drei Verbände gewechselt.|This morning I changed three bandages.|Уранці — три перев’язки.|Утром — три перевязки.
 D pflege.2|Am Vormittag habe ich einem Patienten lange zugehört.|This morning I listened to a patient for a long time.|Уранці була довга розмова з пацієнтом.|Утром был долгий разговор с пациентом.

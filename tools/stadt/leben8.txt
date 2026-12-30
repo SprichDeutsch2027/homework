@@ -8,7 +8,7 @@ Q Wo bleibt denn Mia? Wir wollten um sechs anfangen!|Where's Mia? We wanted to s
 * Sie kommt erst um acht.|She won't be here until eight.
 Q Hat sie noch etwas gesagt?|Did she say anything else?|Вона ще щось казала?|Она ещё что-то говорила?
 + Ja, sie bringt Kuchen mit.|Yes, she's bringing cake.|Так, вона принесе торт.|Да, она принесёт торт.
-- Ja, sie bringe Kuchen mit.|sie → bringt|sie → bringt
+- Ja, sie mitbringt Kuchen.|mitbringen → bringt … mit|mitbringen → bringt … mit
 ~ Yes, she bringing cake.|she's bringing|she's bringing
 * Ja, sie bringt Suppe mit.|Yes, she's bringing soup.
 Z Kuchen? Dann warte ich gern bis sieben!|Cake? Then I'm happy to wait until seven!|Торт? Тоді я залюбки зачекаю до сьомої!|Торт? Тогда я с удовольствием подожду до семи!
@@ -64,7 +64,7 @@ M m|Herr Lang|female-adult-13:Julia|Julia|65|Guten Tag, Lang am Apparat. Richten
 Q Herr Lang hat angerufen? Sag schon, ich halte das nicht aus!|Mr. Lang called? Tell me, I can't stand it!|Дзвонив пан Ланг? Кажи вже, я не витримаю!|Звонил господин Ланг? Говори уже, я не выдержу!
 + Er sagt, du hättest die Stelle!|He says you got the job!|Він каже, що тебе взяли!|Он говорит, что тебя взяли!
 - Er sagt, du hat die Stelle!|du → hast / hättest|du → hast / hättest
-~ He says you get the job yesterday!|минуле → got|прошлое → got
+~ He says you've get the job!|you've + got|you've + got
 * Er sagt, du müsstest noch warten.|He says you still have to wait.
 Q Wirklich?! Und wann geht es los?|Really?! And when do I start?|Справді?! І коли починати?|Правда?! И когда начинать?
 + Du könntest am Montag anfangen, meint er.|He says you can start on Monday.|Каже, можеш починати в понеділок.|Говорит, можешь начинать в понедельник.
@@ -72,3 +72,219 @@ Q Wirklich?! Und wann geht es los?|Really?! And when do I start?|Справді?
 ~ He says you can starting on Monday.|can + start|can + start
 * Du könntest nächsten Monat anfangen, meint er.|He says you can start next month.
 Z Am Montag! Ich könnte die ganze Welt umarmen! Dich zuerst!|On Monday! I could hug the whole world! You first!|У понеділок! Я ладна обійняти весь світ! Тебе — першим ділом!|В понедельник! Я готова обнять весь мир! Тебя — первым делом!
+M f|Olena|male-adult-17:Karim|Karim|23|Hallo, hier ist Olena! Sag Karim bitte: Mein Zug hat Verspätung. Ich komme erst um Viertel nach neun an.|Hi, it's Olena! Please tell Karim: My train's late. I don't get in until a quarter past nine.|Привіт, це Олена! Скажи Карімові: мій потяг запізнюється. Я приїду аж о чверть на десяту.|Привет, это Олена! Скажи Кариму: мой поезд опаздывает. Я приеду только в четверть десятого.
+Q Der Bahnsteig ist leer! Wo ist denn Olena?|The platform's empty! Where's Olena?|На платформі нікого! Де ж Олена?|На платформе никого! Где же Олена?
++ Ihr Zug hat Verspätung.|Her train's late.|Її потяг запізнюється.|Её поезд опаздывает.
+- Sein Zug hat Verspätung.|потяг Олени → ihr|поезд Олены → ihr
+~ Her train has late.|be late → is late|be late → is late
+* Ihr Zug fällt aus.|Her train's canceled.
+Q Auch das noch! Wann kommt sie denn an?|Just what I needed! When does she get in?|Тільки цього бракувало! І коли вона приїде?|Только этого не хватало! И когда она приедет?
++ Sie kommt um Viertel nach neun an.|She gets in at a quarter past nine.|Вона приїде о чверть на десяту.|Она приедет в четверть десятого.
+- Sie ankommt um Viertel nach neun.|ankommen → kommt … an|ankommen → kommt … an
+~ She get in at a quarter past nine.|she → gets|she → gets
+* Sie kommt um Viertel vor neun an.|She gets in at a quarter to nine.
+Z Dann hole ich uns erst mal zwei Kakao.|Then I'll get us two hot chocolates first.|Тоді поки що візьму нам два какао.|Тогда пока возьму нам два какао.
+M m|Lukas|female-adult-08:Nadja|Nadia|45|Hi, Lukas hier! Sag Nadja schnell: Ich habe ihren Reisepass! Er lag in meinem Auto.|Hi, it's Lucas! Quick, tell Nadia: I have her passport! It was in my car.|Привіт, це Лукас! Швидко скажи Наді: її паспорт у мене! Він лежав у моїй машині.|Привет, это Лукас! Скорее скажи Наде: её паспорт у меня! Он лежал в моей машине.
+Q Mein Flug geht in drei Stunden, und mein Reisepass ist weg!|My flight's in three hours, and my passport's gone!|Мій рейс за три години, а паспорта немає!|Мой рейс через три часа, а паспорта нет!
++ Keine Panik, Lukas hat deinen Reisepass.|Don't panic, Lucas has your passport.|Без паніки, твій паспорт у Лукаса.|Без паники, твой паспорт у Лукаса.
+- Keine Panik, Lukas hat dein Reisepass.|кого/що? → deinen|кого/что? → deinen
+~ Don't panic, Lucas has you passport.|чий? → your|чей? → your
+* Keine Panik, Lukas hat deinen Koffer.|Don't panic, Lucas has your suitcase.
+Q Gott sei Dank! Wo hat er ihn denn gefunden?|Thank goodness! Where did he find it?|Слава Богу! Де ж він його знайшов?|Слава богу! Где же он его нашёл?
++ Er lag in seinem Auto.|It was in his car.|Він лежав у його машині.|Он лежал в его машине.
+- Er lag in sein Auto.|де? → in seinem|где? → in seinem
+~ It was in he's car.|чия? → his|чья? → his
+* Er lag in seiner Küche.|It was in his kitchen.
+Z Er soll sofort losfahren! Ich warte am Schalter.|Tell him to drive over right now! I'm waiting at the counter.|Хай негайно виїжджає! Я чекаю біля стійки.|Пусть немедленно выезжает! Я жду у стойки.
+M f|Frau Tran|male-adult-02:Herr Engel|Mr. Engel|100|Praxis Doktor Weber, Tran. Sagen Sie Herrn Engel bitte: Sein Termin ist erst am Donnerstag um acht. Und bitte kein Frühstück vorher!|Dr. Weber's office, this is Ms. Tran. Please tell Mr. Engel his appointment isn't until Thursday at eight. And no breakfast beforehand!|Кабінет доктора Вебера, Тран. Скажіть панові Енгелю: його прийом аж у четвер о восьмій. І без сніданку!|Кабинет доктора Вебера, Тран. Скажите господину Энгелю: его приём только в четверг в восемь. И без завтрака!
+Q Ich muss gleich zum Arzt! Oder hat die Praxis angerufen?|I have to leave for the doctor's! Or did the office call?|Мені вже час до лікаря! Чи звідти дзвонили?|Мне уже пора к врачу! Или оттуда звонили?
++ Ja, Ihr Termin ist erst am Donnerstag.|Yes, your appointment isn't until Thursday.|Так, ваш прийом аж у четвер.|Да, ваш приём только в четверг.
+- Ja, sein Termin ist erst am Donnerstag.|говориш до пана Енгеля → Ihr|говоришь господину Энгелю → Ihr
+~ Yes, your appointment isn't until on Thursday.|until Thursday, без on|until Thursday, без on
+* Ja, Ihr Termin ist erst am Freitag.|Yes, your appointment isn't until Friday.
+Q Aha, am Donnerstag. Muss ich vorher etwas beachten?|I see, Thursday. Is there anything I should know beforehand?|Ага, у четвер. Чи треба на щось зважати?|Ага, в четверг. Нужно ли что-то учесть?
++ Ja, Sie dürfen vorher nicht frühstücken.|Yes, you can't have breakfast beforehand.|Так, перед цим не можна снідати.|Да, перед этим нельзя завтракать.
+- Ja, Sie dürfen vorher nicht zu frühstücken.|dürfen + frühstücken, без zu|dürfen + frühstücken, без zu
+~ Yes, you can't to have breakfast beforehand.|can't + have, без to|can't + have, без to
+* Ja, Sie müssen Ihre Karte mitbringen.|Yes, you have to bring your insurance card.
+Z Kein Frühstück? Das ist ja schlimmer als die Spritze!|No breakfast? That's worse than the shot!|Без сніданку? Та це гірше за укол!|Без завтрака? Да это хуже укола!
+M m|Felix|female-party-02:Lilli|Lilly|29|Psst, Felix hier! Sag Lilli: Ich habe die Torte schon. Und meine Schwester bringt um fünf die Luftballons.|Shh, it's Felix! Tell Lilly: I already have the cake. And my sister's bringing the balloons at five.|Тсс, це Фелікс! Скажи Ліллі: торт уже в мене. А моя сестра о п’ятій принесе кульки.|Тсс, это Феликс! Скажи Лилли: торт уже у меня. А моя сестра в пять принесёт шарики.
+Q Die Überraschungsparty! Haben wir überhaupt eine Torte?|The surprise party! Do we even have a cake?|Вечірка-сюрприз! А торт у нас узагалі є?|Вечеринка-сюрприз! А торт у нас вообще есть?
++ Ja, Felix hat sie schon.|Yes, Felix already has it.|Так, він уже у Фелікса.|Да, он уже у Феликса.
+- Ja, Felix hat ihn schon.|die Torte → sie|die Torte → sie
+~ Yes, Felix already has her.|торт → it|торт → it
+* Nein, Felix backt sie gerade.|No, Felix is baking it right now.
+Q Und die Luftballons? Ohne Luftballons keine Party!|And the balloons? No balloons, no party!|А кульки? Без кульок не свято!|А шарики? Без шариков не праздник!
++ Seine Schwester bringt sie um fünf.|His sister's bringing them at five.|Його сестра принесе їх о п’ятій.|Его сестра принесёт их в пять.
+- Seine Schwester bringt ihnen um fünf.|кого/що? → sie|кого/что? → sie
+~ His sister's bringing it at five.|balloons → them|balloons → them
+* Seine Schwester bringt sie um sechs.|His sister's bringing them at six.
+Z Perfekt! Aber leise: Tante Karin darf nichts merken!|Perfect! But keep it down: Aunt Karin can't find out!|Чудово! Але тихо: тітка Карін не повинна здогадатися!|Отлично! Но тихо: тётя Карин не должна догадаться!
+M f|Julia|male-adult-20:Stefan|Steven|87|Hier ist Julia. Sag Stefan bitte: Es tut mir leid. Ich hatte Hunger und habe seinen Joghurt gegessen.|It's Julia. Please tell Steven I'm sorry. I was hungry, and I ate his yogurt.|Це Юлія. Скажи Штефанові: мені дуже шкода. Я була голодна і з’їла його йогурт.|Это Юлия. Скажи Штефану: мне очень жаль. Я была голодная и съела его йогурт.
+Q Julia? Mit der rede ich heute nicht!|Julia? I'm not talking to her today!|Юлія? Я з нею сьогодні не розмовляю!|Юлия? Я с ней сегодня не разговариваю!
++ Aber es tut ihr leid.|But she's sorry.|Але їй шкода.|Но ей жаль.
+- Aber es tut sie leid.|кому? → ihr|кому? → ihr
+~ But she has sorry.|be sorry → she's sorry|be sorry → she's sorry
+* Aber sie ist heute krank.|But she's sick today.
+Q Ach ja? Was hat sie denn gemacht?|Oh yeah? What did she do?|Та невже? І що ж вона зробила?|Да ну? И что же она сделала?
++ Sie hat deinen Joghurt gegessen.|She ate your yogurt.|Вона з’їла твій йогурт.|Она съела твой йогурт.
+- Sie ist deinen Joghurt gegessen.|essen → hat gegessen|essen → hat gegessen
+~ She did ate your yogurt.|минуле → ate, без did|прошлое → ate, без did
+* Sie hat deinen Kuchen gegessen.|She ate your cake.
+Z Das war sie?! Na gut. Aber morgen bringt sie mir zwei mit!|That was her?! Fine. But she's bringing me two tomorrow!|То це вона?! Ну гаразд. Але завтра хай принесе мені два!|Так это она?! Ну ладно. Но завтра пусть принесёт мне два!
+M f|Frau Krüger|male-adult-12:Herr Mensah|Mr. Mensah|73|Krüger von der Kita. Sagen Sie Herrn Mensah bitte: Seine Tochter hat Bauchschmerzen. Sie wartet bei mir im Büro.|This is Mrs. Krueger from the daycare. Please tell Mr. Mensah his daughter has a stomachache. She's waiting in my office.|Крюгер, дитячий садок. Скажіть панові Менсі: у його доньки болить живіт. Вона чекає в моєму кабінеті.|Крюгер, детский сад. Скажите господину Менсе: у его дочки болит живот. Она ждёт в моём кабинете.
+Q Die Kita hat angerufen? Ist etwas passiert?|The daycare called? Did something happen?|Дзвонили із садка? Щось сталося?|Звонили из садика? Что-то случилось?
++ Ihre Tochter hat Bauchschmerzen.|Your daughter has a stomachache.|У вашої доньки болить живіт.|У вашей дочки болит живот.
+- Ihr Tochter hat Bauchschmerzen.|die Tochter → Ihre|die Tochter → Ihre
+~ Your daughter have a stomachache.|daughter → has|daughter → has
+* Ihre Tochter hat Fieber.|Your daughter has a fever.
+Q Oje, die arme Maus! Wo ist sie jetzt?|Oh no, poor little thing! Where is she now?|Ой, бідолашечка! Де вона зараз?|Ой, бедняжка! Где она сейчас?
++ Sie wartet bei Frau Krüger im Büro.|She's waiting in Mrs. Krueger's office.|Вона чекає в кабінеті пані Крюгер.|Она ждёт в кабинете госпожи Крюгер.
+- Sie wartet bei Frau Krüger ins Büro.|де? → im Büro|где? → im Büro
+~ She's waiting in the Mrs. Krueger's office.|перед Mrs. без the|перед Mrs. без the
+* Sie schläft im Spielzimmer.|She's sleeping in the playroom.
+Z Ich mache die Werkstatt zu und hole sie sofort ab!|I'm closing the shop and picking her up right now!|Зачиняю майстерню і зараз же її заберу!|Закрываю мастерскую и сейчас же её заберу!
+M m|Herr Falk|female-adult-15:Anna|Anna|70|Falk hier. Sagen Sie Anna bitte, dass sie die Wohnung bekommt und dass sie am Freitag den Vertrag unterschreiben soll.|This is Mr. Falk. Please tell Anna that she's getting the apartment and that she needs to sign the lease on Friday.|Це Фальк. Скажіть Анні, що вона отримує квартиру і що в п’ятницю треба підписати договір.|Это Фальк. Скажите Анне, что она получает квартиру и что в пятницу нужно подписать договор.
+Q Der Vermieter? Sag schnell: Was ist mit der Wohnung?|The landlord? Quick, tell me: What about the apartment?|Орендодавець? Кажи швидше: що з квартирою?|Арендодатель? Говори скорее: что с квартирой?
++ Herr Falk sagt, dass du die Wohnung bekommst.|Mr. Falk says that you're getting the apartment.|Пан Фальк каже, що ти отримуєш квартиру.|Господин Фальк говорит, что ты получаешь квартиру.
+- Herr Falk sagt, dass du bekommst die Wohnung.|dass … bekommst у кінці|dass … bekommst в конце
+~ Mr. Falk says me that you're getting the apartment.|says that, без me|says that, без me
+* Herr Falk sagt, dass die Wohnung schon weg ist.|Mr. Falk says that the apartment's already taken.
+Q Ich glaube es nicht! Was muss ich jetzt tun?|I can't believe it! What do I have to do now?|Не можу повірити! Що мені тепер робити?|Не могу поверить! Что мне теперь делать?
++ Du sollst am Freitag den Vertrag unterschreiben.|You need to sign the lease on Friday.|У п’ятницю треба підписати договір.|В пятницу нужно подписать договор.
+- Du sollst am Freitag der Vertrag unterschreiben.|кого/що? → den Vertrag|кого/что? → den Vertrag
+~ You need sign the lease on Friday.|need to sign|need to sign
+* Du sollst am Freitag die Schlüssel abholen.|You need to pick up the keys on Friday.
+Z Endlich eine eigene Wohnung! Heute koche ich für alle!|Finally, my own apartment! I'm cooking for everyone today!|Нарешті власне житло! Сьогодні готую на всіх!|Наконец-то своё жильё! Сегодня готовлю на всех!
+M f|Clara|male-adult-02:Oskar|Oscar|92|Hier ist Clara! Frag Oskar bitte, ob er noch Karten hat und wann sein Konzert anfängt.|It's Clara! Please ask Oscar if he has any tickets left and when his concert starts.|Це Клара! Спитай Оскара, чи є в нього ще квитки і коли починається його концерт.|Это Клара! Спроси Оскара, есть ли у него ещё билеты и когда начинается его концерт.
+Q Clara hat angerufen? Was möchte sie denn wissen?|Clara called? What does she want to know?|Дзвонила Клара? Що вона хоче знати?|Звонила Клара? Что она хочет узнать?
++ Sie fragt, ob du noch Karten hast.|She's asking if you have any tickets left.|Вона питає, чи є в тебе ще квитки.|Она спрашивает, есть ли у тебя ещё билеты.
+- Sie fragt, wenn du noch Karten hast.|чи → ob|«ли» → ob
+~ She's asking if do you have any tickets left.|if you have, без do|if you have, без do
+* Sie fragt, ob du ihre Noten hast.|She's asking if you have her sheet music.
+Q Klar, zwei Stück! Will sie noch etwas wissen?|Sure, two! Does she want to know anything else?|Авжеж, дві штуки! Ще щось її цікавить?|Конечно, две штуки! Её интересует что-то ещё?
++ Ja, sie möchte wissen, wann dein Konzert anfängt.|Yes, she'd like to know when your concert starts.|Так, вона хоче знати, коли починається твій концерт.|Да, она хочет знать, когда начинается твой концерт.
+- Ja, sie möchte wissen, wann dein Konzert fängt an.|непряме питання → anfängt|косвенный вопрос → anfängt
+~ Yes, she'd like to know when does your concert start.|when your concert starts|when your concert starts
+* Ja, sie möchte wissen, wo dein Konzert ist.|Yes, she'd like to know where your concert is.
+Z Um acht, hier im Hof! Frau Schulz hat schon Ohrstöpsel.|At eight, right here in the courtyard! Mrs. Schulz already has earplugs.|О восьмій, тут у дворі! Пані Шульц уже має беруші.|В восемь, здесь во дворе! У госпожи Шульц уже есть беруши.
+M m|Dr. Weber|female-adult-06:Frau Yilmaz|Mrs. Yilmaz|94|Weber, guten Tag. Sagen Sie Frau Yilmaz bitte, dass ihre Blutwerte gut sind. Aber sie soll weniger Kaffee trinken!|Hello, Dr. Weber here. Please tell Mrs. Yilmaz that her blood tests are fine. But she's supposed to drink less coffee!|Добрий день, Вебер. Скажіть пані Їлмаз, що її аналізи добрі. Але хай п’є менше кави!|Добрый день, Вебер. Скажите госпоже Йылмаз, что её анализы хорошие. Но пусть пьёт меньше кофе!
+Q Der Doktor? Oje. Ist es etwas Schlimmes?|The doctor? Oh dear. Is it something bad?|Лікар? Ой. Щось погане?|Врач? Ой. Что-то плохое?
++ Nein, er sagt, dass Ihre Blutwerte gut sind.|No, he says that your blood tests are fine.|Ні, він каже, що ваші аналізи добрі.|Нет, он говорит, что ваши анализы хорошие.
+- Nein, er sagt, das Ihre Blutwerte gut sind.|сполучник «що» → dass|союз «что» → dass
+~ No, he says that your blood tests is fine.|tests → are|tests → are
+* Nein, er sagt, dass Sie nur eine Erkältung haben.|No, he says that you just have a cold.
+Q Gott sei Dank! Darauf trinke ich erst mal einen Kaffee.|Thank goodness! I'll have a coffee to celebrate.|Слава Богу! З такої нагоди вип’ю кави.|Слава богу! По такому случаю выпью кофе.
++ Lieber nicht, Sie sollen weniger Kaffee trinken.|Better not, you're supposed to drink less coffee.|Краще не треба, вам варто пити менше кави.|Лучше не надо, вам следует пить меньше кофе.
+- Lieber nicht, Sie soll weniger Kaffee trinken.|Sie (ввічливо) → sollen|Sie (вежливо) → sollen
+~ Better not, you're supposed to drink fewer coffee.|coffee → less|coffee → less
+* Lieber nicht, Sie sollen heute nur Wasser trinken.|Better not, you're only supposed to drink water today.
+Z Weniger Kaffee? Gut, dann nehme ich eben eine kleinere Tasse.|Less coffee? Fine, then I'll just use a smaller cup.|Менше кави? Гаразд, візьму меншу чашку.|Меньше кофе? Ладно, возьму чашку поменьше.
+M f|Frau Peters|female-adult-08:Lea|Leah|27|Hier Peters. Fragen Sie Lea bitte, warum sie heute nicht im Kurs war und wann sie die Prüfung nachschreiben will.|This is Mrs. Peters. Please ask Leah why she wasn't in class today and when she wants to make up the test.|Це Петерс. Спитайте Лею, чому її сьогодні не було на курсі і коли вона хоче написати пропущений іспит.|Это Петерс. Спросите Лею, почему её сегодня не было на курсе и когда она хочет написать пропущенный экзамен.
+Q Meine Lehrerin? Oh nein! Was wollte sie denn?|My teacher? Oh no! What did she want?|Моя вчителька? О ні! Що вона хотіла?|Моя учительница? О нет! Что она хотела?
++ Sie fragt, warum du nicht im Kurs warst.|She's asking why you weren't in class.|Вона питає, чому тебе не було на курсі.|Она спрашивает, почему тебя не было на курсе.
+- Sie fragt, warum du nicht in Kurs warst.|in + dem → im Kurs|in + dem → im Kurs
+~ She's asking why weren't you in class.|why you weren't|why you weren't
+* Sie fragt, warum du zu spät gekommen bist.|She's asking why you were late.
+Q Ich habe verschlafen! Und was ist mit der Prüfung?|I overslept! And what about the test?|Я проспала! А що з іспитом?|Я проспала! А что с экзаменом?
++ Sie möchte wissen, wann du sie nachschreiben willst.|She'd like to know when you want to make it up.|Вона хоче знати, коли ти його напишеш.|Она хочет знать, когда ты его напишешь.
+- Sie möchte wissen, wann willst du sie nachschreiben.|непряме питання → willst у кінці|косвенный вопрос → willst в конце
+~ She'd like to know when you want make it up.|want to make|want to make
+* Sie möchte wissen, ob du dafür gelernt hast.|She'd like to know if you studied for it.
+Z Nächste Woche! Und ab heute stelle ich mir drei Wecker.|Next week! And from now on, I'm setting three alarms.|Наступного тижня! І відсьогодні ставлю три будильники.|На следующей неделе! И с сегодняшнего дня ставлю три будильника.
+M f|Frau Sommer|male-adult-12:Herr Kofi|Mr. Kofi|28|Hotel Winterstern, Sommer. Sagen Sie Herrn Kofi bitte, dass sein Zimmer reserviert ist. Und fragen Sie, ob er seinen Vogel wirklich mitbringt!|Winterstern Hotel, Mrs. Summer. Please tell Mr. Kofi that his room is booked. And ask if he's really bringing his bird!|Готель «Вінтерштерн», Зоммер. Скажіть панові Кофі, що його номер заброньовано. І спитайте, чи він справді візьме свого птаха!|Отель «Винтерштерн», Зоммер. Скажите господину Кофи, что его номер забронирован. И спросите, правда ли он возьмёт свою птицу!
+Q Das Hotel hat angerufen? Klappt es mit dem Zimmer?|The hotel called? Is everything OK with the room?|Дзвонили з готелю? З номером усе гаразд?|Звонили из отеля? С номером всё в порядке?
++ Ja, Frau Sommer sagt, dass Ihr Zimmer reserviert ist.|Yes, Mrs. Summer says that your room is booked.|Так, пані Зоммер каже, що ваш номер заброньовано.|Да, госпожа Зоммер говорит, что ваш номер забронирован.
+- Ja, Frau Sommer sagt, dass Ihr Zimmer reserviert hat.|стан кімнати → reserviert ist|состояние номера → reserviert ist
+~ Yes, Mrs. Summer says that your room is book.|is booked|is booked
+* Nein, Frau Sommer sagt, dass kein Zimmer mehr frei ist.|No, Mrs. Summer says that there are no rooms left.
+Q Wunderbar! Wollte sie sonst noch etwas wissen?|Wonderful! Did she want to know anything else?|Чудово! Вона ще щось питала?|Чудесно! Она ещё что-то спрашивала?
++ Ja, sie fragt, ob Sie Ihren Vogel wirklich mitbringen.|Yes, she's asking if you're really bringing your bird.|Так, питає, чи ви справді візьмете птаха.|Да, спрашивает, правда ли вы возьмёте птицу.
+- Ja, sie fragt, ob Sie Ihr Vogel wirklich mitbringen.|кого? → Ihren Vogel|кого? → Ihren Vogel
+~ Yes, she's asking if you really bringing your bird.|you're bringing|you're bringing
+* Ja, sie fragt, ob Sie im Hotel frühstücken möchten.|Yes, she's asking if you'd like breakfast at the hotel.
+Z Natürlich! Er freut sich doch schon auf das Frühstück!|Of course! He's already looking forward to breakfast!|Звісно! Він уже радіє сніданку!|Конечно! Он уже радуется завтраку!
+M f|Lena|male-adult-02:Moritz|Moritz|30|Lena hier! Sag Moritz bitte, dass ich nicht mehr böse bin. Aber er soll mir endlich meine Gitarre zurückgeben!|It's Lena! Please tell Moritz that I'm not mad anymore. But he needs to finally give me back my guitar!|Це Лена! Скажи Моріцові, що я вже не серджуся. Але хай нарешті поверне мені гітару!|Это Лена! Скажи Морицу, что я больше не сержусь. Но пусть наконец вернёт мне гитару!
+Q Lena? Ist sie immer noch sauer auf mich?|Lena? Is she still mad at me?|Лена? Вона досі на мене сердиться?|Лена? Она всё ещё на меня сердится?
++ Nein, sie sagt, dass sie nicht mehr böse ist.|No, she says that she's not mad anymore.|Ні, вона каже, що вже не сердиться.|Нет, она говорит, что больше не сердится.
+- Nein, sie sagt, dass sie mehr nicht böse ist.|порядок слів → nicht mehr|порядок слов → nicht mehr
+~ No, she says that she's not more mad.|not mad anymore|not mad anymore
+* Ja, sie sagt, dass sie noch Zeit braucht.|Yes, she says that she still needs time.
+Q Puh, da bin ich aber froh! Und was soll ich tun?|Phew, what a relief! And what should I do?|Ху, гора з плечей! І що мені робити?|Фух, гора с плеч! И что мне делать?
++ Du sollst ihr die Gitarre zurückgeben.|She wants you to give back the guitar.|Поверни їй гітару.|Верни ей гитару.
+- Du sollst sie die Gitarre zurückgeben.|кому? → ihr|кому? → ihr
+~ She wants that you give back the guitar.|wants you to give|wants you to give
+* Du sollst sie ins Kino einladen.|She wants you to take her to the movies.
+Z Ach, die gehört ihr? Ich bringe sie heute noch vorbei!|Oh, that's hers? I'll bring it over today!|О, то це її? Сьогодні ж занесу!|О, так это её? Сегодня же занесу!
+M m|Herr Baumann|female-adult-08:Nadja|Nadia|76|Baumann hier. Sagen Sie Nadja bitte, ihre Heizung werde morgen repariert. Aber jemand müsse schon um sieben zu Hause sein.|This is Mr. Baumann. Please tell Nadia her heater will be fixed tomorrow. But somebody has to be home by seven.|Це Бауман. Скажіть Наді, що її батарею завтра полагодять. Але вже о сьомій хтось має бути вдома.|Это Бауман. Скажите Наде, что её батарею завтра починят. Но уже в семь кто-то должен быть дома.
+Q Endlich, der Handwerker! Was ist denn mit meiner Heizung?|Finally, the repairman! So what about my heater?|Нарешті, майстер! То що з моєю батареєю?|Наконец-то, мастер! Так что с моей батареей?
++ Er sagt, sie werde morgen repariert.|He says it'll be fixed tomorrow.|Він каже, що завтра її полагодять.|Он говорит, что завтра её починят.
+- Er sagt, sie werde morgen reparieren.|Passiv → werde repariert|Passiv → werde repariert
+~ He says it'll fixed tomorrow.|Passive → it'll be fixed|Passive → it'll be fixed
+* Er sagt, sie werde erst nächste Woche repariert.|He says it won't be fixed until next week.
+Q Morgen schon! Muss ich etwas vorbereiten?|Tomorrow already! Do I have to get anything ready?|Уже завтра! Мені щось підготувати?|Уже завтра! Мне что-то подготовить?
++ Nein, aber du müsstest um sieben zu Hause sein.|No, but you'd have to be home by seven.|Ні, але о сьомій треба бути вдома.|Нет, но в семь нужно быть дома.
+- Nein, aber du müsstest um sieben nach Hause sein.|де? → zu Hause|где? → zu Hause
+~ No, but you'd have to be to home by seven.|be home, без to|be home, без to
+* Nein, aber du müsstest um neun zu Hause sein.|No, but you'd have to be home by nine.
+Z Um sieben?! Dann schlafe ich heute am besten gleich im Mantel.|By seven?! Then I'd better sleep in my coat tonight.|О сьомій?! Тоді краще спатиму відразу в пальті.|В семь?! Тогда лучше буду спать сразу в пальто.
+M m|Herr Lang|female-adult-15:Clara|Clara|53|Lang hier. Bitten Sie Clara, am Samstag einzuspringen! Wenn sie Zeit hätte, würde ich ihr zwei Tage freigeben.|This is Mr. Lang. Please ask Clara to fill in on Saturday! If she had time, I'd give her two days off.|Це Ланг. Попросіть Клару підмінити когось у суботу! Якби вона мала час, я дав би їй два вихідні.|Это Ланг. Попросите Клару выйти на замену в субботу! Будь у неё время, я дал бы ей два выходных.
+Q Mein Chef ruft an meinem freien Tag an? Was will er?|My boss is calling on my day off? What does he want?|Шеф дзвонить у мій вихідний? Чого він хоче?|Шеф звонит в мой выходной? Чего он хочет?
++ Er bittet dich, am Samstag einzuspringen.|He's asking you to fill in on Saturday.|Він просить тебе вийти на заміну в суботу.|Он просит тебя выйти на замену в субботу.
+- Er bittet dich, am Samstag zu einspringen.|einspringen → einzuspringen|einspringen → einzuspringen
+~ He's asking you fill in on Saturday.|asking you to fill in|asking you to fill in
+* Er bittet dich, am Sonntag einzuspringen.|He's asking you to fill in on Sunday.
+Q Schon wieder! Und was hätte ich davon?|Again! And what would I get out of it?|Знову! І що мені з того?|Опять! И что мне с этого?
++ Wenn du Zeit hättest, würde er dir zwei Tage freigeben.|If you had time, he'd give you two days off.|Якби в тебе був час, він дав би тобі два вихідні.|Будь у тебя время, он дал бы тебе два выходных.
+- Wenn du Zeit hättest, er würde dir zwei Tage freigeben.|після коми → würde er|после запятой → würde er
+~ If you would have time, he'd give you two days off.|if + had, без would|if + had, без would
+* Wenn du Zeit hättest, würde er dir mehr Geld geben.|If you had time, he'd pay you more.
+Z Zwei Tage? Da kann ich leider nicht Nein sagen!|Two days? I can't say no to that!|Два дні? Тут я не можу відмовити!|Два дня? Тут я не могу отказать!
+M m|Jan|female-party-02:Lilli|Lilly|62|Psst, Jan hier! Bitte Lilli, den Ring zu verstecken! Nele dürfe auf keinen Fall etwas davon erfahren.|Shh, it's Jan! Ask Lilly to hide the ring! Tell her Nell can't find out about it, no matter what.|Тсс, це Ян! Попроси Ліллі сховати каблучку! Неле в жодному разі не повинна про це дізнатися.|Тсс, это Ян! Попроси Лилли спрятать кольцо! Неле ни в коем случае не должна об этом узнать.
+Q Jan hat angerufen? Worum geht es denn?|Jan called? What's it about?|Дзвонив Ян? А про що йдеться?|Звонил Ян? А о чём речь?
++ Er bittet dich, den Ring zu verstecken.|He's asking you to hide the ring.|Він просить тебе сховати каблучку.|Он просит тебя спрятать кольцо.
+- Er bittet dir, den Ring zu verstecken.|bitten + кого: dich|bitten + кого: dich
+~ He's asking you hiding the ring.|asking you to hide|asking you to hide
+* Er bittet dich, den Ring abzuholen.|He's asking you to pick up the ring.
+Q Mache ich! Weiß Nele schon etwas?|I will! Does Nell know anything yet?|Зроблю! Неле вже щось знає?|Сделаю! Неле уже что-то знает?
++ Nein, sie dürfe nichts davon erfahren, sagt er.|No, he says she can't find out about it.|Ні, він каже, що їй не можна про це знати.|Нет, он говорит, что ей нельзя об этом знать.
+- Nein, sie dürfe nichts davon erfährt, sagt er.|dürfe + erfahren|dürfe + erfahren
+~ No, he says she can't finds out about it.|can't + find|can't + find
+* Nein, er wolle sie erst am Samstag fragen, sagt er.|No, he says he won't ask her until Saturday.
+Z Ein Heiratsantrag! Ich verstecke ihn im größten Stiefel im Laden!|A proposal! I'll hide it in the biggest boot in the store!|Освідчення! Сховаю її в найбільшому чоботі!|Предложение! Спрячу его в самом большом сапоге!
+M f|Frau Wolf|male-adult-17:Karim|Karim|46|Hier ist Frau Wolf vom Flughafen. Sagen Sie Karim bitte, sein Koffer sei gefunden worden und werde heute Abend geliefert.|This is Ms. Wolf from the airport. Please tell Karim his suitcase has been found and will be delivered tonight.|Це пані Вольф з аеропорту. Скажіть Карімові, що його валізу знайшли і сьогодні ввечері привезуть.|Это госпожа Вольф из аэропорта. Скажите Кариму, что его чемодан нашли и сегодня вечером привезут.
+Q Der Flughafen? Gibt es etwas Neues von meinem Koffer?|The airport? Is there any news about my suitcase?|Аеропорт? Є новини про мою валізу?|Аэропорт? Есть новости о моём чемодане?
++ Ja, er sei gefunden worden, sagt Frau Wolf.|Yes, Ms. Wolf says it's been found.|Так, пані Вольф каже, що її знайшли.|Да, госпожа Вольф говорит, что его нашли.
+- Ja, er sei gefunden geworden, sagt Frau Wolf.|Passiv → gefunden worden|Passiv → gefunden worden
+~ Yes, Ms. Wolf says it has found.|Passive → has been found|Passive → has been found
+* Ja, er sei noch in Madrid, sagt Frau Wolf.|Yes, Ms. Wolf says it's still in Madrid.
+Q Hurra! Muss ich ihn selbst abholen?|Hooray! Do I have to pick it up myself?|Ура! Мені самому її забирати?|Ура! Мне самому его забирать?
++ Nein, er werde heute Abend geliefert.|No, it'll be delivered tonight.|Ні, її привезуть сьогодні ввечері.|Нет, его привезут сегодня вечером.
+- Nein, er werde am heute Abend geliefert.|heute Abend, без am|heute Abend, без am
+~ No, it'll be deliver tonight.|be delivered|be delivered
+* Nein, er werde morgen früh geliefert.|No, it'll be delivered tomorrow morning.
+Z Endlich! Seit drei Tagen trage ich das Hemd von Stefan.|Finally! I've been wearing Steven's shirt for three days.|Нарешті! Я вже три дні ходжу в сорочці Штефана.|Наконец-то! Я уже три дня хожу в рубашке Штефана.
+M m|Samuel|male-adult-02:Oskar|Oscar|91|Samuel hier. Sag Oskar: Wenn er heute nicht putzt, koche ich nie wieder für ihn! Alles müsse sauber sein, bevor meine Eltern kommen.|It's Samuel. Tell Oscar: If he doesn't clean today, I'll never cook for him again! Everything has to be clean before my parents get here.|Це Самуель. Скажи Оскарові: якщо він сьогодні не прибере, я більше для нього не готую! Усе має бути чисто, перш ніж приїдуть мої батьки.|Это Самуэль. Скажи Оскару: если он сегодня не уберёт, я больше для него не готовлю! Всё должно быть чисто, прежде чем приедут мои родители.
+Q Samuel? Oje. Ist er sauer wegen der Küche?|Samuel? Uh-oh. Is he mad about the kitchen?|Самуель? Ой. Сердиться через кухню?|Самуэль? Ой. Сердится из-за кухни?
++ Ja, wenn du heute nicht putzt, kocht er nie wieder für dich.|Yes, if you don't clean today, he'll never cook for you again.|Так, якщо сьогодні не прибереш, він більше для тебе не готує.|Да, если сегодня не уберёшь, он больше для тебя не готовит.
+- Ja, wenn du heute nicht putzt, kocht er nie wieder für dir.|für + кого: dich|für + кого: dich
+~ Yes, if you don't clean today, he never cook for you again.|майбутнє → he'll never cook|будущее → he'll never cook
+* Ja, wenn du heute nicht putzt, zieht er aus.|Yes, if you don't clean today, he's moving out.
+Q Nie wieder seine Lasagne?! Bis wann muss alles sauber sein?|No more of his lasagna?! When does everything have to be clean?|Ніколи більше його лазаньї?! До коли все має бути чисто?|Никогда больше его лазаньи?! До какого времени всё должно быть чисто?
++ Es müsse sauber sein, bevor seine Eltern kommen.|He says it has to be clean before his parents get here.|Каже, має бути чисто, перш ніж приїдуть його батьки.|Говорит, должно быть чисто, прежде чем приедут его родители.
+- Es müsse sauber sein, bevor kommen seine Eltern.|bevor … kommen у кінці|bevor … kommen в конце
+~ He says it has to be clean before his parents will get here.|before + get, без will|before + get, без will
+* Es müsse sauber sein, bevor er nach Hause kommt.|He says it has to be clean before he gets home.
+Z Seine Eltern?! Wo ist der Schwamm? Los, du trocknest ab!|His parents?! Where's the sponge? Come on, you dry!|Його батьки?! Де губка? Ну ж бо, ти витираєш посуд!|Его родители?! Где губка? Давай, ты вытираешь посуду!
+M m|Herr Stern|female-adult-06:Frau Yilmaz|Mrs. Yilmaz|2|Stern, guten Tag. Sagen Sie Frau Yilmaz bitte, ihre alte Uhr könne repariert werden. Wenn ich das Ersatzteil hätte, wäre sie schon fertig.|Hello, this is Mr. Stern. Please tell Mrs. Yilmaz her old clock can be repaired. If I had the part, it would already be done.|Добрий день, Штерн. Скажіть пані Їлмаз, що її старий годинник можна полагодити. Якби я мав деталь, він був би вже готовий.|Добрый день, Штерн. Скажите госпоже Йылмаз, что её старые часы можно починить. Будь у меня деталь, они были бы уже готовы.
+Q Herr Stern? Ist die Uhr von meiner Oma noch zu retten?|Mr. Stern? Can my grandma's clock still be saved?|Пан Штерн? Бабусин годинник ще можна врятувати?|Господин Штерн? Бабушкины часы ещё можно спасти?
++ Ja, er sagt, sie könne repariert werden.|Yes, he says it can be repaired.|Так, він каже, що його можна полагодити.|Да, он говорит, что их можно починить.
+- Ja, er sagt, sie könne repariert worden.|können + repariert werden|können + repariert werden
+~ Yes, he says it can be repair.|can be repaired|can be repaired
+* Ja, er sagt, sie brauche nur eine neue Batterie.|Yes, he says it just needs a new battery.
+Q Das ist ja wunderbar! Und warum ist sie noch nicht fertig?|That's wonderful! So why isn't it done yet?|Як чудово! А чому він ще не готовий?|Как чудесно! А почему они ещё не готовы?
++ Wenn er das Ersatzteil hätte, wäre sie schon fertig.|If he had the part, it would already be done.|Якби він мав деталь, годинник був би вже готовий.|Будь у него деталь, часы были бы уже готовы.
+- Wenn er das Ersatzteil hätte, war sie schon fertig.|нереальна умова → wäre|нереальное условие → wäre
+~ If he has the part, it would already be done.|if + had|if + had
+* Wenn er nicht krank wäre, wäre sie schon fertig.|If he weren't sick, it would already be done.
+Z Kein Problem. Meine Oma sagte immer: Gute Dinge brauchen Zeit.|No problem. My grandma always said good things take time.|Нічого. Бабуся завжди казала: усе добре потребує часу.|Ничего. Бабушка всегда говорила: всё хорошее требует времени.

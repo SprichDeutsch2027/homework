@@ -16,7 +16,7 @@ A Er tut mir leid.|I feel sorry for him.|Мені його шкода.|Мне е
 T m|Ich gehe jeden Tag an diesem Uhrenladen vorbei. Was machst du jetzt als Nächstes?|I walk past that watch shop every day. What are you going to do next?|Я щодня проходжу повз ту крамницю годинників. Що далі?|Я каждый день прохожу мимо того магазина часов. Что дальше?
 A Am Sonntag frage ich Karin noch einmal.|On Sunday I'll ask Karin again.|У неділю ще раз спитаю Карін.|В воскресенье ещё раз спрошу Карин.
 A Ich will wissen, wer Elsa war.|I want to know who Elsa was.|Хочу дізнатися, ким була Ельза.|Хочу узнать, кем была Эльза.
-A Zuerst schlafe ich eine Nacht darüber.|First I'll sleep on it.|Спершу треба з цим переспати.|Сначала надо с этим переспать.
+A Zuerst schlafe ich eine Nacht darüber.|First I'll sleep on it.|Спершу посплю: ранок за вечір мудріший.|Сначала посплю: утро вечера мудренее.
 B brief|2
 T f|Moment mal: Elsa hat früher in deinem Zimmer gewohnt? Das ist ja unheimlich!|Wait a minute: Elsa used to live in your room? That's spooky!|Стривай: Ельза колись жила у твоїй кімнаті? Аж моторошно!|Подожди: Эльза раньше жила в твоей комнате? Даже жутко!
 A Unheimlich? Ich finde es schön.|Spooky? I think it's beautiful.|Моторошно? Як на мене, це гарно.|Жутко? По-моему, это красиво.
@@ -63,7 +63,7 @@ A Man sollte viel öfter einfach fragen.|People should just ask a lot more often
 A Diesmal müssen sie sich treffen!|This time they have to meet!|Цього разу вони мають зустрітися!|В этот раз они должны встретиться!
 A Das macht mich so traurig.|That makes me so sad.|Мені від цього так сумно.|Мне от этого так грустно.
 B brief|7
-T f|Du hast Elsa wirklich getroffen! Wie ist sie denn so?|You really met Elsa! What's she like?|Справжня Ельза! І яка ж вона?|Настоящая Эльза! И какая же она?
+T f|Du hast Elsa wirklich getroffen! Wie ist sie denn so?|You really met Elsa! What's she like?|Зустріч із самою Ельзою! І яка ж вона?|Встреча с самой Эльзой! И какая же она?
 A Sie lacht viel und hat Angst wie wir alle.|She laughs a lot, and she's scared like all of us.|Багато сміється й боїться, як усі ми.|Много смеётся и боится, как все мы.
 A Sie bringt für alle Fälle einen Regenschirm mit.|She's bringing an umbrella just in case.|Про всяк випадок візьме парасолю.|На всякий случай возьмёт зонт.
 A Frecher, als ich gedacht habe!|Sassier than I thought!|Зухваліша, ніж можна було подумати!|Дерзче, чем можно было подумать!

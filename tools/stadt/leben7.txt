@@ -5,9 +5,9 @@ S nein|Nein, nein, das brauche ich nicht!|No, no, I don't need that!|Ні-ні, 
 S gut|Genau, so viele waren es!|Exactly, that's how many!|Саме так, стільки й було!|Именно, столько и было!
 S falsch|Hm, ich habe etwas anderes gesagt. Aber es geht auch so.|Hm, that's not what I said. But it'll do.|Гм, було сказано інакше. Але й так згодиться.|Гм, было сказано иначе. Но и так сойдёт.
 V
-+ Entschuldigung, was brauchen Sie noch einmal?|Sorry, what do you need again?|Перепрошую, що саме вам потрібно?|Извините, что именно вам нужно?
-- Entschuldigung, was brauchst Sie noch einmal?|Sie → brauchen|Sie → brauchen
-- Entschuldigung, was Sie brauchen noch einmal?|питання: was brauchen Sie|вопрос: was brauchen Sie
++ Entschuldigung, was brauchen Sie noch mal?|Sorry, what do you need again?|Перепрошую, що саме вам потрібно?|Извините, что именно вам нужно?
+- Entschuldigung, was brauchst Sie noch mal?|Sie → brauchen|Sie → brauchen
+- Entschuldigung, was Sie brauchen noch mal?|питання: was brauchen Sie|вопрос: was brauchen Sie
 ~ Sorry, what you need again?|do you need|do you need
 ~ Sorry, what do you needs again?|do + need|do + need
 K 13|die Milch;das Brot;der Käse|Mein Knie tut heute so weh! Bringen Sie mir bitte zwei Flaschen Milch, ein Brot und Käse mit?|My knee hurts so much today! Could you bring me two bottles of milk, a loaf of bread and some cheese?|Коліно сьогодні так болить! Принесіть мені, будь ласка, дві пляшки молока, хліб і сир!|Колено сегодня так болит! Принесите мне, пожалуйста, две бутылки молока, хлеб и сыр!
@@ -40,3 +40,63 @@ Q Und wie viele Birnen haben Sie bekommen?|And how many pears did you get?|А с
 A Acht Birnen.|Eight pears.|Вісім груш.|Восемь груш.
 A Vier Birnen.|Four pears.|Чотири груші.|Четыре груши.
 A Drei Birnen.|Three pears.|Три груші.|Три груши.
+K 13|das Ei;die Milch;der Apfel|Oskar hat Geburtstag, und mit Kuchen im Mund kann er nicht Trompete spielen! Acht Eier, einen Liter Milch und sechs Äpfel, bitte.|It's Oscar's birthday, and he can't play the trumpet with cake in his mouth! Eight eggs, a quart of milk and six apples, please.|В Оскара день народження, а з тортом у роті на трубі не пограєш! Вісім яєць, літр молока й шість яблук, будь ласка.|У Оскара день рождения, а с тортом во рту на трубе не поиграешь! Восемь яиц, литр молока и шесть яблок, пожалуйста.
+Q Und wie viele Eier sind im Korb?|And how many eggs are in the basket?|А скільки яєць у кошику?|А сколько яиц в корзинке?
+A Acht Eier.|Eight eggs.|Вісім яєць.|Восемь яиц.
+A Sechs Eier.|Six eggs.|Шість яєць.|Шесть яиц.
+A Zehn Eier.|Ten eggs.|Десять яєць.|Десять яиц.
+K 24|die Karotte;der Kohl;die Kartoffel;die Birne|Die Heizung ist kaputt, da hilft nur heiße Suppe! Sieben Karotten, einen Kohl, zwei Kilo Kartoffeln und drei Birnen zum Nachtisch, bitte.|The heating's broken, so only hot soup will help! Seven carrots, a cabbage, four pounds of potatoes and three pears for dessert, please.|Опалення зламалося, врятує тільки гарячий суп! Сім морквин, капусту, два кіло картоплі й три груші на десерт, будь ласка.|Отопление сломалось, спасёт только горячий суп! Семь морковок, капусту, два кило картошки и три груши на десерт, пожалуйста.
+Q Und wie viele Karotten haben Sie mitgebracht?|And how many carrots did you bring?|А морквин скільки?|А морковок сколько?
+A Sieben Karotten.|Seven carrots.|Сім морквин.|Семь морковок.
+A Drei Karotten.|Three carrots.|Три морквини.|Три морковки.
+A Acht Karotten.|Eight carrots.|Вісім морквин.|Восемь морковок.
+K 25|das Brötchen;die Brezel;die Butter;die Marmelade|Gleich kommt der Klempner, und hungrig repariert der gar nichts! Fünf Brötchen, zwei Brezeln, Butter und Marmelade, bitte.|The plumber's coming, and he won't fix a thing on an empty stomach! Five rolls, two pretzels, butter and jam, please.|Зараз прийде сантехнік, а голодний він нічого не полагодить! П’ять булочок, два кренделі, масло й джем, будь ласка.|Сейчас придёт сантехник, а голодный он ничего не починит! Пять булочек, два кренделя, масло и джем, пожалуйста.
+Q Und wie viele Brötchen sind in der Tüte?|And how many rolls are in the bag?|А скільки булочок у пакеті?|А сколько булочек в пакете?
+A Fünf Brötchen.|Five rolls.|П’ять булочок.|Пять булочек.
+A Zwei Brötchen.|Two rolls.|Дві булочки.|Две булочки.
+A Vier Brötchen.|Four rolls.|Чотири булочки.|Четыре булочки.
+K 99|die Windeln;die Creme;das Shampoo;das Toilettenpapier|Meine Urenkelin kommt für eine Woche, und die Eltern haben die Hälfte vergessen! Windeln in Größe vier, Creme, Shampoo und Toilettenpapier, bitte.|My great-granddaughter's here for a week, and her parents forgot half her things! Size four diapers, cream, shampoo and toilet paper, please.|Правнучка приїхала на тиждень, а батьки забули половину речей! Підгузки четвертого розміру, крем, шампунь і туалетний папір, будь ласка.|Правнучка приехала на неделю, а родители забыли половину вещей! Подгузники четвёртого размера, крем, шампунь и туалетную бумагу, пожалуйста.
+Q Und welche Größe haben die Windeln?|And what size are the diapers?|А підгузки якого розміру?|А подгузники какого размера?
+A Größe vier.|Size four.|Четвертого розміру.|Четвёртого размера.
+A Größe drei.|Size three.|Третього розміру.|Третьего размера.
+A Größe fünf.|Size five.|П’ятого розміру.|Пятого размера.
+K 56|der Hustensaft;die Tabletten;der Tee|Das ganze Haus hustet, und ich höre es die ganze Nacht! Hustensaft, eine Packung Tabletten und drei Packungen Tee, bitte.|The whole building's coughing, and I hear it all night! Cough syrup, one box of pills and three boxes of tea, please.|Увесь будинок кашляє, а я слухаю це цілу ніч! Сироп від кашлю, одну упаковку таблеток і три пачки чаю, будь ласка.|Весь дом кашляет, а я слушаю это всю ночь! Сироп от кашля, одну упаковку таблеток и три пачки чая, пожалуйста.
+Q Und wie viele Packungen Tee haben Sie?|And how many boxes of tea do you have?|А скільки пачок чаю?|А сколько пачек чая?
+A Drei Packungen.|Three boxes.|Три пачки.|Три пачки.
+A Eine Packung.|One box.|Одна пачка.|Одна пачка.
+A Zwei Packungen.|Two boxes.|Дві пачки.|Две пачки.
+K 62|die Hausschuhe;der Regenschirm;die Handtasche|Meine Gäste laufen mit nassen Stiefeln über meinen Teppich! Vier Paar Hausschuhe, bitte. Und für mich eine Handtasche und einen Regenschirm.|My guests walk across my rug in wet boots! Four pairs of slippers, please. And a handbag and an umbrella for me.|Гості ходять по моєму килиму в мокрих чоботях! Чотири пари капців, будь ласка. А мені — сумочку й парасольку.|Гости ходят по моему ковру в мокрых сапогах! Четыре пары тапочек, пожалуйста. А мне — сумочку и зонт.
+Q Und wie viele Paar Hausschuhe haben Sie gefunden?|And how many pairs of slippers did you find?|А скільки пар капців знайшлося?|А сколько пар тапочек нашлось?
+A Vier Paar.|Four pairs.|Чотири пари.|Четыре пары.
+A Drei Paar.|Three pairs.|Три пари.|Три пары.
+A Sechs Paar.|Six pairs.|Шість пар.|Шесть пар.
+K 69|der Döner;die Pommes;das Getränk|Mein Herd streikt, und ich koche heute bestimmt nicht auf der Heizung! Einen Döner ohne Zwiebeln, Pommes und ein kaltes Getränk, bitte.|My stove's on strike, and I'm certainly not cooking on the radiator! One döner with no onions, fries and a cold drink, please.|Моя плита страйкує, а на батареї я точно не готуватиму! Донер без цибулі, фрі й холодний напій, будь ласка.|Моя плита бастует, а на батарее я точно готовить не буду! Донер без лука, фри и холодный напиток, пожалуйста.
+Q Und der Döner? Was ist da nicht drin?|And the döner? What did they leave out?|А донер? Без чого він?|А донер? Без чего он?
+A Zwiebeln.|The onions.|Без цибулі.|Без лука.
+A Knoblauch.|The garlic.|Без часнику.|Без чеснока.
+A Salat.|The lettuce.|Без салату.|Без салата.
+K 93|die Kartoffeln;die Eier;der Honig;die Blumen|Ich habe gegen Herrn Winter im Schach verloren! Jetzt mache ich Kartoffelsalat: drei Kilo Kartoffeln, sechs Eier, zwei Gläser Honig und Blumen, bitte.|I lost to Mr. Winter at chess! Now I have to make potato salad: six pounds of potatoes, six eggs, two jars of honey and flowers, please.|Я програла панові Вінтеру в шахи! Тепер роблю картопляний салат: три кіло картоплі, шість яєць, дві банки меду й квіти, будь ласка.|Я проиграла господину Винтеру в шахматы! Теперь делаю картофельный салат: три кило картошки, шесть яиц, две банки мёда и цветы, пожалуйста.
+Q Und wie viele Gläser Honig haben Sie?|And how many jars of honey do you have?|А скільки банок меду?|А сколько банок мёда?
+A Zwei Gläser.|Two jars.|Дві банки.|Две банки.
+A Drei Gläser.|Three jars.|Три банки.|Три банки.
+A Ein Glas.|One jar.|Одна банка.|Одна банка.
+K 19|der Pullover;der Schal;die Handschuhe|Mein Neffe kommt aus Spanien und hat nur T-Shirts im Koffer! Einen Pullover in Größe L, einen Schal und Handschuhe, bitte.|My nephew's visiting from Spain, and he only packed T-shirts! A sweater in a large, a scarf and gloves, please.|Племінник приїхав з Іспанії, а у валізі самі футболки! Светр розміру L, шарф і рукавички, будь ласка.|Племянник приехал из Испании, а в чемодане одни футболки! Свитер размера L, шарф и перчатки, пожалуйста.
+Q Und welche Größe hat der Pullover?|And what size is the sweater?|А светр якого розміру?|А свитер какого размера?
+A Größe L.|A large.|Розмір L.|Размер L.
+A Größe M.|A medium.|Розмір M.|Размер M.
+A Größe S.|A small.|Розмір S.|Размер S.
+K 12|das Kissen;die Stehlampe;der Teppich;der Spiegel|Die Katze meiner Schwester war zwei Tage hier, und jetzt ist alles kaputt! Drei Kissen, eine Stehlampe, einen Teppich und einen Spiegel, bitte.|My sister's cat was here for two days, and now everything's ruined! Three pillows, a floor lamp, a rug and a mirror, please.|Кішка моєї сестри пожила тут два дні, і тепер усе зіпсовано! Три подушки, торшер, килим і дзеркало, будь ласка.|Кошка моей сестры пожила тут два дня, и теперь всё испорчено! Три подушки, торшер, ковёр и зеркало, пожалуйста.
+Q Und wie viele Kissen sind es geworden?|And how many pillows did you end up with?|А подушок скільки вийшло?|А подушек сколько получилось?
+A Drei Kissen.|Three pillows.|Три подушки.|Три подушки.
+A Zwei Kissen.|Two pillows.|Дві подушки.|Две подушки.
+A Fünf Kissen.|Five pillows.|П’ять подушок.|Пять подушек.
+K 81|die Handyhülle;das Ladegerät;die SIM-Karte|Meine Enkelin sagt, ich soll endlich modern werden. Bitte sehr! Eine rote Handyhülle, ein Ladegerät und eine SIM-Karte.|My granddaughter says it's time I joined the modern world. Fine! A red phone case, a charger and a SIM card.|Онука каже, що мені час стати сучасною. Прошу дуже! Червоний чохол для телефону, зарядка і SIM-картка.|Внучка говорит, что мне пора стать современной. Извольте! Красный чехол для телефона, зарядка и SIM-карта.
+Q Und welche Farbe hat die Handyhülle?|And what color is the phone case?|А якого кольору чохол?|А какого цвета чехол?
+A Rot.|Red.|Червоний.|Красный.
+A Blau.|Blue.|Синій.|Синий.
+A Schwarz.|Black.|Чорний.|Чёрный.
+K 14|die Schokolade;der Kaugummi;der Apfel;das Brot;die Stofftasche|Morgen fahre ich neun Stunden Bus mit dem Seniorenclub! Fünf Tafeln Schokolade, Kaugummi, zwei Äpfel, ein Brot und eine Stofftasche, bitte.|Tomorrow I have nine hours on a bus with the seniors' club! Five chocolate bars, gum, two apples, a loaf of bread and a tote bag, please.|Завтра дев’ять годин автобусом із клубом пенсіонерів! П’ять плиток шоколаду, жуйку, два яблука, хліб і торбинку, будь ласка.|Завтра девять часов автобусом с клубом пенсионеров! Пять плиток шоколада, жвачку, два яблока, хлеб и тканевую сумку, пожалуйста.
+Q Und wie viele Tafeln Schokolade haben Sie?|And how many chocolate bars do you have?|А скільки плиток шоколаду?|А сколько плиток шоколада?
+A Fünf Tafeln.|Five bars.|П’ять плиток.|Пять плиток.
+A Zwei Tafeln.|Two bars.|Дві плитки.|Две плитки.
+A Neun Tafeln.|Nine bars.|Дев’ять плиток.|Девять плиток.

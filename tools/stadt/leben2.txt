@@ -61,7 +61,7 @@ A Im Urlaub, mit dem alten Handy.|On vacation, with my old phone.|У відпу�
 T m|Soll ich in dieses Bild noch mehr Rot tun? Sei ehrlich!|Should I add more red to this painting? Be honest!|Додати до цієї картини ще червоного? Тільки чесно!|Добавить в эту картину ещё красного? Только честно!
 A Nein, hör genau jetzt auf!|No, stop right now!|Ні, зупинися саме зараз!|Нет, остановись прямо сейчас!
 A Ein kleiner Punkt oben links reicht.|One small dot in the top left is enough.|Вистачить маленької цятки вгорі ліворуч.|Хватит маленькой точки вверху слева.
-A Ich sehe leider nicht, was es sein soll.|Unfortunately, I can't tell what it's supposed to be.|На жаль, я не бачу, що це має бути.|К сожалению, я не вижу, что это должно быть.
+A Ich sehe leider nicht, was es sein soll.|Unfortunately, I can't tell what it's supposed to be.|На жаль, я не розумію, що це має бути.|К сожалению, я не понимаю, что это должно быть.
 B hobby|reisen|45|Reisen|travel|Подорожі|Путешествия|46,80,85|45,46,79,80,85,86,120,139,155,210,230,255,306,331,379,454,479,529,554,579,654,704
 T m|Strand oder Berge? Du hast drei Sekunden!|Beach or mountains? You have three seconds!|Пляж чи гори? Маєш три секунди!|Пляж или горы? У тебя три секунды!
 A Berge, am Strand langweile ich mich.|Mountains. I get bored at the beach.|Гори, на пляжі мені нудно.|Горы, на пляже мне скучно.

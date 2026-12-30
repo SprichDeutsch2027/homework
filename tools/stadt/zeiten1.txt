@@ -11,7 +11,7 @@ D die Stadtmauer|the city wall|міський мур|городская стен
 D das Heu|the hay|сіно|сено|.642|.595|Das Heu ist für die Pferde im Winter.|The hay is for the horses in winter.|Сіно — для коней на зиму.|Сено — для лошадей на зиму.
 D das Fass|the barrel|бочка|бочка|.74|.715|Im Fass ist Bier, das trinken hier sogar Kinder.|There's beer in the barrel. Even children drink it here.|У бочці пиво, тут його п’ють навіть діти.|В бочке пиво, здесь его пьют даже дети.
 D der Amboss|the anvil|ковадло|наковальня|.81|.7|Auf dem Amboss wird aus Eisen ein Messer.|On the anvil, iron becomes a knife.|На ковадлі залізо стає ножем.|На наковальне железо становится ножом.
-D das Schwert|the sword|меч|меч|.856|.516|Ein Schwert darf nur ein Ritter tragen.|Only a knight may carry a sword.|Меч може носити лише лицар.|Меч может носить только рыцарь.
+D das Schwert|the sword|меч|меч|.856|.516|Ein Schwert ist teuer, hier hat nur der Ritter eins.|A sword is expensive. Only the knight has one here.|Меч дорогий, тут він є лише в лицаря.|Меч дорогой, здесь он есть только у рыцаря.
 D der Schild|the shield|щит|щит|.879|.525|Der Schild ist aus Holz und Leder.|The shield is made of wood and leather.|Щит зроблено з дерева та шкіри.|Щит сделан из дерева и кожи.
 D die Fackel|the torch|смолоскип|факел|.907|.436|Ohne Fackel sieht man nachts die eigene Hand nicht.|Without a torch, you can't see your own hand at night.|Без смолоскипа вночі не видно власної руки.|Без факела ночью не видно собственной руки.
 T f|Deine Kleider sind seltsam! Woher kommst du?|Your clothes are strange! Where do you come from?|Яке дивне вбрання! Звідки ти?|Какая странная одежда! Откуда ты?
@@ -25,16 +25,16 @@ A Dann muss ich vorher nach Hause.|Then I have to go home before that.|Тоді 
 T f|Wir essen zweimal am Tag Brei und Brot. Und ihr?|We eat porridge and bread twice a day. What about you?|Ми двічі на день їмо кашу й хліб. А ви?|Мы два раза в день едим кашу и хлеб. А вы?
 A Fast dasselbe, nur mit Kaffee.|Almost the same, but with coffee.|Майже те саме, тільки з кавою.|Почти то же самое, только с кофе.
 A Kartoffeln! Aber die kennt ihr noch nicht.|Potatoes! But you don't know those yet.|Картоплю! Але ви її ще не знаєте.|Картошку! Но вы её ещё не знаете.
-A Dreimal, und dazwischen auch noch etwas Süßes.|Three times, plus something sweet in between.|Тричі, а між тим ще й щось солодке.|Три раза, а между этим ещё и что-то сладкое.
+A Dreimal, und dazwischen auch noch etwas Süßes.|Three times, plus something sweet in between.|Тричі, а в проміжках ще й щось солодке.|Три раза, а в промежутках ещё и что-то сладкое.
 R Es wird dunkel. Was zünden wir an?|It's getting dark. What do we light?|Темніє. Що запалимо?|Темнеет. Что зажжём?|die Fackel
 R Der Schmied hat Durst. Wohin geht er mit dem Eimer?|The blacksmith is thirsty. Where does he take his bucket?|Коваль хоче пити. Куди він іде з відром?|Кузнец хочет пить. Куда он идёт с ведром?|der Brunnen
-R Räuber kommen! Hinter was sind wir sicher?|Robbers are coming! What keeps us safe?|Розбійники! За чим ми в безпеці?|Разбойники! За чем мы в безопасности?|die Stadtmauer
+R Räuber kommen! Was schützt die ganze Stadt?|Robbers are coming! What keeps us safe?|Розбійники! За чим ми в безпеці?|Разбойники! За чем мы в безопасности?|die Stadtmauer
 R Der Ritter schützt damit seine Brust. Was braucht er?|The knight protects his chest with it. What does he need?|Лицар прикриває ним груди. Що йому треба?|Рыцарь прикрывает им грудь. Что ему нужно?|der Schild
 Z Leb wohl! Und wenn du wiederkommst, bring diese Kartoffeln mit.|Farewell! And if you come back, bring those potatoes.|Прощавай! А як повернешся, принеси тієї картоплі.|Прощай! А если вернёшься, принеси той картошки.
 @ 1520|z1520|15|gardener-male-01|Meister Johann|Master John|B1|Buchdruck|The printing press|Друкарство|Книгопечатание
 G Komm herein, aber fass nichts an! Die Farbe ist noch nass.|Come in, but don't touch anything! The ink is still wet.|Заходь, але нічого не чіпай! Фарба ще мокра.|Заходи, но ничего не трогай! Краска ещё мокрая.
 D die Druckerpresse|the printing press|друкарський верстат|печатный станок|.269|.385|Die Druckerpresse schafft zweihundert Seiten in der Stunde.|The printing press makes two hundred pages an hour.|Друкарський верстат робить двісті сторінок за годину.|Печатный станок делает двести страниц в час.
-D der Buchstabe|the letter|літера|буква|.045|.555|Jeder Buchstabe ist aus Blei und steht verkehrt herum.|Every letter is made of lead and stands backwards.|Кожна літера зі свинцю й стоїть навиворіт.|Каждая буква из свинца и стоит наоборот.
+D der Buchstabe|the letter|літера|буква|.045|.555|Jeder Buchstabe ist aus Blei und steht verkehrt herum.|Every letter is made of lead and stands backwards.|Кожна літера зі свинцю й обернена дзеркально.|Каждая буква из свинца и стоит наоборот.
 D die Farbe|the ink|фарба|краска|.112|.62|Die Farbe mischen wir selbst aus Ruß und Öl.|We mix the ink ourselves from soot and oil.|Фарбу змішуємо самі із сажі та олії.|Краску смешиваем сами из сажи и масла.
 D das Papier|the paper|папір|бумага|.246|.066|Das Papier hängt eine Nacht lang zum Trocknen.|The paper hangs up to dry overnight.|Папір сохне на мотузці цілу ніч.|Бумага сохнет на верёвке целую ночь.
 D das Fenster|the window|вікно|окно|.41|.357|Durch das Fenster kommt wenig Licht herein.|Not much light comes in through the window.|Крізь вікно проходить мало світла.|Через окно проходит мало света.
@@ -53,7 +53,7 @@ T m|Wie lange dauert es bei euch, bis alle eine Nachricht kennen?|Where you come
 A Eine Minute, manchmal weniger.|One minute, sometimes less.|Хвилина, інколи менше.|Минута, иногда меньше.
 A Zu schnell, oft stimmt sie gar nicht.|Too fast. Often it isn't even true.|Замало: часто вона й неправдива.|Слишком мало: часто она и неправдивая.
 A Das würdest du mir nicht glauben!|You wouldn't believe me!|Ти мені не повіриш!|Ты мне не поверишь!
-T m|Ich darf ein Buch über dein Leben drucken. Wie soll es heißen?|Let me print a book about your life. What should it be called?|Дозволь надрукувати книжку про твоє життя. Як вона зватиметься?|Разреши напечатать книгу о твоей жизни. Как она будет называться?
+T m|Lass mich ein Buch über dein Leben drucken. Wie soll es heißen?|Let me print a book about your life. What should it be called?|Дозволь надрукувати книжку про твоє життя. Як вона зватиметься?|Разреши напечатать книгу о твоей жизни. Как она будет называться?
 A „Ein neuer Anfang“.|"A New Beginning."|«Новий початок».|«Новое начало».
 A „Tausend Wörter und ein Koffer“.|"A Thousand Words and a Suitcase."|«Тисяча слів і валіза».|«Тысяча слов и чемодан».
 A Lass die ersten Seiten lieber leer.|Better leave the first pages blank.|Краще лиши перші сторінки порожніми.|Лучше оставь первые страницы пустыми.
@@ -108,12 +108,12 @@ D der Regenschirm|the umbrella|парасоля|зонт|.375|.7|Diesen Regensch
 D der Telegraf|the telegraph|телеграф|телеграф|.418|.571|Der Telegraf schickt Wörter durch einen Draht.|The telegraph sends words through a wire.|Телеграф надсилає слова дротом.|Телеграф посылает слова по проводу.
 D die Uhr|the clock|годинник|часы|.489|.205|Nach dieser Uhr richtet sich die ganze Stadt.|The whole town goes by this clock.|За цим годинником живе все місто.|По этим часам живёт весь город.
 D die Blumen|the flowers|квіти|цветы|.578|.56|Die Blumen kauft man für die Ankunft, nicht für den Abschied.|You buy flowers for arrivals, not for goodbyes.|Квіти купують на зустріч, а не на прощання.|Цветы покупают на встречу, а не на прощание.
-T m|Manche Ärzte sagen, diese Geschwindigkeit macht krank. Fünfzig Kilometer in der Stunde! Haben Sie Angst?|Some doctors say this speed makes people ill. Thirty miles an hour! Are you afraid?|Деякі лікарі кажуть, що від такої швидкості хворіють. П’ятдесят кілометрів на годину! Вам не страшно?|Некоторые врачи говорят, что от такой скорости болеют. Пятьдесят километров в час! Вам не страшно?
+T m|Manche Ärzte sagen, diese Geschwindigkeit macht krank. Neunzig Kilometer in der Stunde! Haben Sie Angst?|Some doctors say this speed makes people ill. Fifty-five miles an hour! Are you afraid?|Деякі лікарі кажуть, що від такої швидкості хворіють. Дев’яносто кілометрів на годину! Вам не страшно?|Некоторые врачи говорят, что от такой скорости болеют. Девяносто километров в час! Вам не страшно?
 A Nein, daran gewöhnt man sich schnell.|No, you get used to it quickly.|Ні, до цього швидко звикаєш.|Нет, к этому быстро привыкаешь.
 A Ein wenig, ich halte mich lieber fest.|A little. I'd better hold on tight.|Трохи, краще міцно триматимуся.|Немного, лучше буду крепко держаться.
 A Mir geht es eher zu langsam.|Actually, it's a bit slow for me.|Як на мене, радше повільно.|Для меня это скорее медленно.
 T m|Ein Telegramm kostet pro Wort. Fassen Sie sich kurz: Was schreiben Sie nach Hause?|A telegram costs money for every word. Keep it short: what will you write home?|У телеграмі платять за кожне слово. Коротко: що напишете додому?|В телеграмме платят за каждое слово. Коротко: что напишете домой?
-A Gut angekommen, Brief folgt.|Arrived safely, letter to follow.|Доїзд добрий, лист згодом.|Доезд хороший, письмо следом.
+A Gut angekommen, Brief folgt.|Arrived safely, letter to follow.|Уже на місці, лист згодом.|Уже на месте, письмо следом.
 A Schickt bitte Geld.|Please send money.|Надішліть, будь ласка, грошей.|Пришлите, пожалуйста, денег.
 A Komme Sonntag, backt Kuchen.|Coming Sunday, bake a cake.|Буду в неділю, спечіть пиріг.|Буду в воскресенье, испеките пирог.
 T m|In den Fabriken arbeiten die Leute zwölf Stunden am Tag. Wie ist das zu Ihrer Zeit?|In the factories people work twelve hours a day. What's it like in your time?|На фабриках працюють по дванадцять годин на день. А як у ваш час?|На фабриках работают по двенадцать часов в день. А как в ваше время?

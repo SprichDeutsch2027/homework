@@ -1,0 +1,40 @@
+labor|Labor|Laboratory|Лабораторія|Лаборатория
+sternwarte|Sternwarte|Observatory|Обсерваторія|Обсерватория
+naturmuseum|Naturkundemuseum|Natural History Museum|Музей природи|Музей природы
+kirchenraum|Kirche|Church|Церква|Церковь
+gerichtssaal|Gerichtssaal|Courtroom|Зала суду|Зал суда
+plenarsaal|Parlament|Parliament|Парламент|Парламент
+redaktion|Nachrichtenstudio|Newsroom|Студія новин|Студия новостей
+tonstudio|Tonstudio|Recording Studio|Студія звукозапису|Студия звукозаписи
+autofabrik|Autofabrik|Car Factory|Автозавод|Автозавод
+bauernhof|Bauernhof|Farm|Ферма|Ферма
+wald|Wald|Forest|Ліс|Лес
+berghuette|Berghütte|Mountain Lodge|Гірська хатина|Горная хижина
+nordsee|Nordseestrand|North Sea Beach|Північне море|Северное море
+hafen|Hafen|Harbor|Порт|Порт
+schiff|Auf dem Schiff|On the Boat|На кораблі|На корабле
+hoersaal|Hörsaal|Lecture Hall|Лекційна зала|Лекционный зал
+opernbuehne|Opernbühne|Opera Stage|Сцена опери|Сцена оперы
+galerie|Kunstgalerie|Art Gallery|Галерея|Галерея
+makerspace|Technikwerkstatt|Makerspace|Технічна майстерня|Техническая мастерская
+windpark|Windpark|Wind Farm|Вітропарк|Ветропарк
+tischlerei|Tischlerei|Carpentry Shop|Столярня|Столярная мастерская
+weinberg|Weinberg|Vineyard|Виноградник|Виноградник
+dachboden|Dachboden|Attic|Горище|Чердак
+wienercafe|Kaffeehaus|Viennese Café|Віденська кав’ярня|Венская кофейня
+stadion|Stadion|Stadium|Стадіон|Стадион
+gewaechshaus|Palmenhaus|Greenhouse|Оранжерея|Оранжерея
+aquariumhalle|Aquarium|Aquarium|Акваріум|Аквариум
+zeche|Alte Zeche|Old Coal Mine|Стара шахта|Старая шахта
+schmiede|Schmiede|Forge|Кузня|Кузница
+schneiderei|Schneiderei|Tailor’s Shop|Ательє|Ателье
+klinik|Krankenhaus|Hospital|Лікарня|Больница
+therapieraum|Beratungszimmer|Counseling Room|Кабінет психолога|Кабинет психолога
+polizeiwache|Polizeiwache|Police Station|Поліція|Полиция
+backstube|Backstube|Bakery|Пекарня|Пекарня
+schrebergarten|Schrebergarten|Garden|Дача|Дача
+dachterrasse|Dachterrasse|Rooftop|Дах міста|Крыша города
+gedenkpark|Gedenkpark|Memorial Park|Парк пам’яті|Парк памяти
+sauna|Wellness|Spa|Спа|Спа
+druckerei|Druckerei|Print Shop|Друкарня|Типография
+park|Stadtpark|City Park|Міський парк|Городской парк

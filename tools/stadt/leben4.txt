@@ -60,7 +60,7 @@ W 39|-|Tisch für zwei reserviert, 19 Uhr|Table for two at seven|Столик н
 W 39|gastro|Heute sitze ich mal am Gästetisch|Tonight I'm the guest|Сьогодні я в ролі гостя|Сегодня я в роли гостя
 W 40|-|Wäsche waschen, Keller bis 18 Uhr frei|Do laundry, machine is free until six|Прання: машина вільна до 18:00|Стирка: машина свободна до 18:00
 W 41|-|Müll trennen: gelb, blau, braun|Sort the trash and recycling|Розсортувати сміття|Рассортировать мусор
-W 42|-|Bei der Nachbarin klingeln: Danke sagen|Ring the neighbor's bell: say thanks|Подзвонити сусідці: подякувати|Позвонить соседке: поблагодарить
+W 42|-|Bei der Nachbarin klingeln: Danke sagen|Ring the neighbor's bell: say thanks|Подзвонити у двері сусідки: подякувати|Позвонить в дверь соседке: поблагодарить
 W 43|-|Sportprobe: Welcher Sport passt?|Try a workout: which sport fits me?|Пробне тренування: який спорт мій?|Пробная тренировка: какой спорт мой?
 W 44|-|Fahrradladen: Licht und Schloss|Bike shop: light and lock|Веломагазин: ліхтар і замок|Веломагазин: фонарь и замок
 W 45|-|Flughafen: Koffer packen!|Airport: pack my suitcase!|Аеропорт: зібрати валізу!|Аэропорт: собрать чемодан!

@@ -15,7 +15,7 @@ D der Automat|the vending machine|автомат|автомат|.9625|.582|Am Au
 D das Windrad|the wind turbine|вітряк|ветряк|.9065|.304|Ein Windrad versorgt hier dreitausend Wohnungen.|One wind turbine powers three thousand homes here.|Один вітряк живить тут три тисячі квартир.|Один ветряк питает здесь три тысячи квартир.
 T f|Fensterplatz oder lieber die Augen zu? Manche werden beim Start ganz still.|Window seat, or eyes closed? Some people go very quiet at takeoff.|Місце біля вікна чи очі заплющити? Дехто на зльоті замовкає.|Место у окна или глаза закрыть? Некоторые на взлёте замолкают.
 A Fensterplatz, ich will alles sehen!|Window seat, I want to see everything!|Біля вікна, хочу бачити все!|У окна, хочу видеть всё!
-A Augen zu, und sagen Sie mir Bescheid, wenn wir da sind.|Eyes closed, and let me know when we're there.|Очі заплющу, а ви скажіть, коли прилетимо.|Глаза закрою, а вы скажите, когда прилетим.
+A Augen zu, und sag mir Bescheid, wenn wir da sind.|Eyes closed, and let me know when we're there.|Очі заплющу, а ти скажи, коли прилетимо.|Глаза закрою, а ты скажи, когда прилетим.
 A Gibt es auch eine Treppe?|Are there any stairs?|А сходи тут є?|А лестница здесь есть?
 T f|Unten in der Stadt fahren keine Autos mehr. Fehlt dir der Verkehr?|There aren't any cars down in the city anymore. Do you miss the traffic?|Унизу в місті машин уже немає. Тобі бракує руху?|Внизу в городе машин уже нет. Тебе не хватает движения?
 A Überhaupt nicht, man hört ja die Vögel!|Not at all. You can hear the birds!|Аж ніяк, чути ж птахів!|Совсем нет, слышно же птиц!
@@ -49,7 +49,7 @@ T f|Unser Fleisch wächst im Labor, ohne Tier. Würden Sie es probieren?|Our mea
 A Ja, wenn es nach Fleisch schmeckt.|Yes, if it tastes like meat.|Так, якщо смакує, як м’ясо.|Да, если по вкусу как мясо.
 A Nur, wenn Sie zuerst abbeißen.|Only if you take the first bite.|Лише якщо ви відкусите перша.|Только если вы откусите первая.
 A Nein danke, ich bleibe bei den Tomaten.|No thanks, I'll stick to the tomatoes.|Ні, дякую, краще помідори.|Нет, спасибо, лучше помидоры.
-T f|Früher warf jeder Haushalt im Jahr achtzig Kilo Essen weg. Warum eigentlich?|People used to throw away hundreds of pounds of food a year. Why, actually?|Колись кожна людина викидала вісімдесят кілограмів їжі на рік. Чому, власне?|Когда-то каждый выбрасывал восемьдесят килограммов еды в год. Почему, собственно?
+T f|Früher warf jeder Mensch im Jahr achtzig Kilo Essen weg. Warum eigentlich?|Every person used to throw away a hundred and seventy-five pounds of food a year. Why, actually?|Колись кожна людина викидала вісімдесят кілограмів їжі на рік. Чому, власне?|Когда-то каждый выбрасывал восемьдесят килограммов еды в год. Почему, собственно?
 A Weil wir mit leerem Magen eingekauft haben.|Because we went shopping on an empty stomach.|Бо ми ходили за покупками голодні.|Потому что мы ходили за покупками голодные.
 A Weil es zu billig war.|Because it was too cheap.|Бо вона була надто дешева.|Потому что она была слишком дешёвая.
 A Weil ein Datum auf der Packung stand.|Because there was a date on the package.|Бо на упаковці стояла дата.|Потому что на упаковке стояла дата.
@@ -101,7 +101,7 @@ D der Helm|the helmet|шолом|шлем|.072|.47|Der Helm hat Kopfhörer, sons
 D das Gemüse|the vegetables|овочі|овощи|.168|.582|Das Gemüse wächst hier höher als auf der Erde.|The vegetables grow taller here than on Earth.|Овочі ростуть тут вищі, ніж на Землі.|Овощи растут здесь выше, чем на Земле.
 D der Sauerstoff|the oxygen|кисень|кислород|.237|.595|Den Sauerstoff gewinnen wir aus Mondstaub.|We get the oxygen from moon dust.|Кисень ми добуваємо з місячного пилу.|Кислород мы добываем из лунной пыли.
 D das Teleskop|the telescope|телескоп|телескоп|.326|.53|Durch das Teleskop sieht man nachts die Lichter der Städte.|At night you can see the city lights through the telescope.|Уночі в телескоп видно вогні міст.|Ночью в телескоп видны огни городов.
-D das Mondfahrzeug|the moon rover|місяцехід|луноход|.418|.53|Das Mondfahrzeug hat kein Lenkrad, es hört auf Vera.|The moon rover has no steering wheel. It listens to Vera.|Місяцехід не має керма, він слухається Веру.|У лунохода нет руля, он слушается Веру.
+D das Mondfahrzeug|the moon rover|місяцехід|луноход|.418|.53|Das Mondfahrzeug hat kein Lenkrad, es hört auf meine Stimme.|The moon rover has no steering wheel. It listens to my voice.|Місяцехід не має керма, він слухається мого голосу.|У лунохода нет руля, он слушается моего голоса.
 D die Erde|the Earth|Земля|Земля|.545|.234|Die Erde geht hier nie unter.|The Earth never sets here.|Земля тут ніколи не заходить.|Земля здесь никогда не заходит.
 D die Antenne|the antenna|антена|антенна|.685|.43|Über die Antenne kommt eine Antwort nach zweieinhalb Sekunden.|A reply comes through the antenna after two and a half seconds.|Через антену відповідь надходить за дві з половиною секунди.|Через антенну ответ приходит через две с половиной секунды.
 D die Solaranlage|the solar panels|сонячні панелі|солнечные панели|.754|.516|Die Solaranlage muss für zwei Wochen Nacht speichern.|The solar panels have to store power for two weeks of night.|Панелі мають запасти енергію на два тижні ночі.|Панели должны запасти энергию на две недели ночи.
@@ -139,7 +139,7 @@ D der Staubsturm|the dust storm|пилова буря|пыльная буря|.2
 D die Rutsche|the slide|гірка|горка|.198|.608|Auf der Rutsche rutscht man hier langsamer als bei euch.|You go down the slide more slowly here than where you live.|З гірки тут з’їжджають повільніше, ніж у вас.|С горки здесь съезжают медленнее, чем у вас.
 D die Kartoffeln|the potatoes|картопля|картошка|.067|.767|Die Kartoffeln waren das Erste, was hier gewachsen ist.|The potatoes were the first thing that grew here.|Картопля — перше, що тут виросло.|Картошка — первое, что здесь выросло.
 D der Roboterhund|the robot dog|собака-робот|собака-робот|.41|.714|Der Roboterhund heißt Bello und läuft auch draußen.|The robot dog is called Rusty and can go outside, too.|Собаку-робота звуть Белло, він бігає і зовні.|Собаку-робота зовут Белло, он бегает и снаружи.
-D das Fahrrad|the bicycle|велосипед|велосипед|.336|.694|Mit dem Fahrrad springe ich hier drei Meter hoch!|I can jump ten feet high on my bicycle here!|На велосипеді я тут стрибаю на три метри!|На велосипеде я здесь прыгаю на три метра!
+D das Fahrrad|the bicycle|велосипед|велосипед|.336|.694|Mit dem Fahrrad springe ich hier drei Meter hoch!|I can jump ten feet high on my bicycle here!|На велосипеді я тут стрибаю на три метри вгору!|На велосипеде я здесь прыгаю на три метра вверх!
 D die Sitzbank|the bench|лава|скамейка|.254|.754|Auf der Sitzbank erzählt Opa vom Meer.|Grandpa tells stories about the ocean on the bench.|На цій лаві дідусь розповідає про море.|На этой скамейке дедушка рассказывает о море.
 T f|Ich habe noch nie einen echten Hund gesehen. Wie ist das?|I've never seen a real dog. What's it like?|Я ще ніколи не бачив справжнього собаки. Який він?|Я ещё никогда не видел настоящей собаки. Какая она?
 A Warm und weich, und er riecht nach nassem Teppich.|Warm and soft, and it smells like wet carpet.|Теплий, м’який і пахне мокрим килимом.|Тёплая, мягкая и пахнет мокрым ковром.

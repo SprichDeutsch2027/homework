@@ -1,0 +1,51 @@
+# Свои места для тем 101–750 (без списка вещей: место, хозяин, темы). ort|модель|имя de|имя en|темы
+labor|female-adult-14|Frau Dr. Sander|Dr. Sanders|171 196 247 445 470 595 620 695 720 724
+sternwarte|male-adult-13|Paul|Paul|221 242 395 420 665 715 745
+naturmuseum|male-adult-05|Herr Krause|Mr. Krause|297 300 344 347 520 742
+kirchenraum|female-alt-01|Schwester Agnes|Sister Agnes|191 216 292 365 415 440 490 515 540 565 590 615
+gerichtssaal|business-male-01|Herr Dr. Vogt|Dr. Vogt|203 304 452 527 577 602 627 652 677 683 702 727
+plenarsaal|business-female-02|Frau Berger|Mrs. Berger|185 210 235 261 311 409 509 559 584 609 634 684 706 709 733
+redaktion|male-adult-17|Karim|Karim|138 182 232 258 308 381 406 531 581 606 631 656 681 731
+tonstudio|male-adult-10|Ben|Ben|157 161 186 385 410 435 506 535 560 610 735
+autofabrik|male-adult-14|Herr Demir|Mr. Demir|110 225 276 288 290 699 725 749
+bauernhof|female-adult-01|Frau Keller|Mrs. Keller|200 224 303 323 423 649
+wald|gardener-male-01|Herr Pohl|Mr. Pohl|174 199 250 408 498 523 623 624 648 673 698
+berghuette|chef-female-01|Frau Huber|Mrs. Huber|140 170 246 249 281 324 497 598 658 694
+nordsee|male-adult-09|Jan|Jan|271 331 447 544 573 619
+hafen|male-adult-03|Viktor|Victor|346 504 594 663 688
+schiff|pilot-female-01|Frau Wolf|Ms. Wolf|155 394 548
+hoersaal|business-female-04|Frau Peters|Mrs. Peters|121 207 268 416 491 566 616 691 716 740 741
+opernbuehne|female-adult-15|Clara|Clara|211 262 274 460 585
+galerie|business-male-03|Herr Fuchs|Mr. Fuchs|181 312 337 485 510 635 660 685 710
+makerspace|male-adult-06|Tim|Tim|187 237 263 486 495 511 611 636 661 686 711
+windpark|male-adult-07|Lukas|Lucas|180 209 310 335 458 483 533
+tischlerei|construction-male-02|Herr Baumann|Mr. Baumann|115 175 277 329 374
+weinberg|male-adult-01|Herr Seidel|Mr. Seidel|172 499
+dachboden|female-alt-03|Frau Schulz|Mrs. Schulz|333 372 480 557 582 707 718
+wienercafe|business-male-06|Herr Lang|Mr. Lang|195 330 353 369 396 546 721
+stadion|sports-male-04|Coach Marco|Coach Marco|198 223 299 597 622 672 697 722 747
+gewaechshaus|female-adult-05|Vera|Vera|275 328 398 723 748
+aquariumhalle|male-adult-12|Herr Kofi|Mr. Kofi|473 496 545
+zeche|male-alt-01|Herr Winter|Mr. Winter|296 442 583 674
+schmiede|male-adult-20|Stefan|Steven|524 549 599
+schneiderei|female-adult-07|Frau Roth|Mrs. Roth|231 251 307 455 605 705 730
+klinik|medical-male-01|Dr. Weber|Dr. Weber|108 190 316 439 489 514 589 614 639 664 689 714 739
+therapieraum|female-adult-13|Julia|Julia|194 219 233 245 295 320 345 368 393 418 518 568 593 618 643 668 693
+polizeiwache|male-adult-11|Daniel|Daniel|148 253 278 384 413 427 528
+backstube|female-adult-17|Teresa|Teresa|222 424 471 596 696
+schrebergarten|male-alt-03|Herr Berger|Mr. Berger|116 126 327 348 371 508
+dachterrasse|female-adult-12|Franzi|Franny|220 252 383 426 494 526 576 676 726
+gedenkpark|female-alt-04|Frau Lorenz|Mrs. Lawrence|269 319 517 542 692 717 732 734
+sauna|female-adult-04|Emma|Emma|215 282 349 443 461 543
+druckerei|male-adult-02|Herr Engel|Mr. Engel|289 562 574 591 637 687
+park|female-adult-08|Lea|Leah|134 373 572
+z1350|male-adult-05|Herr Krause|Mr. Krause|367
+z1520|male-adult-05|Herr Krause|Mr. Krause|392
+z1810|male-adult-05|Herr Krause|Mr. Krause|417 467
+z1895|male-adult-05|Herr Krause|Mr. Krause|492
+z1925|male-adult-05|Herr Krause|Mr. Krause|294
+z1955|female-alt-02|Tante Karin|Aunt Karen|244 567
+z1975|female-alt-02|Tante Karin|Aunt Karen|592 617 642
+z1995|female-alt-02|Tante Karin|Aunt Karen|193 218 321
+z2045|female-adult-12|Nele|Nelly|679
+z2085|male-adult-07|Lukas|Lucas|690 728

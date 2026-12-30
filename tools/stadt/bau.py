@@ -515,6 +515,38 @@ for n,l in enumerate(open(R+'tools/stadt/spiele.txt',encoding='utf8'),1):
             d=[r[1],r[4],r[5]] if not z else r[3:6];e=[r[2],r[4],r[5]] if not z else r[3:6]
             SP[tl]['c'][r[0]]={'du':d,'Sie':e,'f':[r[6],r[8],r[9]] if not z else r[10:13],'fs':[r[7],r[8],r[9]] if not z else r[10:13]};T+=[[tl,'f',d[0]],[tl,'f',e[0]]]
 for tl in SP: json.dump(SP[tl],open(R+f'stadt/t/{tl}/spiele.json','w'),ensure_ascii=False,separators=(',',':'))
+# торг у прилавка и гости дома (extra.txt) → stadt/t/<язык>/extra.json; картинки вещей x_….webp вырезаем из места
+XT={tl:{'b':[],'g':[]} for tl in('de','en')};x_=None
+for n,l in enumerate(open(R+'tools/stadt/extra.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'B':8,'G':5,'S':5,'+':4,'-':3,'~':3,'!':5,'X':4,'Z':4}[k],('extra',n,len(r),l[:70])
+    if k in 'BG':
+        md,nd=r[6 if k=='B' else 1].split(':');v2='f' if 'female' in md else 'm';x_={}
+        if k=='B':
+            wb,_,hw=r[5].partition(':');i=next((i for i,d in enumerate(DE[int(r[0])]['d']) if d[0]==r[1]),-1)
+            if hw: o,d=DD[(int(r[0]),r[1])];schnitt(wb,o,d[3],d[4],float(hw))
+            assert os.path.exists(R+f'stadt/w/{wb}.webp'),wb
+        for j,tl in enumerate(('de','en')):
+            x_[tl]={'o':int(r[0]),'wer':[md,nd if tl=='de' else r[7 if k=='B' else 2]],'s':[]}
+            if k=='B': x_[tl].update(n=r[1],w=[r[1] if tl=="de" else art_en(r[2]),r[3],r[4]],bild=wb,p=0);(x_[tl].update(d=[r[1] if tl=="de" else art_en(r[2]),r[3],r[4],*DE[int(r[0])]['d'][i][3:5],r[1+j],'','']) if hw else 0);XT[tl]['b'].append(x_[tl])
+            else: x_[tl]['t']=[r[3],r[4]];XT[tl]['g'].append(x_[tl])
+        continue
+    for tl,f in(('de',D_),('en',E_)):
+        z=x_[tl]
+        if k=='S':
+            z['s'].append({'t':f(r[1:]),'a':[]});T.append([tl,v2,f(r[1:])[0]])
+            if 'p' in z:
+                if len(z['s'])==1: z['p']=int(r[0])
+                else: z['s'][-1]['p']=int(r[0])
+        elif k=='+': z['s'][-1]['a'].append([1,*f(r)]);T.append([tl,'f',f(r)[0]])
+        elif k==('-' if tl=='de' else '~'): z['s'][-1]['a'].append([0,r[0],'','',r[1],r[2]])
+        elif k=='!': z['s'][-1]['a'].append([2,*f(r[1:]),*([int(r[0])] if 'p' in z else [])]);T.append([tl,'f',f(r[1:])[0]])
+        elif k=='X': z['s'][-1]['x']=f(r);T.append([tl,v2,f(r)[0]])
+        elif k=='Z': z['z']=f(r);T.append([tl,v2,f(r)[0]])
+for tl in XT:
+    for z in XT[tl]['b']+XT[tl]['g']: assert z.get('z') and len(z['s'])==(4 if 'p' in z else 5) and all(sorted(a[0] for a in s['a'])==[0,1,2] and len({a[1] for a in s['a']})==3 and 'x' in s for s in z['s']) and ('p' not in z or z['p']+sum(s.get('p',0) for s in z['s'])>0),(tl,z['wer'])
+    json.dump(XT[tl],open(R+f'stadt/t/{tl}/extra.json','w'),ensure_ascii=False,separators=(',',':'))
 # фразы у кассы: верные из KARTE_ в stadt.js
 q=open(R+'stadt/stadt.js',encoding='utf8').read();i=q.index('const KARTE_=');k=q.index('KARTE_E=',i);e=q.index('kl_=',k)
 T+=[[l,'f',m] for l,z in(('de',q[i:k]),('en',q[k:e])) for m in re.findall(r"\w+:\[\['([^']+)'",z)]

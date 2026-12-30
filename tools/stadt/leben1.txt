@@ -22,7 +22,7 @@ T m|Der Drucker streikt schon wieder. Hast du eine Idee?|The printer is on strik
 A Schalte ihn einmal aus und wieder ein.|Turn it off and on again.|Вимкни його і знову ввімкни.|Выключи его и снова включи.
 A Vielleicht ist das Papier leer.|Maybe it's out of paper.|Може, скінчився папір.|Может, закончилась бумага.
 A Ich rufe die Technik an.|I'll call tech support.|Я зателефоную технікам.|Я позвоню техникам.
-T f|Passt Ihnen das Meeting um neun oder lieber um elf?|Does nine work for the meeting, or is eleven better?|Вам зручніше зустріч о дев’ятій чи краще об одинадцятій?|Вам удобнее встреча в девять или лучше в одиннадцать?
+T f|Passt Ihnen das Meeting um neun oder lieber um elf?|Does nine work for the meeting, or is eleven better?|Вам зручна зустріч о дев’ятій чи краще об одинадцятій?|Вам удобна встреча в девять или лучше в одиннадцать?
 A Um elf, vorher habe ich einen Anruf.|Eleven. I have a call before that.|Об одинадцятій, перед тим у мене дзвінок.|В одиннадцать, перед этим у меня звонок.
 A Um neun, dann ist es erledigt.|Nine, then it's done.|О дев’ятій, тоді справу зроблено.|В девять, тогда дело сделано.
 A Mir ist beides recht.|Either one works for me.|Мені підходить і так, і так.|Мне подходит и так, и так.
@@ -168,7 +168,7 @@ A Ich lerne in einer Gruppe, allein schlafe ich ein.|I study in a group. Alone, 
 A Ehrlich gesagt fange ich morgen an.|To be honest, I'm starting tomorrow.|Чесно кажучи, почну завтра.|Честно говоря, начну завтра.
 T m|Viele brechen das Studium ab und machen eine Ausbildung. Kannst du das verstehen?|A lot of people drop out and learn a trade instead. Does that make sense to you?|Багато хто кидає навчання в університеті та йде здобувати ремесло. Ти це розумієш?|Многие бросают университет и идут учиться ремеслу. Ты это понимаешь?
 A Ja, man verdient sofort eigenes Geld.|Yes, you earn your own money right away.|Так, одразу заробляєш власні гроші.|Да, сразу зарабатываешь свои деньги.
-A Schon, aber mein Fach macht mir zu viel Freude.|Sure, but I enjoy my subject too much.|Так, але мій предмет дає мені забагато радості.|Да, но мой предмет приносит мне слишком много радости.
+A Schon, aber mein Fach macht mir zu viel Freude.|Sure, but I enjoy my subject too much.|Так, але я надто люблю свій предмет.|Да, но я слишком люблю свой предмет.
 A Beides hat Vorteile, wichtig ist, dass es passt.|Both have advantages. What matters is that it fits.|І те, і те має переваги, головне — щоб пасувало.|И то, и другое имеет плюсы, главное — чтобы подходило.
 B beruf|eltern|77|zu Hause mit den Kindern|at home with the kids|Удома з дітьми|Дома с детьми|77,40,13|28,38,40,77,111,112,123,158,259,264,284,309,331,334,357,382,388,414,431,432,457,471,482,507,532,552
 T f|Ihr Kleiner hat heute zum ersten Mal ganz allein gegessen!|Your little one ate all by himself for the first time today!|Ваш малюк сьогодні вперше сам поїв!|Ваш малыш сегодня впервые сам поел!
@@ -203,4 +203,4 @@ A Wir sind in ein anderes Land gezogen.|We moved to another country.|Ми пер
 T m|Zwei Angebote, ein sicheres und ein spannendes. Wie entscheidest du dich?|Two offers, one safe and one exciting. How do you decide?|Дві пропозиції: надійна й цікава. Як ти вибираєш?|Два предложения: надёжное и интересное. Как ты выбираешь?
 A Für das sichere, ich habe eine Familie.|The safe one. I have a family.|Надійну, я маю родину.|Надёжное, у меня семья.
 A Für das spannende, Sicherheit gibt es sowieso nicht.|The exciting one. There's no such thing as security anyway.|Цікаву, надійності все одно не існує.|Интересное, надёжности всё равно не существует.
-A Ich schlafe eine Nacht darüber.|I'll sleep on it.|Посплю ніч із цією думкою.|Утро вечера мудренее.
+A Ich schlafe eine Nacht darüber.|I'll sleep on it.|Ранок за вечір мудріший.|Утро вечера мудренее.
