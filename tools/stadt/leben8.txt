@@ -1,0 +1,74 @@
+# «Передай, пожалуйста»: звонит один человек, передать надо другому — своими словами (ich → sie / er, dass, ob, Konjunktiv I). Текст звучит один раз.
+# M голос|кто звонит|кому: модель:имя de|имя en|место (тема)|de|en|uk|ru   Q вопрос de|en|uk|ru   + верно de|en|uk|ru   - форма de|почему uk|ru   ~ форма en|почему uk|ru   * другой факт de|en   Z что скажет в конце de|en|uk|ru
+M f|Mia|male-adult-07:Lukas|Lucas|7|Hallo, hier ist Mia! Sag Lukas bitte: Ich komme erst um sieben, und ich bringe Kuchen mit.|Hi, it's Mia! Please tell Lucas: I won't be there until seven, and I'm bringing cake.|Привіт, це Мія! Передай Лукасові: я буду аж о сьомій і принесу торт.|Привет, это Мия! Передай Лукасу: я буду только в семь и принесу торт.
+Q Wo bleibt denn Mia? Wir wollten um sechs anfangen!|Where's Mia? We wanted to start at six!|Де ж Мія? Ми хотіли почати о шостій!|Где же Мия? Мы хотели начать в шесть!
++ Sie kommt erst um sieben.|She won't be here until seven.|Вона прийде аж о сьомій.|Она придёт только в семь.
+- Ich komme erst um sieben.|мова про Мію → sie kommt|речь о Мие → sie kommt
+~ I won't be here until seven.|мова про Мію → she|речь о Мие → she
+* Sie kommt erst um acht.|She won't be here until eight.
+Q Hat sie noch etwas gesagt?|Did she say anything else?|Вона ще щось казала?|Она ещё что-то говорила?
++ Ja, sie bringt Kuchen mit.|Yes, she's bringing cake.|Так, вона принесе торт.|Да, она принесёт торт.
+- Ja, sie bringe Kuchen mit.|sie → bringt|sie → bringt
+~ Yes, she bringing cake.|she's bringing|she's bringing
+* Ja, sie bringt Suppe mit.|Yes, she's bringing soup.
+Z Kuchen? Dann warte ich gern bis sieben!|Cake? Then I'm happy to wait until seven!|Торт? Тоді я залюбки зачекаю до сьомої!|Торт? Тогда я с удовольствием подожду до семи!
+M m|Ben|female-adult-15:Anna|Anna|24|Hey, Ben hier! Kannst du Anna etwas ausrichten? Ich habe meinen Schlüssel verloren und warte vor ihrem Haus.|Hey, it's Ben! Can you give Anna a message? I lost my key, and I'm waiting outside her house.|Гей, це Бен! Можеш дещо переказати Анні? Я загубив ключ і чекаю біля її будинку.|Эй, это Бен! Можешь кое-что передать Анне? Я потерял ключ и жду у её дома.
+Q Du hast mit Ben telefoniert? Was ist passiert?|You talked to Ben? What happened?|Це дзвонив Бен? Що сталося?|Это звонил Бен? Что случилось?
++ Er hat seinen Schlüssel verloren.|He lost his key.|Він загубив свій ключ.|Он потерял свой ключ.
+- Er hat meinen Schlüssel verloren.|ключ Бена → seinen|ключ Бена → seinen
+~ He lost my key.|ключ Бена → his|ключ Бена → his
+* Er hat sein Handy verloren.|He lost his phone.
+Q Ach, der Arme! Und wo ist er jetzt?|Oh, poor guy! And where is he now?|Ой, бідолаха! І де він зараз?|Ой, бедняга! И где он сейчас?
++ Er wartet vor deinem Haus.|He's waiting outside your house.|Він чекає біля твого будинку.|Он ждёт у твоего дома.
+- Er wartet vor ihrem Haus.|говориш до Анни → deinem|говоришь Анне → deinem
+~ He's waiting outside her house.|говориш до Анни → your|говоришь Анне → your
+* Er wartet vor deinem Büro.|He's waiting outside your office.
+Z Bei der Kälte! Ich gehe sofort nach Hause.|In this cold! I'm going home right away.|У такий холод! Зараз же йду додому.|В такой холод! Сейчас же иду домой.
+M f|Olena|male-adult-11:Daniel|Daniel|36|Hier ist Olena. Sag Daniel bitte, dass die Besprechung ausfällt und dass er mich morgen anrufen soll.|This is Olena. Please tell Daniel that the meeting's canceled and that he should call me tomorrow.|Це Олена. Перекажи Даніелю, що нарада скасована і що хай завтра мені зателефонує.|Это Олена. Передай Даниэлю, что совещание отменяется и чтобы он завтра мне позвонил.
+Q Warum ist denn niemand im Konferenzraum?|Why isn't anybody in the conference room?|Чому в конференц-залі нікого немає?|Почему в конференц-зале никого нет?
++ Olena sagt, dass die Besprechung ausfällt.|Olena says that the meeting's canceled.|Олена каже, що нарада скасована.|Олена говорит, что совещание отменяется.
+- Olena sagt, dass die Besprechung fällt aus.|dass … ausfällt|dass … ausfällt
+~ Olena says that the meeting cancels.|is canceled|is canceled
+* Olena sagt, dass die Besprechung später beginnt.|Olena says that the meeting starts later.
+Q Schade, ich wollte ihr etwas zeigen. Und jetzt?|Too bad, I wanted to show her something. What now?|Шкода, я хотів їй щось показати. А тепер?|Жаль, я хотел ей кое-что показать. А теперь?
++ Du sollst sie morgen anrufen.|You should call her tomorrow.|Зателефонуй їй завтра.|Позвони ей завтра.
+- Du sollst ihr morgen anrufen.|anrufen + кого: sie|anrufen + кого: sie
+~ You should call she tomorrow.|call + her|call + her
+* Du sollst ihr heute noch schreiben.|You should write to her today.
+Z Gut, das mache ich. Dann gehen wir jetzt essen!|OK, I will. Then let's go eat!|Добре, так і зроблю. Тоді ходімо їсти!|Хорошо, так и сделаю. Тогда пойдём есть!
+M m|Karim|female-adult-04:Emma|Emma|26|Karim hier. Frag Emma bitte, ob sie am Samstag Zeit hat und wo sie die Schlittschuhe gekauft hat.|It's Karim. Please ask Emma if she's free on Saturday and where she bought her ice skates.|Це Карім. Спитай Емму, чи вона вільна в суботу і де вона купила ковзани.|Это Карим. Спроси Эмму, свободна ли она в субботу и где она купила коньки.
+Q Karim hat angerufen? Was will er denn wissen?|Karim called? What does he want to know?|Дзвонив Карім? Що він хоче знати?|Звонил Карим? Что он хочет узнать?
++ Er fragt, ob du am Samstag Zeit hast.|He's asking if you're free on Saturday.|Він питає, чи ти вільна в суботу.|Он спрашивает, свободна ли ты в субботу.
+- Er fragt, ob du hast am Samstag Zeit.|ob … hast в кінці|ob … hast в конце
+~ He's asking if are you free on Saturday.|if you're free|if you're free
+* Er fragt, ob du am Sonntag Zeit hast.|He's asking if you're free on Sunday.
+Q Ja, am Samstag geht es! Sonst noch etwas?|Yes, Saturday works! Anything else?|Так, у суботу можна! Ще щось?|Да, в субботу можно! Ещё что-то?
++ Er möchte wissen, wo du die Schlittschuhe gekauft hast.|He'd like to know where you bought your ice skates.|Він хоче знати, де куплені твої ковзани.|Он хочет знать, где куплены твои коньки.
+- Er möchte wissen, wo hast du die Schlittschuhe gekauft.|непряме питання → hast в кінці|косвенный вопрос → hast в конце
+~ He'd like to know where did you buy your ice skates.|where you bought|where you bought
+* Er möchte wissen, was die Schlittschuhe gekostet haben.|He'd like to know how much your ice skates cost.
+Z Auf dem Flohmarkt, für zehn Euro! Sag ihm: Ich komme mit ihm mit.|At the flea market, for ten dollars! Tell him I'll go with him.|На блошиному ринку, за десять євро! Скажи йому: я піду з ним.|На блошином рынке, за десять евро! Скажи ему: я пойду с ним.
+M f|Frau Schulz|male-adult-02:Oskar|Oscar|42|Hier Schulz! Sagen Sie Oskar bitte, er soll nach acht Uhr nicht mehr Trompete spielen. Und mein Paket ist bei ihm!|Mrs. Schulz here! Please tell Oscar to stop playing the trumpet after eight. And he has my package!|Це Шульц! Скажіть Оскарові, щоб після восьмої не грав на трубі. І мій пакунок у нього!|Это Шульц! Скажите Оскару, чтобы после восьми не играл на трубе. И моя посылка у него!
+Q Frau Schulz? Oje. Was habe ich falsch gemacht?|Mrs. Schulz? Uh-oh. What did I do wrong?|Пані Шульц? Ой. Що я зробив не так?|Госпожа Шульц? Ой. Что я сделал не так?
++ Du sollst nach acht nicht mehr Trompete spielen.|You're supposed to stop playing the trumpet after eight.|Після восьмої на трубі грати не можна.|После восьми на трубе играть нельзя.
+- Du sollst nach acht nicht mehr Trompete zu spielen.|sollst + spielen, без zu|sollst + spielen, без zu
+~ You're supposed stop playing the trumpet after eight.|supposed to stop|supposed to stop
+* Du sollst nach zehn nicht mehr Trompete spielen.|You're supposed to stop playing the trumpet after ten.
+Q In Ordnung. Und das ist alles?|All right. Is that all?|Гаразд. І це все?|Ладно. И это всё?
++ Nein, ihr Paket ist bei dir.|No, you have her package.|Ні, її пакунок у тебе.|Нет, её посылка у тебя.
+- Nein, sein Paket ist bei dir.|пані Шульц → ihr|госпожа Шульц → ihr
+~ No, you have his package.|пані Шульц → her|госпожа Шульц → her
+* Nein, ihre Katze ist bei dir.|No, you have her cat.
+Z Stimmt! Ich bringe es ihr gleich hoch. Ohne Trompete!|That's right! I'll take it up to her right now. Without the trumpet!|Точно! Зараз же віднесу. Без труби!|Точно! Сейчас же отнесу. Без трубы!
+M m|Herr Lang|female-adult-13:Julia|Julia|65|Guten Tag, Lang am Apparat. Richten Sie Julia bitte aus, sie habe die Stelle und könne am Montag anfangen.|Hello, this is Mr. Lang. Please let Julia know that she got the job and can start on Monday.|Добрий день, Ланг. Перекажіть, будь ласка, Юлії, що її взяли на роботу й у понеділок вона може починати.|Добрый день, Ланг. Передайте, пожалуйста, Юлии, что её взяли на работу и в понедельник она может начинать.
+Q Herr Lang hat angerufen? Sag schon, ich halte das nicht aus!|Mr. Lang called? Tell me, I can't stand it!|Дзвонив пан Ланг? Кажи вже, я не витримаю!|Звонил господин Ланг? Говори уже, я не выдержу!
++ Er sagt, du hättest die Stelle!|He says you got the job!|Він каже, що тебе взяли!|Он говорит, что тебя взяли!
+- Er sagt, du hat die Stelle!|du → hast / hättest|du → hast / hättest
+~ He says you get the job yesterday!|минуле → got|прошлое → got
+* Er sagt, du müsstest noch warten.|He says you still have to wait.
+Q Wirklich?! Und wann geht es los?|Really?! And when do I start?|Справді?! І коли починати?|Правда?! И когда начинать?
++ Du könntest am Montag anfangen, meint er.|He says you can start on Monday.|Каже, можеш починати в понеділок.|Говорит, можешь начинать в понедельник.
+- Du könntest am Montag anzufangen, meint er.|könntest + anfangen, без zu|könntest + anfangen, без zu
+~ He says you can starting on Monday.|can + start|can + start
+* Du könntest nächsten Monat anfangen, meint er.|He says you can start next month.
+Z Am Montag! Ich könnte die ganze Welt umarmen! Dich zuerst!|On Monday! I could hug the whole world! You first!|У понеділок! Я ладна обійняти весь світ! Тебе — першим ділом!|В понедельник! Я готова обнять весь мир! Тебя — первым делом!

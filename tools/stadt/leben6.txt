@@ -130,3 +130,4 @@ D 99|Am Nachmittag habe ich in der Drogerie Zahnpasta gekauft.|In the afternoon 
 D 100|Am Nachmittag habe ich einer Autorin zugehört.|In the afternoon I listened to a writer read.|Удень — читання в бібліотеці.|Днём — чтения в библиотеке.
 D kauf|Ich habe für Frau Schulz eingekauft, ganz ohne Zettel.|I went shopping for Mrs. Schulz without a list.|Покупки для пані Шульц — без жодної записки.|Покупки для госпожи Шульц — без единой записки.
 D neu|Am Nachmittag habe ich viele neue Wörter gelernt.|In the afternoon I learned a lot of new words.|Удень — багато нових слів.|Днём — много новых слов.
+D nach|Ich habe jemandem eine Nachricht ausgerichtet.|I passed on a message to somebody.|Одна новина передана кому треба.|Одна новость передана кому надо.

@@ -460,6 +460,21 @@ for n,l in enumerate(open(R+'tools/stadt/leben7.txt',encoding='utf8'),1):
         elif k=='Q': KF[tl]['k'][-1]['q']=f(r);T.append([tl,'f',f(r)[0]])
         elif k=='A': KF[tl]['k'][-1]['a'].append(f(r));T.append([tl,'f',f(r)[0]])
 for tl in LB: assert len(KF[tl]['v'])==3 and all(len(x['a'])==3 for x in KF[tl]['k']);LB[tl]['kauf']=KF[tl]
+# «передай» (leben8.txt)
+NA={tl:[] for tl in LB}
+for n,l in enumerate(open(R+'tools/stadt/leben8.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'M':9,'Q':4,'+':4,'-':3,'~':3,'*':2,'Z':4}[k],(n,l)
+    for tl,f in(('de',D_),('en',E_)):
+        if k=='M':
+            md,nd=r[2].split(':');NA[tl].append({'v':r[0],'wer':r[1],'an':[md,nd if tl=='de' else r[3]],'o':int(r[4]),'t':f(r[5:]),'q':[]});T.append([tl,r[0],f(r[5:])[0]]);v2='f' if 'female' in md else 'm'
+        elif k=='Q': NA[tl][-1]['q'].append({'t':f(r),'a':[]});T.append([tl,v2,f(r)[0]])
+        elif k=='+': NA[tl][-1]['q'][-1]['a'].append([1,*f(r)]);T.append([tl,'f',f(r)[0]])
+        elif k==('-' if tl=='de' else '~'): NA[tl][-1]['q'][-1]['a'].append([0,r[0],r[1],r[2]])
+        elif k=='*': NA[tl][-1]['q'][-1]['a'].append([2,r[0] if tl=='de' else r[1]])
+        elif k=='Z': NA[tl][-1]['z']=f(r);T.append([tl,v2,f(r)[0]])
+for tl in LB: assert all(len(q['a'])==3 for m in NA[tl] for q in m['q']);LB[tl]['nach']=NA[tl]
 for tl in LB:
     assert all(len(x['a'])==3 for g in LB[tl]['g'].values() for x in g['t']),tl
     json.dump(LB[tl],open(R+f'stadt/t/{tl}/leben.json','w'),ensure_ascii=False,separators=(',',':'))
