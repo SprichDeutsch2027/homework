@@ -1,12 +1,42 @@
 [
  {
-  "name": "r17_vxd_fl1_1",
+  "name": "r18_line_f0",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxd_fl1_1 prompt 2"
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_0.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
  },
  {
-  "name": "r17_vxd_fl1_2",
+  "name": "r18_line_f1",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxd_fl1_2 prompt 2"
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_1.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+ },
+ {
+  "name": "r18_line_f2",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_2.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+ },
+ {
+  "name": "r18_line_f3",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_3.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+ },
+ {
+  "name": "r18_line_m0",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_0.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+ },
+ {
+  "name": "r18_line_m1",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_1.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+ },
+ {
+  "name": "r18_line_m2",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_2.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+ },
+ {
+  "name": "r18_line_m3",
+  "steps": "25",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_3.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
  }
 ]

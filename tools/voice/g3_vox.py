@@ -1,5 +1,5 @@
 # Sprich-Stimme (29.12, «мне нужен идеал»): проба другой основы — VoxCPM2 (openbmb/VoxCPM2, 2B, Apache 2.0, карточка сверена 29.12; немецкий есть; 48 кГц; манера речи — указанием в скобках). Actions, процессор.
-#   python3 g3_vox.py say LIST.json OUT REFDIR STYLE TAKES     реплики голосом сайта (образец REFDIR/ref_<язык>_<f|m>.wav, наш голос по описанию, не человек); STYLE: none | mood (la — радость, lb — сочувствие) | prompt (образец + его текст: точнее голос, без указаний) | pmood (образец + текст + указание чувства, круг 3)
+#   python3 g3_vox.py say LIST.json OUT REFDIR STYLE TAKES     реплики голосом сайта (образец REFDIR/ref_<язык>_<f|m>.wav, наш голос по описанию, не человек); STYLE: none | line (своя ремарка у реплики — 5-е поле списка) | mood (la — радость, lb — сочувствие) | prompt (образец + его текст: точнее голос, без указаний) | pmood (образец + текст + указание чувства, круг 3)
 #   python3 g3_vox.py design OUT КЛЮЧ [ДУБЛИ]                 новые голоса по описанию — длинная реплика; КЛЮЧ: f m fl (DE), ef em efl (EN), gk go (DE девочка, бабушка), egk ego (EN); лучшие станут образцами
 import json, os, sys, time
 import soundfile as sf, torch
@@ -18,6 +18,7 @@ if sys.argv[1] == "say":
     for n in range(takes):
         for k, text, g, *_ in L:
             tl = k[:2]; pre = MOOD.get(k[3:5], "") if style in ("mood", "pmood") else ""
+            if style == "line": pre = f"({_[1]})" if len(_) > 1 else ""      # 30.12: своя ремарка у каждой реплики (5-е поле списка), только образец без текста
             try: r = f"{refs}/ref_{tl}_{g}.wav"; gen(f"{out}/{k}__{n}.wav", pre + text, reference_wav_path=r, **(dict(prompt_wav_path=r, prompt_text=open(r[:-3] + "txt").read().strip()) if style in ("prompt", "pmood") else {}))
             except Exception as e: print("сбой", k, repr(e)[:300], flush=True)
             meta[k] = {"text": text, "voice": g, "style": pre}; json.dump(meta, open(f"{out}/meta_{tl}.json", "w"), ensure_ascii=False, indent=0)
