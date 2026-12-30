@@ -224,7 +224,7 @@ def schnitt(name,ort,u,v,b):
     im=cv2.imread(R+f'stadt/o/{ort}.webp');H,W=im.shape[:2];q=int(b*W);x,y=int(u*W),int(v*H);x=min(max(x,q),W-q);y=min(max(y,q),H-q);cv2.imwrite(R+f'stadt/w/{name}.webp',cv2.resize(im[y-q:y+q,x-q:x+q],(220,220),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,80])
 name=lambda w:re.sub(r'[^a-z]','',w.split(' ',1)[1].lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss'))
 WA=[];ENW={(c['id'],DE[c['id']]['d'][i][0]):e[0] for c in X2 if c['tl']=='en' for i,e in enumerate(c['d'])}
-json.dump({t['id']:t['name'] for t in json.load(open(R+'words/data_en/meta.json'))['topics']},open(R+'stadt/t/en/namen.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({**{t['id']:t['name'] for t in json.load(open(R+'words/data_en/meta.json'))['topics']},**{i+101:l.strip() for i,l in enumerate(open(R+'tools/stadt/namen_en.txt',encoding='utf8'))}},open(R+'stadt/t/en/namen.json','w'),ensure_ascii=False,separators=(',',':'))
 for l in open(R+'tools/stadt/waren.txt',encoding='utf8'):
     if l[0]=='#' or not l.strip(): continue
     r=l.rstrip('\n').split('|');o,d=DD[(int(r[0]),r[1])];schnitt(name(r[1]),o,d[3],d[4],float(r[3]));WA.append([int(r[0]),r[1],d[1],d[2],int(r[2]),name(r[1]),r[4] if len(r)>4 else '',ENW[(int(r[0]),r[1])]])
