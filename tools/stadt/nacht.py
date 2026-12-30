@@ -3,9 +3,10 @@
 Рамки: 0 окно, 1 стеклянная дверь, 2 световой люк, 3 небо; 4 зеркало, 5 потолок, 6 картина, 7 экран, 8 душ, 9 шкаф — мешают."""
 import glob,os,json,re,sys,cv2,numpy as np
 from PIL import Image
-AUS=set('baustelle biergarten camping dachterrasse eisbahn flohmarkt fluss1 fluss2 fluss fussballplatz gasse gedenkpark hafen haltestelle hof kreuzung markt muell nordsee park platz recyclinghof safari schiff schloss schrebergarten see segeljacht skihotel stadion suedsee tankstelle ufer unfall wald weinberg windpark zoo cabrio bauernhof bruecke land berghuette bahnhof fasching gewaechshaus wetter paketshop'.split())
+AUS=set('baustelle biergarten camping dachterrasse eisbahn flohmarkt fluss1 fluss2 fluss fussballplatz gasse gedenkpark hafen haltestelle hof kreuzung markt muell nordsee park platz recyclinghof safari schiff schloss schrebergarten see segeljacht skihotel stadion suedsee tankstelle ufer unfall wald weinberg windpark zoo cabrio bauernhof bruecke land berghuette bahnhof fasching gewaechshaus wetter paketshop zeche'.split())
 OHNE=set('brueckenacht raketenstart raumstation karte zug abteil tram taxi imbiss aquariumhalle'.split());W,H,K=192,108,15
 HELL=dict(x.split(':') for x in 'flughafen:.62 gate:.62 fitness:.6 hallenbad:.55 druckerei:.42 autofabrik:.4 fotostudio:.55 boerse:.2'.split())   # большие стеклянные стены: всё очень светлое выше этой доли высоты
+LICHT=set('atelier bibliothek boerse autofabrik plenarsaal werkstatt umkleide hallenbad druckerei makerspace oldtimer'.split())   # только здесь световые люки настоящие, в остальных — потолочные лампы
 WEG={}   # место: номера рамок, которые убрать
 D='/tmp/rb/fn2/';R=os.path.dirname(os.path.abspath(__file__))+'/../../stadt/';J=json.load(open(D+'r.json'))
 if os.path.exists(R+'../tools/stadt/nacht.txt'):
@@ -21,7 +22,7 @@ def maske(n):
         if i not in nur:
             if b[4]>2 or b[5]<(.2 if b[4]==0 else .26) or l[a].mean()<.42 or a.mean()>.45: continue
             if any(c[4]>3 and c[5]>b[5]*.8 and (a&(M[j]>.5)).sum()>.6*a.sum() for j,c in enumerate(B)): continue
-            if b[4]==2 and b[5]<.35: continue
+            if b[4]==2 and (b[5]<.35 or n not in LICHT): continue
         m=np.maximum(m,M[i]);x0,y0,x1,y1=[int(v*256) for v in b[:4]];m[y0:y1,x0:x1]=np.maximum(m[y0:y1,x0:x1],hell[y0:y1,x0:x1]) if l[a].mean()<.97 else m[y0:y1,x0:x1]
     for x0,y0,x1,y1 in RE: q=np.s_[int(y0*256):int(y1*256),int(x0*256):int(x1*256)];m[q]=np.maximum(m[q],(l[q]>.3).astype('f4'))
     for x in w:

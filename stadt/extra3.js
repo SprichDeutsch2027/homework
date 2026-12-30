@@ -1,6 +1,6 @@
 // Два занятия на улице, где человек делает ровно то, что ему сказали (extra3.txt). «Веди меня» — гость не знает дороги, карта только у ученика: от угла к углу, сказано не туда — пойдёт не туда, скажет, что видит, и его надо вернуть; в конце — путь в прошедшем времени.
 // «Опиши прохожего» — Frau Lindner ищет того, кто забыл вещь: одежда, волосы, что делает; лишние прохожие отпадают. geh('fuehren'|'beschreiben',{wo,uhr,weiter,nr}) → 'ok' | 'weg'
-import{T,V,Mensch}from'./buehne.js?v=26';import{IK}from'./gang.js?v=26';import{GEHEN}from'./viertel.js?v=26';
+import{T,V,Mensch}from'./buehne.js?v=27';import{IK}from'./gang.js?v=27';import{GEHEN}from'./viertel.js?v=27';
 const HIMMEL={n:[0,-1],s:[0,1],o:[1,0],w:[-1,0]},PF='<svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7zM14 5l6 7-6 7"/></svg>';
 // что на карте: слово, где значок, рисунок
 const IK3={...IK,tanne:['#2F7D4F','<path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/>'],bank:['#8A6242','<path d="M4 9h16M4 13.5h16M6.5 13.5V19M17.5 13.5V19"/>'],baeck:['#C4823A','<path d="M5 12c0-4 3-6 7-6s7 2 7 6v6H5zM9.5 9v3.5M14 9v3.5"/>'],rh:['#6B6FA8','<path d="M4 20V10l8-6 8 6v10zM10 20v-5h4v5"/>']},
@@ -8,7 +8,7 @@ const IK3={...IK,tanne:['#2F7D4F','<path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/>
   LAT=[[-3.9,-4],[3.9,-15.5],[-3.9,-43.5],[3.9,-51],[20,-30.4],[-7.6,-63.5],[7.6,-63.5]];
 export function extra3(X,GA_){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,redet,leer,unten,schw,MUENZE}=X,FD={},r_=ui==='ru'?1:0,ue=a=>a[ui==='ru'?2:1]||'',de=()=>X.TL==='de',NK='st_ex3';
-  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra3.json?v=26`).then(r=>r.json());
+  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra3.json?v=27`).then(r=>r.json());
   const zahl=k=>{try{return(JSON.parse(localStorage.getItem(NK)||'{}')||{})[X.TL+k]||0}catch(e){return 0}},zahlM=k=>{try{const o=JSON.parse(localStorage.getItem(NK)||'{}')||{};o[X.TL+k]=(o[X.TL+k]||0)+1;localStorage.setItem(NK,JSON.stringify(o))}catch(e){}};
   const NAME={fuehren:['Den Weg zeigen','Showing the way'],beschreiben:['Wer war das?','Who was it?']},auftrag=async t=>{const k=el('div','gl aufg',`<i>★</i><span>${esc(t)}</span>`);unten().append(k);await pause(2100);k.remove()};
   // куда смотреть: точка на высоте лица в сторону d; oben — где в кадре линия глаз
