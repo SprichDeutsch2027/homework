@@ -19,7 +19,7 @@ for a in sys.argv[2:]:
     lab,d=a.split("=",1); M={}
     for mf in glob.glob(d+"/meta_*.json"): M.update(json.load(open(mf)))
     for f in sorted(glob.glob(d+"/*.wav")):
-        k=os.path.basename(f)[:-4]; t=M[k.split("__")[0]]["text"]; g=k.split("__")[0][-1]; tl=k[:2]
+        k=os.path.basename(f)[:-4]; b=k.split("__")[0]; t=M[b]["text"]; g=M[b].get("voice") or b[-1]; tl=k[:2]
         if f"{lab}|{k}" in R: continue
         x=load(f); h=" ".join(s.text for s in W.transcribe(resample_poly(x,2,3).astype("float32"),language=tl,beam_size=5,without_timestamps=True)[0]).strip()
         s=parselmouth.Sound(x,24000); p=s.to_pitch(time_step=.01,pitch_floor=65,pitch_ceiling=450).selected_array["frequency"]; p=p[p>0]; st=12*np.log2(p/np.median(p)) if len(p) else np.zeros(1); I=s.to_intensity(time_step=.01).values[0]
