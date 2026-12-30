@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Убрать из списков тренажёра (words/data/sprint) слова и примеры не для уроков: грубое, сексуальное, насилие. Запускать после каждой пересборки списков."""
+"""30.12: грубоватое «как в кино» оставляем (решение преподавателя), убираем мат, откровенно сексуальное и оскорбления. Убрать из списков тренажёра (words/data/sprint) слова и примеры не для уроков: грубое, сексуальное, насилие. Запускать после каждой пересборки списков."""
 import json,glob,os
 R=os.path.dirname(os.path.abspath(__file__))+'/../'
-WEG=set('vagina|vaginal|masturbation|masturbate|dildo|semen|sperm|blowjob|fag|faggot|pedophile|pedophilia|pornography|pornographic|erotic|erotica|eroticism|incest|prostitute|prostitution|rape|anus|orgy|hentai|genitalia|clitoris|clitoral|twink|der Inspiration Porn'.split('|'))
+WEG=set('vagina|vaginal|masturbation|masturbate|dildo|semen|blowjob|fag|faggot|pedophile|pedophilia|pornography|pornographic|erotica|eroticism|incest|anus|orgy|hentai|genitalia|clitoris|clitoral|twink|der Inspiration Porn'.split('|'))
 OHNE=("vagina is a muscular","anal fissures","Faggot commies","aren't all lesbians","Tom was strangled","Heteronormativity")
 n=m=0
 for f in sorted(glob.glob(R+'words/data/sprint/*.json')):
@@ -20,7 +20,7 @@ for f in sorted(glob.glob(R+'words/data/sprint/*.json')):
 print('слов убрано',n,'примеров убрано',m)
 # примеры словаря (двойной щелчок по слову): убрать предложения с грубым и сексуальным
 import re
-RX=re.compile(r"\b(blow ?jobs?|fuck\w*|porn\w*|cunts?|sluts?|whores?|raped?|rapists?|penis\w*|vagina\w*|anus|orgasm\w*|masturb\w*|tits|nigg\w*|fags?|faggots?|assholes?|horny|erotic\w*|sperm|semen|clitor\w*|dildos?|twinks?|org(?:y|ies)|incest|p(?:e|ä)dophil\w*|genitalia|hentai|huge cock|titten|fick(?:en|t|te)|vergewaltig\w*|onanier\w*|arschl\w*|nutten?|hure[n]?)\b",re.I)
+RX=re.compile(r"\b(blow ?jobs?|fuck\w*|porn\w*|cunts?|penis\w*|vagina\w*|anus|orgasm\w*|masturb\w*|tits|nigg\w*|fags?|faggots?|assholes?|horny|erotic\w*|semen|clitor\w*|dildos?|twinks?|org(?:y|ies)|incest|p(?:e|ä)dophil\w*|genitalia|hentai|huge cock|titten|fick(?:en|t|te)|onanier\w*|arschl\w*)\b",re.I)
 e=0
 for f in glob.glob(R+'words/data/exs/*/x*.json'):
     d=json.load(open(f,encoding='utf8'));z=0

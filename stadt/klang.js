@@ -1,5 +1,5 @@
 // Звуки мест: тихие петли (stadt/k, см. tools/stadt/klang.py) и редкие короткие звуки. Когда кто-то говорит — фон уходит вниз. Выключатель — 🔊, localStorage st_klang.
-import{laeuft}from'./stimme.js?v=13';
+import{laeuft}from'./stimme.js?v=14';
 const T={uhr:12,tasten:10.3469,papier:15.4091,kochen:16.6984,blasen:4.5896,luefter:13.7928};
 // место: петли {имя: громкость}, z — случайные звуки, an — один раз при входе
 const O={abendsofa:[{feuer:.6,uhr:.22}],anmeldung:[{buero:.6,tasten:.2},'k_telefon'],bad:[{tropfen:.4,luefter:.15}],bahnhof:[{bahnhof:.75},'k_gong'],bank:[{buero:.5,papier:.12},'k_telefon'],bibliothek:[{bibliothek:.6,papier:.1}],bruecke:[{fluss:.3,moewen:.12,wind:.15},'k_schiff'],

@@ -2,8 +2,8 @@
 // За один визит — 10 слов; тема закрыта, когда побывало в работе ≥70 % её слов.
 export function stunde(X,BE){
   const{el,esc,tr,ui,St,SIT,G,misch,pause,redet,leer,unten,thema,stellen,PL,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch,MUENZE,ping}=X,r_=ui==='ru'?1:0,L1=w=>w[1+r_]||w[1]||w[2]||'',kurz=w=>L1(w).split(/[,;]/)[0].replace(/\s*\(.*?\)/,'').trim(),FD={};let ORTE=null;
-  const orte=async()=>ORTE||(ORTE=await fetch('stadt/t/stunde.json?v=13').then(r=>r.json()));
-  const worte=async id=>FD[X.TL+id]??=(await fetch(X.TL==='de'?`welt/t/${String(id).padStart(3,'0')}.json?v=13`:`stadt/t/en/w${id}.json?v=13`).then(r=>r.json())).w.filter(w=>w[0]&&L1(w));
+  const orte=async()=>ORTE||(ORTE=await fetch('stadt/t/stunde.json?v=14').then(r=>r.json()));
+  const worte=async id=>FD[X.TL+id]??=(await fetch(X.TL==='de'?`welt/t/${String(id).padStart(3,'0')}.json?v=14`:`stadt/t/en/w${id}.json?v=14`).then(r=>r.json())).w.filter(w=>w[0]&&L1(w));
   const roh=w=>w.replace(/^(der|die|das|an?|the|some|to|sich) /i,''),satzDa=w=>w[3]&&w[3]!==w[0]&&w[4]>=0;
   const stand=async id=>{const L=await worte(id);return[L.filter(w=>X.W.stand(w[0])!=='neu').length,L.length]};
   const gibt=async id=>!!(await orte())[X.TL]?.[id];
