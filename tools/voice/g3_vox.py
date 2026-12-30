@@ -15,7 +15,7 @@ def gen(path, text, **k):
 MOOD = {"la": "(happy, excited, warm, talking to a close friend)", "lb": "(calm, soft, compassionate, slower, talking to a sad friend)"}
 if sys.argv[1] == "say":
     L, out, refs, style, takes = json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4], sys.argv[5], int(sys.argv[6]); meta = {}
-    for n in range(takes):
+    for n in range(int(os.environ.get("TAKE0", "0")), takes):     # TAKE0 — с какого дубля начать (другие семена: семя зависит от номера дубля)
         for k, text, g, *_ in L:
             tl = k[:2]; pre = MOOD.get(k[3:5], "") if style in ("mood", "pmood") else ""
             if style == "line": pre = f"({_[1]})" if len(_) > 1 else ""      # 30.12: своя ремарка у каждой реплики (5-е поле списка), только образец без текста

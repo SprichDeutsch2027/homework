@@ -1,42 +1,58 @@
 [
  {
-  "name": "r18_line_f0",
+  "name": "r19_line_c3_f0",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_f_0.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_0.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  },
  {
-  "name": "r18_line_f1",
+  "name": "r19_line_c3_f1",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_f_1.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_1.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  },
  {
-  "name": "r18_line_f2",
+  "name": "r19_line_c3_f2",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_f_2.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_2.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  },
  {
-  "name": "r18_line_f3",
+  "name": "r19_line_c3_f3",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_f_3.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_f_3.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  },
  {
-  "name": "r18_line_m0",
+  "name": "r19_line_c3_m0",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_m_0.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_0.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  },
  {
-  "name": "r18_line_m1",
+  "name": "r19_line_c3_m1",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_m_1.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_1.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  },
  {
-  "name": "r18_line_m2",
+  "name": "r19_line_c3_m2",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_m_2.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_2.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  },
  {
-  "name": "r18_line_m3",
+  "name": "r19_line_c3_m3",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo3_m_3.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+  "cfg": "3.0",
+  "take0": "4",
+  "cmd": "say tools/voice/g3_lists/de_emo3_m_3.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
  }
 ]

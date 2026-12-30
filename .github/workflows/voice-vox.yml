@@ -32,7 +32,7 @@ jobs:
           pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q torch==2.8.0 torchaudio==2.8.0 voxcpm soundfile
       - name: Озвучка
-        env: {THREADS: "4", TQDM_DISABLE: "1", STEPS: "${{ matrix.steps || '10' }}", CFG: "${{ matrix.cfg || '2.0' }}"}
+        env: {THREADS: "4", TQDM_DISABLE: "1", STEPS: "${{ matrix.steps || '10' }}", CFG: "${{ matrix.cfg || '2.0' }}", TAKE0: "${{ matrix.take0 || '0' }}"}
         run: mkdir -p /tmp/out && free -g && /usr/bin/time -v timeout 13000 python3 tools/voice/g3_vox.py ${{ matrix.cmd }}
       - uses: actions/upload-artifact@v4
         if: always()
