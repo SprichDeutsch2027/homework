@@ -1,24 +1,7 @@
 [
  {
-  "name": "r8_vxb_s50_f",
-  "steps": "50",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxb prompt 2"
- },
- {
-  "name": "r8_vxb_c3_f",
+  "name": "r9_vxcalm_f",
   "steps": "25",
-  "cfg": "3.0",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxb prompt 2"
- },
- {
-  "name": "r8_vxb_c15_f",
-  "steps": "25",
-  "cfg": "1.5",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxb prompt 2"
- },
- {
-  "name": "r8_vxa_s50_m",
-  "steps": "50",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxa prompt 2"
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxcalm prompt 2"
  }
 ]
