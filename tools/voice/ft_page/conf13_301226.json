@@ -1,0 +1,48 @@
+[
+ {
+  "id": "en_f",
+  "title": "Английский: женский голос",
+  "q": "Где английский звучит как у носителя (американца), без акцента? Тембр не важен — только произношение.",
+  "takes": [
+   {
+    "id": "site_v5",
+    "f": "cast2/f_site.wav"
+   },
+   {
+    "id": "vox_design",
+    "f": "cast2/f_vox_design.wav"
+   },
+   {
+    "id": "vox_libritts",
+    "f": "cast2/f_vox_libritts.wav"
+   },
+   {
+    "id": "vox_v5ref",
+    "f": "cast2/f_vox_v5ref.wav"
+   }
+  ]
+ },
+ {
+  "id": "en_m",
+  "title": "Английский: мужской голос",
+  "q": "Где английский звучит как у носителя (американца), без акцента? Тембр не важен — только произношение.",
+  "takes": [
+   {
+    "id": "site_v5",
+    "f": "cast2/m_site.wav"
+   },
+   {
+    "id": "vox_design",
+    "f": "cast2/m_vox_design.wav"
+   },
+   {
+    "id": "vox_libritts",
+    "f": "cast2/m_vox_libritts.wav"
+   },
+   {
+    "id": "vox_v5ref",
+    "f": "cast2/m_vox_v5ref.wav"
+   }
+  ]
+ }
+]
