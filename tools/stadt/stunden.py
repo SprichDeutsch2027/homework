@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Темы 101–750 в городе: где проходит урок (stadt/t/stunde.json {de|en:{тема: место}}) и английские слова тем (stadt/t/en/wNNN.json).
 Английские слова — из words/data/sprint/en_*.json (12 тыс. с примерами): к теме — по общему переводу с немецкой темой, потом по миру (код 01–25), остальные — в темы своего уровня, где слов меньше."""
-import json,re,collections,os
+import glob,json,re,collections,os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../'
 W=json.load(open(R+'welt/t/index.json'));IX=json.load(open(R+'stadt/t/index.json'));INFO={x[0]:x for x in W}
 nz=lambda s:re.sub(r'\(.*?\)','',(s or '').lower().replace('ё','е')).strip()
@@ -115,9 +115,10 @@ OUT['en']=OUT['de']
 # разговоры тем 201–750 (rede4.txt): голос — как у хозяина места; записи — в общий список реплик
 ST=json.load(open('/tmp/rb/stimmen.json')) if os.path.exists('/tmp/rb/stimmen.json') else [];RE={'de':{},'en':{}}
 NAM={l.split('|')[0]:l.rstrip('\n').split('|')[1:] for l in open(R+'tools/stadt/namen101.txt',encoding='utf8') if l.strip()}
+dat=lambda o:'s'+o if o[0]=='z' and o[1:].isdigit() else o   # эпохи: z1520.json — путешествие во времени (bau.py), урок темы — sz1520.json
 for o,e in EX.items():
     for tl in('de','en'):
-        json.dump({'id':o,'tl':tl,'ort':o,'wirt':e[tl],'guide':['female-adult-08','Lea' if tl=='de' else 'Leah'] if not 'female' in e[tl][0] else ['male-adult-17','Karim'],'n':NAM.get(o,['',''])[tl=='en'],'lv':'','d':e['d'][tl]},open(R+f'stadt/t/{tl}/{o}.json','w'),ensure_ascii=False,separators=(',',':'))
+        json.dump({'id':dat(o),'tl':tl,'ort':o,'wirt':e[tl],'guide':['female-adult-08','Lea' if tl=='de' else 'Leah'] if not 'female' in e[tl][0] else ['male-adult-17','Karim'],'n':NAM.get(o,['',''])[tl=='en'],'lv':'','d':e['d'][tl]},open(R+f'stadt/t/{tl}/{dat(o)}.json','w'),ensure_ascii=False,separators=(',',':'))
         v='f' if 'female' in e[tl][0] else 'm';ST+=[z for x in e['d'][tl] for z in([tl,'f',x[0]],[tl,v,x[5]])]
 if os.path.exists(R+'tools/stadt/rede4.txt'):
     for l in open(R+'tools/stadt/rede4.txt',encoding='utf8'):
@@ -155,6 +156,11 @@ for tl in('de','en'):
 OUT['neu']={}   # район карты → новые места: [место, имя de, en, uk, ru]
 for o,t in {o:[i for i,q in EXT.items() if q==o] for o in EX}.items():
     if o in NAM and EX[o]['d']['de']: OUT['neu'].setdefault(collections.Counter(INFO[i][2] for i in t).most_common(1)[0][0],[]).append([o,*NAM[o]])
+for tl in('de','en'): OUT[tl]={i:dat(q) if isinstance(q,str) else q for i,q in OUT[tl].items()}
 json.dump(OUT,open(R+'stadt/t/stunde.json','w'),separators=(',',':'))
 n=[len(EN[i]) for i in EN if i>100];print('английских слов в темах 101–750:',sum(n),'на тему',min(n),'–',max(n))
 print([ (INFO[i][1],[e[0] for e in EN[i][:12]]) for i in (101,212,345,500)])
+
+# проверка: эпохи не затёрты
+for tl in('de','en'):
+    for f in glob.glob(R+f'stadt/t/{tl}/z[12]*.json'): z=json.load(open(f));assert z.get('da') and len(z['t'])==3 and len(z['r'])==4 and len(z['d'])>=12,('эпоха испорчена',f)

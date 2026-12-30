@@ -21,8 +21,13 @@ def sammle(x):
     elif isinstance(x,dict): [sammle(v) for v in x.values()]
     elif isinstance(x,list): [sammle(v) for v in x]
 for f_ in glob.glob(R+'stadt/t/*/leben.json')+glob.glob(R+'stadt/t/*/z[12]*.json'): sammle(json.load(open(f_)))
-for tl in G: G[tl].sort(key=lambda x:x[1] not in VOR)
+# важное — первым: дежурные фразы (слышны каждый день), занятия, потом жизнь героя и эпохи, истории тем, разговоры, остальное
+def menge(*M):
+    global VOR;VOR=set();[sammle(json.load(open(f))) for m in M for f in glob.glob(R+m)];return VOR
+I_=json.load(open(R+'stadt/t/index.json'));VOR=set();sammle([I_['fl'],I_['weg']]);RANG=[VOR];RANG+=[menge('stadt/t/*/extra*.json'),menge('stadt/t/*/leben.json','stadt/t/*/z[12]*.json'),menge('stadt/t/*/gs*.json'),menge('stadt/t/*/rede2.json')]
+rang=lambda t:next((i for i,m in enumerate(RANG) if t in m),len(RANG))
+for tl in G: G[tl].sort(key=lambda x:rang(x[1]));print(tl,[sum(rang(x[1])==i for x in G[tl]) for i in range(len(RANG)+1)])
 for tl,L in G.items():
-    T=[L[i:i+N] for i in range(0,len(L),N)];f+=f'{tl} {len(T)} jall\n' if T else '';print(tl,'новых',len(L),'частей',len(T))
+    T=[L[i:i+N] for i in range(0,len(L),N)][:int(os.environ.get("TEILE","999"))];f+=f'{tl} {len(T)} jall\n' if T else '';print(tl,'новых',len(L),'частей',len(T))
     for i,q in enumerate(T): json.dump(q,open(P+f'part_{tl}_{i:03d}.json','w'),ensure_ascii=False)
 open(W+'/tools/voice/fix_run.txt','w').write(f)
