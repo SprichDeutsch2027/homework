@@ -1,32 +1,22 @@
 [
  {
-  "name": "r5_design_ef",
+  "name": "r6_slow3_f",
   "steps": "25",
-  "cmd": "design /tmp/out ef 3"
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxslow3 prompt 2"
  },
  {
-  "name": "r5_design_em",
+  "name": "r6_slow3_m",
   "steps": "25",
-  "cmd": "design /tmp/out em 3"
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxslow3 prompt 2"
  },
  {
-  "name": "r5_design_gk",
+  "name": "r6_calmref_f",
   "steps": "25",
-  "cmd": "design /tmp/out gk 3"
+  "cmd": "say tools/voice/g3_lists/de_calmref_f.json /tmp/out tools/voice/g3_ref/vxb prompt 4"
  },
  {
-  "name": "r5_design_go",
+  "name": "r6_calmref_m",
   "steps": "25",
-  "cmd": "design /tmp/out go 3"
- },
- {
-  "name": "r5_design_egk",
-  "steps": "25",
-  "cmd": "design /tmp/out egk 3"
- },
- {
-  "name": "r5_design_ego",
-  "steps": "25",
-  "cmd": "design /tmp/out ego 3"
+  "cmd": "say tools/voice/g3_lists/de_calmref_m.json /tmp/out tools/voice/g3_ref/vxa prompt 4"
  }
 ]
