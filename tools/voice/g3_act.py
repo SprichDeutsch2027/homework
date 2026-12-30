@@ -7,12 +7,12 @@ import json, sys, re, numpy as np, soundfile as sf, parselmouth
 E, lab, neu, lp, outp = sys.argv[1:6]; mins = float(sys.argv[6]) if len(sys.argv) > 6 else .70
 E = json.load(open(E)); L = {x[0]: x for x in json.load(open(lp))}
 # направление по словам ремарки: (высота, размах, темп, громкость, подъём в конце)
-DIR = [(r"joy|thrill|bursting|delight|excited|cheerful|happy|proud|laugh", (1, 1, .5, 1, 0)),
+DIR = [(r"joy|thrill|bursting|delight|excited|cheerful|happy|proud|laugh|prais", (1, 1, .5, 1, 0)),
        (r"astonish|disbeliev|surprise", (1, 1.5, 0, .5, .5)),
        (r"curious|impatient|eager|interested|question|asking", (.5, .5, .3, .3, 1)),
-       (r"sad|dejected|disappoint|insecure|worried|doubt|hesitant|quiet", (-1, -1, -1, -1, 0)),
+       (r"sad|dejected|disappoint|insecure|worried|doubt|hesitant|quiet|tired|sleepy", (-1, -1, -1, -1, 0)),
        (r"frustrat|bitter|annoy", (0, 1, 0, 1, -.5)),
-       (r"sympath|caring|concern|gentle|soft|reassur|encourag|warm|touched|relieved|grateful", (-.3, 0, -.7, -.5, 0))]
+       (r"sympath|caring|concern|gentle|soft|reassur|encourag|warm|touched|relieved|grateful|nostalg|affection", (-.3, 0, -.7, -.5, 0))]
 def feats(f):
     x, sr = sf.read(f, dtype="float32"); s = parselmouth.Sound(x, sr); p = s.to_pitch(time_step=.01, pitch_floor=65, pitch_ceiling=500).selected_array["frequency"]
     v = np.flatnonzero(p > 0); st = 12 * np.log2(p[v] / 100.0); I = s.to_intensity(time_step=.01).values[0]

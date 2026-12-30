@@ -1,82 +1,54 @@
 [
 {
-"name": "r23_line_de_lilli_0",
+"name": "r24_line_de_rosa_0",
 "steps": "25",
 "cfg": "3.0",
 "take0": "0",
-"cmd": "say tools/voice/g3_lists/de_t6_lilli.json /tmp/out tools/voice/g3_ref/vxr_gk1_0 line 4"
+"cmd": "say tools/voice/g3_lists/de_t1_rosa.json /tmp/out tools/voice/g3_ref/vxcalm line 4"
 },
 {
-"name": "r23_line_de_lilli_4",
+"name": "r24_line_de_rosa_4",
 "steps": "25",
 "cfg": "3.0",
 "take0": "4",
-"cmd": "say tools/voice/g3_lists/de_t6_lilli.json /tmp/out tools/voice/g3_ref/vxr_gk1_0 line 8"
+"cmd": "say tools/voice/g3_lists/de_t1_rosa.json /tmp/out tools/voice/g3_ref/vxcalm line 8"
 },
 {
-"name": "r23_none_de_lilli",
+"name": "r24_none_de_rosa",
 "steps": "25",
 "cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/de_t6_lilli.json /tmp/out tools/voice/g3_ref/vxr_gk1_0 none 4"
+"cmd": "say tools/voice/g3_lists/de_t1_rosa.json /tmp/out tools/voice/g3_ref/vxcalm none 4"
 },
 {
-"name": "r23_line_de_gisela_0",
+"name": "r24_line_de_amir_0",
 "steps": "25",
 "cfg": "3.0",
 "take0": "0",
-"cmd": "say tools/voice/g3_lists/de_t6_gisela.json /tmp/out tools/voice/g3_ref/vxr_go1_1 line 4"
+"cmd": "say tools/voice/g3_lists/de_t1_amir.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
 },
 {
-"name": "r23_line_de_gisela_4",
+"name": "r24_line_de_amir_4",
 "steps": "25",
 "cfg": "3.0",
 "take0": "4",
-"cmd": "say tools/voice/g3_lists/de_t6_gisela.json /tmp/out tools/voice/g3_ref/vxr_go1_1 line 8"
+"cmd": "say tools/voice/g3_lists/de_t1_amir.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
 },
 {
-"name": "r23_none_de_gisela",
+"name": "r24_none_de_amir",
 "steps": "25",
 "cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/de_t6_gisela.json /tmp/out tools/voice/g3_ref/vxr_go1_1 none 4"
+"cmd": "say tools/voice/g3_lists/de_t1_amir.json /tmp/out tools/voice/g3_ref/vxslow3 none 4"
 },
 {
-"name": "r23_line_en_lilli_0",
+"name": "r24_line_de_brandl",
 "steps": "25",
 "cfg": "3.0",
-"take0": "0",
-"cmd": "say tools/voice/g3_lists/en_t6_lilli.json /tmp/out tools/voice/g3_ref/vxr_egk1_2 line 4"
+"cmd": "say tools/voice/g3_lists/de_t1_brandl.json /tmp/out tools/voice/g3_ref/vxr_go1_1 line 8"
 },
 {
-"name": "r23_line_en_lilli_4",
+"name": "r24_none_de_brandl",
 "steps": "25",
 "cfg": "3.0",
-"take0": "4",
-"cmd": "say tools/voice/g3_lists/en_t6_lilli.json /tmp/out tools/voice/g3_ref/vxr_egk1_2 line 8"
-},
-{
-"name": "r23_none_en_lilli",
-"steps": "25",
-"cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/en_t6_lilli.json /tmp/out tools/voice/g3_ref/vxr_egk1_2 none 4"
-},
-{
-"name": "r23_line_en_gisela_0",
-"steps": "25",
-"cfg": "3.0",
-"take0": "0",
-"cmd": "say tools/voice/g3_lists/en_t6_gisela.json /tmp/out tools/voice/g3_ref/vxr_ego1_2 line 4"
-},
-{
-"name": "r23_line_en_gisela_4",
-"steps": "25",
-"cfg": "3.0",
-"take0": "4",
-"cmd": "say tools/voice/g3_lists/en_t6_gisela.json /tmp/out tools/voice/g3_ref/vxr_ego1_2 line 8"
-},
-{
-"name": "r23_none_en_gisela",
-"steps": "25",
-"cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/en_t6_gisela.json /tmp/out tools/voice/g3_ref/vxr_ego1_2 none 4"
+"cmd": "say tools/voice/g3_lists/de_t1_brandl.json /tmp/out tools/voice/g3_ref/vxr_go1_1 none 4"
 }
 ]
