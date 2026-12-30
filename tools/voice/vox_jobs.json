@@ -1,22 +1,12 @@
 [
  {
-  "name": "r6_slow3_f",
+  "name": "r7_design_efl",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxslow3 prompt 2"
+  "cmd": "design /tmp/out efl 3"
  },
  {
-  "name": "r6_slow3_m",
+  "name": "r7_design_fl",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxslow3 prompt 2"
- },
- {
-  "name": "r6_calmref_f",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_calmref_f.json /tmp/out tools/voice/g3_ref/vxb prompt 4"
- },
- {
-  "name": "r6_calmref_m",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_calmref_m.json /tmp/out tools/voice/g3_ref/vxa prompt 4"
+  "cmd": "design /tmp/out fl 3"
  }
 ]
