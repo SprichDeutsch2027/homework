@@ -272,6 +272,7 @@
     w.scrollTo({ top: Math.max(0, Math.round(y)), behavior: smooth ? "smooth" : "auto" });
   }
   const samePage = u => { const a = okPath(u), b = okPath(framePath()); return !!(a && b && a.pathname + a.search + a.hash === b.pathname + b.search + b.hash) };
+  const frTyping = () => { const d = fdoc(), a = d && d.activeElement; return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName))) };      // 30.12: ученик пишет — прокрутка преподавателя не уводит поле из вида
   function goPos(u, pos, smooth) {                                    // открыть страницу (если другая) и прокрутить к месту
     if (samePage(u)) return posSet(pos, smooth);
     S.pendPos = { u, pos }; frameGo(u);
@@ -285,7 +286,14 @@
       if (S.role === "t" && S.lead) send({ t: "go", u: p, pos, lead: 1 }) }, Date.now() - scrLast > 1000 ? 120 : wait); scrLast = Date.now();
   }
   window.sdMeetPos = { get: () => posGet(), set: (p, sm) => posSet(p, sm) };   // для проверки
-  const leadNow = () => { const p = framePath(); if (p && S.live) send({ t: "go", u: p, pos: posGet(), lead: 1 }) };
+  /* 30.12 (просьба преподавателя): «Вести ученика за собой» включена на каждом уроке. Снял — выключена до конца этого урока (та же комната, 2 часа), и после обновления вкладки; на следующем уроке снова включена. */
+  const LEADK = "sd_meet_lead_off", leadOff = () => { try { const x = JSON.parse(LS(LEADK) || "null"); return !!(x && x.c === S.code && Date.now() - x.t < 7200000) } catch (e) { return false } };
+  const leadSet = on => { S.lead = on; LS(LEADK, on ? null : JSON.stringify({ c: S.code, t: Date.now() })) };
+  /* открыть страницу p ученику, если он не там: d._to — куда уже отправили (его «pg» ещё в пути), иначе быстрый переход туда-обратно терялся */
+  const pgOf = u => { const x = okPath(u || ""); return x ? x.pathname + x.search + x.hash : "" };
+  function pgSend(d, u, p, m) { if (!d) return false; const at = d._to && Date.now() - d._toT < 8000 ? d._to : pgOf(u); if (at === pgOf(p)) return false; d._shown = 1; d._to = pgOf(p); d._toT = Date.now(); sendTo(d, Object.assign({ t: "go", u: p, pos: posGet() }, m || {})); return true }
+  const pgGot = (d, u) => { if (d && d._to && d._to === pgOf(u)) d._to = "" };
+  const leadNow = () => { const p = framePath(); if (!p || !S.live || S.ended) return; pgSend(S.conn, S.sPage && S.sPage.u, p, { lead: 1 }); if (S.B) pgSend(S.B.conn, S.B.pg, p, { lead: 1 }) };
   /* 17.12 (просьба преподавателя): начало видеоурока — ученик сразу видит страницу и место преподавателя, без «📍 Показать ученику».
      Срабатывает на первое «pg» ученика по каждому соединению (ученик шлёт его, только убедившись, что на связи преподаватель) —
      и в начале урока, и после переподключения. Главная сайта у преподавателя — показывать нечего, ученика не трогаем.
@@ -294,7 +302,7 @@
   function autoShow(d, su, n) {
     if (S.role !== "t" || !d || d._shown || S.ended) return; const p = framePath(), fd = fdoc();
     if (!p || p[0] !== "/" || !fd || fd.readyState === "loading") { if ((n || 0) < 10) setTimeout(() => autoShow(d, su, (n || 0) + 1), 800); return }   // своя страница ещё грузится
-    if (isHome(p)) return; d._shown = 1;
+    if (isHome(p) && !S.lead) return; d._shown = 1;      // 30.12: «вести» включено — и главную тоже
     const same = (() => { const a = okPath(su || ""), b = okPath(p); return !!(a && b && a.pathname + a.search + a.hash === b.pathname + b.search + b.hash) })();
     sendTo(d, same ? { t: "go", u: p, pos: posGet(), lead: 1 } : { t: "go", u: p, pos: posGet() });
     mlog("ученику — моя страница" + (same ? " (уже там)" : "")); if (!same) toast(t("sent"));
@@ -307,8 +315,7 @@
   const partSeen = p => { const q = lesOf(p); if (q) { partL = q.l; partP = q.p } };
   function partNow(p) {
     const q = lesOf(p); if (!q || !q.part || q.l !== partL || q.p === partP || !S.live || S.ended) return;
-    const to = (d, u) => { const x = okPath(u || ""); if (!d || (x && x.pathname === q.p)) return; d._shown = 1; sendTo(d, { t: "go", u: p, pos: posGet() }); mlog("ученику — моя Часть урока") };
-    to(S.conn, S.sPage && S.sPage.u); if (S.B) to(S.B.conn, S.B.pg);
+    if (pgSend(S.conn, S.sPage && S.sPage.u, p)) mlog("ученику — моя Часть урока"); if (S.B) pgSend(S.B.conn, S.B.pg, p);
   }
   /* 15.12: у ученика старая версия урока (выложили новую во время звонка) — открыть ему ту же страницу заново (play.js pvSeen); метка sdr — чтобы его старый meet.js
      счёл страницу другой и перезагрузил рамку; новая страница метку сразу убирает */
@@ -1153,7 +1160,7 @@
     if (m.t === "chal") return signChal(String(m.n || "").slice(0, 64), 0, B);
     if (m.t === "st") { B.rMic = m.mic !== false; B.rCam = m.cam !== false; tag2Upd() }
     else if (m.t === "clk") clkRecv(m)
-    else if (m.t === "pg") { B.pg = String(m.u || ""); autoShow(B.conn, B.pg) }         // 17.12: второй ученик в начале урока — тоже на страницу преподавателя
+    else if (m.t === "pg") { B.pg = String(m.u || ""); pgGot(B.conn, B.pg); autoShow(B.conn, B.pg) }         // 17.12: второй ученик в начале урока — тоже на страницу преподавателя
     else if (m.t === "qreq") { sendTo(B.conn, { t: "q", q: qNow() }); if (S.pron) sendTo(B.conn, { t: "pron", on: true }) }
     else if (m.t === "hl" || m.t === "hlx" || m.t === "mn") {         // мелок и пометки — себе и первому ученику
       sendTo(S.conn, m);
@@ -1335,7 +1342,7 @@
     else if (m.t === "q") { if (QL[m.q] && m.q !== qNow()) { applyQ(m.q, false); toast(t("qSet").replace("{q}", QN(m.q))) } }
     else if (m.t === "qreq" && S.role === "t") { send({ t: "q", q: qNow() }); if (S.pron) send({ t: "pron", on: true }) }
     else if (m.t === "pron" && S.role === "s") { if (!!m.on !== !!S.pron) { pronApply(!!m.on); toast(t(m.on ? "pronOn" : "pronOff")) } }
-    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd(); autoShow(S.conn, S.sPage.u); boxEv({ ev: "spg", u: S.sPage.u.slice(0, 160) }) }      // 17.12: на какой странице ученик — для поиска расхождений (задача «сбои упражнений»)
+    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgGot(S.conn, S.sPage.u); pgUpd(); autoShow(S.conn, S.sPage.u); boxEv({ ev: "spg", u: S.sPage.u.slice(0, 160) }) }      // 17.12: на какой странице ученик — для поиска расхождений (задача «сбои упражнений»)
     else if (m.t === "bug" && S.role === "t") boxEv(bugClean(m.d, "s"))      // 17.12: 🐞 сбой у ученика
     else if (m.t === "rec" && S.role === "s") recS(!!m.on)                // 🎙 преподаватель записывает голос ученика
     else if (m.t === "clk") clkRecv(m)                               // ⏱ часы урока
@@ -1346,7 +1353,7 @@
       pg: isFinite(+d.pg) ? Math.max(-1, Math.min(86400, Math.round(+d.pg))) : -1, age: isFinite(+d.age) ? Math.max(-1, Math.min(86400, Math.round(+d.age))) : -1 }) }   // 26.12: таймеры страницы ученика (netLost)
     else if (m.t === "rxg" && S.role === "t") boxEv({ ev: "rx_gap", ms: Math.max(0, Math.min(60000, Math.round(+m.ms) || 0)) })   // 19.12: у ученика 2–4 с не было пакетов, но связь вернулась сама
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
-    else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
+    else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x && !(m.lead && samePage(m.u) && frTyping())) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
     if (S.role === "t" && S.B && /^(hl|hlx|mn)$/.test(m.t)) sendTo(S.B.conn, m);       // 👥 мелок и пометки первого ученика — второму
     if (m.t === "hl") hlRecv(m.h);
     else if (m.t === "hlx") { if (m.all) { const u = String(m.u || ""); [...HL.values()].forEach(h => { if (h.u === u) HL.delete(h.id) }); hlDraw() } else hlDel(String(m.id || ""), false, false) }
@@ -1377,6 +1384,7 @@
   /* ---------- окно звонка ---------- */
   function dock() {
     const T_ = S.role === "t", d = document.createElement("div"); d.className = "mt-dock";
+    if (T_) S.lead = !leadOff();
     d.innerHTML = `<div class="mt-rem"><div class="mt-them"><video playsinline autoplay></video>
         <div class="mt-ph"><div class="mt-ava">${(T_ ? t("student") : t("teacher")).slice(0, 1)}</div><div class="mt-spin"></div><div class="mt-stx"></div></div>
         <span class="mt-tag"></span><span class="mt-warn" hidden></span><span class="mt-dot"></span>
@@ -1436,7 +1444,7 @@
     else if (a === "link") copyLink(S.code);
     else if (a === "send") { const p = framePath(); if (p) { send({ t: "go", u: p, pos: posGet() }); toast(t("sent")) } }
     else if (a === "follow") { if (S.sPage && S.sPage.u) goPos(S.sPage.u, S.sPage.pos, true) }
-    else if (a === "lead") { const c = $(".mt-lead input"); S.lead = !!(c && c.checked); if (S.lead) leadNow() }
+    else if (a === "lead") { const c = $(".mt-lead input"); leadSet(!!(c && c.checked)); if (S.lead) { leadNow(); const p = framePath(); if (p && S.live) send({ t: "go", u: p, pos: posGet(), lead: 1 }) } }
   }
   /* ---------- ⚙ камера, микрофон, динамик, вид ---------- */
   let dvMeter = null;

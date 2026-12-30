@@ -31,12 +31,12 @@ with sync_playwright() as p:
     def shot(): g.screenshot(path=f'{D}/{W}_{I}_{k[0]}.png'); k[0]+=1
     op=s.locator('.ia-opt'); op.first.click(); g.wait_for_timeout(1700); wi=s.locator('.fx-bc.ask .fx-wi'); ok=s.locator('.fx-bc.ok'); n=wi.count(); ck(n>=2,'поля для слов',n); shot()
     w=s.locator('.fx-bc.ask .gh').all_text_contents(); hh=lambda: round(s.locator('.fx-sh').bounding_box()['height']); h0=hh(); ev=lambda t:[d for z,d in g.evaluate('__ev') if z==t]
-    ck([x[0] for x in w]==s.locator('.fx-bc.ask .fl').all_text_contents(),'первые буквы видны'); foc=lambda: g.evaluate("(document.activeElement||{}).className||''"); ck(('fx-wi' in foc())==(not mob),'курсор в слове — только на компьютере',foc())
-    wi.first.click(); g.keyboard.type(w[0][1:],delay=20); g.wait_for_timeout(400); ck(ok.count()==0,'до Enter ничего не решено'); ck(any(str(q).startswith('v') and v==w[0][1:] for d in ev('gm:send') for q,v in (d.get('fx') or {}).items()),'собеседник видит, что пишут')
+    ck([x[0] for x in w]==s.locator('.fx-bc.ask .fl').all_text_contents(),'первые буквы видны'); ck([x[-1] for x in w if len(x)>2]==s.locator('.fx-bc.ask .ll').all_text_contents(),'последние буквы видны'); mid=w[0][1:-1] if len(w[0])>2 else w[0][1:]; foc=lambda: g.evaluate("(document.activeElement||{}).className||''"); ck(('fx-wi' in foc())==(not mob),'курсор в слове — только на компьютере',foc())
+    wi.first.click(); g.keyboard.type(mid,delay=20); g.wait_for_timeout(400); ck(ok.count()==0,'до Enter ничего не решено'); ck(any(str(q).startswith('v') and v==mid for d in ev('gm:send') for q,v in (d.get('fx') or {}).items()),'собеседник видит, что пишут')
     g.keyboard.press('Enter'); g.wait_for_timeout(700); ck(ok.count()==1 and s.locator('.fx-bc.sh').count()==0 and ev('sd:good'),'верно — зелёное'); shot()
     if not mob: ck('fx-wi' in foc(),'курсор сам перешёл в следующее слово',foc())
     wi.first.click(); g.keyboard.type(w[1][0]+'xq'); g.wait_for_timeout(300); s.locator('.fx-bc.ask button.fx-en').first.click(); g.wait_for_timeout(700)
-    ck(ok.count()==2 and s.locator('.fx-bc.sh .mk s').inner_text()==w[1][0]+'xq' and ev('sd:oops'),'неверно + ⏎ — верное слово, ошибка зачёркнута',s.inner_text()); ck(w[1] in s.locator('.fx-bc.sh').inner_text().replace('\n',''),'слово целиком'); shot(); ck(abs(hh()-h0)<=2,'высота не прыгает',(h0,hh()))
+    ck(ok.count()==2 and s.locator('.fx-bc.sh .mk s').inner_text().startswith(w[1][0]+'xq') and ev('sd:oops'),'неверно + ⏎ — верное слово, ошибка зачёркнута',s.inner_text()); ck(w[1] in s.locator('.fx-bc.sh').inner_text().replace('\n',''),'слово целиком'); shot(); ck(abs(hh()-h0)<=2,'высота не прыгает',(h0,hh()))
     nx=s.locator('.fx-nx'); nx.click(); g.wait_for_timeout(800); ck(s.locator('.fx-st.s.now').count()==1,'«Целиком» открывается'); shot()
     if op.nth(1).is_visible():                                                # после верного выбора в 3.3 второй вариант спрятан
         op.nth(1).click(); g.wait_for_timeout(1700); m=wi.count(); ck(m>=1,'у второго варианта свои слова',m); w2=s.locator('.fx-bc.ask .gh').all_text_contents()
