@@ -1319,9 +1319,8 @@
     ev.preventDefault(); askOpen(words, false, () => { leaving = true; location.href = u.href });
   }
   let leaving = false;
-  /* 30.12: во время видеоурока не спрашиваем — преподаватель повёл ученика в другую Часть, а у ученика вставало окно браузера «Покинуть страницу?»;
-     «Отмена» — и он до конца урока оставался на старой странице (de48_U8, 18:50). Слова остаются в Корзинке, о них спросим после звонка (prevAsk). */
-  function onLeaveTab(ev) { if (leaving || window.sdLeaving || inMeetCall() || document.documentElement.classList.contains("sacc-on") || !askList(true).length) return; ev.preventDefault(); ev.returnValue = "" }
+  /* 30.12 (просьба преподавателя): вопроса браузера «Покинуть страницу?» на сайте больше нет — ни в видеоуроке, ни без него (из-за «Отмены» ученик не переходил за преподавателем).
+     Слова остаются в Корзинке; о них спросит окно «Слова с прошлой страницы» при следующем заходе, а в видеоуроке — после звонка (prevAsk). */
   function onRoute() {        // тренажёр: смена раздела = другая страница
     const k = pageKey(); if (k === curPage) return; const was = curPage; curPage = k;
     const words = jget("sd_basket").filter(o => o.ask && o.pid === PGID && o.pg === was);
@@ -1380,7 +1379,6 @@
     document.addEventListener("pointerdown", e => { if (!tip.hidden && !tip.contains(e.target)) tipHide() }, true);
     addEventListener("storage", e => { if (e.key === "sd_basket") bkDraw(); if (e.key === "sd_marks") { mkDirty(); rmDraw() } });     // другая вкладка
     document.addEventListener("click", askOnLink, true);
-    addEventListener("beforeunload", onLeaveTab);
     beat(); setInterval(() => beat(), 4000); addEventListener("pagehide", () => beat(true));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) beat() });
     addEventListener("hashchange", onRoute);
