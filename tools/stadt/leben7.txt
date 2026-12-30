@@ -1,0 +1,42 @@
+# «Список в голове»: Frau Schulz звонит и просит купить — без записки, вещи надо запомнить и найти на полках. K место|вещи (немецкие слова сцены через ;)|de|en|uk|ru   Q вопрос о количестве de|en|uk|ru   A верный ответ и два других: de|en|uk|ru
+# S ключ|de|en|uk|ru   V переспросить: + верно de|en|uk|ru, - ошибка de|почему uk|ru, ~ ошибка en|почему uk|ru
+S ende|Alles da? Wunderbar! Den Rest dürfen Sie behalten.|You got everything? Wonderful! Keep the change.|Усе є? Чудово! Решту залиште собі.|Всё есть? Чудесно! Сдачу оставьте себе.
+S nein|Nein, nein, das brauche ich nicht!|No, no, I don't need that!|Ні-ні, це мені не потрібно!|Нет-нет, это мне не нужно!
+S gut|Genau, so viele waren es!|Exactly, that's how many!|Саме так, стільки й було!|Именно, столько и было!
+S falsch|Hm, ich habe etwas anderes gesagt. Aber es geht auch so.|Hm, that's not what I said. But it'll do.|Гм, було сказано інакше. Але й так згодиться.|Гм, было сказано иначе. Но и так сойдёт.
+V
++ Entschuldigung, was brauchen Sie noch einmal?|Sorry, what do you need again?|Перепрошую, що саме вам потрібно?|Извините, что именно вам нужно?
+- Entschuldigung, was brauchst Sie noch einmal?|Sie → brauchen|Sie → brauchen
+- Entschuldigung, was Sie brauchen noch einmal?|питання: was brauchen Sie|вопрос: was brauchen Sie
+~ Sorry, what you need again?|do you need|do you need
+~ Sorry, what do you needs again?|do + need|do + need
+K 13|die Milch;das Brot;der Käse|Mein Knie tut heute so weh! Bringen Sie mir bitte zwei Flaschen Milch, ein Brot und Käse mit?|My knee hurts so much today! Could you bring me two bottles of milk, a loaf of bread and some cheese?|Коліно сьогодні так болить! Принесіть мені, будь ласка, дві пляшки молока, хліб і сир!|Колено сегодня так болит! Принесите мне, пожалуйста, две бутылки молока, хлеб и сыр!
+Q Und wie viele Flaschen Milch haben Sie genommen?|And how many bottles of milk did you get?|А скільки пляшок молока?|А сколько бутылок молока?
+A Zwei Flaschen.|Two bottles.|Дві пляшки.|Две бутылки.
+A Eine Flasche.|One bottle.|Одна пляшка.|Одна бутылка.
+A Drei Flaschen.|Three bottles.|Три пляшки.|Три бутылки.
+K 24|der Apfel;die Kartoffel;der Kohl|Ich koche heute für das ganze Haus! Ich brauche fünf Äpfel, zwei Kilo Kartoffeln und einen Kohl.|I'm cooking for the whole building today! I need five apples, four pounds of potatoes and a cabbage.|Сьогодні готую на весь будинок! Потрібні п’ять яблук, два кіло картоплі й капуста.|Сегодня готовлю на весь дом! Нужны пять яблок, два кило картошки и капуста.
+Q Und wie viele Äpfel sind in der Tüte?|And how many apples are in the bag?|А скільки яблук у пакеті?|А сколько яблок в пакете?
+A Fünf Äpfel.|Five apples.|П’ять яблук.|Пять яблок.
+A Sechs Äpfel.|Six apples.|Шість яблук.|Шесть яблок.
+A Vier Äpfel.|Four apples.|Чотири яблука.|Четыре яблока.
+K 13|das Ei;der Joghurt;der Saft;die Banane|Meine Enkel kommen gleich! Bitte zehn Eier, vier Joghurts, einen Saft und Bananen.|My grandkids will be here soon! Ten eggs, four yogurts, a juice and some bananas, please.|Зараз приїдуть онуки! Будь ласка, десять яєць, чотири йогурти, сік і банани.|Сейчас приедут внуки! Пожалуйста, десять яиц, четыре йогурта, сок и бананы.
+Q Und wie viele Joghurts haben Sie?|And how many yogurts do you have?|А скільки йогуртів?|А сколько йогуртов?
+A Vier Joghurts.|Four yogurts.|Чотири йогурти.|Четыре йогурта.
+A Fünf Joghurts.|Five yogurts.|П’ять йогуртів.|Пять йогуртов.
+A Zehn Joghurts.|Ten yogurts.|Десять йогуртів.|Десять йогуртов.
+K 24|die Tomate;der Salat;die Karotte;die Orange|Der Arzt sagt, ich soll gesünder essen. Also: sechs Tomaten, ein Salat, ein Kilo Karotten und drei Orangen!|The doctor says I should eat healthier. So: six tomatoes, a head of lettuce, two pounds of carrots and three oranges!|Лікар каже їсти здоровіше. Отже: шість помідорів, салат, кіло моркви й три апельсини!|Врач велит питаться здоровее. Итак: шесть помидоров, салат, кило моркови и три апельсина!
+Q Und wie viele Orangen waren es?|And how many oranges was it?|А скільки було апельсинів?|А сколько было апельсинов?
+A Drei Orangen.|Three oranges.|Три апельсини.|Три апельсина.
+A Sechs Orangen.|Six oranges.|Шість апельсинів.|Шесть апельсинов.
+A Zwei Orangen.|Two oranges.|Два апельсини.|Два апельсина.
+K 13|das Wasser;das Fleisch;der Apfel;das Brot;der Käse|Am Sonntag gibt es Braten! Sechs Flaschen Wasser, Fleisch für vier Personen, Äpfel, Brot und Käse, bitte.|We're having a roast on Sunday! Six bottles of water, meat for four people, apples, bread and cheese, please.|У неділю буде печеня! Шість пляшок води, м’ясо на чотирьох, яблука, хліб і сир, будь ласка.|В воскресенье будет жаркое! Шесть бутылок воды, мясо на четверых, яблоки, хлеб и сыр, пожалуйста.
+Q Und das Fleisch? Für wie viele Personen?|And the meat? For how many people?|А м’ясо? На скількох?|А мясо? На скольких?
+A Für vier Personen.|For four people.|На чотирьох.|На четверых.
+A Für sechs Personen.|For six people.|На шістьох.|На шестерых.
+A Für fünf Personen.|For five people.|На п’ятьох.|На пятерых.
+K 24|die Birne;der Apfel;der Kohl;die Kartoffel;die Tomate|Ich mache Suppe und einen Kuchen! Acht Birnen, vier Äpfel, einen Kohl, drei Kilo Kartoffeln und Tomaten, bitte.|I'm making soup and a cake! Eight pears, four apples, a cabbage, six pounds of potatoes and some tomatoes, please.|Варю суп і печу пиріг! Вісім груш, чотири яблука, капусту, три кіло картоплі й помідори, будь ласка.|Варю суп и пеку пирог! Восемь груш, четыре яблока, капусту, три кило картошки и помидоры, пожалуйста.
+Q Und wie viele Birnen haben Sie bekommen?|And how many pears did you get?|А скільки вийшло груш?|А сколько получилось груш?
+A Acht Birnen.|Eight pears.|Вісім груш.|Восемь груш.
+A Vier Birnen.|Four pears.|Чотири груші.|Четыре груши.
+A Drei Birnen.|Three pears.|Три груші.|Три груши.

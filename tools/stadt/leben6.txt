@@ -128,3 +128,4 @@ D 97|Am Nachmittag habe ich mich verkleidet.|In the afternoon I dressed up in a 
 D 98|Am Nachmittag habe ich eine Überraschungsparty vorbereitet.|In the afternoon I got a surprise party ready.|Удень — вечірка-сюрприз.|Днём — вечеринка-сюрприз.
 D 99|Am Nachmittag habe ich in der Drogerie Zahnpasta gekauft.|In the afternoon I bought toothpaste at the drugstore.|Удень — зубна паста з магазину.|Днём — зубная паста из магазина.
 D 100|Am Nachmittag habe ich einer Autorin zugehört.|In the afternoon I listened to a writer read.|Удень — читання в бібліотеці.|Днём — чтения в библиотеке.
+D kauf|Ich habe für Frau Schulz eingekauft, ganz ohne Zettel.|I went shopping for Mrs. Schulz without a list.|Покупки для пані Шульц — без жодної записки.|Покупки для госпожи Шульц — без единой записки.

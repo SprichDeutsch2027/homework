@@ -444,6 +444,22 @@ for n,l in enumerate(open(R+'tools/stadt/leben6.txt',encoding='utf8'),1):
     if not l.strip() or l[0]=='#': continue
     k,r=l[0],l[2:].split('|');assert len(r)==5 and k in'RZD',(n,l)
     for tl,f in(('de',D_),('en',E_)): LB[tl][k.lower()][r[0]]=f(r[1:]);T.append([tl,r[0] if k!='D' else 'f',f(r[1:])[0]])
+# покупка без записки (leben7.txt)
+KF={tl:{'s':{},'v':[],'k':[]} for tl in LB};kd_={}
+for n,l in enumerate(open(R+'tools/stadt/leben7.txt',encoding='utf8'),1):
+    l=l.rstrip('\n')
+    if not l.strip() or l[0]=='#' or l=='V': continue
+    k,r=l[0],l[2:].split('|');assert len(r)=={'S':5,'K':6,'-':3,'~':3}.get(k,4),(n,l)
+    for tl,f in(('de',D_),('en',E_)):
+        if k=='S': KF[tl]['s'][r[0]]=f(r[1:]);T.append([tl,'f',f(r[1:])[0]])
+        elif k=='+': KF[tl]['v'].append([1,*f(r)]);T.append([tl,'f',f(r)[0]])
+        elif k==('-' if tl=='de' else '~'): KF[tl]['v'].append([0,r[0],'','',r[1],r[2]])
+        elif k=='K':
+            if r[0] not in kd_: kd_[r[0]]=[x[0] for x in json.load(open(R+f'stadt/t/de/{int(r[0]):03d}.json'))['d']]
+            zd=[x[0] for x in json.load(open(R+f'stadt/t/{tl}/{int(r[0]):03d}.json'))['d']];KF[tl]['k'].append({'o':int(r[0]),'d':[zd[kd_[r[0]].index(w)] for w in r[1].split(';')],'t':f(r[2:]),'a':[]});T.append([tl,'f',f(r[2:])[0]])
+        elif k=='Q': KF[tl]['k'][-1]['q']=f(r);T.append([tl,'f',f(r)[0]])
+        elif k=='A': KF[tl]['k'][-1]['a'].append(f(r));T.append([tl,'f',f(r)[0]])
+for tl in LB: assert len(KF[tl]['v'])==3 and all(len(x['a'])==3 for x in KF[tl]['k']);LB[tl]['kauf']=KF[tl]
 for tl in LB:
     assert all(len(x['a'])==3 for g in LB[tl]['g'].values() for x in g['t']),tl
     json.dump(LB[tl],open(R+f'stadt/t/{tl}/leben.json','w'),ensure_ascii=False,separators=(',',':'))
