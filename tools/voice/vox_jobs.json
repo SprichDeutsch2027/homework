@@ -1,12 +1,12 @@
 [
  {
-  "name": "r11_vxr_ego2_1",
+  "name": "r12_vxr_gk2_0",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_role_gisela.json /tmp/out tools/voice/g3_ref/vxr_ego2_1 prompt 3"
+  "cmd": "say tools/voice/g3_lists/de_role_lilli.json /tmp/out tools/voice/g3_ref/vxr_gk2_0 prompt 3"
  },
  {
-  "name": "r11_vxr_ego1_2",
+  "name": "r12_vxr_gk1_0",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_role_gisela.json /tmp/out tools/voice/g3_ref/vxr_ego1_2 prompt 3"
+  "cmd": "say tools/voice/g3_lists/de_role_lilli.json /tmp/out tools/voice/g3_ref/vxr_gk1_0 prompt 3"
  }
 ]
