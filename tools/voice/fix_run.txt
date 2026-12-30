@@ -1,4 +1,4 @@
 # Реплики города, новая партия
-de 100 jall
-en 100 jall
+de 19 jall
+en 24 jall
 nach 52738896322
