@@ -1,32 +1,20 @@
 [
  {
-  "name": "r14_vxe_efl2_1",
+  "name": "r15_vxcalm_c3_f",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxe_efl2_1 prompt 2"
+  "cfg": "3.0",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxcalm prompt 2"
  },
  {
-  "name": "r14c_vxe_efl2_1",
+  "name": "r15_vxcalm_c3_m",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_calmref_f.json /tmp/out tools/voice/g3_ref/vxe_efl2_1 prompt 4"
+  "cfg": "3.0",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxcalm prompt 2"
  },
  {
-  "name": "r14_vxe_efl0_0",
+  "name": "r15_vxb_c4_f",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxe_efl0_0 prompt 2"
- },
- {
-  "name": "r14c_vxe_efl0_0",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_calmref_f.json /tmp/out tools/voice/g3_ref/vxe_efl0_0 prompt 4"
- },
- {
-  "name": "r14c_vxe_m1",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_calmref_m.json /tmp/out tools/voice/g3_ref/vxe_m1 prompt 4"
- },
- {
-  "name": "r14c_vxe_m2",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_calmref_m.json /tmp/out tools/voice/g3_ref/vxe_m2 prompt 4"
+  "cfg": "4.0",
+  "cmd": "say tools/voice/g3_lists/de_emo2_ab_f.json /tmp/out tools/voice/g3_ref/vxb prompt 2"
  }
 ]
