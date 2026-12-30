@@ -1,37 +1,12 @@
 [
  {
-  "name": "r10_vxe_m1",
+  "name": "r11_vxr_ego2_1",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxe_m1 prompt 2"
+  "cmd": "say tools/voice/g3_lists/en_role_gisela.json /tmp/out tools/voice/g3_ref/vxr_ego2_1 prompt 3"
  },
  {
-  "name": "r10_vxe_m2",
+  "name": "r11_vxr_ego1_2",
   "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_emo2_ab_m.json /tmp/out tools/voice/g3_ref/vxe_m2 prompt 2"
- },
- {
-  "name": "r10_vxr_go0_0",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_cast_oma2.json /tmp/out tools/voice/g3_ref/vxr_go0_0 prompt 3"
- },
- {
-  "name": "r10_vxr_go1_1",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_cast_oma2.json /tmp/out tools/voice/g3_ref/vxr_go1_1 prompt 3"
- },
- {
-  "name": "r10_vxr_go2_2",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/de_cast_oma2.json /tmp/out tools/voice/g3_ref/vxr_go2_2 prompt 3"
- },
- {
-  "name": "r10_vxr_egk1_2",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_role_lilli.json /tmp/out tools/voice/g3_ref/vxr_egk1_2 prompt 3"
- },
- {
-  "name": "r10_vxr_egk2_1",
-  "steps": "25",
-  "cmd": "say tools/voice/g3_lists/en_role_lilli.json /tmp/out tools/voice/g3_ref/vxr_egk2_1 prompt 3"
+  "cmd": "say tools/voice/g3_lists/en_role_gisela.json /tmp/out tools/voice/g3_ref/vxr_ego1_2 prompt 3"
  }
 ]
