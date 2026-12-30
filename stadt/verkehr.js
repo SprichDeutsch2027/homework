@@ -1,6 +1,6 @@
 // Машины, велосипедист и автобус на улице: едут по кольцевой дороге через весь город, тормозят перед людьми, трамваем и друг перед другом, выезжают из-за угла и пропадают только там, где их не видно; ещё несколько машин стоят у обочины.
 // verkehr(VI, {autos, rad, lebt}) → {stop()}. Дороги: трамвайная улица, набережная, бульвар; в узких пешеходных улочках машин нет. Сетки и картинки — tools/stadt/viertel_neu/verkehr3d.py и verkehr_bild.py.
-import{T,V,cl,mix,Mensch}from'./buehne.js?v=27';import{wert,stunde,faerbe}from'./v/zeit.js?v=27';
+import{T,V,cl,mix,Mensch}from'./buehne.js?v=28';import{wert,stunde,faerbe}from'./v/zeit.js?v=28';
 const O='stadt/v/',PI=Math.PI,hyp=Math.hypot,wink=a=>Math.atan2(Math.sin(a),Math.cos(a)),zz=(a,b)=>a+Math.random()*(b-a),url=p=>window.SDX?SDX(p):p;
 /* ── дорога: замкнутая линия середины полосы, точка каждые 0,25 м ── */
 const DS=.25,OST=-34.15,WEST=-37.1,SUED=72.5,NORD=75.6,KS=-75,KN=-71.9;

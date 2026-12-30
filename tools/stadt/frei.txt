@@ -1,0 +1,7 @@
+# Ответ своими словами. M — «расскажи ещё», W — «не понял», K — реакция на готовую мысль перед рассказом: нем|англ|укр|рус
+M Erzähl mal mehr!|Tell me more!|Розкажи ще!|Расскажи ещё!
+M Und sonst? Ich bin neugierig.|And what else? I'm curious.|А ще що? Мені цікаво.|А ещё что? Мне любопытно.
+M Hast du ein Beispiel für mich?|Can you give me an example?|А приклад є?|А пример есть?
+M Ach ja? Wie genau meinst du das?|Oh yeah? What exactly do you mean?|Он як? А що саме маєш на увазі?|Вот как? А что именно имеешь в виду?
+W Entschuldige, sag das bitte noch mal anders.|Sorry, could you say that another way?|Вибач, скажи це, будь ласка, інакше.|Извини, скажи это, пожалуйста, иначе.
+W Hm, das habe ich nicht ganz verstanden.|Hmm, I didn't quite get that.|Гм, не все зрозуміло.|Гм, мне не всё понятно.

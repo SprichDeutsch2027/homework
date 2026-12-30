@@ -2,7 +2,7 @@
 // «Гости дома» — житель города приходит в гости, пять шагов от двери до двери, его настроение видно. geh('basar'|'gaeste',{wo,uhr,weiter,nr}) → 'ok' | 'weg'
 export function extra(X){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,redet,leer,unten,thema,stellen,PL,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch,MUENZE}=X,FD={},r_=ui==='ru'?1:0,ue=a=>a[ui==='ru'?2:1]||'',de=()=>X.TL==='de',NK='st_ex';
-  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra.json?v=27`).then(r=>r.json());
+  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra.json?v=28`).then(r=>r.json());
   // истории идут по кругу, каждая — своя для языка
   const zahl=k=>{try{return(JSON.parse(localStorage.getItem(NK)||'{}')||{})[X.TL+k]||0}catch(e){return 0}},zahlM=k=>{try{const o=JSON.parse(localStorage.getItem(NK)||'{}')||{};o[X.TL+k]=(o[X.TL+k]||0)+1;localStorage.setItem(NK,JSON.stringify(o))}catch(e){}};
   const euro=n=>de()?`${n} €`:`€${n}`,NAME={basar:['Handeln','Haggling'],gaeste:['Besuch','A guest']},AUF={basar:['Збий ціну: чемно й без помилок','Сбей цену: вежливо и без ошибок'],gaeste:['До тебе гість. Прийми його привітно','К тебе гость. Прими его приветливо']};
