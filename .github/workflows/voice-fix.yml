@@ -7,6 +7,7 @@ on:
     paths: [tools/voice/fix_run.txt]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: voice-fix-${{ github.run_id }}
   cancel-in-progress: false
@@ -15,15 +16,75 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       jobs: ${{ steps.p.outputs.jobs }}
+      nach: ${{ steps.n.outputs.nach }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: tools/voice/fix_run.txt
           sparse-checkout-cone-mode: false
+      - id: n
+        run: echo "nach=$(grep '^nach' tools/voice/fix_run.txt | cut -d' ' -f2- | tr '\n' ' ' | sed 's/ *$//')" >> "$GITHUB_OUTPUT"
       - id: p
-        run: echo "jobs=$(python3 -c "import json;L=[l.split() for l in open('tools/voice/fix_run.txt') if l.strip() and l[0]!='#'];J=[dict(tl=t,part=str(i),words=w) for t,n,w in L for i in range(int(n))];J.sort(key=lambda x:int(x['part']));print(json.dumps(J))")" >> "$GITHUB_OUTPUT"
+        run: echo "jobs=$(python3 -c "import json;L=[l.split() for l in open('tools/voice/fix_run.txt') if l.strip() and l[0]!='#' and l[:4]!='nach'];J=[dict(tl=t,part=str(i),words=w) for t,n,w in L for i in range(int(n))];J.sort(key=lambda x:int(x['part']));print(json.dumps(J))")" >> "$GITHUB_OUTPUT"
+  warten1:   # очередь за другим запуском (строка «nach НОМЕР» в fix_run.txt): ждём его конца, до 5,8 ч на звено
+    needs: [plan]
+    if: needs.plan.outputs.nach != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      fertig: ${{ steps.w.outputs.fertig }}
+    steps:
+      - id: w
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for i in $(seq 1 115); do
+            f=0; for r in ${{ needs.plan.outputs.nach }}; do [ "$(gh run view $r -R ${{ github.repository }} --json status -q .status)" = completed ] || f=1; done
+            [ $f = 0 ] && { echo "fertig=ja" >> "$GITHUB_OUTPUT"; echo готово; exit 0; }; sleep 180; done
+  warten2:   # очередь за другим запуском (строка «nach НОМЕР» в fix_run.txt): ждём его конца, до 5,8 ч на звено
+    needs: [plan, warten1]
+    if: needs.plan.outputs.nach != '' && needs.warten1.outputs.fertig != 'ja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      fertig: ${{ steps.w.outputs.fertig }}
+    steps:
+      - id: w
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for i in $(seq 1 115); do
+            f=0; for r in ${{ needs.plan.outputs.nach }}; do [ "$(gh run view $r -R ${{ github.repository }} --json status -q .status)" = completed ] || f=1; done
+            [ $f = 0 ] && { echo "fertig=ja" >> "$GITHUB_OUTPUT"; echo готово; exit 0; }; sleep 180; done
+  warten3:   # очередь за другим запуском (строка «nach НОМЕР» в fix_run.txt): ждём его конца, до 5,8 ч на звено
+    needs: [plan, warten2]
+    if: needs.plan.outputs.nach != '' && needs.warten2.outputs.fertig != 'ja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      fertig: ${{ steps.w.outputs.fertig }}
+    steps:
+      - id: w
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for i in $(seq 1 115); do
+            f=0; for r in ${{ needs.plan.outputs.nach }}; do [ "$(gh run view $r -R ${{ github.repository }} --json status -q .status)" = completed ] || f=1; done
+            [ $f = 0 ] && { echo "fertig=ja" >> "$GITHUB_OUTPUT"; echo готово; exit 0; }; sleep 180; done
+  warten4:   # очередь за другим запуском (строка «nach НОМЕР» в fix_run.txt): ждём его конца, до 5,8 ч на звено
+    needs: [plan, warten3]
+    if: needs.plan.outputs.nach != '' && needs.warten3.outputs.fertig != 'ja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      fertig: ${{ steps.w.outputs.fertig }}
+    steps:
+      - id: w
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for i in $(seq 1 115); do
+            f=0; for r in ${{ needs.plan.outputs.nach }}; do [ "$(gh run view $r -R ${{ github.repository }} --json status -q .status)" = completed ] || f=1; done
+            [ $f = 0 ] && { echo "fertig=ja" >> "$GITHUB_OUTPUT"; echo готово; exit 0; }; sleep 180; done
   run:
-    needs: plan
+    needs: [plan, warten1, warten2, warten3, warten4]
+    if: always() && needs.plan.result == 'success' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:

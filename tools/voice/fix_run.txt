@@ -1,3 +1,4 @@
 # Реплики города, новая партия
-de 22 jall
-en 22 jall
+de 90 jall
+en 94 jall
+nach 52738896322
