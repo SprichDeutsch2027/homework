@@ -174,7 +174,7 @@
     if (Math.abs(window.scrollY - Math.max(0, y)) > 4) window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
   }
   function go(i, dir) {
-    if (i === cur || i < 0 || i >= N || busy) return;
+    if (i === cur || i < 0 || i >= N || busy) return; spotSet(i, (S.ck && +S.ck[i]) || 0);
     navMine(); dir = dir || (i > cur ? 1 : -1); if (dir < 0) fwdAct();
     const old = G[cur];
     if (RM) { render(i); scrollToCard(); return }
@@ -452,6 +452,13 @@
   const mLate = g => !!(g.ckK && g.ckK.kind === "match" && g.ckO && g.ckO.length === 1 && !g.ckO[0] && mKeyOk(g, g.ckK.U));
   document.addEventListener("lx:ready", () => setTimeout(() => { const g = G[cur]; if (ON && g && (g.ckK === null && ltPlan(g) || mLate(g))) { if (mLate(g)) { g.vidOut = g.noRing = g.apK = null; g.vk = g.nrTry = 0 }      // то, что круг решил про 8 пар одной страницей (окна вынести, круг убрать), больше не в силе
       ckReset(g); g.pi = null; ringFit(true) } else upd() }, 0));      // ключ пришёл позже круга
+  /* 30.12 (просьба преподавателя): перелистнули — выделение исчезает. Место = упражнение/страница; сменилось — снимаем синее выделение и сообщаем окну видеоурока (meet.js стирает мелок у обоих) */
+  var spotK = spotK || "";
+  function spotSet(i, k) {
+    const s = i + "/" + (k || 0); if (s === spotK) return; const was = spotK; spotK = window.sdSpot = s; if (!was) return;
+    try { const q = getSelection(), a = document.activeElement; if (q && !q.isCollapsed && !(a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) q.removeAllRanges() } catch (e) { }
+    try { document.dispatchEvent(new CustomEvent("gm:spot", { detail: { s, was } })) } catch (e) { }
+  }
   function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
     g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
     g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
@@ -489,7 +496,7 @@
   }
   function ckGo(k, push) {
     const g = G[cur]; if (!g || !g.cks || k < 0 || k >= g.cks.length || k === g.ck) return false;
-    const dir = k > g.ck ? 1 : -1; if (dir < 0) fwdAct(); if (push !== false) navMine(); g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save(); clearTimeout(FX.waitT); FX.wait = null; clearTimeout(mtT);
+    const dir = k > g.ck ? 1 : -1; if (dir < 0) fwdAct(); if (push !== false) navMine(); g.ck = k; spotSet(cur, k); S.ck = S.ck || {}; S.ck[cur] = k; save(); clearTimeout(FX.waitT); FX.wait = null; clearTimeout(mtT);
     ckApply(g, dir); ringFit(true, true); upd(); spin(dir * 6); if (dir > 0) glint(); if (push !== false) gmPush(true); return true;
   }
   ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
@@ -532,8 +539,8 @@
     const c = navEl.querySelector(".sd-gm-b.cur"), box = navEl.closest(".sd-rl-n"); if (c && box && box.scrollHeight > box.clientHeight + 4) { const r = c.getBoundingClientRect(), q = box.getBoundingClientRect(); if (r.top < q.top + 10 || r.bottom > q.bottom - 60) box.scrollTop += r.top - q.top - q.height / 2 }
   }
   function barPlace() {                    // ‹ — слева снизу; Готово / Далі, Пропустити, компас — справа снизу
-    if (!RG.on) return; const GE = window.sdRailGeo, n = GE ? GE.d.n / 2 : 24, w = GE ? GE.w : 0, H = innerHeight, xl = w - n, xr = innerWidth - w + n, at = (q, x, y) => { const el = bar.querySelector(q); if (el) { el.style.left = x + "px"; el.style.top = y + "px" } };
-    at(".sd-gm-prev", xl, H - 34); at(".sd-gm-ok", xr, H - 34); at(".sd-gm-skip", xr, H - 82); at(".sd-gm-cmp", xr, H - 178);      // H − 130 — ✎ доски (mn.js)
+    if (!RG.on) return; const GE = window.sdRailGeo, n = GE ? GE.d.n / 2 : 24, w = GE ? GE.w : 0, ic = GE ? GE.d.ic : 28, H = innerHeight, y = i => H - 10 - ic / 2 - i * (ic + 8), xl = w - n, xr = innerWidth - w + n, at = (q, x, y) => { const el = bar.querySelector(q); if (el) { el.style.left = x + "px"; el.style.top = y + "px" } };
+    at(".sd-gm-prev", xl, y(0)); at(".sd-gm-ok", xr, y(0)); at(".sd-gm-skip", xr, y(1)); at(".sd-gm-cmp", xr, y(3));      // y(2) — ✎ доски (mn.js)
   }
   /* ---------- ободок: надпись раздела и инструменты ---------- */
   const rimB = document.createElement("div"); rimB.className = "sd-gm-rimb";
@@ -543,7 +550,7 @@
     return `<svg width="${2 * c}" height="${2 * d}" viewBox="0 0 ${2 * c} ${2 * d}"><path id="sd-gm-rp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/>
       <text class="sd-gm-rtx"><textPath href="#sd-gm-rp" startOffset="50%" text-anchor="middle"></textPath></text></svg>`;
   }
-  const RIM_ICO = b => b.classList.contains("ia-reset") ? "↺" : b.classList.contains("lx-key") ? (/🔒/.test(b.textContent) ? "🔒" : "🔑") : b.classList.contains("mk-b") ? (b.classList.contains("on") ? "✓" : "☐")
+  const RIM_ICO = b => b.classList.contains("lx-key") ? "🔑" : b.classList.contains("mk-b") ? (b.classList.contains("on") ? "✓" : "☐")
     : ([...String(b.textContent || "").trim()][0] || "•");
   let rimObs = null, rimFor = null, lastIt = null;
   function popShow(btn, html, wide) {
@@ -1253,7 +1260,6 @@
       if (popEl.hidden) return; popEl._keep = true; picPick(g); if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     /* 19.12 (просьба преподавателя): 🎤 «записать голос» и ☐ «пройдено» на ободке убраны */
-    if (jrOn() && g.kind !== "memo") tools.push({ ico: "👍", t: JRT().rate, on: !!(JR && JR.rated.has(location.pathname + "|" + g.num)), fn: rb => jrRate(g, rb) });      // 16.12: оценка упражнения преподавателем — в «чёрный ящик»
     if (rdCan(g)) { const on = (RD.on && RD.g === g) || !!(RD.peer && RD.peer.on && RD.peer.n === g.num);
       tools.push({ ico: "📖", t: on ? RDT.stop : RDT.btn, on, fn: () => rdToggle(g) }) }      // 15.12: чтение вслух под присмотром Sprich-Kern
     const scb = [...page.querySelectorAll(":scope>.sc-bar")].find(b => b.dataset.ex === g.num), scc = scb && scb.querySelector(".sc-chk");
@@ -1263,8 +1269,8 @@
       popShow(rb, scc.disabled ? `<div class="sd-gm-ph">${esc(scc.textContent)}</div>` : (res && txt(res).trim() ? `<div class="sd-gm-ph"><b>${esc(txt(res))}</b></div>` : "") + (key ? `<div class="sd-gm-ph">${key.innerHTML}</div>` : ""), key ? 480 : 0) } });
     if (RG.on && fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true); gmPush(true) } });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
-    hb.filter(b => !b.classList.contains("mk-b") && !/^\s*🎤/.test(b.textContent || "")).forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
-    if (window.SdLay && IN_MEET && meetRole() === "t") tools.push(window.SdLay.tool(popShow));      // 25.12: 📐 раскладка у ученика (lay.js)
+    /* 30.12 (просьба преподавателя): ↺, 🔒, 👍, 📐 и значок раздела с полос убраны; 🔑 появляется, когда ключи открылись */
+    hb.filter(b => !b.classList.contains("mk-b") && !b.classList.contains("ia-reset") && !(b.classList.contains("lx-key") && /🔒/.test(b.textContent)) && !/^\s*🎤/.test(b.textContent || "")).forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
     if (window.SdPace) tools.push(window.SdPace.tool(popShow));      // 25.12: ⏱ подсказка времени — только у преподавателя в видеоуроке (pace.js)
     rimB.innerHTML = ""; tools.forEach(o => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : "") + (o.cl ? " " + o.cl : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis; if ("lay" in o) x.dataset.lay = o.lay; if ("pace" in o) { x.dataset.pace = o.pace; x.dataset.pv = o.pv }
       x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
@@ -1454,7 +1460,7 @@
   page.addEventListener("scroll", () => { clearTimeout(dnEl._t); dnEl._t = setTimeout(dnPaint, 60) }, { passive: true });
   if (window.ResizeObserver) { const ro = new ResizeObserver(() => { clearTimeout(dnEl._r); dnEl._r = setTimeout(() => { if (RG.on && RG.flat && !rgBusy) ringFit(false, true) }, 180) }); [...page.children].forEach(c => { if (c.matches(".ex,.rule,.sheet,section")) ro.observe(c) }) }      // упражнение выросло (подсказка, ответ) — полоска «ниже» появляется / уходит
   const glassEl = document.createElement("div"); glassEl.className = "sd-glass"; glassEl.setAttribute("aria-hidden", "true");
-  const secEl = document.createElement("span"); secEl.className = "sd-rl-sec";
+
   const rlN = document.createElement("div"); rlN.className = "sd-rl-nav"; const rlT = document.createElement("div"); rlT.className = "sd-rl-tools";
   const FLZ = g => !g || !g.fx ? [[1.5, 1.42, 1.34, 1.26, 1.18], 1.18] : [[1.8, 1.68, 1.56, 1.44, 1.34, 1.26], 1.26];
   function flatGeo() { const W = innerWidth, H = innerHeight, w = (window.sdRailGeo || {}).w || 0, top = IN_MEET ? ringTop() : +window.sdRingTopT || 0;      /* sdRingTopT — только для проверки (tools/test/rail_audit.py) */ const F = { W, H, x0: w, x1: W - w, xl: w, xr: W - w, y0: Math.min(top, Math.round(H * .7)), y1: H };
@@ -1483,7 +1489,7 @@
     try {
       R_.classList.add("sd-flat"); R_.classList.toggle("gm-ring", !sheet); window.sdRailFull = true; if (window.sdRailLay) window.sdRailLay();
       const GE = window.sdRailGeo; if (!glassEl.parentNode) document.body.prepend(glassEl);
-      if (GE && rlN.parentNode !== GE.l.querySelector(".sd-rl-n")) { GE.l.querySelector(".sd-rl-n").append(secEl, rlN); GE.r.querySelector(".sd-rl-n").append(rlT) }
+      if (GE && rlN.parentNode !== GE.l.querySelector(".sd-rl-n")) { GE.l.querySelector(".sd-rl-n").append(rlN); GE.r.querySelector(".sd-rl-n").append(rlT) }
       if (navEl.parentNode !== rlN) rlN.appendChild(navEl); if (rimB.parentNode !== rlT) rlT.appendChild(rimB); if (!ckEl.parentNode) document.body.appendChild(ckEl);
       const F = flatGeo(); RG = Object.assign({}, RG, { on: true, flat: 1 }); window.sdRing = RG;
       if (g) {
@@ -1506,7 +1512,7 @@
       if (page.scrollHeight > page.clientHeight + 6) { F.dn = 28; flatLay(g, F, rgZ) }      // не помещается — листается; внизу своя полоска с «ниже есть ещё»
       const cx = Math.round((F.x0 + F.x1) / 2), top = F.y0 + (F.row || 0), cy = Math.round((top + F.y1) / 2);
       RG = { on: true, flat: 1, cx, cy, R: Math.round((F.y1 - top) / 2), Rx: Math.round((F.x1 - F.x0) / 2), x0: F.x0, x1: F.x1, xl: F.xl, xr: F.xr, y0: F.y0, yc: top, y1: F.y1, top: F.y0, z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: false, vk: 0 }; RG.Ro = RG.R; RG.Rox = RG.Rx; window.sdRing = RG;
-      { const n = g ? secShort(g) : "", i = { [RTX.lex]: "🔤", [RTX.gram]: "🧩", [RTX.speak]: "💬", [RTX.rep]: "🔁" }[n] || (n ? "📄" : ""); if (secEl.textContent !== i) secEl.textContent = i; secEl.title = n; secEl.setAttribute("aria-label", n) } navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
+      if (g) spotSet(cur, g.ck); navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
       { const s = `${cur}|${g && g.ck || 0}`; if (page._at !== s) { page._at = s; page.scrollTop = 0 } } dnEl.style.left = cx + "px"; dnEl.style.top = F.y1 - 26 + "px"; dnPaint();
       if (g && !popEl.hidden && popEl._b && +popEl.style.maxHeight.replace("px", "") !== Math.max(160, F.y1 - F.y0 - 20)) popEl.querySelector(".sd-gm-pic") ? picPlace(g, popEl._b) : popPlace(popEl._b);      // окна видео потянули — подсказка остаётся под ними
       if (first || !was.card || was.card !== RG.card || was.Rx !== RG.Rx || was.R !== RG.R || was.fx !== RG.fx || was.yc !== RG.yc) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } if (IN_MEET) try { window.parent.sdMeetSize && window.parent.sdMeetSize() } catch (e) { } }
@@ -1539,7 +1545,7 @@
     return { have, need };
   }
   let updT = 0;
-  function upd() {
+  function upd() { if (G[cur]) spotSet(cur, G[cur].ck);
     clearTimeout(updT); updT = setTimeout(() => {
       if (!ON) return;
       const g = G[cur], p = prog(g), full = !p.need || p.have >= p.need, ok = bar.querySelector(".sd-gm-ok");
@@ -2972,7 +2978,7 @@
      Что было на экране (упражнение, пункт), ответы в пунктах (что вписано / выбрано / собрано, верно ли, кто — преподаватель или ученик, сколько раз неверно),
      помощь (💡, таблички Sprich-Kern, 💭 слова и «сказал сам»), что сказал ученик (📖) и преподаватель (браузер), оценка упражнения 👍 / 👎.
      Всё уходит в parent.sdBox (box.js) → «слух» на Mac (data/<день>/<ученик>.jrnl). Ученику ничего не показывается и не отправляется. */
-  var JR = { sig: "", it: new Map(), bad: new Map(), localAt: 0, rated: new Set() };
+  var JR = { sig: "", it: new Map(), bad: new Map(), localAt: 0 };
   function jrOn() { try { return IN_MEET && hnIsT() && !!(window.parent && window.parent !== window && window.parent.sdBox && window.parent.sdBox.on()) } catch (e) { return false } }
   function jr(o) { if (!jrOn()) return; try { window.parent.sdBox.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } }
   /* 17.12 (просьба преподавателя): 🐞 сбои упражнений у ОБЕИХ сторон видеоурока → журнал урока (ev "bug"): ошибка скрипта (k js),
@@ -2997,8 +3003,6 @@
     else bugRep({ k: "js", m: String(e.message || "").slice(0, 200), src: bugSrc(e.filename), ln: (e.lineno || 0) + ":" + (e.colno || 0) });
   }, true);
   addEventListener("unhandledrejection", e => { const r = e.reason; bugRep({ k: "rej", m: String((r && (r.message || r)) || "").slice(0, 200), src: bugSrc(r && r.stack && (String(r.stack).match(/https?:\/\/\S+?\.js/) || [])[0]) }) });
-  function JRT() { return lang() === "uk" ? { rate: "Оцінити вправу (для Sprich-Kern)", ok: "Вдала вправа", bad: "Невдала вправа", saved: "Оцінку збережено" }
-    : { rate: "Оценить упражнение (для Sprich-Kern)", ok: "Удачное упражнение", bad: "Неудачное упражнение", saved: "Оценка сохранена" } }
   ["pointerdown", "keydown", "input"].forEach(e_ => document.addEventListener(e_, () => { JR.localAt = Date.now() }, true));
   function jrAns(it) {
     const A = [];
@@ -3048,11 +3052,6 @@
     ungrow: () => { const g = G[cur]; if (!g || !g.grB || !RG.on) return; const O = g.grB; g.grB = null; Object.keys(O).forEach(k => g[k] = O[k]); if (!g.layZ) g.layZ = [innerWidth + "x" + innerHeight, g.grZ, g.ck || 0]; g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, true) },
     cmd: k => { const g = G[cur]; if (!g) return; if (RG.flat) { if (k === "fit") { LSs("sd_fs", "1"); g.flK = ""; return ringFit(true) } try { window.parent.sdMeetVid(k === "less" ? -1 : 1) } catch (e) { } return } const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
   ["lay.js?v=5", "rime.js?v=3"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
-  function jrRate(g, rb) {
-    const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
-    if (popEl.hidden) return;
-    popEl.querySelectorAll(".sd-gm-rate button").forEach(b => b.onclick = () => { jr({ ev: "rate", ex: g.num, v: +b.dataset.v }); JR.rated.add(location.pathname + "|" + g.num); popHide(); rdToast(L.saved); rimSync() });
-  }
   window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop(), mapSend: () => rdMapSend(), hn: () => HN, ckEnd: t => ckEnd(G[cur], rdWords(t)), ckWords: () => ckWords(G[cur]), sw: () => ({ t: [...SW.t.values()], n: SW.els.size, list: (SW.list || []).map(x => x.w) }) };      // для проверки
   /* =================== 🧠 Sprich-Kern · Слух: ответ ученика голосом в видеоуроке (15.12, просьба преподавателя) ===================
      hear.js (Meet, у преподавателя) шлёт фразы ученика «слуху» на Mac (Whisper) и отдаёт результат сюда:
@@ -3606,8 +3605,6 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 .sd-gm-hnbar span.s-ai b{color:rgba(84,52,190,.75)}.sd-gm-hnbar span.s-both b{color:rgba(150,96,10,.8)}
 .sd-gm-hnst{position:fixed;left:12px;bottom:12px;z-index:900;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:min(520px,60vw);padding:6px 12px;border-radius:12px;
   background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(30,50,90,.15);font:500 12.5px/1.3 "Onest",system-ui,sans-serif;color:#4A5672;pointer-events:auto}
-.sd-gm-rate{display:flex;gap:14px;justify-content:center;padding:4px 6px}.sd-gm-rate button{font-size:30px;line-height:1;border:0;background:rgba(255,255,255,.7);border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:0 1px 4px rgba(30,50,90,.15)}
-.sd-gm-rate button:hover{transform:scale(1.08)}
 .sd-gm-hnst b{font-weight:600}.sd-gm-hnst .s-ai b{color:#5434BE}.sd-gm-hnst .s-both b{color:#96600A}.sd-gm-hnst .s-k b{color:#3C5478}.sd-gm-hnst small{flex-basis:100%;color:#8A93A8}.sd-gm-hnst i{font-style:normal}
 html:not(.gm-rd) .sd-gm-hnst{display:none}@media print{.sd-gm-hnst{display:none!important}}
 @keyframes frHin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
@@ -4011,18 +4008,22 @@ html.sd-flat .page .gm-lens{overflow-wrap:break-word}html.sd-flat.gm-ring:not(.f
 html.sd-flat .page .gm-lens :is(.hl,.hl-r){flex-wrap:wrap;max-width:100%;min-width:0}html.sd-flat .page .gm-lens img{max-width:100%}html.sd-flat .page .gm-lens .gap{max-width:100%;box-sizing:border-box}html.sd-flat .page .gm-lens .gap.l{margin-left:auto!important;margin-right:auto!important;min-width:0}html.sd-flat .page .gm-lens .ia-opt{white-space:normal!important;max-width:100%;box-sizing:border-box}html.sd-flat .page .gm-lens :is(.ia-pick,.ia-seg){max-width:100%;box-sizing:border-box}
 /* номера, инструменты и кнопки — на внутренней фарфоровой полосе */
 .sd-rl .sd-gm-nav,.sd-rl .sd-gm-rimb{position:static;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(3px,.8vh,8px);z-index:auto}
-.sd-rl-l .sd-rl-n{padding:8px 0 4px;bottom:58px}.sd-rl-r .sd-rl-n{padding:10px 0 4px;bottom:154px}
+.sd-rl-l .sd-rl-n{padding:8px 0 4px;bottom:calc(var(--ic,28px) + 16px)}.sd-rl-r .sd-rl-n{padding:10px 0 4px;bottom:calc(3*var(--ic,28px) + 32px)}
 .sd-rl-l .sd-rl-n::before,.sd-rl-l .sd-rl-n::after{content:"";flex:1 1 0}
-.sd-rl .sd-gm-b,.sd-rl .sd-gm-rb{--bz:min(37px,calc(var(--rn) - 7px));position:relative;left:auto;top:auto;transform:none;flex:none;width:var(--bz);height:var(--bz);padding:0}
+/* 30.12: один размер и вид у всех значков — как у значков таблиц (--ic — ring.js railDim) */
+.sd-rl .sd-gm-b,.sd-rl .sd-gm-rb{position:relative;left:auto;top:auto;transform:none;flex:none;width:var(--ic,28px);height:var(--ic,28px);padding:0;font-size:min(10.5px,calc(var(--ic,28px)*.39))}
+.sd-rl .sd-gm-rb{font-size:calc(var(--ic,28px)*.48)}
+.sd-rl :is(.sd-gm-b,.sd-gm-rb):not(.cur,.on,.done),html.sd-flat .sd-gm-bar>:is(.sd-gm-prev,.sd-gm-skip){background:radial-gradient(circle at 50% 32%,#FFFFFF,#E6ECF3)!important;border-color:#D8BC82!important;box-shadow:0 0 0 1px rgba(8,16,34,.35),0 3px 7px -3px rgba(8,16,34,.6)}
 .sd-rl .sd-gm-b:hover,.sd-rl .sd-gm-rb:hover:not(:disabled){transform:scale(1.08)}
-.sd-rl .sd-gm-rb.fs{font:700 14px/1 "Onest",system-ui,sans-serif;color:#24406B}
+.sd-rl .sd-gm-rb.fs{font:700 calc(var(--ic,28px)*.4)/1 "Onest",system-ui,sans-serif;color:#24406B}
 .sd-rl .sd-gm-rb [class],.sd-rl .sd-gm-rb::after{pointer-events:none}
-.sd-rl-sec{flex:none;margin:0 0 8px;font-size:19px;line-height:1;cursor:default}
-@media(max-height:719px){.sd-rl-sec{font-size:16px;margin-bottom:5px}.sd-rl .sd-gm-b,.sd-rl .sd-gm-rb{--bz:min(34px,calc(var(--rn) - 7px))}.sd-rl .sd-gm-nav,.sd-rl .sd-gm-rimb{gap:4px}}
-@media(max-height:759px){html.sd-flat .sd-gm-bar>.sd-gm-cmp{display:none!important}}@media(min-height:760px){.sd-rl-r .sd-rl-n{bottom:202px}}
+@media(max-height:519px){html.sd-flat .sd-gm-bar>.sd-gm-cmp{display:none!important}}@media(min-height:520px){.sd-rl-r .sd-rl-n{bottom:calc(4*var(--ic,28px) + 40px)}}
+html.sd-flat .sd-gm-bar>button :is(.sd-gm-ic,.sd-gm-in),html.sd-flat .sd-gm-bar>:is(.sd-gm-prev,.sd-gm-skip) svg{width:calc(var(--ic,28px)*.54)!important;height:calc(var(--ic,28px)*.54)!important}
+html.sd-flat .sd-gm-cmp svg{width:var(--ic,28px)!important;height:var(--ic,28px)!important}html.sd-flat .sd-gm-ok .sd-gm-okr{inset:-3px!important;width:calc(var(--ic,28px) + 6px)!important;height:calc(var(--ic,28px) + 6px)!important}
+html.sd-flat .sd-gm-cnt{font-size:8.5px!important;right:-7px!important;bottom:-5px!important;padding:1px 3px!important}
 html.sd-flat .sd-gm-bar{display:contents!important}html.sd-flat .sd-gm-bar>button{transition:box-shadow .25s,background .25s,color .25s!important}html.sd-flat .sguide:not(.open){display:none!important}
 html.sd-flat .sd-gm-pop{max-height:calc(100vh - 20px);overflow:auto;box-sizing:border-box}
-html.sd-flat .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important;width:min(38px,calc(var(--rn) - 6px))!important;height:min(38px,calc(var(--rn) - 6px))!important}
+html.sd-flat .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important;width:var(--ic,28px)!important;height:var(--ic,28px)!important}
 html.sd-flat .sd-gm-bar>.sd-gm-memob,html.sd-flat .sitebar .sb-mn{display:none!important}
 /* слова рамки — под пунктом, в потоке */
 .page>.sd-fx-bank{width:100%;box-sizing:border-box;padding:12px 16px 6px}

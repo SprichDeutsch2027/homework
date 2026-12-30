@@ -246,6 +246,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-dock.ring .mt-them,.mt-dock.ring .mt-me{transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
 /* ⭕ v2 (12.12): два окна рядом вверху посередине; кнопки (по щелчку) — под ними во всю ширину пары */
 .mt-dock.ring .mt-bar{max-width:var(--cw);justify-content:center}
+.mt-dock.ring .mt-bar button{width:28px;height:28px;font-size:13px}.mt-dock.ring .mt-bar button svg{width:16px;height:16px}.mt-dock.ring .mt-bar button.q{font-size:9.5px}   /* 30.12: размер — как у значков на полосах */
 .mt-dock.ring>.mt-wait,.mt-dock.ring>.mt-pg:not(.fold),.mt-dock.ring>.mt-qm{width:var(--cw)}
 .mt-dock.ring .mt-them,.mt-dock.ring .mt-me{border-radius:14px}
 .mt-clk.nn .nm{display:none}

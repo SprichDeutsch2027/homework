@@ -304,7 +304,7 @@
     tipsP.then(() => window.sdTips && window.sdTips.lay(window.sdOrbGeo || window.sdStdGeo || null)) }
   /* ▮ 30.12: меню сайта и таблицы-подсказки — на боковых полосах. full — полосы упражнения (урок, тест, тренировка): + таблицы и номера / инструменты */
   let sdrP = null;
-  const needSDR = () => window.SDR && window.SDR.rails ? Promise.resolve() : sdrP || (sdrP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "ring.js?v=7"; s.onload = s.onerror = res; document.head.appendChild(s) }));
+  const needSDR = () => window.SDR && window.SDR.rails ? Promise.resolve() : sdrP || (sdrP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "ring.js?v=8"; s.onload = s.onerror = res; document.head.appendChild(s) }));
   const railFull = () => !!window.sdRailFull || (IN_TRAINER && /^#\/(t\/|review|gram\/[^/]+|own\/pick\/go)/.test(location.hash));
   function railLay() {
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); if (!dock) return; if (!railOk()) return railOff();
@@ -312,8 +312,8 @@
     window.sdOrbGeo = null; const full = railFull(), g = window.SDR.rails({ full }), H = innerHeight; R_.classList.add("sd-side", "sd-orb"); R_.style.removeProperty("--sd-sl"); window.sdSideMenu = null;
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"), tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")].filter(e => !(e.classList.contains("sb-mn") && R_.classList.contains("sd-flat")));
     const put = (e, x, y, k) => { if (e.getAttribute("data-gs") !== k) e.setAttribute("data-gs", k); e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y) + "px" };
-    const nL = Math.ceil(tabs.length / 2), L = tabs.slice(0, nL), Rt = tabs.slice(nL), col = (A, x, k, top) => { const st = Math.min(58, (H - top - 40) / Math.max(1, A.length)), y0 = Math.max(top + 20, H / 2 - (A.length - 1) / 2 * st); A.forEach((e, i) => put(e, x, y0 + i * st, k)) };
-    if (brand) put(brand, g.xl, 32, "ob"); col(L, g.xl, "ol", 66); tools.forEach((e, i) => put(e, g.xr, 32 + i * 50, "ot")); col(Rt, g.xr, "or", 22 + tools.length * 50);
+    const nL = Math.ceil(tabs.length / 2), L = tabs.slice(0, nL), Rt = tabs.slice(nL), ic = g.d.ic, col = (A, x, k, top) => { const st = Math.min(ic + 14, (H - top - 40) / Math.max(1, A.length)), y0 = Math.max(top + 20, H / 2 - (A.length - 1) / 2 * st); A.forEach((e, i) => put(e, x, y0 + i * st, k)) };
+    const y1 = 10 + ic / 2; if (brand) put(brand, g.xl, y1, "ob"); col(L, g.xl, "ol", y1 + ic); tools.forEach((e, i) => put(e, g.xr, y1 + i * (ic + 10), "ot")); col(Rt, g.xr, "or", y1 + tools.length * (ic + 10));
     window.sdStdGeo = full ? { std: { l: g.l.querySelector(".sd-rl-m"), r: g.r.querySelector(".sd-rl-m") } } : null; if (full) tipsLay(window.sdStdGeo); else if (window.sdTips) window.sdTips.lay(null);
   }
   function railOff() { if (window.SDR && window.SDR.rails && window.sdRailGeo) window.SDR.rails(null); if (window.sdStdGeo) { window.sdStdGeo = null; if (window.sdTips) window.sdTips.lay(null) } }
@@ -441,7 +441,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Сбоку — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=64"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=65"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2577,7 +2577,7 @@
     root.oninput = ev => { if (!ev.target.classList.contains("arx-find")) return; AR.q = ev.target.value; arGrid() };
     const go = () => { arShow(); addEventListener("resize", () => { clearTimeout(arShow._t); arShow._t = setTimeout(arShow, 120) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=8"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
   /* ---- 📌 Таблицы правил (12.12, просьба преподавателя): памятки-таблицы «📌 Правило урока» всех навыков (div.rule, table.rt) — по теме грамматики.
@@ -3132,7 +3132,7 @@
       new MutationObserver(ms => { if (ms.every(x => x.type === "attributes" && x.attributeName === "class" && /ru-mv|ru-lens-el|ru-lp-/.test(x.target.className || ""))) return; clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) })
         .observe(m, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=8"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function lrInit() {
     const k = where().key;
@@ -3144,7 +3144,7 @@
     const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }); addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; show() });
       ["mylessons", "lessons", "path"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=8"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* ===== 🧠 Тренажёр в круге (13.12, итерация B). Одностраничное приложение words/: на каждом экране — круг.
      Карта тем и «Экзамены» — карточками; остальные экраны (главная тренажёра, тема, эпизод: знакомство / выбор / «скажи» / «напиши», профиль, Чтиво…) —
@@ -3227,7 +3227,7 @@
       reShow._f = requestAnimationFrame(() => { try { show() } catch (e) { } R_.classList.remove("sd-rehold"); if (obs) obs.takeRecords() }) };
     const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=7"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=8"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* линза: экран приложения вписан в круг — ширину подбираем так, чтобы при наибольшем масштабе углы были внутри круга */
   function lensOff() { const R_ = document.documentElement; document.querySelectorAll(".ru-lp-off,.ru-lp-hid").forEach(x => x.classList.remove("ru-lp-off", "ru-lp-hid")); if (!R_.classList.contains("ru-lens")) return; R_.classList.remove("ru-lens"); document.querySelectorAll(".ru-lens-el").forEach(a => { a.classList.remove("ru-lens-el"); ["left", "top", "width", "zoom"].forEach(k => a.style.removeProperty(k)) }) }
@@ -4041,7 +4041,7 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=29"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=30"; s.defer = true; document.body.appendChild(s) }
   /* самопроверка ЕПД (.sc-bar, 13.12): после «Проверить» кнопка становится «Скрыть ответы» — повторное нажатие прячет ключ (раньше ответы раскрывались и не закрывались) */
   document.addEventListener("click", e => {
     const c = e.target.closest && e.target.closest(".sc-chk"); if (!c || c.disabled) return; const bar = c.closest(".sc-bar"), k = bar && bar.querySelector(".sc-key");
@@ -4064,7 +4064,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=7", "play.js?v=104"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=8", "play.js?v=105"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
