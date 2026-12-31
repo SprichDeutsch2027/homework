@@ -29,7 +29,7 @@ const ding=n=>{const g=new T.Group;g.add(...DING[n]());return g};
 const VOLL={hunger:900,muede:1000,kalt:640,eile:1900,langweile:760,wetter:820,durst:1050},K_='st_koerper';
 let KO=null,vorher=null,naechstV=0,naechstG=0,test=0;
 export async function vorfall(X,LT,lebt,G){
-  const{el,esc,tr,ui,St,misch,ping,pause,leer,unten,redet,TEST,B}=X,me=G.me,VI=G.VI(),ru=ui==='ru',q=new URLSearchParams(location.search),PR=q.get('ab')==='vorfall',ged=q.get('ged');if(TEST&&!PR&&!q.get('vf'))return;
+  const{el,esc,tr,ui,St,misch,ping,pause,leer,unten,redet,TEST,B}=X,me=G.me,VI=G.VI(),ru=ui==='ru',q=new URLSearchParams(location.search),PR=q.get('ab')==='vorfall',ged=q.get('ged');if(TEST&&!PR&&!q.get('vf')&&!q.get('kette'))return;
   const D=await(DAT[X.TL]??=fetch(`stadt/t/${X.TL}/vorfall.json?v=36`).then(r=>r.json()).catch(()=>null));if(!D||!lebt())return;
   const L1=a=>a?.[ru?2:1]||'',Z1=a=>a[ru?1:0],T_=t=>`<span lang="${X.TL}">${esc(t)}</span>`,da=()=>lebt()&&me===X.lauf,ab=o=>hyp(o.x-VI.p.x,o.z-VI.p.z);
   if(!KO){KO=les(K_);if(!KO.t||Date.now()-KO.t>72e5)KO={t:Date.now(),w:Object.fromEntries(Object.keys(VOLL).map(k=>[k,zz(.12,.5)]))}}
@@ -74,7 +74,7 @@ export async function vorfall(X,LT,lebt,G){
     const i=setInterval(()=>{z+=.5;if(!da()){clearInterval(i);raus(a.o);if(me===X.lauf)entf(p);return}if(z>60||ab(p.o.position)>(bleibt?30:26))ende()},500)}
   /* ── происшествие: выбрать, привести человека ── */
   const gesehn=()=>les('st_vorfall')[X.TL]||{},nimm=()=>{const nr=q.get('nr');if(PR&&!test&&nr!=null){return D.V.find(v=>v.id===nr)||D.V[(+nr||0)%D.V.length]}const g=gesehn(),L=D.V.filter(v=>!B.leute.some(p=>p.id===v.p&&p.o.visible)),m=Math.min(...L.map(v=>g[v.id]||0)),F=L.filter(v=>(g[v.id]||0)===m);return F[Math.random()*F.length|0]};
-  async function neu(){const v=nimm();if(!v)return;if(PR)test=1;const a=A={v};const st=v.a==='steht'?platz(PR?5:11,PR?8:17,.7,/rad|wagen/.test(v.d)?1.25:.8):null;let t=null,s=st;if(!s){a.kommt=1;t=tuer();s=t?V(t.p.x-t.nn.x*.7,0,t.p.z-t.nn.z*.7):null;if(!s){const w=winkelV()+Math.PI;for(let i=0;i<30&&!s;i++){const b=w+(Math.random()-.5)*(1+i/12),l=zz(7,11),x=VI.p.x+Math.sin(b)*l,z=VI.p.z+Math.cos(b)*l;if(VI.frei(x,z,.4)&&weglang(V(x,0,z),VI.p)<18)s=V(x,0,z)}}}
+  async function neu(v0,kt){const v=v0||nimm();if(!v)return;if(PR)test=1;const a=A={v,kt};const st=kt?kt.s:v.a==='steht'?platz(PR?5:11,PR?8:17,.7,/rad|wagen/.test(v.d)?1.25:.8):null;let t=null,s=st;if(!s){a.kommt=1;t=tuer();s=t?V(t.p.x-t.nn.x*.7,0,t.p.z-t.nn.z*.7):null;if(!s){const w=winkelV()+Math.PI;for(let i=0;i<30&&!s;i++){const b=w+(Math.random()-.5)*(1+i/12),l=zz(7,11),x=VI.p.x+Math.sin(b)*l,z=VI.p.z+Math.cos(b)*l;if(VI.frei(x,z,.4)&&weglang(V(x,0,z),VI.p)<18)s=V(x,0,z)}}}
     if(!s){A=null;naechstV=B.t+15;return}const p=await holP(v).catch(()=>null);if(!p||!da()){A=null;return}a.p=p;p.stell(s.x,s.z,Math.atan2(VI.p.x-s.x,VI.p.z-s.z)+(st?zz(.5,1):0));p.schau(null);p.laune=.2;p.wart=0;await p.spiel(st&&v.k!=='hock'||st?v.k:'idle',{ein:0}).catch(()=>{});if(!da())return;
     if(st){a.o=lege(v,p);marke(a)}else{if(t)VI.oeffne(t);if(TRAGT.test(v.d))a.o=lege(v,p);komm(a)}a.t0=B.t}
   // значок над тем, с кем что-то случилось: видно издалека, касание — подойти
@@ -83,7 +83,7 @@ export async function vorfall(X,LT,lebt,G){
     p.weg=null;if(A===a)A=null;if(da()){naechstV=B.t+zz(40,70);fort(a)}}
   /* ── разговор ── */
   async function start(a){if(geht)return;const{p,v}=a;if(besetzt()){if(a.kommt){A=null;fort(a)}return}geht=1;p.weg=null;a.z?.remove();a.z=null;zuW();const H=G.hud(),lei=H?.lei,T0=VI.beiTick,P0=VI.beiTipp;VI.beiTick=null;VI.beiTipp=()=>true;VI.auto=null;VI.ring.visible=false;lei?.classList.add('weg');H?.querySelector('.mini')?.classList.remove('gross');document.body.classList.add('vfan');if(H)H.querySelectorAll('.wo .pk').forEach(b=>b.style.display='none');
-    const frei_=()=>{document.body.classList.remove('vfan');if(!da())return;leer();p.gefuehl=null;VI.halt=false;VI.an_=null;VI.seit=0;VI.auto=null;VI.beiTick=T0;VI.beiTipp=P0;lei?.classList.remove('weg');geht=0;A=null;naechstV=B.t+(X.redeLust?zz(20,30):zz(120,240));naechstG=Math.max(naechstG,B.t+zz(35,60));if(KO.w.langweile>.35)setTimeout(()=>da()&&!besetzt()&&froh('langweile'),7000);KO.w.langweile=.05;sichK();fort(a)};
+    const frei_=()=>{document.body.classList.remove('vfan');if(!da())return;leer();p.gefuehl=null;VI.halt=false;VI.an_=null;VI.seit=0;VI.auto=null;VI.beiTick=T0;VI.beiTipp=P0;lei?.classList.remove('weg');geht=0;A=null;naechstV=B.t+(X.redeLust?zz(20,30):zz(120,240));naechstG=Math.max(naechstG,B.t+zz(35,60));if(KO.w.langweile>.35)setTimeout(()=>da()&&!besetzt()&&froh('langweile'),7000);KO.w.langweile=.05;sichK();fort(a);a.kt?.cb(a.wahl??-1)};
     if(!a.kommt||v.k==='hock')p.spiel(v.k==='hock'?'hock':'idle',{ein:.4}).catch(()=>{});
     if(!await G.treffen(p,me)){return frei_()}p.name=v.n;if(!a.o)a.o=lege(v,p);
     const g=el('button','gl szene_ vfg',`${T_(v.g[0])}<small>${esc(L1(v.g))}</small>`);leer();unten().append(g);await pause(2900);if(!da())return frei_();
@@ -93,11 +93,11 @@ export async function vorfall(X,LT,lebt,G){
       if(e.noch){if(!await gesagt(X,me,e.e))return frei_();if(!await sagt(p,v.r))return frei_();continue}
       if(e.nein){if(!await gesagt(X,me,e.e))return frei_();await sagt(p,['','ja',SAG[X.TL].nein[0]]);erg='ok';break}
       if(e.i<0){if(!await gesagt(X,me,e.e))return frei_();if(!await sagt(p,['staunen','',SAG[X.TL].was[mal++%2]]))return frei_();if(mal>1)try{localStorage.setItem('st_tue','kach')}catch(x){}continue}
-      if(!await gesagt(X,me,e.e,e.m||v.A[e.i].s[0].l[0]))return frei_();i=e.i;plus+=v.A[i].m+(e.e.H?.length?0:1);break}
+      if(!await gesagt(X,me,e.e,e.m||v.A[e.i].s[0].l[0]))return frei_();i=a.wahl=e.i;plus+=v.A[i].m+(e.e.H?.length?0:1);break}
     // второй обмен
     if(i>=0){const x=v.A[i];p.dreh(Math.atan2(VI.p.x-p.o.position.x,VI.p.z-p.o.position.z),400);if(!await sagt(p,x.s[0].f))return frei_();if(LIEGT.test(v.d)&&v.d!=='hut'&&/hock|jubel/.test(x.s[0].f[1])&&a.o){raus(a.o);a.o=null}const s=x.s[1],e=await sage([{z:['',''],m:s.m,l:s.l}],{kopf:tr('А ти?','А ты?'),wort:x.s[0].f[2][0]});if(!e||!da())return frei_();
       if(e==='weg')await sagt(p,['','ja',SAG[X.TL].bis[0]]);else{if(!await gesagt(X,me,e.e,e.m||s.l[0]))return frei_();if(!await sagt(p,s.f))return frei_()}erg='ok'}
-    if(!da())return frei_();if(erg==='ok'){const o=les('st_vorfall'),t=o[X.TL]??={};t[v.id]=(t[v.id]||0)+1;sch('st_vorfall',o);X.Ko?.melde?.();if(plus)X.G.plus(plus);p.spiel('wink',{mal:1}).catch(()=>{});await pause(900)}else p.spiel('schulter',{mal:1}).catch(()=>{});frei_()}
+    if(!da())return frei_();if(erg==='ok'&&a.kt){if(plus)X.G.plus(plus);p.spiel('wink',{mal:1}).catch(()=>{});await pause(900)}else if(erg==='ok'){const o=les('st_vorfall'),t=o[X.TL]??={};t[v.id]=(t[v.id]||0)+1;sch('st_vorfall',o);X.Ko?.melde?.();if(plus)X.G.plus(plus);p.spiel('wink',{mal:1}).catch(()=>{});await pause(900)}else p.spiel('schulter',{mal:1}).catch(()=>{});frei_()}
   /* ── внутренний голос ── */
   const sichK=()=>{KO.t=Date.now();sch(K_,KO)},zuW=()=>{wolke?.remove();wolke=null};
   function zeigW(s,k,lang=11){zuW();const w=wolke=el('div','gl');w.id='gedanke';w.innerHTML=`<button class="tx"><span lang="${X.TL}">${esc(s[0])}</span><small>${esc(L1(s))}</small></button>${k?`<button class="mk" aria-label="${tr('Що зробиш?','Что сделаешь?')}">${IK.frei}</button>`:''}`;(G.hud()||document.body).append(w);let t=setTimeout(zu,lang*1000);function zu(){if(wolke===w){w.classList.add('fort');setTimeout(()=>{if(wolke===w)wolke=null;w.remove()},450)}}
@@ -123,13 +123,13 @@ export async function vorfall(X,LT,lebt,G){
     if((sek+=d)<.5)return;const D_=Math.min(sek,2);sek=0;if(document.hidden)return;
     const h=stunde(),w=KO.w,ess=(h>6.5&&h<9.5)||(h>11.5&&h<14)||(h>17.5&&h<20.5);for(const k in VOLL){let f=D_/VOLL[k];if(k==='hunger'&&ess)f*=1.8;if(k==='muede')f*=(h>21||h<6?2.2:1)*(VI.v>.5?1.3:.7);if(k==='kalt')f*=(h<8||h>17?1.4:1)*(VI.v>1.5?.7:1.1);if(k==='eile')f*=(h>7&&h<9)||(h>16&&h<18.5)?3:.6;w[k]=Math.min(1,(w[k]??.2)+f)}
     // ждёт у дороги: подошёл — начинаем; ушёл далеко — его дело
-    if(A?.z&&!geht){const l=ab(A.p.o.position);if(l<3.6&&!besetzt())start(A);else if(l>34||B.t-A.t0>(TEST?1e9:100)){const a=A;A=null;naechstV=B.t+zz(60,110);fort(a)}}
+    if(A?.z&&!geht){const l=ab(A.p.o.position);if(l<3.6&&!besetzt())start(A);else if(A.kt?B.t-A.t0>(TEST?1e9:170):l>34||B.t-A.t0>(TEST?1e9:100)){const a=A;A=null;naechstV=B.t+zz(60,110);fort(a);a.kt?.cb(-1)}}
     if(besetzt())return;
     // пришёл туда, где становится легче
     let gut=null;for(const k of merk||ziel?[ziel?.k||merk.k]:[])for(const[,t]of orte(k))if(ab(t.v)<2.3)gut=k;nahK=gut;if(gut&&VI.v<1.2){steh+=D_;if(steh>1.2){steh=0;froh(gut);naechstG=Math.max(naechstG,B.t+70);return}}else steh=0;
     if(!A&&B.t>naechstV&&Math.abs(VI.p.x)<84&&!wolke){naechstV=B.t+25;neu().catch(e=>{console.error(e);A=null})}
     else if(!A&&!wolke&&!ziel&&B.t>naechstG&&(TEST||naechstV-B.t>12)){naechstG=B.t+(TEST?1e9:zz(120,200));if(ged){w[ged]=.9;denk(ged);return}const L=Object.keys(VOLL).map(k=>[w[k]**2*zz(.5,1),k]).sort((a,b)=>b[0]-a[0]);if(L[0][0]>.02)denk(L[0][1]);sichK()}};
-  B.tick.push(ch);
+  B.tick.push(ch);if(TEST)window.SdVf=()=>A?.p?.o.position;
   // зашёл куда-то с голодом или холодом и вернулся: мысль о том, что стало лучше
   if(vorher){const a=vorher;vorher=null;if(Date.now()-a.t<18e5)setTimeout(()=>da()&&!besetzt()&&froh(a.k),4500)}
-  return{get aktiv(){return!!geht}}}
+  return{get aktiv(){return!!geht||!!A},async szene(v,kt){if(A||geht)return false;naechstV=B.t+90;await neu(v,kt);return!!A}}}

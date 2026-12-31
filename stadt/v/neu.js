@@ -25,7 +25,11 @@ float wi=max(step(-63.7,w.x)*step(w.x,-22.)*step(-97.6,w.y)*step(w.y,-50.),step(
 if(wi>.5){vec3 gr=mix(vec3(.17,.165,.165),vec3(.34,.325,.31),no(w*23.)*.55+no(w*61.)*.45);a=mix(a*.4+gr*.75,gr,.7);s=mix(vec3(.56,.62,.76),vec3(.76,.81,.92),no(w*3.1)*.5+no(w*13.)*.3+n*.35);}
 // новый город: крупные плиты
 if(M.b>.02){vec2 q=w*vec2(1.12,2.24);q.x+=.5*mod(floor(q.y),2.);vec2 id=floor(q),f=fract(q),e=min(f,1.-f);float fw=clamp(dk*.004,.004,.2),fu=min(smoothstep(.0,.022+fw,e.x),smoothstep(.0,.03+fw*2.,e.y));fu=mix(fu,.93,smoothstep(12.,34.,dk));float lu=dot(a2,vec3(.33));vec3 pl=mix(vec3(.245,.25,.27),vec3(.37,.365,.37),h2(id+3.)*.65+n1*.35)*(.72+lu*.75);pl=mix(pl,pl*vec3(1.1,.98,.86),step(.8,h2(id+9.)));pl*=mix(.42,1.,fu);a=mix(a,pl,smoothstep(.2,.6,M.b));}
-float sf=clamp(1.-M.r+(n-.5)*.55,0.,1.);sf=smoothstep(.22,.72,sf);vec3 c=mix(a*.86,s*.92,sf);float nah=smoothstep(26.,5.,dk);c=mix(mix(vec3(.13,.145,.18),vec3(.44,.49,.62),sf),c,.35+.65*nah);diffuseColor.rgb=c*(vec3(.78,.84,1.)+vec3(1.25,.72,.26)*M.g*1.5);`)};
+float sf=clamp(1.-M.r+(n-.5)*.55,0.,1.);sf=smoothstep(.22,.72,sf);vec3 c=mix(a*.86,s*.92,sf);float nah=smoothstep(26.,5.,dk);c=mix(mix(vec3(.13,.145,.18),vec3(.44,.49,.62),sf),c,.35+.65*nah);diffuseColor.rgb=c*(vec3(.78,.84,1.)+vec3(1.25,.72,.26)*M.g*1.5
+#ifdef HATP
+*uP
+#endif
+);`)};
   const k=(x0,z0,x1,z1,nx=1)=>{const b=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0,nx,1).rotateX(-Math.PI/2).translate((x0+x1)/2,0,(z0+z1)/2),m);b.renderOrder=-2;b.name='boden';o.g.add(b);return b};
   // пруд — дырка в земле, поэтому из кусков
   const{x,z,a,b}=TEICH;k(-80,-124,90,z-b,4);k(-80,z+b,90,30,4);k(-80,z-b,x-a,z+b);k(x+a,z-b,90,z+b,4);k(-116,-40,-80,-29);k(-138,-124,-116,52);

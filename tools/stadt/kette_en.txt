@@ -1,0 +1,349 @@
+# Цепочки событий, американский вариант → bau_kette.py → stadt/t/en/kette.json (формат — в kette_de.txt)
+K rohr|Прорвало водогін|Прорвало водопровод
+S 1
+M Hard freeze tonight, down to ten degrees. Let your faucets drip!|Уночі сильний мороз, до мінус дванадцяти. Хай крани трохи капають!|Ночью сильный мороз, до минус двенадцати. Пусть краны немного капают!
+V leck|female-alt-04|Mrs. Lawrence|-1.6,-32.6|umseh
+G Water is bubbling up right in the middle of the street.|Просто посеред вулиці булькає вода.|Прямо посреди улицы булькает вода.
+R staunen|zeigr|Are you seeing this? Water's coming right out of the ground!|Ви це бачите? Вода йде просто із землі!|Вы это видите? Вода идёт прямо из земли!
+A Подзвонити в міську службу|Позвонить в городскую службу|3
+~ call*, city, report*, water department, phone, three one one
+= I'll call the city right away.|Зараз же подзвоню в міську службу.|Сейчас же позвоню в городскую службу.
+= We should report this to the water department.|Треба повідомити водоканал.|Нужно сообщить в водоканал.
+> freude|telefon|Good! Call three one one, not nine one one.|Добре! Дзвоніть на триста одинадцять, не на дев’ятсот одинадцять.|Хорошо! Звоните на триста одиннадцать, не на девятьсот одиннадцать.
+~ street, corner, main, water*, pipe, broke*, burst, by the, stop, downtown
+= Hi, there's a water main break downtown.|Добрий день, у центрі прорвало водогін.|Добрый день, в центре прорвало водопровод.
+= Water's flooding the street by the streetcar stop.|Вода заливає вулицю біля зупинки трамвая.|Вода заливает улицу у остановки трамвая.
+> freude|ja|Short, clear, and with a location. Nicely done!|Коротко, ясно, і місце названо. Чудово!|Коротко, ясно, и место названо. Отлично!
+* Thanks to a quick call, a crew was on the scene in twenty minutes.|Завдяки швидкому дзвінку бригада приїхала за двадцять хвилин.|Благодаря быстрому звонку бригада приехала через двадцать минут.
+A Попередити перехожих|Предупредить прохожих|2
+~ watch out, careful, stop, stay back, warn*, look out, dont walk
+= Watch out! Stay back, everybody!|Обережно! Усі назад!|Осторожно! Все назад!
+= I'll warn the other people.|Я попереджу інших.|Я предупрежу остальных.
+> |ja|Right. The pavement could cave in if the ground's washed out.|Правильно. Асфальт може провалитися, якщо ґрунт вимило.|Правильно. Асфальт может провалиться, если грунт вымыло.
+~ other side, kids, around, edge, go, please, cross, sidewalk, walk
+= Please walk around on the other side!|Обійдіть, будь ласка, з того боку!|Обойдите, пожалуйста, с той стороны!
+= Stick to the edge, please!|Тримайтеся краю, будь ласка!|Держитесь края, пожалуйста!
+> freude|klatsch|You should be a traffic cop! Everybody's listening to you.|Вам би рух регулювати! Усі вас слухаються.|Вам бы движение регулировать! Все вас слушаются.
+* Somebody warned people in time. Nobody got hurt.|Хтось вчасно попередив людей. Ніхто не постраждав.|Кто-то вовремя предупредил людей. Никто не пострадал.
+A Припустити, що сталося|Предположить, что случилось|1
+~ probably, maybe, must, guess, bet, cold, froze*, freez* + pipe*, burst, cracked, froze*, broke*
+= A pipe probably burst in this cold.|Мабуть, труба лопнула від морозу.|Наверное, труба лопнула от мороза.
+= I bet a pipe froze and cracked.|Певно, труба замерзла й тріснула.|Наверняка труба замёрзла и треснула.
+> gruebeln|denk|Makes sense. Water expands when it freezes.|Логічно. Вода розширюється, коли замерзає.|Логично. Вода расширяется, когда замерзает.
+~ old, hundred, years, replace*, new, fix*, city, expensive
+= These pipes must be a hundred years old.|Цим трубам, певно, сто років.|Этим трубам, наверное, сто лет.
+> lachen|lach2|So almost as old as me. And I'm not leaking yet!|Майже мої ровесниці. А я ще не протікаю!|Почти мои ровесницы. А я ещё не протекаю!
+* Experts believe an old pipe couldn't handle the freeze.|Фахівці вважають: стара труба не витримала морозу.|Специалисты считают: старая труба не выдержала мороза.
+S 2
+M Water main break downtown! No streetcar service until further notice.|У центрі прорвало водогін! Трамваї поки що не ходять.|В центре прорвало водопровод! Трамваи пока не ходят.
+C backstube,weihnacht,lesecafe|Closed today: no water!|Сьогодні зачинено: немає води!|Сегодня закрыто: нет воды!
+V sperre|construction-male-02|Brandon|-1.9,-33.6|zeigr
+G A city worker is putting up a barricade.|Міський робітник ставить загородження.|Городской рабочий ставит ограждение.
+R |zeigr|Whoa, hold up! Street's closed. The ground's washed out down there.|Стійте! Вулицю перекрито. Там унизу все вимило.|Стойте! Улица перекрыта. Там внизу всё вымыло.
+A Спитати, чи надовго|Спросить, надолго ли|1
+~ how long, when, take, open, done, finished
+= How long is this going to take?|Скільки це триватиме?|Сколько это займёт?
+= When will the street be open again?|Коли вулицю знову відкриють?|Когда улицу снова откроют?
+> muehe|schulter|First we dig, then we weld, then we pave. Tonight, if we're lucky.|Спершу копаємо, потім варимо, потім асфальт. Увечері, якщо пощастить.|Сначала копаем, потом варим, потом асфальт. Вечером, если повезёт.
+~ luck, got this, thank*, good job, hang in there, warm, appreciate*, great
+= Good luck! You've got this.|Щасти! Ви впораєтеся.|Удачи! Вы справитесь.
+= Thanks for working out here in the cold.|Дякую, що працюєте на такому морозі.|Спасибо, что работаете на таком морозе.
+> freude|wink|That's nice to hear. Mostly we just get yelled at.|Приємно чути. Зазвичай на нас лише кричать.|Приятно слышать. Обычно на нас только кричат.
+* "We even got some kind words," says city worker Brandon. "That keeps you warm!"|«Були навіть добрі слова, — каже робітник Брендон. — Це гріє!»|«Были даже добрые слова, — говорит рабочий Брендон. — Это греет!»
+A Спитати дорогу в обхід|Спросить дорогу в обход|1
+~ detour, get by, get around, get past, other way, get through, way around
+= How do I get around this?|Як це обійти?|Как это обойти?
+= Is there a detour?|Є обхід?|Есть обход?
+> |zeigr|There's a strip open on the left, right by the wall. Take it slow!|Ліворуч під стіною є вільна смужка. Тільки повільно!|Слева у стены есть свободная полоска. Только медленно!
+~ got it, careful, thanks, okay, slow, will do, watch
+= Got it, I'll be careful.|Зрозуміло, буду обережно.|Понятно, буду осторожно.
+> |ja|Good. I don't want to pull anybody out of that hole.|От і добре. Не хочеться витягати когось із ями.|Вот и хорошо. Не хочется вытаскивать кого-то из ямы.
+* Pedestrians can squeeze by on the left, single file only.|Пішоходи можуть пройти ліворуч, лише по одному.|Пешеходы могут пройти слева, только по одному.
+A Запропонувати гарячої кави|Предложить горячий кофе|3
+~ coffee, hot, warm, drink, bring you, get you, tea
+= Can I get you a hot coffee?|Принести вам гарячої кави?|Принести вам горячего кофе?
+= Let me bring you something warm to drink.|Принесу вам чогось теплого.|Принесу вам чего-нибудь тёплого.
+> staunen|bitte|Are you serious? Twenty years on the job and nobody's ever asked.|Ви серйозно? За двадцять років ніхто ще не питав.|Вы серьёзно? За двадцать лет никто ещё не спрашивал.
+~ sugar, cream, milk, black, how many, large, crew, guys
+= Cream and sugar?|Із вершками й цукром?|Со сливками и сахаром?
+= How many of you are there?|Скільки вас тут?|Сколько вас здесь?
+> lachen|jubel|Lots of sugar, and there's three of us. You're the best!|Багато цукру, і нас троє. Ви найкращі!|Побольше сахара, и нас трое. Вы лучше всех!
+* Neighbors kept the crew going with hot coffee.|Сусіди підтримували бригаду гарячою кавою.|Соседи поддерживали бригаду горячим кофе.
+V umleitung|business-male-07|Samir|1.4,-24.5|nervoes
+G A man in a suit keeps checking his watch.|Чоловік у костюмі раз у раз дивиться на годинник.|Мужчина в костюме то и дело смотрит на часы.
+R angst|nervoes|There's no streetcar! And I have a job interview in half an hour.|Трамваю немає! А за пів години в мене співбесіда.|Трамвая нет! А через полчаса у меня собеседование.
+A Підказати дорогу пішки|Подсказать дорогу пешком|3
+~ walk*, on foot, straight, minutes, square, bridge, shortcut, blocks
+= You can walk, it's only twenty minutes.|Можна пішки, це лише двадцять хвилин.|Можно пешком, это всего двадцать минут.
+= Go straight across the square!|Ідіть прямо через площу!|Идите прямо через площадь!
+> gruebeln|denk|Walk? Okay. And where do I go after the square?|Пішки? Гаразд. А куди після площі?|Пешком? Ладно. А куда после площади?
+~ left, right, park, bridge, then, past, turn, until, along
+= Take a left after the square, then go along the park.|Після площі ліворуч, потім уздовж парку.|После площади налево, потом вдоль парка.
+= Then turn right and cross the bridge.|Потім праворуч і через міст.|Потом направо и через мост.
+> freude|jubel|Left, park, done. You're saving my career here!|Ліворуч, парк, готово. Ви рятуєте мою кар’єру!|Налево, парк, готово. Вы спасаете мою карьеру!
+* One applicant made it to his interview on time despite the closure. On foot!|Один кандидат устиг на співбесіду, попри перекриту вулицю. Пішки!|Один кандидат успел на собеседование, несмотря на перекрытую улицу. Пешком!
+A Порадити подзвонити й попередити|Посоветовать позвонить и предупредить|2
+~ call*, text*, let them know, tell them, email*, running late
+= Call them and say you're running late.|Подзвоніть і скажіть, що запізнюєтеся.|Позвоните и скажите, что опаздываете.
+= Just let them know what happened.|Просто повідомте, що сталося.|Просто сообщите, что случилось.
+> angst|telefon|And say what? A pipe burst? That sounds so made up.|І що сказати? Трубу прорвало? Звучить як вигадка.|И что сказать? Трубу прорвало? Звучит как выдумка.
+~ picture, photo, truth, honest, proof, news, send, believe
+= Send them a picture.|Надішліть їм фото.|Пришлите им фото.
+= Just tell the truth.|Просто скажіть правду.|Просто скажите правду.
+> freude|foto|With a photo! On time, honest. That actually looks professional.|З фото! Вчасно й чесно. Це навіть професійно.|С фото! Вовремя и честно. Это даже профессионально.
+* Most companies were understanding when people called ahead.|Більшість фірм ставилася з розумінням, якщо люди попереджали.|Большинство фирм относилось с пониманием, если люди предупреждали.
+A Заспокоїти його|Успокоить его|1
+~ breath*, relax, calm, dont worry, youll be fine, got this, easy, okay
+= Take a deep breath. You'll be fine!|Вдихніть глибоко. Усе буде добре!|Вдохните глубоко. Всё будет хорошо!
+= Don't worry, you've got this.|Не хвилюйтеся, ви впораєтеся.|Не волнуйтесь, вы справитесь.
+> |bitte|Breathe in, breathe out. Okay. Is my tie straight, at least?|Вдих, видих. Гаразд. Хоч краватка рівно?|Вдох, выдох. Ладно. Хоть галстук ровно?
+~ tie, perfect, straight, great, look*, good, sharp
+= It's perfect. You look great!|Ідеально. Вигляд чудовий!|Идеально. Вид отличный!
+> lachen|ja|All right, I'm off. Thanks for the therapy session!|Ну все, біжу. Дякую за терапію!|Ну всё, бегу. Спасибо за терапию!
+* "A kind word on the street gave me courage," one applicant told us.|«Добре слово на вулиці додало мені сміливості», — розповів кандидат.|«Доброе слово на улице придало мне смелости», — рассказал кандидат.
+U fm
+a aerger|wut|I've been waiting here for twenty minutes, and nobody tells you anything!|Двадцять хвилин уже чекаю, і ніхто нічого не каже!|Двадцать минут уже жду, и никто ничего не говорит!
+b |zeig|Nothing's coming today. The tracks are under water.|Сьогодні нічого не приїде. Рейки під водою.|Сегодня ничего не приедет. Рельсы под водой.
+a angst|umseh|So how do I get to the hospital? My sister just had a baby!|І як мені до лікарні? У сестри щойно народилася дитина!|И как мне в больницу? У сестры только что родился ребёнок!
+b staunen|klatsch|Oh, congratulations! There's a shuttle bus from the train station, I think.|О, вітаю! Від вокзалу ходить автобус на заміну, здається.|О, поздравляю! От вокзала ходит автобус на замену, кажется.
+a gruebeln|kratz|You think, or you know?|Здається чи точно?|Кажется или точно?
+? shuttle, station, sign, true, bus, yes
+= Yes, the shuttle leaves from the station. I saw the sign.|Так, автобус іде від вокзалу. Там є табличка.|Да, автобус идёт от вокзала. Там есть табличка.
+a freude|jubel|Thank you! Ten more minutes and I'm an aunt.|Дякую! Ще десять хвилин, і я тітка.|Спасибо! Ещё десять минут, и я тётя.
+b lachen|lach1|You're already an aunt. You're just late.|Ви вже тітка. Просто запізнюєтеся.|Вы уже тётя. Просто опаздываете.
+! Because of that water main, a woman was almost late to becoming an aunt.|Через прорвану трубу жінка мало не запізнилася стати тіткою.|Из-за прорванной трубы женщина чуть не опоздала стать тётей.
+? cab, taxi, split, share, ride, together
+= Why don't you two split a cab?|А візьміть таксі на двох.|А возьмите такси на двоих.
+b |ja|Why not? I'm headed that way anyway.|Чому б ні? Мені все одно в той бік.|Почему нет? Мне всё равно в ту сторону.
+a freude|klatsch|Deal! You pay half, and I'll show you baby pictures.|Домовилися! Ви платите половину, я показую фото малюка.|Договорились! Вы платите половину, я показываю фото малыша.
+! If you split a cab around here, you get baby pictures on the way.|Хто ділить тут таксі, той дорогою дивиться фото малюків.|Кто делит здесь такси, тот по дороге смотрит фото малышей.
+? congrat*, boy, girl, name, baby
+= Congratulations! Is it a boy or a girl?|Вітаю! Хлопчик чи дівчинка?|Поздравляю! Мальчик или девочка?
+a freude|jubel|A girl! Nine pounds, and already louder than that excavator.|Дівчинка! Чотири кіло, і вже голосніша за екскаватор.|Девочка! Четыре кило, и уже громче экскаватора.
+b schmunzeln|lach3|Then we can hear her from here. Go, go!|Тоді її й тут чути. Біжіть!|Тогда её и здесь слышно. Бегите!
+! The day the water main broke, a baby girl was born here. Nine pounds!|У день, коли прорвало трубу, народилася дівчинка. Чотири кіло!|В день, когда прорвало трубу, родилась девочка. Четыре кило!
+0 b |schulter|Let's ask the guy in the hard hat. He knows everything.|Спитаймо чоловіка в касці. Він усе знає.|Спросим мужчину в каске. Он всё знает.
+S 3
+M Black ice warning! The water downtown has frozen over.|Увага, ожеледь! Вода в центрі замерзла.|Внимание, гололёд! Вода в центре замёрзла.
+C backstube,weihnacht,lesecafe|Closed today: no water!|Сьогодні зачинено: немає води!|Сегодня закрыто: нет воды!
+V sturz|male-alt-03|Mr. Paulson|-2.2,-31.8|hock
+G An older man has slipped on the ice.|Літній чоловік послизнувся на кризі.|Пожилой мужчина поскользнулся на льду.
+R trauer|hock|Ow! My knee. Darn it, I didn't see the ice.|Ой! Коліно. От халепа, криги не видно було.|Ой! Колено. Вот незадача, льда не видно было.
+A Спитати, чи боляче|Спросить, больно ли|2
+~ are you okay, are you all right, hurt, pain, move, bend, bleeding
+= Are you okay? Can you bend your knee?|З вами все гаразд? Можете зігнути коліно?|С вами всё в порядке? Можете согнуть колено?
+= Does it hurt a lot?|Дуже болить?|Очень болит?
+> muehe|hock|I can move it. It just stings. And my pride is broken.|Рухається. Просто пече. А гордість зламана.|Двигается. Просто жжёт. А гордость сломана.
+~ doctor, ice, snow, check*, look at, rest, sit, urgent care
+= You should have a doctor look at that.|Нехай лікар подивиться.|Пусть врач посмотрит.
+= Put some snow on it!|Прикладіть снігу!|Приложите снега!
+> freude|ja|We've got plenty of snow. You'd make a good doctor.|Снігу в нас досить. З вас вийшов би добрий лікар.|Снега у нас хватает. Из вас вышел бы хороший врач.
+* A man hurt his knee slightly. Passersby took care of him right away.|Чоловік легко забив коліно. Перехожі одразу подбали про нього.|Мужчина легко ушиб колено. Прохожие сразу о нём позаботились.
+A Допомогти встати|Помочь встать|2
+~ hand, arm, help you up, help you, lean on, hold on, get up
+= Give me your hand, I'll help you up.|Дайте руку, допоможу встати.|Дайте руку, помогу встать.
+= Lean on me!|Обіпріться на мене!|Обопритесь на меня!
+> muehe|streck|One, two, up! Thanks. Without you, I'd be sitting here till March.|Раз, два, гоп! Дякую. Без вас сидіти мені тут до березня.|Раз, два, гоп! Спасибо. Без вас сидеть мне здесь до марта.
+~ home, walk you, live, far, cab, make it, bench, ride
+= Can I walk you home?|Провести вас додому?|Проводить вас домой?
+= Will you make it home okay?|Дійдете додому?|Дойдёте домой?
+> freude|wink|No need, I live right over there. But thank you, really.|Не треба, живу он там. Та дякую, справді.|Не нужно, живу вон там. Но спасибо, правда.
+* "Some kind soul pulled me back on my feet," laughs Mr. Paulson, 78.|«Якась добра душа поставила мене на ноги», — сміється пан Полсон, 78 років.|«Какая-то добрая душа поставила меня на ноги», — смеётся мистер Полсон, 78 лет.
+A Викликати швидку|Вызвать скорую|2
+~ ambulance, nine one one, paramedic*, emergency, call*
+= I'm calling an ambulance!|Викликаю швидку!|Вызываю скорую!
+= Should I call nine one one?|Подзвонити на дев’ятсот одинадцять?|Позвонить на девятьсот одиннадцать?
+> angst|nein|Good Lord, no! Do you know what that costs? It's just a scratch.|Боже, ні! Ви знаєте, скільки це коштує? Це лише подряпина.|Боже, нет! Вы знаете, сколько это стоит? Это просто царапина.
+~ sure, dizzy, head, really, stay, positive, sit
+= Are you sure? Do you feel dizzy?|Точно? У голові не паморочиться?|Точно? Голова не кружится?
+> |ja|Clear as a bell. But it's good you asked. Most people just walk on by.|Голова ясна. Та добре, що питаєте. Більшість просто йде повз.|Голова ясная. Но хорошо, что спрашиваете. Большинство просто проходит мимо.
+* No ambulance was needed, but somebody was ready to call one.|Швидка не знадобилася, але хтось був готовий викликати.|Скорая не понадобилась, но кто-то был готов вызвать.
+S 4
+M The street is open again! Streetcars are back on schedule.|Вулицю відкрито! Трамваї знову за розкладом.|Улица открыта! Трамваи снова по расписанию.
+V dank|business-male-07|Samir|1.6,-22.5|wink
+G The man in the suit is back. This time he's beaming.|Чоловік у костюмі знову тут. Цього разу він сяє.|Мужчина в костюме снова здесь. На этот раз он сияет.
+R freude|jubel|There you are! I got the job! I never would've made it without you.|Ось ви де! Мене взяли! Без вас мені б туди не дістатися.|Вот вы где! Меня взяли! Без вас мне бы туда не добраться.
+r freude|jubel|Hi! We don't know each other, but I have to tell somebody: I got the job!|Вітаю! Ми не знайомі, та мушу комусь сказати: мене взяли!|Здравствуйте! Мы не знакомы, но должен кому-то сказать: меня взяли!
+A Привітати|Поздравить|2
+~ congrat*, awesome, amazing, happy for you, wow, great, proud, way to go
+= Congratulations! I'm so happy for you!|Вітаю! Я дуже радію за вас!|Поздравляю! Очень за вас рад!
+= Wow, that's awesome!|Ого, це чудово!|Ого, это здорово!
+> freude|klatsch|Thanks! I start on Monday. Can I buy you a coffee?|Дякую! Починаю в понеділок. Можна пригостити вас кавою?|Спасибо! Начинаю в понедельник. Можно угостить вас кофе?
+~ sure, love to, yes, yeah, of course, today, rain check, next time, why not
+= Sure, I'd love to!|Так, залюбки!|Да, с удовольствием!
+= Can I take a rain check?|Можна іншим разом?|Можно в другой раз?
+> freude|wink|Deal! And next time a pipe bursts, I'm walking.|Домовилися! А як знову прорве трубу, піду пішки.|Договорились! А если снова прорвёт трубу, пойду пешком.
+* Applicant Samir H. got the job. He'd like to thank "the whole street."|Кандидат Самір Г. отримав роботу. Він дякує «всій вулиці».|Кандидат Самир Г. получил работу. Он благодарит «всю улицу».
+A Розпитати про співбесіду|Расспросить о собеседовании|2
+~ how did it, tell me, what did, ask you, how was, boss, went
+= Tell me everything! How did it go?|Розкажіть усе! Як пройшло?|Расскажите всё! Как прошло?
+= What did they ask you?|Про що вас питали?|О чём вас спрашивали?
+> lachen|lach1|First question: How do you handle stress? I just pointed at my wet shoes.|Перше питання: як ви даєте раду стресу? Довелося показати на мокрі черевики.|Первый вопрос: как вы справляетесь со стрессом? Пришлось показать на мокрые ботинки.
+~ genius, best answer, funny, perfect, brilliant, great, answer
+= That's the best answer ever!|Це найкраща відповідь на світі!|Это лучший ответ на свете!
+> freude|ja|That's what the boss said. Thanks again!|Так і начальниця сказала. Ще раз дякую!|Так и начальница сказала. Ещё раз спасибо!
+* "How do you handle stress?" One applicant just pointed at his wet shoes.|«Як ви даєте раду стресу?» Кандидат просто показав на мокрі черевики.|«Как вы справляетесь со стрессом?» Кандидат просто показал на мокрые ботинки.
+Z Water Main Break Downtown: One Day, One Hole, and a Lot of Help|Прорвало водогін: один день, одна яма й багато помічників|Прорвало водопровод: один день, одна яма и много помощников
+z A water main broke downtown this morning. The street was closed, and the streetcars stood still.|Уранці в центрі прорвало водогін. Вулицю перекрили, трамваї зупинилися.|Утром в центре прорвало водопровод. Улицу перекрыли, трамваи встали.
+z By evening, the water was running again, and only where it's supposed to.|До вечора вода знову потекла, і лише там, де треба.|К вечеру вода снова потекла, и только там, где надо.
+K strom|Зникло світло|Отключили свет
+S 1
+M Power outage in the whole neighborhood! Cause still unknown.|У всьому кварталі зникло світло! Причина поки невідома.|Во всём квартале нет света! Причина пока неизвестна.
+V dunkel|female-adult-17|Julie|-1.5,-9.6|umseh
+G All the lights go out at once. A woman stops, startled.|Усе світло враз гасне. Жінка злякано зупиняється.|Весь свет разом гаснет. Женщина испуганно останавливается.
+R angst|umseh|Whoa! Is it just us, or did the power go out everywhere?|Ой! Це тільки в нас чи всюди немає світла?|Ой! Это только у нас или везде нет света?
+A Роздивитися й відповісти|Осмотреться и ответить|1
+~ everywhere, whole, street, block, all the, too, windows, dark
+= It's everywhere! The whole street is dark.|Усюди! Уся вулиця темна.|Везде! Вся улица тёмная.
+= Look, all the windows are dark, too.|Дивіться, усі вікна теж темні.|Смотрите, все окна тоже тёмные.
+> gruebeln|denk|So it's not a breaker. It's something bigger.|Отже, це не запобіжник. Щось серйозніше.|Значит, это не пробки. Что-то серьёзнее.
+~ soon, minute*, back, dont worry, wait, normal, happens, relax
+= Don't worry, it'll be back in a minute.|Не хвилюйтеся, за хвилину дадуть.|Не волнуйтесь, через минуту дадут.
+> |ja|I hope so. My whole freezer is full of spinach.|Сподіваюся. У мене повна морозилка шпинату.|Надеюсь. У меня полная морозилка шпината.
+* First the street went dark. Then it got surprisingly social.|Спершу на вулиці стало темно. А потім напрочуд весело.|Сначала на улице стало темно. А потом удивительно весело.
+A Посвітити телефоном|Посветить телефоном|2
+~ phone, flashlight, light, shine
+= Hang on, I'll turn on my flashlight.|Зачекайте, увімкну ліхтарик.|Подождите, включу фонарик.
+= Let me shine my phone for you.|Посвічу вам телефоном.|Посвечу вам телефоном.
+> freude|klatsch|Oh, thanks! At least I can see the step now.|Ой, дякую! Тепер хоч сходинку видно.|Ой, спасибо! Теперь хоть ступеньку видно.
+~ watch, step, battery*, careful, door, walk you, slow, bright, percent
+= Watch your step! I'll walk you to the door.|Обережно, сходинка! Проведу вас до дверей.|Осторожно, ступенька! Провожу вас до двери.
+= But my battery's almost dead.|Але батарея майже сіла.|Но батарея почти села.
+> lachen|ja|You're my personal lighthouse!|Ви мій особистий маяк!|Вы мой личный маяк!
+* Neighbors walked each other home by the light of their phones.|Сусіди проводжали одне одного додому зі світлом телефонів.|Соседи провожали друг друга домой со светом телефонов.
+A Дізнатися, що сталося|Узнать, что случилось|2
+~ call*, power company, look it up, check*, outage map, online, report, news
+= I'll check the outage map online.|Подивлюся мапу аварій в інтернеті.|Посмотрю карту аварий в интернете.
+= We should call the power company.|Варто подзвонити в електрокомпанію.|Стоит позвонить в электрокомпанию.
+> |handy|Good idea! So? What does it say?|Гарна ідея! Ну? Що пишуть?|Хорошая идея! Ну? Что пишут?
+~ excavator, cable, line, hours, crew, fix*, says, hit, repair*
+= It says an excavator hit a power line.|Пишуть, що екскаватор зачепив кабель.|Пишут, что экскаватор задел кабель.
+= It'll take two hours to fix.|Ремонт триватиме дві години.|Ремонт займёт два часа.
+> lachen|lach2|It's always the excavator! Well, time to get the candles out.|Завжди винен екскаватор! Що ж, дістаємо свічки.|Всегда виноват экскаватор! Что ж, достаём свечи.
+* Anyone who checked online knew fast: a power line was damaged.|Хто глянув в інтернеті, той швидко дізнався: пошкоджено кабель.|Кто посмотрел в интернете, тот быстро узнал: повреждён кабель.
+S 2
+M An excavator hit a power line. Repairs will take about two hours.|Екскаватор пошкодив кабель. Ремонт: близько двох годин.|Экскаватор повредил кабель. Ремонт: около двух часов.
+C bank,kino,supermarkt|No power: we'll open as soon as the lights are back.|Немає світла: відчинимо, щойно з’явиться.|Нет света: откроем, как только появится.
+V kasse|female-adult-12|Ms. Demir|-3.1,-20.6|kopfh
+G A store clerk is standing in front of her dark store.|Біля темної крамниці стоїть продавчиня.|У тёмного магазина стоит продавщица.
+R trauer|schulter|The register's dead, and so is the card reader. Cash only today!|Каса не працює, термінал теж. Сьогодні лише готівка!|Касса не работает, терминал тоже. Сегодня только наличные!
+A Заплатити готівкою|Заплатить наличными|2
+~ cash, change, bill, coins, bucks, dollars
+= No problem, I'll pay cash.|Не проблема, заплачу готівкою.|Не проблема, заплачу наличными.
+= I've got some change on me.|У мене є трохи дрібних.|У меня есть немного мелочи.
+> freude|klatsch|Cash! I forgot what that looks like. That's three eighty, please.|Готівка! Уже й забулося, яка вона. Три вісімдесят, будь ласка.|Наличные! Уже и забылось, как они выглядят. Три восемьдесят, пожалуйста.
+~ keep, change, here you go, heres, four, five, fine
+= Here's four. Keep the change!|Ось чотири. Решти не треба!|Вот четыре. Сдачи не надо!
+> freude|notiz|Thanks! I'm writing it all down on paper, like my grandma did.|Дякую! Записую все на папері, як моя бабуся.|Спасибо! Записываю всё на бумаге, как моя бабушка.
+* The store stayed open: cash, candles, and a notepad.|Крамниця не зачинилася: готівка, свічки й блокнот.|Магазин не закрылся: наличные, свечи и блокнот.
+A Попросити записати в борг|Попросить записать в долг|2
+~ tab, tomorrow, later, iou, owe, trust, come back
+= Can you put it on a tab? I'll pay tomorrow.|Можете записати в борг? Заплачу завтра.|Можете записать в долг? Заплачу завтра.
+> gruebeln|denk|Huh. My grandpa used to do it that way. What's your name?|Гм. Так колись робив мій дідусь. Як вас звати?|Хм. Так когда-то делал мой дедушка. Как вас зовут?
+~ my name, im, promise, live, number, around the corner, nine, tomorrow
+= I live right around the corner, I promise.|Живу за рогом, обіцяю.|Живу за углом, обещаю.
+= I'll be here at nine, I promise!|Обіцяю, о дев’ятій буду тут!|Обещаю, в девять буду здесь!
+> freude|ja|All right, I trust you. Trust doesn't need electricity.|Гаразд, вірю. Довірі струм не потрібен.|Хорошо, верю. Доверию ток не нужен.
+* "I ran tabs like in the old days," says Ms. Demir. Everybody paid.|«Записувала в борг, як колись», — каже пані Демір. Усі розплатилися.|«Записывала в долг, как раньше», — говорит миссис Демир. Все расплатились.
+A Спитати про продукти|Спросить о продуктах|1
+~ freezer, ice cream, milk, go bad, spoil, melt*, food, fridge
+= What about the ice cream and the milk?|А що буде з морозивом і молоком?|А что будет с мороженым и молоком?
+= Is the food going to go bad?|Продукти зіпсуються?|Продукты испортятся?
+> aerger|schulter|It'll keep for two hours. After that, it all goes in the trash.|Дві години витримає. А потім усе на смітник.|Два часа выдержит. А потом всё в мусор.
+~ outside, snow, cold, give it, away, free, sale, kids, put
+= Just put everything outside in the snow!|Поставте все надвір, у сніг!|Поставьте всё на улицу, в снег!
+= Give it away to the kids!|Роздайте дітям!|Раздайте детям!
+> lachen|jubel|Of course! Twenty degrees out, the biggest fridge in town.|Звісно! Надворі мінус сім, найбільший холодильник міста.|Конечно! На улице минус семь, самый большой холодильник города.
+* The milk and ice cream sat out in the snow. Nothing went bad.|Молоко й морозиво стояли в снігу. Нічого не зіпсувалося.|Молоко и мороженое стояли в снегу. Ничего не испортилось.
+V aufzug|male-adult-11|Mr. Kern, the super|2.4,-26.8|umseh
+G Somebody is knocking from inside a building.|Із будинку чути, як хтось стукає.|Из дома слышно, как кто-то стучит.
+R angst|zeigr|Hear that? Somebody's stuck in the elevator!|Чуєте? Хтось застряг у ліфті!|Слышите? Кто-то застрял в лифте!
+A Поговорити з людиною в ліфті|Поговорить с человеком в лифте|3
+~ hello, can you hear, hang in there, help is, were here, dont panic, in there
+= Hello! Can you hear us? Help is on the way!|Агов! Ви нас чуєте? Допомога вже їде!|Эй! Вы нас слышите? Помощь уже едет!
+= Hang in there, we're right here!|Тримайтеся, ми тут!|Держитесь, мы здесь!
+> |ja|She's answering! It's a woman, and she's fine. Keep talking to her.|Відповідає! Жінка, з нею все добре. Говоріть із нею далі.|Отвечает! Женщина, с ней всё хорошо. Говорите с ней дальше.
+~ name, alone, floor, sit down, tell me, joke, sing, story
+= What's your name? Are you alone in there?|Як вас звати? Ви там самі?|Как вас зовут? Вы там одни?
+= Sit down and tell me a story!|Сядьте й розкажіть мені історію!|Сядьте и расскажите мне историю!
+> lachen|lach1|Her name's Petra, and luckily she has a whole pie with her.|Її звати Петра, і в неї, на щастя, цілий пиріг.|Её зовут Петра, и у неё, к счастью, целый пирог.
+* Petra W. spent 40 minutes in an elevator. A friendly voice kept her company.|Петра В. провела в ліфті 40 хвилин. Привітний голос не дав їй сумувати.|Петра В. провела в лифте 40 минут. Приветливый голос не дал ей грустить.
+A Викликати допомогу|Вызвать помощь|2
+~ fire department, elevator company, call*, nine one one, technician
+= Call the elevator company, the number's on the door.|Дзвоніть у ліфтову компанію, номер на дверях.|Звоните в лифтовую компанию, номер на двери.
+= I'll call the fire department!|Дзвоню пожежникам!|Звоню пожарным!
+> |telefon|They'll be here in thirty minutes. Until then, stay calm.|Будуть за тридцять хвилин. А поки без паніки.|Будут через тридцать минут. А пока без паники.
+~ wait, dont, force, door*, yourself, dangerous, okay, good, try
+= Okay, we'll wait. Don't try to force the doors!|Добре, чекаємо. Не відчиняйте двері силою!|Хорошо, ждём. Не открывайте двери силой!
+> |ja|Me? No way. That's what the guys with the key are for.|Я? Нізащо. Для цього є люди з ключем.|Я? Ни за что. Для этого есть люди с ключом.
+* Technicians freed a woman from an elevator. She thanked them with pie.|Техніки визволили жінку з ліфта. Вона віддячила пирогом.|Техники освободили женщину из лифта. Она отблагодарила пирогом.
+A Спитати, чи є аварійне світло|Спросить про аварийное освещение|1
+~ emergency light*, backup, generator, battery, light in there, lights
+= Isn't there an emergency light in the elevator?|Хіба в ліфті немає аварійного світла?|Разве в лифте нет аварийного света?
+> gruebeln|kratz|There is, for about an hour. I changed the battery last fall.|Є, приблизно на годину. Батарею восени поміняно.|Есть, примерно на час. Батарею осенью поменяли.
+~ good, thank goodness, great, lucky, nice, at least, dark
+= Thank goodness! At least she's not in the dark.|Слава Богу! Хоч не в темряві.|Слава богу! Хоть не в темноте.
+> freude|ja|Finally, somebody appreciates the battery. Thank you!|Нарешті хтось оцінив батарею. Дякую!|Наконец кто-то оценил батарею. Спасибо!
+* The elevator's emergency light worked. The super is visibly proud.|Аварійне світло в ліфті спрацювало. Доглядач будинку помітно пишається.|Аварийный свет в лифте сработал. Смотритель дома заметно гордится.
+U mf
+a |umseh|You know what really happened? They say it was an excavator. Yeah, right!|Знаєш, що сталося насправді? Кажуть, екскаватор. Аякже!|Знаешь, что случилось на самом деле? Говорят, экскаватор. Как же!
+b schmunzeln|denk|Uh-huh. So what was it? Aliens?|Ага. А що тоді? Інопланетяни?|Ага. А что тогда? Инопланетяне?
+a |zeig|A squirrel! One of them took out my cousin's whole block last year.|Білка! Торік одна лишила без світла весь квартал мого двоюрідного брата.|Белка! В прошлом году одна оставила без света весь квартал моего двоюродного брата.
+b lachen|lach2|A squirrel versus a whole city. Respect.|Білка проти цілого міста. Повага.|Белка против целого города. Уважение.
+a aerger|schulter|Go ahead, laugh! Those teeth are like pliers.|Смійся, смійся! Зуби в них мов кліщі.|Смейся, смейся! Зубы у них как клещи.
+? excavator, news, says, saw, report, construction, really was
+= It really was an excavator. It's on the news.|Це справді екскаватор. Про це в новинах.|Это правда экскаватор. Об этом в новостях.
+b |ja|See? Not a squirrel in sight.|Бачиш? Жодної білки поблизу.|Видишь? Ни одной белки поблизости.
+a schmunzeln|kratz|And who scared the guy driving it? Huh?|А хто налякав водія? Га?|А кто напугал водителя? А?
+! Some people still say a squirrel caused that outage.|Дехто досі каже, що світло зникло через білку.|Некоторые до сих пор говорят, что свет пропал из-за белки.
+? squirrel*, too, my, true, believe, car, attic
+= Squirrels are the worst. We had one in the attic.|Білки жахливі. У нас одна жила на горищі.|Белки ужасны. У нас одна жила на чердаке.
+a freude|jubel|Finally, somebody gets it! We should start a club!|Нарешті хтось розуміє! Треба заснувати клуб!|Наконец кто-то понимает! Надо основать клуб!
+b lachen|kopfh|Now there's two of them. I'm going to get candles.|Тепер їх уже двоє. Піду по свічки.|Теперь их уже двое. Пойду за свечами.
+! There's an anti-squirrel club now. It already has two members.|Тепер є клуб проти білок. У ньому вже двоє.|Теперь есть клуб против белок. В нём уже двое.
+? whatever, candle*, cozy, nice, matter*, care, dark
+= Who cares? It's kind of cozy with candles.|Та байдуже. Зі свічками навіть затишно.|Да неважно. Со свечами даже уютно.
+b freude|ja|I think so, too. It's never been this quiet here.|Згодна. Так тихо тут ще не було.|Согласна. Так тихо здесь ещё не было.
+a |umseh|Quiet, sure. That's exactly when they come.|Тихо, авжеж. Саме тоді вони й приходять.|Тихо, конечно. Именно тогда они и приходят.
+! A lot of people want one night a month without power now.|Багато хто тепер хоче раз на місяць вечір без світла.|Многие теперь хотят раз в месяц вечер без света.
+0 b |schulter|Come on, squirrel hunter. Let's drink the cocoa while it's hot.|Ходімо, мисливцю на білок. Вип’ємо какао, поки гаряче.|Пойдём, охотник на белок. Выпьем какао, пока горячее.
+S 3
+M Neighbors are getting together outside. Bring candles!|Сусіди збираються надворі. Приносьте свічки!|Соседи собираются на улице. Приносите свечи!
+C bank,kino,supermarkt|No power: we'll open as soon as the lights are back.|Немає світла: відчинимо, щойно з’явиться.|Нет света: откроем, как только появится.
+V suppe|female-adult-17|Julie|-1.4,-13.8|wink
+G Candles are burning on the street, and it smells like soup.|На вулиці горять свічки, і пахне супом.|На улице горят свечи, и пахнет супом.
+R freude|wink|Come join us! My spinach is thawing, so there's soup for everybody.|Ідіть до нас! Мій шпинат тане, тож буде суп для всіх.|Идите к нам! Мой шпинат тает, так что будет суп для всех.
+A Погодитися|Согласиться|2
+~ love to, love some, yes, thank you, smells, hungry, starving, sounds
+= I'd love some! It smells amazing.|Залюбки! Як смачно пахне.|С удовольствием! Как вкусно пахнет.
+= Yes, thank you! I'm starving.|Так, дякую! Страшенно хочу їсти.|Да, спасибо! Ужасно хочу есть.
+> freude|klatsch|Here you go, careful, it's hot! Have you lived here long?|Прошу, обережно, гаряче! Давно тут живете?|Пожалуйста, осторожно, горячо! Давно здесь живёте?
+~ months, years, weeks, just, moved, since, for, long, new
+= Just a few months, but I really like it.|Лише кілька місяців, але мені дуже подобається.|Всего несколько месяцев, но мне очень нравится.
+= For three years now.|Уже три роки.|Уже три года.
+> freude|ja|And we're only talking now! Thank you, excavator.|А говоримо лише тепер! Дякую, екскаваторе.|А говорим только сейчас! Спасибо, экскаватор.
+* Thawed spinach turned into soup for forty neighbors.|Із розталого шпинату вийшов суп на сорок сусідів.|Из растаявшего шпината вышел суп на сорок соседей.
+A Принести щось своє|Принести что-то своё|3
+~ bring*, get, grab, ive got, bread, candles, chairs + bread, candles, chairs, some, more, home, something, blankets
+= I'll run home and grab some bread and candles.|Збігаю додому по хліб і свічки.|Сбегаю домой за хлебом и свечами.
+= Hold on, I'll bring some chairs!|Зачекайте, принесу стільці!|Подождите, принесу стулья!
+> freude|jubel|Perfect! That's how a power outage becomes a block party.|Чудово! Отак із темряви виходить вуличне свято.|Отлично! Вот так из темноты выходит уличный праздник.
+~ music, guitar, song, play, sing, blankets, kids, else, need
+= Can anybody play the guitar?|Хтось грає на гітарі?|Кто-нибудь играет на гитаре?
+= What else do we need?|Що ще потрібно?|Что ещё нужно?
+> lachen|lach1|The super! Three chords, but really loud.|Доглядач будинку! Три акорди, зате гучно.|Смотритель дома! Три аккорда, зато громко.
+* Everybody brought something: bread, chairs, and a guitar with five strings.|Кожен щось приніс: хліб, стільці й гітару на п’ять струн.|Каждый что-то принёс: хлеб, стулья и гитару на пять струн.
+A Ввічливо відмовитися|Вежливо отказаться|1
+~ sorry, no thanks, have to go, cant, gotta, ate, another time, maybe later
+= Thanks, but I have to go.|Дякую, але мушу йти.|Спасибо, но мне нужно идти.
+= Sorry, I can't. Maybe later!|На жаль, не можу. Може, пізніше!|К сожалению, не могу. Может, позже!
+> |schulter|Too bad! I'll save you a bowl.|Шкода! Відставлю вам мисочку.|Жаль! Отставлю вам мисочку.
+~ sweet, nice, kind, thank*, night, evening, later, good
+= That's so sweet! Have a good night!|Дуже мило! Гарного вечора!|Очень мило! Хорошего вечера!
+> freude|wink|You, too! And don't trip in the dark.|І вам! І не спіткніться в темряві.|И вам! И не споткнитесь в темноте.
+* For anyone who couldn't stay, there was a bowl of soup waiting.|Для тих, хто не міг лишитися, чекала мисочка супу.|Для тех, кто не мог остаться, ждала мисочка супа.
+S 4
+M Let there be light! The power's back on.|Хай буде світло! Струм знову є.|Да будет свет! Ток снова есть.
+Z Two Hours Without Power: It's Never Been This Bright Here|Дві години без світла: так світло тут ще не було|Два часа без света: так светло здесь ещё не было
+z An excavator hit a power line, and the whole neighborhood went dark.|Екскаватор зачепив кабель, і весь квартал опинився в темряві.|Экскаватор задел кабель, и весь квартал оказался в темноте.
+z When the lights came back on, some people yelled, "Aw, man!"|Коли світло з’явилося, дехто вигукнув: «Ех, шкода!»|Когда свет появился, некоторые крикнули: «Эх, жаль!»

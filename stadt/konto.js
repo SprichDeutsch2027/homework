@@ -9,6 +9,8 @@ export const wer=()=>{const a=P(G('sd_acc'),null);return a&&a.nick&&a.tok?a:null
 const mx=(a,b)=>{if(a==null)return b;if(b==null)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);const A=Array.isArray(a),B=Array.isArray(b);if(A&&B)return[...new Set([...a,...b])];if(A||B||typeof a!=='object'||typeof b!=='object')return b;const o={...a};for(const k in b)o[k]=mx(o[k],b[k]);return o};
 const jeTl=f=>(a,b)=>{const o={...a};for(const k in b)o[k]=k==='de'||k==='en'?o[k]&&b[k]?f(o[k],b[k]):o[k]||b[k]:mx(o[k],b[k]);return o};
 // ряды чисел [раз, лучший счёт, …]: по местам, буквы (что узнали о жителе) — вместе
+// цепочка событий: идёт та, что свежее; счёт пройденных — больший
+const ketteM=(a,b)=>{const z=x=>Math.max(x.l||0,x.a?.t||0),n=z(b)>z(a)?b:a;return{...n,f:mx(a.f||{},b.f||{})}};
 const reihe=(a,b)=>{const o={...a};for(const k in b){const x=o[k],y=b[k];o[k]=x&&y?Array.from({length:Math.max(x.length,y.length)},(_,i)=>typeof(x[i]??y[i])==='string'?[...new Set((x[i]||'')+(y[i]||''))].join(''):Math.max(x[i]||0,y[i]||0)):x||y}return o};
 // дело недели: раскрытое важнее начатого, иначе — дело этой недели, иначе — кто дальше; раскрытые складываются. Повторный проход — как на этом устройстве (b)
 const mFall=(a,b)=>{const ok=[...new Set([...(a.ok||[]),...(b.ok||[])])],w=woche(4),da=x=>(x.ok||[]).includes(x.nr),n=a.nr!==b.nr?(a.nr===w?a:b):da(a)!==da(b)?(da(a)?a:b):!da(a)&&(a.s||0)>(b.s||0)?a:b;return{...n,ok}};
@@ -16,7 +18,7 @@ const mFall=(a,b)=>{const ok=[...new Set([...(a.ok||[]),...(b.ok||[])])],w=woche
 const mFrei=(a,b)=>{const M=new Map;for(const e of[...a,...b]){const k=e.z0+'|'+e.r,x=M.get(k);if(!x){M.set(k,e);continue}const n=(e.z||0)>(x.z||0)||(e.z||0)===(x.z||0)&&(e.k||0)>(x.k||0)?e:x,g=(e.m||0)>(x.m||0)?e:x,r={...x,...n};if(g.m){r.m=g.m;r.mz=g.mz}M.set(k,r)}const L=[...M.values()].sort((x,y)=>x.z0-y.z0);while(L.length>120)L.splice(Math.max(0,L.findIndex(e=>!e.f)),1);return L};
 // телефон героя: сообщения — вместе (одно и то же — которое с ответом), пришедшее сегодня второй раз не придёт
 const mHandy=(a,b)=>{const M=new Map;for(const e of[...(a.L||[]),...(b.L||[])]){const x=M.get(e.id);M.set(e.id,!x?e:(e.a!=null)!==(x.a!=null)?(e.a!=null?e:x):{...x,...e})}return{d:Math.max(a.d||0,b.d||0)||undefined,z:[a.z,b.z].filter(Boolean).sort()[0],r:Math.max(a.r||0,b.r||0),u:[...new Set([...(a.u||[]),...(b.u||[])])],L:[...M.values()].sort((x,y)=>x.t-y.t).slice(-160)}};
-const MK={st_handy:jeTl(mHandy),sd_miss:mx,sd_ablauf:mx,sd_nachher:mx,st_wille:mx,st_dt:mx,st_unter:jeTl(reihe),st_vorfall:mx,st_regie:mx,st_ton:mx,st_bek:jeTl(reihe),st_fall:jeTl(mFall),st_frei:jeTl(mFrei),st_lx:jeTl(reihe),st_wu:mx,st_orte:mx,st_rd:mx,st_sz:mx,st_ex:mx,st_ex2:mx,st_ex3:mx,st_ex4:mx,st_ex5:mx,st_ex6:mx};
+const MK={st_handy:jeTl(mHandy),sd_miss:mx,sd_ablauf:mx,sd_nachher:mx,st_wille:mx,st_dt:mx,st_unter:jeTl(reihe),st_kette:jeTl(ketteM),st_vorfall:mx,st_regie:mx,st_ton:mx,st_bek:jeTl(reihe),st_fall:jeTl(mFall),st_frei:jeTl(mFrei),st_lx:jeTl(reihe),st_wu:mx,st_orte:mx,st_rd:mx,st_sz:mx,st_ex:mx,st_ex2:mx,st_ex3:mx,st_ex4:mx,st_ex5:mx,st_ex6:mx};
 // «Мои фразы» у каждого ника свои (phrasen.js), поэтому в браузере их при смене ученика не трогаем
 const mk=(k,n)=>k==='st_frei'?n&&k+':'+n:k,voll=x=>x&&typeof x==='object'&&Object.keys(x).length>0;
 const mehr=n=>{const o={};for(const k in MK){const s=mk(k,n),x=s&&P(G(s),null);if(voll(x))o[k]=x}return o};
