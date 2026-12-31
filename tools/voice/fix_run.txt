@@ -1,3 +1,3 @@
 # Реплики города, новая партия
-de 8 jall
-en 8 jall
+de 19 jall
+en 19 jall
