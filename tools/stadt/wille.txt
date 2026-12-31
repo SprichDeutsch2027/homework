@@ -846,7 +846,6 @@ W paket|ein Paket abholen
 W brief|einen Brief einwerfen
 ~ brief*, postkarte*, karte + einwerf*, werf*, schick*, verschick*, abschick*, aufgeb*
 = Ich will einen Brief verschicken.|Хочу надіслати листа.|Хочу отправить письмо.
-= Ich werfe die Postkarte ein.
 > -|||Ein echter Brief! Da freut sich jemand.|Справжній лист! Хтось зрадіє.|Настоящее письмо! Кто-то обрадуется.
 % einwerfen — кинути у скриньку|einwerfen — бросить в ящик
 W medizin|ein Medikament besorgen
@@ -1094,7 +1093,6 @@ W muenze|eine Münze aufheben
 W schneeball|einen Schneeball werfen
 ~ schneeball*, schneebal*, schneeballschlacht*
 = Ich werfe einen Schneeball.|Кидаю сніжку.|Бросаю снежок.
-= Ich mache einen Schneeball.
 > -|||Volltreffer! Der Baum hat nicht einmal gezuckt.|Просто в ціль! Дерево навіть не здригнулося.|Прямо в цель! Дерево даже не вздрогнуло.
 % werfen: ich werfe, du wirfst, er wirft|werfen: ich werfe, du wirfst, er wirft
 W flocke|Schneeflocken fangen
@@ -1153,9 +1151,9 @@ W muell|etwas wegwerfen
 > -|||Da vorne ist ein Eimer. Taschentücher kommen übrigens in den Restmüll.|Он там смітник. Серветки, до речі, кидають у загальне сміття.|Вон там урна. Салфетки, кстати, бросают в общий мусор.
 % der Müll — сміття; wegwerfen: ich werfe weg|der Müll — мусор; wegwerfen: ich werfe weg
 W klopf|anklopfen
-~ klopf*, anklopf*, klingel*, klingl* + tur*, an, anklopf*, klingel*, klingl*, fenster*
+~ klopf*, anklopf* + tur*, an, anklopf*, fenster*, mal
 = Ich klopfe an die Tür.|Стукаю у двері.|Стучу в дверь.
-= Ich klingle mal.
+= Ich klopfe mal an.
 > -|||Klopf, klopf. Drinnen bellt ein kleiner, sehr mutiger Hund.|Стук-стук. Усередині гавкає маленький, дуже хоробрий пес.|Тук-тук. Внутри лает маленький, очень храбрый пёс.
 % anklopfen — постукати; klingeln — подзвонити у дзвінок|anklopfen — постучать; klingeln — позвонить в звонок
 W tueroeffn|hineingehen
@@ -2128,7 +2126,6 @@ W muenze|pick up a coin
 W schneeball|throw a snowball
 ~ snowball*
 = I throw a snowball.|Кидаю сніжку.|Бросаю снежок.
-= I'm making a snowball.
 > -|||Bull's-eye! The tree didn't even flinch.|Просто в ціль! Дерево навіть не здригнулося.|Прямо в цель! Дерево даже не вздрогнуло.
 % bull's-eye — «око бика»: влучно в центр|bull's-eye — «глаз быка»: точно в центр
 W flocke|catch snowflakes
@@ -2186,9 +2183,9 @@ W muell|throw something away
 > -|||There's a can right over there. Used tissues go in the regular trash, by the way.|Он там смітник. Серветки, до речі, кидають у загальне сміття.|Вон там урна. Салфетки, кстати, бросают в общий мусор.
 % trash, garbage — США; rubbish — Британія|trash, garbage — США; rubbish — Британия
 W klopf|knock on the door
-~ knock*, ring bell, ring the bell, doorbell*
+~ knock*
 = I knock on the door.|Стукаю у двері.|Стучу в дверь.
-= I ring the doorbell.
+= I knock a couple of times.
 > -|||Knock, knock. Inside, a small and very brave dog barks.|Стук-стук. Усередині гавкає маленький, дуже хоробрий пес.|Тук-тук. Внутри лает маленький, очень храбрый пёс.
 % Knock, knock! — так починаються американські жарти|Knock, knock! — так начинаются американские шутки
 W tueroeffn|go inside

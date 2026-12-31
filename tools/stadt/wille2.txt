@@ -1,0 +1,458 @@
+# Руки на улице: действия с вещами вблизи. Читается после wille.txt тем же bau_wille.py. Дополнительно:
+# A id|область|действия|к чему|условие      B id|действия|к чему|условие — заменить у готового намерения из wille.txt
+# условие (через пробел, все сразу): sitz steh hock · leer (руки пустые) · hand:вещь · f:метка / !f:метка (с этой вещью уже сделано)
+# действия: pov:снимок (stadt/h) laut:звук (laut.js) nimm:вещь leg mark:метка unmark:метка rieseln
+# ? условие|кто|чувство|движение|tl|uk|ru — другой ответ мира, если условие выполнено; лучше всего одно
+B sitz|sitz|bank|steh
+B aufsteh|auf||sitz/hock
+B abwisch|zu:bank pov:bank_wischen laut:papier mark:trocken|bank|steh !f:trocken
+B hock|tief:.85 kopf:-.35||steh
+B schuhe|tief:.8 kopf:-.6 pov:schuhe_binden|
+B jacke|kopf:-.4 pov:jacke_zu fx:warm|
+B schneeball|wurf:tanne leg||hand:schneeball
+B bauen|zu:mann tief:.6 pov:schneeball_formen|mann|steh
+B wunsch|zu:brunnen pov:muenze_brunnen laut:wasser zahl:1|brunnen|steh
+B muell|zu:eimer pov:muell_eimer laut:papier|eimer|steh
+B klopf|zu:laden pov:haustuer_klopfen laut:knopf|laden|steh
+B tueroeffn|zu:laden pov:tuergriff laut:tuer|laden|steh
+B stand|zu:stand pov:mandeln laut:papier zahl:1 nimm:mandeln|stand|steh leer
+B taxi|zu:taxi pov:taxi_tuer laut:tuer|taxi|steh
+B zaehl|kopf:-.45 pov:muenzen_zahlen laut:geld taler|
+B schneemann|zu:mann nick|mann|steh
+B schwaene|zu:schwan pov:schwaene|schwan|steh
+B radrep|zu:rad tief:.7 pov:reifen_druck auf ort:radwerkstatt|rad|steh
+A zuruecklehn|koerper|kopf:.22||sitz
+A beine|koerper|kopf:-.25||sitz
+A absetz|koerper|kopf:-.4 laut:papier||sitz
+A sitzgucken|blick|um||sitz
+A schneenehm|winter|tief:.6 kopf:-.5 pov:schneeball_formen nimm:schneeball auf||steh leer
+A schneefallen|winter|kopf:-.4 leg||hand:schneeball
+A schneemal|winter|tief:.75 kopf:-.6 pov:schnee_gesicht auf||steh
+A nasean|ding|zu:mann pov:moehre_nase mark:nase|mann|steh !f:nase
+A hauch|ding|zu:laden pov:herz_scheibe|laden|steh
+A platt|blick|zu:laden pov:schaufenster|laden|steh
+A klingel|ding|zu:laden pov:haustuer_klingel laut:klingel|laden|steh
+A offenbis|blick|zu:laden kopf:-.05|laden|steh
+A punsch|ding|zu:stand pov:becher_heiss zahl:1 nimm:becher|stand|steh leer
+A schluck|ding|kopf:-.2 pov:becher_heiss fx:warm||hand:becher
+A becherzur|geld|zu:stand laut:geld leg taler|stand|hand:becher
+A mandelnessen|ding|kopf:-.2 pov:mandeln||hand:mandeln
+A mandelnanbiet|leute|leg|person|hand:mandeln
+A eistipp|ding|zu:brunnen laut:glas|brunnen|steh
+A einwerf|ding|zu:briefkasten pov:brief_einwerfen laut:papier mark:drin|briefkasten|steh !f:drin
+A leerung|blick|zu:briefkasten kopf:-.1|briefkasten|steh
+A radklingel|ding|zu:rad pov:radklingel laut:klingel|rad|steh
+A reifen|ding|zu:rad tief:.7 pov:reifen_druck auf|rad|steh
+A abschliess|ding|zu:rad laut:schloss mark:zu|rad|steh !f:zu
+A aufschliess|ding|zu:rad laut:schloss unmark:zu|rad|steh f:zu
+A rinde|ding|zu:baum pov:rinde|baum|steh
+A ast|winter|zu:baum pov:ast_schuetteln rieseln|baum|steh
+A kugel|ding|zu:tanne pov:christbaumkugel laut:glas|tanne|steh
+A nadel|ding|zu:tanne kopf:-.05|tanne|steh
+A ampeldruck|ding|zu:ampel pov:ampel_knopf laut:piep mark:gruen|ampel|steh !f:gruen
+A ampelgeh|weg|vor:8:2 unmark:gruen|ampel|steh f:gruen
+A fahrplan|blick|zu:halt pov:fahrplan_finger|halt|steh
+A anstell|weg|zu:halt|halt|steh
+A herwink|ding|blick:taxi|taxi|steh
+A zettel|ding|zu:plakat pov:zettel_abreissen laut:papier|plakat|steh
+A stein|ding|zu:fluss pov:stein_huepfen laut:wasser|fluss|steh
+A gelaender|koerper|zu:fluss kopf:-.15|fluss|steh
+TL de
+S leer|Deine Hände sind leer. Hol dir erst etwas!|Руки порожні. Спершу візьми щось!|Руки пустые. Сначала возьми что-нибудь!
+S voll|Du hast doch die Hände voll!|Але ж руки зайняті!|Но ведь руки заняты!
+W zuruecklehn|sich zurücklehnen
+~ lehn* zuruck, zurucklehn*, anlehn*, mach* mir gemutlich, mach* es mir bequem
+= Ich lehne mich zurück.|Відкидаюся на спинку.|Откидываюсь на спинку.
+= Ich mache es mir bequem.
+> -|||So hört man die Stadt am besten: Schritte, Lachen, eine Straßenbahn.|Так місто чути найкраще: кроки, сміх, трамвай.|Так город слышно лучше всего: шаги, смех, трамвай.
+% sich zurücklehnen — відкинутися назад; sich anlehnen — спертися на щось|sich zurücklehnen — откинуться назад; sich anlehnen — опереться на что-то
+W beine|die Beine übereinanderschlagen
+~ bein* ubereinander*, uberschlag* bein*
+= Ich schlage die Beine übereinander.|Закидаю ногу на ногу.|Кладу ногу на ногу.
+> -|||Sehr elegant. Fehlt nur noch eine Zeitung.|Дуже елегантно. Бракує лише газети.|Очень элегантно. Не хватает только газеты.
+% übereinander — одне на одне; aufeinander warten — чекати одне на одного|übereinander — друг на друга; aufeinander warten — ждать друг друга
+W absetz|die Tasche abstellen
+~ tasche*, rucksack*, tute* + abstell*, stell* ab, stell* neben, leg* neben, setz* ab
+= Ich stelle meine Tasche neben mir ab.|Ставлю сумку поруч із собою.|Ставлю сумку рядом с собой.
+> -|||Aber nicht vergessen! Das Fundbüro kennt schon viele Taschen.|Тільки не забудь! Бюро знахідок уже знає багато сумок.|Только не забудь! Бюро находок уже знает много сумок.
+% stellen — поставити; stehen — стояти. Die Tasche steht neben mir|stellen — поставить; stehen — стоять. Die Tasche steht neben mir
+W sitzgucken|sitzen bleiben
+~ bleib* noch ein bisschen sitz*, bleib* noch sitz*, bleib* sitz*, sitzen bleib*
+= Ich bleibe noch ein bisschen sitzen.|Ще трохи посиджу.|Ещё немного посижу.
+> -|||Gute Idee. Niemand hat es hier eilig, außer der Taube.|Гарна думка. Тут ніхто не поспішає, хіба що голуб.|Хорошая мысль. Здесь никто не спешит, разве что голубь.
+% sitzen bleiben — не вставати; у школі — лишитися на другий рік|sitzen bleiben — не вставать; в школе — остаться на второй год
+W schneenehm|Schnee in die Hand nehmen
+~ handvoll schnee*, nehm* schnee*, schnee* hand, form* schneeball*, mach* schneeball*, knet* schneeball*
+= Ich nehme eine Handvoll Schnee und forme einen Ball.|Беру жменю снігу й ліплю сніжку.|Беру горсть снега и леплю снежок.
+= Ich forme einen Schneeball.
+> -|||Er ist rund, fest und eiskalt. Und jetzt? Wohin damit?|Вона кругла, тверда й крижана. І що тепер? Куди її?|Он круглый, твёрдый и ледяной. И что теперь? Куда его?
+% eine Handvoll — жменя; formen — надавати форми, ліпити|eine Handvoll — горсть; formen — придавать форму, лепить
+W schneefallen|den Schneeball fallen lassen
+~ lass* fallen, lass* schneeball*, werf* nicht, leg* schneeball* weg
+= Ich lasse den Schneeball fallen.|Кидаю сніжку просто на землю.|Роняю снежок на землю.
+> -|||Plopp. Friede auf Erden.|Плюх. Мир на землі.|Плюх. Мир на земле.
+% fallen lassen — випустити з рук; hinwerfen — кинути|fallen lassen — выпустить из рук; hinwerfen — бросить
+W schneemal|in den Schnee malen
+~ namen in den schnee, mal* schnee*, zeichn* schnee*, schreib* schnee*, gesicht in den schnee
+= Ich male ein Gesicht in den Schnee.|Малюю личко на снігу.|Рисую рожицу на снегу.
+= Ich schreibe meinen Namen in den Schnee.
+> -|||Es lächelt. Bis morgen früh, dann kommt der Schneepflug.|Воно усміхається. До ранку, потім приїде снігоочисник.|Она улыбается. До утра, потом приедет снегоуборщик.
+% in den Schnee malen — куди? Akkusativ; im Schnee liegen — де?|in den Schnee malen — куда? Akkusativ; im Schnee liegen — где?
+W nasean|die Nase wieder anstecken
+~ nase*, karotte*, mohre* + steck*, ansteck*, mach*, geb*, reparier*, setz*
+= Ich stecke dem Schneemann die Nase wieder an.|Повертаю сніговикові його ніс.|Возвращаю снеговику его нос.
+> -|||Jetzt kann er wieder riechen: gebrannte Mandeln, eindeutig.|Тепер він знову чує запах: смажений мигдаль, точно.|Теперь он снова чувствует запах: жареный миндаль, точно.
+% anstecken — прикріпити; а ще — заразити: Er hat mich angesteckt|anstecken — прикрепить; а ещё — заразить: Er hat mich angesteckt
+W hauch|die Scheibe anhauchen
+~ hauch*, atm* scheibe*, herz* + scheibe*, fenster*, glas*
+= Ich hauche die Scheibe an und male ein Herz.|Дихаю на шибку й малюю серце.|Дышу на стекло и рисую сердце.
+> -|||Drinnen sieht eine Verkäuferin das Herz und lacht.|Усередині продавчиня бачить серце й сміється.|Внутри продавщица видит сердце и смеётся.
+% die Scheibe — шибка; а ще — скибка: eine Scheibe Brot|die Scheibe — стекло; а ещё — ломтик: eine Scheibe Brot
+W platt|sich die Nase platt drücken
+~ nase* platt, druck* nase*, schau* hinein, guck* hinein, schau* rein, guck* rein, blick* hinein
+= Ich drücke mir die Nase an der Scheibe platt.|Притуляюся носом до вітрини.|Прижимаюсь носом к витрине.
+= Ich schaue mal rein.
+> -|||Eine Eisenbahn, ein Bär mit Brille und ein Preisschild. Autsch.|Залізниця, ведмідь в окулярах і цінник. Ой.|Железная дорога, медведь в очках и ценник. Ой.
+% platt — плаский; Ich bin platt! — «нічого собі!» або «зовсім без сил»|platt — плоский; Ich bin platt! — «я в шоке» или «совсем без сил»
+W klingel|klingeln
+~ klingel*, klingl* + tur*, laden*, mal, haus*, an
+= Ich klingle an der Tür.|Дзвоню у двері.|Звоню в дверь.
+> -|||Ding-dong. Oben geht ein Fenster auf: Moment, ich komme!|Дінь-дон. Нагорі відчиняється вікно: хвилинку, іду!|Динь-дон. Наверху открывается окно: минутку, иду!
+% an der Tür klingeln — подзвонити у двері; anrufen — телефонувати|an der Tür klingeln — позвонить в дверь; anrufen — звонить по телефону
+W offenbis|nach den Öffnungszeiten schauen
+~ offnungszeit*, wie lange offen, wann offen, wann schliess*, hat offen, geoffnet, wann macht zu
+= Wie lange hat der Laden heute offen?|До котрої магазин сьогодні відчинений?|До скольки магазин сегодня открыт?
+= Ich schaue nach den Öffnungszeiten.
+> -|||Am einunddreißigsten Dezember nur bis vierzehn Uhr. Sonntags zu.|Тридцять першого грудня лише до чотирнадцятої. У неділю зачинено.|Тридцать первого декабря только до четырнадцати. В воскресенье закрыто.
+% offen haben — бути відчиненим; offen lassen — лишити відчиненим|offen haben — быть открытым; offen lassen — оставить открытым
+W punsch|einen Punsch bestellen
+~ punsch*, apfelpunsch*, gluhwein*, kakao*, heissen tee, etwas heisses + nehm*, bestell*, bitte, hatt* gern, mocht*, kauf*
+= Einen heißen Apfelpunsch, bitte!|Гарячий яблучний пунш, будь ласка!|Горячий яблочный пунш, пожалуйста!
+= Ich bestelle einen Punsch.
+> -|||Der Becher dampft. Zwei Euro davon sind Pfand für die Tasse.|Горнятко парує. Два євро з ціни — застава за чашку.|От кружки идёт пар. Два евро из цены — залог за кружку.
+% das Pfand — застава, яку повернуть; der Pfand — неправильно|das Pfand — залог, который вернут; der Pfand — неправильно
+W schluck|einen Schluck trinken
+~ schluck*, trink* + punsch*, einen, mal, becher*, tee, erst, vorsichtig
+= Ich puste und trinke einen Schluck.|Дмухаю й роблю ковток.|Дую и делаю глоток.
+= Ich trinke einen Schluck Punsch.
+> -|||Apfel, Zimt und Nelken. Bis in die Zehen wird es warm.|Яблуко, кориця й гвоздика. Тепло аж до пальців ніг.|Яблоко, корица и гвоздика. Тепло до самых пальцев ног.
+% ein Schluck — ковток; ein Schluckauf — гикавка|ein Schluck — глоток; ein Schluckauf — икота
+W becherzur|den Becher zurückgeben
+~ becher*, tasse*, pfand* + zuruck*, zuruckgeb*, zuruckbring*, geb*, bring*
+= Ich gebe den Becher zurück und bekomme mein Pfand.|Повертаю горнятко й забираю заставу.|Возвращаю кружку и забираю залог.
+> -|||Klimper! Zwei Euro. Manche nehmen die Tasse lieber mit nach Hause.|Дзень! Два євро. Дехто краще забере горнятко додому.|Дзынь! Два евро. Некоторые лучше заберут кружку домой.
+% zurückgeben — віддати назад; zurückbringen — віднести назад|zurückgeben — отдать обратно; zurückbringen — отнести обратно
+W mandelnessen|gebrannte Mandeln essen
+~ ess* mandel*, probier* mandel*, nasch*, knabber*, iss mandel*
+= Ich knabbere gebrannte Mandeln.|Гризу смажений мигдаль.|Грызу жареный миндаль.
+> -|||Heiß, süß, klebrig. Die Finger freuen sich auch.|Гарячий, солодкий, липкий. Пальцям теж смачно.|Горячий, сладкий, липкий. Пальцам тоже вкусно.
+% knabbern — гризти потроху; kauen — жувати; beißen — кусати|knabbern — грызть понемногу; kauen — жевать; beißen — кусать
+W mandelnanbiet|jemandem etwas anbieten
+~ ein paar mandeln, mandel* probier*, auch mandel*, von meinen mandeln, auch welche + mocht*, wollen, probier*, nehm*, gern
+= Möchten Sie auch ein paar Mandeln?|Хочете теж трохи мигдалю?|Хотите тоже немного миндаля?
+> P|freude|ja|Oh, da sag ich nicht nein! Danke, das ist lieb.|О, не відмовлюся! Дякую, дуже мило.|О, не откажусь! Спасибо, очень мило.
+% ein paar — кілька; ein Paar — пара: ein Paar Schuhe|ein paar — несколько; ein Paar — пара: ein Paar Schuhe
+W eistipp|aufs Eis tippen
+~ eis, wasser + tipp*, fass*, fuhl*, beruhr*, klopf*, pruf*
+= Ich tippe mit dem Finger aufs Eis.|Торкаюся пальцем криги.|Трогаю пальцем лёд.
+> -|||Knack. Dünn wie Glas. Darunter glitzern viele kleine Wünsche.|Хрусь. Тонка, як скло. Під нею блищить багато маленьких бажань.|Хрусь. Тонкий, как стекло. Под ним блестит много маленьких желаний.
+% tippen — легенько торкнутися; а ще — друкувати й вгадувати|tippen — легонько коснуться; а ещё — печатать и угадывать
+W einwerf|einen Brief einwerfen
+~ brief*, karte*, postkarte* + einwerf*, werf* ein, steck* briefkasten*, steck* hinein, in den briefkasten
+= Ich werfe den Brief ein.|Кидаю лист у скриньку.|Бросаю письмо в ящик.
+= Ich stecke die Karte in den Briefkasten.
+> -|||Klapp. Hoffentlich klebt eine Marke drauf!|Клац. Сподіваюся, марка на ньому є!|Щёлк. Надеюсь, марка на нём есть!
+% einen Brief einwerfen — кинути в скриньку; werfen — кидати|einen Brief einwerfen — опустить в ящик; werfen — бросать
+W leerung|die Leerung nachsehen
+~ geleert, leerung*, wann geleert, wann abgeholt, wann holt
+= Wann wird der Briefkasten geleert?|Коли зі скриньки забирають пошту?|Когда из ящика забирают почту?
+> -|||Auf dem Schild steht: Montag bis Freitag um siebzehn Uhr.|На табличці написано: з понеділка до п’ятниці о сімнадцятій.|На табличке написано: с понедельника по пятницу в семнадцать.
+% leeren — спорожнити; lehren — навчати. Звучить майже однаково|leeren — опустошить; lehren — обучать. Звучит почти одинаково
+W radklingel|mit der Fahrradklingel klingeln
+~ fahrradklingel*, radklingel*, klingel* rad*, klingl* rad*
+= Ich klingle mal mit der Fahrradklingel.|Дзеленькаю велосипедним дзвінком.|Дзинькаю велосипедным звонком.
+> -|||Kling, kling! Eine Taube macht sofort Platz.|Дзинь-дзинь! Голуб одразу дає дорогу.|Дзинь-дзинь! Голубь сразу уступает дорогу.
+% die Klingel — дзвінок; klingeln — дзвонити; klingen — звучати|die Klingel — звонок; klingeln — звонить; klingen — звучать
+W reifen|die Reifen prüfen
+~ reifen*, luft + pruf*, druck*, genug, schau*, test*, fuhl*
+= Ich prüfe, ob der Reifen noch genug Luft hat.|Перевіряю, чи досить у шині повітря.|Проверяю, хватает ли в шине воздуха.
+= Ich drücke mal auf den Reifen.
+> -|||Hart wie Stein. Damit kommt man bis ans Meer.|Тверда, як камінь. Такою доїдеш до моря.|Твёрдая, как камень. На такой доедешь до моря.
+% prüfen, ob … — перевірити, чи…: дієслово в кінці|prüfen, ob … — проверить, …ли: глагол в конце
+W abschliess|das Rad abschließen
+~ rad*, fahrrad* + abschliess*, schliess* ab, schloss*
+= Ich schließe das Rad ab.|Замикаю велосипед на замок.|Пристёгиваю велосипед на замок.
+> -|||Klick. Sicher ist sicher.|Клац. Береженого бог береже.|Щёлк. Бережёного бог бережёт.
+% abschließen — замкнути; а ще — завершити: das Studium abschließen|abschließen — запереть; а ещё — закончить: das Studium abschließen
+W aufschliess|das Rad aufschließen
+~ rad*, fahrrad* + aufschliess*, schliess* auf, schloss* auf
+= Ich schließe das Rad wieder auf.|Знову відмикаю велосипед.|Снова отстёгиваю велосипед.
+> -|||Klick. Der Schlüssel klemmt ein bisschen, aber es geht.|Клац. Ключ трохи заїдає, але йде.|Щёлк. Ключ немного заедает, но идёт.
+% aufschließen — відімкнути ключем; aufmachen — просто відчинити|aufschließen — отпереть ключом; aufmachen — просто открыть
+W rinde|die Rinde anfassen
+~ rinde*, baum* + leg* hand, fass*, fuhl*, beruhr*, hand auf, umarm*
+= Ich lege die Hand auf die Rinde.|Кладу долоню на кору.|Кладу ладонь на кору.
+= Ich fasse den Baum an.
+> -|||Rau und kalt. Jemand hat vor Jahren ein A hineingeritzt.|Шорстка й холодна. Хтось колись вирізав на ній літеру А.|Шершавая и холодная. Кто-то когда-то вырезал на ней букву А.
+% rau — шорсткий; glatt — гладкий, а взимку ще й слизький|rau — шершавый; glatt — гладкий, а зимой ещё и скользкий
+W ast|am Ast rütteln
+~ ast*, zweig* + schuttel*, schuttl*, ruttel*, ruttl*, zieh*, wackel*
+= Ich rüttle am Ast.|Трушу гілку.|Трясу ветку.
+= Ich schüttle den Ast.
+> -|||Wusch! Der ganze Schnee landet im Kragen. Selbst schuld.|Шух! Увесь сніг летить за комір. Що ж, самі напросилися.|Шух! Весь снег летит за воротник. Что ж, сами напросились.
+% am Ast rütteln — смикати гілку; aufrütteln — розворушити|am Ast rütteln — дёргать ветку; aufrütteln — растормошить
+W kugel|eine Kugel antippen
+~ kugel*, christbaumkugel*, weihnachtskugel* + tipp*, stups*, fass*, beruhr*, dreh*
+= Ich stupse eine Christbaumkugel an.|Легенько штовхаю ялинкову кульку.|Легонько толкаю ёлочный шар.
+> -|||Pling! Darin spiegelt sich der ganze Platz, nur viel runder.|Дзень! У ній відбивається вся площа, тільки набагато кругліша.|Дзынь! В нём отражается вся площадь, только гораздо круглее.
+% anstupsen — легенько штовхнути; stoßen — штовхнути сильно|anstupsen — легонько толкнуть; stoßen — толкнуть сильно
+W nadel|an den Nadeln riechen
+~ riech*, schnupper*, duft*, riecht + tanne*, nadel*, baum*, mal, gut
+= Ich rieche an den Tannennadeln.|Нюхаю ялинові голки.|Нюхаю еловые иголки.
+> -|||Harz, Winter und ein bisschen Lebkuchen.|Смола, зима й трохи пряників.|Смола, зима и немного пряников.
+% an etwas riechen — нюхати щось; nach etwas riechen — пахнути чимось|an etwas riechen — нюхать что-то; nach etwas riechen — пахнуть чем-то
+W ampeldruck|auf den Knopf drücken
+~ knopf*, ampel*, taste* + druck*
+= Ich drücke auf den Knopf an der Ampel.|Натискаю кнопку на світлофорі.|Нажимаю кнопку на светофоре.
+> -|||Es tickt. Rot. Immer noch rot. Und jetzt: grün!|Цокає. Червоне. Досі червоне. І ось: зелене!|Тикает. Красный. Всё ещё красный. И вот: зелёный!
+% auf den Knopf drücken — натиснути; die Daumen drücken — тримати кулаки|auf den Knopf drücken — нажать; die Daumen drücken — держать кулаки
+W ampelgeh|bei Grün gehen
+~ grun + geh*, ruber, uberquer*, los, los geht
+= Es ist grün, ich gehe rüber.|Зелене, переходжу.|Зелёный, перехожу.
+> -|||Links und rechts schaut man trotzdem. Kinder sehen zu!|Ліворуч і праворуч дивляться все одно. Діти бачать!|Налево и направо всё равно смотрят. Дети видят!
+% bei Grün — на зелене світло; bei Rot stehen — стояти на червоне|bei Grün — на зелёный свет; bei Rot stehen — стоять на красный
+W fahrplan|auf den Fahrplan schauen
+~ fahrplan*, wann kommt bahn*, wann kommt nachste*, wann fahrt nachste*, abfahrt*
+= Ich schaue auf den Fahrplan.|Дивлюся розклад.|Смотрю расписание.
+= Wann kommt die nächste Bahn?
+> -|||Feiertagsfahrplan: alle zwanzig Minuten. Die nächste kommt gleich.|Святковий розклад: кожні двадцять хвилин. Наступний скоро буде.|Праздничное расписание: каждые двадцать минут. Следующий скоро будет.
+% der Fahrplan — розклад транспорту; der Stundenplan — розклад уроків|der Fahrplan — расписание транспорта; der Stundenplan — расписание уроков
+W anstell|sich anstellen
+~ stell* mich hinten an, stell* mich an, mich anstellen, in die schlange, hinten anstell*, reih* mich ein, ende der schlange
+= Ich stelle mich hinten an.|Стаю в кінець черги.|Встаю в конец очереди.
+> -|||Vor Ihnen stehen eine Oma, ein Dackel und viel Geduld.|Попереду бабуся, такса й багато терпіння.|Впереди бабушка, такса и много терпения.
+% sich anstellen — стати в чергу; Stell dich nicht so an! — не вередуй!|sich anstellen — встать в очередь; Stell dich nicht so an! — не капризничай!
+W herwink|ein Taxi heranwinken
+~ taxi* + wink*, heranwink*, herwink*, ruf*, heb* hand
+= Ich winke ein Taxi heran.|Махаю таксі, щоб підʼїхало.|Машу такси, чтобы подъехало.
+> -|||Der Fahrer blinkt, nickt und fährt das Fenster herunter.|Водій блимає, киває й опускає вікно.|Водитель мигает, кивает и опускает окно.
+% heranwinken — підкликати жестом; abwinken — відмахнутися|heranwinken — подозвать жестом; abwinken — отмахнуться
+W zettel|einen Zettel abreißen
+~ zettel*, nummer*, streifen* + abreiss*, reiss* ab, reiss* mir, nehm*
+= Ich reiße mir einen Zettel ab.|Відриваю собі папірець із номером.|Отрываю себе бумажку с номером.
+> -|||Klavierunterricht, auch für Menschen ohne Klavier.|Уроки піаніно, навіть для людей без піаніно.|Уроки фортепиано, даже для людей без фортепиано.
+% abreißen — відірвати; а ще — знести будинок|abreißen — оторвать; а ещё — снести дом
+W stein|einen Stein hüpfen lassen
+~ stein* + hupf*, werf*, wasser, fluss*, spring*
+= Ich lasse einen Stein übers Wasser hüpfen.|Пускаю камінчик по воді.|Пускаю камешек по воде.
+= Ich werfe einen Stein ins Wasser.
+> -|||Eins, zwei, drei, vier … platsch! Fast ein Rekord.|Раз, два, три, чотири… плюх! Майже рекорд.|Раз, два, три, четыре… плюх! Почти рекорд.
+% hüpfen lassen — змусити стрибати: lassen + дієслово|hüpfen lassen — заставить прыгать: lassen + глагол
+W gelaender|sich aufs Geländer stützen
+~ gelander*, brucke* + stutz*, lehn*, halt* fest, stell*
+= Ich stütze mich aufs Geländer.|Спираюся на поручень.|Опираюсь на перила.
+> -|||Das Wasser zieht ruhig vorbei. Es riecht nach Schnee und Diesel.|Вода спокійно тече повз. Пахне снігом і дизелем.|Вода спокойно течёт мимо. Пахнет снегом и дизелем.
+% sich stützen auf + Akkusativ — спиратися на щось|sich stützen auf + Akkusativ — опираться на что-то
+? sitz|!f:trocken|-|||Uff, nass! Der Schnee war noch drauf. Nächstes Mal erst abwischen.|Ой, мокро! Там ще лежав сніг. Наступного разу спершу змети.|Ой, мокро! Там ещё лежал снег. В следующий раз сначала смахни.
+? aufsteh|sitz|-|||Die Knie knacken, aber sie halten.|Коліна хрустять, але тримають.|Колени хрустят, но держат.
+? schneeball|hand:schneeball|-|||Volltreffer! Von oben rieselt es weiß.|Точно в ціль! Згори сиплеться біле.|Точно в цель! Сверху сыплется белое.
+TL en
+S leer|Your hands are empty. Grab something first!|Руки порожні. Спершу візьми щось!|Руки пустые. Сначала возьми что-нибудь!
+S voll|But your hands are full!|Але ж руки зайняті!|Но ведь руки заняты!
+W zuruecklehn|lean back
+~ lean* back, get* comfortable, sit* back, make myself comfortable
+= I lean back and relax.|Відкидаюся на спинку.|Откидываюсь на спинку.
+= I'm getting comfortable.
+> -|||This is how you hear a city best: footsteps, laughter, a streetcar.|Так місто чути найкраще: кроки, сміх, трамвай.|Так город слышно лучше всего: шаги, смех, трамвай.
+% lean back — відкинутися; lean on — спертися на когось чи щось|lean back — откинуться; lean on — опереться на кого-то или что-то
+W beine|cross your legs
+~ cross* legs, cross* my legs
+= I cross my legs.|Закидаю ногу на ногу.|Кладу ногу на ногу.
+> -|||Very elegant. All you need now is a newspaper.|Дуже елегантно. Бракує лише газети.|Очень элегантно. Не хватает только газеты.
+% cross your legs — нога на ногу; cross your fingers — схрестити пальці на удачу|cross your legs — нога на ногу; cross your fingers — скрестить пальцы на удачу
+W absetz|put your bag down
+~ bag, backpack, bags + put* down, set* down, put* next to, set* next to
+= I set my bag down next to me.|Ставлю сумку поруч із собою.|Ставлю сумку рядом с собой.
+> -|||Don't forget it! The lost and found has plenty already.|Тільки не забудь! У бюро знахідок їх уже вистачає.|Только не забудь! В бюро находок их уже хватает.
+% set down — обережно поставити; put down — покласти, а ще принизити|set down — аккуратно поставить; put down — положить, а ещё унизить
+W sitzgucken|stay seated
+~ sit here for a little longer, sit here*, stay seated, keep sitting, sit for a while
+= I'll sit here for a little longer.|Ще трохи посиджу.|Ещё немного посижу.
+> -|||Good idea. Nobody's in a hurry here except that pigeon.|Гарна думка. Тут ніхто не поспішає, хіба що голуб.|Хорошая мысль. Здесь никто не спешит, разве что голубь.
+% a little longer — ще трохи; a little — трохи; little — мало|a little longer — ещё немного; a little — немного; little — мало
+W schneenehm|scoop up some snow
+~ scoop* snow, grab* snow, handful of snow, mak* a snowball, pack* snowball, pick* up snow
+= I scoop up some snow and pack a snowball.|Зачерпую сніг і ліплю сніжку.|Зачерпываю снег и леплю снежок.
+= I'm making a snowball.
+> -|||It's round, hard, and freezing. Now what? Who's the target?|Вона кругла, тверда й крижана. І що тепер? Хто ціль?|Он круглый, твёрдый и ледяной. И что теперь? Кто цель?
+% scoop up — зачерпнути; pack — утрамбувати: pack a snowball|scoop up — зачерпнуть; pack — утрамбовать: pack a snowball
+W schneefallen|drop the snowball
+~ drop* snowball, drop* it, let go
+= I drop the snowball.|Кидаю сніжку просто на землю.|Роняю снежок на землю.
+> -|||Plop. Peace on earth.|Плюх. Мир на землі.|Плюх. Мир на земле.
+% drop — впустити; drop off — завезти, висадити|drop — уронить; drop off — завезти, высадить
+W schneemal|draw in the snow
+~ name in the snow, draw* snow, writ* snow, paint* snow, face in the snow
+= I draw a face in the snow.|Малюю личко на снігу.|Рисую рожицу на снегу.
+= I'm writing my name in the snow.
+> -|||It's smiling. Until tomorrow morning, when the snowplow comes.|Воно усміхається. До ранку, поки не приїде снігоочисник.|Она улыбается. До утра, пока не приедет снегоуборщик.
+% draw — малювати олівцем чи пальцем; paint — фарбами|draw — рисовать карандашом или пальцем; paint — красками
+W nasean|stick the nose back on
+~ nose, carrot + stick*, put*, fix*, push*
+= I stick the snowman's nose back on.|Повертаю сніговикові його ніс.|Возвращаю снеговику его нос.
+> -|||Now he can smell again: roasted almonds, no doubt.|Тепер він знову чує запах: смажений мигдаль, точно.|Теперь он снова чувствует запах: жареный миндаль, точно.
+% stick on — приліпити; stick — ще й палиця: a carrot and stick|stick on — прилепить; stick — ещё и палка: carrot and stick
+W hauch|breathe on the glass
+~ breathe* glass, breathe* window, draw* heart, fog* glass, fog* window, fog* up
+= I breathe on the glass and draw a heart.|Дихаю на шибку й малюю серце.|Дышу на стекло и рисую сердце.
+> -|||Inside, a clerk sees the heart and laughs.|Усередині продавчиня бачить серце й сміється.|Внутри продавщица видит сердце и смеётся.
+% breathe [бриз] — дихати; breath [брес] — подих|breathe [бриз] — дышать; breath [брес] — дыхание
+W platt|peek inside
+~ peek* inside, peek*, peer* inside, nose against, nose on
+= I press my nose against the glass and peek inside.|Притуляюся носом до вітрини й зазираю.|Прижимаюсь носом к витрине и заглядываю.
+= Let me peek inside.
+> -|||A toy train, a bear with glasses, and a price tag. Ouch.|Іграшковий потяг, ведмідь в окулярах і цінник. Ой.|Игрушечный поезд, медведь в очках и ценник. Ой.
+% peek — зазирнути крадькома; look — просто дивитися|peek — заглянуть украдкой; look — просто смотреть
+W klingel|ring the doorbell
+~ ring* doorbell, press* doorbell, doorbell
+= I'm ringing the doorbell now.|Дзвоню у двері.|Звоню в дверь.
+> -|||Ding-dong. A window opens upstairs: Just a sec, I'm coming!|Дінь-дон. Нагорі відчиняється вікно: секунду, іду!|Динь-дон. Наверху открывается окно: секунду, иду!
+% ring the doorbell — подзвонити у двері; call — телефонувати|ring the doorbell — позвонить в дверь; call — звонить по телефону
+W offenbis|check the store hours
+~ how late open, open until, store hours, opening hours, when close, what time close, when does close
+= How late is the store open today?|До котрої магазин сьогодні відчинений?|До скольки магазин сегодня открыт?
+= Let me check the store hours.
+> -|||On New Year's Eve, only until two in the afternoon.|Напередодні Нового року лише до другої дня.|Накануне Нового года только до двух часов дня.
+% How late are you open? — до котрої; How early …? — відколи|How late are you open? — до скольки; How early …? — со скольки
+W punsch|order a hot drink
+~ cider, hot chocolate, something hot, punch, hot drink + get, have, like, please, order*, buy, take
+= Can I get a hot apple cider, please?|Можна гарячий яблучний сидр, будь ласка?|Можно горячий яблочный сидр, пожалуйста?
+= I'll have a hot chocolate.
+> -|||The mug is steaming. Two dollars of that is a deposit.|Горнятко парує. Два долари з ціни — застава.|От кружки идёт пар. Два доллара из цены — залог.
+% apple cider у США — без алкоголю; hard cider — з алкоголем|apple cider в США — без алкоголя; hard cider — с алкоголем
+W schluck|take a sip
+~ sip*, drink* cider, drink* chocolate, drink* it, blow* on
+= I blow on it and take a sip.|Дмухаю й роблю ковток.|Дую и делаю глоток.
+= I take a sip.
+> -|||Apple, cinnamon, cloves. You can feel it in your toes.|Яблуко, кориця, гвоздика. Тепло аж до пальців ніг.|Яблоко, корица, гвоздика. Тепло до самых пальцев ног.
+% a sip — маленький ковток; a gulp — великий|a sip — маленький глоток; a gulp — большой
+W becherzur|return the mug
+~ mug, cup, deposit + return*, give back, bring back, get back, back
+= I return the mug and get my deposit back.|Повертаю горнятко й забираю заставу.|Возвращаю кружку и забираю залог.
+> -|||Clink! Two dollars. Some people would rather keep the mug.|Дзень! Два долари. Дехто волів би лишити горнятко собі.|Дзынь! Два доллара. Некоторые предпочли бы оставить кружку.
+% get back — отримати назад, а ще повернутися|get back — получить обратно, а ещё вернуться
+W mandelnessen|munch on almonds
+~ munch*, snack* on, eat* almond*, eat* nuts, try* almond*
+= I munch on some roasted almonds.|Гризу смажений мигдаль.|Грызу жареный миндаль.
+> -|||Hot, sweet, sticky. Your fingers are happy too.|Гарячий, солодкий, липкий. Пальцям теж смачно.|Горячий, сладкий, липкий. Пальцам тоже вкусно.
+% munch on — смачно жувати; snack on — перекусити|munch on — с аппетитом жевать; snack on — перекусить
+W mandelnanbiet|offer someone something
+~ want some, care for some, would you like, have some, try some, help yourself
+= Would you like some almonds?|Хочете трохи мигдалю?|Хотите немного миндаля?
+> P|freude|ja|Oh, don't mind if I do! Thank you, that's sweet.|О, не відмовлюся! Дякую, дуже мило.|О, не откажусь! Спасибо, очень мило.
+% some у пропозиції: Would you like some …?, а не any|some в предложении: Would you like some …?, а не any
+W eistipp|tap the ice
+~ ice, frozen + tap*, touch*, poke*, feel*
+= I tap the ice with my finger.|Торкаюся пальцем криги.|Трогаю пальцем лёд.
+> -|||Crack. Thin as glass. Lots of little wishes glitter underneath.|Хрусь. Тонка, як скло. Під нею блищить багато маленьких бажань.|Хрусь. Тонкий, как стекло. Под ним блестит много маленьких желаний.
+% on thin ice — на тонкій кризі, у ризикованому становищі|on thin ice — на тонком льду, в рискованном положении
+W einwerf|drop a letter in the mailbox
+~ letter, card, postcard + drop*, mailbox, put* in, slip*
+= I drop the letter in the mailbox.|Кидаю лист у скриньку.|Бросаю письмо в ящик.
+= I'm putting the card in the mailbox.
+> -|||Clank. Hopefully there's a stamp on it!|Клац. Сподіваюся, марка на ньому є!|Щёлк. Надеюсь, марка на нём есть!
+% mailbox — і вуличний, і домашній; mail — пошта|mailbox — и уличный, и домашний; mail — почта
+W leerung|check the pickup time
+~ when picked up, pickup time, pick* up mail, next pickup
+= When does the mail get picked up?|Коли зі скриньки забирають пошту?|Когда из ящика забирают почту?
+> -|||The label says: Monday through Friday at five.|На наліпці написано: з понеділка до п’ятниці о п’ятій.|На наклейке написано: с понедельника по пятницу в пять.
+% pick up — забрати; а ще — підняти, вивчити на льоту|pick up — забрать; а ещё — поднять, научиться на лету
+W radklingel|ring the bike bell
+~ ring* the bike bell, bike bell, bicycle bell, ring* bike*
+= I ring the bike bell.|Дзеленькаю велосипедним дзвінком.|Дзинькаю велосипедным звонком.
+> -|||Ding, ding! A pigeon gets out of the way immediately.|Дзинь-дзинь! Голуб одразу дає дорогу.|Дзинь-дзинь! Голубь сразу уступает дорогу.
+% ring a bell — дзвонити; That rings a bell — щось знайоме|ring a bell — звонить; That rings a bell — что-то знакомое
+W reifen|check the tires
+~ tire, tires, air + check*, press*, squeeze*, enough, feel*
+= I check if there's enough air in the tire.|Перевіряю, чи досить у шині повітря.|Проверяю, хватает ли в шине воздуха.
+= I squeeze the tire.
+> -|||Hard as a rock. That'll get you to the ocean.|Тверда, як камінь. Такою доїдеш до океану.|Твёрдая, как камень. На такой доедешь до океана.
+% tire — шина; tired — втомлений; retire — піти на пенсію|tire — шина; tired — усталый; retire — уйти на пенсию
+W abschliess|lock up the bike
+~ lock* bike, lock* up, lock* the bike, chain* bike
+= I lock up the bike.|Замикаю велосипед на замок.|Пристёгиваю велосипед на замок.
+> -|||Click. Better safe than sorry.|Клац. Краще перестрахуватися.|Щёлк. Лучше перестраховаться.
+% lock up — замкнути як слід; lock out — зачинити когось зовні|lock up — запереть как следует; lock out — оставить за дверью
+W aufschliess|unlock the bike
+~ unlock*, open* lock
+= I unlock the bike again.|Знову відмикаю велосипед.|Снова отстёгиваю велосипед.
+> -|||Click. The key sticks a little, but it works.|Клац. Ключ трохи заїдає, але йде.|Щёлк. Ключ немного заедает, но идёт.
+% The key sticks — ключ заїдає; stick — ще й липнути|The key sticks — ключ заедает; stick — ещё и липнуть
+W rinde|touch the bark
+~ bark, tree + touch*, hand on, feel*, hug*
+= I put my hand on the bark.|Кладу долоню на кору.|Кладу ладонь на кору.
+= I'm touching the tree.
+> -|||Rough and cold. Someone carved an A into it years ago.|Шорстка й холодна. Хтось колись вирізав на ній літеру А.|Шершавая и холодная. Кто-то когда-то вырезал на ней букву А.
+% bark — кора дерева; а ще — гавкати|bark — кора; а ещё — лаять
+W ast|shake the branch
+~ branch, tree, twig + shake*, pull*, wiggle*
+= I shake the branch.|Трушу гілку.|Трясу ветку.
+> -|||Whoosh! All the snow lands in your collar. Asked for it.|Шух! Увесь сніг летить за комір. Що ж, самі напросилися.|Шух! Весь снег летит за воротник. Что ж, сами напросились.
+% branch — гілка, а ще — філія банку|branch — ветка, а ещё — филиал банка
+W kugel|tap an ornament
+~ ornament*, bauble*, glass ball + tap*, touch*, poke*, spin*
+= I tap a glass ornament.|Легенько штовхаю ялинкову кульку.|Легонько толкаю ёлочный шар.
+> -|||Ping! The whole square is reflected in it, only much rounder.|Дзень! У ній відбивається вся площа, тільки набагато кругліша.|Дзынь! В нём отражается вся площадь, только гораздо круглее.
+% ornament — ялинкова прикраса у США; bauble — у Британії|ornament — ёлочная игрушка в США; bauble — в Британии
+W nadel|smell the pine needles
+~ smell*, sniff* + tree, needle*, pine
+= I smell the pine needles.|Нюхаю ялинові голки.|Нюхаю еловые иголки.
+> -|||Resin, winter, and a hint of gingerbread.|Смола, зима й трохи пряників.|Смола, зима и немного пряников.
+% It smells good — добре пахне; I smell it — я відчуваю запах|It smells good — хорошо пахнет; I smell it — чувствую запах
+W ampeldruck|push the button
+~ button + push*, press*, hit*
+= I push the button at the crosswalk.|Натискаю кнопку на переході.|Нажимаю кнопку на переходе.
+> -|||Tick, tick. Don't walk. Still don't walk. And now: walk!|Цок-цок. Стійте. Досі стійте. І ось: ідіть!|Тик-так. Стойте. Всё ещё стойте. И вот: идите!
+% push a button — натиснути; push someone's buttons — діставати когось|push a button — нажать; push someone's buttons — доставать кого-то
+W ampelgeh|cross on the walk signal
+~ walk sign*, green, light changed, light is green + cross*, go*, walk*, now
+= The walk sign is on, I'm crossing now.|Світиться «йдіть», переходжу.|Горит «идите», перехожу.
+> -|||Look both ways anyway. Kids are watching!|Подивись в обидва боки все одно. Діти бачать!|Посмотри в обе стороны всё равно. Дети видят!
+% look both ways — подивитися ліворуч і праворуч|look both ways — посмотреть налево и направо
+W fahrplan|check the schedule
+~ schedule, timetable, whens next*, when next streetcar, when next bus, when next train, next one come
+= I check the schedule.|Дивлюся розклад.|Смотрю расписание.
+= When's the next streetcar?
+> -|||Holiday schedule: every twenty minutes. The next one's almost here.|Святковий розклад: кожні двадцять хвилин. Наступний ось-ось буде.|Праздничное расписание: каждые двадцать минут. Следующий вот-вот будет.
+% schedule у США — [скеджул]; timetable — британською|schedule в США — [скеджул]; timetable — по-британски
+W anstell|get in line
+~ get in line, stand in line, wait in line, end of the line, back of the line, line up
+= I get in line.|Стаю в чергу.|Встаю в очередь.
+= I'm going to the end of the line.
+> -|||Ahead of you: a grandma, a dachshund, and a lot of patience.|Попереду бабуся, такса й багато терпіння.|Впереди бабушка, такса и много терпения.
+% in line — у черзі (США); online — в інтернеті|in line — в очереди (США); online — в интернете
+W herwink|hail a cab
+~ hail* a taxi, hail* a cab, hail*, flag* down, wave* down
+= I flag down a cab.|Махаю таксі, щоб підʼїхало.|Машу такси, чтобы подъехало.
+= I'm hailing a taxi.
+> -|||The driver flashes his lights, nods, and rolls down the window.|Водій блимає фарами, киває й опускає вікно.|Водитель мигает фарами, кивает и опускает окно.
+% flag down — зупинити жестом; hail — ще й град|flag down — остановить жестом; hail — ещё и град
+W zettel|tear off a tab
+~ tear* off, rip* off, tab, number + tear*, take*, rip*
+= I tear off a phone number.|Відриваю собі папірець із номером.|Отрываю себе бумажку с номером.
+> -|||Piano lessons, even for people without a piano.|Уроки піаніно, навіть для людей без піаніно.|Уроки фортепиано, даже для людей без фортепиано.
+% tear [тер] — рвати; tear [тір] — сльоза|tear [тэр] — рвать; tear [тир] — слеза
+W stein|skip a stone
+~ stone, rock, pebble + skip*, throw*, toss*
+= I skip a stone across the water.|Пускаю камінчик по воді.|Пускаю камешек по воде.
+= I throw a rock into the river.
+> -|||One, two, three, four … splash! Almost a record.|Раз, два, три, чотири… плюх! Майже рекорд.|Раз, два, три, четыре… плюх! Почти рекорд.
+% skip a stone — пускати камінці; skip class — прогуляти урок|skip a stone — пускать камешки; skip class — прогулять урок
+W gelaender|lean on the railing
+~ railing, bridge + lean*, hold* on, rest*
+= I lean on the railing.|Спираюся на поручень.|Опираюсь на перила.
+> -|||The water drifts by. It smells like snow and diesel.|Вода спокійно тече повз. Пахне снігом і дизелем.|Вода спокойно течёт мимо. Пахнет снегом и дизелем.
+% lean on — спертися; You can lean on me — можеш на мене розраховувати|lean on — опереться; You can lean on me — можешь на меня рассчитывать
+? sitz|!f:trocken|-|||Ugh, wet! There was still snow on it. Next time, brush it off first.|Ой, мокро! Там ще лежав сніг. Наступного разу спершу змети.|Ой, мокро! Там ещё лежал снег. В следующий раз сначала смахни.
+? aufsteh|sitz|-|||The knees creak, but they hold.|Коліна риплять, але тримають.|Колени скрипят, но держат.
+? schneeball|hand:schneeball|-|||Bull's-eye! White stuff comes sprinkling down.|Точно в ціль! Згори сиплеться біле.|Точно в цель! Сверху сыплется белое.

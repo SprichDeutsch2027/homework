@@ -1,7 +1,7 @@
 // NOVA — корабельный ИИ: белый шар с тёмным забралом и двумя глазами, висит в воздухе рядом с людьми. Понимает слова буквально — образные выражения ей объясняет ученик.
 // Место — доля экрана (0–1) и расстояние от глаз: NOVA всегда на виду и не под кнопками.
 // nova(X) → {da(x,y,r), sag(a), laune(n), weg()}
-import{T,V,mix}from'./buehne.js?v=34';
+import{T,V,mix}from'./buehne.js?v=35';
 export function nova(X){
   const B=X.B,o=new T.Group,k=new T.Group;o.add(k);
   const hell=new T.MeshStandardMaterial({color:'#f3f6fb',roughness:.22,metalness:.12,envMapIntensity:1.2}),dunkel=new T.MeshStandardMaterial({color:'#0b1224',roughness:.12,metalness:.35,envMapIntensity:1.3}),licht=new T.MeshBasicMaterial({color:'#7fe0ff',toneMapped:false}),ring=new T.MeshBasicMaterial({color:'#58c8ff',transparent:true,opacity:.75,toneMapped:false});

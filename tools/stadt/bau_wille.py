@@ -3,7 +3,7 @@
 import sys,re,json,os
 W=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(W));sys.path.insert(0,W)
 from bau_ablauf import norm,trifft,gruppen,MV,GF
-KY=re.compile('[а-яіїєґё]',re.I);TAT='vor zurueck seite zu blick dreh kopf um nick schuettel tief auf sitz huepf steh fx fund handy karte wurf taler zahl tram geh ort heim rede fern'.split()
+KY=re.compile('[а-яіїєґё]',re.I);TAT='vor zurueck seite zu blick dreh kopf um nick schuettel tief auf sitz huepf steh fx fund handy karte wurf taler zahl tram geh ort heim rede fern pov laut nimm leg mark unmark rieseln'.split()
 A={};O=[];D={'de':[],'en':[]};S={'de':{},'en':{}};F=[];tl=None;w=None
 def er(i,t):F.append(f'✗ {i}: {t}')
 def drei(i,L):
@@ -14,22 +14,36 @@ def drei(i,L):
     if re.search('[іїєґ]',L[2],re.I):er(i,'украинские буквы в ru: '+L[2])
     if re.search(r'\d',L[0]):er(i,'цифры: '+L[0])
     return L
-for i,z in enumerate(open(W+'/wille.txt',encoding='utf-8'),1):
-    z=z.strip()
+Z=[(i+n,z.strip()) for n,d in((0,'wille.txt'),(10000,'wille2.txt')) for i,z in enumerate(open(f'{W}/{d}',encoding='utf-8'),1)]   # строки wille2.txt — с 10000
+def tun(i,L):
+    for t in L:
+        if t.split(':')[0] not in TAT:er(i,'действие '+t)
+        if t[:4]=='pov:' and not os.path.exists(f'{R}/stadt/h/{t[4:]}.webp'):er(i,'нет снимка '+t)
+def bed(i,b):
+    for t in b.split():
+        if not re.fullmatch('(steh|sitz|hock)(/(steh|sitz|hock))*|leer|hand:[a-z]+|!?f:[a-z]+',t):er(i,'условие '+t)
+    return b
+for i,z in Z:   # сначала все A, потом замены B
+    k,_,r=z.partition(' ');L=[x.strip() for x in r.split('|')]+['']*4
+    if k=='A':
+        if L[0] in A:er(i,'A дважды: '+L[0])
+        A[L[0]]=dict(th=L[1],a=L[2].split(),h=L[3],b=bed(i,L[4]));tun(i,A[L[0]]['a'])
+for i,z in Z:
+    k,_,r=z.partition(' ');L=[x.strip() for x in r.split('|')]+['']*4
+    if k=='B':
+        if L[0] not in A:er(i,'B без A: '+L[0]);continue
+        A[L[0]].update(a=L[1].split(),h=L[2] or A[L[0]]['h'],b=bed(i,L[3]));tun(i,A[L[0]]['a'])
+for i,z in Z:
     if not z or z[0]=='#':continue
     k,_,r=z.partition(' ');L=[x.strip() for x in r.split('|')]
     if k=='TL':tl=r.strip()
-    elif k=='A':
-        if L[0] in A:er(i,'A дважды: '+L[0])
-        A[L[0]]=dict(th=L[1],a=L[2].split(),h=L[3] if len(L)>3 else '')
-        for t in A[L[0]]['a']:
-            if t.split(':')[0] not in TAT:er(i,'действие '+t)
+    elif k in 'AB':pass
     elif k=='O':O.append(L) if len(L)==7 else er(i,'O: 7 полей, а тут %d'%len(L))
     elif k=='S':S[tl][L[0]]=(S[tl].get(L[0]) or [])+[drei(i,L[1:]) if len(L)==4 else L[1:]]
     elif k=='W':
         if L[0] not in A:er(i,'нет A для '+L[0])
         if any(x['id']==L[0] for x in D[tl]):er(i,'W дважды: '+L[0])
-        a=A.get(L[0],dict(th='',a=[],h=''));w=dict(id=L[0],k=L[1],th=a['th'],a=a['a'],h=a['h'],m=[],l=[],r=None,n=None,z=i);D[tl].append(w)
+        a=A.get(L[0],dict(th='',a=[],h='',b=''));w=dict(id=L[0],k=L[1],th=a['th'],a=a['a'],h=a['h'],b=a['b'],m=[],l=[],r=None,n=None,z=i);D[tl].append(w)
     elif k=='~':w['m']=gruppen(r)
     elif k=='=':w['l'].append(drei(i,L) if len(L)>1 else L)
     elif k=='>':
@@ -38,6 +52,10 @@ for i,z in enumerate(open(W+'/wille.txt',encoding='utf-8'),1):
         if L[1] not in GF:er(i,'чувство '+L[1])
         if L[2] not in MV:er(i,'движение '+L[2])
         w['r']=[L[0],L[1],L[2],drei(i,L[3:])]
+    elif k=='?':
+        x=next((x for x in D[tl] if x['id']==L[0]),None)
+        if not x or len(L)!=8:er(i,'? 8 полей и готовое намерение');continue
+        x['r2']=[bed(i,L[1]),L[2],L[3],L[4],drei(i,L[5:])]
     elif k=='%':
         w['n']=L
         if len(L)!=2:er(i,'% uk|ru')

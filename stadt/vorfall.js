@@ -1,7 +1,7 @@
 // «Происшествия» и «внутренний голос»: пока ученик гуляет сам, раз в 2–4 минуты рядом что-то случается с прохожим — ученик решает и говорит (своими словами, из слов, выбором); реакция узнаётся по смыслу и ведёт к своему продолжению.
 // Тело и настроение (голод, усталость, холод, спешка, скука, жажда) копятся со временем; изредка — мысль-облачко, без шкал. Тексты: tools/stadt/vorfaelle.txt → bau_vorfall.py → t/{de,en}/vorfall.json. Память: st_vorfall {tl:{id:раз}}, st_koerper.
 // vorfall(X, LT, lebt, {me, VI(), hud(), treffen, ruhig()}) — из gang.js/passanten, только при свободной прогулке. Проверка: ?ab=vorfall&nr=N (номер или id), &ged=hunger — сразу мысль.
-import{T,V}from'./buehne.js?v=34';import{hoeren,gesagt,trifft,norm}from'./erkenn.js?v=34';import{stunde}from'./v/zeit.js?v=34';
+import{T,V}from'./buehne.js?v=35';import{hoeren,gesagt,trifft,norm}from'./erkenn.js?v=35';import{stunde}from'./v/zeit.js?v=35';
 const S=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,IK={frei:S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),kach:S('<rect x="3" y="5" width="8" height="6" rx="2"/><rect x="13" y="5" width="8" height="6" rx="2"/><rect x="7" y="14" width="10" height="6" rx="2"/>'),wahl:S('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),weg:S('<path d="M5 12h13M13 6l6 6-6 6"/>'),zu:S('<path d="M6 6l12 12M18 6 6 18"/>')};
 const hyp=Math.hypot,les=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},sch=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}},zz=(a,b)=>a+Math.random()*(b-a),DAT={};
 const NEIN={de:[['keine zeit','leider nicht','nicht helf*','kein interesse','muss los','muss weiter']],en:[['no time','cant help','cant sorry','not interested','in hurry','gotta go']]},NOCH={de:[['wie bitte','nochmal','noch mal','wiederhol*','langsamer','nicht verstand*','verstehe nicht','was gesagt']],en:[['pardon','repeat','say again','say that again','slower','didnt catch','dont understand','come again','didnt get']]},
@@ -30,7 +30,7 @@ const VOLL={hunger:900,muede:1000,kalt:640,eile:1900,langweile:760,wetter:820,du
 let KO=null,vorher=null,naechstV=0,naechstG=0,test=0;
 export async function vorfall(X,LT,lebt,G){
   const{el,esc,tr,ui,St,misch,ping,pause,leer,unten,redet,TEST,B}=X,me=G.me,VI=G.VI(),ru=ui==='ru',q=new URLSearchParams(location.search),PR=q.get('ab')==='vorfall',ged=q.get('ged');if(TEST&&!PR&&!q.get('vf'))return;
-  const D=await(DAT[X.TL]??=fetch(`stadt/t/${X.TL}/vorfall.json?v=34`).then(r=>r.json()).catch(()=>null));if(!D||!lebt())return;
+  const D=await(DAT[X.TL]??=fetch(`stadt/t/${X.TL}/vorfall.json?v=35`).then(r=>r.json()).catch(()=>null));if(!D||!lebt())return;
   const L1=a=>a?.[ru?2:1]||'',Z1=a=>a[ru?1:0],T_=t=>`<span lang="${X.TL}">${esc(t)}</span>`,da=()=>lebt()&&me===X.lauf,ab=o=>hyp(o.x-VI.p.x,o.z-VI.p.z);
   if(!KO){KO=les(K_);if(!KO.t||Date.now()-KO.t>72e5)KO={t:Date.now(),w:Object.fromEntries(Object.keys(VOLL).map(k=>[k,zz(.12,.5)]))}}
   let geht=0,A=null,wolke=null,merk=null,ziel=null;                          // geht — идёт разговор; A — человек уже в пути или ждёт

@@ -1,11 +1,12 @@
 // «Намерение»: где бы ученик ни стоял на улице — говорит или пишет, что хочет сделать, и мир это делает: идёт, садится, смотрит, машет, звонит, заходит в нужную дверь.
+// Руками: рядом с вещью сами появляются кнопки действий (#tat), «рука» открывает все; состояния — поза, что в руке, что уже сделано с этой вещью (tools/stadt/wille2.txt).
 // Поле и узнавание — erkenn.js; намерения — tools/stadt/wille.txt → bau_wille.py → stadt/t/{de,en}/wille.json; процессы — X.ablauf?.(id) и t/<язык>/ablauf.json (если есть). Память: st_wille {de|en:{id:сколько раз}}.
-import{T,V}from'./buehne.js?v=34';import{hoeren,gesagt,trifft,norm,nahe}from'./erkenn.js?v=34';
-const S=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,MIK=S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),STI=S('<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/>'),ZU=S('<path d="M6 6l12 12M18 6 6 18"/>'),PF=S('<path d="M5 5l8 7-8 7zM14 5l6 7-6 7"/>');
+import{T,V}from'./buehne.js?v=35';import{laut}from'./laut.js?v=35';import{hoeren,gesagt,trifft,norm,nahe}from'./erkenn.js?v=35';
+const S=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,MIK=S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),STI=S('<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/>'),ZU=S('<path d="M6 6l12 12M18 6 6 18"/>'),HAND=S('<path d="M8 12V5.500a1.500 1.500 0 0 1 3 0V11M11 10.500v-6a1.500 1.500 0 0 1 3 0v6M14 11V6a1.500 1.500 0 0 1 3 0v8.500a6.500 6.500 0 0 1-6.500 6.500c-2.600 0-4.100-1.200-5.400-3.300L3.300 14.500a1.500 1.500 0 0 1 2.500-1.600L8 15.500V9"/>'),PF=S('<path d="M5 5l8 7-8 7zM14 5l6 7-6 7"/>');
 const hyp=Math.hypot,wink=a=>Math.atan2(Math.sin(a),Math.cos(a)),K='st_wille',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}};
-const DAT={},hol=(X,n)=>DAT[X.TL+n]??=fetch(`stadt/t/${X.TL}/${n}.json?v=34`).then(r=>r.ok?r.json():null).catch(()=>null);
+const DAT={},hol=(X,n)=>DAT[X.TL+n]??=fetch(`stadt/t/${X.TL}/${n}.json?v=35`).then(r=>r.ok?r.json():null).catch(()=>null);
 // чего рядом искать: вид → слова-вещи улицы (viertel.js, worte)
-const ART={brunnen:['brunnen'],tanne:['tanne'],mann:['mann'],baum:['baum','tanne'],laterne:['laterne'],halt:['halt','bushalt'],stand:['stand','kiosk','obststand','fischstand'],plakat:['saeule'],fluss:['fluss','bruecke','teich','steg'],eimer:['eimer'],briefkasten:['briefkasten'],taxi:['taxi'],rad:['rad'],schiff:['schiff','boot'],schwan:['schwan'],ampel:['ampel']},NAH={brunnen:2.7,tanne:3.2,fluss:2.6,schiff:4,stand:2.4,halt:2,taxi:2.4};
+const ART={brunnen:['brunnen'],tanne:['tanne'],mann:['mann'],baum:['baum','tanne'],laterne:['laterne'],halt:['halt','bushalt'],stand:['stand','kiosk'],plakat:['saeule'],fluss:['fluss','bruecke','teich','steg'],eimer:['eimer'],briefkasten:['briefkasten'],taxi:['taxi'],rad:['rad'],schiff:['schiff','boot'],schwan:['schwan'],ampel:['ampel']},NAH={brunnen:2.7,tanne:3.2,fluss:2.6,schiff:4,stand:2.4,halt:2,taxi:2.4};
 const GEHT={de:['geh*','ging*','lauf*','fahr*','komm*','muss','will','mocht*','wurd* gern*','spazier*','such*','brauch*','mach* mich auf','setz* mich in','schau* vorbei'],en:['go','going','walk*','head*','run*','drive','need','want','like to','love to','look* for','stop by','swing by','get to','take me','visit*']},FRAG={de:['wo ist','wo finde','wo gibt','wo liegt','wie komm*','wie find*','weg zu*','wissen sie wo','weisst du wo'],en:['where is','wheres','where can','where are','how do get','how can get','way to','know where']},NICHT={de:/\b(nicht|kein\w*|nie|niemals|lieber nicht)\b/i,en:/\b(not|don['’]?t|never|no longer|won['’]?t|can['’]?t)\b/i};
 // слова ключа процесса, которые ничего не решают
 const LEER_=new Set('ich will mochte muss kann mein meine meinen meinem einen eine ein einem einer der die das den dem des zum zur im in am an auf zu bitte mir mich und fur von was etwas gern wurde habe hab ist es bei mit aus i want to need a an the my for id like would some at on of and is it im have me can get do with from up'.split(' '));
@@ -13,8 +14,8 @@ const kern=k=>(norm(k).match(/[a-z0-9]+/g)||[]).filter(w=>!LEER_.has(w)).map(w=>
 // насколько точно узнано: сколько групп и какие длинные слова в них сработали
 const wert=(G,s)=>G.reduce((n,g)=>n+3+Math.max(0,...g.filter(p=>trifft([[p]],s)).map(p=>p.replace(/[* ]/g,'').length)),0);
 export async function wille(X,LT,lebt,G){const D=await hol(X,'wille');if(!D||!lebt())return;const{el,esc,tr,ui,St,B}=X,VI=G.VI(),ue=a=>a?.[ui==='ru'?2:1]||'',ru=ui==='ru'?1:0,SR=(window.SpeechRecognition||window.webkitSpeechRecognition)&&(()=>{try{return localStorage.getItem('st_mik')!=='0'}catch(e){return true}})(),hat=()=>les()[X.TL]||{};
-  hol(X,'ablauf');document.querySelectorAll('#wille,#wlfx,#wlh,#wlw,#wlt').forEach(e=>e.remove());
-  const k=el('button','gl'+(SR?'':' st'),SR?MIK:STI),fx=el('div',''),me=G.me;k.id='wille';fx.id='wlfx';k.setAttribute('aria-label',tr('Скажи, що робиш','Скажи, что делаешь'));document.body.append(fx,k);
+  hol(X,'ablauf');document.querySelectorAll('#wille,#wlfx,#wlh,#wlw,#wlt,#tat,.pov.str').forEach(e=>e.remove());
+  const k=el('button','gl'+(SR?'':' st'),SR?MIK:STI),fx=el('div',''),me=G.me;k.id='wille';fx.id='wlfx';k.setAttribute('aria-label',tr('Скажи, що робиш','Скажи, что делаешь'));document.body.append(fx,k);const tb=el('div','');tb.id='tat';document.body.append(tb);
   let an=0,nr=0,tief=0,tsoll=0,still_=0,tippe=null,naechst=X.TEST?5:26,dr=null,offen=null;const Z=new Set;
   const sperr=v=>{an=v;document.body.classList.toggle('wlan',!!v)};
   /* ── что рядом ── */
@@ -24,9 +25,14 @@ export async function wille(X,LT,lebt,G){const D=await hol(X,'wille');if(!D||!le
   const bank=()=>{const L=VI.baenke().filter(b=>!B.leute.some(p=>p.o.visible&&hyp(p.o.position.x-b.x,p.o.position.z-b.z)<.6)).sort((a,b)=>ab(a)-ab(b));return L[0]};
   const laden=()=>G.wege().laeden.filter(q=>VI.frei(q.x,q.z,.3)).sort((a,b)=>ab(a)-ab(b))[0];
   const naechste=a=>{if(a==='person'){const p=leut(26);return p&&{v:p.o.position,p}}if(a==='bank'){const b=bank();return b&&{v:V(b.x,.5,b.z),b}}if(a==='laden'){const l=laden();return l&&{v:V(l.bx,1.4,l.bz),s:V(l.x,0,l.z)}}const q=worte(a).sort((x,y)=>ab(x)-ab(y))[0];return q&&{v:q}};
+  /* ── состояния: поза, рука, что уже сделано с вещью ── */
+  let hand=null;const MK=new Set,pose=()=>tsoll===.46?'sitz':tsoll>.5?'hock':'steh',mk=(f,h)=>{const z=h&&naechste(h);return f+'@'+(h||'')+(z?`${Math.round(z.v.x)},${Math.round(z.v.z)}`:'')};
+  const erf=(b,h)=>(b||'').split(' ').filter(Boolean).every(t=>t==='leer'?!hand:t.startsWith('hand:')?hand===t.slice(5):t.startsWith('f:')?MK.has(mk(t.slice(2),h)):t.startsWith('!f:')?!MK.has(mk(t.slice(3),h)):t.split('/').includes(pose()));
+  let pv=null;const povWeg=()=>{const p=pv;pv=null;if(p){p.classList.add('aus');setTimeout(()=>p.remove(),450)}},pov=async n=>{const u=`stadt/h/${n}.webp?v=35`,i=new Image;i.src=u;i.alt='';await i.decode().catch(()=>{});if(!lebt()||!i.naturalWidth)return;const neu=!pv;if(neu){pv=el('div','pov str');document.body.append(pv)}pv.append(i);[...pv.children].slice(0,-1).forEach(x=>setTimeout(()=>x.remove(),600));if(neu){void pv.offsetWidth;pv.classList.add('da')}const p=pv;setTimeout(()=>{p.classList.remove('tut');void p.offsetWidth;p.classList.add('tut')},550);await X.warte(1.5)};
+  const riesel=()=>{const n=90,g=new T.BufferGeometry,P=new Float32Array(n*3),G_=[];for(let i=0;i<n;i++){P[i*3]=VI.p.x-Math.sin(VI.gier)*.9+(Math.random()-.5)*1.7;P[i*3+1]=2.3+Math.random()*1.5;P[i*3+2]=VI.p.z-Math.cos(VI.gier)*.9+(Math.random()-.5)*1.7;G_.push(1.4+Math.random()*1.6)}g.setAttribute('position',new T.BufferAttribute(P,3));const m=new T.Points(g,new T.PointsMaterial({color:'#fff',size:.055,transparent:true,opacity:.95}));VI.o.g.add(m);let t=0;const f=d=>{t+=d;for(let i=0;i<n;i++)P[i*3+1]=Math.max(.02,P[i*3+1]-G_[i]*d);g.attributes.position.needsUpdate=true;if(t>2.4)m.material.opacity=Math.max(0,1-(t-2.4)*1.5);if(t>3.2||!lebt()){weg_(f);VI.o.g.remove(m);g.dispose()}};neu_(f)};
   /* ── движение: идти, повернуться, сесть ── */
   // дорога до точки; ученик сам пошёл в другую сторону — 0
-  const lauf=(q,v=2.6)=>new Promise(ok=>{let f=0;VI.halt=false;VI.an_=null;VI.gehZu(q,{v}).then(()=>{f=1});const a=VI.auto,i=setInterval(()=>{if(VI.auto===a&&lebt())return;clearInterval(i);ok(lebt()?f:0)},90)});
+  const lauf=(q,v=2.6)=>new Promise(ok=>{let f=0;VI.halt=false;VI.an_=null;VI.gehZu(q,{v}).then(()=>{f=1});const a=VI.auto,l=VI.p.clone();let st=0;const i=setInterval(()=>{if(VI.auto===a&&lebt()){if(l.distanceTo(VI.p)>.25){l.copy(VI.p);st=0}else if(!document.hidden&&(st+=90)>5000){window.SdHaengt=[q.x,q.z,VI.p.x,VI.p.z];VI.auto=null}else return}clearInterval(i);ok(lebt()?f:0)},90)});
   const dreh=(g,n,s=1.1)=>new Promise(ok=>{dr={g0:VI.gier,g,n0:VI.neig,n:n??VI.neig,t:0,s,ok}}),zuP=(q,s=.9,h=1.62)=>{const l=ab(q)||1;return dreh(VI.gier+wink(Math.atan2(-(q.x-VI.p.x),-(q.z-VI.p.z))-VI.gier),Math.max(-.7,Math.min(.8,Math.atan(((q.y||1.3)-h)/l))),s)};
   const vorn=(m,w=0)=>{const s=Math.sin(VI.gier+w),c=Math.cos(VI.gier+w);for(let l=m;l>.8;l-=.6){const q=V(VI.p.x-s*l,0,VI.p.z-c*l);if(VI.frei(q.x,q.z,.34)&&VI.sicht(VI.p,q))return q}for(const a of[.5,-.5,1,-1])for(let l=m;l>1.5;l-=1){const q=V(VI.p.x-Math.sin(VI.gier+w+a)*l,0,VI.p.z-Math.cos(VI.gier+w+a)*l);if(VI.frei(q.x,q.z,.34)&&VI.sicht(VI.p,q))return q}return null};
   const setz=async()=>{const b=bank();if(!b||ab(b)>60)return 0;const s=Math.sin(b.w),c=Math.cos(b.w);if(!await lauf(V(b.x+s*.95,0,b.z+c*.95)))return 0;await dreh(VI.gier+wink(b.w+Math.PI-VI.gier),-.03,1.2);const a=VI.p.clone(),e=V(b.x+s*.3,0,b.z+c*.3);tsoll=.46;let t=0;await new Promise(ok=>{const f=d=>{t=Math.min(1,t+d/.8);VI.p.lerpVectors(a,e,t);if(t>=1||!lebt()){weg_(f);ok()}};neu_(f)});return 1};
@@ -46,7 +52,14 @@ export async function wille(X,LT,lebt,G){const D=await hol(X,'wille');if(!D||!le
   // куда идти глазами ученика: g прямо, l, r, z назад; 1 — далеко
   const richt=t=>{const L=VI.weg(VI.p,t.v),n=VI.laenge(VI.p,L),e=L.find(q=>ab(q)>5)||L[L.length-1],a=wink(Math.atan2(-(e.x-VI.p.x),-(e.z-VI.p.z))-VI.gier),b=Math.abs(a);return(b<.65?'g':b>2.35?'z':a<0?'r':'l')+(n>38?1:0)};
   /* ── одно действие: «zu:brunnen», «dreh:180», «fx:atem» … → 0 не вышло, 'weg' ушли с улицы ── */
-  async function tat(a){const[n,x,y]=a.split(':');switch(n){
+  async function tat(a,w){const[n,x,y]=a.split(':');switch(n){
+    case'pov':await pov(x);return 1;
+    case'laut':laut(x);return 1;
+    case'nimm':hand=x;return 1;
+    case'leg':hand=null;return 1;
+    case'mark':MK.add(mk(x,w?.h));return 1;
+    case'unmark':MK.delete(mk(x,w?.h));return 1;
+    case'rieseln':riesel();FX('frost',1800);return 1;
     case'vor':{const q=vorn(+x);if(!q){await dreh(VI.gier+Math.PI*.6,0);const r=vorn(+x);return r?lauf(r,+y||2.5):1}return lauf(q,+y||2.5).then(()=>1)}
     case'zurueck':{const s=Math.sin(VI.gier),c=Math.cos(VI.gier);for(let l=+x;l>.4;l-=.4){const q=V(VI.p.x+s*l,0,VI.p.z+c*l);if(!VI.frei(q.x,q.z,.34))continue;const p=VI.p.clone();let t=0;await new Promise(ok=>{const f=d=>{t=Math.min(1,t+d*1.1/l);VI.p.lerpVectors(p,q,t);if(t>=1||!lebt()){weg_(f);ok()}};neu_(f)});break}return 1}
     case'seite':{const q=vorn(1.6,x==='l'?Math.PI/2:-Math.PI/2);if(q){const p=VI.p.clone();let t=0;await new Promise(ok=>{const f=d=>{t=Math.min(1,t+d*1.4);VI.p.lerpVectors(p,q,t);if(t>=1||!lebt()){weg_(f);ok()}};neu_(f)})}return 1}
@@ -92,12 +105,15 @@ export async function wille(X,LT,lebt,G){const D=await hol(X,'wille');if(!D||!le
     if(f.o){const q=f.o,t=VI.wo[q.o],auf=X.TL==='de'?`Auf ${q.p[0]}!`:`Off ${q.p[0]}!`;if(!await gesagt(X,me,r,null))return;
       if(f.fr){const PD=await hol(X,'passant'),p=t&&leut(26);if(!t)return er(D.S.fehlt).then(()=>nuance(null,0));const R=PD?.R?.sie?.[richt(t)];if(p&&R){LT.halt(p);if(!await G.treffen(p,me))return;const d=richt(t)[0];if(d!=='g')p.spiel(d==='l'&&p.sex==='m'?'zeigl':'zeigr',{mal:1});const R2=PD.R.sie[richt(t)];await X.redet(p,R2);await nuance(D.S.fragn,merke('frag_'+q.o,q.p[0]));los(p)}else{await er(D.S.niemand);await nuance(null,merke('frag_'+q.o,q.p[0]))}if(!lebt())return;VI.setzZiel(t,VI.name(q.o));let L=null,n=0;const w=VI.weiseL=()=>{if(ab(t.v)<3){VI.weiseL=null;VI.setzZiel(null);return[]}if(!L||++n%24===0)L=VI.weg(VI.p,t.v);return L};return}
       const neu=merke('geh_'+q.o,q.p[0]);er([auf,`Гайда ${q.p[1]}!`,`Вперёд ${q.p[2]}!`]);const g=geh(q.o),a=/^(zum|zur|ins|in|an|auf)\b/.exec(q.p[0])?.[1],n=X.TL==='de'?D.S['n_'+(a||'zum')]:D.S.n_to;await X.warte(2);await nuance(n,neu);sperr(0);if(!t){const id=ortId(q.o);if(id!=null){raus();X.besuch(id);return'weg'}return}await g;return}
-    const w=f.w;if(!await gesagt(X,me,r,muster(w.l[0])))return;const neu=!hat()[w.id];
+    const w=f.w;let art_=w.r2&&erf(w.r2[0],w.h)?w.r2.slice(1):w.r;if(r.knopf){X.leer();const b=X.satz(w.l[0],tr('Ти','Ты'),{stumm:1});b.classList.add('ich');b.classList.remove('zu');await St.sprich(X.TL,w.l[0][0]).fertig;await X.pause(250);if(!lebt()||me!==X.lauf)return}else if(!await gesagt(X,me,r,muster(w.l[0])))return;
+    // чего не хватает: руки пусты или заняты; снежок ученик слепит по дороге
+    const nm=/hand:(\w+)/.exec(w.b||'')?.[1];if(nm&&hand!==nm){if(nm==='schneeball'){X.leer();await tat('pov:schneeball_formen')}else{X.leer();await er(D.S.leer);await nuance(null,0);return}}else if(/\bleer\b/.test(w.b||'')&&hand){X.leer();await er(D.S.voll);await nuance(null,0);return}
+    if(tsoll&&/^steh/.test(w.b||'')){tsoll=0;await X.warte(.4)}
     // мир делает; уходит в другое место — сначала ответ, потом дорога
     const fort=w.a.find(a=>/^(ort|heim|rede|geh)/.test(a)),vor_=w.a.filter(a=>a!==fort&&a!=='fern');X.leer();
-    if(vor_.some(a=>/^(zu|vor|sitz|zurueck)/.test(a)))VI.halt=false;let ok=1;for(const a of vor_){ok=await tat(a);if(!lebt())return;if(!ok)break}
-    if(!ok){await er(D.S.fehlt);await nuance(w.n,0);return}
-    const p=w.r?await antwort(w,w.r):null;if(!lebt())return;await nuance(w.n,merke(w.id,w.k));handyWeg();fx.className='';los(p);if(!lebt())return;if(VI.neig>.25||VI.neig<-.3)dreh(VI.gier,0,1.2);
+    if(vor_.some(a=>/^(zu|vor|sitz|zurueck)/.test(a)))VI.halt=false;let ok=1;for(const a of vor_){ok=await tat(a,w);if(!lebt())return;if(!ok)break}
+    if(!ok){povWeg();await er(D.S.fehlt);await nuance(w.n,0);return}
+    const p=art_?await antwort(w,art_):null;if(!lebt())return;await nuance(w.n,merke(w.id,r.knopf?null:w.k));povWeg();handyWeg();fx.className='';los(p);if(!lebt())return;if(VI.neig>.25||VI.neig<-.3)dreh(VI.gier,0,1.2);
     if(fort){sperr(0);const e=await tat(fort);if(e==='weg')return'weg';if(!e&&lebt()&&/^rede/.test(fort)){await er(D.S.niemand);await nuance(null,0)}}}
   /* ── понятно сказано, но мир этого не умеет: добрый ответ и похожее, что он умеет ── */
   async function nichts(r,f){if(!await gesagt(X,me,r,null))return;const gut=!r.U?.length;await er(f?.nein?D.S.lass:X.misch(gut?D.S.gut:D.S.fremd)[0]);if(!lebt())return;if(f?.nein){await nuance(null,0);return}
@@ -112,14 +128,32 @@ export async function wille(X,LT,lebt,G){const D=await hol(X,'wille');if(!D||!le
         if(f&&!f.nein){if(await mache(f,r)==='weg')return;break}
         const w=await nichts(r,f);if(!lebt())return;if(!w)break;s=w}
     }finally{if(ich===nr){sperr(0);if(lebt())X.leer();handyWeg()}still_=0;naechst=X.TEST?8:50}}
+  /* ── кнопки действий: у вещи до четырёх, «рука» — все ── */
+  const REICH={brunnen:3.8,tanne:4.2,fluss:4.5,schiff:6,stand:3.6,halt:3.4,taxi:3.8,person:3.4,laden:3.6,schwan:14,plakat:3.2},nahDing=()=>{const o=[];for(const h of['person','bank','laden',...Object.keys(ART)]){const z=h==='laden'?(l=>l&&{v:V(l.x,0,l.z)})(laden()):naechste(h),a=z?ab(z.v):99;if(a<(REICH[h]||2.8))o.push([h,a])}return o.sort((a,b)=>a[1]-b[1]).map(x=>x[0])};
+  let sig='',LT_=[],zt=0,zz=0;const ERST={person:['gruss','mandelnanbiet','ansprech','komplment','uhrfrag'],bank:['sitz','abwisch'],laden:['tueroeffn','klingel','platt','hauch','offenbis','klopf']};
+  const passt=(N)=>{const T_=[],rang=w=>{const e=ERST[w.h]?.indexOf(w.id);return e==null||e<0?5:e};
+    if(pose()!=='steh')T_.push(...D.W.filter(w=>/sitz|hock/.test(w.b||'')&&erf(w.b,w.h)));
+    if(hand)T_.push(...D.W.filter(w=>(w.b||'').includes('hand:'+hand)&&erf(w.b,w.h)&&(!w.h||N.includes(w.h)||w.h==='tanne')));
+    if(pose()==='steh')N.forEach((h,i)=>T_.push(...D.W.filter(w=>w.h===h&&!T_.includes(w)&&erf(w.b||'steh',h)).sort((a,b)=>rang(a)-rang(b))));const kk=new Set;return[...new Set(T_)].filter(w=>!kk.has(w.k)&&kk.add(w.k))};
+  const drueck=async w=>{if(an||!lebt()||X.unten().children.length)return;sperr(1);tippWeg();const ich=++nr;let e;try{e=await mache({w},{roh:w.l[0][0],t:w.l[0][0],H:[],knopf:1})}finally{if(ich===nr&&e!=='weg'){sperr(0);if(lebt())X.leer();handyWeg();povWeg()}still_=0;naechst=X.TEST?8:50;sig=''}};
+  const knopf=(w,i)=>{const b=el('button','',`${innerWidth>1100&&i<5?`<i>${i===0?'E':i+1}</i>`:''}<span><b lang="${X.TL}">${esc(w.k)}</b><small>${esc(ue(w.l[0]).replace(/[.!]$/,''))}</small></span>`);b.dataset.w=w.id;b.onclick=ev=>{ev.stopPropagation();drueck(w)};return b};
+  const THN={hier:['Поруч','Рядом'],koerper:['Тіло','Тело'],weg:['Рух','Движение'],blick:['Погляд','Взгляд'],winter:['Сніг','Снег'],ding:['Речі','Вещи'],geld:['Гроші','Деньги'],leute:['Люди','Люди'],handy:['Телефон','Телефон'],will:['Потреби','Желания'],tun:['Справи','Дела'],kopf:['Думки','Мысли']};
+  const alle=()=>{if(an||!lebt()||X.unten().children.length)return;sperr(1);tippWeg();VI.auto=null;const N=umher(),o=el('div','wls gl'),kopf=el('div','wlr'),li=el('div','wll');let th='hier';const zu_=()=>{X.leer();sperr(0);sig=''};
+    const grp=t=>t==='hier'?passt(nahDing()).concat(D.W.filter(w=>w.h&&N.includes(w.h)&&erf(w.b,w.h))).filter((w,i,a)=>a.indexOf(w)===i):D.W.filter(w=>w.th===t&&erf(w.b,w.h)&&(!w.h||N.includes(w.h)));
+    const zeig=()=>{kopf.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('an',b.dataset.t===th));li.innerHTML='';grp(th).forEach(w=>{const b=el('button',hat()[w.id]?'war':'',`<b lang="${X.TL}">${esc(w.k)}</b><small>${esc(ue(w.l[0]).replace(/[.!]$/,''))}</small>`);b.onclick=()=>{zu_();drueck(w)};li.append(b)});li.scrollTop=0};
+    for(const t in THN)if(grp(t).length){const b=el('button','',THN[t][ru]);b.dataset.t=t;b.onclick=()=>{th=t;zeig()};kopf.append(b)}if(!grp('hier').length)th='koerper';const z=el('button','zu_',ZU);z.setAttribute('aria-label',tr('Закрити','Закрыть'));z.onclick=zu_;o.append(z,kopf,li);X.unten().append(o);zeig()};
+  const HB_={schneeball:'schneeball_formen',becher:'becher_heiss',mandeln:'mandeln'};
+  const zeigTat=()=>{const N=nahDing(),L=passt(N),s=[pose(),hand,innerWidth>1100,L.map(w=>w.id)].join();if(s===sig)return;sig=s;LT_=L.slice(0,innerHeight<520?2:4);const auf_=L.find(w=>w.id==='aufsteh');if(auf_&&!LT_.includes(auf_))LT_[LT_.length-1]=auf_;tb.innerHTML='';LT_.forEach((w,i)=>tb.append(knopf(w,i)));const h=el('button','ha'+(hand?' voll':''),hand?`<img src="stadt/h/${HB_[hand]}.webp?v=35" alt="">`:HAND);h.setAttribute('aria-label',tr('Усі дії','Все действия'));h.onclick=alle;tb.append(h)};
+  const taste2=e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||an||VI.halt||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')||document.querySelector('#beutel,#journal,#miss,#zeit,#plan')||X.unten().children.length)return;const n=e.code==='KeyE'?0:/^Digit[1-5]$/.test(e.code)?+e.code[5]-1:-1;if(n>=0&&LT_[n]&&tb.classList.contains('da')){e.preventDefault();drueck(LT_[n]);return}if(e.code==='KeyC'){tsoll=tsoll?0:.85;sig=''}else if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();if(!tsoll){tsoll=-.28;setTimeout(()=>{tsoll=0},220)}}else if(e.code==='KeyQ'){e.preventDefault();alle()}};addEventListener('keydown',taste2);
+  window.SdTat={drueck:id=>drueck(D.W.find(w=>w.id===id)),liste:()=>LT_.map(w=>w.id),alle,get hand(){return hand},get pose(){return pose()}};
   /* ── подсказка по бездействию ── */
   const tippWeg=()=>{tippe?.remove();tippe=null};
   const tipp=()=>{const w=vorschlag(1)[0];if(!w)return;const e=tippe=el('button','gl',`<b lang="${X.TL}">${esc(w.l[0][0])}</b><small>${esc(ue(w.l[0]))}</small>`);e.id='wlt';e.onclick=()=>auf(w.l[0][0]);document.body.append(e);setTimeout(()=>{if(tippe===e)tippWeg()},X.TEST?6000:11000)};
-  const raus=()=>{tippWeg();handyWeg();document.querySelector('#wlw')?.remove();document.body.classList.remove('wlan')};
+  const raus=()=>{tippWeg();handyWeg();document.querySelector('#wlw')?.remove();povWeg();document.body.classList.remove('wlan')};
   const taste=e=>{if(e.key!=='Enter'||e.repeat||an||VI.halt||document.activeElement&&document.activeElement!==document.body||document.querySelector('#beutel,#journal,#miss,#zeit,#plan'))return;e.preventDefault();auf()};addEventListener('keydown',taste);
   k.onclick=()=>auf();X.wille=auf;
-  const tick=d=>{if(!lebt()){B.tick=B.tick.filter(f=>f!==tick);removeEventListener('keydown',taste);raus();k.remove();fx.remove();return}
+  const tick=d=>{if(!lebt()){B.tick=B.tick.filter(f=>f!==tick);removeEventListener('keydown',taste);removeEventListener('keydown',taste2);raus();k.remove();fx.remove();tb.remove();return}
     for(const f of[...Z])f(d);if(dr){const e=dr;e.t=Math.min(1,e.t+d/e.s);const q=e.t*e.t*(3-2*e.t);VI.gier=wink(e.g0+(e.g-e.g0)*q);VI.neig=e.n0+(e.n-e.n0)*q;VI.ruhig=0;if(e.t>=1){dr=null;e.ok()}}
     if(!an&&VI.v>.5&&tsoll)tsoll=0;tief+=(tsoll-tief)*(1-Math.exp(-d*(tsoll<0||tief<0?14:5)));if(Math.abs(tief)>.004){B.cam.p.y-=tief;B.cam.b.y-=tief}
-    const voll=X.unten().children.length>0||VI.halt;k.classList.toggle('weg',!!an||voll);if(an||voll||VI.v>.15||VI.auto||tief>.1&&still_<0){still_=0;if(tippe&&(an||voll||VI.v>.6))tippWeg()}else if((still_+=d)>naechst&&!tippe){still_=0;naechst=X.TEST?12:70;tipp()}};
+    const voll=X.unten().children.length>0||VI.halt;k.classList.toggle('weg',!!an||voll);{const ruh=!an&&!voll&&VI.v<.4&&!VI.auto;tb.classList.toggle('da',!an&&!voll&&(ruh?(zt+=d)>.3:(zt=0)>0));tb.classList.toggle('nur',!ruh);if(ruh&&(zz-=d)<0){zz=.4;zeigTat()}}if(an||voll||VI.v>.15||VI.auto||tief>.1&&still_<0){still_=0;if(tippe&&(an||voll||VI.v>.6))tippWeg()}else if((still_+=d)>naechst&&!tippe){still_=0;naechst=X.TEST?12:70;tipp()}};
   B.tick.push(tick)}

@@ -1,5 +1,5 @@
 // Новые части города: дома, вода, мост, корабли, парк, новый город — всё слито в несколько сеток на ряд домов, строится понемногу между кадрами, дальнее скрыто. Данные — plan.js; картинки и сетка предметов — tools/stadt/viertel_neu/.
-import{DINGE,LAMPEN,BAEUME,FERN,SCHWIMMT,SCHWAENE,WASSER,TEICH,RELIEF,ORTE,zufall}from'./plan.js?v=34';
+import{DINGE,LAMPEN,BAEUME,FERN,SCHWIMMT,SCHWAENE,WASSER,TEICH,RELIEF,ORTE,zufall}from'./plan.js?v=35';
 // движок приходит от viertel.js: версия в адресе у него меняется, а второй экземпляр three не нужен
 let T,V;export const mit=b=>{T=b.T;V=b.V};
 const O='stadt/v/',P2=Math.PI*2,url=p=>window.SDX?SDX(p):p,bild=s=>new Promise((ok,no)=>{const i=new Image;i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=url(s)});
@@ -60,7 +60,7 @@ export async function neu(VI,L,{Z,blatt,st,da}){const B=VI.B,g=VI.o.g,lite=B.lit
   const flachM=new T.MeshBasicMaterial({vertexColors:true}),dachM=new T.MeshBasicMaterial({map:da,vertexColors:true,side:T.DoubleSide}),fleckM=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}),steinM=new T.MeshBasicMaterial({map:st,vertexColors:true,side:T.DoubleSide});
   const mitte=w=>[w.a[0]+w.d[0]*w.l/2,w.a[1]+w.d[1]*w.l/2],nah=q=>Math.hypot(q[0]-VI.p.x,q[1]-VI.p.z);
   /* вода, набережная, дальний берег — первыми: их видно издалека */
-  const[uf,J,bin,dt]=await Promise.all([bild(O+'ufer_fern.webp'),fetch(O+'dinge.json?v=34').then(r=>r.json()),fetch(O+'dinge.bin?v=34').then(r=>r.arrayBuffer()),VI.tex('dinge'+m_)]);dt.flipY=false;
+  const[uf,J,bin,dt]=await Promise.all([bild(O+'ufer_fern.webp'),fetch(O+'dinge.json?v=35').then(r=>r.json()),fetch(O+'dinge.bin?v=35').then(r=>r.arrayBuffer()),VI.tex('dinge'+m_)]);dt.flipY=false;
   const ut=new T.Texture(uf);ut.colorSpace=T.SRGBColorSpace;ut.generateMipmaps=true;ut.minFilter=T.LinearMipmapLinearFilter;ut.needsUpdate=true;const UB=156,UH=UB*uf.height/uf.width,U={t:{value:0},dicht:{value:NE.density*.62},nebel:{value:new T.Color('#6d7488')},ufer:{value:ut},uf:{value:new T.Vector4(-136,46,UB,UH)},li:{value:[...Array(LI)].map(()=>V(0,-99,0))},teich:{value:0}},U2={...U,uf:{value:new T.Vector4(TEICH.x,TEICH.z,TEICH.a,TEICH.b)},teich:{value:1}};A.U=U;
   {const w=new T.Mesh(new T.PlaneGeometry(38,240,1,1).rotateX(-Math.PI/2).translate(-98,WASSER,-34),wasser(U));w.geometry.computeBoundingSphere();add(w,130).renderOrder=-1;const c=new T.Mesh(new T.CircleGeometry(1,48).rotateX(-Math.PI/2).scale(TEICH.a,1,TEICH.b).translate(TEICH.x,-.16,TEICH.z),wasser(U2));c.geometry.computeBoundingSphere();add(c).renderOrder=-1;
    const f=new T.Mesh(new T.PlaneGeometry(UB,UH).rotateY(Math.PI/2).translate(-136,UH/2-.6,46-UB/2),dunst(new T.MeshBasicMaterial({map:ut,transparent:true,fog:false,color:'#a3abc9',depthWrite:false})));f.renderOrder=-4;f.geometry.computeBoundingSphere();add(f,140)}

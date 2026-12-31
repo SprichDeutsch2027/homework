@@ -1,6 +1,6 @@
 // «Дела» в жизни города: 3–4 дела на сегодня (по дате, уровню и тому, чего ещё не было) — у дверей на улице, в «Моём дне», после урока и сверху карты дел. Сделанное город помнит: на улице об этом говорят.
 // Дела — ablauf.js; что говорят потом — tools/stadt/nachher.txt → bau_nachher.py → t/{de,en}/nachher.json. Память: sd_heute {tl:{d:день, L:[id]}}, sd_nachher {tl:{id: день дела | 1e9 — уже сказано}}
-import{T,V}from'./buehne.js?v=34';import{getan}from'./ablauf.js?v=34';import{ORTE}from'./v/plan.js?v=34';
+import{T,V}from'./buehne.js?v=35';import{getan}from'./ablauf.js?v=35';import{ORTE}from'./v/plan.js?v=35';
 const les=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},sch=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}},NK='sd_nachher',FERTIG=1e9;
 export const merkeTat=(tl,id,tag)=>{const o=les(NK);(o[tl]??={})[id]=tag;sch(NK,o)};
 // утро, день, вечер: когда такое дело бывает
@@ -17,7 +17,7 @@ let BILD=null;const bild=()=>{if(BILD)return BILD;const c=document.createElement
 export function alltag(X,AB){
   const{el,esc,tr,ui}=X,ru=ui==='ru',DAT={};
   // всё о делах этого языка; нет данных — null, и город живёт как раньше
-  return()=>DAT[X.TL]??=(async()=>{const tl=X.TL,[D,N]=await Promise.all([AB().daten(),fetch(`stadt/t/${tl}/nachher.json?v=34`).then(r=>r.json()).catch(()=>({N:{},K:{}}))]);return stadt(tl,D.A,N)})().catch(e=>{console.warn('alltag',e);return null});
+  return()=>DAT[X.TL]??=(async()=>{const tl=X.TL,[D,N]=await Promise.all([AB().daten(),fetch(`stadt/t/${tl}/nachher.json?v=35`).then(r=>r.json()).catch(()=>({N:{},K:{}}))]);return stadt(tl,D.A,N)})().catch(e=>{console.warn('alltag',e);return null});
   function stadt(tl,A,NA){
     const von=id=>A.find(m=>m.id===id),offen=m=>!getan(tl)[m.id],kurz=m=>NA.K[m.id]?.[ru?1:0]||m.t[ru?2:1],
       stufe=()=>RD[X.ALLE.find(x=>!X.W.fertig(x[0]))?.[3]]??4,passt=m=>RD[m.lv]<=Math.max(1,stufe()+1),fern=m=>Math.abs(RD[m.lv]-Math.max(1,stufe()));
