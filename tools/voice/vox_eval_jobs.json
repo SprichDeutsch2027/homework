@@ -1,8 +1,22 @@
 [
 {
-"name": "r23_de_gisela",
-"ref": "vxr_go1_1",
-"sets": "line=52801806330:vox-r23_line_de_gisela_* none=52801806330:vox-r23_none_de_gisela",
-"act": "tools/voice/g3_lists/de_t6_gisela.json line none"
+"name": "r25_f_0",
+"ref": "vxcalm",
+"sets": "alt=52948851348:vox-r25_alt_f_0 neu=52948851348:vox-r25_neu_f_0 none=52948851348:vox-r25_none_f"
+},
+{
+"name": "r25_f_4alt",
+"ref": "vxcalm",
+"sets": "alt=52948851348:vox-r25_alt_f_4"
+},
+{
+"name": "r25_m_0",
+"ref": "vxslow3",
+"sets": "alt=52948851348:vox-r25_alt_m_0 neu=52948851348:vox-r25_neu_m_0 none=52948851348:vox-r25_none_m"
+},
+{
+"name": "r25_m_4alt",
+"ref": "vxslow3",
+"sets": "alt=52948851348:vox-r25_alt_m_4"
 }
 ]
