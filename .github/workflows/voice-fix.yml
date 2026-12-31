@@ -92,7 +92,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 9
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
@@ -182,7 +182,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 9
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.jobs2) }}
     env:
