@@ -1,0 +1,974 @@
+M ersttag|B1|arbeit|buero|Der erste Arbeitstag|Перший робочий день|Первый рабочий день|Heute ist mein erster Arbeitstag,Einarbeitung,Der Drucker druckt nicht,neue Stelle anfangen,Papierstau
+P A|female-adult-05|Frau Demir
+P B|male-adult-09|Jonas
+G Acht Uhr, neues Büro, neue Gesichter. Frau Demir kommt mit offenen Armen auf Sie zu.|Восьма ранку, новий офіс, нові обличчя. До вас із розпростертими обіймами йде пані Демір.|Восемь утра, новый офис, новые лица. К вам с распростёртыми объятиями идёт госпожа Демир.
+R A|freude|Guten Morgen! Sie sind bestimmt unsere Verstärkung, oder?|Доброго ранку! Ви, мабуть, наше підкріплення?|Доброе утро! Вы, наверное, наше пополнение?
+S Підтвердь: ти сьогодні тут уперше|Подтверди: ты сегодня здесь впервые
+~ erst* tag, erst* arbeitstag, fang* an, neu, ganz neu, heute angefangen, erste mal, ja
+= Ja, heute ist mein erster Tag.|Так, сьогодні мій перший день.|Да, сегодня мой первый день.
+= Genau, ich fange heute hier an.|Саме так, починаю тут із сьогоднішнього дня.|Точно, начинаю здесь с сегодняшнего дня.
+i das Namensschild
+> A|freude|ja|Schön, dass Sie da sind! Ich bin Frau Demir und arbeite Sie ein.|Добре, що ви тут! Я пані Демір, вводитиму вас у курс справи.|Хорошо, что вы здесь! Я госпожа Демир, буду вводить вас в курс дела.
+% jemanden einarbeiten — вводити новачка в роботу; просто arbeiten — працювати|jemanden einarbeiten — вводить новичка в работу; просто arbeiten — работать
+x feierabend*|Wann ist hier eigentlich Feierabend?|А коли тут, власне, кінець робочого дня?|А когда тут, собственно, конец рабочего дня?
+> A|lachen|lach1|Das nenne ich Ehrgeiz! Trinken Sie erst mal einen Kaffee.|Оце я розумію, завзяття! Випийте спершу кави.|Вот это я понимаю, рвение! Выпейте сначала кофе.
+R B||Moin, ich bin Jonas. Links sitzt Svenja, rechts Thorben, hinten Sieglinde.|Привіт, я Йонас. Ліворуч Свеня, праворуч Торбен, позаду Зіґлінда.|Привет, я Йонас. Слева Свеня, справа Торбен, сзади Зиглинда.
+S Імена влетіли й одразу вилетіли. Чесно зізнайся й перепитай|Имена влетели и тут же вылетели. Честно признайся и переспроси
+~ name*, heiss* + noch, merk*, wiederhol*, vergess*, wie, war, bist, nochmal
+= Sorry, Namen kann ich mir ganz schlecht merken.|Вибач, у мене дуже погана пам'ять на імена.|Извини, у меня очень плохая память на имена.
+= Wie war noch mal dein Name?|Нагадай, як тебе звати?|Напомни, как тебя зовут?
+> B|schmunzeln|wink|Jonas. Und die anderen merken es sowieso nicht.|Йонас. А решта однаково нічого не помітить.|Йонас. А остальные всё равно ничего не заметят.
+% sich etwas merken — запам'ятати; etwas bemerken — помітити|sich etwas merken — запомнить; etwas bemerken — заметить
+x siez*|Wollen wir uns nicht lieber siezen?|Може, краще будемо на ви?|Может, лучше будем на вы?
+> B|staunen|schulter|Können wir. Aber hier duzen sich alle, nur Frau Demir nicht.|Можна. Але тут усі на ти, крім пані Демір.|Можно. Но здесь все на ты, кроме госпожи Демир.
+O callcenter
+R A||Hier ist Ihr Platz. Das Passwort steht auf dem Zettel.|Ось ваше місце. Пароль на папірці.|Вот ваше место. Пароль на бумажке.
+S Комп'ютер уже втретє тебе не впускає. Поскаржся|Компьютер уже третий раз тебя не пускает. Пожалуйся
+~ passwort, zugang, komme*, einlogg*, anmeld* + nicht, falsch, abgelehnt, funktioniert, geht, rein, ungültig, stimmt
+= Der Rechner nimmt mein Passwort nicht an.|Комп'ютер не приймає мій пароль.|Компьютер не принимает мой пароль.
+= Ich komme nicht ins System rein.|Не можу зайти в систему.|Не могу войти в систему.
+i die Tastatur
+> A|schmunzeln|zeig|Das da ist ein großes O und keine Null.|Оце — велика літера «О», а не нуль.|Вот это — большая буква «О», а не ноль.
+t fehler
+% annehmen — приймати; reinkommen — зайти, потрапити всередину|annehmen — принимать; reinkommen — войти, попасть внутрь
+x kleb*|Ich klebe den Zettel an den Bildschirm.|Приклею папірець на екран.|Приклею бумажку на экран.
+> A|muehe|nein|Das habe ich nicht gesehen. Die IT hoffentlich auch nicht.|Я цього не бачила. Айтішники, сподіваюся, теж.|Я этого не видела. Айтишники, надеюсь, тоже.
+R A||So, nun fehlt nur noch Ihr Personalbogen auf Papier.|Так, тепер бракує лише вашої анкети на папері.|Так, теперь не хватает только вашей анкеты на бумаге.
+S Файл відкрито. Скажи, що зараз матимеш його на папері|Файл открыт. Скажи, что сейчас он будет на бумаге
+~ druck*, ausdruck*, drucken, papier
+= Den drucke ich mal eben aus.|Зараз швиденько роздрукую.|Сейчас быстренько распечатаю.
+= Den schicke ich schnell zum Drucker.|Швидко відправлю на принтер.|Быстро отправлю на принтер.
+i der Drucker
+> -|||Der Drucker denkt nach. Dann blinkt er beleidigt und schweigt.|Принтер замислився. Потім ображено блимнув і замовк.|Принтер задумался. Потом обиженно мигнул и замолчал.
+t fehler
+% ausdrucken — роздрукувати; ausdrücken — висловити або вичавити|ausdrucken — распечатать; ausdrücken — выразить или выдавить
+S Нічого не виходить. Поклич Йонаса глянути|Ничего не выходит. Позови Йонаса глянуть
+~ drucker, kiste, ding + spinnt, streikt, geht nicht, tut nicht*, ruehrt, kaputt, druckt nicht, guck*, schau*, funktioniert, hilf*, helfen
+= Jonas, der Drucker spinnt. Kannst du mal gucken?|Йонасе, принтер дуріє. Можеш глянути?|Йонас, принтер чудит. Можешь глянуть?
+= Der Drucker streikt, da tut sich nichts.|Принтер страйкує, жодної реакції.|Принтер бастует, никакой реакции.
+> B|muehe|kratz|Das macht der immer. Ist überhaupt noch Papier drin?|Він завжди так. А папір там узагалі є?|Он всегда так. А бумага там вообще есть?
+% spinnen — прясти, а в розмові «дуріти, глючити»|spinnen — прясть, а в разговоре «чудить, глючить»
+x hau*, tret*, schlag*|Ich haue mal kräftig drauf.|Зараз добряче по ньому гримну.|Сейчас как следует по нему стукну.
+> B|angst|nein|Bloß nicht! So ist der letzte gestorben.|Тільки не це! Попередній так і помер.|Только не это! Предыдущий так и умер.
+S Лоток порожній. Скажи, що робиш, щоб це виправити|Лоток пуст. Скажи, что делаешь, чтобы это исправить
+~ papier*, blatt, blaetter + nach*, auf*, rein*, ein*, leg*, neu*, voll*, mehr, tu
+= Ich lege Papier nach.|Докладаю паперу.|Докладываю бумагу.
+= Leer! Ich fülle das Papierfach auf.|Порожньо! Наповнюю лоток для паперу.|Пусто! Заполняю лоток для бумаги.
+i der Drucker
+> -|||Das Fach rastet ein. Drinnen knirscht es verdächtig.|Лоток клацнув на місце. Усередині щось підозріло хрумтить.|Лоток защёлкнулся. Внутри что-то подозрительно хрустит.
+t papier
+% nach- тут «ще, додатково»: nachlegen, nachschenken, nachfüllen|nach- здесь «ещё, дополнительно»: nachlegen, nachschenken, nachfüllen
+S Аркуш зім'явся й стирчить із нутрощів. Назви біду й дій|Лист смялся и торчит изнутри. Назови беду и действуй
+~ papierstau, klemm*, verklemmt, zieh* raus, hol* raus, steckt fest, klappe
+= Papierstau! Ich mache die Klappe auf.|Папір застряг! Відкриваю кришку.|Бумага застряла! Открываю крышку.
+= Da hat sich ein Blatt verklemmt, ich ziehe es raus.|Там заклинило аркуш, витягую його.|Там зажевало лист, вытаскиваю его.
+i der Drucker
+> -|||Sie ziehen ganz vorsichtig. Der Drucker rülpst und druckt los.|Ви тягнете дуже обережно. Принтер гикнув і почав друкувати.|Вы тянете очень осторожно. Принтер икнул и начал печатать.
+t drucker
+% der Stau — затор: на дорозі, а в принтері — Papierstau|der Stau — затор: на дороге, а в принтере — Papierstau
+x unauffaellig, weg|Ich gehe einfach unauffällig weg.|Просто непомітно відійду.|Просто незаметно отойду.
+> B|lachen|lach1|Netter Versuch. Dein Name steht oben auf dem Auftrag.|Гарна спроба. Твоє ім'я вгорі на завданні друку.|Хорошая попытка. Твоё имя вверху на задании печати.
+R A||Und, kommen Sie zurecht?|Ну як, даєте раду?|Ну как, справляетесь?
+S Загалом так. Але спитай, чи можна буде ще звернутися|В целом да. Но спроси, можно ли будет ещё обратиться
+~ wend*, zukomm*, frag*, meld*, fragen, frage*, hilfe, zu ihnen + ich, mich, kann, darf
+= Soweit schon. Darf ich mich bei Fragen an Sie wenden?|Поки що так. Можна звертатися до вас із запитаннями?|Пока да. Можно обращаться к вам с вопросами?
+= Geht schon. Kann ich später noch mal auf Sie zukommen?|Та наче так. Можна пізніше ще раз до вас підійти?|Вроде да. Можно позже ещё раз к вам подойти?
+> A|freude|ja|Jederzeit! Dumme Fragen gibt es nicht, nur dumme Drucker.|Будь-коли! Дурних запитань не буває, бувають дурні принтери.|В любое время! Глупых вопросов не бывает, бывают глупые принтеры.
+% auf jemanden zukommen — звернутися до когось, буквально «підійти»|auf jemanden zukommen — обратиться к кому-то, буквально «подойти»
+
+M krankmelden|B1|gesundheit|abendsofa|Sich krankmelden|Повідомити, що хворієш|Сообщить о болезни|Ich bin krank,Ich muss mich krankmelden,Krankmeldung,Ich brauche eine Krankschreibung,Ich kann heute nicht arbeiten
+P A|business-male-03|Herr Brandt
+P B|female-adult-07|Frau Yildiz
+G Sieben Uhr früh. Der Hals brennt, der Kopf dröhnt. In einer Stunde beginnt die Arbeit.|Сьома ранку. Горло пече, голова гуде. За годину початок роботи.|Семь утра. Горло горит, голова гудит. Через час начало работы.
+S Чоло гаряче. Скажи, що хочеш перевірити|Лоб горячий. Скажи, что хочешь проверить
+~ mess*, fieber*, temperatur, thermometer
+= Ich messe mal lieber Fieber.|Краще зміряю температуру.|Лучше померю температуру.
+= Bestimmt habe ich Fieber. Wo ist das Thermometer?|Напевно, в мене температура. Де термометр?|Наверняка у меня температура. Где градусник?
+> -|||Es piept. Achtunddreißig Komma sechs. Heute gehen Sie nirgendwohin.|Запищало. Тридцять вісім і шість. Сьогодні ви нікуди не йдете.|Запищало. Тридцать восемь и шесть. Сегодня вы никуда не идёте.
+t piep
+% Fieber — саме жар; Temperatur — будь-яка; erhöhte Temperatur — підвищена|Fieber — именно жар; Temperatur — любая; erhöhte Temperatur — повышенная
+x trotzdem|Ach was, ich gehe trotzdem hin.|Та пусте, однаково піду.|Да ерунда, всё равно пойду.
+> -|||Nach drei Stufen dreht sich das Treppenhaus. Zurück aufs Sofa.|За три сходинки під'їзд закрутився. Назад на диван.|Через три ступеньки подъезд закружился. Назад на диван.
+R A||Brandt, guten Morgen! Sie sind aber früh dran.|Брандт, доброго ранку! Щось ви рано.|Брандт, доброе утро! Что-то вы рано.
+S Шеф узяв слухавку. Повідом, що сьогодні тебе не буде через хворобу|Шеф взял трубку. Сообщи, что сегодня тебя не будет из-за болезни
+~ krankmeld*, krank, fall* aus, nicht kommen, kann nicht arbeiten, erkältet
+= Guten Morgen, Herr Brandt, ich muss mich krankmelden.|Доброго ранку, пане Брандт, хочу повідомити, що хворію.|Доброе утро, господин Брандт, хочу сообщить, что болею.
+= Ich falle heute leider aus, ich bin krank.|На жаль, мене сьогодні не буде, хворію.|К сожалению, меня сегодня не будет, болею.
+> A|staunen|telefon|Oje, das hört man. Was fehlt Ihnen denn?|Ой, це чути. Що з вами?|Ой, это слышно. Что с вами?
+% ausfallen — випасти з роботи; про урок чи потяг — не відбутися|ausfallen — выпасть из работы; об уроке или поезде — не состояться
+x urlaub|Ich bräuchte heute ganz spontan Urlaub.|Мені б сьогодні зовсім спонтанно відпустку.|Мне бы сегодня совсем спонтанно отпуск.
+> A|gruebeln|denk|Urlaub? Mit der Stimme? Sagen Sie doch, wie es ist.|Відпустку? З таким голосом? Кажіть уже як є.|Отпуск? С таким голосом? Говорите уже как есть.
+S Подробиці не обов'язкові. Скажи загально, що тебе звалило|Подробности не обязательны. Скажи в общих чертах, что тебя свалило
+~ erwischt, eingefangen, flach*, grippe*, erkaelt*, hals*, kopf*, fieber
+= Mich hat es richtig erwischt.|Мене добряче звалило.|Меня капитально свалило.
+= Ich habe mir irgendwas eingefangen.|Десь підхопилася якась зараза.|Где-то подцепилась какая-то зараза.
+> A||telefon|Dann kurieren Sie sich aus. Wie lange werden Sie fehlen?|Тоді лікуйтеся. Скільки вас не буде?|Тогда лечитесь. Сколько вас не будет?
+% Діагноз шефові називати не треба, досить самого факту хвороби|Диагноз шефу называть не нужно, достаточно самого факта болезни
+S Наперед не вгадаєш. Скажи, що стане зрозуміло після лікаря|Заранее не угадаешь. Скажи, что станет ясно после врача
+~ arzt*, aerztin, absehen, bescheid, weiß nicht, noch nicht, praxis
+= Das kann ich noch nicht absehen, ich gehe gleich zum Arzt.|Поки важко передбачити, зараз іду до лікаря.|Пока трудно сказать наперёд, сейчас иду к врачу.
+= Ich gebe Ihnen nach dem Arztbesuch Bescheid.|Повідомлю вас після візиту до лікаря.|Сообщу вам после визита к врачу.
+> A|angst|kratz|Gut. Moment, wer hält dann um zehn Ihren Vortrag?|Добре. Стривайте, а хто о десятій виступить із вашою доповіддю?|Хорошо. Погодите, а кто в десять выступит с вашим докладом?
+% Bescheid geben — повідомити; Bescheid wissen — бути в курсі|Bescheid geben — сообщить; Bescheid wissen — быть в курсе
+S Оце сюрприз. Запропонуй, щоб це зробив хтось інший|Вот это сюрприз. Предложи, чтобы это сделал кто-то другой
+~ einspring*, uebernehm*, uebernimmt, vertret*, vertritt, verschieb*, lena, kolleg*, jemand anders
+= Lena könnte für mich einspringen.|Мене могла б підмінити Лена.|Меня могла бы подменить Лена.
+= Vielleicht übernimmt das Lena? Die Folien liegen im Teamordner.|Може, це візьме на себе Лена? Слайди в спільній папці.|Может, это возьмёт на себя Лена? Слайды в общей папке.
+> A|freude|ja|Gute Idee. Und Sie machen jetzt bitte das Handy aus.|Гарна думка. А ви зараз вимкніть, будь ласка, телефон.|Хорошая мысль. А вы сейчас выключите, пожалуйста, телефон.
+% einspringen — виручити, підмінити: буквально «застрибнути» замість когось|einspringen — выручить, подменить: буквально «впрыгнуть» вместо кого-то
+x online, schalt* dazu, video*|Ich schalte mich vom Sofa aus dazu.|Підключуся просто з дивана.|Подключусь прямо с дивана.
+> A|muehe|nein|Kommt nicht infrage. Krank ist krank.|Навіть не думайте. Хвороба є хвороба.|Даже не думайте. Болеть так болеть.
+O wartezimmer
+R B||Guten Morgen. Haben Sie einen Termin?|Доброго ранку. Ви записані?|Доброе утро. Вы записаны?
+S Запису немає, але тобі зле саме зараз. Спитай, чи приймуть|Записи нет, но тебе плохо именно сейчас. Спроси, примут ли
+~ ohne, akut*, dazwischen*, notfall, kein* termin, dringend, starke schmerzen, sehr schlecht
+= Nein, aber mir geht es akut schlecht. Kann ich trotzdem warten?|Ні, але мені раптом стало зле. Можна все-таки зачекати?|Нет, но мне внезапно стало плохо. Можно всё-таки подождать?
+= Ich komme ohne Termin. Können Sie mich dazwischenschieben?|Я без запису. Зможете мене десь утиснути?|Я без записи. Сможете меня куда-нибудь втиснуть?
+i das Klemmbrett
+> B||zeig|Das dauert aber. Nehmen Sie Platz und bitte eine Maske auf.|Але це надовго. Сідайте й одягніть, будь ласка, маску.|Но это надолго. Садитесь и наденьте, пожалуйста, маску.
+% jemanden dazwischenschieben — прийняти між іншими, «втиснути» в чергу|jemanden dazwischenschieben — принять между другими, «втиснуть» в очередь
+x vor, zuerst|Mir geht es am schlechtesten, ich gehe vor.|Мені найгірше, тож іду без черги.|Мне хуже всех, иду без очереди.
+> B|aerger|nein|Der Herr da hustet seit sieben. Hinten anstellen, bitte.|Той пан кашляє з сьомої. У кінець черги, будь ласка.|Вон тот господин кашляет с семи. В конец очереди, пожалуйста.
+R B||So, der Doktor schreibt Sie bis Freitag krank.|Отже, лікар дає вам лікарняний до п'ятниці.|Итак, врач даёт вам больничный до пятницы.
+S Тобі дали аркуш. Спитай, чи нести щось на роботу|Тебе дали листок. Спроси, нужно ли что-то нести на работу
+~ arbeitgeber, chef, firma, arbeit, büro, chefin + muss, brauch*, soll*, geb*, abgeben, bekomm*, für, bring*, schick*
+= Muss ich den Zettel beim Arbeitgeber abgeben?|Цей папірець треба віддати роботодавцю?|Эту бумажку надо отдать работодателю?
+= Brauche ich noch etwas für die Firma?|Мені ще щось потрібно для фірми?|Мне ещё что-то нужно для фирмы?
+> B||nein|Nein, das ruft Ihre Firma elektronisch bei der Krankenkasse ab.|Ні, фірма отримає це електронно від лікарняної каси.|Нет, фирма получит это электронно от больничной кассы.
+t drucker
+% abgeben — здати, віддати; abrufen — отримати дані електронно|abgeben — сдать, отдать; abrufen — получить данные электронно
+O abendsofa
+R A||Brandt. Na, was sagt der Arzt?|Брандт. Ну, що каже лікар?|Брандт. Ну, что говорит врач?
+S Знову вдома. Повідом шефові, до якого дня ти на лікарняному|Снова дома. Сообщи шефу, до какого дня ты на больничном
+~ freitag, krankgeschrieben, montag, woche, tage, bis
+= Ich bin bis einschließlich Freitag krankgeschrieben.|Я на лікарняному по п'ятницю включно.|Я на больничном по пятницу включительно.
+= Am Montag bin ich voraussichtlich wieder da.|У понеділок, найімовірніше, знову вийду.|В понедельник, скорее всего, снова выйду.
+i der Tee
+> A|freude|wink|Danke für die Info. Gute Besserung, am besten mit Hühnersuppe!|Дякую, що сказали. Одужуйте, найкраще з курячим бульйоном!|Спасибо, что сказали. Выздоравливайте, лучше всего с куриным бульоном!
+% krankgeschrieben — офіційно на лікарняному; krank — просто хворіти|krankgeschrieben — официально на больничном; krank — просто болеть
+x zwei wochen|Ich hänge noch zwei Wochen dran, sicher ist sicher.|Додам ще два тижні, про всяк випадок.|Добавлю ещё две недели, на всякий случай.
+> A|gruebeln|denk|Das entscheidet immer noch der Arzt und nicht das Sofa.|Це все-таки вирішує лікар, а не диван.|Это всё-таки решает врач, а не диван.
+
+M vorstellung|B2|arbeit|konferenz|Das Vorstellungsgespräch|Співбесіда|Собеседование|Vorstellungsgespräch,Ich habe ein Bewerbungsgespräch,Ich bewerbe mich,Ich suche eine Stelle,Gehalt verhandeln
+P A|business-female-02|Frau Albers
+P B|business-male-04|Herr Nowak
+G Vierter Stock, Konferenzraum. Zwei Menschen, eine Mappe mit Ihrem Namen. Durchatmen.|Четвертий поверх, конференц-зал. Двоє людей і тека з вашим іменем. Видихніть.|Четвёртый этаж, переговорная. Два человека и папка с вашим именем. Выдохните.
+R A|freude|Schön, dass Sie es geschafft haben. Haben Sie gut hergefunden?|Добре, що ви змогли прийти. Легко нас знайшли?|Хорошо, что вы смогли прийти. Легко нас нашли?
+S Легка розминка перед серйозним. Скажи, що дорога без пригод|Лёгкая разминка перед серьёзным. Скажи, что дорога была без приключений
+~ ja, anhieb, problemlos, bestens, puenktlich, gut, leicht, kein problem, einfach
+= Ja, danke, auf Anhieb.|Так, дякую, з першого разу.|Да, спасибо, с первого раза.
+= Ja, bestens, sogar die Bahn war pünktlich.|Так, чудово, навіть поїзд приїхав вчасно.|Да, отлично, даже поезд пришёл вовремя.
+> B|lachen|lach1|Dann ist heute Ihr Glückstag. Möchten Sie etwas trinken?|Тоді сьогодні ваш щасливий день. Хочете щось випити?|Тогда сегодня ваш счастливый день. Хотите что-нибудь выпить?
+% auf Anhieb — одразу, з першої спроби|auf Anhieb — сразу, с первой попытки
+x furchtbar*, nein|Nein, die Gegend hier ist furchtbar.|Ні, район тут жахливий.|Нет, район тут ужасный.
+> A|staunen|denk|Oh. Ich wohne gleich um die Ecke.|О. А я живу просто за рогом.|О. А я живу прямо за углом.
+S У горлі пересохло. Попроси щось попити, без надмірностей|В горле пересохло. Попроси что-нибудь попить, без излишеств
+~ wasser, kaffee, tee, gern, danke, trinken
+= Ein stilles Wasser wäre toll.|Вода без газу була б дуже доречна.|Вода без газа была бы очень кстати.
+= Gern, ein Schluck Wasser reicht mir.|Залюбки, мені досить ковтка води.|С удовольствием, мне хватит глотка воды.
+i das Wasser
+> A||geben|Bitte sehr. Dann erzählen Sie mal: Wo kommen Sie beruflich her?|Прошу. Тож розкажіть: який у вас професійний шлях?|Пожалуйста. Тогда расскажите: какой у вас профессиональный путь?
+t wasser
+% stilles Wasser — без газу; mit Kohlensäure або Sprudel — з газом|stilles Wasser — без газа; mit Kohlensäure или Sprudel — с газом
+x bier*, sekt, wein|Haben Sie zufällig auch ein Bier da?|А пива у вас випадково немає?|А пива у вас случайно нет?
+> B|lachen|lach2|Erst nach der Unterschrift.|Лише після підпису.|Только после подписи.
+S Коротко про свій досвід: де і скільки років|Коротко о своём опыте: где и сколько лет
+~ erfahrung*, jahre*, taetig, zuletzt, komme aus, gearbeitet, arbeite, verkauf*, beruf*, gelernt, studier*
+= Ich komme aus dem Vertrieb und bringe fünf Jahre Erfahrung mit.|Я зі сфери продажів, маю п'ять років досвіду.|Я из сферы продаж, у меня пять лет опыта.
+= Zuletzt war ich im Kundenservice tätig.|Останнє місце роботи — обслуговування клієнтів.|Последнее место работы — обслуживание клиентов.
+i die Mappe
+> B||notiz|Klingt solide. Und warum gerade wir?|Звучить солідно. А чому саме ми?|Звучит солидно. А почему именно мы?
+% tätig sein — офіційне «працювати»; у розмові простіше arbeiten|tätig sein — официальное «работать»; в разговоре проще arbeiten
+S Назви причину, чому тебе вабить саме ця фірма|Назови причину, почему тебя тянет именно в эту фирму
+~ reiz*, weiterentwickel*, interessier*, gefaellt, passt, spricht an, herausforderung*
+= Mich reizt, dass man hier viel selbst entscheiden kann.|Мене приваблює, що тут можна багато вирішувати самостійно.|Меня привлекает, что здесь можно многое решать самостоятельно.
+= Ich möchte mich weiterentwickeln, und Ihr Projekt passt perfekt.|Хочу розвиватися далі, і ваш проєкт ідеально підходить.|Хочу развиваться дальше, и ваш проект идеально подходит.
+> A|schmunzeln|ja|Schön gesagt. Andere Frage: Welches Küchengerät wären Sie?|Гарно сказано. Інше запитання: яким кухонним приладом ви були б?|Хорошо сказано. Другой вопрос: каким кухонным прибором вы были бы?
+% es reizt mich — мене вабить; er reizt mich — він мене дратує|es reizt mich — меня тянет; er reizt mich — он меня злит
+x geld*, gehalt*|Ehrlich gesagt wegen des Geldes.|Чесно кажучи, через гроші.|Честно говоря, из-за денег.
+> B|staunen|notiz|Ehrlichkeit notiert. Fällt Ihnen noch ein zweiter Grund ein?|Чесність занотовано. А друга причина знайдеться?|Честность записана. А вторая причина найдётся?
+S Що?! Не панікуй, виграй собі трохи часу|Что?! Не паникуй, выиграй себе немного времени
+~ ueberleg*, nachdenk*, moment*, sekunde, augenblick, denken, denk*, zeit, minute, gute frage
+= Gute Frage, da muss ich kurz überlegen.|Гарне запитання, треба трохи подумати.|Хороший вопрос, надо немного подумать.
+= Geben Sie mir einen Augenblick zum Nachdenken.|Дайте мені хвильку на роздуми.|Дайте мне минутку на размышление.
+> B|schmunzeln|wart|Nur zu. Der letzte Bewerber war ein Toaster.|Будь ласка. Попередній кандидат був тостером.|Пожалуйста. Предыдущий кандидат был тостером.
+% überlegen — зважити, поміркувати; nachdenken über — думати про щось|überlegen — взвесить, прикинуть; nachdenken über — размышлять о чём-то
+x quatsch, unsinn, bloed*|Was soll denn der Quatsch?|Що це ще за дурниці?|Что это ещё за чепуха?
+> A|gruebeln|notiz|Wir testen, wie Sie auf Unerwartetes reagieren. Aha.|Ми перевіряємо, як ви реагуєте на несподіване. Ага.|Мы проверяем, как вы реагируете на неожиданное. Ага.
+S Тепер обери прилад і поясни, чому саме він|Теперь выбери прибор и объясни, почему именно он
+~ *topf, kuehlschrank, toaster, wasserkocher, mixer, kaffeemaschine, herd, ofen, spuelmaschine, messer
+= Ein Schnellkochtopf, ich halte Druck gut aus.|Скороварка: добре витримую тиск.|Скороварка: хорошо выдерживаю давление.
+= Am ehesten ein Kühlschrank. Ich bleibe immer cool.|Найпевніше холодильник. Завжди зберігаю холоднокровність.|Скорее всего холодильник. Всегда сохраняю хладнокровие.
+> A|lachen|klatsch|Der war gut! Haben Sie Fragen an uns?|Оце влучно! Маєте запитання до нас?|Отлично сказано! Есть к нам вопросы?
+% aushalten — витримати; anhalten — зупинити; behalten — залишити собі|aushalten — выдержать; anhalten — остановить; behalten — оставить себе
+S Мовчання зіпсує враження. Спитай про роботу всередині|Молчание испортит впечатление. Спроси о работе изнутри
+~ wie, was, wer, welch* + arbeitstag, einarbeitung, team, alltag, aufgaben, tag, kollegen, aufgabe, arbeit
+= Wie sieht bei Ihnen ein typischer Arbeitstag aus?|Як у вас минає типовий робочий день?|Как у вас проходит обычный рабочий день?
+= Wie läuft die Einarbeitung denn ab?|А як відбувається введення в роботу?|А как проходит введение в работу?
+> B|freude|zeig|Morgens kurze Runde, tagsüber Kunden, freitags Kuchen.|Зранку коротка нарада, удень клієнти, у п'ятницю пиріг.|Утром короткая планёрка, днём клиенты, по пятницам пирог.
+% ablaufen — відбуватися; про паспорт чи йогурт — протермінуватися|ablaufen — проходить; о паспорте или йогурте — истечь
+x nein, alles|Nein, ich weiß eigentlich schon alles.|Ні, я, власне, вже все знаю.|Нет, я, собственно, уже всё знаю.
+> A|gruebeln|schulter|Schade. Neugier mögen wir hier besonders.|Шкода. Допитливість ми тут особливо любимо.|Жаль. Любознательность мы здесь особенно любим.
+R A||Und was haben Sie sich gehaltlich vorgestellt?|А на яку зарплату ви розраховуєте?|А на какую зарплату вы рассчитываете?
+S Назви суму впевнено, до сплати податків|Назови сумму уверенно, до вычета налогов
+~ brutto, *tausend*, euro, prozent
+= Ich stelle mir etwa zweiundvierzigtausend brutto im Jahr vor.|Розраховую приблизно на сорок дві тисячі брутто на рік.|Рассчитываю примерно на сорок две тысячи брутто в год.
+= Meine Vorstellung liegt bei dreieinhalbtausend brutto im Monat.|Орієнтуюся на три з половиною тисячі брутто на місяць.|Ориентируюсь на три с половиной тысячи брутто в месяц.
+> B||notiz|Das liegt im Rahmen. Darüber lässt sich reden.|Це в межах можливого. Про це можна говорити.|Это в пределах возможного. Об этом можно говорить.
+% brutto — до податків, netto — на руки; зарплату називають у brutto|brutto — до налогов, netto — на руки; зарплату называют в brutto
+S Прощаючись, дізнайся, коли чекати на відповідь|Прощаясь, узнай, когда ждать ответа
+~ wann + rueckmeldung, hoer*, bescheid, entscheid*, antwort, meld*, antwort*, anruf*, ergebnis, hören, ruf*, sagen, erfahr*
+= Bis wann darf ich mit einer Rückmeldung rechnen?|До якого часу можна чекати на відповідь?|До какого времени можно ждать ответа?
+= Wann höre ich denn von Ihnen?|А коли ви дасте про себе знати?|А когда вы дадите о себе знать?
+> A|freude|wink|Bis Ende nächster Woche. Kommen Sie gut nach Hause!|До кінця наступного тижня. Гарної вам дороги додому!|До конца следующей недели. Хорошей вам дороги домой!
+% rechnen — рахувати; rechnen mit — очікувати, розраховувати на|rechnen — считать; rechnen mit — ожидать, рассчитывать на
+x job|Habe ich den Job jetzt oder nicht?|То мене беруть чи ні?|Так меня берут или нет?
+> B|lachen|lach1|Langsam! So schnell schießen selbst wir nicht.|Повільніше! Так швидко навіть ми не вирішуємо.|Полегче! Так быстро даже мы не решаем.
+
+M kitaabholen|A2|familie|kita|Ein Kind aus der Kita abholen|Забрати дитину з садка|Забрать ребёнка из садика|Ich hole das Kind ab,Kita,Kindergarten,Das Kind will sich nicht anziehen,Ben abholen
+P A|female-adult-12|Frau Winkler
+P B|male-child-02|Ben
+G Viertel nach vier in der Kita. Überall Matschhosen, irgendwo dazwischen Ben, vier Jahre alt.|Чверть на п'яту, дитсадок. Усюди брудні комбінезони, а десь між ними чотирирічний Бен.|Четверть пятого, детский сад. Везде грязные комбинезоны, а где-то между ними четырёхлетний Бен.
+R A|freude|Hallo! Na, war der Tag auch so laut wie unserer?|Добрий день! Ну що, у вас день був такий самий гучний?|Здравствуйте! Ну что, у вас день был такой же шумный?
+S Скажи виховательці, по кого ти сюди|Скажи воспитательнице, за кем ты сюда
+~ abhol*, mitnehm*, mitzunehmen, hol* ab, hole ben, für ben, holen, nach hause
+= Hallo, ich wollte Ben abholen.|Добрий день, я по Бена.|Здравствуйте, я за Беном.
+= Ich bin da, um Ben mitzunehmen.|Я тут, щоб забрати Бена.|Я здесь, чтобы забрать Бена.
+> A|schmunzeln|zeig|Er kommt schon. Die Hände sind gewaschen, der Rest nicht.|Він уже йде. Руки помиті, решта ні.|Он уже идёт. Руки вымыты, остальное нет.
+% «ich wollte» — тут не минуле, а м'яке ввічливе «я хочу»|«ich wollte» — здесь не прошлое, а мягкое вежливое «я хочу»
+x angestellt, unsinn|Hat er wieder was angestellt?|Він знову щось накоїв?|Он опять что-то натворил?
+> A|lachen|lach1|Halb so wild. Er hat nur die Suppe umgerührt. Mit dem Schuh.|Не страшно. Він лише помішав суп. Черевиком.|Не страшно. Он только помешал суп. Ботинком.
+R B|wut|Nein! Ich will noch rutschen!|Ні! Я ще хочу на гірку!|Нет! Я ещё хочу на горку!
+S Домовся: один раз, і ви йдете|Договорись: один раз, и вы идёте
+~ einmal, ein mal, letzt* mal + noch, dann, aber, gehen, schluss, okay, rutsch*
+= Einmal rutschst du noch, dann gehen wir.|Ще разочок з'їдеш, і йдемо.|Ещё разок съедешь, и идём.
+= Na gut, noch ein letztes Mal, aber dann ist Schluss.|Ну добре, ще один останній раз, але потім усе.|Ну ладно, ещё один последний раз, но потом всё.
+i die Rutsche
+> B|freude|klatsch|Juhu! Einmal heißt dreimal!|Ура! Один раз — це три рази!|Ура! Один раз — это три раза!
+% Schluss — кінець, годі; am Schluss — наприкінці|Schluss — конец, хватит; am Schluss — в конце
+x ohne dich|Dann gehe ich eben ohne dich.|Тоді піду без тебе.|Тогда пойду без тебя.
+> B|lachen|wink|Tschüss! Bring Pizza mit!|Бувай! Принеси піцу!|Пока! Принеси пиццу!
+S На вулиці холодно. Час вдягати куртку|На улице холодно. Пора надевать куртку
+~ zieh* an, anzieh*, schluepf*, jacke, anziehen, zieh*, mantel
+= Komm, wir ziehen die Jacke an.|Ходи, вдягнемо куртку.|Иди сюда, наденем куртку.
+= Schlüpf mal in die Ärmel.|Ану, руки в рукави.|Ну-ка, руки в рукава.
+i die Garderobe
+> B|wut|nein|Nein! Die Jacke beißt!|Ні! Куртка кусається!|Нет! Куртка кусается!
+% beißen — кусати; про колючу вовну кажуть «kratzen», діти — що кусає|beißen — кусать; о колючей шерсти говорят «kratzen», дети — что кусает
+S Вмовляння не діють. Зроби з цього змагання|Уговоры не действуют. Преврати это в соревнование
+~ wett*, schneller, zuerst, allein*, schaffst, schnell, wer, gewinn*, kannst allein
+= Wetten, dass du das nicht allein schaffst?|Закладемося, що сам ти не впораєшся?|Спорим, что сам ты не справишься?
+= Mal sehen, wer schneller fertig ist, du oder ich!|Побачимо, хто швидше: ти чи я!|Посмотрим, кто быстрее: ты или я!
+> -|||Zwei Sekunden später steckt Ben in der Jacke. Falsch herum.|За дві секунди Бен уже в куртці. Задом наперед.|Через две секунды Бен уже в куртке. Задом наперёд.
+% Wetten, dass …? — «закладемося, що…?», скорочене від wollen wir wetten|Wetten, dass …? — «спорим, что…?», сокращённое от wollen wir wetten
+x fernseh*, eis, suess*|Dann gibt es heute kein Fernsehen!|Тоді сьогодні жодних мультиків!|Тогда сегодня никаких мультиков!
+> B|wut|wut|Dann ziehe ich mich ganz aus!|Тоді я роздягнуся зовсім!|Тогда я совсем разденусь!
+S Куртка сидить задом наперед. Скажи це Бенові й допоможи|Куртка надета задом наперёд. Скажи это Бену и помоги
+~ verkehrt, falsch*, andersrum, dreh* um, helf*, hinten, falschrum, richtig, dreh*
+= Warte, die ist ja verkehrt herum.|Стривай, вона ж навпаки.|Погоди, она же наоборот.
+= Dreh dich mal um, der Reißverschluss gehört nach vorn.|Обернись-но, блискавка має бути спереду.|Повернись-ка, молния должна быть спереди.
+> B|stolz|nein|Das ist ein Umhang! Ich bin ein Superheld.|Це плащ! Я супергерой.|Это плащ! Я супергерой.
+% verkehrt herum — навпаки: задом наперед, догори дриґом або навиворіт|verkehrt herum — наоборот: задом наперёд, вверх ногами или наизнанку
+x lass*, egal|Ach, lass sie so, egal.|Та хай буде так, байдуже.|Да пусть будет так, неважно.
+> B|angst|nervoes|Hilfe! Der Superheld sieht nichts mehr!|Рятуйте! Супергерой нічого не бачить!|Спасите! Супергерой ничего не видит!
+S Він пхає ногу не в той чобіт. Підкажи|Он сует ногу не в тот сапог. Подскажи
+~ fuss, stiefel, seite, schuh*, der, das, bein + ander*, link*, recht*
+= Das ist der linke Stiefel, gib mir den anderen Fuß.|Це лівий чобіт, давай другу ногу.|Это левый сапог, давай другую ногу.
+= Andere Seite! Der gehört an den rechten Fuß.|Не той бік! Цей на праву ногу.|Не та сторона! Этот на правую ногу.
+i die Gummistiefel
+> -|||Es klappt. Vorher rieselt aus dem Stiefel der halbe Sandkasten.|Вдалося. Перед тим із чобота висипалося пів пісочниці.|Получилось. Перед этим из сапога высыпалось полпесочницы.
+% gehören an/in — «місце йому на/в»; gehören + Dativ — належати комусь|gehören an/in — «его место на/в»; gehören + Dativ — принадлежать кому-то
+R B|trauer|Wo ist Hasi? Ohne Hasi gehe ich nicht!|А де Зайчик? Без Зайчика не піду!|А где Зайка? Без Зайки не пойду!
+S Лихо! Спитай виховательку, чи не бачила вона плюшевого зайця|Беда! Спроси воспитательницу, не видела ли она плюшевого зайца
+~ *hase*, hasi, kuscheltier + gesehen, wo, gefunden, liegt, haben, such*, wissen, weg
+= Haben Sie zufällig seinen Stoffhasen gesehen?|Ви часом не бачили його плюшевого зайця?|Вы случайно не видели его плюшевого зайца?
+= Wissen Sie, wo der Kuschelhase steckt?|Не знаєте, де подівся зайчик?|Не знаете, куда подевался зайчик?
+i das Puppenhaus
+> A|schmunzeln|zeig|Im Puppenhaus. Er hält noch Mittagsschlaf.|У ляльковому будиночку. Він іще має тиху годину.|В кукольном домике. У него ещё тихий час.
+% Wo steckt …? — «де подівся?», живіше за wo ist|Wo steckt …? — «куда подевался?», живее, чем wo ist
+x weggelaufen, verschwunden, weg|Hasi ist bestimmt weggelaufen.|Зайчик, мабуть, утік.|Зайка, наверное, убежал.
+> B|trauer|traurig|Dann suchen wir ihn die ganze Nacht!|Тоді будемо шукати його всю ніч!|Тогда будем искать его всю ночь!
+R A||Holen Sie ihn morgen auch ab?|Завтра теж ви його забираєте?|Завтра тоже вы его забираете?
+S Завтра прийде бабуся. Скажи, що їй це дозволено|Завтра придёт бабушка. Скажи, что ей это разрешено
+~ oma, opa, grossmutter, tante, nachbarin, vollmacht, omi, morgen kommt, schwester, freundin, liste, erlaubnis
+= Morgen kommt seine Oma, sie steht auf der Abholliste.|Завтра прийде бабуся, вона є в списку.|Завтра придёт бабушка, она есть в списке.
+= Nein, die Oma, sie hat eine Vollmacht.|Ні, бабуся, в неї є довіреність.|Нет, бабушка, у неё есть доверенность.
+> A||notiz|Prima. Beim ersten Mal bitte den Ausweis mitbringen.|Чудово. Першого разу хай візьме посвідчення.|Отлично. В первый раз пусть возьмёт удостоверение.
+% die Vollmacht — письмова довіреність; садок віддає дитину лише тим, кого внесено|die Vollmacht — письменная доверенность; садик отдаёт ребёнка только тем, кто внесён
+
+M elternabend|B1|familie|schule|Der Elternabend|Батьківські збори|Родительское собрание|Elternabend,Ich gehe zum Elternabend,Elternvertreter wählen,Klassenfahrt besprechen,mit der Lehrerin sprechen
+P A|female-adult-14|Frau Hansen
+P B|male-adult-11|Herr Petersen
+G Elternabend in der zweiten Klasse. Die Stühle sind winzig, die Themen riesig.|Батьківські збори в другому класі. Стільці крихітні, теми величезні.|Родительское собрание во втором классе. Стулья крошечные, темы огромные.
+S Вільний лише один стільчик біля чоловіка. Спитай, чи можна сісти|Свободен лишь один стульчик рядом с мужчиной. Спроси, можно ли сесть
+~ frei, setz*, quetsch*, dazu*, besetzt, platz, sitz*, hier hin
+= Ist hier noch frei?|Тут вільно?|Здесь свободно?
+= Darf ich mich zu Ihnen quetschen?|Можна біля вас утиснутися?|Можно к вам втиснуться?
+i der Stuhl
+> B|schmunzeln|ja|Klar, wenn Sie Ihre Knie irgendwo unterbringen.|Звісно, якщо знайдете куди подіти коліна.|Конечно, если найдёте куда деть колени.
+% sich quetschen — втиснутися в тісне місце; Quetschung — забиття|sich quetschen — втиснуться в тесное место; Quetschung — ушиб
+x erwachsen*, gross*, richtig*|Gibt es hier auch Stühle für Erwachsene?|А стільці для дорослих тут є?|А стулья для взрослых здесь есть?
+> B|lachen|schulter|Den einzigen hat der Hausmeister, und der gibt ihn nicht her.|Єдиний у завгоспа, а він його не віддає.|Единственный у завхоза, а он его не отдаёт.
+R A||Stellen wir uns kurz reihum vor. Zu wem gehören Sie?|Коротко познайоммося по колу. Ви чиї?|Коротко познакомимся по кругу. Вы чьи?
+S Скажи, чия ти родина: твою дитину звати Еміль|Скажи, чья ты семья: твоего ребёнка зовут Эмиль
+~ emil, sohn, kind, junge, vater, mutter, eltern, papa, mama
+= Ich gehöre zu Emil.|Я від Еміля.|Я от Эмиля.
+= Mein Sohn heißt Emil, er sitzt am Fenster.|Мого сина звати Еміль, він сидить біля вікна.|Моего сына зовут Эмиль, он сидит у окна.
+> A|freude|zeig|Ach, Emil! Der hat gestern die Klassenschildkröte gerettet.|А, Еміль! Він учора врятував нашу класну черепаху.|А, Эмиль! Он вчера спас нашу классную черепаху.
+% zu jemandem gehören — бути з кимось разом, з його родини|zu jemandem gehören — быть с кем-то вместе, из его семьи
+R A||Die Zettel bitte wie immer über die Postmappe zurück.|Папірці, як завжди, повертайте через Postmappe.|Листочки, как всегда, возвращайте через Postmappe.
+S Усі кивають, а ти слова не знаєш. Спитай, що це|Все кивают, а ты слова не знаешь. Спроси, что это
+~ *mappe*, gemeint, wort, bedeut*, was ist, heißt, versteh*, erklär*
+= Entschuldigung, was ist mit Postmappe gemeint?|Перепрошую, а що мається на увазі під Postmappe?|Простите, а что имеется в виду под Postmappe?
+= Wo finde ich denn diese Mappe?|А де мені знайти цю теку?|А где мне найти эту папку?
+i der Rucksack
+> A|schmunzeln|zeig|Die gelbe im Ranzen. Meistens klebt eine Banane dran.|Жовта, в ранці. Зазвичай до неї прилип банан.|Жёлтая, в ранце. Обычно к ней прилип банан.
+% gemeint sein — матися на увазі; meinen — думати, мати на увазі|gemeint sein — иметься в виду; meinen — полагать, иметь в виду
+x keiner, niemand|Das hat mir keiner gesagt!|Мені ніхто цього не казав!|Мне никто этого не говорил!
+> B|muehe|schulter|Doch, im September. Und im Oktober auch.|Та ні, у вересні. І в жовтні теж.|Да нет, в сентябре. И в октябре тоже.
+S Еміль сидить над уроками весь вечір. Спитай, чи так має бути|Эмиль сидит над уроками весь вечер. Спроси, так ли должно быть
+~ hausaufgabe*, hausaufgaben, lange, lernen
+= Emil braucht ewig für die Hausaufgaben. Ist das normal?|Еміль цілу вічність робить уроки. Це нормально?|Эмиль целую вечность делает уроки. Это нормально?
+= Wie lange sollen die Kinder an den Hausaufgaben sitzen?|Скільки діти мають сидіти над домашнім?|Сколько дети должны сидеть над домашним?
+i das Heft
+> A||nein|Nach einer halben Stunde ist Schluss, egal wie weit er ist.|За пів години годі, байдуже, скільки зроблено.|Через полчаса хватит, неважно, сколько сделано.
+% ewig — вічно, а в розмові «страшенно довго»|ewig — вечно, а в разговоре «ужасно долго»
+R B||Also, Handys gehören unbedingt mit auf die Klassenfahrt!|Отже, телефони в поїздку класу треба брати обов'язково!|Так вот, телефоны в поездку класса надо брать обязательно!
+S Ти іншої думки. Скажи це, але ввічливо|Ты другого мнения. Скажи это, но вежливо
+~ ander* meinung, sehe anders, einverstanden, sehe nicht so, finde nicht, nicht richtig, andere meinung, dagegen, anders, stimmt nicht
+= Da bin ich ehrlich gesagt anderer Meinung.|Тут я, чесно кажучи, іншої думки.|Здесь я, честно говоря, другого мнения.
+= Das sehe ich ein bisschen anders.|Я бачу це трохи інакше.|Я вижу это немного иначе.
+> B|gruebeln|kratz|Na schön. Dann stimmen wir eben ab.|Ну гаразд. Тоді проголосуймо.|Ну ладно. Тогда проголосуем.
+% abstimmen — голосувати; zustimmen — погоджуватися|abstimmen — голосовать; zustimmen — соглашаться
+x unsinn, quatsch, bloedsinn|So ein Unsinn!|Яка нісенітниця!|Какая ерунда!
+> B|aerger|wut|Unsinn? Ich habe drei Kinder, ich bin quasi Experte!|Нісенітниця? У мене троє дітей, я майже експерт!|Ерунда? У меня трое детей, я почти эксперт!
+R A||Wer möchte, dass die Handys zu Hause bleiben?|Хто за те, щоб телефони лишилися вдома?|Кто за то, чтобы телефоны остались дома?
+S Ти саме цього й хочеш. Проголосуй уголос|Ты именно этого и хочешь. Проголосуй вслух
+~ dafuer, heb* hand, stimme zu, ich auch, ja, gute idee, einverstanden, stimme dafür, hand
+= Ich bin dafür!|Я за!|Я за!
+= Ich hebe auch die Hand.|Теж піднімаю руку.|Тоже поднимаю руку.
+> A||notiz|Fünfzehn Stimmen dafür, einer schmollt. Danke schön!|П'ятнадцять голосів «за», один дметься. Дякую!|Пятнадцать голосов «за», один дуется. Спасибо!
+% dafür sein — бути за; dagegen sein — бути проти|dafür sein — быть за; dagegen sein — быть против
+x enthalt*|Ich enthalte mich lieber.|Я краще утримаюся.|Я лучше воздержусь.
+> B|schmunzeln|lach1|Aha! Eben noch eine Meinung, jetzt plötzlich Schweiz.|Ага! Щойно була думка, а тепер раптом Швейцарія.|Ага! Только что было мнение, а теперь вдруг Швейцария.
+R A||Jetzt fehlt nur noch eine Elternvertretung. Warum schauen alle dorthin?|Лишилося обрати представника батьків. А чому всі дивляться туди?|Осталось выбрать представителя родителей. А почему все смотрят туда?
+S «Туди» — це на тебе! Ввічливо відмовся, бо бракує часу|«Туда» — это на тебя! Вежливо откажись: не хватает времени
+~ zeit*, leider, lieber nicht, schaffe nicht, keine zeit, arbeite viel, geht nicht, kann nicht, nein
+= Das schaffe ich zeitlich leider nicht.|На жаль, на це мені не вистачить часу.|К сожалению, на это мне не хватит времени.
+= Sehr ehrenvoll, aber mir fehlt die Zeit dafür.|Велика честь, але часу бракує.|Большая честь, но времени не хватает.
+> A|muehe|denk|Verständlich. Könnten Sie uns denn anders unterstützen?|Зрозуміло. А могли б ви допомогти якось інакше?|Понятно. А могли бы вы помочь как-то иначе?
+% etwas schaffen — встигнути, впоратися; erschaffen — створити|etwas schaffen — успеть, справиться; erschaffen — создать
+x klar, gern*, uebernehme|Klar, das übernehme ich gern!|Звісно, залюбки візьмуся!|Конечно, охотно возьмусь!
+> B|lachen|klatsch|Bravo! Die Elterngruppe hat übrigens vierhundert ungelesene Nachrichten.|Браво! У батьківському чаті, до речі, чотириста непрочитаних.|Браво! В родительском чате, кстати, четыреста непрочитанных.
+S Запропонуй щось посильне для літнього свята|Предложи что-нибудь посильное для летнего праздника
+~ kuchen, salat, back*, beisteuer*, anpack*, mitbring*, bring* mit, helf*, aufbau*
+= Zum Sommerfest kann ich einen Kuchen beisteuern.|На літнє свято можу принести пиріг.|На летний праздник могу принести пирог.
+= Beim Aufbau packe ich gern mit an, ich helfe tragen.|З монтажем охоче допоможу, поношу речі.|С установкой охотно помогу, потаскаю вещи.
+> A|freude|notiz|Wunderbar! Aber bitte ohne Nüsse.|Чудово! Тільки, будь ласка, без горіхів.|Чудесно! Только, пожалуйста, без орехов.
+% beisteuern — зробити свій внесок; mit anpacken — допомогти руками|beisteuern — внести свой вклад; mit anpacken — помочь руками
+
+M waschkeller|B1|haushalt|waschkeller|Waschtag im Keller|Прання у підвалі|Стирка в подвале|Ich will Wäsche waschen,Waschkeller,Waschmaschine,Wäsche machen,Die Waschmaschine ist besetzt,Waschplan
+P A|female-alt-02|Frau Krüger
+P B|male-adult-07|Tarek
+G Samstag, vierzehn Uhr, Ihr Termin im Waschkeller. Frau Krüger bewacht den Waschplan.|Субота, друга дня, ваш час у пральні. Пані Крюґер стереже графік прання.|Суббота, два часа дня, ваше время в прачечной. Госпожа Крюгер сторожит график стирки.
+R A|gruebeln|Halt! Sind Sie heute überhaupt an der Reihe?|Стійте! А сьогодні взагалі ваша черга?|Стойте! А сегодня вообще ваша очередь?
+S Твоє ім'я в графіку на другу годину. Скажи їй|Твоё имя в графике на два часа. Скажи ей
+~ eingetragen, trag* ein, steh* drin, steh* liste, vierzehn, zwei uhr, reserviert, termin, liste, mein name
+= Ja, ich habe mich für vierzehn Uhr eingetragen.|Так, моє ім'я записане на другу годину.|Да, моё имя записано на два часа.
+= Schauen Sie, ich stehe da drin.|Погляньте, я там є.|Посмотрите, я там есть.
+> A|staunen|ja|Tatsächlich. Ordentliche Schrift sogar. Aber die Maschine ist voll.|Справді. Ще й почерк гарний. Але машина повна.|Действительно. Ещё и почерк хороший. Но машина полная.
+% sich eintragen — вписатися в список; sich austragen — викреслитися|sich eintragen — вписаться в список; sich austragen — выписаться
+x welch*, plan|Welcher Plan denn?|Який ще графік?|Какой ещё график?
+> A|aerger|zeig|Der an der Wand! Seit vierzig Jahren!|Той, що на стіні! Уже сорок років!|Тот, что на стене! Уже сорок лет!
+S У машині чуже прання. Спитай, чиє воно|В машине чужое бельё. Спроси, чьё оно
+~ wem, wessen, wer, von wem, gehört
+= Wem gehört denn die Wäsche in der Maschine?|А чиє це прання в машині?|А чьё это бельё в машине?
+= Wissen Sie, von wem die Sachen sind?|Не знаєте, чиї це речі?|Не знаете, чьи это вещи?
+i die Waschmaschine
+> A|muehe|schulter|Bestimmt vom Studenten aus dem Dritten. Ah, da kommt er ja!|Певно, студента з третього поверху. О, а ось і він!|Наверняка студента с третьего этажа. О, а вот и он!
+% wem gehört — кому належить; von wem — від кого, чиє|wem gehört — кому принадлежит; von wem — от кого, чьё
+x behalt*, huebsch|Das Hemd ist hübsch, das behalte ich.|Сорочка гарна, лишу собі.|Рубашка красивая, оставлю себе.
+> A|staunen|nein|Das ist Diebstahl! Obwohl, die Farbe steht Ihnen.|Це крадіжка! Хоча колір вам личить.|Это кража! Хотя цвет вам идёт.
+R B|gaehnen|Hi. Ist irgendwas?|Привіт. Щось не так?|Привет. Что-то не так?
+S Його час минув. Попроси його звільнити машину|Его время вышло. Попроси его освободить машину
+~ ausraeum*, raeum* aus, nimm* raus, nehm* raus, rausnehm*, hol* raus, bin dran
+= Könntest du bitte deine Maschine ausräumen?|Можеш, будь ласка, забрати своє з машини?|Можешь, пожалуйста, забрать своё из машины?
+= Nimmst du deine Sachen bitte raus? Ich bin jetzt dran.|Забереш свої речі? Зараз моя черга.|Заберёшь свои вещи? Сейчас моя очередь.
+> B|angst|kratz|Oh, sorry! Voll verpennt. Bin schon dabei!|Ой, вибач! Геть проспав. Уже забираю!|Ой, извини! Совсем проспал. Уже забираю!
+% dran sein — бути на черзі: «ich bin dran» — моя черга|dran sein — быть на очереди: «ich bin dran» — моя очередь
+x boden|Deine Klamotten liegen schon auf dem Boden.|Твоє шмаття вже на підлозі.|Твои шмотки уже на полу.
+> B|ekel|kratz|Auf dem Boden? Da wohnt doch die Spinne!|На підлозі? Там же павук живе!|На полу? Там же паук живёт!
+S Барабан вільний. Скажи, що робиш зі своїм пранням|Барабан свободен. Скажи, что делаешь со своим бельём
+~ stopf*, tu* rein, steck* rein, fuell*, trommel, leg* rein, pack* rein
+= Ich stopfe die Buntwäsche in die Trommel.|Запихаю кольорове в барабан.|Запихиваю цветное в барабан.
+= Dann tue ich mal die dunklen Sachen rein.|Тоді кладу туди темне.|Тогда кладу туда тёмное.
+i die Waschmaschine
+> A||nein|Nicht so voll! Eine Handbreit muss frei bleiben.|Не так щільно! Долоня місця має лишитися.|Не так плотно! На ладонь места должно остаться.
+% stopfen — напихати; а ще «штопати» шкарпетки|stopfen — набивать; а ещё «штопать» носки
+x weiss*, rot*|Die rote Socke wasche ich mit den weißen Hemden.|Червону шкарпетку виперу з білими сорочками.|Красный носок постираю с белыми рубашками.
+> B|lachen|lach1|Rosa steht dir bestimmt super.|Рожевий тобі точно пасуватиме.|Розовый тебе точно пойдёт.
+S Прання без порошку — просто купання. Назви наступну дію|Стирка без порошка — просто купание. Назови следующее действие
+~ waschmittel, *pulver, weichspueler, pulver, mittel, flüssig*
+= Ich kippe das Waschmittel ins Fach.|Засипаю засіб у відділення.|Засыпаю средство в отделение.
+= Ein Messbecher Pulver, das sollte reichen.|Один мірний стаканчик порошку, має вистачити.|Один мерный стаканчик порошка, должно хватить.
+> -|||Das Pulver rieselt ins Fach. Ein Teil landet auf Ihrem Schuh.|Порошок сиплеться у відділення. Частина опиняється на вашому черевику.|Порошок сыплется в отделение. Часть оказывается на вашем ботинке.
+% kippen — перехилити, висипати; umkippen — перекинутися або зомліти|kippen — наклонить, высыпать; umkippen — опрокинуться или упасть в обморок
+S Обери температуру й запускай|Выбери температуру и запускай
+~ grad, einstell*, stell* ein, programm, start*, wasch*, dreißig, vierzig, drück*, wähl*
+= Ich stelle vierzig Grad ein und starte.|Ставлю сорок градусів і запускаю.|Ставлю сорок градусов и запускаю.
+= Pflegeleicht, dreißig Grad, und ab geht's.|Режим для делікатного, тридцять градусів, поїхали.|Режим для деликатного, тридцать градусов, поехали.
+> -|||Nichts rührt sich. Nur ein rotes Lämpchen piept vorwurfsvoll.|Анічичирк. Лише червона лампочка докірливо пищить.|Ни звука. Только красная лампочка укоризненно пищит.
+t fehler
+% einstellen — налаштувати; також «взяти на роботу» і «припинити»|einstellen — настроить; также «принять на работу» и «прекратить»
+S Лампочка показує на дверцята. Здогадайся, у чому річ, і виправ|Лампочка указывает на дверцу. Догадайся, в чём дело, и исправь
+~ tuer, klappe, drueck* zu, mach* zu, zu, tür, schließ*
+= Moment, die Tür ist nicht richtig zu.|Хвилинку, дверцята нещільно зачинені.|Минутку, дверца неплотно закрыта.
+= Ich drücke die Klappe noch mal fest zu.|Ще раз міцно притисну дверцята.|Ещё раз крепко прижму дверцу.
+i die Waschmaschine
+> -|||Klack! Das Wasser läuft ein, und die Socken drehen ihre erste Runde.|Клац! Набирається вода, і шкарпетки пішли на перше коло.|Щёлк! Набирается вода, и носки пошли на первый круг.
+t wasser
+% zu sein — бути зачиненим; auf sein — відчиненим|zu sein — быть закрытым; auf sein — открытым
+x kaputt, hausmeister|Die ist kaputt, ich rufe den Hausmeister.|Вона зламана, дзвоню завгоспу.|Она сломана, звоню завхозу.
+> A|muehe|schulter|Kaputt ist hier nur die Geduld. Schauen Sie mal genau hin.|Зламане тут лише терпіння. Придивіться уважно.|Сломано здесь только терпение. Присмотритесь внимательно.
+R A||Und nachher? Der Trockner frisst Strom wie ein Pferd Hafer.|А потім? Сушарка жере струм, як кінь овес.|А потом? Сушилка жрёт ток, как конь овёс.
+S Вирішуй: сушитимеш без машини|Решай: будешь сушить без машины
+~ haeng* auf, aufhaeng*, leine, *staender*, häng*, trockn*, trocken, draußen
+= Dann hänge ich alles lieber auf.|Тоді краще все розвішу.|Тогда лучше всё развешу.
+= Die nassen Sachen kommen auf den Wäscheständer.|Мокре піде на сушарку-розкладачку.|Мокрое пойдёт на напольную сушилку.
+i der Wäscheständer
+> A|freude|geben|Sehr vernünftig. Hier, ich leihe Ihnen meine Klammern. Leihen, nicht schenken!|Дуже розумно. Ось мої прищіпки. Позичаю, не дарую!|Очень разумно. Вот мои прищепки. Одалживаю, не дарю!
+% aufhängen — розвісити; auflegen — покласти слухавку; abhängen — зняти або «тусуватися»|aufhängen — развесить; auflegen — положить трубку; abhängen — снять или «тусоваться»
+
+M pfannkuchen|A2|essen|kueche|Pfannkuchen für Gäste|Млинці для гостей|Блины для гостей|Ich will Pfannkuchen machen,kochen,Pfannkuchen backen,Gäste kommen zum Essen,Es ist angebrannt
+P A|female-adult-06|Nele
+P B|male-adult-03|Paul
+G Paul kommt in zwanzig Minuten zum Essen. Sie und Nele haben Eier, Milch, Mehl und Mut.|За двадцять хвилин на обід прийде Пауль. У вас із Неле є яйця, молоко, борошно й відвага.|Через двадцать минут на обед придёт Пауль. У вас с Неле есть яйца, молоко, мука и отвага.
+R A|freude|Ich lese das Rezept, du machst! Zuerst die Eier.|Я читаю рецепт, ти робиш! Спершу яйця.|Я читаю рецепт, ты делаешь! Сначала яйца.
+S Яйця мають опинитися в мисці, але без шкаралупи|Яйца должны оказаться в миске, но без скорлупы
+~ ei, eier
+= Ich schlage die Eier auf.|Розбиваю яйця.|Разбиваю яйца.
+= Zack, drei Eier in die Schüssel.|Раз — і три яйця в мисці.|Раз — и три яйца в миске.
+> -|||Knack! Ein Stück Schale schwimmt munter obendrauf.|Хрусь! Зверху бадьоро плаває шматок шкаралупи.|Хрусь! Сверху бодро плавает кусок скорлупы.
+% Eier aufschlagen — розбити яйця для страви; schlagen — бити, збивати|Eier aufschlagen — разбить яйца для блюда; schlagen — бить, взбивать
+S Шкаралупа в мисці! Скажи, що з нею зробиш|Скорлупа в миске! Скажи, что с ней сделаешь
+~ schale, raus, fisch*, loeffel, hol* raus, nehm* raus, stück, stückchen
+= Ups, die Schale muss wieder raus.|Ой, шкаралупу треба дістати.|Ой, скорлупу надо достать.
+= Warte, ich fische das Stückchen raus.|Чекай, виловлю той шматочок.|Подожди, выловлю тот кусочек.
+i der Teller
+> A|schmunzeln|zeig|Nimm die halbe Eierschale, damit geht es am besten.|Візьми половинку шкаралупи, нею найзручніше.|Возьми половинку скорлупы, ею удобнее всего.
+% die Schale — шкаралупа, шкірка плоду, а ще миска|die Schale — скорлупа, кожура, а ещё миска
+x merkt, egal, knusprig*|Das merkt doch keiner.|Та ніхто й не помітить.|Да никто и не заметит.
+> A|muehe|nein|Paul schon. Der hat eine nagelneue Zahnkrone.|Пауль помітить. У нього новісінька коронка.|Пауль заметит. У него новёхонькая коронка.
+R A||Jetzt Mehl und Milch. Ohne Klümpchen, bitte!|Тепер борошно й молоко. І без грудочок!|Теперь мука и молоко. И без комочков!
+S Назви дію: усе має стати однорідним|Назови действие: всё должно стать однородным
+~ ruehr*, verruehr*, misch*, vermisch*, schneebesen, mix*, glatt, mehl
+= Ich rühre alles schön glatt.|Розмішую все до гладкості.|Размешиваю всё до гладкости.
+= Ich verrühre das mit dem Schneebesen.|Перемішую віничком.|Перемешиваю венчиком.
+> -|||Viel Schwung, zu viel Schwung: Die Milchtüte kippt um. Ein weißer See!|Багато запалу, забагато запалу: пакет молока перекинувся. Біле озеро!|Много задора, слишком много задора: пакет молока опрокинулся. Белое озеро!
+t glas
+% rühren — мішати; berühren — торкатися; gerührt — розчулений|rühren — мешать; berühren — касаться; gerührt — растроганный
+S Молоко вже капає на підлогу. Реагуй!|Молоко уже капает на пол. Реагируй!
+~ lappen, wisch*, aufwisch*, kuechenrolle, tuch, gekleckert, putz*, sauber, wegwisch*, papier, oh nein, verschüttet
+= Mist, ich habe gekleckert! Wo ist der Lappen?|От халепа, усе заляпано! Де ганчірка?|Вот блин, всё заляпано! Где тряпка?
+= Schnell, die Küchenrolle! Ich wische das auf.|Швидше, паперові рушники! Зараз витру.|Скорее, бумажные полотенца! Сейчас вытру.
+i der Tisch
+> A|lachen|geben|Fang! Den Rest erledigt die Katze.|Лови! Решту доробить кішка.|Лови! Остальное доделает кошка.
+% kleckern — заляпати їжею; verschütten — розлити чимало|kleckern — заляпать едой; verschütten — разлить порядочно
+x trockn*, allein|Das trocknet von allein.|Саме висохне.|Само высохнет.
+> A|ekel|nein|Klar, und morgen kleben wir beide am Boden fest.|Авжеж, а завтра ми обоє прилипнемо до підлоги.|Ага, а завтра мы оба прилипнем к полу.
+S Тісто готове. Підготуй сковорідку, щоб не прилипло|Тесто готово. Подготовь сковороду, чтобы не прилипло
+~ butter, fett, oel, pfanne, heiß, erhitz*, herd
+= Ich lasse etwas Butter in der Pfanne zerlaufen.|Розтоплюю трохи масла на сковорідці.|Растапливаю немного масла на сковороде.
+= Erst mal ein bisschen Öl erhitzen.|Спершу розігрію трохи олії.|Сначала разогрею немного масла.
+i der Herd
+> -|||Es zischt und duftet. Die erste Kelle Teig läuft in die Pfanne.|Шкварчить і пахне. Перший черпак тіста розтікається сковорідкою.|Шкворчит и пахнет. Первый половник теста растекается по сковороде.
+t fertig
+% das Öl — рідка олія; die Butter — вершкове масло|das Öl — растительное масло; die Butter — сливочное масло
+x hoechst*, volle*, turbo|Volle Hitze, höchste Stufe!|Повний вогонь, найвища потужність!|Полный огонь, высшая мощность!
+> A|angst|nein|Dann laden wir die Feuerwehr gleich mit ein.|Тоді одразу запрошуймо й пожежників.|Тогда сразу приглашаем и пожарных.
+S Знизу вже золотавий. Що тепер із млинцем?|Снизу уже золотистый. Что теперь с блином?
+~ wend*, dreh* um, umdreh*, werf* luft, werf* hoch, dreh*, andere seite, luft
+= Achtung, ich werfe ihn in die Luft!|Увага, підкидаю!|Внимание, подбрасываю!
+= Ich drehe ihn vorsichtig um.|Обережно перевертаю.|Осторожно переворачиваю.
+> -|||Er dreht sich und landet perfekt. Da klingelt es, und alle rennen zur Tür.|Перевернувся й ідеально приземлився. Аж тут дзвінок, і всі біжать до дверей.|Перевернулся и идеально приземлился. Тут звонок, и все бегут к двери.
+t klingel
+% umdrehen — перевернути; wenden — те саме, кухарською мовою|umdrehen — перевернуть; wenden — то же самое, на языке поваров
+R B|gruebeln|Hallo zusammen! Sagt mal, was qualmt denn hier so?|Усім привіт! Слухайте, а що тут так димить?|Всем привет! Слушайте, а что тут так дымит?
+S Млинець чорний, як вугілля. Визнай катастрофу|Блин чёрный, как уголь. Признай катастрофу
+~ angebrannt, verbrannt, verkohlt, schwarz, neuen, kaputt, zu lange, noch einen, brennt
+= Oh nein, der ist mir angebrannt!|О ні, він у мене підгорів!|О нет, он у меня подгорел!
+= Der ist total verkohlt. Ich mache schnell einen neuen.|Геть обвуглився. Швиденько зроблю новий.|Совсем обуглился. Быстренько сделаю новый.
+i der Herd
+> B|lachen|lach1|Riecht nach Lagerfeuer. Ich fühle mich schon wohl.|Пахне багаттям. Мені вже затишно.|Пахнет костром. Мне уже уютно.
+% «mir» — коли лихо сталося ненароком: «der ist mir angebrannt»|«mir» — когда беда случилась нечаянно: «der ist mir angebrannt»
+x gehoert, muss so, kross|Das gehört so, der ist extra kross.|Так і треба, він особливо хрусткий.|Так и надо, он особенно хрустящий.
+> A|muehe|schulter|Kross? Den kann man als Frisbee nehmen.|Хрусткий? Ним можна грати у фризбі.|Хрустящий? Им можно играть во фрисби.
+S Нова гірка млинців на столі. Запроси всіх їсти|Новая горка блинов на столе. Пригласи всех есть
+~ greif* zu, zugreif*, nehmt, bedien*, appetit, lang* zu, esst, essen, bitte schön, setzt euch, guten
+= Setzt euch und greift zu!|Сідайте й пригощайтеся!|Садитесь и угощайтесь!
+= Nehmt euch, solange sie noch warm sind.|Беріть, поки гарячі.|Берите, пока горячие.
+i der Tisch
+> B|freude|ja|Da sage ich nicht nein. Gibt es auch Apfelmus dazu?|Не відмовлюся. А яблучне пюре до них є?|Не откажусь. А яблочное пюре к ним есть?
+% zugreifen — пригощатися, а ще «скористатися нагодою»|zugreifen — угощаться, а ещё «воспользоваться случаем»
+x foto*|Halt, erst noch ein Foto für alle!|Стійте, спершу фото для всіх!|Стойте, сначала фото для всех!
+> A|muehe|schulter|Kalte Pfannkuchen, aber heiße Likes. Na toll.|Холодні млинці, зате гарячі лайки. Чудово.|Холодные блины, зато горячие лайки. Прекрасно.
+S Пюре скінчилося. Скажи й запропонуй щось інше|Пюре закончилось. Скажи и предложи что-то другое
+~ alle, leer, leider, stattdessen, marmelade, zucker, zimt
+= Apfelmus ist leider alle, aber Marmelade ist da.|Пюре, на жаль, скінчилося, але є варення.|Пюре, к сожалению, кончилось, но есть варенье.
+= Nimm doch stattdessen Zimt und Zucker.|Візьми замість нього корицю з цукром.|Возьми вместо него корицу с сахаром.
+> B|schmunzeln|ja|Auch gut. Besser als bei meiner Oma! Aber das bleibt unter uns.|Теж добре. Смачніше, ніж у бабусі! Але це між нами.|Тоже хорошо. Вкуснее, чем у бабушки! Но это между нами.
+% «ist alle» — закінчилося; «alle sind da» — усі тут|«ist alle» — закончилось; «alle sind da» — все здесь
+
+M muelltrennung|B1|wohnen|muell|Müll trennen mit Herrn Schmidt|Сортування сміття з паном Шмідтом|Сортировка мусора с господином Шмидтом|Müll wegbringen,Müll trennen,Welche Tonne,Wohin mit dem Karton,Altglas wegbringen,Mülltrennung
+P A|male-alt-01|Herr Schmidt
+G Sonntagvormittag im Hof. Eine Tüte in der Hand, vier Tonnen vor der Nase, ein Nachbar im Nacken.|Неділя, ранок, двір. Торба в руці, чотири баки перед носом, сусід за спиною.|Воскресенье, утро, двор. Пакет в руке, четыре бака перед носом, сосед за спиной.
+R A|gruebeln|Moment mal! Was haben Sie denn da in der Tüte?|Хвилиночку! А що це у вас у торбі?|Минуточку! А что это у вас в пакете?
+S Сусід на варті. Відповідай спокійно, що там|Сосед на страже. Ответь спокойно, что там
+~ muell, abfall, abfaelle, wegwerf*, werf* weg, wegbring*, tonne, altpapier, tüte, wegbringen
+= Nur ein bisschen Müll von gestern.|Лише трохи вчорашнього сміття.|Просто немного вчерашнего мусора.
+= Abfall. Den wollte ich gerade wegbringen.|Відходи. Саме хочу винести.|Отходы. Как раз хочу вынести.
+i der Sack
+> A|aerger|nein|Müll! Müll gibt es nicht. Es gibt vier Sorten!|Сміття! Сміття не буває. Буває чотири види!|Мусор! Мусора не бывает. Бывает четыре вида!
+% wegwerfen — викинути; wegbringen — винести, віднести геть|wegwerfen — выбросить; wegbringen — вынести, отнести прочь
+x geht nichts, geht nix|Das geht Sie nichts an.|Це вас не стосується.|Это вас не касается.
+> A|wut|aufg|In diesem Hof geht mich jeder Teebeutel etwas an!|У цьому дворі мене стосується кожен чайний пакетик!|В этом дворе меня касается каждый чайный пакетик!
+R A||Kleine Prüfung: Wohin kommt der Joghurtbecher?|Маленький іспит: куди йде стаканчик від йогурту?|Маленький экзамен: куда идёт стаканчик от йогурта?
+S Склади іспит: пластикова упаковка має свій бак|Сдай экзамен: у пластиковой упаковки свой бак
+~ gelb*, gelbe, verpackung*, plastik*
+= Der kommt in die Gelbe Tonne.|Він іде в жовтий бак.|Он идёт в жёлтый бак.
+= Verpackungen gehören doch in die Gelbe.|Упаковка ж іде в жовтий.|Упаковка ведь идёт в жёлтый.
+i die Gelbe Tonne
+> A|staunen|ja|Richtig! Aber den Aludeckel ziehen Sie vorher bitte ab.|Правильно! Але кришечку з фольги спершу зніміть.|Правильно! Но крышечку из фольги сначала снимите.
+% kommen in — «його місце в»: der Becher kommt in die Tonne|kommen in — «его место в»: der Becher kommt in die Tonne
+x restmuell, schwarz*|Einfach in den Restmüll, fertig.|Просто в загальне, і по всьому.|Просто в общий, и готово.
+> A|trauer|traurig|Da weint die Umwelt, und ich gleich mit.|Тут плаче довкілля, і я разом з ним.|Тут плачет природа, и я вместе с ней.
+S На стінках лишився йогурт. Спитай, чи треба мити|На стенках остался йогурт. Спроси, надо ли мыть
+~ spuel*, ausspuel*, abwasch*, wasch*, auswasch*, ausgeloeffelt, sauber
+= Muss ich den Becher vorher ausspülen?|Стаканчик треба спершу сполоснути?|Стаканчик надо сначала сполоснуть?
+= Reicht es, wenn er ausgelöffelt ist?|Досить просто вишкребти ложкою?|Достаточно просто выскрести ложкой?
+> A|schmunzeln|nein|Löffelrein genügt. Wasser kostet schließlich auch Geld.|Досить вишкребти. Вода теж грошей коштує.|Достаточно выскрести. Вода тоже денег стоит.
+% löffelrein — «чисто з-під ложки»: порожньо, але не мито|löffelrein — «чисто из-под ложки»: пусто, но не мыто
+S У тебе ще коробка з-під піци, вся в жирі. Спитай, куди її|У тебя ещё коробка из-под пиццы, вся в жире. Спроси, куда её
+~ *karton*, pizza*, schachtel, karton* + wohin, welch*, wo, papier*, in, kommt, darf, gehört, muss
+= Und wohin mit dem Pizzakarton?|А куди коробку з-під піци?|А куда коробку из-под пиццы?
+= In welche Tonne gehört so ein fettiger Karton?|У який бак іде така жирна коробка?|В какой бак идёт такая жирная коробка?
+i der Karton
+> A|ekel|zeig|Sauber ins Papier, fettig in den Restmüll. Der hier trieft ja!|Чиста — в папір, жирна — в загальне. А з цієї аж капає!|Чистая — в бумагу, жирная — в общий. А с этой прямо капает!
+% «Wohin mit …?» — «куди подіти?», коротко, без дієслова|«Wohin mit …?» — «куда деть?», коротко, без глагола
+x daneben|Den stelle ich einfach daneben.|Поставлю просто поруч.|Поставлю просто рядом.
+> A|angst|aufg|Daneben? Dann laden die Ratten ihre ganze Familie ein!|Поруч? Тоді щури запросять усю родину!|Рядом? Тогда крысы пригласят всю семью!
+S Чисті коробки — в папір. Але кришка бака не зачиняється|Чистые коробки — в бумагу. Но крышка бака не закрывается
+~ voll, quillt, passt nicht*, passt nix, ueberfuellt, kein platz, passt, überfüllt, randvoll
+= Die Papiertonne quillt ja schon über.|Паперовий бак уже аж через край.|Бумажный бак уже через край.
+= Da passt beim besten Willen nichts mehr rein.|Туди при всьому бажанні нічого не влізе.|Туда при всём желании ничего не влезет.
+i die Papiertonne
+> A|aerger|wut|Weil jemand Luft wegwirft! Lauter ungefaltete Kartons!|Бо хтось викидає повітря! Самі нескладені коробки!|Потому что кто-то выбрасывает воздух! Одни несложенные коробки!
+% überquellen — литися через край; reinpassen — влізати, поміщатися|überquellen — литься через край; reinpassen — влезать, помещаться
+S Натяк зрозуміло. Скажи, як звільниш місце|Намёк понят. Скажи, как освободишь место
+~ falt*, zusammenfalt*, platt, flach, zerreiss*, reiss* klein, klein*, zusammen, drück*, tret*
+= Dann falte ich die Kartons mal zusammen.|Тоді складу коробки.|Тогда сложу коробки.
+= Kein Problem, ich trete sie platt.|Не біда, потопчу їх, щоб були пласкі.|Не беда, потопчу их, чтобы стали плоские.
+i der Karton
+> A|freude|klatsch|Endlich ein Mensch mit Verstand in diesem Haus!|Нарешті людина з головою в цьому будинку!|Наконец-то человек с головой в этом доме!
+% platt treten — розплющити ногами; einen Platten haben — пробите колесо|platt treten — расплющить ногами; einen Platten haben — пробитое колесо
+x war nicht, nachbarn|Das war ich aber nicht!|Але це не я!|Но это не я!
+> A|muehe|schulter|Das sagen alle. Sogar der Dackel aus dem Ersten.|Усі так кажуть. Навіть такса з першого поверху.|Все так говорят. Даже такса с первого этажа.
+R A|staunen|Halt, halt! Doch nicht heute die Flaschen!|Стійте, стійте! Тільки не сьогодні пляшки!|Стойте, стойте! Только не сегодня бутылки!
+S Сьогодні ж неділя, має бути тихо! Відступи з пляшками|Сегодня же воскресенье, должно быть тихо! Отступи с бутылками
+~ sonntag*, morgen, ruhezeit, ruhetag, werktag*, heute nicht, montag, verboten, feiertag, ruhe
+= Ach ja, sonntags darf man kein Glas einwerfen.|Ах так, у неділю скло викидати не можна.|Ах да, в воскресенье стекло выбрасывать нельзя.
+= Stimmt, dann bringe ich die Flaschen erst morgen her.|Правда, тоді принесу пляшки аж завтра.|Правда, тогда принесу бутылки только завтра.
+i der Glascontainer
+> A||ja|Genau. Das Scheppern weckt sonst die ganze Straße.|Саме так. Інакше брязкіт розбудить усю вулицю.|Именно. Иначе грохот разбудит всю улицу.
+t glas
+% erst morgen — «аж завтра», не раніше; schon morgen — «уже завтра»|erst morgen — «только завтра», не раньше; schon morgen — «уже завтра»
+x leise|Ich werfe sie ganz leise ein.|Я вкину їх дуже тихо.|Я брошу их очень тихо.
+> A|lachen|lach2|Leise? Glas kennt das Wort nicht.|Тихо? Скло такого слова не знає.|Тихо? Стекло такого слова не знает.
+S На дні торби знайшлися старі батарейки. Спитай, куди їх подіти|На дне пакета нашлись старые батарейки. Спроси, куда их деть
+~ batterie*, akku*
+= Und wo werde ich alte Batterien los?|А де позбутися старих батарейок?|А где избавиться от старых батареек?
+= Hier sind noch leere Batterien. Was mache ich damit?|Тут іще розряджені батарейки. Що з ними робити?|Тут ещё севшие батарейки. Что с ними делать?
+> A|freude|zeig|Im Supermarkt steht eine Sammelbox. Bestanden, würde ich sagen!|У супермаркеті є коробка для збору. Іспит складено, я б сказав!|В супермаркете есть коробка для сбора. Экзамен сдан, я бы сказал!
+% etwas loswerden — позбутися; etwas verlieren — загубити|etwas loswerden — избавиться; etwas verlieren — потерять
+
+M nachtlaerm|B1|leute|treppenhaus|Lärm in der Nacht|Шум уночі|Шум ночью|Der Nachbar ist zu laut,Lärm,Die Musik ist zu laut,Ich kann nicht schlafen,mit dem Nachbarn reden,Ruhestörung
+P A|male-adult-12|Malte
+G Dienstag, kurz vor Mitternacht. Über Ihnen wummert der Bass. Um sechs klingelt Ihr Wecker.|Вівторок, майже північ. Над вами гупає бас. О шостій дзвонить ваш будильник.|Вторник, почти полночь. Над вами бухает бас. В шесть звонит ваш будильник.
+S Терпець урвався. Скажи, що робиш, щоб сусід відчинив|Терпение лопнуло. Скажи, что делаешь, чтобы сосед открыл
+~ klingel*, klingle*, klopf*, laeut*, geh* hoch, hoch, rede*, sprech*, tür, nach oben
+= Ich gehe hoch und klingle mal.|Піднімуся й подзвоню у двері.|Поднимусь и позвоню в дверь.
+= Dann klopfe ich eben an seine Tür.|Тоді постукаю йому у двері.|Тогда постучу ему в дверь.
+i die Klingel
+> -|||Der Bass wummert weiter. Endlich geht die Tür einen Spalt auf.|Бас гупає далі. Нарешті двері трохи прочинилися.|Бас бухает дальше. Наконец дверь чуть приоткрылась.
+t klingel
+% klingeln — дзвонити у двері; anrufen — телефоном|klingeln — звонить в дверь; anrufen — по телефону
+x polizei, 110|Ich rufe sofort die Polizei.|Негайно дзвоню в поліцію.|Немедленно звоню в полицию.
+> -|||Am Telefon fragt man freundlich: Haben Sie schon mit ihm geredet?|У слухавці чемно питають: а ви з ним уже говорили?|В трубке вежливо спрашивают: а вы с ним уже говорили?
+R A|staunen|Äh, hi? Ist was passiert?|Е-е, привіт? Щось сталося?|Э-э, привет? Что-то случилось?
+S Почни мирно: пізня година, ти знизу|Начни мирно: час поздний, ты снизу
+~ stoer*, unter dir, spaet, unten, nachbar*, sorry, entschuldig*, wohne
+= Sorry, dass ich so spät noch störe.|Вибач, що так пізно турбую.|Извини, что так поздно беспокою.
+= Hi, ich wohne direkt unter dir.|Привіт, я живу просто під тобою.|Привет, я живу прямо под тобой.
+> A|freude|wink|Ach, du bist das mit den vielen Pflanzen! Ich bin Malte.|А, це в тебе стільки рослин! Я Мальте.|А, это у тебя столько растений! Я Мальте.
+% stören — заважати; zerstören — руйнувати. Різниця помітна|stören — мешать; zerstören — разрушать. Разница заметна
+S А тепер прохання: гучність треба зменшити|А теперь просьба: громкость надо убавить
+~ leiser, runterdreh*, dreh* runter, ausmach*, mach* aus, leise, nicht so laut, weniger laut, ruhiger
+= Könntest du die Musik ein bisschen leiser machen?|Можеш зробити музику трохи тихіше?|Можешь сделать музыку чуть потише?
+= Kannst du den Bass bitte runterdrehen?|Можеш, будь ласка, прикрутити бас?|Можешь, пожалуйста, убавить бас?
+> A|gruebeln|kratz|Was? Ich höre dich nicht, die Musik ist so laut!|Що? Не чую тебе, музика така гучна!|Что? Не слышу тебя, музыка такая громкая!
+% runterdrehen — прикрутити; aufdrehen — зробити гучніше або «розійтися»|runterdrehen — убавить; aufdrehen — прибавить или «разойтись»
+x mitfeier*, reinkomm*, mittanz*|Darf ich vielleicht mitfeiern?|А можна мені до вас?|А можно мне к вам?
+> A|freude|ja|Klar! Aber an Schlaf ist dann nicht mehr zu denken.|Звісно! Але про сон тоді можна забути.|Конечно! Но про сон тогда можно забыть.
+S Не розчув! Скажи голосніше, що саме в цьому й річ|Не расслышал! Скажи громче, что именно в этом и дело
+~ genau, eben, laut, sagte, lautstaerke, musik, schlaf*, hör*, ja
+= Genau darum geht es ja: Sie ist zu laut!|Про це ж і мова: вона загучна!|Об этом и речь: она слишком громкая!
+= Eben! Man versteht sein eigenes Wort nicht.|Отож! Власного слова не чути.|Вот именно! Собственного слова не слышно.
+> A|angst|umseh|Oh. Warte kurz. So, ist es jetzt besser?|Ой. Зачекай. Ось так краще?|Ой. Подожди. Вот так лучше?
+t knopf
+% es geht um … — мова про…; es geht mir gut — у мене все добре|es geht um … — речь о…; es geht mir gut — у меня всё хорошо
+S Поясни, що діється внизу, коли грає бас|Объясни, что творится внизу, когда играет бас
+~ wackel*, droehn*, zitter*, schlaf*, muss raus, aufsteh*, wecker, wand, waende
+= Bei mir wackeln schon die Gläser im Schrank.|У мене вже склянки в шафі трусяться.|У меня уже стаканы в шкафу трясутся.
+= Ich muss um sechs raus und kriege kein Auge zu.|Мені о шостій вставати, а я ока не можу стулити.|Мне в шесть вставать, а я глаз не могу сомкнуть.
+> A|muehe|nervoes|Echt? Das wusste ich nicht. Die Wände sind ja aus Pappe!|Справді? Я не знав. Стіни тут, як із картону!|Правда? Я не знал. Стены тут как из картона!
+% raus müssen — мусити вставати; kein Auge zukriegen — не заснути|raus müssen — надо вставать; kein Auge zukriegen — не заснуть
+x egal, macht nichts, schon gut|Ach, eigentlich macht es nichts.|Та, власне, нічого страшного.|Да, собственно, ничего страшного.
+> A|freude|klatsch|Super! Dann kommt jetzt das Schlagzeugsolo!|Супер! Тоді зараз буде соло на барабанах!|Супер! Тогда сейчас будет соло на барабанах!
+R A|trauer|Aber ich werde heute dreißig! Nur noch ein Stündchen?|Але мені сьогодні тридцять! Ще годинку?|Но мне сегодня тридцать! Ещё часик?
+S Привітай, але стій на своєму: ніч є ніч|Поздравь, но стой на своём: ночь есть ночь
+~ aber, trotzdem, nachtruhe, dennoch, nur, zehn uhr, schlafen, ruhe, leise, arbeit*
+= Alles Gute! Aber ab zehn ist nun mal Nachtruhe.|Усього найкращого! Але після десятої нічна тиша.|Всего наилучшего! Но после десяти ночная тишина.
+= Glückwunsch! Trotzdem muss jetzt Ruhe sein.|Вітаю! І все ж зараз має бути тихо.|Поздравляю! И всё же сейчас должно быть тихо.
+> A|muehe|ja|Stimmt ja. Leute, Jacken an, wir ziehen in die Kneipe!|Та правда. Народ, вдягаємося, йдемо в бар!|Да, правда. Народ, одеваемся, идём в бар!
+% nun mal — «так уже воно є», зм'якшує незаперечний факт|nun mal — «так уж оно есть», смягчает неоспоримый факт
+x feiert, bis drei|Na gut, dann feiert ruhig bis drei.|Ну добре, гуляйте хоч до третьої.|Ну ладно, гуляйте хоть до трёх.
+> A|freude|klatsch|Leute, wir haben die Erlaubnis von unten!|Народ, маємо дозвіл знизу!|Народ, у нас разрешение снизу!
+S Домовся на майбутнє: хай попереджає|Договорись на будущее: пусть предупреждает
+~ bescheid, vorher, zettel, vorwarn*, naechst* mal, sag*, schreib*, nachricht, ruf*, nächste
+= Sag beim nächsten Mal einfach vorher Bescheid.|Наступного разу просто попередь заздалегідь.|В следующий раз просто предупреди заранее.
+= Häng doch vorher einen Zettel ins Treppenhaus.|Повісь заздалегідь записку в під'їзді.|Повесь заранее записку в подъезде.
+> A|schmunzeln|ja|Mache ich. Und du stehst dann auf der Gästeliste.|Зроблю. А ти будеш у списку гостей.|Сделаю. А ты будешь в списке гостей.
+% doch у проханні звучить дружньо: «та зроби ж»|doch в просьбе звучит дружески: «да сделай же»
+S Розійдіться без образ|Разойдитесь без обид
+~ ungut, danke*, nacht, nett, verstaendnis, schönen abend, tschüss, spaß, schlaf*
+= Nichts für ungut, und danke für dein Verständnis.|Без образ, і дякую за розуміння.|Без обид, и спасибо за понимание.
+= Danke dir. Dann gute Nacht allerseits!|Дякую тобі. То всім на добраніч!|Спасибо тебе. Тогда всем спокойной ночи!
+> A|lachen|geben|Nimm die Ohrstöpsel mit. Meine Mutter hat sie mir geschenkt.|Візьми беруші. Мені їх мама подарувала.|Возьми беруши. Мне их мама подарила.
+t tuer
+% nichts für ungut — «без образ», коли сказано щось неприємне|nichts für ungut — «без обид», когда сказано что-то неприятное
+
+M wasserhahn|B1|haushalt|baustelle|Der Hahn tropft|Крапає кран|Капает кран|Der Wasserhahn tropft,etwas reparieren,Ich will den Hahn reparieren,Glühbirne wechseln,Die Lampe ist kaputt,Dichtung wechseln
+P A|female-alt-01|Frau Lorenz
+G Plopp. Plopp. Plopp. Seit Tagen. Heute hilft Frau Lorenz von nebenan, mit eigenem Werkzeugkasten.|Крап. Крап. Крап. Уже кілька днів. Сьогодні допомагає сусідка, пані Лоренц, зі своїм інструментом.|Кап. Кап. Кап. Уже несколько дней. Сегодня помогает соседка, госпожа Лоренц, со своим инструментом.
+R A|freude|So, da bin ich. Wo drückt denn der Schuh?|Ось і я. То що там болить?|Вот и я. Так что там стряслось?
+S Скажи, що не так із краном|Скажи, что не так с краном
+~ tropf*, undicht, nicht dicht, rinnt, hahn, kaputt, leck*, wasserhahn
+= Der Wasserhahn tropft Tag und Nacht.|Кран капає день і ніч.|Кран капает день и ночь.
+= Der Hahn ist nicht mehr ganz dicht.|Кран уже не дуже тримає воду.|Кран уже не очень держит воду.
+i das Waschbecken
+> A|lachen|ja|Bestimmt die Dichtung. So ein Gummiring kostet nur ein paar Cent.|Певно, прокладка. Таке гумове кільце коштує кілька центів.|Наверняка прокладка. Такое резиновое колечко стоит пару центов.
+% Обережно: «nicht ganz dicht» про людину — «не всі вдома»|Осторожно: «nicht ganz dicht» о человеке — «не все дома»
+x eimer, drunter|Ich stelle einfach einen Eimer drunter.|Просто підставлю відро.|Просто подставлю ведро.
+> A|muehe|nein|Und nächste Woche eröffnen Sie dann ein Hallenbad.|А за тиждень відкриєте тут басейн.|А через неделю откроете тут бассейн.
+R A||Was machen wir also als Allererstes?|То що робимо найперше?|Так что делаем в первую очередь?
+S Поки вода під тиском, нічого не чіпай. Перекрий її|Пока вода под давлением, ничего не трогай. Перекрой её
+~ dreh* ab, abdreh*, zudreh*, dreh* zu, ventil, absperr*, haupthahn, stell* ab
+= Zuerst drehe ich das Wasser ab.|Спершу перекриваю воду.|Сначала перекрываю воду.
+= Ich mache das Ventil unterm Becken zu.|Закручую вентиль під раковиною.|Закручиваю вентиль под раковиной.
+i das Rohr
+> -|||Das Ventil quietscht. Dann herrscht Stille. Kein einziger Tropfen.|Вентиль скрипнув. Запала тиша. Жодної краплі.|Вентиль скрипнул. Настала тишина. Ни единой капли.
+% abdrehen — перекрити воду чи газ; ausschalten — вимкнути прилад|abdrehen — перекрыть воду или газ; ausschalten — выключить прибор
+x schraub*, sofort|Ich schraube den Hahn gleich auf.|Одразу розкручую кран.|Сразу раскручиваю кран.
+> -|||Eine Fontäne schießt bis zur Decke. Frau Lorenz öffnet ihren Regenschirm.|Фонтан б'є до стелі. Пані Лоренц розкриває парасолю.|Фонтан бьёт до потолка. Госпожа Лоренц раскрывает зонт.
+S Руки в тебе під раковиною. Попроси подати інструмент|Руки у тебя под раковиной. Попроси подать инструмент
+~ *zange*, *schluessel*, werkzeug, geben, brauche
+= Reichen Sie mir mal die Rohrzange?|Подасте мені трубний ключ?|Подадите мне трубный ключ?
+= Ich bräuchte mal eben die große Zange.|Мені б на хвильку великі кліщі.|Мне бы на минутку большие клещи.
+i die Rohrzange
+> A||geben|Bitte sehr. Tuch dazwischen, sonst gibt es Kratzer.|Прошу. Підкладіть ганчірку, бо подряпаєте.|Пожалуйста. Подложите тряпку, а то поцарапаете.
+% reichen — подати в руки; es reicht — досить|reichen — подать в руки; es reicht — хватит
+S Тягнеш щосили, а гайка ані руш. Прокоментуй|Тянешь изо всех сил, а гайка ни с места. Прокомментируй
+~ bombenfest, fest, klemmt, laesst nicht, bewegt nicht, geht nicht, ruehrt nicht, loes*
+= Puh, das Ding sitzt bombenfest.|Ху, ця штука сидить намертво.|Уф, эта штука сидит намертво.
+= Die Mutter lässt sich nicht lösen.|Гайка не відкручується.|Гайка не откручивается.
+> A|schmunzeln|zeig|Sie drehen ja zu! Links herum ist auf.|Ви ж закручуєте! Відкривається вліво.|Вы же закручиваете! Открывается влево.
+% die Mutter — ще й «гайка», але множина: Muttern, не Mütter|die Mutter — ещё и «гайка», но множественное: Muttern, не Mütter
+x hammer|Dann nehme ich eben den Hammer.|Тоді візьму молоток.|Тогда возьму молоток.
+> A|angst|nein|Den Hammer nehmen wir nur für Nägel und Nüsse!|Молоток у нас лише для цвяхів і горіхів!|Молоток у нас только для гвоздей и орехов!
+S Відкрутилося! Стара гумка геть зношена. Що з нею?|Открутилось! Старая резинка совсем износилась. Что с ней?
+~ dichtung*, gummi*, austausch*, tausch* aus, wechsel*, neue, neuen, ring, einsetz*
+= Ich tausche den Gummiring aus.|Міняю гумове кільце.|Меняю резиновое колечко.
+= Alte Dichtung raus, neue Dichtung rein.|Стару прокладку геть, нову на місце.|Старую прокладку долой, новую на место.
+i der Werkzeugkasten
+> -|||Der alte Ring zerbröselt zwischen den Fingern. Der neue passt genau.|Старе кільце кришиться в пальцях. Нове стало ідеально.|Старое кольцо крошится в пальцах. Новое встало идеально.
+% austauschen — замінити деталь; umtauschen — обміняти в магазині|austauschen — заменить деталь; umtauschen — обменять в магазине
+x klebeband, kleb*|Da wickle ich einfach Klebeband drum.|Просто обмотаю скотчем.|Просто обмотаю скотчем.
+> A|ekel|nein|Klebeband hält Geschenke zusammen, keine Wasserleitung.|Скотч тримає подарунки, а не водогін.|Скотч держит подарки, а не водопровод.
+S Збери все назад, щоб трималося|Собери всё обратно, чтобы держалось
+~ fest*, schraub* zu, schraub* an, schraub* zusammen, anzieh*, zusammenbau*, zusammen, dreh* zu, zudreh*
+= Jetzt schraube ich alles wieder zusammen.|Тепер скручую все докупи.|Теперь скручиваю всё обратно.
+= Ich ziehe die Mutter noch gut fest.|Ще добре затягну гайку.|Ещё хорошо затяну гайку.
+> A||wart|Mit Gefühl! Handfest, und dann noch ein kleines Stück.|З відчуттям! Рукою до упору, а тоді ще трішечки.|С чувством! Рукой до упора, а потом ещё чуть-чуть.
+% festziehen — затягнути; umziehen — переїхати; ausziehen — зняти або з'їхати|festziehen — затянуть; umziehen — переехать; ausziehen — снять или съехать
+S Момент істини: пускай воду|Момент истины: пускай воду
+~ dreh* auf, aufdreh*, marsch, wasser an, mach* auf, wasser, probier*, test*, aufmach*
+= Ich drehe das Wasser langsam wieder auf.|Поволі знову відкриваю воду.|Потихоньку снова открываю воду.
+= Achtung, Wasser marsch!|Увага, пускаю воду!|Внимание, пускаю воду!
+i das Waschbecken
+> -|||Kein Plopp mehr. Dafür macht es über Ihnen Pling, und alles ist dunkel.|Більше не крапає. Зате над вами дзенькнуло, і стало темно.|Больше не капает. Зато над вами дзынькнуло, и стало темно.
+t wasser
+% Wasser marsch! — команда пожежників, у побуті жартома|Wasser marsch! — команда пожарных, в быту в шутку
+S Тепер ще й світло! Скажи, що сталося з лампочкою|Теперь ещё и свет! Скажи, что случилось с лампочкой
+~ birne, gluehbirne, lampe, gluehlampe, licht, kaputt, dunkel
+= Na toll, jetzt ist die Birne durchgebrannt.|Чудово, тепер лампочка перегоріла.|Прекрасно, теперь лампочка перегорела.
+= Auch das noch, die Glühbirne ist hin.|Тільки цього бракувало, лампочці гаплик.|Только этого не хватало, лампочке конец.
+> A|lachen|lach1|Ein Unglück kommt selten allein. Zum Glück habe ich Ersatz dabei.|Біда сама не ходить. На щастя, маю запасну.|Беда не приходит одна. К счастью, у меня есть запасная.
+t glas
+% «ist hin» — «гаплик, зламалося»; die Birne — ще й груша|«ist hin» — «конец, сломалось»; die Birne — ещё и груша
+x sicherung*, stromausfall|Das ist bestimmt die Sicherung.|Це точно запобіжник.|Это точно предохранитель.
+> A|gruebeln|zeig|Im Flur brennt aber Licht. Schauen Sie mal nach oben.|Але в коридорі світло горить. Гляньте вгору.|Но в коридоре свет горит. Посмотрите наверх.
+S Вимикач клацнуто, драбина стоїть. Постав нову|Выключатель выключен, лестница стоит. Поставь новую
+~ schraub* rein, schraub* ein, dreh* ein, dreh* rein, reinschraub*, einschraub*, leiter
+= Halten Sie die Leiter? Ich schraube die neue rein.|Потримаєте драбину? Вкручу нову.|Подержите лестницу? Вкручу новую.
+= Ich drehe die neue vorsichtig ein.|Обережно вкручую нову.|Осторожно вкручиваю новую.
+i die Leiter
+> A|freude|klatsch|Es werde Licht! Morgen kommen Sie zu mir, mein Rollladen klemmt.|Хай буде світло! Завтра ви до мене, в мене ролета заїдає.|Да будет свет! Завтра вы ко мне, у меня роллета заедает.
+t knopf
+% reinschrauben — вкрутити всередину; zuschrauben — закрутити кришку|reinschrauben — вкрутить внутрь; zuschrauben — закрутить крышку
+
+M geburtstagsparty|A2|freizeit|party|Bei Jule zum Geburtstag|День народження в Юле|День рождения у Юле|Ich gehe auf eine Party,Geburtstag feiern,Ich bin zum Geburtstag eingeladen,Geschenk überreichen,Ich komme zu spät zur Feier
+P A|female-adult-09|Jule
+P B|male-adult-14|Oskar
+G Die Party läuft seit einer Stunde. Sie stehen vor der Tür, außer Atem, mit einem Geschenk.|Вечірка триває вже годину. Ви під дверима, захекані, з подарунком.|Вечеринка идёт уже час. Вы у двери, запыхавшись, с подарком.
+R A|schmunzeln|Na endlich! Wir wollten schon eine Suchmeldung rausgeben.|Нарешті! Ми вже хотіли оголошувати розшук.|Наконец-то! Мы уже хотели объявлять розыск.
+S Ти запізнюєшся на годину. Вибачся й назви причину|Ты опаздываешь на час. Извинись и назови причину
+~ leid, sorry, verspaet*, entschuldig*, verzeih*, zu spät, stau, bahn, bus
+= Tut mir leid, die Bahn ist mir vor der Nase weggefahren.|Вибач, поїзд утік просто з-під носа.|Извини, поезд ушёл прямо из-под носа.
+= Entschuldige die Verspätung, ich stand ewig im Stau.|Вибач за запізнення, був страшенний затор.|Извини за опоздание, была жуткая пробка.
+> A|lachen|wink|Schwamm drüber! Rein mit dir, es zieht.|Забудьмо! Заходь, бо протяг.|Забудем! Заходи, а то сквозняк.
+% Schwamm drüber — «проїхали», буквально «губкою по дошці»|Schwamm drüber — «проехали», буквально «губкой по доске»
+x uhr*, frueh|Bin ich etwa zu früh dran?|Невже ще зарано?|Неужели ещё рано?
+> A|lachen|lach2|Für die nächste Party schon!|Для наступної вечірки — так!|Для следующей вечеринки — да!
+S Привітай іменинницю й віддай пакунок|Поздравь именинницу и отдай свёрток
+~ geburtstag, glueckwunsch, alles liebe, alles gute, gratulier*, kleinigkeit, gute zum, geschenk, für dich, herzlich*
+= Alles Liebe zum Geburtstag! Das ist für dich.|З днем народження! Це тобі.|С днём рождения! Это тебе.
+= Ich gratuliere dir! Hier, nur eine Kleinigkeit.|Вітаю тебе! Ось, просто дрібничка.|Поздравляю тебя! Вот, просто мелочь.
+i die Geschenke
+> A|freude|staub|Oh, wie lieb! Darf ich gleich aufmachen?|Ой, як мило! Можна одразу відкрити?|Ой, как мило! Можно сразу открыть?
+t papier
+% Вітати раніше дня народження в Німеччині не прийнято: погана прикмета|Поздравлять до дня рождения в Германии не принято: плохая примета
+x angebot, billig|Das war gerade im Angebot.|Це саме було зі знижкою.|Это как раз было со скидкой.
+> A|lachen|lach1|Du bist wenigstens ehrlich! Und sonst so?|Ти хоч чесно! А ще щось скажеш?|Ты хоть честно! А ещё что-нибудь скажешь?
+S Їй кортить зазирнути. Дозволь|Ей не терпится заглянуть. Разреши
+~ mach* auf, pack* aus, auspack*, klar, na los, natuerlich, öffn*, ja, aufmach*, gerne, gern
+= Klar, pack aus!|Звісно, розпаковуй!|Конечно, распаковывай!
+= Na los, mach schon auf!|Ну ж бо, відкривай!|Ну давай, открывай!
+> A|staunen|klatsch|Ein Nudelholz mit meinem Namen! Du bist verrückt, ich liebe es!|Качалка з моїм ім'ям! Це божевілля, я в захваті!|Скалка с моим именем! Это безумие, я в восторге!
+t papier
+% auspacken — розпакувати; einpacken — загорнути; у жаргоні auspacken — «розколотися»|auspacken — распаковать; einpacken — завернуть; на жаргоне auspacken — «расколоться»
+x warte, spaeter|Warte lieber, bis alle weg sind.|Краще зачекай, поки всі підуть.|Лучше подожди, пока все уйдут.
+> A|gruebeln|nervoes|Jetzt platze ich erst recht vor Neugier!|Тепер я точно лусну від цікавості!|Теперь я точно лопну от любопытства!
+R B|freude|Hi! Bowle, Bier oder meine Spezialmischung?|Привіт! Крюшон, пиво чи моя фірмова суміш?|Привет! Крюшон, пиво или моя фирменная смесь?
+S Ти за кермом. Попроси щось безпечне|Ты за рулём. Попроси что-нибудь безопасное
+~ alkohol*, alkoholfrei*, schorle, wasser, saft, fahr*, limo
+= Für mich bitte was ohne Alkohol, ich fahre noch.|Мені щось без алкоголю, я за кермом.|Мне что-нибудь без алкоголя, я за рулём.
+= Lieber eine Saftschorle, ich muss noch fahren.|Краще сік із газованою водою, мені ще їхати.|Лучше сок с газировкой, мне ещё ехать.
+i der Becher
+> B||geben|Kommt sofort. Vernünftig, die Bowle hat es in sich.|Зараз буде. Розумно, крюшон підступний.|Сейчас будет. Разумно, крюшон коварный.
+t wasser
+% es in sich haben — бути міцнішим чи складнішим, ніж здається|es in sich haben — быть крепче или сложнее, чем кажется
+x spezialmischung, probier*, misch*|Deine Spezialmischung will ich probieren!|Хочу спробувати твою фірмову суміш!|Хочу попробовать твою фирменную смесь!
+> B|angst|kratz|Tapfer. Der Letzte schläft noch auf dem Balkon.|Відважно. Попередній досі спить на балконі.|Отважно. Предыдущий до сих пор спит на балконе.
+R B|stolz|So, hat jeder ein Glas? Der Moment ist da!|Так, у всіх є склянки? Час настав!|Так, у всех есть стаканы? Момент настал!
+S Усі дивляться на тебе. Скажи короткий тост|Все смотрят на тебя. Скажи короткий тост
+~ prost, wohl, anstoss*, auf dich, auf jule, stossen an, hoch
+= Auf dich, Jule! Prost!|За тебе, Юле! Будьмо!|За тебя, Юле! Будем!
+= Lasst uns auf das Geburtstagskind anstoßen!|Вип'ємо за іменинницю!|Выпьем за именинницу!
+> B|schmunzeln|aufg|Halt! In die Augen schauen, sonst gibt es sieben Jahre Pech.|Стоп! Дивитися в очі, бо буде сім років невдач.|Стоп! Смотреть в глаза, иначе семь лет неудач.
+t glas
+% anstoßen auf — цокнутися за; anstoßen an — вдаритися об щось|anstoßen auf — чокнуться за; anstoßen an — удариться обо что-то
+R B||Und, woher kennst du Jule eigentlich?|А ти звідки знаєш Юле?|А ты откуда знаешь Юле?
+S Розкажи, що вас пов'язує|Расскажи, что вас связывает
+~ kenn*, kurs*, kollegin, arbeit*, nachbar*, schule, zusammen
+= Wir kennen uns aus dem Deutschkurs.|Ми знайомі з курсів німецької.|Мы знакомы с курсов немецкого.
+= Wir arbeiten zusammen, Büro an Büro.|Ми разом працюємо, кабінети поруч.|Мы вместе работаем, кабинеты рядом.
+> B|lachen|zeig|Ich bin ihr Bruder. Peinliche Kinderfotos gibt es ab Mitternacht.|А я її брат. Ганебні дитячі фото — після півночі.|А я её брат. Позорные детские фото — после полуночи.
+% sich kennen — бути знайомими; sich kennenlernen — познайомитися|sich kennen — быть знакомыми; sich kennenlernen — познакомиться
+R A|freude|Du musst unbedingt noch Nudelsalat nehmen! Dritte Portion!|Обов'язково візьми ще салату з макаронами! Третя порція!|Обязательно возьми ещё салата с макаронами! Третья порция!
+S У тебе вже нічого не влізе. Відмовся, похваливши|В тебя уже ничего не влезет. Откажись, похвалив
+~ satt, pappsatt, kann nicht, passt nichts, platze, voll, genug, nein danke, nichts mehr, mehr geht nicht
+= Danke, köstlich, aber ich bin pappsatt.|Дякую, смакота, але вже нікуди.|Спасибо, вкуснятина, но уже некуда.
+= Super lecker, aber ich kann echt nicht mehr.|Дуже смачно, але більше справді не можу.|Очень вкусно, но больше правда не могу.
+i der Nudelsalat
+> A|schmunzeln|ja|Gut, dann packe ich dir eine Dose ein. Keine Widerrede!|Добре, тоді складу тобі в лоток. Без заперечень!|Хорошо, тогда положу тебе в контейнер. Без возражений!
+% satt — ситий; pappsatt — ситий досхочу. П'яний — інше слово: betrunken|satt — сытый; pappsatt — сытый до отвала. Пьяный — другое слово: betrunken
+x fleisch, vegetarisch, schinken|Ist da eigentlich Fleisch drin?|А там, власне, є м'ясо?|А там, собственно, есть мясо?
+> A|gruebeln|denk|Nur Schinken. Und Speck. Und ein bisschen Wurst.|Лише шинка. І сало. І трохи ковбаси.|Только ветчина. И сало. И немного колбасы.
+S Пізно, час додому. Дай це зрозуміти м'яко|Поздно, пора домой. Дай это понять мягко
+~ weg, socken, los, gehen, heim, nach hause, aufbrech*
+= So langsam muss ich mich auf den Weg machen.|Мені вже потроху час рушати.|Мне уже потихоньку пора выдвигаться.
+= Ich mache mich dann mal auf die Socken.|Ну, буду вже збиратися.|Ну, буду уже собираться.
+> A|trauer|traurig|Was, jetzt schon? Gleich gibt es Karaoke!|Що, вже? Зараз буде караоке!|Что, уже? Сейчас будет караоке!
+% so langsam — тут не «повільно», а «потроху вже час»|so langsam — здесь не «медленно», а «потихоньку уже пора»
+S Умовляють лишитися. Подякуй за вечір і не здавайся|Уговаривают остаться. Поблагодари за вечер и не сдавайся
+~ frueh, naechst* mal, laenger, versprochen, schoen, toll*, abend
+= Es war ein toller Abend, aber morgen muss ich früh hoch.|Чудовий був вечір, але завтра рано вставати.|Чудесный был вечер, но завтра рано вставать.
+= Nächstes Mal bleibe ich länger, versprochen!|Наступного разу лишуся довше, обіцяю!|В следующий раз останусь дольше, обещаю!
+> A|freude|wink|Schade! Komm gut heim und schreib, wenn du da bist.|Шкода! Гарної дороги, напиши, як доїдеш.|Жаль! Хорошей дороги, напиши, как доедешь.
+t tuer
+% komm gut heim — «щасливо дістатися додому», кажуть гостям на прощання|komm gut heim — «счастливо добраться», говорят гостям на прощание
+
+M notruf112|B1|notfall|park|Der Notruf 112|Екстрений виклик 112|Экстренный вызов 112|Ich brauche Hilfe,Notruf,Ich rufe den Krankenwagen,Jemand ist gestürzt,Ein Unfall ist passiert,Rettungsdienst
+P A|female-adult-15|Notrufzentrale
+P B|male-alt-03|Herr Vogt
+G Im Park rutscht ein älterer Mann aus und bleibt am Teich liegen. Außer Ihnen ist niemand da.|У парку літній чоловік послизнувся й лежить біля ставка. Крім вас, нікого немає.|В парке пожилой мужчина поскользнулся и лежит у пруда. Кроме вас, никого нет.
+S Підійди й перевір, чи він тебе чує і чи цілий|Подойди и проверь, слышит ли он тебя и цел ли
+~ hoer*, ordnung, verletzt, wehgetan, tut weh, geht ihnen, schmerzen
+= Hallo? Können Sie mich hören?|Агов? Ви мене чуєте?|Эй? Вы меня слышите?
+= Haben Sie sich verletzt? Wo tut es weh?|Ви вдарилися? Де болить?|Вы ударились? Где болит?
+i der Weg
+> B|muehe|traurig|Mein Bein, au! Ich komme nicht hoch.|Нога, ой! Не можу встати.|Нога, ой! Не могу встать.
+% sich verletzen — поранитися; jemanden verletzen — поранити або образити|sich verletzen — пораниться; jemanden verletzen — ранить или обидеть
+x steh* auf, aufsteh*|Kommen Sie, stehen Sie schnell auf!|Ну ж бо, вставайте швидше!|Ну-ка, вставайте скорее!
+> B|angst|nein|Au! Nicht ziehen, bitte nicht ziehen!|Ой! Не тягніть, прошу, не тягніть!|Ой! Не тяните, прошу, не тяните!
+S Сам він не підведеться. Скажи йому, кого викличеш|Сам он не поднимется. Скажи ему, кого вызовешь
+~ notruf, krankenwagen, rettungsdienst, rettungswagen, eins zwei, rettung, notarzt, hilfe
+= Bleiben Sie ganz ruhig, ich rufe einen Krankenwagen.|Не хвилюйтеся, викликаю швидку.|Не волнуйтесь, вызываю скорую.
+= Ich wähle sofort den Notruf.|Негайно набираю сто дванадцять.|Немедленно набираю сто двенадцать.
+> A||tel|Notruf Feuerwehr und Rettungsdienst. Wo genau ist es passiert?|Служба порятунку. Де саме це сталося?|Служба спасения. Где именно это случилось?
+t telefon
+% eine Nummer wählen — набрати номер; wählen — ще й обирати, голосувати|eine Nummer wählen — набрать номер; wählen — ещё и выбирать, голосовать
+x film*, foto*|Ich filme das erst mal.|Спершу зніму це на відео.|Сначала сниму это на видео.
+> B|trauer|traurig|Filmen? Kind, mir tut alles weh!|На відео? Дитино, в мене все болить!|На видео? Деточка, у меня всё болит!
+S Найважливіше — місце. Поясни, де ви|Самое важное — место. Объясни, где вы
+~ stadtpark, park, teich, pavillon, spielplatz, eingang, neben, straße, platz, see
+= Im Stadtpark, am Teich, gleich beim Pavillon.|У міському парку, біля ставка, поруч з альтанкою.|В городском парке, у пруда, рядом с беседкой.
+= Wir sind im Park, nicht weit vom Spielplatz.|Ми в парку, недалеко від дитячого майданчика.|Мы в парке, недалеко от детской площадки.
+i der Pavillon
+> A||notiz|Gut, den Ort habe ich. Was ist genau passiert?|Добре, місце є. Що саме сталося?|Хорошо, место есть. Что именно случилось?
+% am Teich — біля ставка; im Teich — у ставку. Для рятувальників різниця велика|am Teich — у пруда; im Teich — в пруду. Для спасателей разница большая
+x keine ahnung, irgendwo|Keine Ahnung, irgendwo draußen.|Гадки не маю, десь надворі.|Понятия не имею, где-то на улице.
+> A||wart|Ganz ruhig. Schauen Sie sich um: Was sehen Sie?|Спокійно. Озирніться: що ви бачите?|Спокойно. Оглянитесь: что вы видите?
+S Опиши пригоду одним реченням|Опиши происшествие одним предложением
+~ gestuerzt, hingefallen, gefallen, ausgerutscht, umgeknickt, gestürzt, liegt, umgefallen, boden, bewusstlos, verletzt
+= Ein älterer Mann ist gestürzt und kann nicht aufstehen.|Літній чоловік упав і не може встати.|Пожилой мужчина упал и не может встать.
+= Jemand ist ausgerutscht, er hat starke Schmerzen im Bein.|Людина послизнулася, в неї дуже болить нога.|Человек поскользнулся, у него сильно болит нога.
+> A||tel|Verstanden. Ist er bei Bewusstsein? Atmet er normal?|Зрозуміло. Він притомний? Дихає нормально?|Понятно. Он в сознании? Дышит нормально?
+% stürzen — упасти сильно, з висоти чи на бігу; hinfallen — просто впасти|stürzen — упасть сильно, с высоты или на бегу; hinfallen — просто упасть
+S Він говорить з тобою й дихає. Передай це|Он говорит с тобой и дышит. Передай это
+~ ansprechbar, atmet, redet, spricht, bewusstsein, wach, antwortet
+= Ja, er ist ansprechbar und atmet normal.|Так, він реагує й дихає нормально.|Да, он реагирует и дышит нормально.
+= Er ist wach und redet mit mir.|Він притомний і розмовляє зі мною.|Он в сознании и разговаривает со мной.
+> -|||In der Leitung knackt und rauscht es. Die nächste Frage geht völlig unter.|На лінії тріск і шум. Наступного запитання зовсім не чути.|На линии треск и шум. Следующий вопрос совсем не слышно.
+t fehler
+% ansprechbar — притомний, реагує на слова; ansprechen — заговорити до когось|ansprechbar — в сознании, реагирует на слова; ansprechen — заговорить с кем-то
+x leg* auf, aufleg*|Dann lege ich jetzt auf.|Тоді кладу слухавку.|Тогда кладу трубку.
+> A|angst|nein|Bitte dranbleiben! Das Gespräch beende immer ich.|Лишайтеся на лінії! Розмову завершую завжди я.|Оставайтесь на линии! Разговор всегда завершаю я.
+S Не вгадуй. Попроси сказати ще раз|Не угадывай. Попроси сказать ещё раз
+~ wiederhol*, verbindung, nicht verstanden, verstehe nicht, rauscht, noch mal, noch einmal, akustisch
+= Können Sie das wiederholen? Die Verbindung ist schlecht.|Повторіть, будь ласка. Поганий зв'язок.|Повторите, пожалуйста. Плохая связь.
+= Ich habe Sie akustisch nicht verstanden.|Не вдалося розчути.|Не удалось расслышать.
+> A||tel|Ich fragte, ob er irgendwo blutet.|Я питаю, чи є в нього десь кров.|Я спрашиваю, есть ли у него где-то кровь.
+% «akustisch nicht verstanden» — не розчути звук, а не зміст|«akustisch nicht verstanden» — не расслышать звук, а не смысл
+S Оглянь його. Лише подряпина на руці|Осмотри его. Только царапина на руке
+~ blut*, *wunde, kratzer, schramme, hand, wunde, verletz*
+= Nein, ich sehe kein Blut.|Ні, крові не видно.|Нет, крови не видно.
+= Nur ein Kratzer an der Hand.|Лише подряпина на руці.|Только царапина на руке.
+> A||tel|Der Rettungswagen ist unterwegs. Halten Sie ihn bitte warm.|Швидка вже їде. Подбайте, щоб він не змерз.|Скорая уже едет. Позаботьтесь, чтобы он не замёрз.
+% der Kratzer — подряпина; kratzen — дряпати, чухати, а про горло — дерти|der Kratzer — царапина; kratzen — царапать, чесать, а о горле — драть
+S Земля холодна, він тремтить. Подбай про тепло|Земля холодная, он дрожит. Позаботься о тепле
+~ jacke, decke*, zudeck*, deck* zu, mantel, schal, kalt, warm
+= Ich lege Ihnen meine Jacke über.|Накрию вас своєю курткою.|Накрою вас своей курткой.
+= Warten Sie, ich decke Sie zu.|Зачекайте, я вас укрию.|Подождите, я вас укрою.
+> B|freude|ja|Danke. Kalte Hände haben Sie, aber ein warmes Herz.|Дякую. Руки у вас холодні, зате серце тепле.|Спасибо. Руки у вас холодные, зато сердце тёплое.
+% zudecken — укрити; aufdecken — розкрити або викрити; den Tisch decken — накрити стіл|zudecken — укрыть; aufdecken — раскрыть или разоблачить; den Tisch decken — накрыть стол
+x schnaps, trink*, wasser|Trinken Sie erst mal einen Schluck.|Випийте спершу ковток.|Выпейте сначала глоток.
+> A||nein|Bitte nichts zu trinken geben, bis der Arzt da ist!|Не давайте нічого пити, поки не приїде лікар!|Не давайте ничего пить, пока не приедет врач!
+S Синє світло за деревами, але вас не бачать! Привернути увагу|Синий свет за деревьями, но вас не видят! Привлеки внимание
+~ hierher, hier, drueben, wink*, hallo, hilfe, kommen
+= Hierher! Wir sind hier drüben!|Сюди! Ми тут!|Сюда! Мы здесь!
+= Hallo, hier! Ich winke Ihnen!|Агов, сюди! Я вам махаю!|Эй, сюда! Я вам машу!
+i der Baum
+> -|||Zwei Sanitäter rennen über die Wiese. Eine nickt Ihnen zu: gut gemacht.|Двоє медиків біжать галявиною. Одна киває вам: гарна робота.|Два медика бегут по лужайке. Одна кивает вам: отличная работа.
+t schritte
+% hierher — сюди, до мене; hier — тут; da drüben — он там|hierher — сюда, ко мне; hier — здесь; da drüben — вон там
+
+M wlanweg|B1|technik|wlan|Das WLAN ist tot|Вайфай помер|Вайфай умер|Das Internet geht nicht,WLAN,Der Router blinkt rot,Hotline anrufen,Störung melden,Die App funktioniert nicht
+P A|male-adult-17|Herr Sommer
+G In zehn Minuten beginnt die Videokonferenz. Das WLAN ist tot, der Router blinkt rot.|За десять хвилин відеоконференція. Вайфай помер, роутер блимає червоним.|Через десять минут видеоконференция. Вайфай умер, роутер мигает красным.
+S Спершу класика: вимкнути й увімкнути. Скажи, що робиш|Сначала классика: выключить и включить. Скажи, что делаешь
+~ start* neu, neustart*, neu starten, stecker, aus ein, aus an, ausschalt*, einschalt*, aus und an, ausmach*, zieh* raus
+= Ich starte den Router erst mal neu.|Спершу перезапущу роутер.|Сначала перезапущу роутер.
+= Ich ziehe den Stecker und zähle bis zehn.|Висмикну штекер і порахую до десяти.|Выдерну штекер и посчитаю до десяти.
+i der Router
+> -|||Er blinkt gelb. Er blinkt grün. Hoffnung! Dann wieder rot.|Блимає жовтим. Блимає зеленим. Надія! І знову червоний.|Мигает жёлтым. Мигает зелёным. Надежда! И снова красный.
+t knopf
+% neu starten — перезапустити; neulich — нещодавно, не плутай|neu starten — перезапустить; neulich — недавно, не путай
+x schuettel*, schuettle*|Ich schüttle ihn mal ordentlich durch.|Ану, добряче його потрушу.|Ну-ка, хорошенько его потрясу.
+> -|||Jetzt klappert etwas darin. Vorher hat nichts geklappert.|Тепер усередині щось торохтить. Раніше не торохтіло.|Теперь внутри что-то гремит. Раньше не гремело.
+S Самотужки не вийшло. Скажи, до кого звернешся|Самостоятельно не вышло. Скажи, к кому обратишься
+~ hotline, kundendienst, ruf* an, support, anbieter, kundenservice, anruf*, telefon*, service, firma
+= Hilft nichts, ich rufe bei der Hotline an.|Нічого не вдієш, дзвоню на гарячу лінію.|Ничего не поделаешь, звоню на горячую линию.
+= Da muss wohl der Kundendienst ran.|Тут, видно, потрібна служба підтримки.|Тут, видно, нужна служба поддержки.
+> -|||Eine Computerstimme flötet: Bitte nennen Sie kurz Ihr Anliegen.|Комп'ютерний голос муркоче: назвіть коротко ваше питання.|Компьютерный голос мурлычет: назовите коротко ваш вопрос.
+t telefon
+% das Anliegen — справа, з якою звертаються; liegen — лежати|das Anliegen — дело, с которым обращаются; liegen — лежать
+S Скажи машині коротко й чітко, у чому річ|Скажи машине коротко и чётко, в чём дело
+~ stoerung*, defekt, ausfall, internet geht nicht, internetstoerung, internet, funktioniert nicht, problem, wlan
+= Störung. Kein Internet.|Несправність. Немає інтернету.|Неисправность. Нет интернета.
+= Ich möchte eine Störung melden.|Хочу повідомити про несправність.|Хочу сообщить о неисправности.
+> -|||Ich habe verstanden: Kündigung. Ist das richtig?|Я зрозуміла: розірвання договору. Правильно?|Я поняла: расторжение договора. Правильно?
+t piep
+% die Störung — збій, перешкода; «Bitte nicht stören» — не турбувати|die Störung — сбой, помеха; «Bitte nicht stören» — не беспокоить
+x mensch*, mitarbeiter*, berater*|Ich will mit einem echten Menschen sprechen!|Хочу говорити зі справжньою людиною!|Хочу говорить с настоящим человеком!
+> -|||Sie sagten: Kirschen. Das habe ich leider nicht verstanden.|Ви сказали: вишні. На жаль, я не зрозуміла.|Вы сказали: вишни. К сожалению, я не поняла.
+S Ой ні, договір хай живе! Виправ машину|Ой нет, договор пусть живёт! Поправь машину
+~ nein, falsch, keine kuendigung, bloss nicht, um himmels willen, nicht kündigen, störung, nicht richtig
+= Nein, um Himmels willen, bloß nicht kündigen!|Ні, Боже збав, тільки не розривати!|Нет, боже упаси, только не расторгать!
+= Falsch! Ich habe Störung gesagt.|Неправильно! Я кажу про несправність.|Неправильно! Я говорю о неисправности.
+> -|||Alle Leitungen sind belegt. Elf Minuten Panflöte später meldet sich ein Mensch.|Усі лінії зайняті. Після одинадцяти хвилин флейти озивається людина.|Все линии заняты. После одиннадцати минут флейты отзывается человек.
+% kündigen — розірвати договір або звільнити; ankündigen — оголосити|kündigen — расторгнуть договор или уволить; ankündigen — объявить
+x ja, richtig|Ja, ja, richtig, nur schnell weiter!|Так, так, правильно, тільки швидше далі!|Да, да, правильно, только скорее дальше!
+> -|||Schade, dass Sie uns verlassen. Zum Widerrufen sagen Sie bitte: nein.|Шкода, що ви нас покидаєте. Щоб скасувати, скажіть: ні.|Жаль, что вы нас покидаете. Чтобы отменить, скажите: нет.
+R A||Technischer Support, Sommer mein Name. Wie kann ich helfen?|Технічна підтримка, моє прізвище Зоммер. Чим допомогти?|Техническая поддержка, моя фамилия Зоммер. Чем помочь?
+S Опиши, відколи й що саме не працює|Опиши, с каких пор и что именно не работает
+~ netz, internet, wlan, laedt, verbindung + nicht, kein*, tot, weg, funktioniert, langsam, kaputt, geht
+= Seit heute Morgen komme ich nicht mehr ins Netz.|Із самого ранку не можу вийти в мережу.|С самого утра не могу выйти в сеть.
+= Das WLAN wird angezeigt, aber es lädt keine Seite.|Вайфай видно, але жодна сторінка не вантажиться.|Вайфай виден, но ни одна страница не грузится.
+i der Laptop
+> A||notiz|Verstehe. Was sagen denn die Lämpchen am Gerät?|Розумію. А що кажуть лампочки на пристрої?|Понимаю. А что говорят лампочки на устройстве?
+% seit — відколи й досі: «seit Montag»; ab — починаючи з|seit — с каких пор и до сих пор: «seit Montag»; ab — начиная с
+x saftladen, katastrophe, unverschaemt*|Ihr seid vielleicht ein Saftladen!|Ну й шарашка ж у вас!|Ну и шарашка же у вас!
+> A|muehe|schulter|Das höre ich heute zum zwölften Mal. Was genau klemmt denn?|Чую це сьогодні вдванадцяте. А що саме не так?|Слышу это сегодня в двенадцатый раз. А что именно не так?
+S Опиши лампочки на роутері|Опиши лампочки на роутере
+~ rot, gruen, gelb, blink*, leucht*, lampe*, laempchen
+= Das zweite von links blinkt rot.|Друга зліва блимає червоним.|Вторая слева мигает красным.
+= Nur das oberste leuchtet, der Rest ist aus.|Світиться лише верхня, решта ні.|Горит только верхняя, остальные нет.
+i der Router
+> A||tel|Gut, Resettaste hinten neben dem Port zehn Sekunden halten, dann LED prüfen, fertig!|Добре, ресет ззаду біля порту десять секунд, тоді світлодіод перевірити, і готово!|Хорошо, ресет сзади у порта десять секунд, потом светодиод проверить, и готово!
+% leuchten — світитися рівно; blinken — блимати|leuchten — гореть ровно; blinken — мигать
+S Він тараторить, як кулемет. Попроси повільніше|Он тараторит, как пулемёт. Попроси помедленнее
+~ langsam*, schnell, moment, mitkomm*, komme nicht mit, stopp, wiederhol*, noch mal, nochmal, warte*, zu schnell, welche
+= Moment, da komme ich nicht mit.|Хвилинку, я не встигаю.|Минутку, я не успеваю.
+= Etwas langsamer, bitte! Welche Taste war das?|Трохи повільніше! Яка це кнопка?|Чуть помедленнее! Какая это кнопка?
+> A|lachen|lach1|Pardon, meine Frau sagt das auch immer. Die winzige, ganz hinten.|Перепрошую, дружина теж так каже. Найменша, геть ззаду.|Пардон, жена тоже так говорит. Самая маленькая, совсем сзади.
+% nicht mitkommen — не встигати за думкою; буквально — не йти разом|nicht mitkommen — не успевать за мыслью; буквально — не идти вместе
+x alle tasten, alle, irgendein*|Ich drücke einfach mal alle Tasten.|Просто натисну всі кнопки.|Просто нажму все кнопки.
+> A|angst|nein|Bitte nicht! Jetzt spricht Ihr Router Finnisch.|Не треба! Тепер ваш роутер говорить фінською.|Не надо! Теперь ваш роутер говорит по-фински.
+R A|gruebeln|Hm, komisch. Sitzt denn das Kabel fest in der Dose?|Гм, дивно. А кабель щільно сидить у розетці?|Гм, странно. А кабель плотно сидит в розетке?
+S Ти дивишся… кабель бовтається. Зізнайся|Ты смотришь… кабель болтается. Признайся
+~ kabel, locker*, gelockert, eingesteckt, rausgerutscht, lose, peinlich
+= Oje, das Kabel hat sich gelockert.|Ой, кабель розхитався.|Ой, кабель расшатался.
+= Peinlich, es war gar nicht richtig eingesteckt.|Незручно вийшло, він був погано вставлений.|Неловко вышло, он был плохо вставлен.
+i das Kabel
+> A|schmunzeln|ja|In neun von zehn Fällen ist es das Kabel. Ich schweige.|У дев'яти випадках із десяти це кабель. Мовчу.|В девяти случаях из десяти это кабель. Молчу.
+t karte
+% locker — нещільно, а про людину — розкутий, легкий у спілкуванні|locker — неплотно, а о человеке — раскованный, лёгкий в общении
+S Зелене світло! Скажи, що все гаразд, і подякуй|Зелёный свет! Скажи, что всё в порядке, и поблагодари
+~ laeuft, geht wieder, funktioniert, drin, klappt, danke, gerettet
+= Es läuft wieder! Danke für Ihre Geduld.|Знову працює! Дякую за терпіння.|Снова работает! Спасибо за терпение.
+= Ich bin wieder drin. Sie haben mir den Tag gerettet!|Зв'язок є. Ви врятували мені день!|Связь есть. Вы спасли мне день!
+i der Bildschirm
+> A|freude|wink|Gern! Gleich kommt eine Umfrage. Fünf Sterne wären schön.|Прошу! Зараз прийде опитування. П'ять зірок було б чудово.|Пожалуйста! Сейчас придёт опрос. Пять звёзд было бы чудесно.
+t fertig
+% es läuft — «працює, йде як слід»; laufen — бігти або йти пішки|es läuft — «работает, идёт как надо»; laufen — бежать или идти пешком

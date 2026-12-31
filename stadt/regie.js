@@ -3,7 +3,7 @@
 const K='st_regie',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}};
 const SPIELER=[['male-adult-07','Lukas'],['female-adult-08','Lea'],['male-adult-10','Ben'],['female-adult-12','Franzi'],['male-adult-12','Kofi'],['female-adult-15','Clara']];
 export function regie(X,BE){const{el,esc,tr,ui,St,SIT,G,misch,ping,pause,redet,leer,unten,stellen,PL,hoch,einst,schw,alleWeg,mensch,MUENZE}=X,ru=ui==='ru',L1=a=>a[ru?2:1]||'',DA={},C=document.querySelector('#c'),T_=t=>`<span lang="${X.TL}">${esc(t)}</span>`;
-  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/regie.json?v=33`).then(r=>r.json()),de=()=>X.TL==='de';
+  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/regie.json?v=34`).then(r=>r.json()),de=()=>X.TL==='de';
   async function geh(_,o={}){const D=await daten(),S=les(),me=X.neu(o.wo||'ab=regie'),da=()=>me===X.lauf,t0=G.a.s,n0=o.nr??((S[X.TL]?.n)||0),alt=S[X.TL]?.w||[];let gut=0,alle=0,lauf=0;const halt_={},FI=X.B.fill.intensity;X.B.fill.intensity=FI*2.1;
     const hell=v=>{C.style.filter=v==null||v===1?'':`brightness(${v})`},aus=()=>{hell();X.B.fill.intensity=FI;X.B.tick=X.B.tick.filter(f=>f!==halt_.f);document.querySelector('#klappe')?.remove()},iv=setInterval(()=>{if(!da()){clearInterval(iv);aus()}},300),kf=i=>X.kopf(tr('Режисер','Режиссёр'),'',5,i);
     // новые слова: четыре за раз, сначала простые

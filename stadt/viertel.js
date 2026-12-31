@@ -1,5 +1,5 @@
 // Улица, по которой ходят: настоящие стены с рельефом, мостовая, ярмарка, остановка. Ученик идёт сам (клавиши, касание земли) или рядом с жителем, оглядывается кругом, садится в транспорт. Картинки — tools/stadt/viertel.py.
-import{faerbe,stelle}from'./v/zeit.js?v=33';import{T,V,cl,mix}from'./buehne.js?v=33';import{GEHEN2,WORT2,bauplan,tueren2,hindernisse,worte2,verteile,ORTE,DINGE,SCHWAENE,verteileLux,LUX}from'./v/plan.js?v=33';import{mit,neu,schilder,altBlatt,boden,bodenMaske,BO}from'./v/neu.js?v=33';import{WORTV}from'./verkehr.js?v=33';mit({T,V});
+import{faerbe,stelle}from'./v/zeit.js?v=34';import{T,V,cl,mix}from'./buehne.js?v=34';import{GEHEN2,WORT2,bauplan,tueren2,hindernisse,worte2,verteile,ORTE,DINGE,SCHWAENE,verteileLux,LUX,amerika,wo}from'./v/plan.js?v=34';import{mit,neu,schilder,altBlatt,boden,bodenMaske,BO}from'./v/neu.js?v=34';import{WORTV}from'./verkehr.js?v=34';mit({T,V});
 const O='stadt/v/',P2=Math.PI*2,url=p=>window.SDX?SDX(p):p,wink=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // стена: текстура, левый край → правый край (как видит прохожий), часть картинки u0–u1, зеркально, грубая
 const W_=[['e',-4.6,8,-4.6,-9],['a',-4.6,-9,-4.6,-29],['c',4.6,-10.5,4.6,8,0,1,1],['b',4.6,-29,4.6,-10.5],
@@ -23,10 +23,11 @@ const bildL=s=>new Promise((ok,no)=>{const i=new Image;i.crossOrigin='anonymous'
 const RX=-262,RZ=-206,RW=440,RH=262;
 export class Viertel{
   constructor(B){this.B=B;this.p=V(0,0,0);this.gier=0;this.neig=0;this.v=0;this.auto=null;this.tasten=new Set;this.hind=[];this.o={aus:()=>this.aus(),id:'viertel',frei:1,d:{H:1.62,hor:.5,fov:56,asp:99},g:new T.Group}}
-  async tex(n,rep){const i=await bildL(O+n+'.webp'),t=new T.Texture(i);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t}
+  am(n){return O+(this.tl==='en'&&/^[a-e](_[mt])?$/.test(n)?'us/':'')+n}
+  async tex(n,rep){const i=await bildL(this.am(n)+'.webp'),t=new T.Texture(i);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t}
   async laden(){return this.fertig??=this.bau()}
-  async bau(){const B=this.B,g=this.o.g,lite=B.lite,J=await fetch(O+'viertel.json').then(r=>r.json()),m=lite?'_m':'',H=['a','b','c','d','e','bh','rh'],X={},Z={};
-    const[st,sn,da,hi,...R]=await Promise.all([this.tex('stein',1),this.tex('schnee',1),this.tex('dach',1),this.tex('himmel'),...H.map(async n=>{X[n]=await this.tex(n+m);Z[n]=px(await bildL(O+n+'_t.png'))}),...['laterne','baum','tanne','saeule','brunnen','mann','stand','halt','bank','taxi','rad','karre','tram'].map(async n=>{X[n]=await this.tex('d_'+n)}),...['stand','halt','bank','taxi','rad','karre','tram'].map(async n=>{Z[n]=px(await bildL(O+'d_'+n+'_t.png'))})]);
+  async bau(){amerika(this.tl==='en');const B=this.B,g=this.o.g,lite=B.lite,J=await fetch(O+'viertel.json').then(r=>r.json()),m=lite?'_m':'',H=['a','b','c','d','e','bh','rh'],X={},Z={};
+    const[st,sn,da,hi,...R]=await Promise.all([this.tex('stein',1),this.tex('schnee',1),this.tex('dach',1),this.tex('himmel'),...H.map(async n=>{X[n]=await this.tex(n+m);Z[n]=px(await bildL(this.am(n+'_t')+'.png'))}),...['laterne','baum','tanne','saeule','brunnen','mann','stand','halt','bank','taxi','rad','karre','tram'].map(async n=>{X[n]=await this.tex('d_'+n)}),...['stand','halt','bank','taxi','rad','karre','tram'].map(async n=>{Z[n]=px(await bildL(O+'d_'+n+'_t.png'))})]);
     this.J=J;this.X=X;this.Z=Z;const blatt=altBlatt(B,Object.fromEntries(['a','b','c','d','e'].map(n=>[n,X[n].image])));const F=this.nebel=new T.FogExp2('#8b93ab',.0165);
     // дома
     const hm={},halbe={};this.tueren=[];const dm=new T.MeshBasicMaterial({map:da,color:'#b4bfd6'}),sn2=new T.MeshBasicMaterial({color:'#dfe7f6'});
@@ -35,7 +36,7 @@ export class Viertel{
       if(n.length<2)ge.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(P.count*3).fill(1),3));ge.computeBoundingSphere();const M=n.length<2?blatt.m:hm[n]??=new T.MeshBasicMaterial({map:X[n],color:'#d9dcea'}),w=new T.Mesh(ge,M);w.name='haus';g.add(w);
       // крыша уходит назад, по краю — снег
       const dg=new T.PlaneGeometry(1,1,Math.max(2,L/3|0),2),Q=dg.attributes.position,Y=dg.attributes.uv;for(let i=0;i<Q.count;i++){const s=Y.getX(i),t=Y.getY(i),k0=ECK.some(([x,z])=>Math.hypot(x-x0,z-z0)<.1)?t*4.3:0,k1=ECK.some(([x,z])=>Math.hypot(x-x1,z-z1)<.1)?t*4.3:0,q=a.clone().addScaledVector(dir,k0+s*Math.max(.1,L-k0-k1)).addScaledVector(nn,.32-t*4.6);Q.setXYZ(i,q.x,h-.12+t*4.4,q.z);Y.setXY(i,s*L/4.4,t*1.35)}dg.computeBoundingSphere();const D=new T.Mesh(dg,dm);D.material.side=T.DoubleSide;g.add(D);const k=new T.Mesh(new T.BoxGeometry(L,.16,.5),sn2);k.position.copy(a.clone().add(b).multiplyScalar(.5).addScaledVector(nn,.14)).setY(h);k.rotation.y=Math.atan2(-dir.z,dir.x);g.add(k);
-      if(!fern)for(const u of TUER[n]){const s=sp?(u1-u)/(u1-u0):(u-u0)/(u1-u0);if(s<.04||s>.96)continue;const q=a.clone().addScaledVector(dir,s*L);this.tueren.push({n,u,p:q,v:q.clone().addScaledVector(nn,1.25),nn,id:n+u,zone:'alt',dir:[dir.x,dir.z]})}
+      if(!fern)for(const u of TUER[n]){const s0=sp?(u1-u)/(u1-u0):(u-u0)/(u1-u0);if(s0<.04||s0>.96)continue;const s=Math.min(.96,Math.max(.04,sp?(u1-wo(n,u))/(u1-u0):(wo(n,u)-u0)/(u1-u0))),q=a.clone().addScaledVector(dir,s*L);this.tueren.push({n,u,p:q,v:q.clone().addScaledVector(nn,1.25),nn,id:n+u,zone:'alt',dir:[dir.x,dir.z]})}
       if(!fern&&['a','b','c','d','bh'].includes(n))this.warm(a,dir,nn,L)}
     this.waende=W_.map(([,x0,z0,x1,z1])=>{const l=Math.hypot(x1-x0,z1-z0),d=[(x1-x0)/l,(z1-z0)/l];return{a:[x0,z0],d,n:[-d[1],d[0]],l}});
     // новые части: стены, двери, препятствия — сразу; картинки и сетки — потом, по частям

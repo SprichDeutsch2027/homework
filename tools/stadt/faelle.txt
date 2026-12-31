@@ -176,6 +176,358 @@ Z Sie haben nicht geschlafen, Sie haben um eins Gitarre gespielt!|You weren't sl
 G Pst, nicht so laut! Julia hat morgen Geburtstag, und ich schreibe ihr ein Lied.|Shh, not so loud! Tomorrow is Julia's birthday, and I'm writing her a song.|Тс-с, тихіше! Завтра в Юлії день народження, і я пишу їй пісню.|Тс-с, тише! Завтра у Юлии день рождения, и я пишу ей песню.
 G Für jede Zeile habe ich eine Praline gebraucht. Das Lied hat zwölf Zeilen.|I needed one chocolate for every line. The song has twelve lines.|На кожен рядок була потрібна одна цукерка. У пісні дванадцять рядків.|На каждую строчку нужна была одна конфета. В песне двенадцать строчек.
 E Das bleibt unser Geheimnis bis morgen. Und das Lied ist wirklich schön.|That's our secret until tomorrow. And the song is really beautiful.|До завтра це наша таємниця. А пісня справді гарна.|До завтра это наша тайна. А песня правда красивая.
+F 5|backstube
+T Das verschwundene Rezept|The Missing Recipe|Зниклий рецепт|Пропавший рецепт
+I Riechst du das? Teresa backt den besten Kuchen der Stadt.|Do you smell that? Teresa bakes the best cake in town.|Чуєш, як пахне? Тереза пече найкращий пиріг у місті.|Чувствуешь, как пахнет? Тереза печёт лучший пирог в городе.
+I Aber seit heute früh ist das Rezept von ihrer Oma weg. Es lag hier auf dem Tisch.|But since this morning, her grandma's recipe has been gone. It was right here on the table.|Але сьогодні вранці зник рецепт її бабусі. Він лежав тут, на столі.|Но сегодня утром пропал рецепт её бабушки. Он лежал здесь, на столе.
+I Von sechs bis sieben hat Teresa Brötchen ausgeliefert. Die Tür stand offen, und niemand war hier.|From six to seven, Teresa was out delivering rolls. The door was open, and nobody was here.|Від шостої до сьомої Тереза розвозила булочки. Двері були відчинені, і тут нікого не було.|С шести до семи Тереза развозила булочки. Дверь была открыта, и здесь никого не было.
+Q Was ist verschwunden?|What's missing?|Що зникло?|Что пропало?
++ Das Rezept von Teresas Oma.|Teresa's grandma's recipe.|Рецепт бабусі Терези.|Рецепт бабушки Терезы.
+- Der beste Kuchen der Stadt.|The best cake in town.|Найкращий пиріг у місті.|Лучший пирог в городе.
+- Die Brötchen für die Kunden.|The rolls for the customers.|Булочки для клієнтів.|Булочки для клиентов.
+H der Mehlsack|a sack of flour|Was ist da neben dem Mehlsack?|What's that next to the sack of flour?|Що то біля мішка з борошном?|Что это рядом с мешком муки?
+C Spuren von Schuhen! Und die sind riesig, das muss jemand mit großen Füßen gewesen sein.|Shoe prints! And they're huge. It must have been someone with big feet.|Сліди взуття! І то величезні: певно, у когось великі ноги.|Следы обуви! И огромные: наверняка у кого-то большие ноги.
+H der Backofen|an oven|Schau mal in den Backofen!|Take a look in the oven!|Зазирни в піч!|Загляни в печь!
+C Er ist noch warm. Teresa hat ihn erst um sechs ausgemacht und ist dann losgefahren.|It's still warm. Teresa turned it off at six and then drove off.|Вона ще тепла. Тереза вимкнула її о шостій, а тоді поїхала.|Она ещё тёплая. Тереза выключила её в шесть, а потом уехала.
+H der Kuchen|a cake|Sieh dir den Kuchen genau an!|Look closely at the cake!|Придивися до пирога!|Присмотрись к пирогу!
+C Da fehlt ein Stück! Dabei ist das eine neue Sorte mit Zimt, heute früh zum ersten Mal gebacken.|A slice is missing! And it's a brand-new cinnamon cake. Teresa baked it for the first time this morning.|Бракує шматка! А це ж новий пиріг, із корицею, його спекли вперше сьогодні вранці.|Не хватает куска! А это ведь новый пирог, с корицей, его испекли впервые сегодня утром.
+V business-male-06|wienercafe|Herr Lang|Mr. Lang|власник кав'ярні|хозяин кофейни
+B Wann waren Sie zuletzt in der Backstube?|When were you last at the bakery?|Коли ви востаннє були в пекарні?|Когда вы в последний раз были в пекарне?
+A Das ist bestimmt eine Woche her. Ich habe ja selbst genug zu tun.|It must have been a week ago. I have plenty to do here myself.|Мабуть, із тиждень тому. У мене й своєї роботи досить.|Наверное, с неделю назад. У меня и своей работы хватает.
+A Aber Teresas neuer Kuchen mit Zimt, der ist wirklich ein Gedicht!|But that new cinnamon cake of Teresa's is pure poetry!|Але новий пиріг Терези, той, що з корицею, — просто поезія!|Но новый пирог Терезы, тот, что с корицей, — просто поэзия!
+N Herr Lang war seit einer Woche nicht in der Backstube.|Mr. Lang hasn't been to the bakery in a week.|Пан Ланг уже тиждень не був у пекарні.|Господин Ланг уже неделю не был в пекарне.
+X Herr Lang geht jeden Tag in die Backstube.|Mr. Lang goes to the bakery every day.
+X Herr Lang mag Teresas Kuchen nicht.|Mr. Lang doesn't like Teresa's cake.
+U -
+V chef-female-01|biergarten|Frau Huber|Mrs. Huber|кухарка|повар
+B Brauchen Sie das Rezept für Ihre Küche?|Do you need the recipe for your kitchen?|Вам потрібен цей рецепт для кухні?|Вам нужен этот рецепт для кухни?
+A Ich? Bei mir gibt es Braten und Knödel, keinen Kuchen.|Me? I serve roasts and dumplings, not cake.|Мені? У мене печеня й кнедлі, а не пироги.|Мне? У меня жаркое и кнедли, а не пироги.
+A Und heute früh war ich von fünf bis acht auf dem Markt. Fragen Sie Frau Keller!|And this morning, I was at the market from five to eight. Ask Mrs. Keller!|А сьогодні вранці я від п'ятої до восьмої була на ринку. Спитайте пані Келлер!|А сегодня утром я с пяти до восьми была на рынке. Спросите госпожу Келлер!
+N Frau Huber war bis acht auf dem Markt.|Mrs. Huber was at the market until eight.|Пані Губер була на ринку до восьмої.|Госпожа Хубер была на рынке до восьми.
+X Frau Huber backt jeden Morgen Kuchen.|Mrs. Huber bakes cakes every morning.
+X Frau Huber war um acht noch zu Hause.|Mrs. Huber was still at home at eight.
+U Frau Keller hat sie auf dem Markt gesehen. Außerdem hat Frau Huber sehr kleine Füße.|Mrs. Keller saw her at the market. Besides, Mrs. Huber has very small feet.|Пані Келлер бачила її на ринку. До того ж у пані Губер дуже маленька нога.|Госпожа Келлер видела её на рынке. К тому же у госпожи Хубер очень маленькая нога.
+V male-adult-17|archiv|Karim|Karim|журналіст|журналист
+B Waren Sie heute früh in der Bäckerei?|Were you at the bakery this morning?|Ви були сьогодні вранці в пекарні?|Вы были сегодня утром в пекарне?
+A Leider nicht. Sonst hole ich mir um sieben immer eine Brezel.|Unfortunately not. I usually get a pretzel there at seven.|На жаль, ні. Зазвичай я о сьомій беру там брецель.|К сожалению, нет. Обычно я в семь беру там брецель.
+A Aber heute hatte ich Nachtdienst und bin erst um acht nach Hause gegangen.|But I was on the night shift, and I didn't go home until eight.|Але сьогодні я чергував уночі й пішов додому аж о восьмій.|Но сегодня я дежурил ночью и ушёл домой только в восемь.
+N Karim hat bis acht Uhr gearbeitet.|Karim worked until eight.|Карім працював до восьмої.|Карим работал до восьми.
+X Karim hat um sieben eine Brezel gekauft.|Karim bought a pretzel at seven.
+X Karim hat die ganze Nacht geschlafen.|Karim slept all night.
+U Karim war bis acht im Archiv, der Pförtner hat ihn gehen sehen.|Karim was at the archive until eight. The guard saw him leave.|Карім був в архіві до восьмої, охоронець бачив, як він ішов.|Карим был в архиве до восьми, охранник видел, как он уходил.
+L 1|3
+Z Den Kuchen gibt es erst seit heute, also waren Sie heute dort!|That cake is brand-new, so you were there this morning!|Цей пиріг з'явився лише сьогодні, отже, ви були там сьогодні!|Этот пирог появился только сегодня, значит, вы были там сегодня!
+G Ach, der Zimt hat mich verraten! Ja, das Rezept steckt in meiner Jacke.|Oh, the cinnamon gave me away! Yes, the recipe is in my jacket.|Ох, мене видала кориця! Так, рецепт у моєму піджаку.|Ох, меня выдала корица! Да, рецепт у меня в пиджаке.
+G Meine Gäste sagen, mein Kuchen schmeckt wie Karton. Ich wusste nicht mehr weiter.|My customers say my cake tastes like cardboard. I didn't know what to do.|Гості кажуть, що мій пиріг на смак як картон. Я вже не знав, що робити.|Гости говорят, что мой пирог на вкус как картон. Я уже не знал, что делать.
+E Das Rezept ist wieder da. Und Herr Lang lernt jetzt backen, jeden Montag bei Teresa.|The recipe is back. And now Mr. Lang is learning to bake, every Monday at Teresa's.|Рецепт повернувся. А пан Ланг тепер учиться пекти, щопонеділка в Терези.|Рецепт вернулся. А господин Ланг теперь учится печь, каждый понедельник у Терезы.
+F 6|vhs
+T Anonyme Zettel|Anonymous Notes|Анонімні записки|Анонимные записки
+I In der Abendschule soll es einen Geist geben. Er schreibt Zettel.|They say the night school has a ghost. It writes notes.|Кажуть, у вечірній школі завівся привид. Він пише записки.|Говорят, в вечерней школе завёлся призрак. Он пишет записки.
+I Heute stand auf dem Zettel: „Wer meine Kekse isst, muss den Flur kehren!“|Today's note said, "Whoever eats my cookies has to sweep the hallway!"|Сьогодні в записці було: «Хто їсть моє печиво, той замітає коридор!»|Сегодня в записке было: «Кто ест моё печенье, тот подметает коридор!»
+I Unterschrieben hat natürlich niemand. Drei Leute haben einen Schlüssel für diesen Raum.|Of course, nobody signed it. Three people have a key to this room.|Підпису, звісно, немає. Ключ від цього класу мають троє.|Подписи, конечно, нет. Ключ от этого класса есть у троих.
+Q Was steht auf dem Zettel?|What does the note say?|Що написано в записці?|Что написано в записке?
++ Wer die Kekse isst, muss kehren.|If you eat the cookies, you have to sweep.|Хто їсть печиво, той замітає.|Кто ест печенье, тот подметает.
+- Wer kehrt, bekommt einen Keks.|If you sweep, you get a cookie.|Хто замітає, отримує печиво.|Кто подметает, получает печенье.
+- Die Kekse sind für alle da.|The cookies are for everybody.|Печиво для всіх.|Печенье для всех.
+H das Whiteboard|a whiteboard|Der Zettel hing am Whiteboard. Lies mal!|The note was on the whiteboard. Read it!|Записка висіла на дошці. Прочитай!|Записка висела на доске. Прочитай!
+C Er fängt mit „Servus“ an. So grüßt man im Süden, hier im Norden sagt das kein Mensch.|It starts with "howdy." That's how folks say hello down South. Nobody up here says that.|Вона починається вітанням, яке чути лише на півдні. Тут, на півночі, так ніхто не каже.|Она начинается с приветствия, которое услышишь только на юге. Здесь, на севере, так никто не говорит.
+H der Papierkorb|a wastebasket|Und was liegt im Papierkorb?|And what's in the wastebasket?|А що в кошику для паперу?|А что в корзине для бумаг?
+C Vier zerrissene Entwürfe! Jemand muss lange an diesem Satz gearbeitet haben.|Four torn-up drafts! Somebody must have worked on that sentence for a long time.|Чотири порвані чернетки! Хтось, мабуть, довго працював над цим реченням.|Четыре порванных черновика! Кто-то, видимо, долго работал над этим предложением.
+H die Kekse|some cookies|Sieh dir mal die Kekse an!|Take a look at the cookies!|Глянь на печиво!|Посмотри на печенье!
+C Lauter Zucker und Schokolade, und die Packung ist neu. Der Geist dürfte also gern Süßes essen.|Nothing but sugar and chocolate, and the pack is new. So our ghost probably has a sweet tooth.|Суцільний цукор і шоколад, а пачка нова. Отже, привид, імовірно, любить солодке.|Сплошной сахар и шоколад, а пачка новая. Значит, призрак, вероятно, любит сладкое.
+V business-male-04|uhrmacher|Herr Stern|Mr. Stern|викладач курсу|преподаватель курса
+B Ärgern Sie sich über die Zettel?|Do the notes bother you?|Вас дратують ці записки?|Вас раздражают эти записки?
+A Aber nein! Ich bin ja derjenige, der die Kekse isst. Ich gebe es offen zu.|Not at all! I'm the one who eats the cookies. I freely admit it.|Та ні! Це ж я їм печиво. Чесно зізнаюся.|Да нет! Это ведь я ем печенье. Честно признаюсь.
+A Und den Flur habe ich heute früh auch schon gekehrt.|And I already swept the hallway this morning, too.|І коридор я сьогодні вранці вже замів.|И коридор я сегодня утром уже подмёл.
+N Herr Stern isst die Kekse und hat gekehrt.|Mr. Stern eats the cookies, and he swept.|Пан Штерн їсть печиво, і він замів коридор.|Господин Штерн ест печенье, и он подмёл коридор.
+X Herr Stern hat die Kekse gekauft.|Mr. Stern bought the cookies.
+X Herr Stern will den Flur nicht kehren.|Mr. Stern doesn't want to sweep the hallway.
+U Herr Stern ist der Keksdieb, nicht der Geist. Niemand schreibt sich selbst so einen Zettel.|Mr. Stern is the cookie thief, not the ghost. Nobody writes a note like that to himself.|Пан Штерн краде печиво, але він не привид. Ніхто не пише таких записок сам собі.|Господин Штерн ворует печенье, но он не призрак. Никто не пишет таких записок сам себе.
+V female-adult-02|optiker|Frau Winkler|Ms. Winkler|учасниця курсу|участница курса
+B Guten Tag! Woher kommen Sie eigentlich?|Hello! So where are you from?|Добрий день! А звідки ви родом?|Добрый день! А откуда вы родом?
+A Servus! Ich komme von hier, im Süden habe ich nie gelebt.|Howdy! I'm from right here. I've never lived down South.|Вітаннячко! Я тутешня, на півдні ніколи не жила.|Приветик! Я здешняя, на юге никогда не жила.
+A Ein Zettel? Davon höre ich heute zum ersten Mal.|A note? This is the first I've heard of it.|Записка? Уперше про це чую.|Записка? Впервые об этом слышу.
+N Frau Winkler sagt, sie habe nie im Süden gelebt.|Ms. Winkler says she's never lived down South.|Пані Вінклер каже, що ніколи не жила на півдні.|Госпожа Винклер говорит, что никогда не жила на юге.
+X Frau Winkler sagt, sie komme aus dem Süden.|Ms. Winkler says she's from down South.
+X Frau Winkler hat den Zettel gelesen.|Ms. Winkler has read the note.
+U -
+V female-adult-05|gewaechshaus|Vera|Vera|садівниця|садовница
+B Haben Sie die Kekse mitgebracht?|Did you bring the cookies?|Це ви принесли печиво?|Это вы принесли печенье?
+A Ich? Ich esse seit drei Monaten keinen Zucker mehr. Es ist furchtbar!|Me? I haven't eaten sugar in three months. It's awful!|Я? Я вже три місяці не їм цукру. Це жахливо!|Я? Я уже три месяца не ем сахара. Это ужасно!
+A Ich war gestern nur kurz da und habe die Zimmerpflanze gegossen.|I was only there for a minute yesterday to water the houseplant.|Учора я зайшла лише на хвилинку, полити квітку.|Вчера я зашла только на минутку, полить цветок.
+N Vera isst keinen Zucker und war nur kurz dort.|Vera doesn't eat sugar, and she was only there for a minute.|Вера не їсть цукру й заходила лише на хвилинку.|Вера не ест сахара и заходила только на минутку.
+X Vera hat drei Monate lang Kekse gebacken.|Vera baked cookies for three months.
+X Vera hat gestern den ganzen Abend geschrieben.|Vera spent all evening writing yesterday.
+U Wer keinen Zucker isst, kauft auch keine Schokoladenkekse. Und für vier Entwürfe hatte Vera keine Zeit.|If you don't eat sugar, you don't buy chocolate cookies. And Vera had no time for four drafts.|Хто не їсть цукру, той не купує шоколадного печива. Та й на чотири чернетки Вера не мала часу.|Кто не ест сахара, тот не покупает шоколадное печенье. Да и на четыре черновика у Веры не было времени.
+L 2|1
+Z Sie grüßen genau so, wie es auf dem Zettel steht!|You say hello exactly the way the note does!|Ви вітаєтеся точнісінько так, як у записці!|Вы здороваетесь точно так, как в записке!
+G Erwischt! Ich bin im Süden aufgewachsen, aber das wollte ich hier keinem verraten.|You got me! I grew up down South, but I didn't want anyone here to know.|Впіймали! Я виросла на півдні, але не хотіла нікому тут про це казати.|Поймали! Я выросла на юге, но не хотела никому здесь об этом говорить.
+G Jeden Montag waren meine Kekse weg! Irgendwie musste ich mich doch wehren.|Every Monday, my cookies were gone! I had to defend myself somehow.|Щопонеділка моє печиво зникало! Треба ж було якось захищатися.|Каждый понедельник моё печенье исчезало! Надо же было как-то защищаться.
+E Ab jetzt gibt es zwei Dosen, eine für sie und eine für Herrn Stern. Und der Flur war noch nie so sauber.|From now on, there are two tins, one for her and one for Mr. Stern. And the hallway has never been so clean.|Відтепер є дві бляшанки: одна для неї, друга для пана Штерна. А коридор ще ніколи не був таким чистим.|Теперь есть две банки: одна для неё, другая для господина Штерна. А коридор ещё никогда не был таким чистым.
+F 7|galerie
+T Das falsche Gemälde|The Fake Painting|Підмінена картина|Подменённая картина
+I Bitte zu niemandem ein Wort! In dieser Galerie wurde ein Gemälde ausgetauscht.|Not a word to anyone, please! A painting in this gallery has been swapped.|Нікому ані слова! У цій галереї підмінили картину.|Никому ни слова! В этой галерее подменили картину.
+I Herr Fuchs hat es heute früh bemerkt: Statt des Originals hängt dort eine Kopie.|Mr. Fuchs noticed it this morning. There's a copy hanging where the original should be.|Пан Фукс помітив це сьогодні вранці: замість оригіналу там висить копія.|Господин Фукс заметил это сегодня утром: вместо оригинала там висит копия.
+I Die Alarmanlage hat keinen Ton von sich gegeben. Der Täter muss sich hier ausgekannt haben.|The alarm didn't make a sound. Whoever did it must have known this place well.|Сигналізація не видала ані звуку. Зловмисник, мабуть, добре знав це місце.|Сигнализация не издала ни звука. Злоумышленник, должно быть, хорошо знал это место.
+Q Was ist mit dem Gemälde passiert?|What happened to the painting?|Що сталося з картиною?|Что случилось с картиной?
++ Jemand hat es durch eine Kopie ersetzt.|Someone replaced it with a copy.|Хтось замінив її копією.|Кто-то заменил её копией.
+- Herr Fuchs hat es heute früh verkauft.|Mr. Fuchs sold it this morning.|Пан Фукс продав її сьогодні вранці.|Господин Фукс продал её сегодня утром.
+- Ein Besucher hat es beschädigt.|A visitor damaged it.|Її пошкодив відвідувач.|Её повредил посетитель.
+H das Gemälde|a painting|Geh mal ganz nah an das Gemälde heran!|Get up close to the painting!|Підійди до картини зовсім близько!|Подойди к картине совсем близко!
+C Die Farbe klebt noch. Es kann also höchstens ein paar Tage alt sein.|The paint is still sticky. So it can't be more than a few days old.|Фарба ще липне. Отже, їй щонайбільше кілька днів.|Краска ещё липнет. Значит, ей максимум несколько дней.
+H der Fußboden|a floor|Was fällt dir am Fußboden auf?|What do you notice about the floor?|Що впадає в око на підлозі?|Что бросается в глаза на полу?
+C Kein einziger Farbfleck! Die Kopie dürfte also woanders entstanden sein, in einem Atelier vielleicht.|Not a single paint stain! So the copy was probably made somewhere else, maybe in a studio.|Жодної плями фарби! Отже, копію, найімовірніше, намалювали деінде, може, у майстерні.|Ни одного пятна краски! Значит, копию, скорее всего, нарисовали где-то ещё, может, в мастерской.
+H die Sitzbank|a bench|Auf der Sitzbank liegt doch ein Blatt Papier!|There's a sheet of paper on the bench!|На лавці ж лежить аркуш паперу!|На скамейке ведь лежит лист бумаги!
+C Die Aussage von Herrn Fuchs. Welches der dreißig Bilder falsch ist, habe er niemandem gesagt, nur uns.|Mr. Fuchs's statement. He says he told no one but us which of the thirty paintings is fake.|Свідчення пана Фукса. Яка з тридцяти картин фальшива, він сказав лише нам, більше нікому.|Показания господина Фукса. Какая из тридцати картин поддельная, он сказал только нам, больше никому.
+V female-adult-08|park|Lea|Leah|екскурсоводка|экскурсовод
+B Warum arbeiten Sie heute nicht?|Why aren't you working today?|Чому ви сьогодні не працюєте?|Почему вы сегодня не работаете?
+A Herr Fuchs hat angerufen und gesagt, die Galerie bleibe heute geschlossen. Warum, weiß ich nicht.|Mr. Fuchs called and said the gallery would be closed today. I don't know why.|Подзвонив пан Фукс і сказав, що галерея сьогодні зачинена. Чому, я не знаю.|Позвонил господин Фукс и сказал, что галерея сегодня закрыта. Почему, я не знаю.
+A Stimmt etwas mit den Bildern nicht? Ich erkläre sie nur, selbst kann ich keinen geraden Strich zeichnen.|Is something wrong with the paintings? I only explain them. I can't even draw a straight line.|Невже щось із картинами? Я про них лише розповідаю, а сама й рівної лінії не проведу.|Неужели что-то с картинами? Я о них только рассказываю, а сама и ровной линии не проведу.
+N Lea kennt den Grund nicht und kann nicht zeichnen.|Leah doesn't know the reason, and she can't draw.|Леа не знає причини й не вміє малювати.|Леа не знает причины и не умеет рисовать.
+X Lea hat sich heute krankgemeldet.|Leah called in sick today.
+X Lea malt in ihrer Freizeit.|Leah paints in her free time.
+U Ich habe Leas Zeichnungen gesehen. Glaub mir, so eine Kopie hätte sie nie malen können.|I've seen Leah's drawings. Trust me, she could never have painted a copy like that.|Я бачила малюнки Леї. Повір, такої копії вона б ніколи не намалювала.|Я видела рисунки Леи. Поверь, такую копию она бы никогда не нарисовала.
+V business-female-01|auktion|Frau Morgenthal|Ms. Morgenthal|аукціоністка|аукционистка
+B Würden Sie ein gestohlenes Bild verkaufen?|Would you sell a stolen painting?|Ви б продали крадену картину?|Вы бы продали краденую картину?
+A Um Himmels willen, nein! Ohne Papiere kommt mir kein einziges Bild ins Haus.|Good heavens, no! Not a single painting gets in here without papers.|Боронь Боже! Без документів сюди не потрапить жодна картина.|Боже упаси! Без документов сюда не попадёт ни одна картина.
+A Außerdem war ich zwei Wochen in Wien und bin erst vor einer Stunde gelandet.|Besides, I was in Vienna for two weeks, and I only landed an hour ago.|До того ж я два тижні була у Відні й прилетіла лише годину тому.|К тому же я две недели была в Вене и прилетела только час назад.
+N Frau Morgenthal ist gerade erst aus Wien zurückgekommen.|Ms. Morgenthal just got back from Vienna.|Пані Морґенталь щойно повернулася з Відня.|Госпожа Моргенталь только что вернулась из Вены.
+X Frau Morgenthal fliegt morgen nach Wien.|Ms. Morgenthal is flying to Vienna tomorrow.
+X Frau Morgenthal kauft auch Bilder ohne Papiere.|Ms. Morgenthal also buys paintings without papers.
+U Als die Kopie entstand, war sie nachweislich in Wien. Ich habe ihr Flugticket gesehen.|She can prove she was in Vienna when the copy was made. I've seen her plane ticket.|Коли малювали копію, вона справді була у Відні. Я бачила її квиток на літак.|Когда рисовали копию, она действительно была в Вене. Я видела её билет на самолёт.
+V female-adult-15|atelier|Clara|Clara|художниця|художница
+B Was haben Sie von der Sache gehört?|What have you heard about this?|Що ви про це чули?|Что вы об этом слышали?
+A Nur, dass irgendein Bild ausgetauscht worden sein soll. Mehr hat mir niemand gesagt.|Just that some painting has supposedly been swapped. Nobody's told me anything else.|Тільки те, що нібито підмінили якусь картину. Більше мені ніхто нічого не казав.|Только то, что якобы подменили какую-то картину. Больше мне никто ничего не говорил.
+A Aber mal ehrlich: Wer nimmt denn ausgerechnet das Bild neben der Tür?|But honestly, who would take the one next to the door, of all things?|Але чесно: кому здалася саме та картина біля дверей?|Но честно: кому понадобилась именно та картина у двери?
+N Clara weiß angeblich nicht, welches Bild es war.|Clara claims she doesn't know which painting it was.|Клара нібито не знає, яка це була картина.|Клара якобы не знает, какая это была картина.
+X Clara soll das Bild gekauft haben.|Clara is said to have bought the painting.
+X Clara hat von der Sache nichts gehört.|Clara hasn't heard anything about it.
+U -
+L 3|3
+Z Niemand hat Ihnen gesagt, dass es um das Bild neben der Tür geht!|Nobody told you it was the painting next to the door!|Вам ніхто не казав, що йдеться про картину біля дверей!|Вам никто не говорил, что речь о картине у двери!
+G Verflixt, ich rede zu viel! Aber es ist mein eigenes Bild. Ich habe es vor zehn Jahren gemalt.|Darn, I talk too much! But it's my own painting. I painted it ten years ago.|От лихо, я забагато балакаю! Але це моя власна картина. Я намалювала її десять років тому.|Вот чёрт, я слишком много болтаю! Но это моя собственная картина. Я написала её десять лет назад.
+G Das Blau war falsch! Seit zehn Jahren konnte ich deswegen nicht ruhig schlafen.|The blue was wrong! For ten years, I haven't had a good night's sleep because of it.|Синій був не той! Десять років я через це не могла спокійно спати.|Синий был не тот! Десять лет я из-за этого не могла спокойно спать.
+E Jetzt hängen beide Bilder nebeneinander. Und alle streiten, welches Blau das richtige ist.|Now both paintings are hanging side by side. And everybody's arguing about which blue is the right one.|Тепер обидві картини висять поруч. І всі сперечаються, який синій правильний.|Теперь обе картины висят рядом. И все спорят, какой синий правильный.
+F 8|schrebergarten
+T Die wandernden Zwerge|The Wandering Gnomes|Мандрівні гноми|Бродячие гномы
+I Das ist mein seltsamster Fall. Herr Berger hat hier zwanzig Gartenzwerge.|This is my strangest case ever. Mr. Berger has twenty garden gnomes here.|Це моя найдивніша справа. У пана Бергера тут двадцять садових гномів.|Это моё самое странное дело. У господина Бергера здесь двадцать садовых гномов.
+I Gestern Abend haben alle nach vorne geschaut. Heute früh stehen sie andersherum!|Last night, they were all facing the front. This morning, they're all turned around!|Учора ввечері всі дивилися вперед. А сьогодні вранці всі стоять навпаки!|Вчера вечером все смотрели вперёд. А сегодня утром все стоят наоборот!
+I Gestohlen hat niemand etwas. Aber Herr Berger glaubt jetzt an Geister.|Nothing was stolen. But now Mr. Berger believes in ghosts.|Ніхто нічого не вкрав. Але пан Бергер тепер вірить у привидів.|Никто ничего не украл. Но господин Бергер теперь верит в привидений.
+Q Was ist mit den Zwergen passiert?|What happened to the gnomes?|Що сталося з гномами?|Что случилось с гномами?
++ Jemand hat sie umgedreht.|Someone turned them around.|Хтось їх розвернув.|Кто-то их развернул.
+- Jemand hat sie gestohlen.|Someone stole them.|Хтось їх украв.|Кто-то их украл.
+- Jemand hat sie angemalt.|Someone painted them.|Хтось їх розмалював.|Кто-то их раскрасил.
+H der Gartenzwerg|a garden gnome|Heb mal den Gartenzwerg hoch!|Try lifting that garden gnome!|Спробуй підняти садового гнома!|Попробуй поднять садового гнома!
+C Uff, der ist schwer! Mit einem kranken Rücken schafft man das nicht zwanzigmal.|Oof, that's heavy! Nobody with a bad back could do that twenty times.|Ух, який важкий! З хворою спиною двадцять разів так не вийде.|Ух, какой тяжёлый! С больной спиной двадцать раз так не получится.
+H der Zaun|a fence|Sieh dir den Zaun an, aber fass ihn nicht an!|Look at the fence, but don't touch it!|Глянь на паркан, але не торкайся!|Посмотри на забор, но не трогай!
+C Die braune Farbe ist noch nass. Herr Berger hat ihn erst gestern Abend gestrichen.|The brown paint is still wet. Mr. Berger only painted it last night.|Коричнева фарба ще мокра. Пан Бергер пофарбував його лише вчора ввечері.|Коричневая краска ещё мокрая. Господин Бергер покрасил его только вчера вечером.
+H die Gartenlaube|a garden shed|Und was liegt vor der Gartenlaube?|And what's that in front of the garden shed?|А що лежить перед садовим будиночком?|А что лежит перед садовым домиком?
+C Eine Taschenlampe! Es war also schon dunkel, als jemand hier war.|A flashlight! So it was already dark when someone was here.|Ліхтарик! Отже, коли тут хтось був, уже стемніло.|Фонарик! Значит, когда здесь кто-то был, уже стемнело.
+V gardener-male-01|forsthaus|Herr Pohl|Mr. Pohl|лісник|лесник
+B Mögen Sie Gartenzwerge?|Do you like garden gnomes?|Вам подобаються садові гноми?|Вам нравятся садовые гномы?
+A Nein, im Wald brauche ich so etwas nicht. Hier gibt es echte Tiere.|No, I don't need that kind of thing in the woods. We have real animals here.|Ні, у лісі мені такого не треба. Тут є справжні звірі.|Нет, в лесу мне такого не нужно. Здесь есть настоящие звери.
+A Und mein Rücken tut weh! Der Arzt sagt, ich darf nichts heben.|And my back hurts! The doctor says I'm not allowed to lift anything.|А ще в мене болить спина! Лікар каже, що мені не можна нічого піднімати.|А ещё у меня болит спина! Врач говорит, что мне нельзя ничего поднимать.
+N Herr Pohl darf nichts heben.|Mr. Pohl isn't allowed to lift anything.|Панові Полю не можна нічого піднімати.|Господину Полю нельзя ничего поднимать.
+X Herr Pohl sammelt Gartenzwerge.|Mr. Pohl collects garden gnomes.
+X Herr Pohl hat gestern Holz gehoben.|Mr. Pohl was lifting wood yesterday.
+U Herr Pohl hat Rückenschmerzen, der Arzt hat es bestätigt. Zwanzig schwere Zwerge? Unmöglich!|Mr. Pohl has a bad back. The doctor confirmed it. Twenty heavy gnomes? Impossible!|У пана Поля болить спина, лікар це підтвердив. Двадцять важких гномів? Неможливо!|У господина Поля болит спина, врач это подтвердил. Двадцать тяжёлых гномов? Невозможно!
+V female-alt-04|haltestelle|Frau Lorenz|Ms. Lorenz|сусідка|соседка
+B Wann waren Sie zuletzt im Garten von Herrn Berger?|When were you last in Mr. Berger's garden?|Коли ви востаннє були в саду пана Бергера?|Когда вы в последний раз были в саду господина Бергера?
+A Letzte Woche, zum Kaffee. Seitdem war ich nicht mehr dort.|Last week, for coffee. I haven't been there since.|Минулого тижня, на каві. Відтоді я там не була.|На прошлой неделе, на кофе. С тех пор я там не была.
+A Oje, meine schöne Jacke! Woher kommt denn dieser braune Fleck?|Oh no, my nice jacket! Where did this brown stain come from?|Ой, моя гарна куртка! Звідки ця коричнева пляма?|Ой, моя красивая куртка! Откуда это коричневое пятно?
+N Frau Lorenz war zuletzt letzte Woche im Garten.|Ms. Lorenz was last in the garden a week ago.|Пані Лоренц востаннє була в саду минулого тижня.|Госпожа Лоренц в последний раз была в саду на прошлой неделе.
+X Frau Lorenz war gestern Abend im Garten.|Ms. Lorenz was in the garden last night.
+X Frau Lorenz hat eine braune Jacke gekauft.|Ms. Lorenz bought a brown jacket.
+U -
+V male-adult-06|makerspace|Tim|Tim|сусід по саду|сосед по саду
+B Was haben Sie gestern Abend gemacht?|What did you do last night?|Що ви робили вчора ввечері?|Что вы делали вчера вечером?
+A Um neun habe ich meine Drohne getestet. Hier, ein Foto! Da stehen die Zwerge noch richtig.|At nine, I tested my drone. Here, a photo! The gnomes are still facing the right way.|О дев'ятій я випробовував дрон. Ось фото! Гноми там ще стоять як слід.|В девять я испытывал дрон. Вот фото! Гномы там ещё стоят как надо.
+A Danach war ich die ganze Nacht mit fünf Freunden hier in der Werkstatt.|After that, I was here in the workshop with five friends all night.|Потім я всю ніч був тут, у майстерні, з п'ятьма друзями.|Потом я всю ночь был здесь, в мастерской, с пятью друзьями.
+N Um neun standen die Zwerge noch richtig.|At nine, the gnomes were still facing the right way.|О дев'ятій гноми ще стояли як слід.|В девять гномы ещё стояли как надо.
+X Um neun waren die Zwerge schon umgedreht.|At nine, the gnomes were already turned around.
+X Tim war nach neun allein zu Hause.|Tim was home alone after nine.
+U Tim ist unser Zeuge, er hat das Foto gemacht. Und danach war er nicht allein.|Tim is our witness. He took the photo. And after that, he wasn't alone.|Тім — наш свідок, це він зробив фото. А потім він був не сам.|Тим — наш свидетель, это он сделал фото. А потом он был не один.
+L 2|2
+Z Der Fleck kommt vom Zaun, und den hat Herr Berger erst gestern gestrichen!|That stain is from the fence, and Mr. Berger only painted it yesterday!|Ця пляма з паркану, а пан Бергер пофарбував його лише вчора!|Это пятно с забора, а господин Бергер покрасил его только вчера!
+G Na schön, ich war es! Zwanzig Zwerge schauen mir jeden Morgen beim Frühstück zu.|All right, it was me! Twenty gnomes watch me eat breakfast every morning.|Ну гаразд, це я! Двадцять гномів щоранку дивляться, як я снідаю.|Ну ладно, это я! Двадцать гномов каждое утро смотрят, как я завтракаю.
+G Da schmeckt mir das Ei nicht mehr! Jetzt schauen sie endlich in die andere Richtung.|I can't even enjoy my egg! Now they're finally looking the other way.|Мені вже й яйце не смакує! Тепер вони нарешті дивляться в інший бік.|Мне уже и яйцо не в радость! Теперь они наконец смотрят в другую сторону.
+E Die beiden haben sich geeinigt: Neunzehn Zwerge schauen weg, und einer darf winken.|The two of them made a deal: nineteen gnomes look away, and one gets to wave.|Вони домовилися: дев'ятнадцять гномів дивляться вбік, а один може махати рукою.|Они договорились: девятнадцать гномов смотрят в сторону, а один может махать рукой.
+F 9|rechenzentrum
+T Hurra, keine Prüfung!|Hooray, No Exam!|Ура, іспиту не буде!|Ура, экзамена не будет!
+I Gestern Abend hat jemand den Chat der Abendschule gehackt.|Last night, somebody hacked the night school's group chat.|Учора ввечері хтось зламав чат вечірньої школи.|Вчера вечером кто-то взломал чат вечерней школы.
+I Um Viertel nach acht bekamen alle die Nachricht: „Morgen fällt die Prüfung aus!“|At a quarter past eight, everyone got a message: "Tomorrow's exam is canceled!"|О чверть на дев'яту всім прийшло повідомлення: «Завтра іспиту не буде!»|В четверть девятого всем пришло сообщение: «Завтра экзамена не будет!»
+I Das war natürlich gelogen. Heute früh saß Frau Peters ganz allein im Prüfungsraum.|It was a lie, of course. This morning, Mrs. Peters sat in the exam room all by herself.|Звісно, це була неправда. Сьогодні вранці пані Петерс сиділа в аудиторії зовсім сама.|Конечно, это была неправда. Сегодня утром госпожа Петерс сидела в аудитории совсем одна.
+Q Was stand in der Nachricht?|What did the message say?|Що було в повідомленні?|Что было в сообщении?
++ Dass die Prüfung ausfällt.|That the exam was canceled.|Що іспиту не буде.|Что экзамена не будет.
+- Dass die Prüfung sehr schwer ist.|That the exam was very hard.|Що іспит дуже важкий.|Что экзамен очень трудный.
+- Dass die Prüfung um acht beginnt.|That the exam started at eight.|Що іспит починається о восьмій.|Что экзамен начинается в восемь.
+H der Laptop|a laptop|Auf dem Laptop ist der Chat noch offen. Sieh mal nach!|The chat is still open on the laptop. Have a look!|На ноутбуці ще відкритий чат. Подивися!|На ноутбуке ещё открыт чат. Посмотри!
+C Nur eine Minute später, um 20:16 Uhr, hat Felix ein Herz unter die Nachricht gesetzt.|Just one minute later, at 8:16 p.m., Felix put a heart under the message.|Лише за хвилину, о 20:16, Фелікс поставив під повідомленням сердечко.|Всего через минуту, в 20:16, Феликс поставил под сообщением сердечко.
+H der Router|a router|Der Router merkt sich alles. Findest du ihn?|The router remembers everything. Can you find it?|Роутер усе пам'ятає. Де він тут?|Роутер всё помнит. Где он здесь?
+C Die Nachricht wurde über das WLAN im Kino verschickt, nicht aus der Schule.|The message was sent over the Wi-Fi at the movie theater, not from the school.|Повідомлення надіслали через вайфай кінотеатру, а не зі школи.|Сообщение отправили через вайфай кинотеатра, а не из школы.
+H die Überwachungskamera|a security camera|Was hat die Überwachungskamera aufgenommen?|What did the security camera record?|Що записала камера спостереження?|Что записала камера наблюдения?
+C Nichts, hier war niemand. Also muss jemand das Passwort gekannt haben.|Nothing. Nobody was here. So somebody must have known the password.|Нічого, тут нікого не було. Отже, хтось мав знати пароль.|Ничего, здесь никого не было. Значит, кто-то должен был знать пароль.
+V business-female-04|lehrerzimmer|Frau Peters|Mrs. Peters|викладачка|преподавательница
+B Wer kennt das Passwort für den Chat?|Who knows the password for the chat?|Хто знає пароль від чату?|Кто знает пароль от чата?
+A Eigentlich nur ich. Aber leider klebt es auf einem Zettel an meinem Computer.|Just me, really. But unfortunately, it's on a sticky note on my computer.|Власне, тільки я. Але, на жаль, він на папірці, приклеєному до мого комп'ютера.|Вообще-то только я. Но, к сожалению, он на бумажке, приклеенной к моему компьютеру.
+A Gestern habe ich hier bis zehn Uhr abends die Prüfung vorbereitet.|Yesterday, I was here until ten p.m., preparing the exam.|Учора я до десятої вечора готувала тут іспит.|Вчера я до десяти вечера готовила здесь экзамен.
+N Jeder konnte das Passwort an ihrem Computer lesen.|Anyone could have read the password on her computer.|Пароль на її комп'ютері міг прочитати кожен.|Пароль на её компьютере мог прочитать каждый.
+X Frau Peters war gestern Abend im Kino.|Mrs. Peters was at the movies last night.
+X Frau Peters hat das Passwort vergessen.|Mrs. Peters forgot the password.
+U Sie war den ganzen Abend in der Schule, aber die Nachricht kam aus dem Kino.|She was at the school all evening, but the message came from the movie theater.|Вона весь вечір була в школі, а повідомлення надійшло з кінотеатру.|Она весь вечер была в школе, а сообщение пришло из кинотеатра.
+V male-adult-02|kino|Moritz|Moritz|працівник кінотеатру|сотрудник кинотеатра
+B Haben Sie gestern Abend hier gearbeitet?|Were you working here last night?|Ви вчора ввечері тут працювали?|Вы вчера вечером здесь работали?
+A Klar, ich habe Popcorn verkauft. Um acht ist immer die Hölle los.|Sure, I was selling popcorn. It's always crazy here at eight.|Авжеж, я продавав попкорн. О восьмій тут завжди шалений наплив.|Конечно, я продавал попкорн. В восемь здесь всегда сумасшедший наплыв.
+A Und mein Handy ist seit einer Woche bei Herrn Demir in der Reparatur.|And my phone has been at Mr. Demir's repair shop for a week.|А мій телефон уже тиждень у ремонті в пана Деміра.|А мой телефон уже неделю в ремонте у господина Демира.
+N Moritz hat zurzeit kein Handy.|Moritz doesn't have a phone at the moment.|Моріц зараз без телефону.|Мориц сейчас без телефона.
+X Moritz hat sich ein neues Handy gekauft.|Moritz bought himself a new phone.
+X Moritz hatte gestern Abend frei.|Moritz had last night off.
+U Moritz war zwar im Kino, aber sein Handy liegt bei Herrn Demir. Und in der Abendschule war er noch nie, er kennt das Passwort nicht.|Moritz was at the theater, but his phone is at Mr. Demir's. And he's never been to the night school, so he doesn't know the password.|Моріц справді був у кінотеатрі, але його телефон у пана Деміра. А у вечірній школі він ніколи не бував і пароля не знає.|Мориц действительно был в кинотеатре, но его телефон у господина Демира. А в вечерней школе он никогда не бывал и пароля не знает.
+V male-adult-10|gaming|Felix|Felix|студент курсу|студент курса
+B Wo waren Sie gestern um acht?|Where were you at eight last night?|Де ви були вчора о восьмій?|Где вы были вчера в восемь?
+A Im Kino, ganz hinten. Der Film ging von acht bis zehn.|At the movies, way in the back. The movie ran from eight to ten.|У кіно, на останньому ряду. Фільм ішов від восьмої до десятої.|В кино, на последнем ряду. Фильм шёл с восьми до десяти.
+A Mein Handy war die ganze Zeit aus. Das gehört sich doch so!|My phone was off the whole time. That's just good manners!|Телефон увесь час був вимкнений. Так же годиться!|Телефон всё время был выключен. Так ведь положено!
+N Felix sagt, sein Handy sei von acht bis zehn aus gewesen.|Felix says his phone was off from eight to ten.|Фелікс каже, що його телефон від восьмої до десятої був вимкнений.|Феликс говорит, что его телефон с восьми до десяти был выключен.
+X Felix sagt, er sei zu Hause gewesen.|Felix says he was at home.
+X Felix sagt, er habe den Film nicht gesehen.|Felix says he didn't see the movie.
+U -
+L 3|1
+Z Ihr Handy war nicht aus, denn Sie haben ein Herz geschickt!|Your phone wasn't off, because you sent a heart!|Ваш телефон не був вимкнений, адже ви надіслали сердечко!|Ваш телефон не был выключен, ведь вы отправили сердечко!
+G Oh nein, das Herz! Ja, ich war es. Ich hatte solche Angst vor der Prüfung.|Oh no, the heart! Yes, it was me. I was so scared of the exam.|О ні, сердечко! Так, це я. Я страшенно боявся іспиту.|О нет, сердечко! Да, это я. Я ужасно боялся экзамена.
+G Hätte ich doch bloß früher angefangen zu lernen!|If only I'd started studying earlier!|Якби ж я почав вчитися раніше!|Если бы я только начал учиться раньше!
+E Die Prüfung ist jetzt in einer Woche. Und bis dahin lernt Frau Peters jeden Abend mit Felix.|The exam is now in a week. And until then, Mrs. Peters is studying with Felix every evening.|Іспит тепер за тиждень. А доти пані Петерс щовечора вчиться з Феліксом.|Экзамен теперь через неделю. А до тех пор госпожа Петерс каждый вечер занимается с Феликсом.
+F 10|seniorenheim
+T Der Kater von Linie vier|The Cat from Line Four|Кіт із четвертого маршруту|Кот с четвёртого маршрута
+I Kennst du Fritz, den dicken roten Kater? Er fährt seit zehn Jahren jeden Tag Straßenbahn.|Do you know Fritz, the big orange cat? He's been riding the streetcar every day for ten years.|Знаєш Фріца, товстого рудого кота? Він уже десять років щодня їздить трамваєм.|Знаешь Фрица, толстого рыжего кота? Он уже десять лет каждый день ездит на трамвае.
+I Seit drei Tagen fehlt er. Zuletzt ist er genau hier ausgestiegen, vor dem Seniorenheim.|He's been missing for three days. The last place he got off was right here, outside the senior home.|Уже три дні його немає. Востаннє він вийшов саме тут, біля будинку для літніх людей.|Уже три дня его нет. В последний раз он вышел именно здесь, у дома для пожилых людей.
+I Ohne Fritz macht den Leuten die Straßenbahn keinen Spaß mehr. Wir müssen ihn finden!|Without Fritz, riding the streetcar just isn't fun anymore. We have to find him!|Без Фріца людям уже не в радість їздити трамваєм. Ми мусимо його знайти!|Без Фрица людям уже не в радость ездить на трамвае. Мы должны его найти!
+Q Seit wann ist Fritz verschwunden?|How long has Fritz been missing?|Відколи немає Фріца?|С каких пор нет Фрица?
++ Seit drei Tagen.|For three days.|Уже три дні.|Уже три дня.
+- Seit zehn Jahren.|For ten years.|Уже десять років.|Уже десять лет.
+- Seit heute früh.|Since this morning.|Від сьогоднішнього ранку.|С сегодняшнего утра.
+H der Wollkorb|a basket of yarn|Schau mal in den Wollkorb!|Look in the basket of yarn!|Зазирни в кошик із пряжею!|Загляни в корзину с пряжей!
+C Die Wolle ist ganz zerkratzt! Hier muss jemand mit Krallen gespielt haben.|The yarn is all scratched up! Somebody with claws must have been playing here.|Пряжа вся подряпана! Тут, певно, грався хтось із кігтями.|Пряжа вся исцарапана! Здесь наверняка играл кто-то с когтями.
+H der Vogelkäfig|a birdcage|Und was ist mit Hansi im Vogelkäfig?|And what about Hansi in the birdcage?|А що там Гансі в пташиній клітці?|А что там Ханси в птичьей клетке?
+C Der Kleine zittert ja! Seit drei Tagen singt er nicht mehr. Wovor könnte er Angst haben?|The little guy is trembling! He hasn't sung in three days. What could he be afraid of?|Та він тремтить! Уже три дні не співає. Чого він може боятися?|Да он дрожит! Уже три дня не поёт. Чего он может бояться?
+H der Sessel|an armchair|Sieh dir den Sessel von Opa Willi an!|Take a look at Grandpa Willi's armchair!|Глянь на крісло дідуся Віллі!|Посмотри на кресло дедушки Вилли!
+C Überall rote Haare, und der Sitz ist noch warm! Hier muss eben noch ein Kater gelegen haben.|Orange hairs everywhere, and the seat is still warm! A cat must have been lying here just now.|Усюди руда шерсть, і сидіння ще тепле! Щойно тут, певно, лежав кіт.|Везде рыжая шерсть, и сиденье ещё тёплое! Только что здесь наверняка лежал кот.
+V male-alt-01|seniorenheim|Opa Willi|Grandpa Willi|мешканець будинку|жилец дома
+B Haben Sie hier einen Kater gesehen?|Have you seen a cat around here?|Ви не бачили тут кота?|Вы не видели здесь кота?
+A Einen Kater? Unsinn! Katzen sind hier im Haus streng verboten.|A cat? Nonsense! Cats are strictly forbidden in this building.|Кота? Дурниці! Коти в нашому будинку суворо заборонені.|Кота? Ерунда! Коты в нашем доме строго запрещены.
+A Und in meinem Sessel sitzt niemand außer mir. Da kenne ich keinen Spaß!|And nobody sits in my armchair except me. I don't joke about that!|А в моєму кріслі ніхто, крім мене, не сидить. Тут я жартів не розумію!|А в моём кресле никто, кроме меня, не сидит. Тут я шуток не понимаю!
+N In Willis Sessel sitzt nur Willi selbst.|Nobody but Willi sits in Willi's armchair.|У кріслі Віллі сидить лише сам Віллі.|В кресле Вилли сидит только сам Вилли.
+X Willi leiht seinen Sessel gern her.|Willi is happy to share his armchair.
+X Katzen sind im Haus erlaubt.|Cats are allowed in the building.
+U -
+V female-adult-13|bahnhof|Frau Brandt|Ms. Brandt|водійка трамвая|водитель трамвая
+B Wann haben Sie Fritz zuletzt gesehen?|When did you last see Fritz?|Коли ви востаннє бачили Фріца?|Когда вы в последний раз видели Фрица?
+A Vor drei Tagen. Er ist ausgestiegen und hat sich nicht mal umgedreht.|Three days ago. He got off and didn't even look back.|Три дні тому. Він вийшов і навіть не озирнувся.|Три дня назад. Он вышел и даже не оглянулся.
+A Seitdem warte ich an jeder Haltestelle eine Minute länger. Vielleicht kommt er ja wieder.|Since then, I've been waiting an extra minute at every stop. Maybe he'll come back.|Відтоді я на кожній зупинці чекаю на хвилину довше. Може, він іще прийде.|С тех пор я на каждой остановке жду на минуту дольше. Может, он ещё придёт.
+N Frau Brandt wartet an jeder Haltestelle auf Fritz.|Ms. Brandt waits for Fritz at every stop.|Пані Брандт чекає на Фріца на кожній зупинці.|Госпожа Брандт ждёт Фрица на каждой остановке.
+X Frau Brandt hat Fritz nach Hause mitgenommen.|Ms. Brandt took Fritz home with her.
+X Frau Brandt will keine Tiere in der Bahn.|Ms. Brandt doesn't want animals on the streetcar.
+U Die Fahrgäste beschweren sich schon, weil sie überall auf ihn wartet. So etwas spielt man nicht.|Passengers are already complaining because she waits for him everywhere. Nobody fakes that.|Пасажири вже скаржаться, бо вона всюди на нього чекає. Таке не зіграєш.|Пассажиры уже жалуются, потому что она везде его ждёт. Такое не сыграешь.
+V male-adult-03|hafen|Viktor|Victor|рибалка|рыбак
+B Kommt Fritz manchmal zu Ihnen?|Does Fritz come to see you sometimes?|Фріц інколи до вас приходить?|Фриц иногда к вам приходит?
+A Jeden Morgen! Er bekommt einen Hering, sonst klaut er sich zwei.|Every morning! He gets a herring. Otherwise, he steals two.|Щоранку! Я даю йому оселедця, а як ні, то він краде два.|Каждое утро! Он получает селёдку, а если нет, то крадёт две.
+A Aber seit drei Tagen kommt er nicht. Jetzt esse ich die Heringe selbst.|But he hasn't come by in three days. Now I eat the herring myself.|Але вже три дні він не приходить. Тепер я їм оселедців сам.|Но уже три дня он не приходит. Теперь я ем селёдку сам.
+N Viktor hat Fritz seit drei Tagen nicht gesehen.|Victor hasn't seen Fritz in three days.|Віктор уже три дні не бачив Фріца.|Виктор уже три дня не видел Фрица.
+X Viktor hat Fritz gestern gefüttert.|Victor fed Fritz yesterday.
+X Viktor isst keinen Fisch.|Victor doesn't eat fish.
+U Auf Viktors Schiff habe ich kein einziges Katzenhaar gefunden, nur sehr viel Hering.|I didn't find a single cat hair on Victor's boat, just a whole lot of herring.|На кораблі Віктора я не знайшла жодної котячої шерстинки, лише дуже багато оселедців.|На корабле Виктора я не нашла ни одной кошачьей шерстинки, только очень много селёдки.
+L 1|3
+Z In Ihrem Sessel hat doch jemand gesessen, jemand mit rotem Fell!|Somebody did sit in your armchair, somebody with orange fur!|У вашому кріслі таки хтось сидів, хтось із рудою шерстю!|В вашем кресле всё-таки кто-то сидел, кто-то с рыжей шерстью!
+G Psst, er schläft gerade in meinem Bett! Er kam von allein und wollte nicht mehr weg.|Shh, he's asleep in my bed! He came on his own and didn't want to leave.|Тс-с, він саме спить у моєму ліжку! Він прийшов сам і вже не хотів іти.|Тс-с, он как раз спит в моей кровати! Он пришёл сам и уже не хотел уходить.
+G Nach zehn Jahren Arbeit darf man doch in Rente gehen, oder? Ich weiß, wovon ich rede.|After ten years on the job, he's allowed to retire, isn't he? I know what I'm talking about.|Після десяти років роботи можна ж на пенсію, хіба ні? Я знаю, про що кажу.|После десяти лет работы можно же на пенсию, разве нет? Я знаю, о чём говорю.
+E Fritz fährt ab jetzt nur noch vormittags. Nachmittags hat er Dienst bei Willi im Sessel.|From now on, Fritz only rides in the morning. In the afternoon, he's on duty in Willi's armchair.|Тепер Фріц їздить лише до обіду. А після обіду він на службі у Віллі в кріслі.|Теперь Фриц ездит только до обеда. А после обеда он на службе у Вилли в кресле.
+F 11|opernbuehne
+T Reihe sieben, Platz dreizehn|Row Seven, Seat Thirteen|Ряд сьомий, місце тринадцяте|Ряд седьмой, место тринадцатое
+I Heute Abend ist Premiere, und an der Kasse herrscht Chaos.|Tonight is opening night, and the box office is in chaos.|Сьогодні ввечері прем'єра, а біля каси хаос.|Сегодня вечером премьера, а у кассы хаос.
+I Fünfzig Leute haben falsche Karten, alle für denselben Platz: Reihe sieben, Platz dreizehn.|Fifty people have fake tickets, all for the same seat: row seven, seat thirteen.|П'ятдесят людей мають фальшиві квитки, усі на те саме місце: ряд сьомий, місце тринадцяте.|У пятидесяти человек поддельные билеты, все на одно и то же место: ряд седьмой, место тринадцатое.
+I Bezahlt hat dafür niemand. Die Karten lagen heute früh einfach in den Briefkästen.|Nobody paid for them. This morning, the tickets were just there in people's mailboxes.|Ніхто за них не платив. Квитки сьогодні вранці просто лежали в поштових скриньках.|Никто за них не платил. Билеты сегодня утром просто лежали в почтовых ящиках.
+Q Was stimmt mit den Karten nicht?|What's wrong with the tickets?|Що не так із квитками?|Что не так с билетами?
++ Sie gelten alle für denselben Platz.|They're all for the same seat.|Вони всі на те саме місце.|Они все на одно и то же место.
+- Sie gelten erst für morgen.|They're only valid tomorrow.|Вони лише на завтра.|Они только на завтра.
+- Sie waren viel zu teuer.|They were much too expensive.|Вони були надто дорогі.|Они были слишком дорогие.
+H der Sitzplatz|a seat|Such mal nach diesem Sitzplatz!|Try to find that seat!|Пошукай це місце!|Поищи это место!
+C Den gibt es gar nicht, Reihe sieben hat nur zwölf Plätze! Ein Stammgast hätte das gewusst.|It doesn't exist. Row seven only has twelve seats! A regular would have known that.|Його взагалі немає: у сьомому ряду лише дванадцять місць! Постійний глядач це знав би.|Его вообще нет: в седьмом ряду всего двенадцать мест! Постоянный зритель это знал бы.
+H der Notenständer|a music stand|Auf dem Notenständer liegt eine der Karten.|One of the tickets is on the music stand.|На пюпітрі лежить один із квитків.|На пюпитре лежит один из билетов.
+C Das Papier, die Farben, alles perfekt! Das muss ein Profi gedruckt haben.|The paper, the colors, everything's perfect! A professional must have printed this.|Папір, кольори, усе бездоганне! Це, певно, друкував професіонал.|Бумага, цвета, всё безупречно! Это наверняка печатал профессионал.
+H der Vorhang|a curtain|Und hinter dem Vorhang? Da steht doch was!|What about behind the curtain? There's something there!|А за завісою? Там же щось стоїть!|А за занавесом? Там же что-то стоит!
+C Ein Karton mit Programmheften für heute. Darauf steht „Druckerei Engel“, und das Druckdatum ist von gestern.|A box of programs for tonight. The label says "Engel Print Shop," and they were printed yesterday.|Коробка з програмками на сьогодні. На ній напис «Друкарня Енґеля», а дата друку — вчорашня.|Коробка с программками на сегодня. На ней надпись «Типография Энгеля», а дата печати — вчерашняя.
+V female-alt-01|opernloge|Frau Valentin|Ms. Valentin|постійна глядачка|постоянная зрительница
+B Haben Sie auch so eine Karte bekommen?|Did you get one of those tickets, too?|Ви теж отримали такий квиток?|Вы тоже получили такой билет?
+A Wozu denn? Ich sitze seit dreißig Jahren in derselben Loge.|What for? I've been sitting in the same box for thirty years.|Навіщо? Я вже тридцять років сиджу в тій самій ложі.|Зачем? Я уже тридцать лет сижу в одной и той же ложе.
+A In Reihe sieben würde ich mich nie setzen, dort zieht es fürchterlich.|I would never sit in row seven. There's a terrible draft.|У сьомий ряд я б ніколи не сіла, там страшенний протяг.|В седьмой ряд я бы никогда не села, там ужасный сквозняк.
+N Frau Valentin sitzt immer in derselben Loge.|Ms. Valentin always sits in the same box.|Пані Валентин завжди сидить у тій самій ложі.|Госпожа Валентин всегда сидит в одной и той же ложе.
+X Frau Valentin sitzt am liebsten in Reihe sieben.|Ms. Valentin likes row seven best.
+X Frau Valentin geht zum ersten Mal in die Oper.|Ms. Valentin is going to the opera for the first time.
+U Sie kennt hier jeden Stuhl. Sie hätte gewusst, dass es Platz dreizehn nicht gibt.|She knows every seat in the house. She would have known there's no seat thirteen.|Вона знає тут кожне крісло. Вона знала б, що тринадцятого місця немає.|Она знает здесь каждое кресло. Она знала бы, что тринадцатого места нет.
+V male-adult-02|druckerei|Herr Engel|Mr. Engel|друкар|печатник
+B Haben Sie die Karten gedruckt?|Did you print the tickets?|Це ви надрукували квитки?|Это вы напечатали билеты?
+A Unmöglich! Meine Druckmaschine ist seit zwei Wochen kaputt.|Impossible! My printing press has been broken for two weeks.|Неможливо! Моя друкарська машина вже два тижні зламана.|Невозможно! Моя печатная машина уже две недели сломана.
+A Seitdem habe ich kein einziges Blatt gedruckt, das können Sie mir glauben.|I haven't printed a single page since then, believe me.|Відтоді я не надрукував жодного аркуша, повірте мені.|С тех пор я не напечатал ни одного листа, поверьте мне.
+N Herr Engel hat angeblich seit zwei Wochen nichts gedruckt.|Mr. Engel claims he hasn't printed anything in two weeks.|Пан Енґель нібито вже два тижні нічого не друкував.|Господин Энгель якобы уже две недели ничего не печатал.
+X Herr Engel hat die Maschine gestern repariert.|Mr. Engel fixed the press yesterday.
+X Herr Engel will eine neue Maschine kaufen.|Mr. Engel wants to buy a new press.
+U -
+V male-adult-04|talkstudio|Oskar|Oskar|телеведучий|телеведущий
+B Woher haben Sie Ihre Karte?|Where did you get your ticket?|Звідки у вас квиток?|Откуда у вас билет?
+A Sie lag im Briefkasten. Ich dachte, meine Fans hätten sie mir geschenkt!|It was in my mailbox. I thought it was a gift from my fans!|Він лежав у поштовій скриньці. Я думав, це подарунок від фанатів!|Он лежал в почтовом ящике. Я думал, это подарок от фанатов!
+A Ich habe mir extra einen Anzug gekauft. Und jetzt habe ich keinen Platz!|I even bought a new suit. And now I don't have a seat!|Я спеціально купив костюм. А тепер у мене немає місця!|Я специально купил костюм. А теперь у меня нет места!
+N Oskar hat auch eine falsche Karte bekommen.|Oskar got a fake ticket, too.|Оскар теж отримав фальшивий квиток.|Оскар тоже получил поддельный билет.
+X Oskar hat die Karte an der Kasse gekauft.|Oskar bought the ticket at the box office.
+X Oskar hat die Karte seinen Fans geschenkt.|Oskar gave the ticket to his fans.
+U Der Anzug war teuer, ich habe die Rechnung gesehen. Oskar ist selbst darauf hereingefallen.|The suit was expensive. I've seen the bill. Oskar fell for it himself.|Костюм був дорогий, я бачила чек. Оскар сам попався на цей гачок.|Костюм был дорогой, я видела чек. Оскар сам попался на эту удочку.
+L 2|3
+Z Ihre Maschine kann nicht kaputt sein, denn gestern haben Sie Programmhefte gedruckt!|Your press can't be broken, because you printed programs yesterday!|Ваша машина не може бути зламана, адже вчора ви друкували програмки!|Ваша машина не может быть сломана, ведь вчера вы печатали программки!
+G Na gut, ich gebe es zu. Meine Tochter singt heute zum ersten Mal, und kaum jemand wollte kommen.|All right, I admit it. My daughter is singing for the first time tonight, and hardly anyone wanted to come.|Гаразд, зізнаюся. Моя донька сьогодні співає вперше, а прийти майже ніхто не хотів.|Ладно, признаюсь. Моя дочь сегодня поёт впервые, а прийти почти никто не хотел.
+G Sie singt nur drei Wörter. Aber die soll doch jemand hören!|She only sings three words. But somebody should hear them!|Вона співає лише три слова. Але ж хтось має їх почути!|Она поёт всего три слова. Но должен же их кто-то услышать!
+E Alle fünfzig durften rein, auf Klappstühlen. Nach den drei Wörtern gab es fünf Minuten Applaus.|All fifty were allowed in, on folding chairs. After the three words, there were five minutes of applause.|Усіх п'ятдесятьох пустили, на розкладні стільці. Після трьох слів п'ять хвилин лунали оплески.|Всех пятьдесят человек пустили, на складные стулья. После трёх слов пять минут не смолкали аплодисменты.
+F 12|sternwarte
+T Das grüne Licht|The Green Light|Зелений вогник|Зелёный огонёк
+I Paul behauptet, er habe ein Ufo gesehen. Bitte bleib ernst!|Paul claims he saw a UFO. Please keep a straight face!|Пауль стверджує, що бачив НЛО. Тільки не смійся!|Пауль утверждает, что видел НЛО. Только не смейся!
+I Jeden Abend um zehn fliegt ein grünes Licht über den Fluss, ganz langsam und leise.|Every night at ten, a green light flies across the river, very slowly and quietly.|Щовечора о десятій над річкою пролітає зелений вогник, дуже повільно й тихо.|Каждый вечер в десять над рекой пролетает зелёный огонёк, очень медленно и тихо.
+I An Außerirdische glaube ich nicht. Das dürfte jemand aus der Stadt sein.|I don't believe in aliens. It's probably someone from town.|В інопланетян я не вірю. Найімовірніше, це хтось із міста.|В инопланетян я не верю. Скорее всего, это кто-то из города.
+Q Was sieht Paul jeden Abend?|What does Paul see every night?|Що Пауль бачить щовечора?|Что Пауль видит каждый вечер?
++ Ein grünes Licht über dem Fluss.|A green light over the river.|Зелений вогник над річкою.|Зелёный огонёк над рекой.
+- Einen neuen Stern am Himmel.|A new star in the sky.|Нову зірку на небі.|Новую звезду на небе.
+- Ein Schiff auf dem Fluss.|A ship on the river.|Корабель на річці.|Корабль на реке.
+H der Bildschirm|a screen|Auf dem Bildschirm siehst du den Weg des Lichts.|You can see its path on the screen.|На екрані видно його шлях.|На экране виден его путь.
+C Es kommt jedes Mal vom Dach eines Hauses am Fluss. Das kann also kein Flugzeug sein.|Every time, it comes from the roof of a building by the river. So it can't be a plane.|Щоразу він з'являється з даху будинку біля річки. Отже, це не може бути літак.|Каждый раз он появляется с крыши дома у реки. Значит, это не может быть самолёт.
+H der Mondglobus|a moon globe|Wirf mal einen Blick auf den Mondglobus!|Take a look at the moon globe!|Глянь на глобус Місяця!|Взгляни на глобус Луны!
+C Er zeigt die Mondphase an. Gestern war Neumond, also war kein Mond am Himmel.|It shows the phase of the moon. Last night was a new moon, so there was no moon in the sky.|Він показує фазу Місяця. Учора був новий місяць, отже, на небі місяця не було.|Он показывает фазу Луны. Вчера было новолуние, значит, луны на небе не было.
+H das Teleskop|a telescope|Im Teleskop ist noch das letzte Foto.|The last photo is still in the telescope.|У телескопі ще є останнє фото.|В телескопе ещё есть последнее фото.
+C Da hängt etwas unter dem Licht. Das könnte ein Topf sein!|There's something hanging under the light. It could be a pot!|Під вогником щось висить. Це може бути каструля!|Под огоньком что-то висит. Это может быть кастрюля!
+V female-adult-12|dachterrasse|Franzi|Franny|веломайстриня|веломастер
+B Was haben Sie gestern Abend um zehn gemacht?|What were you doing at ten last night?|Що ви робили вчора о десятій вечора?|Что вы делали вчера в десять вечера?
+A Ich saß hier oben und habe im Mondlicht gelesen. Herrlich!|I was sitting up here, reading in the moonlight. It was lovely!|Я сиділа тут, нагорі, і читала при місячному світлі. Краса!|Я сидела здесь, наверху, и читала при лунном свете. Красота!
+A Ein grünes Licht? Nein, da war nur der große, helle Mond.|A green light? No, there was just the big, bright moon.|Зелений вогник? Ні, був лише великий ясний місяць.|Зелёный огонёк? Нет, была только большая яркая луна.
+N Franzi hat gestern im Mondlicht gelesen.|Franny was reading in the moonlight last night.|Франці вчора читала при місячному світлі.|Франци вчера читала при лунном свете.
+X Franzi hat gestern ein grünes Licht gesehen.|Franny saw a green light last night.
+X Franzi ist gestern früh ins Bett gegangen.|Franny went to bed early last night.
+U -
+V male-adult-07|windpark|Lukas|Lucas|технік вітропарку|техник ветропарка
+B Könnte das Licht von einem Windrad kommen?|Could the light be coming from a wind turbine?|Може, це світло від вітряка?|Может, это свет от ветряка?
+A Nein, unsere Lichter sind rot. Und Windräder fliegen eher selten.|No, our lights are red. And wind turbines don't fly very often.|Ні, у нас вогні червоні. Та й літають вітряки доволі рідко.|Нет, у нас огни красные. Да и летают ветряки довольно редко.
+A Gestern um zehn saß ich noch bei meinen Schwiegereltern am Tisch. So etwas dauert.|At ten last night, I was still at my in-laws' dinner table. Those things take time.|Учора о десятій я ще сидів за столом у батьків дружини. Таке швидко не минає.|Вчера в десять я ещё сидел за столом у родителей жены. Такое быстро не кончается.
+N Die Lichter am Windrad sind rot, nicht grün.|The lights on the wind turbine are red, not green.|Вогні на вітряку червоні, а не зелені.|Огни на ветряке красные, а не зелёные.
+X Lukas hat gestern bis zehn im Windpark gearbeitet.|Lucas worked at the wind farm until ten last night.
+X Lukas lässt abends gern Drachen steigen.|Lucas likes to fly kites in the evening.
+U Seine Schwiegermutter hat mir alles bestätigt. Eine Stunde lang, mit jedem Gang des Menüs.|His mother-in-law confirmed everything. It took her an hour, and she described every course.|Теща мені все підтвердила. Цілу годину, з описом кожної страви.|Тёща мне всё подтвердила. Целый час, с описанием каждого блюда.
+V medical-male-02|feuerwache|Jonas|Jonas|пожежник|пожарный
+B Haben Sie das Licht auch gesehen?|Did you see the light, too?|Ви теж бачили цей вогник?|Вы тоже видели этот огонёк?
+A Ja, gestern, wir standen zu sechst vor der Wache. Es flog direkt über uns.|Yes, last night. Six of us were standing outside the station. It flew right over us.|Так, учора, ми вшістьох стояли біля частини. Він пролетів просто над нами.|Да, вчера, мы вшестером стояли у части. Он пролетел прямо над нами.
+A Und es roch nach Hühnersuppe. Lachen Sie nicht, ich meine das ernst!|And it smelled like chicken soup. Don't laugh, I'm serious!|І пахло курячим супом. Не смійтеся, я серйозно!|И пахло куриным супом. Не смейтесь, я серьёзно!
+N Jonas sagt, das Licht habe nach Suppe gerochen.|Jonas says the light smelled like soup.|Йонас каже, що від вогника пахло супом.|Йонас говорит, что от огонька пахло супом.
+X Jonas sagt, er habe nichts gesehen.|Jonas says he didn't see anything.
+X Jonas sagt, er habe Suppe gekocht.|Jonas says he was making soup.
+U Alle sechs Feuerwehrleute erzählen dasselbe, auch das mit der Suppe. Die können es nicht gewesen sein.|All six firefighters tell the same story, even the part about the soup. It can't have been them.|Усі шестеро пожежників розповідають те саме, навіть про суп. Це не могли бути вони.|Все шестеро пожарных рассказывают одно и то же, даже про суп. Это не могли быть они.
+L 1|2
+Z Gestern gab es gar kein Mondlicht, denn es war Neumond!|There was no moonlight last night, because it was a new moon!|Учора взагалі не було місячного світла, адже був новий місяць!|Вчера вообще не было лунного света, ведь было новолуние!
+G Mist, auf den Mond ist kein Verlass! Ja, das ist meine Drohne.|Shoot, you just can't count on the moon! Yes, that's my drone.|От халепа, на місяць не можна покластися! Так, це мій дрон.|Вот незадача, на луну нельзя положиться! Да, это мой дрон.
+G Meine Oma wohnt am anderen Ufer. Ohne mich würde sie abends nur Kekse essen.|My grandma lives on the other side of the river. Without me, she'd just eat cookies for dinner.|Моя бабуся живе на тому березі. Якби не я, вона б вечеряла самим печивом.|Моя бабушка живёт на том берегу. Если бы не я, она бы ужинала одним печеньем.
+E Also kein Ufo, nur Hühnersuppe. Paul ist enttäuscht, aber ab morgen bekommt er auch welche.|So no UFO, just chicken soup. Paul is disappointed, but starting tomorrow, he gets some, too.|Отже, не НЛО, а курячий суп. Пауль розчарований, але від завтра і йому привозитимуть суп.|Итак, не НЛО, а куриный суп. Пауль разочарован, но с завтрашнего дня и ему будут привозить суп.
 # общие реплики следователя
 K b|Ich bin Kommissarin Adler, und ich brauche deine Hilfe.|I'm Detective Adler, and I need your help.|Я комісарка Адлер, і мені потрібна твоя допомога.|Я комиссар Адлер, и мне нужна твоя помощь.
 K z|Drei Leute kommen infrage. Reden wir mit ihnen!|There are three suspects. Let's talk to them!|Підозрюваних троє. Поговорімо з ними!|Подозреваемых трое. Поговорим с ними!

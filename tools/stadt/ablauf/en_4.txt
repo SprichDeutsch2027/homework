@@ -1,0 +1,943 @@
+# США 4: действия рук — точные и фразовые глаголы
+M burgers|B1|essen|hof|Burgers in the Backyard|Бургери на задньому дворі|Бургеры на заднем дворе|I want to grill burgers,fire up the grill,have a cookout,barbecue in the backyard,cook outside,flip the burgers
+P A|male-adult-12|Rick
+P B|female-adult-05|Carmen
+G Saturday cookout. Your neighbor Rick has hurt his wrist, so today you're running the grill.|Суботні посиденьки на дворі. Сусід Рік потягнув зап'ясток, тож сьогодні за грилем ви.|Субботние посиделки во дворе. Сосед Рик потянул запястье, так что сегодня у гриля вы.
+R A|schmunzeln|Tongs are yours, chief. Don't let twelve people starve.|Щипці твої, шефе. Не дай дванадцятьом людям померти з голоду.|Щипцы твои, шеф. Не дай двенадцати людям умереть с голоду.
+S Гриль ще холодний. Скажи, що розпалюєш його|Гриль ещё холодный. Скажи, что разжигаешь его
+~ fir* up, light*, heat*, preheat*, turn* on, start*, fire*, get* going + grill, burner*, it, gas, barbecue, bbq, fire
+= I'm firing up the grill.|Розпалюю гриль.|Разжигаю гриль.
+= Let me light the burners and close the lid.|Запалю пальники й закрию кришку.|Зажгу горелки и закрою крышку.
+i a grill
+> -|||Click, click, whoosh. A blue flame runs along the burners.|Клац, клац, фух. Уздовж пальників біжить синє полум'я.|Щёлк, щёлк, фух. Вдоль горелок бежит синее пламя.
+t knopf
+% fire up — запустити, розпалити: гриль, двигун, комп'ютер|fire up — запустить, разжечь: гриль, двигатель, компьютер
+S На решітці ще сліди минулого літа. Дай їм раду щіткою|На решётке ещё следы прошлого лета. Разберись с ними щёткой
+~ scrub*, scrap*, clean*, brush*, wash*, wip*
+= I'll scrape off last year's burgers first.|Спершу зішкребу торішні бургери.|Сначала соскребу прошлогодние бургеры.
+= Let me scrub the grate down.|Зараз добре відшкрябаю решітку.|Сейчас как следует отскребу решётку.
+> A|schmunzeln|schulter|Hey, that's not dirt. That's flavor.|Гей, це не бруд. Це смак.|Эй, это не грязь. Это вкус.
+% scrape off — зішкребти; scrub — терти щіткою|scrape off — соскрести; scrub — тереть щёткой
+x leave*, skip*, fine|It's fine, let's just leave it like that.|Та нормально, лишімо так.|Да нормально, оставим так.
+> B|ekel|nein|There's a leaf in there. And something that used to be a leaf.|Там листок. І щось, що колись було листком.|Там лист. И что-то, что раньше было листом.
+S Фарш у мисці. З нього треба зробити круглі котлети|Фарш в миске. Из него надо сделать круглые котлеты
+~ shap*, form*, mak*, roll*, press*, pat* + patt*, burger*, meat, ball*, round, it
+= I'm shaping the meat into patties.|Ліплю з фаршу котлети.|Леплю из фарша котлеты.
+= I'll make the patties and press a dent in the middle.|Зроблю котлети і втисну ямку посередині.|Сделаю котлеты и вдавлю ямку посередине.
+> A|staunen|ja|A dent in the middle! Somebody's done this before.|Ямка посередині! Видно, що рука набита.|Ямка посередине! Видно, что рука набита.
+% patty — сама котлета; burger — уже з булкою|patty — сама котлета; burger — уже с булкой
+S Котлети пора на вогонь — обережно, бризкає жир|Котлеты пора на огонь — осторожно, брызгает жир
+~ throw*, put*, lay*, drop*, toss*, slap*, plac*, cook*, start* + on, grill
+= I'm throwing the burgers on. Stand back!|Кидаю бургери на гриль. Відійдіть!|Кидаю бургеры на гриль. Отойдите!
+= Let me lay them on the grill, nice and easy.|Викладу їх на решітку, тихенько.|Выложу их на решётку, потихоньку.
+> -|||Tssss. The whole backyard turns its head.|Тссс. Увесь двір повертає голови.|Тссс. Весь двор поворачивает головы.
+% throw something on the grill — просто покласти, ніхто не кидається|throw on the grill — просто положить, никто не кидается
+x with my, hand*|I'll do it with my bare hands.|Зроблю це голими руками.|Сделаю это голыми руками.
+> A|angst|aufg|Tongs! There's a reason I gave you the tongs!|Щипці! Я ж не просто так дав тобі щипці!|Щипцы! Я же не просто так дал тебе щипцы!
+S Рік хоче притиснути котлету лопаткою, щоб шипіло. Зупини його|Рик хочет прижать котлету лопаткой, чтобы шипело. Останови его
+~ dont, stop, no, hands off + press*, squeez*, squash*, push*, smash*, flatten*, touch*, hands, do that, do it
+= Don't press down on them! You'll squeeze out all the juice.|Не тисни на них! Увесь сік витече.|Не дави на них! Весь сок вытечет.
+= Hands off, Rick! No squashing the burgers.|Руки геть, Ріку! Бургери не чавити.|Руки прочь, Рик! Бургеры не плющить.
+> A|trauer|aufg|But the sound! Fine. I'll go bother the potato salad.|Але ж цей звук! Гаразд. Піду чіплятися до картопляного салату.|Но этот звук! Ладно. Пойду приставать к картофельному салату.
+% squeeze out — вичавити; squash — розчавити, розплющити|squeeze out — выжать; squash — раздавить, расплющить
+S Жир спалахнув, полум'я аж до брів. Дій — і скажи, що робиш|Жир вспыхнул, пламя до бровей. Действуй — и скажи, что делаешь
+~ mov*, slid*, turn* down, turn* off, clos*, shut*, push*, lid, pull*, tak* off, cover*, away
+= Whoa, a flare-up! I'm moving them to the cool side.|Ого, спалахнуло! Пересуваю їх на холодніший бік.|Ого, вспыхнуло! Передвигаю их на прохладную сторону.
+= I'm turning down the gas and shutting the lid.|Прикручую газ і закриваю кришку.|Убавляю газ и закрываю крышку.
+> B|freude|klatsch|The fire's out, and so is Rick's left eyebrow. Nice save!|Вогонь згас, ліва брова Ріка теж. Чудовий порятунок!|Огонь погас, левая бровь Рика тоже. Отличное спасение!
+t fehler
+% flare-up — раптовий спалах: вогню, болю або сварки|flare-up — внезапная вспышка: огня, боли или ссоры
+x water, beer, hose|I'll pour some water on it!|Заллю водою!|Залью водой!
+> A|angst|nein|Not on burning grease! Never! Just take the meat off the flame.|Тільки не на палаючий жир! Ніколи! Просто прибери м'ясо з вогню.|Только не на горящий жир! Никогда! Просто убери мясо с огня.
+S Низ підрум'янився. Час на другий бік|Низ подрумянился. Пора на другую сторону
+~ flip*, turn* over, other side, turn*
+= Time to flip them over.|Час перевертати.|Пора переворачивать.
+= I'm going to flip these guys, just once.|Переверну їх, і лише раз.|Переверну их, и только раз.
+> A|stolz|ja|Look at those grill marks. I'm not crying, it's the smoke.|Глянь на ці смужки. Я не плачу, це дим.|Глянь на эти полоски. Я не плачу, это дым.
+% flip — перевернути швидким рухом; flip out — психонути|flip — перевернуть быстрым движением; flip out — психануть
+R B|gruebeln|Is mine done? I really don't do pink in the middle.|А мій готовий? Я рожеве всередині не їм.|А мой готов? Я розовое внутри не ем.
+S Хтось боїться сирого. Перевір термометром, чи всередині досить гаряче|Кто-то боится сырого. Проверь термометром, достаточно ли горячо внутри
+~ stick*, check*, thermometer, temperature, pok*, done, ready, inside, cooked
+= Let me stick the thermometer in and see.|Встромлю термометр і побачимо.|Воткну термометр и посмотрим.
+= I'll check the temperature. We want one sixty inside.|Перевірю температуру. Усередині має бути сто шістдесят за Фаренгейтом.|Проверю температуру. Внутри должно быть сто шестьдесят по Фаренгейту.
+> B|freude|klatsch|One sixty-two! Slide it on a bun before Rick sees it.|Сто шістдесят два! Клади на булку, поки Рік не бачить.|Сто шестьдесят два! Клади на булку, пока Рик не видит.
+t piep
+% stick in — встромити; stick to — прилипнути або дотримуватися|stick in — воткнуть; stick to — прилипнуть или придерживаться
+x taste*, bite*, try it|I'll just take a bite and find out.|Просто відкушу і дізнаюся.|Просто откушу и узнаю.
+> B|staunen|umseh|Out of mine? Get your own burger!|Від мого? Візьми собі свій!|От моего? Возьми себе свой!
+
+M flatpack|B1|wohnen|umzug|One Screw Left Over|Один гвинт зайвий|Один винт лишний|I need to put together a bookcase,assemble furniture,build a shelf,flat-pack furniture,the instructions make no sense,there's a screw missing
+P A|female-adult-09|Jess
+G A bookcase in a flat box, a bag of screws, and your friend Jess, who doesn't believe in instructions.|Книжкова шафа в пласкій коробці, торбинка гвинтів і подруга Джес, яка не вірить в інструкції.|Книжный шкаф в плоской коробке, пакетик винтов и подруга Джесс, которая не верит в инструкции.
+S Коробка заклеєна наглухо. Скажи, як її відкриваєш|Коробка заклеена намертво. Скажи, как её открываешь
+~ cut*, slic*, open*, rip*, tear*, peel* + open, tape, box, it, knife, scissors
+= I'll slice the tape and open up the box.|Розріжу скотч і відкрию коробку.|Разрежу скотч и открою коробку.
+= Let me peel the tape off without wrecking the box.|Віддеру скотч, щоб не зіпсувати коробку.|Отдеру скотч, чтобы не испортить коробку.
+i a box
+> -|||Rrrip. Foam crumbs snow all over the rug.|Рррип. На килим сніжить пінопластом.|Рррип. На ковёр снежит пенопластом.
+t papier
+% peel off — відліпити шар: скотч, наклейку, шкірку|peel off — отлепить слой: скотч, наклейку, кожуру
+S Дощок море. Запропонуй спершу все викласти й перелічити|Досок море. Предложи сначала всё выложить и пересчитать
+~ lay*, spread*, sort*, count*, set*, put, look*, check*, organiz* + out, everything, all, parts, pieces, screws, them, first
+= Let's lay everything out and count the parts.|Розкладімо все й перелічімо деталі.|Давай всё разложим и пересчитаем детали.
+= I'll sort the screws into little piles.|Розкладу гвинти купками.|Разложу винты кучками.
+> A|muehe|schulter|Counting? I thought we were having fun today.|Рахувати? Я думала, у нас сьогодні розваги.|Считать? Я думала, у нас сегодня развлечения.
+% lay out — розкласти перед собою; lie — лежати|lay out — разложить перед собой; lie — лежать
+x throw* away, toss*, dont need|Let's toss the instructions. We don't need them.|Викиньмо інструкцію. Обійдемося.|Выкинем инструкцию. Обойдёмся.
+> A|freude|klatsch|Finally! That's how I built my chair. The one that bites.|Нарешті! Так я зібрала свій стілець. Той, що кусається.|Наконец-то! Так я собрала свой стул. Тот, что кусается.
+S Дерев'яні кілочки мають зайти в дірочки збоку|Деревянные колышки должны войти в дырочки сбоку
+~ dowel*, peg*, pin*, them, these, wood*, it + push*, tap*, stick*, put*, hammer*, fit*, press*
+= I'm tapping the dowels into the holes.|Легенько забиваю шканти в отвори.|Легонько вбиваю шканты в отверстия.
+= These wooden pegs? I'll push them in by hand.|Ці дерев'яні кілочки? Втисну рукою.|Эти деревянные колышки? Вдавлю рукой.
+> A||zeig|Easy, easy. It's a bookcase, not a railroad.|Тихше, тихше. Це шафа, а не залізниця.|Тише, тише. Это шкаф, а не железная дорога.
+% tap — легенько стукати; а ще tap — водопровідний кран|tap — легонько стучать; а ещё tap — водопроводный кран
+S Бік і гвинт водночас не втримати. Попроси Джес потримати|Не удержать бок и винт одновременно. Попроси Джесс подержать
+~ hold*, steady, keep*, help*, grab*
+= Can you hold this side up while I screw it in?|Потримаєш цей бік, поки я вкручую?|Подержишь этот бок, пока я вкручиваю?
+= Hold it steady for me, will you?|Потримай рівно, гаразд?|Подержи ровно, ладно?
+> A|muehe|ja|Got it. My arms are good for about four minutes.|Тримаю. Рук вистачить хвилини на чотири.|Держу. Рук хватит минуты на четыре.
+% hold up — тримати на місці, а ще затримувати|hold up — держать на весу, а ещё задерживать
+x lean*, against|I'll just lean it against the wall.|Просто приставлю до стіни.|Просто прислоню к стене.
+> A|angst|aufg|It's sliding. It's sliding! My foot!|Воно сповзає. Сповзає! Моя нога!|Оно сползает. Сползает! Моя нога!
+S Гвинт хитається. Візьми шестигранник і закріпи|Винт болтается. Возьми шестигранник и закрепи
+~ tighten*, screw* in, turn*, allen, twist*, put* screw*, fasten*, fix*
+= I'll tighten it with the Allen wrench.|Затягну шестигранником.|Затяну шестигранником.
+= Let me screw it in, but not all the way yet.|Вкручу, але поки не до кінця.|Вкручу, но пока не до конца.
+i a toolbox
+> -|||Squeak, squeak, squeak. The wobble stops.|Рип, рип, рип. Більше не хитається.|Скрип, скрип, скрип. Больше не шатается.
+% Allen wrench — шестигранний ключик; tighten — затягнути|Allen wrench — шестигранный ключик; tighten — затянуть
+x glue*, tape it|Why don't we just glue it?|А чому б просто не приклеїти?|А почему бы просто не приклеить?
+> A|lachen|nein|And carry it down the stairs in one piece? Forever?|І нести сходами одним шматком? Довіку?|И нести по лестнице одним куском? Вечно?
+S Ой. Полиця дивиться лицем до стіни — її вставлено не тим боком|Ой. Полка смотрит лицом к стене — она вставлена не той стороной
+~ backward*, upside, wrong way, wrong side, inside out, wrong, not right, turn* around
+= Oh no, we put this shelf in backwards.|О ні, цю полицю вставлено задом наперед.|О нет, эта полка вставлена задом наперёд.
+= Hang on, this piece is upside down.|Стривай, ця деталь догори дриґом.|Погоди, эта деталь вверх ногами.
+> A|aerger|kratz|Again? Page three warned us. I hate page three.|Знову? Третя сторінка попереджала. Ненавиджу третю сторінку.|Опять? Третья страница предупреждала. Ненавижу третью страницу.
+t fehler
+% backwards — задом наперед; upside down — догори дном|backwards — задом наперёд; upside down — вверх дном
+S Без цього ніяк: треба розкрутити й зробити по-новому|Без этого никак: надо раскрутить и сделать заново
+~ tak* apart, unscrew*, undo*, start over, tak* out, loosen*, again, remov*, redo*, fix*, tak* off
+= Okay, we have to take it apart again.|Гаразд, доведеться розбирати.|Ладно, придётся разбирать.
+= I'll unscrew it, flip the board, and start over.|Відкручу, переверну дошку й почну спочатку.|Откручу, переверну доску и начну сначала.
+> A|muehe|ja|Deep breath. I'll order a pizza. You undo page three.|Глибокий вдих. Я замовлю піцу. А ти скасуй третю сторінку.|Глубокий вдох. Я закажу пиццу. А ты отмени третью страницу.
+% take apart ↔ put together: розібрати ↔ скласти|take apart ↔ put together: разобрать ↔ собрать
+x leave*, notice, nobody|Nobody will notice. Let's leave it.|Ніхто не помітить. Лишімо.|Никто не заметит. Оставим.
+> A|gruebeln|denk|I'd notice. Every single day. With coffee.|Я помічатиму. Щодня. За кавою.|Я буду замечать. Каждый день. За кофе.
+S Шафа стоїть! Але в долоні один гвинт. Поділись подивом|Шкаф стоит! Но в ладони один винт. Поделись удивлением
+~ left over, extra, leftover, one more, still have, go, goes, belong*, another screw, where, too many
+= Uh, Jess? There's one screw left over.|Е-е, Джес? Один гвинт лишився.|Э-э, Джесс? Один винт остался.
+= Where does this one go? We have an extra.|А цей куди? У нас зайвий.|А этот куда? У нас лишний.
+> A|lachen|schulter|That's the bonus screw. Put the heavy books on the bottom.|Це бонусний гвинт. Важкі книжки став униз.|Это бонусный винт. Тяжёлые книги ставь вниз.
+% left over — лишитися; leftovers — вчорашня їжа|left over — остаться; leftovers — вчерашняя еда
+
+M paintroom|B1|haushalt|leerewohnung|Two Coats of Paint|Два шари фарби|Два слоя краски|I want to paint the room,paint the walls,put on a second coat,tape off the window,I spilled some paint,cover the stains on the wall
+P A|male-adult-09|Uncle Leon
+G The landlord said yes to a new color. Uncle Leon brought a ladder, two rollers, and strong opinions.|Господар дозволив новий колір. Дядько Леон приніс драбину, два валики й тверді переконання.|Хозяин разрешил новый цвет. Дядя Леон принёс лестницу, два валика и твёрдые убеждения.
+S Підлогу шкода. Застели її, поки не капнуло|Пол жалко. Застели его, пока не капнуло
+~ cover*, drop cloth*, spread*, tarp, lay*, put*, protect* + floor, cloth*, down, tarp, sheet*, plastic, newspaper*, paper
+= I'll cover the floor with drop cloths.|Застелю підлогу захисним полотном.|Застелю пол защитной тканью.
+= Let me lay some old sheets down first.|Спершу постелю старі простирадла.|Сначала постелю старые простыни.
+i a floor
+> A|freude|ja|Good. My last floor had more colors than my walls.|Добре. На моїй минулій підлозі було більше кольорів, ніж на стінах.|Хорошо. На моём прошлом полу было больше цветов, чем на стенах.
+% drop cloth — полотно під краплі фарби|drop cloth — полотно под капли краски
+S У стіні дірки від цвяхів. Замаж їх|В стене дырки от гвоздей. Замажь их
+~ fill*, patch*, plug* up, spackl*, fix*, clos*, repair* + hole*, them, nail*, wall
+= I'm filling in the nail holes with spackle.|Замазую дірки від цвяхів шпаклівкою.|Замазываю дырки от гвоздей шпаклёвкой.
+= Let me patch these holes before we start.|Залатаю ці дірки, перш ніж почнемо.|Залатаю эти дырки, прежде чем начнём.
+> A||zeig|A little more on that one. Somebody hung a moose there.|Отут ще трошки. Тут, мабуть, лось висів.|Вот тут ещё чуть-чуть. Тут, видно, лось висел.
+% patch — латка й латати: джинси, стіну, програму|patch — заплатка и латать: джинсы, стену, программу
+x picture*, hang*, toothpaste|I'll hang a picture over it.|Повішу зверху картину.|Повешу сверху картину.
+> A|lachen|schulter|Seven holes, seven pictures? That's a museum, kid.|Сім дірок — сім картин? То вже музей, дитино.|Семь дырок — семь картин? Это уже музей, дитя.
+S Шпаклівка висохла горбиком. Зроби гладенько|Шпаклёвка высохла бугорком. Сделай гладко
+~ sand*, smooth*, flat, even
+= Now I'll sand it down till it's smooth.|Тепер зашліфую, щоб було гладко.|Теперь зашкурю, чтобы было гладко.
+= I'm sanding off the bumps.|Зчищаю горбики наждачкою.|Счищаю бугорки наждачкой.
+> -|||Scritch, scratch. White dust settles on your eyebrows.|Шурх, шурх. Білий пил сідає вам на брови.|Шурх, шурх. Белая пыль садится вам на брови.
+% sand — пісок, а як дієслово — шліфувати наждачкою|sand — песок, а как глагол — шлифовать наждачкой
+S Рама вікна має лишитися білою. Захисти її стрічкою|Рама окна должна остаться белой. Защити её лентой
+~ tape*, taping, mask*, cover*, protect*
+= I'm taping off the window frame.|Обклеюю раму малярною стрічкою.|Обклеиваю раму малярной лентой.
+= Let me run some painter's tape along the edges.|Проклею краї малярною стрічкою.|Проклею края малярной лентой.
+i a window
+> A|stolz|ja|Press it down with your thumb. Paint is sneaky.|Притисни великим пальцем. Фарба підступна.|Прижми большим пальцем. Краска коварная.
+% tape off — обклеїти межу; tape up — заклеїти|tape off — обклеить границу; tape up — заклеить
+x careful, steady hand, freehand|I have a steady hand. I'll be careful.|У мене тверда рука. Акуратно зроблю.|У меня твёрдая рука. Аккуратно сделаю.
+> A|gruebeln|kratz|That's what I said in nineteen ninety-four. Still scraping that window.|Я теж так казав у дев'яносто четвертому. Досі шкребу те вікно.|Я тоже так говорил в девяносто четвёртом. До сих пор скребу то окно.
+S У банці зверху водичка, знизу густо. Що з фарбою зробити?|В банке сверху водичка, снизу густо. Что сделать с краской?
+~ stir*, mix*, shak*
+= I'll give the paint a good stir.|Добре розмішаю фарбу.|Хорошенько размешаю краску.
+= Hand me that stick so I can mix it up.|Подай паличку, я розмішаю.|Подай палочку, я размешаю.
+i a bucket
+> -|||Glop, glop. The gray soup turns into a warm yellow.|Хлюп, хлюп. Сіра юшка стає теплою жовтою.|Хлюп, хлюп. Серая жижа становится тёплой жёлтой.
+% give it a stir — розмішати; stir up — ще й розворушити скандал|give it a stir — размешать; stir up — ещё и раздуть скандал
+x add, thin*, water|I'll add some water so it lasts longer.|Доллю води, щоб вистачило надовше.|Долью воды, чтобы хватило подольше.
+> A|aerger|nein|Then you'll be painting this room till your birthday.|Тоді фарбуватимеш цю кімнату до свого дня народження.|Тогда будешь красить эту комнату до своего дня рождения.
+S Кути — пензлем, решту — валиком. Поясни, як працюватимеш|Углы — кистью, остальное — валиком. Объясни, как будешь работать
+~ roll*, cut* in, brush*, paint*, us*, start* + on, rest, wall*, corner*, edge*, up, first, then, brush, roller
+= I'll brush the corners, then roll the paint on.|Кути пройду пензлем, а решту валиком.|Углы пройду кистью, а остальное валиком.
+= First I cut in along the edges, then I roll the walls.|Спершу фарбую краї, потім катаю стіни.|Сначала крашу края, потом катаю стены.
+> A|freude|zeig|Like a big letter W, see? Long, easy strokes.|Наче велика літера W, бачиш? Довгі, легкі рухи.|Как большая буква W, видишь? Длинные, лёгкие движения.
+% cut in — фарбувати краї пензлем; а ще перебити чи влізти|cut in — красить края кистью; а ещё перебить или влезть
+S Лікоть зачепив відерце. На підлозі жовта калюжа!|Локоть задел ведёрко. На полу жёлтая лужа!
+~ knock* over, spill*, wip*, rag*, paper towel*, mop*, drop*, clean*, oops, towel
+= Shoot, I knocked over the paint! Throw me a rag!|От халепа, фарба перекинулася! Кинь ганчірку!|Блин, краска опрокинулась! Кинь тряпку!
+= I spilled some. I'll wipe it up before it dries.|Розлилося трохи. Витру, поки не засохло.|Пролилось немного. Вытру, пока не засохло.
+> A|lachen|geben|Here! Now you know why we cover floors.|Тримай! Тепер ясно, навіщо стелять підлогу.|Держи! Теперь ясно, зачем застилают пол.
+% knock over — перекинути, зачепивши; wipe up — витерти калюжу|knock over — опрокинуть, задев; wipe up — вытереть лужу
+x color, carpet, looks good, like it|Actually, yellow looks good on the floor.|А знаєш, жовте пасує підлозі.|А знаешь, жёлтое идёт полу.
+> A|schmunzeln|nein|Your landlord will send you a card. With a number on it.|Господар надішле тобі листівку. З цифрою.|Хозяин пришлёт тебе открытку. С цифрой.
+S Крізь жовте просвічує старе. Що це означає на вечір?|Сквозь жёлтое просвечивает старое. Что это значит на вечер?
+~ second, another, one more, show* through, twice, again, two coats, more paint, old color
+= The old color shows through. It needs a second coat.|Старий колір просвічує. Треба другий шар.|Старый цвет просвечивает. Нужен второй слой.
+= Let it dry, and then we'll put on another coat.|Хай висохне, і нанесемо ще шар.|Пусть высохнет, и нанесём ещё слой.
+> A|muehe|kratz|Lunch first, then. And after the last coat, pull the tape while it's still wet.|Тоді спершу обід. А після останнього шару зніми стрічку, поки фарба ще волога.|Тогда сначала обед. А после последнего слоя сними ленту, пока краска ещё влажная.
+% coat — пальто, а ще шар фарби|coat — пальто, а ещё слой краски
+
+M jumpstart|B2|verkehr|kreuzung|Jump-Starting a Dead Car|Прикурюємо авто|Прикуриваем машину|My car won't start,my battery is dead,jump-start my car,I need a jump,I have jumper cables,I left my lights on
+P A|female-adult-12|Yolanda
+G Parking lot, cold morning. You turn the key, and the car only says "click."|Парковка, холодний ранок. Повертаєте ключ, а машина каже лише «клац».|Парковка, холодное утро. Поворачиваете ключ, а машина говорит только «щёлк».
+S Скажи вголос, що сталося з машиною|Скажи вслух, что случилось с машиной
+~ wont, dead, died, doesnt, isnt, nothing, not, cant, problem, broken + start*, batter*, turn*, happen*, it, car
+= It won't start. I bet the battery's dead.|Не заводиться. Мабуть, акумулятор сів.|Не заводится. Наверное, аккумулятор сел.
+= It just clicks and won't turn over.|Лише клацає і не заводиться.|Только щёлкает и не схватывает.
+i a car
+> -|||Click. Click. The dashboard flickers and goes dark.|Клац. Клац. Панель блимає і гасне.|Щёлк. Щёлк. Панель мигает и гаснет.
+t fehler
+% turn over — провернутися: про двигун, а ще про сторінку|turn over — провернуться: о двигателе, а ещё о странице
+x kick*, hit*, come on you|Come on, you stupid thing! I'll kick it!|Ну ж бо, залізяко! Зараз копну!|Ну давай же, железяка! Сейчас пну!
+> -|||The car says nothing. Your toe says a lot.|Машина мовчить. Зате палець на нозі говорить багато.|Машина молчит. Зато палец на ноге говорит многое.
+S Поруч жінка сідає у пікап. Попроси «прикурити»|Рядом женщина садится в пикап. Попроси «прикурить»
+~ jump*, cables, charg*, start*, battery + could, can, would, mind, any chance, need*
+= Excuse me, could you give me a jump?|Перепрошую, дасте прикурити авто?|Извините, дадите прикурить машину?
+= Sorry to bother you. Any chance you have jumper cables?|Вибачте, що турбую. У вас, бува, не знайдеться дротів для прикурювання?|Извините за беспокойство. У вас случайно нет проводов для прикуривания?
+> A|freude|ja|Honey, I'm from Minnesota. I have two sets. Pop your hood!|Серденько, я з Міннесоти. У мене два комплекти. Відкривайте капот!|Дорогуша, я из Миннесоты. У меня два комплекта. Открывайте капот!
+% give me a jump — дати «прикурити»; без машини — просто стрибок|give me a jump — дать «прикурить»; без машины — просто прыжок
+x push*|Would you help me push it?|Допоможете штовхнути?|Поможете толкнуть?
+> A|lachen|schulter|To where, honey? Florida? Let's try the battery first.|Куди, серденько? До Флориди? Спершу спробуймо акумулятор.|Куда, дорогуша? Во Флориду? Сначала попробуем аккумулятор.
+S Капот ще закритий. Знайди важіль і скажи, що робиш|Капот ещё закрыт. Найди рычаг и скажи, что делаешь
+~ pop*, open*, lift*, prop*, pull* + hood, lever, it
+= I'm popping the hood. Where's that little lever?|Відкриваю капот. Де той важілець?|Открываю капот. Где этот рычажок?
+= Let me lift the hood and prop it open.|Підніму капот і підіпру.|Подниму капот и подопру.
+> A||wart|I'll pull up nose to nose. Everything off in your car, please.|Стану ніс до носа. Усе вимкніть у себе, будь ласка.|Встану нос к носу. Всё выключите у себя, пожалуйста.
+t knopf
+% pop the hood — відкрити капот; у Британії капот — bonnet|pop the hood — открыть капот; в Британии капот — bonnet
+S Червоний затискач. Куди його на твоєму мертвому акумуляторі?|Красный зажим. Куда его на твоём мёртвом аккумуляторе?
+~ red + plus, positive
+= Red goes on the positive, right?|Червоний на плюс, так?|Красный на плюс, да?
+= I'm clamping the red one onto the plus side.|Чіпляю червоний на плюс.|Цепляю красный на плюс.
+> A||ja|Right. Red to dead first, then the other red to mine.|Так. Червоний спершу на мертвий, другий червоний — на мій.|Да. Красный сначала на мёртвый, второй красный — на мой.
+t schloss
+% clamp — затискач і затискати; positive — плюс|clamp — зажим и зажимать; positive — плюс
+x matter*, whichever, any|Does it matter which one goes where?|А є різниця, що куди?|А есть разница, что куда?
+> A|angst|aufg|Only if you like your eyebrows. Look for the plus sign.|Лише якщо вам дорогі брови. Шукайте знак плюс.|Только если вам дороги брови. Ищите знак плюс.
+S Лишився останній чорний затискач. Його не на акумулятор, а на голий метал|Остался последний чёрный зажим. Его не на аккумулятор, а на голый металл
+~ black, last, ground*, negative + metal, bolt, engine, ground*, frame
+= The last black one goes on bare metal, away from the battery.|Останній чорний — на голий метал, подалі від акумулятора.|Последний чёрный — на голый металл, подальше от аккумулятора.
+= I'll hook the black clamp to this metal bolt.|Почеплю чорний затискач на цей болт.|Прицеплю чёрный зажим к этому болту.
+> A|staunen|ja|Well, look at you! Most folks forget the ground.|Ну ви даєте! Більшість забуває про масу.|Ну вы даёте! Большинство забывает про массу.
+% ground — земля, а в електриці — «маса»|ground — земля, а в электричестве — «масса»
+S Її двигун гуде вже кілька хвилин. Настала твоя черга|Её двигатель гудит уже несколько минут. Настала твоя очередь
+~ start*, try*, turn*, crank*, fire* + it, key, now, mine, engine
+= Okay, let me try to start it now.|Гаразд, пробую завести.|Ладно, пробую завести.
+= Fingers crossed. I'm turning the key.|Тримаю кулаки. Повертаю ключ.|Держу кулаки. Поворачиваю ключ.
+> -|||Rrr, rrr, vroom! Hot air and an old love song fill the car.|Ррр, ррр, врум! Салон сповнюють тепло і стара пісня про кохання.|Ррр, ррр, врум! Салон наполняют тепло и старая песня о любви.
+t motor
+% fingers crossed — «тримаю кулаки»: схрещені пальці на удачу|fingers crossed — «держу кулаки»: скрещённые пальцы на удачу
+S Дроти ще висять. Спитай, у якому порядку їх знімати|Провода ещё висят. Спроси, в каком порядке их снимать
+~ tak*, disconnect*, unhook*, unclip*, come, pull*, remov*, which + order, first, reverse, backward*, last
+= Which cable do I take off first?|Який дріт знімати першим?|Какой провод снимать первым?
+= Do I unhook them in reverse order?|Знімати у зворотному порядку?|Снимать в обратном порядке?
+> A|schmunzeln|ja|Last one on, first one off. And don't let the clamps touch.|Що чіпляли останнім, знімайте першим. І щоб затискачі не торкалися.|Что цепляли последним, снимайте первым. И чтобы зажимы не касались.
+% unhook — відчепити; приставка un- «скасовує» дію|unhook — отцепить; приставка un- «отменяет» действие
+x yank*, all at once, just pull|I'll just yank them all off at once.|Просто зірву всі разом.|Просто сорву все разом.
+> A|angst|nein|And make fireworks? It's January, not the Fourth of July!|І влаштувати феєрверк? Зараз січень, а не Четверте липня!|И устроить фейерверк? Сейчас январь, а не Четвёртое июля!
+S Дізнайся в неї, чи можна тепер глушити двигун|Узнай у неё, можно ли теперь глушить двигатель
+~ turn* off, shut* off, running, drive, how long, stop*, off, keep, engine, wait
+= Should I keep it running for a while?|Хай ще трохи попрацює?|Пусть ещё немного поработает?
+= How long do I have to drive before I shut it off?|Скільки їхати, перш ніж глушити?|Сколько ехать, прежде чем глушить?
+> A||denk|Drive a good half hour. And have that battery tested today.|Поїздіть добрих пів години. І сьогодні ж перевірте акумулятор.|Покатайтесь добрых полчаса. И сегодня же проверьте аккумулятор.
+% shut off — заглушити, перекрити: двигун, воду, газ|shut off — заглушить, перекрыть: двигатель, воду, газ
+
+M tomatoes|A2|freizeit|schrebergarten|Planting Tomatoes|Саджаємо помідори|Сажаем помидоры|I want to plant tomatoes,work in the garden,grow vegetables,plant something,water the plants,community garden
+P A|female-alt-01|Mrs. Bell
+G You have a small bed in the community garden. Mrs. Bell, next door, has grown tomatoes for fifty years.|У вас маленька грядка в громадському саду. Сусідка, пані Белл, вирощує помідори п'ятдесят років.|У вас маленькая грядка в общественном саду. Соседка, миссис Белл, выращивает помидоры пятьдесят лет.
+S На грядці самі бур'яни. Що з ними зробиш?|На грядке одни сорняки. Что с ними сделаешь?
+~ pull*, weed*, get rid, remov*, tak* out, clean* + weed*, them
+= First, I'll pull out the weeds.|Спершу повириваю бур'яни.|Сначала вырву сорняки.
+= I have to get rid of these weeds.|Треба позбутися цих бур'янів.|Надо избавиться от этих сорняков.
+> A|staunen|nein|Good, but not that one! That's my mint. It travels.|Добре, але не оце! То моя м'ята. Вона мандрує.|Хорошо, но не это! Это моя мята. Она путешествует.
+% weed — бур'ян; to weed — полоти|weed — сорняк; to weed — полоть
+x flower*, pretty, nice|But this one has a pretty flower.|Але в цього гарна квіточка.|Но у этого красивый цветочек.
+> A|schmunzeln|schulter|So did my first husband. It still has to go.|Мій перший чоловік теж був гарний. Усе одно геть.|Мой первый муж тоже был красивый. Всё равно вон.
+S Земля тверда. Зроби місце для рослини|Земля твёрдая. Сделай место для растения
+~ dig*, hole, loosen*, shovel*, space
+= I'm digging a deep hole.|Копаю глибоку ямку.|Копаю глубокую ямку.
+= Let me loosen the soil and dig a hole.|Розпушу землю і викопаю ямку.|Разрыхлю землю и выкопаю ямку.
+> -|||Chop, scrape. A worm looks up, a little annoyed.|Хрусь, шкряб. Черв'як визирає, трохи невдоволений.|Хрусь, скреб. Червяк выглядывает, немного недовольный.
+% dig a hole — копати ямку; I dig it — розмовне «мені подобається»|dig a hole — копать ямку; I dig it — разговорное «мне нравится»
+x fork, spoon|Can I use a spoon?|А ложкою можна?|А ложкой можно?
+> A|lachen|geben|For soup, yes. Here, take my shovel.|Для супу — так. Ось, візьміть мою лопатку.|Для супа — да. Вот, возьмите мою лопатку.
+S Саджанець сидить у горщику. Дістань його обережно|Саженец сидит в горшке. Достань его осторожно
+~ tak*, tip*, slid*, get*, pull*, turn*, squeez*, remov* + out, over, pot, it, plant
+= I'm tipping the pot and sliding the plant out.|Нахиляю горщик і витягаю рослину.|Наклоняю горшок и вытаскиваю растение.
+= I'll gently take it out of the pot.|Обережно вийму його з горщика.|Осторожно выну его из горшка.
+i a tomato
+> A|freude|ja|Lovely. Hold the roots, not the neck.|Чудово. Тримайте за коріння, а не за шийку.|Чудесно. Держите за корни, а не за шейку.
+% tip — нахилити; а ще чайові й порада|tip — наклонить; а ещё чаевые и совет
+S Тепер рослина йде в ямку. Глибоко!|Теперь растение идёт в ямку. Глубоко!
+~ put*, plant*, set*, bur*, plac* + hole, deep, ground, stem, in, soil, dirt, here
+= I'll put it in the hole, nice and deep.|Поставлю його в ямку, глибоченько.|Поставлю его в ямку, поглубже.
+= I'm burying half of the stem.|Закопую половину стебла.|Закапываю половину стебля.
+> A|stolz|ja|Yes! The stem will grow more roots down there.|Так! Стебло там пустить іще коріння.|Да! Стебель там пустит ещё корни.
+% bury — закопати; звучить як berry|bury — закопать; звучит как berry
+S Ямка ще відкрита. Заповни її землею і притисни|Ямка ещё открыта. Заполни её землёй и прижми
+~ fill*, cover*, push*, pat*, press*, put* dirt, put* soil, clos*, add*
+= I'm filling the hole and patting down the soil.|Засипаю ямку і приплескую землю.|Засыпаю ямку и прихлопываю землю.
+= Now I push the dirt back and press it down.|Тепер згортаю землю назад і притискаю.|Теперь сгребаю землю обратно и прижимаю.
+> A|schmunzeln|ja|Gently, like you're putting a baby to bed.|Ніжно, наче вкладаєте дитину спати.|Нежно, будто укладываете ребёнка спать.
+% dirt — земля і бруд; soil — ґрунт для рослин|dirt — земля и грязь; soil — почва для растений
+x stomp*, jump*, step*, feet|I'll stomp on it with my feet.|Притопчу ногами.|Притопчу ногами.
+> A|angst|aufg|Goodness, no! It's a plant, not a cockroach!|Боже, ні! Це рослина, а не тарган!|Боже, нет! Это растение, а не таракан!
+S Сонце пече, листя обвисло. Дай рослині пити|Солнце печёт, листья повисли. Дай растению пить
+~ water*, pour*, drink*
+= I'll water it right at the bottom.|Поллю його просто під корінь.|Полью его прямо под корень.
+= I'm pouring the water slowly around the plant.|Повільно лию воду навколо рослини.|Медленно лью воду вокруг растения.
+i a watering can
+> A|freude|klatsch|Good! Wet feet, dry leaves. That's the whole secret.|Добре! Мокрі ніжки, сухе листя. Ото й увесь секрет.|Хорошо! Мокрые ножки, сухие листья. Вот и весь секрет.
+t wasser
+% water — вода й поливати: water the plants|water — вода и поливать: water the plants
+S Лійка тече з дна просто на черевик. Скажи про це|Лейка течёт со дна прямо на ботинок. Скажи об этом
+~ leak*, hole, drip*, shoe*, wet, broken, foot
+= Oh no, this can is leaking on my shoe!|О ні, ця лійка тече мені на черевик!|О нет, эта лейка течёт мне на ботинок!
+= There's a hole in it. My foot is all wet.|Вона дірява. Нога геть мокра.|Она дырявая. Нога вся мокрая.
+> A|lachen|geben|That's my husband's repair. Here, use the good one.|Це мій чоловік ремонтував. Ось, беріть хорошу.|Это мой муж чинил. Вот, берите хорошую.
+t wasser
+% leak — протікати; drip — капати краплями|leak — протекать; drip — капать каплями
+S Помідор буде високий і впаде. Що зробиш, щоб стояв?|Помидор вырастет высоким и упадёт. Что сделаешь, чтобы стоял?
+~ tie*, tying, cage*, stick, stak*, support*, string, attach*, stand*, hold*
+= I'll tie it to a stick so it won't fall over.|Прив'яжу до палички, щоб не впав.|Привяжу к палочке, чтобы не упал.
+= I'm putting a tomato cage around it.|Ставлю навколо нього каркас для помідорів.|Ставлю вокруг него каркас для помидоров.
+> A|stolz|wink|Perfect. In August you'll beg people to take your tomatoes.|Ідеально. У серпні благатимете людей забрати помідори.|Идеально. В августе будете умолять людей забрать помидоры.
+% tie to — прив'язати; tie — ще й краватка|tie to — привязать; tie — ещё и галстук
+x eat*, when can, hungry|When can I eat the first one?|Коли можна з'їсти перший?|Когда можно съесть первый?
+> A|lachen|schulter|In about two months, dear. Did you bring a sandwich?|Десь за два місяці, серденько. А бутерброд маєте?|Месяца через два, дорогуша. А бутерброд есть?
+
+M sewbutton|B1|haushalt|schneiderei|A Button and a Hem|Ґудзик і поділ|Пуговица и подол|I need to sew on a button,my button fell off,hem my pants,my pants are too long,fix my clothes,learn to sew
+P A|male-alt-03|Mr. Abate
+P B|female-adult-15|Lucia
+G Repair night at the tailor shop: bring your own clothes, do your own stitches. Yes, you.|Вечір ремонту в ательє: приносите свій одяг і шиєте без кравця. Так, саме ви.|Вечер ремонта в ателье: приносите свою одежду и шьёте без портного. Да, именно вы.
+R A||So, what's broken? Besides my back.|То що зламалося? Крім моєї спини.|Ну, что сломалось? Кроме моей спины.
+S Ґудзик на пальті відлетів, а штани волочаться по землі|Пуговица на пальто отлетела, а брюки волочатся по земле
+~ button*, pants, hem*, coat, shorten* + off, long, lost, miss*, short*, fell, drag*, losing, too, shorten*
+= A button came off my coat, and these pants are too long.|Від пальта відірвався ґудзик, а ці штани задовгі.|От пальто оторвалась пуговица, а эти брюки длинноваты.
+= I lost a button, and my pants need to be shortened.|Загубився ґудзик, а штани треба вкоротити.|Потерялась пуговица, а брюки надо укоротить.
+> A||zeig|Button first. Choose one from the jar. They're all orphans.|Спершу ґудзик. Виберіть у банці. Вони там усі сироти.|Сначала пуговица. Выберите в банке. Они там все сироты.
+% come off — відірватися: ґудзик, ручка, етикетка|come off — оторваться: пуговица, ручка, этикетка
+x new, buy*, store|Maybe I should just buy a new coat.|Може, просто купити нове пальто?|Может, просто купить новое пальто?
+> A|wut|nein|For one button? Sit. Sit down right now.|Через один ґудзик? Сідайте. Негайно сідайте.|Из-за одной пуговицы? Садитесь. Немедленно садитесь.
+S Тепер голка й нитка. Ниточка має пройти у вушко|Теперь иголка и нитка. Ниточка должна пройти в ушко
+~ thread*, put*, get* + needle, eye, through, hole
+= Let me thread the needle.|Засилю нитку в голку.|Вдену нитку в иголку.
+= I'm trying to get the thread through the eye.|Пробую просунути нитку у вушко.|Пробую просунуть нитку в ушко.
+i a spool of thread
+> A|schmunzeln|wart|Lick the end. No? Then squint. Everybody squints.|Послиньте кінчик. Ні? Тоді мружтеся. Усі мружаться.|Послюнявьте кончик. Нет? Тогда щурьтесь. Все щурятся.
+% thread — нитка й засиляти; eye — вушко голки|thread — нитка и вдевать; eye — ушко иголки
+x glue*, tape*, staple*|Couldn't I just glue it on?|А не можна просто приклеїти?|А нельзя просто приклеить?
+> A|trauer|traurig|Forty years a tailor, and I have to hear this.|Сорок років кравцюю, і таке чути.|Сорок лет портняжничаю, и такое слышать.
+S На кінці нитки має щось бути, інакше все вислизне|На конце нитки должно что-то быть, иначе всё выскользнет
+~ knot*, tie*, tying
+= I'll tie a knot at the end.|Зав'яжу вузлик на кінці.|Завяжу узелок на конце.
+= One little knot so it doesn't slip through.|Маленький вузлик, щоб не проскочило.|Маленький узелок, чтобы не проскочило.
+> A||ja|Now you're a tailor. Junior tailor. Very junior.|Тепер ви кравець. Молодший кравець. Дуже молодший.|Теперь вы портной. Младший портной. Очень младший.
+% knot — вузол; k не вимовляємо, звучить як not|knot — узел; k не произносим, звучит как not
+S Пришивай. Розкажи, як ходить голка|Пришивай. Расскажи, как ходит иголка
+~ sew*, stitch*, needle, up and down, through, button, hole*
+= I'm sewing it on, up through one hole, down through the other.|Пришиваю: в одну дірочку вгору, в іншу вниз.|Пришиваю: в одну дырочку вверх, в другую вниз.
+= Up, down, up, down. I go through each hole four times.|Угору, вниз, угору, вниз. Крізь кожну дірочку чотири рази.|Вверх, вниз, вверх, вниз. Через каждую дырочку четыре раза.
+> B|freude|klatsch|Look at that! Your button already has better posture than me.|Гляньте! Ваш ґудзик уже має кращу поставу, ніж я.|Гляньте! У вашей пуговицы уже осанка лучше, чем у меня.
+% sew звучить як so; sew on — пришити|sew звучит как so; sew on — пришить
+S Ай! Голка вколола палець. Відреагуй|Ай! Иголка уколола палец. Отреагируй
+~ ouch, ow, prick*, pok*, stab*, finger, thimble, hurt*, blood, bleed*
+= Ouch! I just pricked my finger.|Ай! Палець укололо.|Ай! Палец укололо.
+= Ow! Do you have a thimble?|Ой! У вас є наперсток?|Ой! У вас есть напёрсток?
+> A|lachen|geben|Welcome to the profession. Here, a little hat for your finger.|Вітаю в професії. Ось вам капелюшок для пальця.|Добро пожаловать в профессию. Вот вам шляпка для пальца.
+% prick — уколоти; thimble — наперсток|prick — уколоть; thimble — напёрсток
+x quit, hate*, give up|That's it, I quit.|Усе, з мене досить.|Всё, с меня хватит.
+> B|lachen|nein|Everybody quits twice. This is only your first time.|Усі кидають двічі. А це лише ваш перший раз.|Все бросают дважды. А это только ваш первый раз.
+S Тепер штани. Дізнайся, чи правильна довжина, перш ніж різати|Теперь брюки. Узнай, верная ли длина, прежде чем резать
+~ long, length, short*, pin*, measur*, fold*, look*, check*, size, try*
+= Can you pin them up so I can see the length?|Підколете шпильками, щоб побачити довжину?|Подколете булавками, чтобы увидеть длину?
+= If I fold them up this much, is that too short?|Якщо підігнути отак, не закоротко?|Если подогнуть вот так, не коротко?
+i a tape measure
+> A||zeig|Shoes on, stand straight, don't look down. When you look down, they lie.|Взуйтеся, станьте рівно, не дивіться вниз. Бо тоді вони брешуть.|Обуйтесь, встаньте ровно, не смотрите вниз. Иначе они врут.
+% pin up — підколоти; pin — шпилька, а ще PIN-код|pin up — подколоть; pin — булавка, а ещё PIN-код
+x cut*, chop*, scissors|I'll just chop off the bottom.|Просто відріжу низ.|Просто отрежу низ.
+> B|angst|nein|My brother did that. Now he owns very sad shorts.|Мій брат так зробив. Тепер має дуже сумні шорти.|Мой брат так сделал. Теперь у него очень грустные шорты.
+S Перш ніж шити поділ, складку треба зробити гострою|Прежде чем шить подол, складку надо сделать острой
+~ iron*, press*, steam*
+= I'll fold it twice and press it with the iron.|Підігну двічі й припрасую.|Подогну дважды и приглажу утюгом.
+= Let me iron the fold so it stays put.|Припрасую складку, щоб трималася.|Приглажу складку, чтобы держалась.
+i an iron
+> -|||Psssh. Steam rises, and the fold lies flat as paper.|Пшшш. Здіймається пара, складка лежить рівно, як папір.|Пшшш. Поднимается пар, складка лежит ровно, как бумага.
+t wasser
+% stay put — лишатися на місці, не рухатися|stay put — оставаться на месте, не двигаться
+S Останній стібок зроблено, хвостик нитки стирчить. Закінчи роботу|Последний стежок сделан, хвостик нитки торчит. Закончи работу
+~ snip*, cut*, trim*, bit* + thread, off, it, end, string, rest
+= I'll snip off the extra thread, and I'm done!|Відріжу зайву нитку, і готово!|Отрежу лишнюю нитку, и готово!
+= Let me trim that loose end.|Підріжу цей хвостик.|Подрежу этот хвостик.
+i some scissors
+> A|stolz|klatsch|Crooked, but honest. I'd wear them. To the garden.|Кривенько, зате чесно. Я б носив. На город.|Кривенько, зато честно. Я бы носил. На огород.
+t fertig
+% snip — чикнути ножицями; loose end — ще й незавершена справа|snip — чикнуть ножницами; loose end — ещё и незаконченное дело
+
+M campfire|B1|freizeit|camping|Tent Up, Fire On|Намет і вогнище|Палатка и костёр|I want to go camping,set up a tent,build a campfire,put up the tent,make s'mores,put out the fire
+P A|male-adult-02|Danny
+P B|female-adult-13|Ranger Moss
+G A state park, one hour of daylight left. Danny brought marshmallows. Only marshmallows.|Парк штату, до темряви година. Денні взяв маршмелоу. Лише маршмелоу.|Парк штата, до темноты час. Дэнни взял маршмеллоу. Только маршмеллоу.
+S Під наметом буде каміння. Розчисти місце|Под палаткой будут камни. Расчисти место
+~ clear*, mov*, pick*, kick*, brush*, rak*, tak*, remov*, clean*, get rid, throw* + rock*, stick*, spot, ground, cone*, stone*, away, branch*, them, these
+= Let me clear away the rocks and sticks first.|Спершу приберу каміння й гілки.|Сначала уберу камни и ветки.
+= I'll pick up the pine cones, or we'll feel every one.|Позбираю шишки, бо відчуємо кожну.|Соберу шишки, а то почувствуем каждую.
+> A|freude|ja|And not under that branch. It looks tired.|І не під тією гілкою. Вона якась утомлена.|И не под той веткой. Она какая-то уставшая.
+% clear away — прибрати з дороги; clear up — прояснитися|clear away — убрать с дороги; clear up — проясниться
+S Намет — купа тканини й палиць. Запропонуй, що робити з каркасом|Палатка — куча ткани и палок. Предложи, что делать с каркасом
+~ pole*, tent, them, it, frame, stick* + slid*, put*, snap*, push*, set*, thread*, connect*, build*, together, up, hold*
+= You snap the poles together, and I'll slide them through.|Ти з'єднуй дуги, а я просуну їх крізь петлі.|Ты соединяй дуги, а я просуну их через петли.
+= Let's put the tent up before it gets dark.|Поставмо намет, поки не стемніло.|Давай поставим палатку, пока не стемнело.
+i a tent
+> A|muehe|ja|Snap, snap. Ow. This one snapped back.|Клац, клац. Ай. Ця клацнула у відповідь.|Щёлк, щёлк. Ай. Эта щёлкнула в ответ.
+% put up a tent = set up a tent; put up with — терпіти|put up a tent = set up a tent; put up with — терпеть
+x sleep*, car|Let's just sleep in the car.|Поспімо просто в машині.|Давай просто поспим в машине.
+> A|angst|nein|With my feet? Trust me, you want the tent.|З моїми ногами? Повір, краще намет.|С моими ногами? Поверь, лучше палатка.
+S Вітер підхоплює намет, як повітряного змія!|Ветер подхватывает палатку, как воздушного змея!
+~ grab*, hold*, stak*, peg*, hammer*, blow*, catch*, fly*, pull*, wind
+= Grab that corner! I'll hammer in the stakes.|Хапай той кут! Я позабиваю кілочки.|Хватай тот угол! Я забью колышки.
+= It's blowing away! Hold it down!|Його зносить вітром! Притримай!|Её уносит ветром! Придержи!
+> A|muehe|nervoes|I'm holding it! It's holding me! Hurry up!|Я тримаю його! Він тримає мене! Швидше!|Я держу её! Она держит меня! Быстрее!
+% stake — кілочок; звучить точно як steak|stake — колышек; звучит точно как steak
+S Тепер вогонь. Склади дрова: спершу дрібне, потім товсте|Теперь огонь. Сложи дрова: сначала мелкое, потом толстое
+~ stack*, pil*, build*, put*, lay* + kindling, twig*, small*, log*, wood, stick*, branch*, big
+= I'm piling up the twigs, and the big logs go on top.|Складаю купкою хмиз, а зверху товсті поліна.|Складываю кучкой хворост, а сверху толстые поленья.
+= Small sticks first, then I'll stack the logs around them.|Спершу тоненькі гілочки, тоді обкладу полінами.|Сначала тонкие веточки, потом обложу поленьями.
+i wood
+> A|staunen|klatsch|It looks like a tiny log cabin. Can we rent it out?|Схоже на крихітну хатинку. Може, здамо в оренду?|Похоже на крошечную избушку. Может, сдадим в аренду?
+% kindling — тоненькі тріски для розпалу|kindling — тонкие щепки для растопки
+S Сірники сухі, вогник малий. Запали й допоможи йому подихом|Спички сухие, огонёк маленький. Зажги и помоги ему дыханием
+~ light*, match*, blow*, strik*, start*, fire, burn*
+= I'll strike a match and blow on it gently.|Чиркну сірником і тихенько подму.|Чиркну спичкой и тихонько подую.
+= Come on, little fire. Let me light the paper underneath.|Ну ж бо, вогнику. Підпалю папір знизу.|Ну давай, огонёк. Подожгу бумагу снизу.
+i a campfire
+> -|||Crackle. An orange glow, and ten mosquitoes arrive for dinner.|Трісь. Помаранчеве світло, і десять комарів прибули на вечерю.|Треск. Оранжевый свет, и десять комаров прибыли на ужин.
+% strike a match — запалити сірник; strike — ще й страйк|strike a match — зажечь спичку; strike — ещё и забастовка
+x gas*, lighter fluid, fuel|Let's pour some gasoline on it.|Хлюпнімо трохи бензину.|Плеснём немного бензина.
+> A|angst|aufg|Do you want marshmallows, or do you want the news?|Ти хочеш маршмелоу чи в новини?|Ты хочешь маршмеллоу или в новости?
+R B||Evening, folks. Is there any food in that tent?|Добрий вечір, друзі. У наметі є якась їжа?|Добрый вечер, друзья. В палатке есть еда?
+S Рейнджерка натякає на ведмедів. Скажи, куди подінеш їжу|Рейнджер намекает на медведей. Скажи, куда денешь еду
+~ lock*, put*, store*, bear, car, trunk, box, away, hid*, keep*, safe
+= I'll put it all away in the bear box right now.|Зараз усе сховаю в ящик від ведмедів.|Сейчас всё спрячу в ящик от медведей.
+= Just some snacks. I'm locking them in the car.|Трохи снеків. Замкну їх у машині.|Немного снеков. Запру их в машине.
+> B|freude|ja|Good. Toothpaste, too. Bears love mint.|Добре. І зубну пасту теж. Ведмеді люблять м'яту.|Хорошо. И зубную пасту тоже. Медведи любят мяту.
+% put away — прибрати на місце, сховати|put away — убрать на место, спрятать
+x no bears, share*, feed*|Could we feed them a little?|А можна їх трошки погодувати?|А можно их немножко покормить?
+> B|wut|nein|No, you may not. A fed bear is a dead bear.|Ні, не можна. Прикормлений ведмідь — мертвий ведмідь.|Нет, нельзя. Прикормленный медведь — мёртвый медведь.
+S Маршмелоу Денні палає факелом. Крикни щось корисне|Маршмеллоу Дэнни пылает факелом. Крикни что-нибудь полезное
+~ blow* out, blow it, fire, burn*, higher, wav*, hot, flame*, careful, stop*, water
+= Yours is on fire! Blow it out!|Твоє горить! Задуй!|Твоё горит! Задуй!
+= Quit waving it around and hold it higher over the coals!|Годі ним махати, тримай вище над жаром!|Хватит им махать, держи выше над углями!
+> A|stolz|lach1|Black outside, soup inside. Just how I like it.|Чорне зовні, юшка всередині. Саме як я люблю.|Чёрное снаружи, жижа внутри. Как я люблю.
+% blow out — задути; blow up — вибухнути чи надути|blow out — задуть; blow up — взорваться или надуть
+x eat*, delicious, yum|Looks delicious. Eat it now!|Смакота! Їж зараз!|Вкуснятина! Ешь сейчас!
+> A|angst|staub|Ow! My mouth! It's lava! Sweet, sweet lava!|Ай! Мій рот! Це лава! Солодка-солодка лава!|Ай! Мой рот! Это лава! Сладкая-сладкая лава!
+S Пора спати, а жар ще світиться. Не лишай його так|Пора спать, а угли ещё светятся. Не оставляй их так
+~ put* out, pour*, drown*, dous*, dump*, water, stir*, extinguish*, turn* off, cover*
+= I'll pour water on it, stir the ashes, and pour again.|Заллю водою, перемішаю попіл і заллю ще раз.|Залью водой, перемешаю пепел и залью ещё раз.
+= Let's put the fire out completely before bed.|Загасімо вогонь повністю перед сном.|Давай полностью потушим огонь перед сном.
+> A|gaehnen|ja|Hsss. If it's too hot to touch, it's too hot to leave.|Шшш. Якщо гаряче торкнутися, то зарано йти.|Шшш. Если горячо потрогать, значит, рано уходить.
+t wasser
+% put out — загасити вогонь; у британців ще й виставити сміття|put out — потушить огонь; у британцев ещё и вынести мусор
+
+M pottery|B2|freizeit|toepferei|Throwing Your First Pot|Перший горщик на гончарному крузі|Первый горшок на гончарном круге|I want to try pottery,make a bowl out of clay,take a pottery class,use a potter's wheel,throw a pot
+P A|female-adult-17|Fern
+P B|male-adult-13|Coach Bill
+G First pottery class. Fern teaches. Bill, a retired football coach, sits at the next wheel and comments.|Перше заняття з гончарства. Веде Ферн. Білл, колишній футбольний тренер, за сусіднім кругом і все коментує.|Первое занятие по гончарному делу. Ведёт Ферн. Билл, бывший футбольный тренер, за соседним кругом и всё комментирует.
+S У глині можуть бути бульбашки. Оброби її руками, як тісто|В глине могут быть пузырьки. Обработай её руками, как тесто
+~ knead*, wedg*, work*, bubbl*, slam*, squeez*, press*, roll*, punch*, hit*, air
+= I'm kneading the clay to get the air bubbles out.|Мну глину, щоб вигнати бульбашки повітря.|Мну глину, чтобы выгнать пузырьки воздуха.
+= Let me work it like bread dough.|Помну її, наче тісто на хліб.|Помну её, как тесто на хлеб.
+i some clay
+> A|freude|ja|Lean into it. Potters call it wedging. I call it therapy.|Навалюйтеся. Гончарі кажуть «wedging». Я кажу «терапія».|Наваливайтесь. Гончары говорят «wedging». Я говорю «терапия».
+% knead — місити; k німе, звучить як need|knead — месить; k немая, звучит как need
+S Грудка має прилипнути до круга рівно посередині|Комок должен прилипнуть к кругу ровно посередине
+~ throw*, slam*, smack*, plop*, slap*, stick*, put*, plac*, drop* + middle, center, wheel, down
+= I'll slam it down right in the middle of the wheel.|Гепну її просто на середину круга.|Шлёпну её прямо на середину круга.
+= Here goes. I'm smacking it onto the center.|Ну, поїхали. Ляпаю по центру.|Ну, поехали. Шлёпаю по центру.
+i a potter's wheel
+> B|freude|klatsch|Touchdown! That's what I'm talking about!|Тачдаун! Оце я розумію!|Тачдаун! Вот это я понимаю!
+% smack — ляснути з розмаху; ще й чмокнути|smack — шлёпнуть с размаху; ещё и чмокнуть
+x gently, softly, lay|I'll lay it down gently.|Обережно покладу.|Осторожно положу.
+> -|||The wheel spins. The clay leaves the building.|Круг крутиться. Глина покидає приміщення.|Круг крутится. Глина покидает помещение.
+S Руки сухі, глина чіпляється. Чого бракує?|Руки сухие, глина цепляется. Чего не хватает?
+~ wet*, dip*, water, damp, sponge, dry, moist*, wash*
+= My hands are too dry. Let me dip them in water.|Руки засухі. Вмочу їх у воду.|Руки суховаты. Окуну их в воду.
+= I need to wet my hands again.|Треба знову змочити руки.|Надо снова смочить руки.
+i a bucket
+> A||ja|A little, not a bath. Clay gets tired when it's soaked.|Трохи, не ванну. Розмокла глина втомлюється.|Немного, не ванну. Размокшая глина устаёт.
+t wasser
+% dip — вмочити; dip — ще й соус, куди вмочають чипси|dip — окунуть; dip — ещё и соус, куда макают чипсы
+S Глина стрибає вліво-вправо. Опиши, що з нею не так|Глина прыгает влево-вправо. Опиши, что с ней не так
+~ wobbl*, shak*, off center, off-center, crooked, bounc*, mov*, middle, not centered, jump*
+= It keeps wobbling. I can't get it centered.|Вона весь час хитається. Не можу відцентрувати.|Она всё время виляет. Не могу отцентрировать.
+= It's off center, and it's shaking my whole arm.|Вона не по центру, аж рука трясеться.|Она не по центру, аж рука трясётся.
+> A||zeig|Lock your elbows on your knees. Don't follow the clay. Lead it.|Уприть лікті в коліна. Не йдіть за глиною. Ведіть її.|Уприте локти в колени. Не идите за глиной. Ведите её.
+% wobble — хитатися з боку в бік: стіл, колесо, желе|wobble — шататься из стороны в сторону: стол, колесо, желе
+x faster, speed*, pedal|I'll step on the pedal and go faster.|Натисну на педаль, хай крутиться швидше.|Нажму на педаль, пусть крутится быстрее.
+> B|lachen|staub|Whoa! Clay on my glasses! Personal foul, number twelve!|Ого! Глина на окулярах! Порушення правил, номер дванадцятий!|Ого! Глина на очках! Нарушение правил, номер двенадцать!
+S Грудка заспокоїлася. Тепер зроби в ній отвір великими пальцями|Комок успокоился. Теперь сделай в нём отверстие большими пальцами
+~ thumb*, open*, press*, push*, pok*, mak*, finger* + into, in, down, up, hole, middle
+= I'm pressing my thumbs down into the middle.|Втискаю великі пальці всередину.|Вдавливаю большие пальцы в середину.
+= Now I open it up with my thumbs, but not to the bottom.|Розкриваю великими пальцями, але не до дна.|Раскрываю большими пальцами, но не до дна.
+> A|freude|ja|Beautiful. Leave a floor, or you'll have made a very nice ring.|Чудово. Лишіть дно, бо вийде дуже гарна каблучка.|Прекрасно. Оставьте дно, а то выйдет очень красивое колечко.
+% all thumbs — незграба: «наче самі великі пальці»|all thumbs — неуклюжий человек: «одни большие пальцы»
+S Стінки товсті й низькі. Витягни їх угору|Стенки толстые и низкие. Вытяни их вверх
+~ pull*, rais*, stretch*, bring*, mak*, lift* + up, wall*, side*, higher, taller, tall, high
+= I'm pulling up the walls, slow and steady.|Витягаю стінки, повільно й рівно.|Вытягиваю стенки, медленно и ровно.
+= Fingers inside, fingers outside, and I bring the sides up.|Пальці всередині, пальці зовні — і підіймаю боки.|Пальцы внутри, пальцы снаружи — и поднимаю бока.
+> A|staunen|ja|Look, it's breathing! Now stop. The hardest word in pottery is "enough."|Гляньте, воно дихає! А тепер стоп. Найважче слово в гончарстві — «досить».|Смотрите, оно дышит! А теперь стоп. Самое трудное слово в гончарном деле — «хватит».
+% slow and steady — без поспіху й ривків|slow and steady — без спешки и рывков
+S Край миски склався, як втомлений млинець. Прокоментуй|Край миски сложился, как уставший блин. Прокомментируй
+~ collaps*, cav*, fell, fall*, flop*, sag*, ruin*, thin, broke*, broken, bent, fold*, too soft
+= Oh, come on! The whole side just caved in.|Та ну! Увесь бік щойно завалився.|Да ну! Весь бок только что обвалился.
+= It collapsed. I must have pulled it too thin.|Осіло. Мабуть, стінка вийшла надто тонка.|Осело. Видимо, стенка вышла слишком тонкая.
+> A|schmunzeln|schulter|It's not a bowl anymore. Fold the edge down and call it an ashtray.|Це вже не миска. Загніть край і кажіть, що попільничка.|Это уже не миска. Загните край и скажите, что пепельница.
+t fehler
+% cave in — завалитися всередину; а ще здатися під тиском|cave in — обвалиться внутрь; а ещё уступить под давлением
+x talent, quit, give up, not for me|I guess I have no talent.|Мабуть, таланту нема.|Видимо, таланта нет.
+> B|aerger|aufg|Hey! Nobody quits in the first quarter! Get more clay!|Гей! У першій чверті ніхто не здається! Беріть іще глину!|Эй! В первой четверти никто не сдаётся! Берите ещё глину!
+S Витвір готовий, але міцно сидить на крузі. Зніми його|Творение готово, но крепко сидит на круге. Сними его
+~ wire, cut*, slid*, slic*, lift*, tak* off, remov*, string + off, wire, under*
+= I'll run the wire underneath and lift it off.|Проведу дротом знизу і зніму.|Проведу проволокой снизу и сниму.
+= Let me cut it off the wheel with the wire.|Зріжу його з круга дротом.|Срежу его с круга проволокой.
+> A|stolz|klatsch|It'll dry for a week, then go in the kiln. Sign the bottom!|Тиждень сохнутиме, тоді в піч. Підпишіть денце!|Неделю посохнет, потом в печь. Подпишите донышко!
+t fertig
+% kiln — піч для кераміки; oven — кухонна духовка|kiln — печь для керамики; oven — кухонная духовка
+x yank*, grab*, hands|I'll just grab it with both hands.|Просто схоплю обома руками.|Просто схвачу двумя руками.
+> B|trauer|kratz|And it's a fumble! We've lost the bowl, folks.|І м'яч утрачено! Миски більше немає, друзі.|И мяч потерян! Миски больше нет, друзья.
+
+M applepie|B1|haushalt|kueche|An Apple Pie from Scratch|Яблучний пиріг з нуля|Яблочный пирог с нуля|I want to bake an apple pie,make a pie,bake something for Thanksgiving,roll out the dough,make dessert
+P A|female-alt-02|Nana June
+P B|male-child-02|Eli
+G Nana June has never written the recipe down. Today you're her hands, and Eli is quality control.|Бабуся Джун ніколи не записувала рецепт. Сьогодні ви — її руки, а Ілай — контроль якості.|Бабушка Джун никогда не записывала рецепт. Сегодня вы — её руки, а Илай — контроль качества.
+S Шість яблук. З них треба зняти шкірку й вирізати середину|Шесть яблок. С них надо снять кожуру и вырезать середину
+~ peel*, cor*, skin*, cut*, remov*, tak* + apple*, them, core*, these
+= I'll peel the apples and cut out the cores.|Почищу яблука й виріжу серединки.|Почищу яблоки и вырежу серединки.
+= Let me get these peeled and cored.|Зараз почищу їх і приберу серцевину.|Сейчас почищу их и уберу сердцевину.
+i fruit
+> B|freude|klatsch|I'll eat the peels! It's my job. I have a system.|Я їм шкірки! Це моя робота. У мене система.|Я ем кожуру! Это моя работа. У меня система.
+% peel — чистити й шкірка; core — серцевина яблука|peel — чистить и кожура; core — сердцевина яблока
+x skin on, leave the, lazy|Let's leave the skin on.|Лишімо шкірку.|Оставим кожуру.
+> A|staunen|nein|In my kitchen? Your great-grandmother is watching from that photo.|У моїй кухні? Прабабуся дивиться з отого фото.|На моей кухне? Прабабушка смотрит вон с того фото.
+S Борошно вже в мисці. Додай холодне масло так, щоб були крихти|Мука уже в миске. Добавь холодное масло так, чтобы были крошки
+~ butter + cut*, rub*, crumb*, work*, mix*, add*, put*, flour
+= I'm cutting the cold butter into the flour.|Рублю холодне масло з борошном.|Рублю холодное масло с мукой.
+= I'll rub in the butter until it looks like crumbs.|Перетру масло, поки не стане крихтами.|Перетру масло, пока не станет крошками.
+> A||ja|Crumbs like peas, sugar. Little lumps make it flaky.|Крихти, як горошини, сонечко. Від грудочок воно шарувате.|Крошки как горошины, солнышко. От комочков оно слоёное.
+% flaky — шаруватий: про тісто; про людину — ненадійна|flaky — слоёный: о тесте; о человеке — ненадёжный
+x melt*, microwave|I'll melt the butter in the microwave.|Розтоплю масло в мікрохвильовці.|Растоплю масло в микроволновке.
+> A|angst|aufg|Lord, no! Warm butter makes a pie like a boot!|Господи, ні! З теплим маслом пиріг буде, як чобіт!|Господи, нет! С тёплым маслом пирог будет как сапог!
+S Тісто тримається купи. Йому треба полежати в холоді|Тесто держится комом. Ему надо полежать в холоде
+~ wrap*, chill*, fridge, refrigerat*, cool*, rest*, cold, refrigerator, wait*
+= I'll wrap it up and stick it in the fridge.|Загорну й поставлю в холодильник.|Заверну и поставлю в холодильник.
+= Let the dough chill for an hour. Me too.|Хай тісто годинку охолоне. І я теж.|Пусть тесто часок остынет. И я тоже.
+i a fridge
+> A|schmunzeln|ja|Rest is half the recipe. I'll put on some music.|Відпочинок — половина рецепта. Увімкну музику.|Отдых — половина рецепта. Включу музыку.
+t tuer
+% chill — охолоджувати; розмовне chill out — розслабся|chill — охлаждать; разговорное chill out — расслабься
+x knead*|Should I knead it for ten more minutes?|Помісити ще хвилин десять?|Помесить ещё минут десять?
+> A|aerger|nein|It's pie, honey, not pizza. The less you touch it, the better.|Це пиріг, золотко, а не піца. Що менше чіпаєш, то краще.|Это пирог, золотце, а не пицца. Чем меньше трогаешь, тем лучше.
+S Яблука нарізано. Змішай їх із цукром та корицею|Яблоки нарезаны. Смешай их с сахаром и корицей
+~ toss*, mix*, stir*, sprinkl*, coat*, add*, put*, combin* + sugar, cinnamon
+= I'm tossing the slices with sugar and cinnamon.|Перемішую скибочки з цукром і корицею.|Перемешиваю ломтики с сахаром и корицей.
+= Let me sprinkle on the cinnamon and stir it all together.|Посиплю корицею і все перемішаю.|Посыплю корицей и всё перемешаю.
+> B|gruebeln|denk|I need to test one. For safety. Okay, one more.|Треба скуштувати шматочок. Для безпеки. Ну, ще один.|Надо попробовать кусочек. Для безопасности. Ну, ещё один.
+% toss — кидати, а на кухні — легенько перемішати|toss — бросать, а на кухне — легонько перемешать
+S Тісто охололо. Зроби з нього тонке коло|Тесто остыло. Сделай из него тонкий круг
+~ roll*, flour, pin, flat*, thin, circle, round
+= I'll dust the table with flour and roll out the dough.|Притрушу стіл борошном і розкачаю тісто.|Присыплю стол мукой и раскатаю тесто.
+= I'm rolling it out from the middle to the edges.|Розкачую від середини до країв.|Раскатываю от середины к краям.
+i a table
+> A|freude|zeig|Turn it as you go. Yours looks like Texas. Texas is fine.|Повертай по ходу. У тебе вийшов Техас. Техас теж годиться.|Поворачивай по ходу. У тебя вышел Техас. Техас тоже годится.
+% dust — пил; dust with flour — притрусити борошном|dust — пыль; dust with flour — присыпать мукой
+S Переносиш тісто в форму, а воно рветься! Скажи й врятуй|Переносишь тесто в форму, а оно рвётся! Скажи и спаси
+~ tore, tear*, ripp*, crack*, broke*, patch*, pinch*, hole, fix*, rip, break*, broken, apart, torn
+= Uh-oh, it tore. I'll pinch it back together.|Ой, порвалося. Зліплю пальцями.|Ой, порвалось. Слеплю пальцами.
+= It's ripping! Can I patch it with a leftover piece?|Воно рветься! Можна залатати обрізком?|Оно рвётся! Можно залатать обрезком?
+> A|lachen|ja|Pinch away. Nobody sees the bottom of a pie.|Ліпи сміливо. Дна пирога ніхто не бачить.|Лепи смело. Дна пирога никто не видит.
+% pinch — щипати, защипувати; a pinch of salt — дрібка солі|pinch — щипать, защипывать; a pinch of salt — щепотка соли
+x start over, throw*, forget|Forget it, I'm throwing it out and buying one.|Годі, викидаю і купую готовий.|Всё, выбрасываю и покупаю готовый.
+> B|angst|traurig|Store pie? Nana, sit down. Breathe.|Магазинний? Бабусю, сядь. Дихай.|Магазинный? Бабуля, сядь. Дыши.
+S Начинка всередині, друга кришка з тіста зверху. Що з краями і парою?|Начинка внутри, вторая крышка из теста сверху. Что с краями и паром?
+~ crimp*, seal*, slit*, pok*, fork, edge*, vent*, clos*, cut*, press*, hole*, steam
+= I'll seal the edges with a fork and cut a few slits.|Притисну краї виделкою і зроблю кілька надрізів.|Прижму края вилкой и сделаю пару надрезов.
+= Let me crimp the edge and poke some holes for the steam.|Защипну край і наколю дірочок для пари.|Защипну край и наколю дырочек для пара.
+> A|stolz|klatsch|Now brush it with egg. A pie should shine like Sunday shoes.|А тепер змасти яйцем. Пиріг має сяяти, як святкові черевики.|А теперь смажь яйцом. Пирог должен сиять, как парадные туфли.
+% slit — тонкий надріз; seal — запечатати, а ще тюлень|slit — тонкий надрез; seal — запечатать, а ещё тюлень
+S Пахне на весь будинок, начинка булькає. Дій обережно!|Пахнет на весь дом, начинка булькает. Действуй осторожно!
+~ tak*, pull*, mitt*, get*, remov*, done, ready + out, oven, mitt*
+= I'll grab the oven mitts and take it out.|Візьму рукавиці й дістану його.|Возьму прихватки и достану его.
+= It's bubbling. Time to pull it out of the oven.|Булькає. Час витягати з духовки.|Булькает. Пора вытаскивать из духовки.
+i an oven
+> B|freude|umseh|Can I have some now? How about now? And now?|А вже можна? А тепер? А тепер?|А уже можно? А теперь? А теперь?
+t piep
+% oven mitts — кухонні рукавиці; from scratch — з нуля|oven mitts — кухонные рукавицы; from scratch — с нуля
+S Гарячий пиріг розтечеться, якщо різати зараз. Поясни це Ілаю|Горячий пирог растечётся, если резать сейчас. Объясни это Илаю
+~ cool*, wait*, hot, burn*, set, patien*, not yet, later, fall apart, sit
+= It has to cool down first, or it'll fall apart.|Спершу хай охолоне, бо розвалиться.|Сначала пусть остынет, а то развалится.
+= You'll burn your tongue. Let's give it two hours.|Язика обпечеш. Дамо йому дві години.|Язык обожжёшь. Дадим ему два часа.
+> B|trauer|traurig|Two hours? I'll be old. I'll be like nine.|Дві години? Я ж постарію. Мені буде років дев'ять.|Два часа? Я же состарюсь. Мне будет лет девять.
+% cool down — охолонути; і про суп, і про сварку|cool down — остыть; и о супе, и о ссоре
+
+M clogged|B1|haushalt|kueche|Mom's Coming at Five|Мама приїде о п'ятій|Мама приедет в пять|The sink is clogged,unclog the drain,clean the windows,clean the house before guests come,the water won't go down
+P A|male-adult-07|Andre
+G Your roommate's mother arrives at five. The windows are gray, and the sink has started to gurgle.|О п'ятій приїздить мама вашого сусіда по квартирі. Вікна сірі, а раковина почала булькати.|В пять приезжает мама вашего соседа по квартире. Окна серые, а раковина начала булькать.
+R A|angst|She runs her finger along things. All things.|Вона проводить пальцем по речах. По всіх речах.|Она проводит пальцем по вещам. По всем вещам.
+S Почни з вікна: засіб на скло, потім витри|Начни с окна: средство на стекло, потом вытри
+~ spray*, wip*, window*, glass, squeegee, clean*, wash*
+= I'll spray the glass and wipe it off with newspaper.|Побризкаю скло й витру газетою.|Побрызгаю стекло и вытру газетой.
+= Hand me the squeegee, I'm doing the windows.|Подай склозгін, я мию вікна.|Подай стеклосгон, я мою окна.
+i a window
+> A|staunen|umseh|Wait, we have a tree out there?|Стривай, у нас там дерево?|Погоди, у нас там дерево?
+% do the windows, do the dishes — просто «помити»|do the windows, do the dishes — просто «помыть»
+x curtain*, close*|Let's just close the curtains.|Просто затягнімо штори.|Просто задёрнем шторы.
+> A|gruebeln|nein|She opens curtains. It's the first thing she does.|Вона відчиняє штори. Це перше, що вона робить.|Она открывает шторы. Это первое, что она делает.
+S На склі лишилися розводи. Скажи й виправ|На стекле остались разводы. Скажи и исправь
+~ streak*, smear*, smudg*, buff*, dry cloth, line*, polish*, dry, still dirty, mark*
+= It's all streaky. I'll go over it with a dry cloth.|Самі розводи. Пройдуся сухою ганчіркою.|Одни разводы. Пройдусь сухой тряпкой.
+= I missed a smudge. Let me buff it out.|Лишилася пляма. Зараз відполірую.|Осталось пятнышко. Сейчас отполирую.
+> A|freude|klatsch|Now it's so clean a bird just gave us a look.|Тепер так чисто, що аж птах на нас глипнув.|Теперь так чисто, что даже птица на нас покосилась.
+% streak — смуга, розвід; а ще серія перемог: winning streak|streak — полоса, развод; а ещё серия побед: winning streak
+O wg
+S У кухонній раковині стоїть вода і не йде. Повідом Андре|В кухонной раковине стоит вода и не уходит. Сообщи Андре
+~ clog*, drain*, back* up, go down, stuck, block*, wont, stop*, full
+= The sink's clogged. The water isn't going down.|Раковина забилася. Вода не стікає.|Раковина засорилась. Вода не уходит.
+= Something's stuck in there, and it won't drain.|Там щось застрягло, вода не йде.|Там что-то застряло, вода не уходит.
+i a sink
+> A|angst|kratz|Okay, so, funny story. Yesterday I peeled potatoes. Many potatoes.|Ну, кумедна історія. Учора я чистив картоплю. Багато картоплі.|Ну, забавная история. Вчера я чистил картошку. Много картошки.
+t wasser
+% clogged — забитий: труба, ніс, дорога|clogged — забитый: труба, нос, дорога
+S Спершу проста зброя — гумова груша на палиці|Сначала простое оружие — резиновая груша на палке
+~ plunger, plung*, pump*
+= Pass me the plunger. I'll give it a few good pumps.|Подай вантуз. Кілька разів добре качну.|Подай вантуз. Пару раз хорошенько качну.
+= I'm going to plunge it. Stand back.|Зараз попрацюю вантузом. Відійди.|Сейчас поработаю вантузом. Отойди.
+> -|||Glug, glug, burp. A potato peel waves at you and sinks again.|Буль, буль, гик. Картопляна шкірка махає вам і тоне знову.|Буль, буль, ик. Картофельная шкурка машет вам и снова тонет.
+% plunger — вантуз; take the plunge — наважитися|plunger — вантуз; take the plunge — решиться
+x chemical*, acid, drain cleaner, everything|Let's pour in every chemical we have.|Вилиймо туди всю хімію, яка є.|Выльем туда всю химию, какая есть.
+> A|angst|aufg|Never mix those! I want to clean the sink, not evacuate the building!|Ніколи не змішуй! Я хочу почистити раковину, а не евакуювати будинок!|Никогда не смешивай! Я хочу прочистить раковину, а не эвакуировать дом!
+S Не помогло. Треба відкрутити вигнуту трубу знизу. Що спершу підставити?|Не помогло. Надо открутить изогнутую трубу снизу. Что сначала подставить?
+~ bucket, bowl, pot, under*, unscrew*, container, catch*
+= Put a bucket under it before I unscrew the pipe.|Підстав відро, перш ніж я відкручу трубу.|Подставь ведро, прежде чем я откручу трубу.
+= I'm going to unscrew this bend. Got a bucket?|Відкручу оце коліно. Є відро?|Откручу это колено. Есть ведро?
+> A|ekel|geben|Bucket! And I'm looking the other way.|Відро! А я дивлюся в інший бік.|Ведро! А я смотрю в другую сторону.
+% вигин труби під раковиною сантехніки звуть trap — «пастка»|изгиб трубы под раковиной сантехники зовут trap — «ловушка»
+S Гайка крутиться, і вода бризкає в обличчя!|Гайка крутится, и вода брызгает в лицо!
+~ turn* off, shut* off, spray*, squirt*, soak*, towel, face, valve, water, wet, stop
+= It's squirting in my face! Shut off the water!|Бризкає в обличчя! Перекрий воду!|Брызжет в лицо! Перекрой воду!
+= Ugh, I'm soaked. Throw me a towel!|Фу, з мене аж тече. Кинь рушник!|Фу, вода с меня течёт. Кинь полотенце!
+> A|angst|umseh|Which way? Right? Left? Okay, okay, it's off!|У який бік? Праворуч? Ліворуч? Усе, усе, перекрито!|В какую сторону? Вправо? Влево? Всё, всё, перекрыто!
+t wasser
+% squirt — бити цівкою; soaked — мокрий до нитки|squirt — бить струйкой; soaked — мокрый до нитки
+x umbrella, plumber, call*|Let's call a plumber.|Викличмо сантехніка.|Вызовем сантехника.
+> A|angst|schulter|On a Sunday? For that money I'll move to another apartment.|У неділю? За такі гроші я переїду в іншу квартиру.|В воскресенье? За такие деньги я перееду в другую квартиру.
+S Засунь дріт у трубу й витягни, що там сидить|Засунь проволоку в трубу и вытащи, что там сидит
+~ pull*, fish*, hook*, dig*, get*, remov*, tak*, catch* + out, wire, hanger, hook
+= I'll fish it out with a bent coat hanger.|Виловлю зігнутою вішалкою.|Выужу согнутой вешалкой.
+= Almost. I'm pulling it out. Ew, ew, ew!|Майже. Витягаю. Фе, фе, фе!|Почти. Вытаскиваю. Фу, фу, фу!
+> A|staunen|staub|Is that my spoon? I've been looking for that spoon since March!|Це моя ложка? Я ту ложку з березня шукаю!|Это моя ложка? Я эту ложку с марта ищу!
+% fish out — виловити щось із води, сумки, кишені|fish out — выудить что-то из воды, сумки, кармана
+x hand*, finger*, reach|I'll just stick my fingers in.|Просто засуну пальці.|Просто засуну пальцы.
+> A|angst|nein|My cousin did that. The fire department was very nice about it.|Мій кузен так зробив. Пожежники поставилися з розумінням.|Мой кузен так сделал. Пожарные отнеслись с пониманием.
+S Збери трубу назад і переконайся, що все працює|Собери трубу обратно и убедись, что всё работает
+~ screw* back, tighten*, run*, turn* on, test*, back on, put* back, together, check*, work*, try*
+= Let me screw it back on and run some hot water.|Прикручу назад і пущу гарячу воду.|Прикручу обратно и пущу горячую воду.
+= I'll tighten everything, then turn the water on slowly.|Усе затягну, а тоді потроху відкрию воду.|Всё затяну, а потом потихоньку открою воду.
+> A|freude|klatsch|It's going down! That's the most beautiful sound in the world.|Стікає! Це найкрасивіший звук у світі.|Уходит! Это самый красивый звук на свете.
+t wasser
+% run water — пустити воду; run out of water — лишитися без води|run water — пустить воду; run out of water — остаться без воды
+R A|angst|That's her car. Quick, hide the bucket!|Це її машина. Швидко, ховай відро!|Это её машина. Быстро, прячь ведро!
+S На підлозі калюжа, мама вже паркується. Останній ривок!|На полу лужа, мама уже паркуется. Последний рывок!
+~ mop*, wip*, dry*, clean*, floor
+= You stall her, and I'll mop the floor!|Ти затримай її, а я протру підлогу!|Ты задержи её, а я протру пол!
+= Two minutes! I'm mopping up the puddle.|Дві хвилини! Збираю калюжу шваброю.|Две минуты! Собираю лужу шваброй.
+i a mop
+> A|schmunzeln|wink|Mom! Hi! Let me show you the tree! We have a tree!|Мамо! Привіт! Ходімо, покажу дерево! У нас є дерево!|Мама! Привет! Идём, покажу дерево! У нас есть дерево!
+t klingel
+% stall — тягнути час; а ще заглухнути: про двигун|stall — тянуть время; а ещё заглохнуть: о двигателе
+
+M giftwrap|A2|familie|geburtstag|Wrapping a Gift|Пакуємо подарунок|Упаковываем подарок|I need to wrap a present,wrap a gift,birthday present,gift wrap,tie a bow,write a birthday card
+P A|female-adult-08|Nora
+G Grandpa's party starts in twenty minutes. The teapot for him is still in its box, unwrapped.|Дідусеве свято за двадцять хвилин. Чайник для нього ще в коробці, без обгортки.|Дедушкин праздник через двадцать минут. Чайник для него ещё в коробке, без обёртки.
+R A|angst|You wrap, I'll watch the door. Go!|Ти пакуєш, я стежу за дверима. Вперед!|Ты упаковываешь, я слежу за дверью. Вперёд!
+S На коробці видно ціну. Прибери її|На коробке видна цена. Убери её
+~ price, tag, sticker + peel*, tak*, off, remov*, scratch*, get
+= I have to peel off the price sticker.|Треба відклеїти цінник.|Надо отклеить ценник.
+= Let me take the price tag off first.|Спершу зніму цінник.|Сначала сниму ценник.
+i a present
+> A|schmunzeln|ja|Yes! Last year he saw it and said, "That's too much."|Так! Торік він побачив і сказав: «Задорого».|Да! В прошлом году он увидел и сказал: «Слишком дорого».
+% price tag — бирка з ціною; sticker — наліпка|price tag — бирка с ценой; sticker — наклейка
+S Рулон паперу великий. Розгорни його на столі|Рулон бумаги большой. Разверни его на столе
+~ roll* out, unroll*, spread*, lay*, open*, unfold* + paper, it
+= I'll roll out the paper on the table.|Розгорну папір на столі.|Разверну бумагу на столе.
+= I'm unrolling it, pretty side down.|Розгортаю його гарним боком униз.|Разворачиваю её красивой стороной вниз.
+> -|||Swoosh. Little gold stars run across the table.|Шурх. Столом біжать золоті зірочки.|Шурх. По столу бегут золотые звёздочки.
+t papier
+% side down — боком униз; upside down — догори дном|side down — стороной вниз; upside down — вверх дном
+x newspaper, bag|Why not just put it in a bag?|А чому не просто в пакет?|А почему не просто в пакет?
+> A|trauer|traurig|Because he keeps the paper. Every year. In a drawer.|Бо він зберігає папір. Щороку. У шухляді.|Потому что он хранит бумагу. Каждый год. В ящике.
+S Відріж шматок для коробки|Отрежь кусок для коробки
+~ cut*, scissors
+= Now I'll cut a big piece.|Тепер відріжу великий шматок.|Теперь отрежу большой кусок.
+= Where are the scissors? I need to cut the paper.|Де ножиці? Треба відрізати папір.|Где ножницы? Надо отрезать бумагу.
+> A||geben|Here. Careful, they only cut when they want to.|Ось. Обережно, вони ріжуть, лише коли схочуть.|Вот. Осторожно, они режут, только когда хотят.
+% scissors — завжди множина: the scissors are|scissors — всегда множественное: the scissors are
+x tear*, rip*, hands|I'll just tear it with my hands.|Просто відірву руками.|Просто оторву руками.
+> A|lachen|staub|Now it looks like a dog wrapped it. Try again.|Тепер ніби собака пакував. Ще раз.|Теперь будто собака упаковывала. Ещё раз.
+S Ой, папір не сходиться! Бракує пари сантиметрів|Ой, бумага не сходится! Не хватает пары сантиметров
+~ short, small, enough, doesnt fit, reach*, little, bigger, more paper, not big
+= Oh no, I cut it too short!|О ні, відрізано закоротко!|О нет, отрезано слишком коротко!
+= The paper is too small. It doesn't reach.|Папір замалий. Не дістає.|Бумага маловата. Не достаёт.
+> A|lachen|zeig|Turn the box sideways. See? Magic.|Поверни коробку боком. Бачиш? Магія.|Поверни коробку боком. Видишь? Магия.
+t fehler
+% too short — закоротко; not long enough — недосить довго|too short — слишком коротко; not long enough — недостаточно длинно
+S Тепер боки: зроби трикутники й притисни|Теперь бока: сделай треугольники и прижми
+~ fold*, triangle*, press*, corner*, side*
+= I'm folding the sides into little triangles.|Загинаю боки маленькими трикутниками.|Загибаю бока маленькими треугольниками.
+= First I fold this in, then I fold that up.|Спершу загну оце всередину, потім те вгору.|Сначала загну это внутрь, потом то вверх.
+> A|staunen|ja|Wow, very neat corners. Did you work at a mall?|Ого, які рівні кутики. Ти що, з торгового центру?|Ого, какие ровные уголки. Ты что, из торгового центра?
+% fold — складати, згинати; unfold — розгорнути|fold — складывать, сгибать; unfold — развернуть
+S Обидві руки зайняті. Попроси скотч|Обе руки заняты. Попроси скотч
+~ tape + pass, give, hand, need, stick, get, piece, can, please, have
+= Can you hand me a piece of tape?|Даси шматочок скотчу?|Дашь кусочек скотча?
+= I need some tape, quick, it's opening!|Треба скотч, швидко, воно розгортається!|Нужен скотч, быстро, оно разворачивается!
+> A|muehe|geben|Here. And here. Oh, now it's stuck to my hair.|Ось. І ось. Ой, тепер він у мене у волоссі.|Вот. И вот. Ой, теперь он у меня в волосах.
+% hand me — «подай мені»: рука стає дієсловом|hand me — «подай мне»: рука становится глаголом
+x glue, honey, gum|Is there any glue in the kitchen?|На кухні є клей?|На кухне есть клей?
+> A|gruebeln|denk|There's jam. Please don't use jam.|Там є варення. Тільки, прошу, не варенням.|Там есть варенье. Только, прошу, не вареньем.
+S Лишилася стрічка. Зроби гарний вузол з петельками|Осталась лента. Сделай красивый узел с петельками
+~ tie*, tying, ribbon, bow, knot
+= I'll tie a ribbon around it and make a bow.|Обв'яжу стрічкою і зроблю бантик.|Обвяжу лентой и сделаю бантик.
+= Put your finger here while I tie the bow.|Постав сюди палець, поки я в'яжу бант.|Поставь сюда палец, пока я завязываю бант.
+> A|schmunzeln|ja|Okay. Now my finger is part of the present.|Гаразд. Тепер мій палець — частина подарунка.|Ладно. Теперь мой палец — часть подарка.
+% bow «боу» — бант; bow «бау» — вклонитися|bow «боу» — бант; bow «бау» — поклониться
+S Листівка порожня. Напиши щось тепле і скажи що|Открытка пустая. Напиши что-нибудь тёплое и скажи что
+~ writ*, sign*, happy, love, birthday, best wishes, dear, health*
+= I'll write, "Happy birthday, Grandpa! We love you."|Напишу: «З днем народження, дідусю! Ми тебе любимо».|Напишу: «С днём рождения, дедушка! Мы тебя любим».
+= Let's both sign the card.|Підпишімо листівку вдвох.|Давай подпишем открытку вдвоём.
+> A|freude|wink|He's at the door! Hide the scissors! Smile!|Він під дверима! Ховай ножиці! Усміхайся!|Он за дверью! Прячь ножницы! Улыбайся!
+t klingel
+% sign — підписати; а ще знак|sign — подписать; а ещё знак
+x joke*, old*|How about "Congratulations, you're old"?|Може, «Вітаємо, ти старий»?|Может, «Поздравляем, ты старый»?
+> A|lachen|schulter|He'd frame it. But Grandma will read it first.|Він би в рамку повісив. Але першою прочитає бабуся.|Он бы в рамку повесил. Но первой прочитает бабушка.
+
+M ironing|A2|haushalt|waschkeller|A Stain Before the Big Day|Пляма перед важливим днем|Пятно перед важным днём|I need to iron my shirt,get a stain out,there's ketchup on my shirt,iron my clothes,my shirt is wrinkled,remove a stain
+P A|male-adult-14|Curtis
+G You have an interview tomorrow and one good shirt. There's ketchup on it. Curtis is folding socks next to you.|Завтра співбесіда, а пристойна сорочка одна. На ній кетчуп. Поруч Кертіс складає шкарпетки.|Завтра собеседование, а приличная рубашка одна. На ней кетчуп. Рядом Кёртис складывает носки.
+S Покажи Кертісові, яка біда із сорочкою|Покажи Кёртису, какая беда с рубашкой
+~ ketchup, stain*, spot, spill*, dirty
+= Look, there's a ketchup stain on my good shirt.|Дивись, на моїй гарній сорочці пляма від кетчупу.|Смотри, на моей хорошей рубашке пятно от кетчупа.
+= I spilled ketchup on my only nice shirt!|Кетчуп на моїй єдиній гарній сорочці!|Кетчуп на моей единственной хорошей рубашке!
+> A|staunen|kratz|Oof. How big was that burger?|Ох. Який же завбільшки був той бургер?|Ох. Какого же размера был тот бургер?
+% stain — пляма, що в'їлася; spot — просто цятка|stain — въевшееся пятно; spot — просто пятнышко
+x jacket, hide, cover*|I'll wear a jacket over it.|Одягну зверху піджак.|Надену сверху пиджак.
+> A|lachen|nein|In July? They'll think you're melting.|У липні? Подумають, що ти танеш.|В июле? Подумают, что ты таешь.
+S Плямі потрібна холодна вода з вивороту|Пятну нужна холодная вода с изнанки
+~ rins*, cold, run*, water, faucet, wash*, sink
+= I'll rinse it under cold water.|Прополощу під холодною водою.|Прополощу под холодной водой.
+= Let me hold it under the faucet, inside out.|Потримаю під краном, вивернувши.|Подержу под краном, вывернув.
+i a faucet
+> A||ja|Cold, good. Hot water cooks the stain.|Холодна — добре. Гаряча пляму «заварить».|Холодная — хорошо. Горячая пятно «заварит».
+t wasser
+% rinse — полоскати водою; wash — прати з милом|rinse — полоскать водой; wash — стирать с мылом
+S Тепер крапля засобу. Попрацюй пальцями|Теперь капля средства. Поработай пальцами
+~ rub*, dab*, soap, detergent, soap*, put*, clean*, scrub*
+= I'm dabbing on a little dish soap.|Наношу трошки засобу для посуду.|Наношу немного средства для посуды.
+= Now I gently rub in some detergent.|Тепер легенько втираю засіб для прання.|Теперь легонько втираю средство для стирки.
+i a cleaner
+> A|freude|ja|Slowly. You're saying goodbye to it, not fighting it.|Повільно. Ти прощаєшся з нею, а не б'єшся.|Медленно. Ты прощаешься с ним, а не дерёшься.
+% dab — легенько промокати; rub — терти|dab — легонько промакивать; rub — тереть
+x bleach|What if I use a lot of bleach?|А якщо багато відбілювача?|А если много отбеливателя?
+> A|angst|aufg|It's a blue shirt! Do you want a cloud on it?|Вона ж блакитна! Хочеш на ній хмару?|Она же голубая! Хочешь на ней облако?
+S Пляма зникла, але сорочка мокра. У сушарку чи на вішалку?|Пятно исчезло, но рубашка мокрая. В сушилку или на вешалку?
+~ hang*, dryer, rack, dry
+= I'll hang it up to dry.|Повішу сохнути.|Повешу сохнуть.
+= Can this go in the dryer, or will it shrink?|Це можна в сушарку, чи воно сяде?|Это можно в сушилку или оно сядет?
+i a drying rack
+> A||denk|Hang it. My sweater went in there. Now my dog wears it.|Повісь. Мій светр там побував. Тепер його носить пес.|Повесь. Мой свитер там побывал. Теперь его носит пёс.
+% shrink — сісти після прання, зменшитися|shrink — сесть после стирки, уменьшиться
+S Сорочка майже суха і вся зім'ята. Підготуй праску|Рубашка почти сухая и вся мятая. Подготовь утюг
+~ plug*, iron, board, set*, turn* on, heat*, warm*
+= I'll set up the ironing board and plug in the iron.|Поставлю дошку й увімкну праску в розетку.|Поставлю доску и включу утюг в розетку.
+= Is the iron hot yet?|Праска вже гаряча?|Утюг уже горячий?
+i an ironing board
+> -|||Click. A red light goes on, and the iron starts to hiss.|Клац. Вмикається червоний вогник, праска шипить.|Щёлк. Загорается красный огонёк, утюг шипит.
+t knopf
+% iron — праска, прасувати і залізо; r майже ковтаємо: «айрн»|iron — утюг, гладить и железо; звучит как «айрн»
+x wrinkle*, fine, nobody|Nobody looks at wrinkles.|На зморшки ніхто не дивиться.|На складки никто не смотрит.
+> A|gruebeln|zeig|You look like a map of the Rocky Mountains.|Ти як карта Скелястих гір.|Ты как карта Скалистых гор.
+S Почни з коміра, потім рукави|Начни с воротника, потом рукава
+~ collar, sleeve*, cuff*
+= I start with the collar, then I do the sleeves.|Починаю з коміра, потім рукави.|Начинаю с воротника, потом рукава.
+= Collar first, sleeves next, back last.|Спершу комір, тоді рукави, наприкінці спина.|Сначала воротник, затем рукава, в конце спина.
+i an iron
+> A|staunen|ja|Who taught you that? I just iron the front.|Хто тебе навчив? Я прасую лише перед.|Кто тебя научил? Я глажу только перёд.
+% collar — комір; cuff — манжета; sleeve — рукав|collar — воротник; cuff — манжета; sleeve — рукав
+S Дзвонить Кертісів телефон, а праска лишилася на тканині. Димить!|Звонит телефон Кёртиса, а утюг остался на ткани. Дымит!
+~ burn*, smok*, pick* up, lift*, unplug*, smell*, hot, fire, turn* off, iron
+= Something's burning! Quick, pick up the iron!|Щось горить! Швидко, підніми праску!|Что-то горит! Быстро, подними утюг!
+= I smell smoke! I'll unplug it!|Пахне димом! Вимикаю з розетки!|Пахнет дымом! Выключаю из розетки!
+> A|angst|aufg|Got it! It's only a little brown. Tuck that part in.|Є! Лише трохи побуріло. Заправ це місце в штани.|Есть! Только чуть потемнело. Заправь это место в брюки.
+t fehler
+% pick up — підняти; а ще відповісти на дзвінок|pick up — поднять; а ещё ответить на звонок
+x phone, answer*|Can you answer your phone, please?|Візьми, будь ласка, слухавку.|Возьми, пожалуйста, трубку.
+> A|gruebeln|telefon|Hello? No, everything's fine. Why is it foggy in here?|Алло? Ні, все гаразд. А чого тут туман?|Алло? Нет, всё хорошо. А почему тут туман?
+S Готово! Подбай, щоб до завтра не зім'ялося|Готово! Позаботься, чтобы до завтра не помялась
+~ hang*, hanger, button*, closet
+= I'll button it up and put it on a hanger.|Застебну і повішу на плічка.|Застегну и повешу на плечики.
+= It's going straight in the closet, on a hanger.|Одразу в шафу, на плічка.|Сразу в шкаф, на плечики.
+> A|freude|wink|Good luck tomorrow! And tonight, eat something white.|Щасти завтра! А сьогодні їж щось біле.|Удачи завтра! А сегодня ешь что-нибудь белое.
+t fertig
+% button up — застебнути; unbutton — розстебнути|button up — застегнуть; unbutton — расстегнуть
+
+M woodshop|B2|arbeit|tischlerei|Helping Out in the Woodshop|Помічники в столярні|Помощники в столярной|I want to help in a woodshop,learn woodworking,build a bench,saw some boards,work with my hands,sand the wood
+P A|male-alt-01|Hank
+P B|female-adult-06|Dee
+G Community woodshop, Saturday. You're helping build a park bench. Hank has ten fingers and intends to keep them.|Громадська столярня, субота. Робимо лавку для парку. У Генка десять пальців, і він хоче їх зберегти.|Общественная столярная, суббота. Делаем скамейку для парка. У Хэнка десять пальцев, и он хочет их сохранить.
+R A||Before you touch anything: what's wrong with this picture?|Перш ніж щось чіпати: що тут не так?|Прежде чем что-то трогать: что тут не так?
+S На тобі широкі рукави, очі без захисту. Приведи себе до ладу|На тебе широкие рукава, глаза без защиты. Приведи себя в порядок
+~ goggles, glasses, sleeve*, roll* up, earplugs, eye*, protect*, safety
+= Right, I'll roll up my sleeves and put on goggles.|Точно, закочу рукави й одягну окуляри.|Точно, закатаю рукава и надену очки.
+= My sleeves are too loose. And where do you keep the goggles?|Рукави заширокі. А де у вас захисні окуляри?|Рукава слишком широкие. А где у вас защитные очки?
+> A|freude|ja|Correct. No gloves near the saw, either. They get pulled in.|Правильно. І жодних рукавичок біля пилки. Їх затягує.|Верно. И никаких перчаток возле пилы. Их затягивает.
+% roll up your sleeves — закотити рукави й узятися до справи|roll up your sleeves — закатать рукава и взяться за дело
+S Дошка має бути рівно чотири фути. Познач місце розрізу|Доска должна быть ровно четыре фута. Отметь место распила
+~ measur*, mark*, pencil*, tape, draw*, line, four, ruler
+= I'll measure it twice and mark it with a pencil.|Відміряю двічі й позначу олівцем.|Отмерю дважды и отмечу карандашом.
+= Four feet on the dot. I'm penciling in the line.|Рівно чотири фути. Креслю лінію олівцем.|Ровно четыре фута. Черчу линию карандашом.
+> A|stolz|ja|Measure twice, cut once. My ex-wife had it on a pillow.|Сім разів відмір, один відріж. У моєї колишньої це на подушці.|Семь раз отмерь, один отрежь. У моей бывшей это на подушке.
+% on the dot — рівно, тютелька в тютельку; і про час|on the dot — ровно, тютелька в тютельку; и о времени
+x eyeball*, guess*, about|I'll just eyeball it.|Прикину на око.|Прикину на глаз.
+> B|lachen|zeig|See that crooked shelf? Its name is "Eyeball."|Бачите ту криву полицю? Її звати «На око».|Видите ту кривую полку? Её зовут «На глаз».
+S Дошка їздить по верстаку. Закріпи її|Доска ездит по верстаку. Закрепи её
+~ clamp*, vise, secur*, tighten*, hold*, fix*, attach*, fasten*
+= Let me clamp it down so it doesn't slide around.|Притисну струбциною, щоб не їздила.|Прижму струбциной, чтобы не ездила.
+= I'm securing the board to the bench with two clamps.|Кріплю дошку до верстака двома струбцинами.|Креплю доску к верстаку двумя струбцинами.
+i a workbench
+> B||ja|You can never have too many clamps. I got one for my birthday.|Струбцин забагато не буває. Мені одну на день народження подарували.|Струбцин много не бывает. Мне одну на день рождения подарили.
+t schloss
+% clamp down — притиснути; clamp down on — ужорсточити контроль|clamp down — прижать; clamp down on — ужесточить контроль
+S Час пиляти. Скажи, як ведеш пилку|Пора пилить. Скажи, как ведёшь пилу
+~ saw*, cut*, blade, stroke*, slow*, line
+= I'm sawing along the line and letting the blade do the work.|Пиляю по лінії, хай полотно саме працює.|Пилю по линии, пусть полотно само работает.
+= Long, even strokes. I'm cutting just outside the line.|Довгі, рівні рухи. Ріжу трохи поза лінією.|Длинные, ровные движения. Режу чуть за линией.
+i a saw
+> -|||Zzzip, zzzip. The end drops off with a clean thunk.|Вжик, вжик. Кінець відпадає з чистим стуком.|Вжик, вжик. Конец отпадает с чистым стуком.
+% saw — пилка й пиляти; а ще минулий час від see|saw — пила и пилить; а ещё прошедшее время от see
+S Край шорсткий, скалки стирчать. Доведи до гладкого|Край шершавый, занозы торчат. Доведи до гладкого
+~ sand*, smooth*, plane, splinter*, rough, polish*
+= I'll sand down the edges, going with the grain.|Зашліфую краї, уздовж волокон.|Зашлифую края, вдоль волокон.
+= It's full of splinters. Pass me the rough sandpaper.|Тут самі скалки. Подайте грубу наждачку.|Тут сплошные занозы. Подайте грубую наждачку.
+i a hand plane
+> A|schmunzeln|zeig|Always with the grain. Like petting a cat.|Завжди вздовж волокон. Як гладити кота.|Всегда вдоль волокон. Как гладить кота.
+% go against the grain — іти всупереч звичному, проти шерсті|go against the grain — идти вопреки привычному, против шерсти
+x paint*, thick, hide|A thick layer of paint will hide it.|Товстий шар фарби все сховає.|Толстый слой краски всё скроет.
+> A|aerger|nein|Not from somebody's grandma sitting on it in shorts!|Не від чиєїсь бабусі, яка сяде сюди в шортах!|Не от чьей-то бабушки, которая сядет сюда в шортах!
+S Дві частини треба з'єднати намертво. Клей і тиск|Две части надо соединить намертво. Клей и давление
+~ glu*, squeez*, spread*, press*, stick*, together
+= I'm spreading the glue thin, then we squeeze the pieces together.|Намащую клей тонко, тоді стискаємо деталі.|Намазываю клей тонко, потом сжимаем детали.
+= Glue on both sides, and press till it squeezes out.|Клей з обох боків, і тиснемо, поки не вилізе.|Клей с обеих сторон, и жмём, пока не вылезет.
+i some wood glue
+> B||geben|Wipe off the drips now. Tomorrow you'll need a chisel.|Зітріть патьоки зараз. Завтра знадобиться стамеска.|Сотрите потёки сейчас. Завтра понадобится стамеска.
+% drip — крапля, патьок; to drip — капати|drip — капля, потёк; to drip — капать
+S Гвинт іде туго, деревина ось-ось трісне. Зупинись і скажи, що треба|Винт идёт туго, дерево вот-вот треснет. Остановись и скажи, что нужно
+~ pilot, predrill, pre, drill*, split*, crack*, hole, stop, break*, careful
+= Hold on, it's going to split. I should drill a pilot hole.|Стоп, зараз трісне. Треба спершу просвердлити отвір.|Стоп, сейчас треснет. Надо сначала просверлить отверстие.
+= I hear cracking. Let me back the screw out and drill first.|Тріщить. Викручу гвинт і спершу просвердлю.|Трещит. Выкручу винт и сначала просверлю.
+i a drill press
+> A|staunen|klatsch|You listened to the wood. That took me ten years.|Ви почули дерево. Мені на це пішло десять років.|Вы услышали дерево. У меня на это ушло десять лет.
+t fehler
+% pilot hole — тонкий отвір, що «веде» гвинт|pilot hole — тонкое отверстие, которое «ведёт» винт
+x harder, force*, hammer*|I'll just push harder.|Просто натисну сильніше.|Просто нажму сильнее.
+> -|||Crack. Congratulations, you now own two small benches.|Хрясь. Вітаємо, тепер у вас дві маленькі лавки.|Хрясь. Поздравляем, теперь у вас две маленькие скамейки.
+S Лавка готова, навколо гори стружки. Як тут заведено?|Скамейка готова, вокруг горы стружки. Как здесь принято?
+~ sweep*, clean*, vacuum*, broom, sawdust, tid*, wash*, pick* up
+= I'll sweep up the sawdust before we take off.|Підмету тирсу, перш ніж розійдемося.|Подмету опилки, прежде чем разойдёмся.
+= Where's the broom? Let me clean up my mess.|Де мітла? Приберу за собою.|Где метла? Уберу за собой.
+> A|freude|klatsch|Sit down first. Somebody has to test the thing.|Спершу сядьте. Хтось же мусить її випробувати.|Сначала сядьте. Кто-то же должен её испытать.
+% saw + dust: тирса — це «пиляльний пил»|saw + dust: опилки — это «пильная пыль»
+x leave*, home, somebody else|Somebody else can do that. I'm heading home.|Хай хтось інший. Я додому.|Пусть кто-то другой. Я домой.
+> B|schmunzeln|nein|The broom is by the door. So is Hank.|Мітла біля дверей. Генк теж.|Метла у двери. Хэнк тоже.
+
+M bagelcut|B1|gesundheit|kantine|The Bagel Fought Back|Бублик дав відсіч|Бублик дал отпор|I cut my finger,I need a Band-Aid,first aid,I'm bleeding,where's the first aid kit,put on a bandage
+P A|female-adult-04|Simone
+P B|male-adult-20|Greg
+G Break room, eight in the morning. You were slicing a bagel. The bagel won. It's small, but it stings.|Кухня в офісі, восьма ранку. Різали бублик, і бублик переміг. Поріз маленький, але щипає.|Кухня в офисе, восемь утра. Резали бублик, и бублик победил. Порез маленький, но щиплет.
+S Скажи колегам, що сталося|Скажи коллегам, что случилось
+~ cut*, slic*, bleed*, nick*, blood, hurt*
+= Ow! I just cut my finger on the bread knife.|Ай! Поріз на пальці, хлібним ножем.|Ай! Порез на пальце, хлебным ножом.
+= I nicked my finger, and it's bleeding a bit.|Палець порізано, трохи кровить.|Палец порезан, немного кровит.
+i bread
+> B|angst|nervoes|Oh boy. I'm not good with this. I'm going to look at the wall.|Ой леле. Я такого не витримую. Подивлюся на стіну.|Ой-ой. Я такого не выношу. Посмотрю на стену.
+% nick — легенько порізати, зачепити лезом|nick — слегка порезать, задеть лезвием
+x nothing, fine, okay|It's nothing. I'm fine, really.|Дрібниці. Усе гаразд, справді.|Пустяки. Всё нормально, правда.
+> A|gruebeln|zeig|You're holding your finger in a donut napkin. Show me.|Ви тримаєте палець у серветці від пончика. Покажіть.|Вы держите палец в салфетке от пончика. Покажите.
+S Спершу поріз треба промити|Сначала порез надо промыть
+~ rins*, wash*, water, clean*, faucet, soap
+= I'll rinse it off under lukewarm water.|Промию під ледь теплою водою.|Промою под чуть тёплой водой.
+= Let me wash it out with some mild soap around it.|Промию, а навколо трохи м'якого мила.|Промою, а вокруг немного мягкого мыла.
+i a sink
+> A||ja|Good. Just water and a little soap. No drama.|Добре. Просто вода й трохи мила. Без драми.|Хорошо. Просто вода и немного мыла. Без драмы.
+t wasser
+% lukewarm — ледь теплий; про прийом — прохолодний|lukewarm — чуть тёплый; о приёме — прохладный
+x whiskey, vodka, coffee, lick*|My uncle always pours whiskey on it.|Мій дядько завжди ллє віскі.|Мой дядя всегда льёт виски.
+> A|lachen|nein|On the cut, or in the uncle? Water, please.|На поріз чи в дядька? Водою, прошу.|На порез или в дядю? Водой, прошу.
+S Ще кровить. Візьми чисту серветку й дій|Ещё кровит. Возьми чистую салфетку и действуй
+~ press*, pressure, hold*, towel, push*, napkin, squeez*, wrap*, stop*
+= I'll press on it with a clean paper towel.|Притисну чистим паперовим рушником.|Прижму чистым бумажным полотенцем.
+= I need to put pressure on it for a few minutes.|Треба притиснути на кілька хвилин.|Надо прижать на несколько минут.
+> A||wart|Hold it up, higher than your heart. And don't keep peeking.|Тримайте вище серця. І не підглядайте весь час.|Держите выше сердца. И не подглядывайте всё время.
+% put pressure on — притиснути, а ще тиснути на людину|put pressure on — прижать, а ещё давить на человека
+S Дізнайся, де в офісі аптечка|Узнай, где в офисе аптечка
+~ first aid, kit, band aid*, bandaid*, bandage*
+= Where do we keep the first aid kit?|Де в нас аптечка?|Где у нас аптечка?
+= Is there a box of Band-Aids around here?|Тут десь є пластирі?|Тут где-нибудь есть пластыри?
+> B|muehe|zeig|Above the microwave. I can see it from my wall.|Над мікрохвильовкою. Мені її видно від моєї стіни.|Над микроволновкой. Мне её видно от моей стены.
+% kit — набір: first aid kit, tool kit, sewing kit|kit — набор: first aid kit, tool kit, sewing kit
+S Аптечка відчинена, а в ній лише пластирі з динозаврами|Аптечка открыта, а в ней только пластыри с динозаврами
+~ dinosaur*, all, only, else, regular, plain, work*, take, other*, normal, kid*, funny
+= All we have is dinosaurs? Fine, I'll take the T. rex.|Лише динозаври? Добре, беру тиранозавра.|Только динозавры? Ладно, беру тираннозавра.
+= Are there any plain ones, or is it dinosaurs only?|Є звичайні, чи тільки динозаври?|Есть обычные или только динозавры?
+> A|lachen|geben|Budget cuts. No pun intended. Here's your T. rex.|Бюджет урізали. Каламбур випадковий. Ось ваш тиранозавр.|Бюджет урезали. Каламбур случайный. Вот ваш тираннозавр.
+% no pun intended — «без натяків, каламбур ненавмисний»|no pun intended — «каламбур получился нечаянно»
+S Однією рукою пластир не відкрити. Попроси допомогти|Одной рукой пластырь не открыть. Попроси помочь
+~ open*, peel*, help*, wrap*, put*, stick* + for me, me, this, you
+= Could you peel off the backing and wrap it around for me?|Знімете захисний папір і обгорнете мені палець?|Снимете защитную бумагу и обернёте мне палец?
+= Can you help me open this? I only have one hand.|Допоможете відкрити? У мене вільна лише одна рука.|Поможете открыть? У меня свободна только одна рука.
+> A||geben|Dab it dry first. There. Not too tight?|Спершу промокнімо. Ось так. Не затуго?|Сначала промокнём. Вот так. Не туго?
+t papier
+% backing — захисний папірець, який знімають перед наклеюванням|backing — защитная бумажка, которую снимают перед наклеиванием
+x teeth, myself|I'll do it myself, with my teeth.|Впораюся зубами.|Справлюсь зубами.
+> A|schmunzeln|nein|And now it's stuck to your nose. Give me that.|А тепер він на вашому носі. Дайте сюди.|А теперь он у вас на носу. Дайте сюда.
+S Палець пульсує під пластирем. Поясни відчуття|Палец пульсирует под пластырем. Объясни ощущение
+~ throb*, tight, sting*, numb, hurt*, loosen*, pain*, swell*, feel*, puls*
+= It's throbbing a little. Maybe it's on too tight.|Трохи пульсує. Може, затуго.|Немного пульсирует. Может, туговато.
+= It stings, but I can bend it just fine.|Щипає, але згинається нормально.|Щиплет, но сгибается нормально.
+> A||denk|I'll loosen it. If it's deep or won't stop, you go get stitches.|Послаблю. Якщо глибоко або не спиняється — їдьте накладати шви.|Ослаблю. Если глубоко или не останавливается — поезжайте накладывать швы.
+% stitch — і стібок голкою, і шов у лікаря|stitch — и стежок иголкой, и шов у врача
+R B|schmunzeln|Is it over? Can I turn around? Who's eating that bagel?|Уже все? Можна обернутися? А хто доїдає бублик?|Уже всё? Можно обернуться? А кто доедает бублик?
+S Пригоду закінчено. Прибери за собою: ніж, стіл, бублик|Приключение окончено. Убери за собой: нож, стол, бублик
+~ wip*, throw*, toss*, wash*, clean*, trash, put* away, tak* out
+= Nobody! I'm throwing it out and wiping down the counter.|Ніхто! Викидаю його і протираю стіл.|Никто! Выбрасываю его и протираю стол.
+= Let me wash the knife and toss the bagel.|Помию ніж і викину бублик.|Помою нож и выкину бублик.
+> B|trauer|traurig|A brave bagel. I'll bring the sliced kind tomorrow.|Хоробрий бублик. Завтра принесу вже нарізані.|Храбрый бублик. Завтра принесу уже нарезанные.
+t fertig
+% wipe down — протерти всю поверхню; wipe off — стерти щось|wipe down — протереть всю поверхность; wipe off — стереть что-то
+x eat*, hungry, still good|It's still good. I'm hungry.|Він іще добрий. Я хочу їсти.|Он ещё хороший. Я хочу есть.
+> A|ekel|nein|Absolutely not. There are donuts. Go eat a donut.|Нізащо. Є пончики. Ідіть з'їжте пончик.|Ни за что. Есть пончики. Идите съешьте пончик.

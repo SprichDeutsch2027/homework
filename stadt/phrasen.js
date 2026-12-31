@@ -1,7 +1,7 @@
-// «Мои фразы»: то, что ученик сам сказал с ошибкой, возвращается через 1, 3, 7 и 21 день — собрать свою же фразу правильно. В конце — новый вопрос, ответ своими словами. Память — только этот браузер (st_frei, у каждого ника своя).
+// «Мои фразы»: то, что ученик сам сказал с ошибкой, возвращается через 1, 3, 7 и 21 день — собрать свою же фразу правильно. В конце — новый вопрос, ответ своими словами. Память — st_frei, у каждого ника своя; вошедшему — и в учётной записи (konto.js).
 const TAG=864e5,STUFE=[1,3,7,21,60],nn=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 export const schluessel=X=>'st_frei'+(X.Ko?.wer?.()?':'+X.Ko.wer().nick.toLowerCase():'');
-export const lies=X=>{try{return JSON.parse(localStorage.getItem(schluessel(X))||'{}')||{}}catch(e){return{}}},schreib=(X,o)=>{try{localStorage.setItem(schluessel(X),JSON.stringify(o))}catch(e){}};
+export const lies=X=>{try{return JSON.parse(localStorage.getItem(schluessel(X))||'{}')||{}}catch(e){return{}}},schreib=(X,o)=>{try{localStorage.setItem(schluessel(X),JSON.stringify(o))}catch(e){}X.Ko?.melde?.()};
 // из ответа — только предложение с ошибкой; слишком длинное собирать неудобно
 const teil=e=>{const a=String(e.r).trim().split(/(?<=[.!?])\s+/),b=String(e.t).trim().split(/(?<=[.!?])\s+/),i=a.length===b.length?b.findIndex((s,i)=>nn(s)!==nn(a[i])||s.replace(/[.!?]/g,'').slice(1)!==a[i].replace(/[.!?]/g,'').slice(1)):-1,p=i>=0?[a[i],b[i]]:[e.r,e.t],n=p[1].split(/\s+/).length;return n>1&&n<15?p:null};
 export const faellig=X=>(lies(X)[X.TL]||[]).filter(e=>e.f&&(e.d||0)<=Date.now()&&teil(e)).length;

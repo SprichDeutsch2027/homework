@@ -24,7 +24,9 @@ export function bauplan(){const L=[];let alt=-1,nm=0;
     L.push({zone,a:[x0,z0],d:[dx,dz],n:[-dz,dx],l,T,kein:!!kein})}
   return L}
 // двери новых рядов
-export function tueren2(L){const o=[];for(const w of L){if(w.kein)continue;for(const h of w.T)for(const u of h.d){let s=(u-h.u0)/(h.u1-h.u0);if(h.sp)s=1-s;const q=h.s+s*h.b;if(w.a[1]===-98&&w.a[0]+w.d[0]*q>-66&&w.a[0]<0)continue;o.push({n:h.t,u,zone:w.zone,x:w.a[0]+w.d[0]*q,z:w.a[1]+w.d[1]*q,nn:w.n,dir:w.d,h,s:q})}}return o}
+// английский город — американские фасады (stadt/v/us): двери на картинке чуть в других местах, а номера дверей те же
+let US=0;export const amerika=v=>{US=v?1:0};const UP={a:{'.767':.657,'.917':.886},b:{'.672':.659},c:{'.868':.837},d:{'.403':.348,'.754':.66},e:{'.497':.602,'.777':.82}};export const wo=(n,u)=>US&&UP[n]?.[String(u).replace(/^0/,'')]||u;
+export function tueren2(L){const o=[];for(const w of L){if(w.kein)continue;for(const h of w.T)for(const u of h.d){let s=(wo(h.t,u)-h.u0)/(h.u1-h.u0);if(h.sp)s=1-s;const q=h.s+s*h.b;if(w.a[1]===-98&&w.a[0]+w.d[0]*q>-66&&w.a[0]<0)continue;o.push({n:h.t,u,zone:w.zone,x:w.a[0]+w.d[0]*q,z:w.a[1]+w.d[1]*q,nn:w.n,dir:w.d,h,s:q})}}return o}
 /* ── предметы ── art,x,z,поворот,вид: 3 — запечённая сетка, l — фонарь-картинка, b — дерево, r — рельеф старой улицы; dx,dz — сколько места занимает (полуразмеры в своих осях), 0 — проходимо */
 const P=Math.PI,O=[];const set=(a,x,z,w=0,k=1)=>O.push([a,x,z,w,k]);
 const reihe=(a,x0,z0,x1,z1)=>{const l=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(l/2.5)),w=Math.atan2(-(z1-z0),x1-x0);for(let i=0;i<n;i++)O.push([a,x0+(x1-x0)*i/n,z0+(z1-z0)*i/n,w,l/n/2.5])};
@@ -56,7 +58,7 @@ export const BAEUME=[...[[-68,-94],[-68,-76],[-68,-54],[-68.4,-45],[-68,-22.5],[
  ...[-94,-79,-63,-48,-24,-8,6,20].flatMap(z=>[[70.4,z+3.4,6.6],[77.8,z,6.6]]),[-40,14,7.2],[-56.8,6,7.4],[-42.4,2.6,7]].filter(([x,z])=>!(x>64&&z>-45&&z<-25));
 export const FERN=[...Array(17)].map((_,i)=>[-121-(i%3)*3,-126+i*12.4+(i%2)*3,8+(i*37%5)*.6]).filter(([x,z])=>z<-60||z>-9);
 // мебель у стен не загораживает двери: сдвигаем вдоль стены до свободного места
-{const TU=tueren2(bauplan()),B={bank:1.05,eimer:.35,briefkasten:.42,kisten:1.35,l:.3},zu=(x,z,b)=>TU.some(t=>Math.hypot(t.x+t.nn[0]*.8-x,t.z+t.nn[1]*.8-z)<b+.45),alle=()=>[...O.filter(o=>B[o[0]]).map(o=>[o[1],o[2],B[o[0]],o]),...LAMPEN.map(o=>[o[0],o[1],B.l,o])];
+{const TU=tueren2(bauplan());US=1;TU.push(...tueren2(bauplan()));US=0;const B={bank:1.05,eimer:.35,briefkasten:.42,kisten:1.35,l:.3},zu=(x,z,b)=>TU.some(t=>Math.hypot(t.x+t.nn[0]*.8-x,t.z+t.nn[1]*.8-z)<b+.45),alle=()=>[...O.filter(o=>B[o[0]]).map(o=>[o[1],o[2],B[o[0]],o]),...LAMPEN.map(o=>[o[0],o[1],B.l,o])];
  const rueck=(o,ix,b)=>{const x=o[ix],z=o[ix+1];if(!zu(x,z,b))return;const t=TU.reduce((a,t)=>{const l=Math.hypot(t.x-x,t.z-z);return!a||l<a[0]?[l,t]:a},null)[1],d=t.dir;for(let s=.3;s<7;s+=.3)for(const v of[s,-s]){const X=x+d[0]*v,Z=z+d[1]*v;if(!zu(X,Z,b)&&!alle().some(([a,c,q,p])=>p!==o&&Math.hypot(a-X,c-Z)<q+b)){o[ix]=X;o[ix+1]=Z;return}}};
  for(const o of O)if(B[o[0]])rueck(o,1,B[o[0]]);for(const o of LAMPEN)rueck(o,0,B.l)}
 // плавают: вид, x, z, поворот

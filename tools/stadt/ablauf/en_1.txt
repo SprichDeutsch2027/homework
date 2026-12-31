@@ -1,0 +1,918 @@
+M atm|A2|geld|bankautomat|The ATM says no|Банкомат каже «ні»|Банкомат говорит «нет»|I need cash,I want to use the ATM,withdraw money,get some cash,my card was declined,cash machine
+P A|male-adult-07|Marcus
+G The food truck on the corner takes cash only, and your wallet is empty. There's an ATM in the bank lobby.|Фургончик з їжею на розі бере лише готівку, а гаманець порожній. У вестибюлі банку є банкомат.|Фургончик с едой на углу берёт только наличные, а кошелёк пуст. В вестибюле банка есть банкомат.
+S Біля банкомата стоїть чоловік і дивиться в телефон. З'ясуй, чи він ним користується|У банкомата стоит мужчина и смотрит в телефон. Выясни, пользуется ли он им
+~ using, done, finished, waiting, need, finish, use, ready + you, machine, atm
+= Are you using the machine?|Ви користуєтеся банкоматом?|Вы пользуетесь банкоматом?
+= Sorry, are you waiting for the ATM?|Перепрошую, ви до банкомата?|Извините, вы к банкомату?
+= Are you all done here?|Ви вже закінчили?|Вы уже закончили?
+> A|schmunzeln|nein|Nope, go right ahead. I'm just waiting for my ride.|Ні, прошу. Я просто чекаю на машину.|Нет, проходите. Я просто жду машину.
+% ride — той, хто підвезе, або сама поїздка: waiting for my ride|ride — тот, кто подвезёт, или сама поездка: waiting for my ride
+x move, way|Could you move, please?|Можете відійти?|Можете отойти?
+> A|staunen|schulter|Okay, okay. You could've just asked if I was in line.|Гаразд, гаразд. Можна ж було просто спитати, чи я в черзі.|Ладно, ладно. Можно же было просто спросить, в очереди ли я.
+S Картка має опинитися в щілині, чипом уперед|Карта должна оказаться в щели, чипом вперёд
+~ slid*, put*, stick*, insert*, pop*, feed*, slide, push*, plac*, insert + card*, chip
+= I'm sliding my card in, chip first.|Вставляю картку, чипом уперед.|Вставляю карту, чипом вперёд.
+= Let me stick my card in the slot.|Зараз запхну картку в щілину.|Сейчас засуну карту в щель.
+= I'll just pop my card in.|Зараз вставлю картку.|Сейчас вставлю карту.
+i an ATM
+> -|||The machine hums, blinks, and pulls your card halfway in.|Банкомат гуде, блимає і наполовину затягує картку.|Банкомат гудит, мигает и наполовину втягивает карту.
+t karte
+% slot — вузька щілина; hole — просто дірка|slot — узкая щель; hole — просто дырка
+x swip*|I'll swipe my card.|Проведу карткою.|Проведу картой.
+> A|schmunzeln|nein|There's nothing to swipe on, my friend. It goes in chip first.|Тут немає де проводити, друже. Її вставляють чипом уперед.|Тут негде проводить, друг. Её вставляют чипом вперёд.
+S Набери свій код так, щоб ніхто не підгледів|Набери свой код так, чтобы никто не подсмотрел
+~ typ*, enter*, punch*, key in, cover*, hid*, press*, put*, writ* + pin, code, number*, keypad
+= I'm covering the keypad while I type my PIN.|Прикриваю клавіатуру, поки набираю код.|Прикрываю клавиатуру, пока набираю код.
+= I'm punching in my PIN.|Набираю свій код.|Набираю свой код.
+> -|||Four little stars show up on the screen.|На екрані з'являються чотири зірочки.|На экране появляются четыре звёздочки.
+t piep
+% punch in — швидко набрати кнопками; punch без in — вдарити|punch in — быстро набрать кнопками; punch без in — ударить
+x is, say*, tell* + four, seven, pin|My PIN is four, seven, one, one.|Мій код — чотири, сім, один, один.|Мой код — четыре, семь, один, один.
+> A|staunen|aufg|Whoa, whoa! Don't say that out loud. I didn't hear a thing.|Ой-ой! Не кажіть такого вголос. Я нічого не чув.|Ой-ой! Не говорите такое вслух. Я ничего не слышал.
+S Екран питає, що робити. Тобі треба шістдесят доларів з поточного рахунку|Экран спрашивает, что делать. Тебе нужно шестьдесят долларов с текущего счёта
+~ take out, taking out, withdraw*, pull out, get, need, take, like to have + dollar*, sixty, cash, checking
+= I'd like to take sixty dollars out of checking.|Хочу зняти шістдесят доларів з поточного рахунку.|Хочу снять шестьдесят долларов с текущего счёта.
+= I'm taking out sixty bucks.|Знімаю шістдесят баксів.|Снимаю шестьдесят баксов.
+= Let me withdraw sixty in cash.|Зніму шістдесят готівкою.|Сниму шестьдесят наличными.
+> -|||The screen says: Please wait. Then a new message pops up.|На екрані: «Зачекайте». Потім вискакує нове повідомлення.|На экране: «Подождите». Потом выскакивает новое сообщение.
+t piep
+% checking — рахунок на щодень; savings — для заощаджень|checking — счёт на каждый день; savings — для сбережений
+x deposit*, put|I want to deposit sixty dollars.|Хочу покласти на рахунок шістдесят доларів.|Хочу положить на счёт шестьдесят долларов.
+> -|||A hungry little slot opens and waits. You have nothing to feed it.|Відкривається голодний отвір і чекає. Годувати його нічим.|Открывается голодная щель и ждёт. Кормить её нечем.
+S Чужий банкомат хоче три п'ятдесят комісії. Погодься, хоч і бурчачи|Чужой банкомат хочет три пятьдесят комиссии. Согласись, хоть и ворча
+~ accept*, fine, okay, ok, live with, guess, whatever + fee*, charge*, fifty, it, pay, okay, ok, money, dollars
+= Three fifty to get my own money? Fine, I'll accept the fee.|Три п'ятдесят за власні ж гроші? Добре, приймаю комісію.|Три пятьдесят за свои же деньги? Ладно, принимаю комиссию.
+= Ugh, a fee. I guess I'll live with it.|Ох, комісія. Ну, якось переживу.|Ох, комиссия. Ну, как-нибудь переживу.
+> A|schmunzeln|ja|They get you every time. Your own bank's machine would be free.|Щоразу на цьому ловлять. У банкоматі свого банку було б безкоштовно.|Каждый раз на этом ловят. В банкомате своего банка было бы бесплатно.
+% fee — комісія, збір; fare — плата за проїзд; tax — податок|fee — комиссия, сбор; fare — плата за проезд; tax — налог
+x rip*, forget, way|Forget it, that's a rip-off!|Ні, це грабіж!|Нет, это грабёж!
+> -|||The card slides back out. Your stomach growls. The food truck still takes cash only.|Картка виїжджає назад. У животі бурчить. Фургончик досі бере лише готівку.|Карта выезжает обратно. В животе урчит. Фургончик всё ещё берёт только наличные.
+R A|staunen|Uh-oh, big red letters. Transaction declined. Is that yours?|Ого, великі червоні літери. «Операцію відхилено». Це у вас?|Ого, большие красные буквы. «Операция отклонена». Это у вас?
+S Ото маєш: банкомат відмовив, хоча гроші є. Поділися бідою з Маркусом|Вот тебе раз: банкомат отказал, хотя деньги есть. Поделись бедой с Маркусом
+~ declin*, reject*, turned down, denied, wont, didnt work, doesnt work, not work*, not accept*, problem, refus* + card*, it, machine
+= It got declined, but there's plenty of money in there!|Відхилено, але ж грошей там достатньо!|Отклонено, но денег там достаточно!
+= My card was just rejected. That's weird.|Мою картку щойно відхилили. Дивно.|Мою карту только что отклонили. Странно.
+> A|gruebeln|denk|Check your phone. Sometimes the bank thinks you're a thief.|Гляньте в телефон. Іноді банк вважає, що ви злодій.|Гляньте в телефон. Иногда банк думает, что вы вор.
+t fehler
+% decline — відхилити картку, запрошення; deny — заперечити або відмовити в доступі|decline — отклонить карту, приглашение; deny — отрицать или отказать в доступе
+x ate, eat*, swallow*, stole|This thing ate my card!|Ця штука з'їла мою картку!|Эта штука съела мою карту!
+> A|lachen|zeig|It didn't. Look, it's sticking right out at you.|Не з'їла. Гляньте, он вона стирчить.|Не съела. Гляньте, вон она торчит.
+S Банк пише: «Це ви? Відповідайте YES». Скажи, що зараз відпишеш|Банк пишет: «Это вы? Ответьте YES». Скажи, что сейчас ответишь
+~ text*, reply*, answer*, confirm*, writ*, say*, send*, tell* + yes, me, bank, them, it, was, i
+= It's a fraud alert. I'm texting back yes, that was me.|Це захист від шахраїв. Відписую: так, це я.|Это защита от мошенников. Отвечаю: да, это я.
+= Let me reply yes so they unblock me.|Відповім «так», хай розблокують.|Отвечу «да», пусть разблокируют.
+i a phone
+> -|||Your phone buzzes: Thank you. You may use your card again.|Телефон дзижчить: «Дякуємо. Можете знову користуватися карткою».|Телефон жужжит: «Спасибо. Можете снова пользоваться картой».
+t telefon
+% text back — відписати повідомленням; call back — передзвонити|text back — ответить сообщением; call back — перезвонить
+S Час спробувати ще раз|Пора попробовать ещё раз
+~ again, another, more + shot, try*, go, time, card, once, one more, again, let, i
+= Okay, let me give it another shot.|Гаразд, ще одна спроба.|Ладно, ещё одна попытка.
+= One more try.|Ще разок.|Ещё разок.
+= Here goes, I'm trying again with the same card.|Ну, ще раз тією ж карткою.|Ну, ещё раз той же картой.
+> -|||Something rattles inside. Three crisp twenties slide out.|Усередині щось торохтить. Вилазять три хрусткі двадцятки.|Внутри что-то тарахтит. Вылезают три хрустящие двадцатки.
+t geld
+% give it a shot — спробувати без гарантії успіху; shot тут не постріл|give it a shot — попробовать без гарантии успеха; shot тут не выстрел
+S Банкомат пищить: забери все, поки не затягнув назад|Банкомат пищит: забери всё, пока не втянул обратно
+~ grab*, tak*, pull*, get*, collect* + cash, card*, money, bill*, twent*
+= I'm grabbing my cash and my card before it beeps again.|Хапаю гроші й картку, поки знову не запищав.|Хватаю деньги и карту, пока снова не запищал.
+= Let me take my card and put the bills away.|Заберу картку і сховаю купюри.|Заберу карту и спрячу купюры.
+> A|lachen|wink|There you go! Now go get your taco. That's my car, bye!|Ну от! А тепер біжіть по тако. О, моя машина, бувайте!|Ну вот! А теперь бегите за тако. О, моя машина, пока!
+t karte
+% bill — і купюра, і рахунок; монета — coin|bill — и купюра, и счёт; монета — coin
+x leav*|I'll leave the card in for next time.|Картку залишу всередині, на наступний раз.|Карту оставлю внутри, на следующий раз.
+> A|staunen|aufg|Please don't. The next person would love you for it.|Краще не треба. Наступний клієнт вас за це полюбить.|Лучше не надо. Следующий клиент вас за это полюбит.
+
+M checking|B1|geld|bank|Opening a checking account|Відкриваємо поточний рахунок|Открываем текущий счёт|I want to open an account,open a checking account,bank account,debit card,I need a bank account,direct deposit
+P A|business-female-02|Ms. Whitfield
+G Your new boss pays by direct deposit, so you need a checking account. You walk into a branch.|Новий роботодавець платить лише на рахунок, тож потрібен поточний рахунок. Ви заходите у відділення банку.|Новый работодатель платит только на счёт, так что нужен текущий счёт. Вы заходите в отделение банка.
+R A|freude|Hi there, welcome in! What can we do for you today?|Вітаю, заходьте! Чим можемо допомогти?|Здравствуйте, проходите! Чем можем помочь?
+S Поясни, навіщо ти тут: потрібен рахунок на щодень|Объясни, зачем ты здесь: нужен счёт на каждый день
+~ open*, set up, start*, get, need, want, new + account*, checking
+= Hi, I'd like to open a checking account.|Доброго дня, хочу відкрити поточний рахунок.|Здравствуйте, хочу открыть текущий счёт.
+= I'm looking to set up a basic account for my paycheck.|Хочу завести простий рахунок для зарплати.|Хочу завести простой счёт для зарплаты.
+> A|freude|zeig|Perfect, have a seat. Did you bring two forms of ID?|Чудово, сідайте. Маєте два документи, що засвідчують особу?|Отлично, присаживайтесь. У вас есть два документа, удостоверяющих личность?
+% I'm looking to — «маю намір», м'якше за I want|I'm looking to — «собираюсь», мягче, чем I want
+x loan, borrow*|I'd like to borrow some money.|Хочу позичити трохи грошей.|Хочу занять немного денег.
+> A|staunen|denk|A loan? Let's get to know each other first. Start with an account.|Кредит? Спершу познайомимося. Почнімо з рахунку.|Кредит? Сначала познакомимся. Начнём со счёта.
+S Дай паспорт і ще щось. Правильно назви, що це|Дай паспорт и что-нибудь ещё. Скажи, что это
+~ passport*, id + here, heres, have, got, brought, this, is, can, my
+= I have my passport, and here's my work permit.|Ось паспорт, а це дозвіл на роботу.|Вот паспорт, а это разрешение на работу.
+= Here's my passport. Would a state ID work as the second one?|Ось паспорт. А посвідчення штату підійде як друге?|Вот паспорт. А удостоверение штата подойдёт вторым?
+> A|freude|ja|Those are both fine. Let me make copies real quick.|Обидва годяться. Швиденько зроблю копії.|Оба подходят. Быстренько сделаю копии.
+t papier
+% ID — будь-яке посвідчення з фото, не лише паспорт|ID — любое удостоверение с фото, не только паспорт
+x library, gym|I've got my gym card.|У мене є картка спортзалу.|У меня есть карта спортзала.
+> A|lachen|nein|Nice muscles, but I'll need something from the government.|Гарні м'язи, але треба щось державне.|Отличные мышцы, но нужно что-то государственное.
+R A||The account is twelve dollars a month, unless you have direct deposit.|Рахунок коштує дванадцять доларів на місяць, якщо зарплата не приходить на нього автоматично.|Счёт стоит двенадцать долларов в месяц, если зарплата не приходит на него автоматически.
+S Дванадцять доларів щомісяця — навіщо? Дізнайся, як їх не платити|Двенадцать долларов каждый месяц — зачем? Узнай, как их не платить
+~ avoid*, waive*, get out, get around, without, free + fee*, twelve, monthly, that, it
+= Is there any way to get the monthly fee waived?|Чи можна якось обійтися без місячної плати?|Можно ли как-то обойтись без месячной платы?
+= How do I avoid the twelve dollars?|Як не платити ці дванадцять доларів?|Как не платить эти двенадцать долларов?
+> A|schmunzeln|ja|Sure. Once your paychecks land here, the fee just goes away.|Звісно. Щойно сюди почне надходити зарплата, плата зникає.|Конечно. Как только сюда начнёт приходить зарплата, плата исчезает.
+% waive a fee — скасувати плату; звучить як wave, «махати»|waive a fee — отменить плату; звучит как wave, «махать»
+x okay, pay|Okay, I'll pay twelve dollars every month.|Гаразд, платитиму дванадцять доларів щомісяця.|Хорошо, буду платить двенадцать долларов каждый месяц.
+> A|staunen|kratz|You can, but hardly anybody does. Don't you want to know the trick?|Можна, але майже ніхто не платить. Не цікаво, як це обійти?|Можно, но почти никто не платит. Не интересно, как это обойти?
+R A||And do you want to opt in to overdraft coverage?|А покриття овердрафту підключаємо?|А покрытие овердрафта подключаем?
+S Overdraft — темне слово. Попроси пояснити простіше|Overdraft — тёмное слово. Попроси объяснить проще
+~ mean*, explain*, english, plain, whats, understand, know, what is, simple*, repeat + that, this, overdraft, me, word, it, means, what
+= Sorry, what does that mean in plain English?|Перепрошую, а якщо по-простому?|Извините, а если по-простому?
+= Could you explain overdraft to me? I'm new to this.|Поясните, що таке овердрафт? Для мене це нове.|Объясните, что такое овердрафт? Для меня это новое.
+> A||zeig|If you spend more than you have, we cover it. And charge you for it.|Витратите більше, ніж маєте, — ми покриємо. І візьмемо за це гроші.|Потратите больше, чем есть, — мы покроем. И возьмём за это деньги.
+% in plain English — «простими словами», а не «англійською»|in plain English — «простыми словами», а не «по-английски»
+S Звучить як пастка. Ввічливо відмовся|Звучит как ловушка. Вежливо откажись
+~ pass, skip, rather, opt out, no, without, dont
+= I think I'll pass on that one.|Мабуть, від цього відмовлюся.|Пожалуй, от этого откажусь.
+= I'd rather opt out, if that's okay.|Краще без цього, якщо можна.|Лучше без этого, если можно.
+= No overdraft for me, thanks.|Мені без овердрафту, дякую.|Мне без овердрафта, спасибо.
+> A|schmunzeln|notiz|Smart. Then the card simply won't go through if you're short.|Розумно. Тоді платіж просто не пройде, якщо грошей забракне.|Разумно. Тогда платёж просто не пройдёт, если денег не хватит.
+% pass on — відмовитися; pass не лише «передати» чи «скласти»|pass on — отказаться; pass не только «передать» или «сдать»
+x sure, yes, sign|Sure, sign me up for everything!|Так, підключайте все!|Да, подключайте всё!
+> A|staunen|denk|Everything? That's how people end up paying forty dollars for a coffee.|Усе? Саме так і платять сорок доларів за каву.|Всё? Именно так и платят сорок долларов за кофе.
+R A||To activate the account, we need an opening deposit. Twenty-five dollars.|Щоб активувати рахунок, потрібен перший внесок. Двадцять п'ять доларів.|Чтобы активировать счёт, нужен первый взнос. Двадцать пять долларов.
+S Поклади перші гроші на рахунок — готівкою|Положи первые деньги на счёт — наличными
+~ here, heres, put*, deposit*, start*, add + fifty, cash, twenty*, bill*, dollar*
+= Here's fifty in cash. Can you put it all in?|Ось п'ятдесят готівкою. Можете все зарахувати?|Вот пятьдесят наличными. Можете всё зачислить?
+= I'll start with twenty-five, cash.|Почну з двадцяти п'яти, готівкою.|Начну с двадцати пяти, наличными.
+i a bill
+> A|freude|geben|Great. Here's your receipt, and I need a signature right there.|Чудово. Ось квитанція, і потрібен ваш підпис отут.|Отлично. Вот квитанция, и нужна ваша подпись вот здесь.
+t geld
+% deposit — і внесок на рахунок, і застава за квартиру|deposit — и взнос на счёт, и залог за квартиру
+S Ручка не пише, а треба підписати|Ручка не пишет, а надо подписать
+~ pen, ink, this + another, dry, dried, out, dead, died, different, doesnt, isnt, work*, write, writ*, empty, broken
+= This pen's out of ink. Got another one?|Ця ручка не пише. Є інша?|Эта ручка не пишет. Есть другая?
+= I think your pen just died.|Здається, ваша ручка сконала.|Кажется, ваша ручка скончалась.
+i a pen
+> A|lachen|geben|A bank with no working pens. Classic. Take mine.|Банк без жодної робочої ручки. Класика. Беріть мою.|Банк без единой рабочей ручки. Классика. Берите мою.
+% be out of — «скінчилося»: out of ink, out of milk, out of time|be out of — «кончилось»: out of ink, out of milk, out of time
+x pencil|I'll just sign in pencil.|Підпишу олівцем.|Подпишу карандашом.
+> A|schmunzeln|nein|Pencil? Then I could erase you tomorrow. Ink, please.|Олівцем? Тоді я завтра зможу вас стерти. Лише чорнилом.|Карандашом? Тогда я завтра смогу вас стереть. Только чернилами.
+S Наостанок: коли буде картка?|Напоследок: когда будет карта?
+~ when, long, soon, days, get + card*, it, come, arrive
+= When should I expect my debit card?|Коли чекати на картку?|Когда ждать карту?
+= How long until the card shows up in my mailbox?|За скільки картка буде в поштовій скриньці?|Через сколько карта окажется в почтовом ящике?
+> A|freude|wink|About a week, in a very boring envelope. Don't throw it out!|Десь за тиждень, у дуже нудному конверті. Не викиньте!|Примерно через неделю, в очень скучном конверте. Не выбросьте!
+% expect — чекати, бо має прийти; wait for — стояти й чекати|expect — ждать, потому что должно прийти; wait for — стоять и ждать
+
+M dmv|B1|amt|buergeramt|A morning at the DMV|Ранок у DMV|Утро в DMV|I need a driver's license,DMV,exchange my license,get a new license,I moved from another state,vision test
+P A|female-adult-14|Ms. Grant
+P B|male-alt-01|Walt
+G You just moved here from another state, so you need a new driver's license. The DMV is packed.|Ви щойно переїхали з іншого штату, тож потрібні нові водійські права. У DMV повно людей.|Вы только что переехали из другого штата, и нужны новые водительские права. В DMV полно людей.
+S Черга чи талончик? Спитай дідуся біля входу, як тут усе влаштовано|Очередь или талончик? Спроси дедушку у входа, как тут всё устроено
+~ number, ticket, line, sign in, check in, start, where, wait
+= Do I take a number, or just get in line?|Брати талончик чи просто ставати в чергу?|Брать талончик или просто вставать в очередь?
+= Excuse me, where do I get a number?|Перепрошую, де взяти талончик?|Извините, где взять талончик?
+i a machine
+> B|schmunzeln|zeig|Take a number, kid. I did, back when I still had hair.|Беріть талончик. Я теж брав, ще коли мав волосся.|Берите талончик. Я тоже брал, ещё когда были волосы.
+t papier
+% take a number — узяти талончик, а не «взяти число»|take a number — взять талончик, а не «взять число»
+x first, next|Hi, can I go first?|Вітаю, можна мені без черги?|Здравствуйте, можно мне без очереди?
+> B|lachen|nein|Forty people here would like to go first. Grab a ticket.|Тут сорок людей хочуть без черги. Беріть талончик.|Тут сорок человек хотят без очереди. Берите талончик.
+S Поруч із Волтом є стілець, на ньому лежить куртка. Дізнайся, чи там вільно|Рядом с Уолтом есть стул, на нём лежит куртка. Узнай, свободно ли там
+~ seat, sitting, sit, chair, spot + taken, anybody, anyone, free, mind, here, can
+= Is this seat taken?|Тут вільно?|Здесь свободно?
+= Mind if I sit here?|Не проти, якщо я сяду?|Не против, если я сяду?
+i a seat
+> B|freude|nein|It's all yours. That's just my coat, and it's been waiting longer than us.|Сідайте. Це лише моя куртка, вона тут чекає найдовше.|Садитесь. Это всего лишь моя куртка, она тут ждёт дольше всех.
+% Is this seat taken? — відповідь No означає «вільно, сідайте»|Is this seat taken? — ответ No значит «свободно, садитесь»
+R B|staunen|Hey, aren't you B forty-two? They went right past you.|Слухайте, у вас хіба не B сорок два? Вас уже проминули.|Слушайте, у вас разве не B сорок два? Вас уже проскочили.
+S Ой, твій номер уже проминули! Біжи до віконця й попроси все ж прийняти|Ой, твой номер уже проскочили! Беги к окошку и попроси всё-таки принять
+~ miss*, called, skipped, number, didnt hear, late + still, sorry, squeeze, can, could, my, i, please, was
+= Sorry, I missed my number. Can you still take me?|Вибачте, номер проґавлено. Ще приймете мене?|Извините, номер прозевали. Ещё примете меня?
+= I think you called my number. Could you squeeze me in?|Здається, ви викликали мій номер. Може, якось мене приймете?|Кажется, вы вызвали мой номер. Может, как-нибудь меня примете?
+> A|muehe|wink|Forty-two? You're lucky forty-three went out for a smoke. Come on up.|Сорок два? Вам пощастило, сорок третій вийшов покурити. Підходьте.|Сорок два? Вам повезло, сорок третий вышел покурить. Подходите.
+% squeeze someone in — «втиснути» людину між іншими записами|squeeze someone in — «втиснуть» человека между другими записями
+x turn, fair|Hey, it was my turn!|Агов, зараз моя черга!|Эй, сейчас моя очередь!
+> A|aerger|schulter|I called it three times, hon. Loudly. Try asking nicely.|Я тричі викликала. Голосно. Спробуйте чемно.|Я трижды вызывала. Громко. Попробуйте вежливо.
+R A||All right. What are we doing today?|Гаразд. Що робимо сьогодні?|Ладно. Что делаем сегодня?
+S Поясни: права є, але з іншого штату|Объясни: права есть, но из другого штата
+~ license + state, moved, switch*, transfer*, exchang*, trad*, new, local, change, get, need, another, american
+= I just moved here, and I need to switch over my license.|Я тут одразу після переїзду, треба поміняти права.|Я здесь сразу после переезда, надо поменять права.
+= I have an out-of-state license. I'd like to get a local one.|Мої права з іншого штату. Хочу отримати тутешні.|Мои права из другого штата. Хочу получить здешние.
+> A||geben|Okay. I'll need your old license, your passport, and two proofs of address.|Добре. Потрібні старі права, паспорт і два підтвердження адреси.|Хорошо. Нужны старые права, паспорт и два подтверждения адреса.
+% out-of-state — «з іншого штату»; пишеться через дефіси перед іменником|out-of-state — «из другого штата»; перед существительным пишется через дефисы
+x lost|I lost my license.|Мої права десь загубилися.|Мои права где-то потерялись.
+> A|gruebeln|denk|So who drove you here? And what's that in your hand?|А хто ж вас сюди привіз? І що це у вас у руці?|А кто же вас сюда привёз? И что это у вас в руке?
+S Підтверджень адреси треба два, а в тебе лише договір оренди. Викручуйся|Подтверждений адреса нужно два, а у тебя только договор аренды. Выкручивайся
+~ lease, bill, statement, phone, one + pull up, show, only, all, else, count, print*, accept
+= All I have is my lease. Can I pull up a bill on my phone?|У мене лише договір оренди. Можна показати рахунок у телефоні?|У меня только договор аренды. Можно показать счёт в телефоне?
+= I only brought one. What else would count?|Є лише одне. А що ще підійде?|Есть только одно. А что ещё подойдёт?
+> A|gruebeln|zeig|I can't take a phone screen. But there's a printer by the door. A quarter a page.|З екрана не приймаю. Але біля дверей є принтер. Двадцять п'ять центів за сторінку.|С экрана не принимаю. Но у двери есть принтер. Двадцать пять центов за страницу.
+i a printer
+t drucker
+% pull up — відкрити на екрані; pull over — зупинити авто на узбіччі|pull up — открыть на экране; pull over — остановить машину на обочине
+x trust, promise, swear|You can trust me, I really live there.|Повірте, я справді там живу.|Поверьте, я правда там живу.
+> A|schmunzeln|nein|Oh, I trust you. The computer doesn't trust anybody.|Та я вам вірю. Це комп'ютер нікому не вірить.|Да я вам верю. Это компьютер никому не верит.
+R A||Now the vision test. Forehead against the machine. Read me line five.|Тепер перевірка зору. Чоло до апарата. Прочитайте п'ятий рядок.|Теперь проверка зрения. Лоб к аппарату. Прочитайте пятую строку.
+S Остання літера розпливається. Скажи чесно, що бачиш|Последняя буква расплывается. Скажи честно, что видишь
+~ blurry, fuzzy, last, tell, make out, letter, see, read, sure, clear, not clear
+= The last letter's a little blurry. Is it an E or an F?|Остання літера трохи розпливається. Це E чи F?|Последняя буква немного расплывается. Это E или F?
+= I can't quite make out the last one.|Останню не можу розібрати.|Последнюю не могу разобрать.
+> A|lachen|denk|You tell me, that's how a test works. Do you wear glasses?|Це ви мені скажіть, на те й перевірка. Окуляри носите?|Это вы мне скажите, на то и проверка. Очки носите?
+% make out — розгледіти; але make out with someone — цілуватися|make out — разглядеть; но make out with someone — целоваться
+x glasses|Can I borrow your glasses?|Можна позичити ваші окуляри?|Можно одолжить ваши очки?
+> A|lachen|nein|Then I'd be giving a license to my glasses. Try again.|Тоді права треба видавати моїм окулярам. Ще раз.|Тогда права надо выдавать моим очкам. Ещё раз.
+R A||You pass. Would you like to register as an organ donor?|Пройшли. Бажаєте записатися донором органів?|Прошли. Хотите записаться донором органов?
+S Несподіване питання! Скажи, що так одразу не вирішиш|Неожиданный вопрос! Скажи, что так сразу не решишь
+~ think, later, sure, decide, spot, moment, know
+= Wow, can I think about that and decide later?|Ого, можна подумати й вирішити пізніше?|Ого, можно подумать и решить позже?
+= I'm not sure yet. Do I have to decide on the spot?|Ще не знаю. Треба вирішувати просто зараз?|Ещё не знаю. Надо решать прямо сейчас?
+> A|freude|ja|Of course. You can sign up online anytime. No pressure.|Звісно. Записатися можна будь-коли онлайн. Ніхто не тисне.|Конечно. Записаться можно когда угодно онлайн. Никто не давит.
+% on the spot — тут-таки, одразу; put someone on the spot — заскочити зненацька|on the spot — тут же, сразу; put someone on the spot — поставить в тупик
+R A||Stand on the blue line, chin up. Three, two, one.|Станьте на синю лінію, підборіддя вище. Три, два, один.|Встаньте на синюю линию, подбородок выше. Три, два, один.
+S На фото очі заплющені, а з ним жити роками. Проси перезняти|На фото глаза закрыты, а с ним жить годами. Проси переснять
+~ blink*, eyes, retake, another, more, again, redo + one, picture, photo, that, closed, take, it
+= I think I blinked. Could we do one more?|Здається, очі заплющилися. Можна ще раз?|Кажется, глаза закрылись. Можно ещё раз?
+= Oh no, my eyes are closed. Can you retake it?|О ні, очі заплющені. Перезнімете?|О нет, глаза закрыты. Переснимете?
+> A|schmunzeln|lach1|One retake. Nobody looks good on these, not even me.|Один дубль. На цих фото ніхто не гарний, навіть я.|Один дубль. На этих фото никто не красив, даже я.
+t klingel
+% blink — кліпнути обома очима; wink — підморгнути одним|blink — моргнуть обоими глазами; wink — подмигнуть одним
+x filter|Can you put a filter on it?|Можна накласти фільтр?|Можно наложить фильтр?
+> A|lachen|nein|The state doesn't do filters, sweetheart.|Штат фільтрів не накладає, серденько.|Штат фильтров не накладывает, солнышко.
+S Тобі дають лише папірець. Дізнайся, чи можна з ним уже їздити|Тебе дают только бумажку. Узнай, можно ли с ней уже ездить
+~ drive, legal*, valid, can i, okay, ok + paper, this, meantime, now, until, real, drive, license, with, use
+= Can I drive with this piece of paper in the meantime?|А поки що можна їздити з цим папірцем?|А пока можно ездить с этой бумажкой?
+= Is this valid until the real one comes in the mail?|Це дійсне, поки не прийдуть справжні?|Это действительно, пока не придут настоящие?
+> A|freude|ja|Yep, it's a temporary. The plastic one comes in the mail. Next!|Так, це тимчасові. Пластикові надішлють поштою. Наступний!|Да, это временные. Пластиковые пришлют по почте. Следующий!
+% in the meantime — «а поки що»; meanwhile — «тим часом» десь-інде|in the meantime — «а пока»; meanwhile — «тем временем» где-то ещё
+
+M ssa|B2|amt|amtsbrief|A letter from Social Security|Лист із Social Security|Письмо из Social Security|I got a letter from Social Security,Social Security card,official letter,my name is misspelled,Social Security number,I don't understand this letter
+P A|male-adult-11|Mr. Delgado
+P B|female-alt-02|Ruth
+G There's an official letter in your mail with a scary red line on it. Your neighbor Ruth is over for tea.|У пошті офіційний лист зі страшною червоною смугою. Сусідка Рут саме зайшла на чай.|В почте официальное письмо со страшной красной полосой. Соседка Рут как раз зашла на чай.
+S Відкривати лячно, але треба. Розірви конверт|Открывать страшно, но надо. Разорви конверт
+~ open*, tear*, rip*, let, see + it, letter, envelope, this
+= Okay, I'm just going to rip it open.|Гаразд, просто розриваю конверт.|Ладно, просто разрываю конверт.
+= Here goes nothing. Let me tear this open.|Ну, була не була. Розриваю.|Ну, была не была. Разрываю.
+i an envelope
+> -|||The envelope rips right across the return address. Three pages fall out.|Конверт рветься просто по зворотній адресі. Випадають три сторінки.|Конверт рвётся прямо по обратному адресу. Выпадают три страницы.
+t papier
+% here goes nothing — «ну, була не була», коли починаєш лячне|here goes nothing — «ну, была не была», когда начинаешь страшное
+x throw, trash, toss, garbage|I'll just toss it in the trash.|Викину його в смітник, та й усе.|Выброшу его в мусор, и всё.
+> B|staunen|aufg|Honey, no! They never write just to say hello.|Серденько, ні! Вони не пишуть просто привітатися.|Солнышко, нет! Они не пишут просто поздороваться.
+S Три сторінки канцеляриту. Признайся Рут, що нічого не втямити|Три страницы канцелярита. Признайся Рут, что ничего не понять
+~ heads, sense, understand*, lost, follow*, get, idea
+= I can't make heads or tails of this.|Нічого не можу второпати.|Ничего не могу понять, хоть убей.
+= This makes no sense to me. What do they want?|Нічого не зрозуміло. Чого вони хочуть?|Ничего не понятно. Чего они хотят?
+> B|gruebeln|zeig|Give me my glasses. Here: your name doesn't match their records.|Дай-но окуляри. Ось: ім'я не збігається з їхніми даними.|Дай-ка очки. Вот: имя не совпадает с их данными.
+% heads or tails — ще й «орел чи решка» про монету|heads or tails — ещё и «орёл или решка» про монету
+S Подзвони туди: лист отримано, хочеш прийти й усе залагодити|Позвони туда: письмо получено, хочешь прийти и всё уладить
+~ letter + appointment, come in, set up, schedule, see, about, make, need, come, talk, got, from
+= Hi, I got a letter from you, and I'd like to set up an appointment.|Добрий день, прийшов ваш лист, хочу записатися на прийом.|Добрый день, пришло ваше письмо, хочу записаться на приём.
+= I'm calling about a letter. Can I come in this week?|Дзвоню щодо листа. Можна прийти цього тижня?|Звоню по поводу письма. Можно прийти на этой неделе?
+i a phone
+> A||notiz|I've got Thursday at ten fifteen. Bring the letter and your original documents.|Є четвер, десята п'ятнадцять. Візьміть лист і оригінали документів.|Есть четверг, десять пятнадцать. Возьмите письмо и оригиналы документов.
+t telefon
+% come in — прийти в установу; come over — зайти в гості|come in — прийти в учреждение; come over — зайти в гости
+x number + is, my|Hi! My Social Security number is...|Вітаю! Мій номер соцстрахування такий...|Здравствуйте! Мой номер соцстрахования такой...
+> B|angst|aufg|Hush! You read that number to nobody until you know who's asking.|Цить! Нікому не диктуй цей номер, поки не знаєш, хто питає.|Тише! Никому не диктуй этот номер, пока не знаешь, кто спрашивает.
+O buergeramt
+R A||Morning. Before you go through security, anything sharp in the bag?|Доброго ранку. Перед контролем: є в сумці щось гостре?|Доброе утро. Перед контролем: есть в сумке что-нибудь острое?
+S У сумці манікюрні ножички! Зізнайся і спитай, куди їх подіти|В сумке маникюрные ножницы! Признайся и спроси, куда их деть
+~ scissors, nail, sharp + leave, bag, put, should, okay, problem, car, do, have, take, them, allowed, can
+= I have tiny nail scissors in my bag. Should I leave them somewhere?|У сумці маленькі ножички для нігтів. Їх десь залишити?|В сумке маленькие ножнички для ногтей. Их где-то оставить?
+= Are nail scissors a problem? I can put them in the car.|Манікюрні ножички — це проблема? Можу віднести в машину.|Маникюрные ножницы — это проблема? Могу отнести в машину.
+> A|schmunzeln|zeig|Thanks for telling me. Car, please. I'll hold your spot.|Дякую, що сказали. Віднесіть у машину. Місце притримаю.|Спасибо, что сказали. Отнесите в машину. Место придержу.
+t schritte
+% scissors завжди в множині: these scissors, a pair of scissors|scissors всегда во множественном: these scissors, a pair of scissors
+x no, nothing|Nope, nothing sharp in there.|Ні, нічого гострого немає.|Нет, ничего острого нет.
+> A|gruebeln|kratz|Then the scanner and I are looking at a very pointy cookie.|Тоді ми зі сканером бачимо дуже гостре печиво.|Тогда мы со сканером видим очень острое печенье.
+S Тепер автомат на вході й віконце. Повідом, що ти за записом|Теперь автомат на входе и окошко. Сообщи, что ты по записи
+~ appointment, ten, quarter, meeting + have, here, checking, got, my, check
+= I'm checking in for my ten fifteen.|Відмічаюся, у мене на десяту п'ятнадцять.|Отмечаюсь, у меня на десять пятнадцать.
+= Hi, I have an appointment at a quarter past ten.|Доброго дня, у мене запис на чверть на одинадцяту.|Здравствуйте, у меня запись на четверть одиннадцатого.
+> A|freude|zeig|Got you. Window four. That's also me, we're short-staffed.|Бачу вас. Віконце чотири. Там теж я, людей бракує.|Вижу вас. Окошко четыре. Там тоже я, людей не хватает.
+t piep
+% my ten fifteen — «мій запис на 10:15»; слово appointment можна пропустити|my ten fifteen — «моя запись на 10:15»; слово appointment можно опустить
+S Покажи листа. У картці твоє прізвище з помилкою|Покажи письмо. В карточке твоя фамилия с ошибкой
+~ misspelled, typo, wrong, mistake, missing, spelled + name, letter, card, its, there, spelling, my
+= My last name is misspelled. It's missing an E.|Моє прізвище з помилкою. Бракує літери E.|Моя фамилия с ошибкой. Не хватает буквы E.
+= There's a typo in my last name on the card.|У картці одрук у моєму прізвищі.|В карточке опечатка в моей фамилии.
+> A|gruebeln|zeig|Ah, one letter. Somebody typed fast before lunch. Let's fix that.|А, одна літера. Хтось поспішав перед обідом. Зараз виправимо.|А, одна буква. Кто-то спешил перед обедом. Сейчас исправим.
+% typo — одрук; звучить як ТАЙпоу|typo — опечатка; звучит как ТАЙпоу
+x change + name|I want to change my name.|Хочу змінити ім'я.|Хочу сменить имя.
+> A|staunen|denk|To what? That's a court thing. Or do you mean there's an error?|На яке? Це через суд. Чи ви про помилку?|На какое? Это через суд. Или вы про ошибку?
+R A||I'll need to take your original passport to the back for a minute.|Мені треба на хвилинку забрати ваш паспорт, оригінал.|Мне нужно на минутку забрать ваш паспорт, оригинал.
+S Паспорт кудись несуть. Переконайся, що його повернуть|Паспорт куда-то уносят. Убедись, что его вернут
+~ back, return*, keep + get, give, passport, it, today, original, will, when, passport*, need
+= I'll get it back today, right?|Мені ж його сьогодні повернуть?|Мне же его сегодня вернут?
+= Sure, but when do I get my passport back?|Добре, а коли мені повернуть паспорт?|Хорошо, а когда мне вернут паспорт?
+> A|lachen|ja|Two minutes. I make a copy, I don't travel on it.|Дві хвилини. Я роблю копію, а не їду з ним у відпустку.|Две минуты. Я делаю копию, а не еду с ним в отпуск.
+% get back — отримати назад; get back to someone — відповісти комусь згодом|get back — получить назад; get back to someone — ответить кому-то позже
+x copy, copies|I only brought a copy.|Є лише копія.|Есть только копия.
+> A|muehe|nein|Then what's that little blue book? A copy won't fly here.|А що то за синя книжечка? Копія тут не пройде.|А что это за синяя книжечка? Копия тут не пройдёт.
+S Попроси якийсь папірець про те, що заяву прийнято|Попроси какую-нибудь бумажку о том, что заявление принято
+~ writing, receipt, proof, paper, something, confirmation + can, could, get, have, give, is
+= Could I get something in writing that you've received this?|Можна якийсь папірець, що ви це прийняли?|Можно какую-нибудь бумагу, что вы это приняли?
+= Can I have a receipt, just in case my boss asks?|Дасте довідку, якщо раптом роботодавець спитає?|Дадите справку, если вдруг работодатель спросит?
+> A|freude|geben|Smart move. Here's your receipt. The new card comes by mail.|Мудро. Ось довідка. Нова картка прийде поштою.|Мудро. Вот справка. Новая карточка придёт по почте.
+t drucker
+% just in case — «про всяк випадок»; in case of fire — «у разі пожежі»|just in case — «на всякий случай»; in case of fire — «в случае пожара»
+
+M apttour|B1|wohnen|maklerbuero|Touring an apartment|Огляд квартири|Осмотр квартиры|I'm looking for an apartment,rent an apartment,apartment tour,see the apartment,application fee,credit check
+P A|male-adult-04|Kyle
+G You found a one-bedroom online that you can almost afford. Kyle from the leasing office is going to show it to you.|В інтернеті знайшлася квартира з однією спальнею, майже по кишені. Кайл з орендного офісу її покаже.|В интернете нашлась квартира с одной спальней, почти по карману. Кайл из офиса аренды её покажет.
+S Ти на перегляд о другій. Повідом про це Кайла|Ты на просмотр в два. Сообщи об этом Кайлу
+~ showing, tour, two, see, look at + here, apartment, bedroom, oclock, place
+= Hi, I'm here for the two o'clock showing.|Вітаю, я на перегляд о другій.|Здравствуйте, я на просмотр в два часа.
+= I'm here to see the one-bedroom.|Я подивитися квартиру з однією спальнею.|Я посмотреть квартиру с одной спальней.
+> A|freude|wink|Awesome, right on time! I've got the keys. You're gonna love it.|Супер, саме вчасно! Ключі в мене. Вам сподобається.|Супер, как раз вовремя! Ключи у меня. Вам понравится.
+t schritte
+% one-bedroom — спальня плюс вітальня; studio — усе в одній кімнаті|one-bedroom — спальня плюс гостиная; studio — всё в одной комнате
+x buy|I'd like to buy an apartment.|Хочу купити квартиру.|Хочу купить квартиру.
+> A|lachen|kratz|Buy? Wow. We only do rentals, but I like your energy.|Купити? Ого. Ми лише здаємо, але настрій мені подобається.|Купить? Ого. Мы только сдаём, но настрой мне нравится.
+O leerewohnung
+R A||And this is the kitchen. Everything's basically brand new.|А це кухня. Усе практично нове.|А это кухня. Всё практически новое.
+S Перевір напір води, але спершу спитай дозволу|Проверь напор воды, но сначала спроси разрешения
+~ pressure, faucet, tap, run water, water on + mind, can, could, check, okay, let
+= Mind if I check the water pressure?|Не проти, якщо я перевірю напір?|Не против, если я проверю напор?
+= Can I turn on the faucet for a second?|Можна на секунду відкрити кран?|Можно на секунду открыть кран?
+i a kitchen
+> -|||The faucet coughs, spits something brown, then runs clear.|Кран кашляє, плюється чимось бурим, а далі тече чиста вода.|Кран кашляет, плюётся чем-то бурым, а потом течёт чистая вода.
+t wasser
+% faucet — кран в американській; у Британії кажуть tap|faucet — кран в американском; в Британии говорят tap
+x drink, glass, thirsty|Can I have a glass of water?|Можна склянку води?|Можно стакан воды?
+> A|staunen|schulter|I would, but there are no glasses. There's no anything, actually.|Та я б дав, але склянок немає. Тут узагалі нічого немає.|Да я бы дал, но стаканов нет. Тут вообще ничего нет.
+R A|angst|Don't mind that little rumble. It's hardly ever this loud.|Не зважайте на цей гул. Так голосно майже не буває.|Не обращайте внимания на этот гул. Так громко почти не бывает.
+S Щойно задвигтіли стіни! З'ясуй, що це й чи часто таке|Только что задрожали стены! Выясни, что это и часто ли так
+~ what, often, train, noise, always, night, loud, hear, every, that
+= Whoa, what was that? Does a train go by here?|Ого, що це? Тут поїзди ходять?|Ого, что это? Тут поезда ходят?
+= How often does that happen? At night, too?|І часто таке? Уночі теж?|И часто такое? Ночью тоже?
+> A|schmunzeln|kratz|Every twenty minutes. After a week you'll think it's the ocean.|Кожні двадцять хвилин. За тиждень здаватиметься, що це океан.|Каждые двадцать минут. Через неделю будет казаться, что это океан.
+% go by — проїжджати повз; часто пояснюють так і час: time goes by|go by — проезжать мимо; так же говорят о времени: time goes by
+S Квартира терпима. Уточни, що входить в оренду, а за що платити окремо|Квартира терпимая. Уточни, что входит в аренду, а за что платить отдельно
+~ includ*, utilities, cover*, top, separate*, extra + rent, what, are, is, pay
+= Are utilities included in the rent?|Комунальні входять в оренду?|Коммунальные входят в аренду?
+= What do I pay on top of the rent?|Що треба платити понад оренду?|Что нужно платить сверх аренды?
+> A||zeig|Water and trash are included. Electric and internet are on you.|Вода й сміття входять. Світло та інтернет — за ваш рахунок.|Вода и мусор входят. Свет и интернет — за ваш счёт.
+% be on you — «за твій рахунок»; It's on me — «я пригощаю»|be on you — «за твой счёт»; It's on me — «я угощаю»
+R A||So, to apply, it's a fifty-dollar application fee per adult.|Отже, щоб подати заявку, з кожного дорослого п'ятдесят доларів збору.|Итак, чтобы подать заявку, с каждого взрослого пятьдесят долларов сбора.
+S П'ятдесят доларів просто за заявку? Дізнайся, чи повернуть їх, якщо відмовлять|Пятьдесят долларов просто за заявку? Узнай, вернут ли их, если откажут
+~ refund*, back + fee*, get, it, that, fifty, money, dont, if, will
+= Is that fee refundable if I don't get the place?|Цей збір повернуть, якщо квартира дістанеться не мені?|Этот сбор вернут, если квартира достанется не мне?
+= If you turn me down, do I get the fifty back?|Якщо відмовите, п'ятдесят повернете?|Если откажете, пятьдесят вернёте?
+> A|trauer|nein|Sadly, no. It pays for the credit and background check.|На жаль, ні. Він іде на перевірку кредитної історії та біографії.|Увы, нет. Он идёт на проверку кредитной истории и биографии.
+% turn down — відмовити або зробити тихіше: turn the music down|turn down — отказать или сделать тише: turn the music down
+x cheap*, discount, less|Can I get a discount on the fee?|А знижка на збір буде?|А скидка на сбор будет?
+> A|lachen|schulter|I just show the place. The computer has never given a discount.|Я лише показую. Комп'ютер ще нікому знижки не дав.|Я только показываю. Компьютер ещё никому скидки не дал.
+R A||What's your credit score, roughly?|Який у вас приблизно кредитний рейтинг?|Какой у вас примерно кредитный рейтинг?
+S У тебе тут ще немає кредитної історії. Скажи це спокійно, без сорому|У тебя тут ещё нет кредитной истории. Скажи это спокойно, без стыда
+~ credit, score + new, yet, dont, no, havent, history, built, any, have, never, start*
+= I'm new to the country, so I don't have any credit yet.|Я в країні недавно, кредитної історії ще немає.|Я в стране недавно, кредитной истории ещё нет.
+= I haven't built up a credit history here yet.|Тут іще не накопичилася кредитна історія.|Тут ещё не накопилась кредитная история.
+> A|gruebeln|denk|Hmm. No credit is not bad credit. But the system won't like it.|Гм. Немає історії — ще не погана історія. Але системі це не сподобається.|Гм. Нет истории — ещё не плохая история. Но системе это не понравится.
+% build credit — «напрацьовувати» кредитну історію; credit card — інше|build credit — «нарабатывать» кредитную историю; credit card — другое
+x great, perfect, excellent|It's perfect, trust me.|Ідеальний, повірте.|Идеальный, поверьте.
+> A|schmunzeln|telefon|Cool! Let me just type that in and... huh. It can't find you.|Клас! Зараз введу і... хм. Вас не знаходить.|Класс! Сейчас введу и... хм. Вас не находит.
+S Запропонуй щось замість рейтингу: довідку про зарплату чи поручителя|Предложи что-то вместо рейтинга: справку о зарплате или поручителя
+~ pay stubs, stubs, cosigner, co signer, sign*, offer letter, letter, bigger, extra, employer
+= Would pay stubs and a letter from my employer help?|А допоможуть розрахункові листки й лист від роботодавця?|А помогут расчётные листки и письмо от работодателя?
+= I could get a co-signer, or pay a bigger deposit.|Можу знайти поручителя або дати більшу заставу.|Могу найти поручителя или дать больший залог.
+> A|freude|ja|Now we're talking! Send me those, and I'll walk it over to my manager.|Оце діло! Надішліть, і я особисто занесу менеджерці.|Вот это разговор! Пришлите, и я лично отнесу менеджеру.
+% pay stub — корінець із зарплатою й утриманнями; stub ще й корінець квитка|pay stub — корешок с зарплатой и удержаниями; stub ещё и корешок билета
+R A||Just so you know, three other people are seeing it today. Wanna sign now?|До речі, сьогодні ще троє дивляться. Підпишемо зараз?|Кстати, сегодня ещё трое смотрят. Подпишем сейчас?
+S Тебе квапять. Не піддавайся: візьми ніч на роздуми|Тебя торопят. Не поддавайся: возьми ночь на раздумья
+~ sleep on, think, tomorrow, night, rush*, time, need, call you, decide, need time, about it
+= I'd like to sleep on it. I'll let you know tomorrow.|Хочу переспати з цією думкою. Завтра повідомлю.|Хочу подумать до утра. Завтра сообщу.
+= I don't want to rush into anything. Give me one night.|Не хочу поспішати. Дайте мені одну ніч.|Не хочу спешить. Дайте мне одну ночь.
+> A|schmunzeln|ja|Fair enough. Sleep on it. Preferably with earplugs.|Слушно. Переспіть. Бажано з берушами.|Справедливо. Переспите. Желательно с берушами.
+% sleep on it — відкласти рішення до ранку; sleep in — довго спати|sleep on it — отложить решение до утра; sleep in — долго спать
+x where + sign|Where do I sign?|Де підписати?|Где подписать?
+> A|staunen|umseh|Seriously? You haven't even seen the bathroom. Take a breath.|Серйозно? Ви ще навіть ванної не бачили. Видихніть.|Серьёзно? Вы ещё даже ванную не видели. Выдохните.
+
+M walkthrough|B1|wohnen|leerewohnung|The move-in walk-through|Огляд перед заселенням|Осмотр перед заселением|I'm moving in,move-in inspection,walk-through,write down the damage,get my keys,security deposit
+P A|female-adult-17|Mrs. Kowalski
+G It's move-in day. If you don't write down every scratch now, it may come out of your security deposit later.|День заселення. Якщо зараз не записати кожну подряпину, потім можуть відняти із застави.|День заселения. Если сейчас не записать каждую царапину, потом могут вычесть из залога.
+R A|freude|Welcome home! Just sign the bottom, and the keys are yours.|З новосіллям! Підпишіть унизу, і ключі ваші.|С новосельем! Подпишите внизу, и ключи ваши.
+S Не підписуй наосліп: спершу обійдіть усе разом|Не подписывай вслепую: сначала обойдите всё вместе
+~ walk, look, go through, check, see, inspect*, look* + first, before, together, around, through, quick, the apartment, everything, place, i
+= Before I sign, could we walk through the place together?|Перш ніж підписати, обійдімо квартиру разом?|Прежде чем подписать, обойдём квартиру вместе?
+= I'd like to take a look around first.|Спершу хочу все оглянути.|Сначала хочу всё осмотреть.
+i a form
+> A|staunen|schulter|Oh, a careful one! All right, I brought comfortable shoes.|О, хтось тут уважний! Гаразд, я у зручному взутті.|О, кто-то тут внимательный! Ладно, я в удобной обуви.
+% walk through — пройтися по чомусь крок за кроком, і по квартирі, і по плану|walk through — пройтись по чему-то шаг за шагом, и по квартире, и по плану
+x sign + here, now|Sure, I'll sign it now.|Добре, підписую зараз.|Хорошо, подписываю сейчас.
+> A|gruebeln|denk|You sure? My last tenant paid for a scratch from nineteen ninety-eight.|Точно? Попередній мешканець заплатив за подряпину з дев'яносто восьмого.|Точно? Прошлый жилец заплатил за царапину с девяносто восьмого.
+S На підлозі довга подряпина. Покажи й попроси занести у бланк|На полу длинная царапина. Покажи и попроси занести в бланк
+~ scratch*, damage*, mark + write, note, put, down, form, add, here, there, on, photo*, picture*
+= There's a long scratch right here. Can we note that?|Тут довга подряпина. Занотуємо?|Тут длинная царапина. Запишем?
+= Could you write down this scratch on the floor?|Запишете цю подряпину на підлозі?|Запишете эту царапину на полу?
+i a floor
+> A|muehe|notiz|Floor, living room, one scratch. The dog's name was Tank, by the way.|Підлога, вітальня, одна подряпина. Собаку, до речі, звали Танк.|Пол, гостиная, одна царапина. Собаку, кстати, звали Танк.
+t papier
+% scratch — подряпина; dent — вм'ятина; stain — пляма; crack — тріщина|scratch — царапина; dent — вмятина; stain — пятно; crack — трещина
+x fix, repair, sand|I'll fix that scratch myself.|Залатаю цю подряпину власноруч.|Заделаю эту царапину своими руками.
+> A|schmunzeln|nein|Sweet of you, but don't pay for somebody else's dog.|Мило, але не платіть за чужого собаку.|Мило, но не платите за чужую собаку.
+S Клацаєш вимикачем, а нічого не відбувається. Поясни|Щёлкаешь выключателем, а ничего не происходит. Объясни
+~ switch*, light + nothing*, work*, anything, dead, doesnt, isnt, broken, not, turn*, on, off, nothing
+= I'm flipping the switch, and nothing's happening.|Клацаю вимикачем, і нічого.|Щёлкаю выключателем, и ничего.
+= This light switch doesn't do anything.|Цей вимикач ні на що не впливає.|Этот выключатель ни на что не влияет.
+i a light switch
+> A|gruebeln|umseh|Huh. We've been wondering for years what that one does.|Гм. Ми роками гадаємо, для чого він.|Гм. Мы годами гадаем, для чего он.
+t knopf
+% flip a switch — клацнути вимикачем; flip a coin — підкинути монету|flip a switch — щёлкнуть выключателем; flip a coin — подбросить монету
+S Дверцята духовки не зачиняються до кінця. Скажи про це|Дверца духовки не закрывается до конца. Скажи об этом
+~ oven, door, stove + close*, shut, way, loose, gap, broken, open, properly, doesnt, wont
+= The oven door won't close all the way.|Дверцята духовки не зачиняються до кінця.|Дверца духовки не закрывается до конца.
+= The door on this oven doesn't shut right.|Дверцята в цій духовці погано зачиняються.|Дверца у этой духовки плохо закрывается.
+i an oven
+> A|muehe|notiz|Give it a hip. No? Okay, I'll put in a work order.|Підштовхніть стегном. Ні? Гаразд, оформлю заявку на ремонт.|Подтолкните бедром. Нет? Ладно, оформлю заявку на ремонт.
+t tuer
+% all the way — «до кінця, повністю»: all the way up, all the way home|all the way — «до конца, полностью»: all the way up, all the way home
+x new + oven|I want a brand new oven.|Хочу зовсім нову духовку.|Хочу совсем новую духовку.
+> A|lachen|nein|And I want a beach house. Let's start with the door.|А я хочу будинок біля моря. Почнімо з дверцят.|А я хочу домик у моря. Начнём с дверцы.
+S Вікно намертво застрягло. Поклич на поміч|Окно намертво застряло. Позови на помощь
+~ window, it + stuck, budge, open, move, jammed, doesnt, cant, wont, closed, help
+= The window's stuck. It won't budge.|Вікно заклинило. Ані руш.|Окно заклинило. Ни с места.
+= I can't get this window open. Can you give me a hand?|Не можу відчинити вікно. Допоможете?|Не могу открыть окно. Поможете?
+i a window
+> A|muehe||Push, I'll pull! There. They painted it shut, the geniuses.|Штовхайте, а я тягну! Ось. Його зафарбували разом із рамою, генії.|Толкайте, а я тяну! Вот. Его закрасили вместе с рамой, гении.
+t glas
+% won't budge — «ані з місця»; will/won't описує впертість речей|won't budge — «ни с места»; will/won't передаёт упрямство вещей
+x break, kick, hammer|Should I just break it?|Може, просто розбити?|Может, просто разбить?
+> A|angst|aufg|Not on day one! Usually people wait at least a month.|Не в перший же день! Зазвичай чекають хоча б місяць.|Не в первый же день! Обычно ждут хотя бы месяц.
+S Зафіксуй усе ще й на телефон|Зафиксируй всё ещё и на телефон
+~ picture*, photo*, video, snap*, film*
+= Let me snap a few pictures, just for the record.|Зроблю кілька фото, щоб було зафіксовано.|Сделаю пару фото, чтобы было зафиксировано.
+= I'm going to take a quick video of every room.|Зніму коротке відео кожної кімнати.|Сниму короткое видео каждой комнаты.
+> A|schmunzeln|ja|Go ahead. Just not me, I haven't done my hair.|Прошу. Лише не мене, я без зачіски.|Пожалуйста. Только не меня, я без причёски.
+% for the record — «для протоколу», а не «для рекорду»|for the record — «для протокола», а не «для рекорда»
+R A||That stain on the ceiling? That's normal wear and tear. No need to write it.|Пляма на стелі? Це звичайний знос. Писати не треба.|Пятно на потолке? Это обычный износ. Писать не надо.
+S Вона відмахується. М'яко, але твердо наполягай на записі|Она отмахивается. Мягко, но твёрдо настаивай на записи
+~ form, writing, written, write, down, list* + feel, rather, still, prefer, would, like
+= I'd feel better if it was on the form.|Мені було б спокійніше, якби це було в бланку.|Мне было бы спокойнее, если бы это было в бланке.
+= I'd still like to have it in writing, if you don't mind.|І все ж хочу, щоб це було записано, якщо ви не проти.|И всё же хочу, чтобы это было записано, если вы не против.
+> A|muehe|notiz|Fine, fine. One stain, shaped like Florida.|Добре, добре. Одна пляма у формі Флориди.|Ладно, ладно. Одно пятно в форме Флориды.
+% wear and tear — природний знос; за нього заставу не віднімають|wear and tear — естественный износ; за него залог не вычитают
+x lying, liar, lie|You're lying to me.|Ви мені брешете.|Вы мне врёте.
+> A|wut|staub|Excuse me? Twenty years, and nobody ever... Try that again, politely.|Перепрошую? Двадцять років, і ніхто ніколи... Ану ще раз, чемно.|Простите? Двадцать лет, и никто никогда... Ну-ка ещё раз, вежливо.
+S Тобі дають один ключ. А поштова скринька? А запасний?|Тебе дают один ключ. А почтовый ящик? А запасной?
+~ key*, spare, copy + mailbox, spare, another, second, extra, one, have, can, need, get
+= Is there a key for the mailbox, too?|А ключ від поштової скриньки є?|А ключ от почтового ящика есть?
+= Could I get a spare key?|Можна запасний ключ?|Можно запасной ключ?
+i a key
+> A|freude|geben|Good catch. Here's the little one. Welcome to the building, neighbor!|Влучно. Ось маленький. Ласкаво просимо в наш дім!|Точно. Вот маленький. Добро пожаловать в наш дом!
+t schloss
+% good catch — «добре, що помітили»; хвалять за уважність|good catch — «хорошо, что заметили»; хвалят за внимательность
+
+M noheat|B1|wohnen|wohnung|The heat is out|Немає опалення|Нет отопления|My heat isn't working,no heat,call maintenance,call the landlord,it's freezing in here,the radiator is cold
+P A|female-adult-08|Tasha
+P B|male-adult-10|Ray
+G It's January, and you woke up wearing a hat. Your apartment is freezing.|Січень, і ви прокинулися в шапці. У квартирі страшний холод.|Январь, и вы проснулись в шапке. В квартире страшный холод.
+S Помацай батарею й скажи, яка вона|Потрогай батарею и скажи, какая она
+~ radiator*, heater*, it, its, heat + cold, ice, freezing, stone, frozen
+= The radiator's ice cold.|Батарея холодна, як лід.|Батарея холодная, как лёд.
+= Brr, the heater is stone cold.|Брр, батарея зовсім крижана.|Брр, батарея совсем ледяная.
+i heating
+> -|||You touch it and pull your hand right back. The cat gives you an accusing look.|Торкаєтеся й одразу відсмикуєте руку. Кіт дивиться з докором.|Касаетесь и сразу отдёргиваете руку. Кот смотрит с укором.
+% ice cold — крижаний; cold as ice — те саме, але поетичніше|ice cold — ледяной; cold as ice — то же, но поэтичнее
+x hot, warm, burn*|Ouch, it's burning hot!|Ой, пече!|Ой, жжётся!
+> -|||The cat, wrapped in your scarf, disagrees.|Кіт, загорнутий у ваш шарф, із цим не згоден.|Кот, завёрнутый в ваш шарф, с этим не согласен.
+S Може, справа в термостаті? Викрути його якомога вище|Может, дело в термостате? Выкрути его как можно выше
+~ crank*, turn*, set*, thermostat, make, put, warm*, heat + up, thermostat, higher, max, temperature, warm*, heat, on, hot
+= Let me crank up the thermostat.|Викручу термостат на повну.|Выкручу термостат на полную.
+= I'm turning the heat all the way up.|Ставлю опалення на максимум.|Ставлю отопление на максимум.
+> -|||Click. Nothing. Somewhere deep in the wall, a pipe burps.|Клац. Нічого. Десь у стіні булькає труба.|Щёлк. Ничего. Где-то в стене булькает труба.
+t knopf
+% crank up — викрутити на повну: тепло, музику, гучність|crank up — выкрутить на полную: тепло, музыку, громкость
+S Дзвони в аварійну службу будинку. Назвися квартирою й скажи, що сталося|Звони в аварийную службу дома. Назови квартиру и скажи, что случилось
+~ heat*, radiator*, cold + out, work*, no, off, broke*, quit, working, isnt, broken, doesnt, not, apartment
+= Hi, I'm in apartment three B, and my heat's out.|Вітаю, квартира три B, у мене немає опалення.|Здравствуйте, квартира три B, у меня нет отопления.
+= I'm calling from three B. The heating isn't working.|Дзвоню з три B. Опалення не працює.|Звоню из три B. Отопление не работает.
+> A||telefon|Maintenance, this is Tasha. How long has it been out?|Технічна служба, Таша. Як давно його немає?|Техническая служба, Таша. Как давно его нет?
+t telefon
+% the heat's out — вимкнулося, не працює; out так само про світло й інтернет|the heat's out — отключилось; out так же про свет и интернет
+x fire, police, emergency|Help, it's an emergency! Send the fire department!|Рятуйте, аварія! Шліть пожежників!|Спасите, авария! Шлите пожарных!
+> A|staunen|staub|Is something burning? No? Then breathe, and tell me what's broken.|Щось горить? Ні? Тоді видихніть і скажіть, що зламалося.|Что-то горит? Нет? Тогда выдохните и скажите, что сломалось.
+S Поясни, відколи так і наскільки холодно|Объясни, с каких пор так и насколько холодно
+~ since, last night, hours, morning, yesterday, breath, days, day, night, cold
+= Since last night. I can see my own breath.|З учорашнього вечора. Уже пара з рота йде.|Со вчерашнего вечера. Уже пар изо рта идёт.
+= It went off yesterday, and it's fifty degrees in here.|Вимкнулося вчора, і тут уже десять градусів.|Отключилось вчера, и тут уже десять градусов.
+> A|gruebeln|notiz|Ooh. Okay. I can get somebody out there Thursday.|Ой. Так. Можу прислати когось у четвер.|Ой. Так. Могу прислать кого-нибудь в четверг.
+% fifty degrees — за Фаренгейтом, тобто десь десять за Цельсієм|fifty degrees — по Фаренгейту, то есть около десяти по Цельсию
+S Четвер — аж за три дні! Наполягай: треба сьогодні|Четверг — только через три дня! Настаивай: нужно сегодня
+~ today, sooner, earlier, thursday, tonight + wait, work, sooner, someone, somebody, need, can, come, no
+= I can't wait till Thursday. I need someone today.|До четверга не дочекаюся. Мені треба сьогодні.|До четверга не дотяну. Мне нужно сегодня.
+= Thursday won't work. Is there anyone who could come sooner?|Четвер не підходить. Хтось може прийти раніше?|Четверг не подходит. Кто-нибудь может прийти раньше?
+> A|muehe|telefon|You're right, no heat in January is a priority. Ray can swing by at noon.|Ваша правда, без тепла в січні — це терміново. Рей заскочить опівдні.|Вы правы, без тепла в январе — это срочно. Рэй заскочит в полдень.
+% swing by — заскочити дорогою, ненадовго|swing by — заскочить по пути, ненадолго
+x okay, fine, sure|Okay, Thursday's fine.|Гаразд, хай буде четвер.|Ладно, пусть будет четверг.
+> -|||You picture three nights in a hat. The cat stares at you. Speak up!|Уявляєте три ночі в шапці. Кіт пильно дивиться. Не мовчіть!|Представляете три ночи в шапке. Кот пристально смотрит. Не молчите!
+R A||If you're not home, can he let himself in?|Якщо вас не буде вдома, можна йому самому зайти?|Если вас не будет дома, можно ему самому зайти?
+S Дозволь увійти, але хай спочатку постукає: у тебе кіт-утікач|Разреши войти, но пусть сначала постучит: у тебя кот-беглец
+~ knock, cat, let, come in, door + first, but, out, please, careful, sure
+= Sure, but please have him knock first.|Так, але хай спершу постукає.|Да, но пусть сначала постучит.
+= That's fine, just don't let the cat out.|Можна, лише не випустіть кота.|Можно, только не выпустите кота.
+> A|lachen|notiz|Knock first, beware of cat. Got it.|Постукати, обережно, кіт. Записано.|Постучать, осторожно, кот. Записано.
+% let in — впустити; let out — випустити; let down — підвести|let in — впустить; let out — выпустить; let down — подвести
+S До полудня ще замерзнути можна. Попроси щось для обігріву на цей час|До полудня ещё замёрзнуть можно. Попроси что-нибудь для обогрева на это время
+~ space heater, portable, heater, heaters, blanket* + borrow, lend, until, have, spare, loan
+= Do you have a space heater I could borrow until then?|Є обігрівач, щоб позичити до того часу?|Есть обогреватель, чтобы одолжить до того времени?
+= Could somebody lend me a portable heater?|Хтось може позичити мені переносний обігрівач?|Кто-нибудь может одолжить мне переносной обогреватель?
+> A|freude|ja|There's one in the office. Keep it away from the curtains, okay?|Один є в офісі. Лише тримайте подалі від штор, гаразд?|Один есть в офисе. Только держите подальше от штор, ладно?
+% space heater гріє простір, а не космос|space heater греет помещение, а не космос
+x hotel|Will you pay for a hotel?|Ви оплатите готель?|Вы оплатите гостиницу?
+> A|staunen|denk|For one morning? Nice try. I might have something with a plug, though.|На один ранок? Гарна спроба. Але щось із вилкою може знайтися.|На одно утро? Хорошая попытка. Но что-то с вилкой может найтись.
+R B|stolz|All done! Just some air in the line. Mind if I take off?|Готово! Просто повітря в трубах. Можна йти?|Готово! Просто воздух в трубах. Можно идти?
+S Не відпускай Рея, поки не стане справді тепло|Не отпускай Рэя, пока не станет правда тепло
+~ make sure, check, wait, warm*, heating, before, stay, minute
+= Before you go, can we make sure it's actually warming up?|Перш ніж підете, перевірмо, чи воно справді гріє?|Прежде чем уйдёте, проверим, правда ли оно греет?
+= Could you wait a minute until it gets warm?|Зачекаєте хвилинку, доки нагріється?|Подождёте минутку, пока нагреется?
+> B|schmunzeln|ja|Smart. Feel that? Toasty. The cat already claimed the spot.|Мудро. Відчуваєте? Теплесенько. Кіт уже зайняв місце.|Мудро. Чувствуете? Теплынь. Кот уже занял место.
+t wasser
+% take off — піти; літак злетіти; зняти одяг|take off — уйти; о самолёте — взлететь; снять одежду
+
+M mailpackage|A2|einkauf|post|Mailing a package|Відправляємо посилку|Отправляем посылку|I want to mail a package,send a package,go to the post office,ship this box,mail a gift,tracking number
+P A|male-adult-13|Mr. Okafor
+P B|female-alt-03|Dottie
+G Your friend in Chicago has a birthday next week. The gift is packed, but the box won't stay shut.|У друга в Чикаго наступного тижня день народження. Подарунок запаковано, але коробка не тримається купи.|У друга в Чикаго на следующей неделе день рождения. Подарок упакован, но коробка не держится.
+S Дві черги, нічого не підписано. Уточни в жінки, чи тут відправляють|Две очереди, ничего не подписано. Уточни у женщины, здесь ли отправляют
+~ line, right, place, end + mail*, send*, ship*, packages, pickup, drop*, package*, box*, pick up, is
+= Is this the line for mailing packages?|Це черга, щоб відправити посилку?|Это очередь, чтобы отправить посылку?
+= Is this line for sending things, or just for pickup?|Тут відправляють чи лише забирають?|Здесь отправляют или только забирают?
+> B|freude|ja|Sure is, sweetie. I come for the stamps and stay for the drama.|Так, золотце. Я приходжу по марки, а лишаюся заради видовища.|Да, золотце. Я прихожу за марками, а остаюсь ради зрелища.
+% line — черга в американській, queue — у британській|line — очередь в американском, queue — в британском
+S Коробка розкривається. Попроси в працівника скотч|Коробка раскрывается. Попроси у сотрудника скотч
+~ tape + have, borrow, use, some, sell, any, got, need, please, little
+= Do you have any tape I could use?|У вас є скотч, щоб заклеїти?|У вас есть скотч, чтобы заклеить?
+= Could I borrow some tape? My box keeps popping open.|Позичите скотч? Коробка весь час розкривається.|Одолжите скотч? Коробка всё время раскрывается.
+i tape
+> A||schulter|We sell it, three ninety-nine a roll. Or ask Dottie, she carries everything.|Ми його продаємо, три дев'яносто дев'ять за рулон. Або спитайте Дотті, у неї все є.|Мы его продаём, три девяносто девять за рулон. Или спросите Дотти, у неё всё есть.
+% keep popping open — «весь час розкривається»: keep + дієслово з -ing|keep popping open — «всё время раскрывается»: keep + глагол с -ing
+x glue, string, gum|I'll close it with gum.|Заліплю жуйкою.|Заклею жвачкой.
+> B|lachen|aufg|Oh honey, no. Here, take my tape. I never leave home without it.|Ой, ні, серденько. Ось мій скотч. Без нього я з дому не виходжу.|Ой, нет, солнышко. Вот мой скотч. Без него я из дома не выхожу.
+S Заклей коробку як слід, щоб доїхала|Заклей коробку как следует, чтобы доехала
+~ tape, taping, seal*, wrap*, clos*, put* + box, it, up, shut, edges, down, tape, with
+= I'm taping it up nice and tight.|Заклеюю міцно-міцно.|Заклеиваю крепко-накрепко.
+= Let me seal the box and tape down the edges.|Запечатаю коробку й проклею краї.|Запечатаю коробку и проклею края.
+i a box
+> -|||The tape screeches so loudly that the whole line looks up.|Скотч так верещить, що озирається вся черга.|Скотч так визжит, что оборачивается вся очередь.
+t papier
+% nice and tight — «добренько і туго»; nice and підсилює|nice and tight — «как следует, туго»; nice and усиливает
+R A||Next! Where's this guy headed?|Наступний! І куди цей красень прямує?|Следующий! И куда этот красавец едет?
+S «Красень» — це коробка. Повідом, куди вона має прибути|«Красавец» — это коробка. Сообщи, куда она должна прибыть
+~ chicago + going, headed, send*, mail*, ship*, get, to, it, please, by, arrive, for
+= It's going to Chicago.|Їде до Чикаго.|Едет в Чикаго.
+= I need to get this to Chicago by next Friday.|Треба, щоб це було в Чикаго до наступної п'ятниці.|Нужно, чтобы это было в Чикаго к следующей пятнице.
+i a counter
+> A||wart|Anything fragile, liquid, or perishable? Any batteries?|Є щось крихке, рідке чи швидкопсувне? Батарейки?|Есть что-то хрупкое, жидкое или скоропортящееся? Батарейки?
+% headed — «прямує»: Where are you headed? — Куди прямуєш?|headed — «направляется»: Where are you headed? — Куда направляешься?
+x im, me, vacation + going, flying|I'm not going anywhere.|Я нікуди не їду.|Я никуда не еду.
+> A|lachen|zeig|Not you! The box. The box is going somewhere.|Та не ви! Коробка. Коробка кудись їде.|Да не вы! Коробка. Коробка куда-то едет.
+S Усередині парфуми! Зізнайся і спитай, чи так можна|Внутри духи! Признайся и спроси, можно ли так
+~ perfume, liquid, fragrance + is, there, theres, okay, problem, allowed, can, have, bring, yes, just
+= There's a bottle of perfume in there. Is that a problem?|Там флакон парфумів. Це проблема?|Там флакон духов. Это проблема?
+= It has perfume in it. Is that allowed?|Там парфуми. Так можна?|Там духи. Так можно?
+> A|gruebeln|zeig|Good thing you told me. It has to go by ground, no planes.|Добре, що сказали. Тоді лише наземним транспортом, без літака.|Хорошо, что сказали. Тогда только наземным транспортом, без самолёта.
+% by ground — наземною доставкою; by air — літаком|by ground — наземной доставкой; by air — самолётом
+x no, nothing, nope|Nope, nothing like that.|Ні, нічого такого.|Нет, ничего такого.
+> A|schmunzeln|kratz|Funny, my whole counter smells like roses. Want to try again?|Дивно, у мене вся стійка пахне трояндами. Ще раз?|Странно, у меня вся стойка пахнет розами. Ещё раз?
+S Є кілька способів доставки. Тобі аби дешевше, але вчасно|Есть несколько способов доставки. Тебе бы подешевле, но вовремя
+~ cheap*, least, expensive, price, cost, much
+= What's the cheapest way to get it there on time?|Як найдешевше, щоб прийшло вчасно?|Как дешевле всего, чтобы пришло вовремя?
+= Is there anything less expensive?|Є щось дешевше?|Есть что-нибудь дешевле?
+> A||zeig|Ground, eleven fifty. Except, look at the scale. You're one ounce over.|Наземна, одинадцять п'ятдесят. Але гляньте на ваги. Одна унція зайва.|Наземная, одиннадцать пятьдесят. Но взгляните на весы. Одна унция лишняя.
+% on time — точно вчасно; in time — устигнути, доки не пізно|on time — точно вовремя; in time — успеть, пока не поздно
+S Зайва унція коштує грошей! Запропонуй щось вийняти|Лишняя унция стоит денег! Предложи что-нибудь вынуть
+~ take, pull, leave, without, remove, lose + out, card, socks, something, chocolate*
+= What if I take out the socks?|А якщо вийняти шкарпетки?|А если вынуть носки?
+= Let me pull something out real quick.|Зараз швиденько щось витягну.|Сейчас быстренько что-нибудь вытащу.
+i a scale
+> B|lachen|klatsch|Leave the socks, eat the chocolate! Problem solved.|Шкарпетки лишіть, шоколад з'їжте! І все вирішено.|Носки оставьте, шоколад съешьте! И всё решено.
+% ounce — приблизно двадцять вісім грамів; у фунті їх шістнадцять|ounce — примерно двадцать восемь граммов; в фунте их шестнадцать
+x scale, broken, wrong|Your scale is broken.|У вас ваги зламані.|У вас весы сломаны.
+> A|schmunzeln|nein|That's what everybody says in January. The scale is fine.|Так усі в січні кажуть. Ваги справні.|Так все в январе говорят. Весы исправны.
+R A||There's no zip code on here.|Тут немає поштового індексу.|Тут нет почтового индекса.
+S Індексу ти не пам'ятаєш. Попроси пошукати|Индекса ты не помнишь. Попроси поискать
+~ zip, it, code, zipcode, number + look, find, check, search, know, forgot, remember, have, second
+= I don't know the zip by heart. Could you look it up?|Індексу напам'ять не знаю. Подивитеся?|Индекс наизусть не знаю. Посмотрите?
+= Hang on, let me find the zip code on my phone.|Секунду, знайду індекс у телефоні.|Секунду, найду индекс в телефоне.
+> A|freude|notiz|Got it. That'll be eleven fifty. Tracking's on the receipt.|Є. З вас одинадцять п'ятдесят. Номер відстеження на чеку.|Есть. С вас одиннадцать пятьдесят. Номер отслеживания на чеке.
+t piep
+% look up — знайти в довіднику чи мережі; look for — шукати загублене|look up — найти в справочнике или сети; look for — искать потерянное
+
+M porchpirate|B1|leute|treppenhaus|The package that wasn't there|Посилка, якої немає|Посылка, которой нет|My package is missing,it says delivered,somebody stole my package,porch pirates,ask my neighbor,where is my package
+P A|female-adult-05|Priya
+P B|male-alt-03|Mr. Novak
+G Your phone says: Delivered, two fifteen p.m. But there's nothing outside your door.|Телефон пише: «Доставлено о чотирнадцятій п'ятнадцять». Але під дверима порожньо.|Телефон пишет: «Доставлено в четырнадцать пятнадцать». Но под дверью пусто.
+S Роззирнися й скажи вголос, що не так|Осмотрись и скажи вслух, что не так
+~ says, phone, app, delivered, package*, box* + nothing, here, gone, where, no, see, find, dont, isnt, not, cant
+= It says delivered, but there's nothing here.|Пише «доставлено», але тут нічого немає.|Пишет «доставлено», но тут ничего нет.
+= My phone says it was delivered. So where is it?|У телефоні «доставлено». То де ж вона?|В телефоне «доставлено». Так где же она?
+i a doormat
+> -|||The doormat says Welcome. It has nothing else to add.|На килимку написано Welcome. Більше йому нема чого додати.|На коврике написано Welcome. Больше ему нечего добавить.
+% It says — «там написано»: The sign says no parking|It says — «там написано»: The sign says no parking
+S Може, кур'єр її десь сховав? Зазирни за дитячий візочок|Может, курьер её где-то спрятал? Загляни за детскую коляску
+~ look*, check*, peek, see + behind, stroller, under, around, it, there, maybe
+= Let me check behind the stroller.|Гляну за візочком.|Гляну за коляской.
+= I'll take a peek behind that stroller.|Зазирну отам, за візочок.|Загляну вон туда, за коляску.
+i a stroller
+> -|||One pacifier, one sad glove, no package.|Одна соска, одна сумна рукавичка, посилки немає.|Одна соска, одна грустная перчатка, посылки нет.
+% take a peek — глянути краєм ока; peek і peak звучать однаково|take a peek — взглянуть краем глаза; peek и peak звучат одинаково
+x take, borrow, move + stroller|I'll take the stroller instead.|Тоді візьму візочок.|Тогда возьму коляску.
+> A|staunen|aufg|Um, hi? That one comes with my baby.|Е, вітаю? Він іде в комплекті з моїм малюком.|Э, здравствуйте? Она идёт в комплекте с моим малышом.
+S З дверей виглядає сусідка Прія. Поцікався, чи не бачила вона коробки|Из двери выглядывает соседка Прия. Поинтересуйся, не видела ли она коробку
+~ happen, seen, see, notice*, saw, find, looking + package, box, it, anything, my
+= Hey, did you happen to see a package out here?|Привіт, ти, бува, не бачила тут посилки?|Привет, ты случайно не видела тут посылку?
+= Have you seen a box with my name on it?|Не бачила коробки з моїм ім'ям?|Не видела коробку с моим именем?
+> A|gruebeln|kratz|No, but porch pirates hit the building next door last week.|Ні, але минулого тижня в сусідньому будинку крали посилки з-під дверей.|Нет, но на прошлой неделе в соседнем доме воровали посылки из-под дверей.
+% did you happen to — «ти, бува, не…», м'який спосіб спитати|did you happen to — «ты случайно не…», мягкий способ спросить
+x you + stole, took, take, steal|Did you take my package?|Це ти взяла мою посилку?|Это ты взяла мою посылку?
+> A|aerger|staub|Wow. Good afternoon to you, too, neighbor.|Ого. І тобі добрий день.|Ого. И тебе добрый день.
+S Прія лякає злодіями. Попроси її глянути разом на фото від кур'єра|Прия пугает ворами. Попроси её взглянуть вместе на фото от курьера
+~ picture, photo + look, see, take, driver, delivery, show*, check, you, have, here, can, of
+= Hold on, the driver took a picture. Take a look.|Стривай, кур'єр зробив фото. Глянь.|Погоди, курьер сделал фото. Взгляни.
+= Can you look at this delivery photo with me?|Глянеш зі мною на фото доставки?|Глянешь со мной на фото доставки?
+> A|staunen|zeig|Wait. That's a plaid doormat. Yours isn't plaid!|Стривай. Тут килимок у клітинку. А твій не в клітинку!|Погоди. Тут коврик в клетку. А твой не в клетку!
+t telefon
+% take a picture — зробити фото; make a picture так не кажуть|take a picture — сделать фото; make a picture так не говорят
+S Отже, це чужі двері! Назви помилку кур'єра|Значит, это чужая дверь! Назови ошибку курьера
+~ wrong, different, another, not, isnt, somebody + door, apartment, floor, address, doormat, mine
+= They left it at the wrong door!|Її залишили не під тими дверима!|Её оставили не под той дверью!
+= That's not my doormat. It's a different apartment.|Це не мій килимок. Це інша квартира.|Это не мой коврик. Это другая квартира.
+> A|lachen|klatsch|Plaid means Mr. Novak, third floor. He also wears it.|Клітинка — це пан Новак, третій поверх. Він її ще й носить.|Клетка — это мистер Новак, третий этаж. Он её ещё и носит.
+% at the door — біля дверей; in the doorway — у самому отворі|at the door — у двери; in the doorway — в самом проёме
+S Третій поверх, картатий килимок. Подзвони у двері|Третий этаж, клетчатый коврик. Позвони в дверь
+~ ring*, press*, push*, knock* + doorbell, bell, door, his, neighbor*, mr, at
+= I'm ringing his doorbell.|Дзвоню йому у двері.|Звоню ему в дверь.
+= Let me knock on his door.|Постукаю йому у двері.|Постучу ему в дверь.
+i a doorbell
+> B|freude|wink|Coming, coming! These slippers only have one gear.|Іду, іду! У цих капців лише одна швидкість.|Иду, иду! У этих тапок только одна скорость.
+t klingel
+% ring the bell — натиснути дзвінок; call — подзвонити телефоном|ring the bell — нажать на звонок; call — позвонить по телефону
+x call*|I'll call him.|Подзвоню йому.|Позвоню ему.
+> -|||You don't have his number. But the button by the door is right there.|Його номера у вас немає. Зате кнопка просто біля дверей.|Его номера у вас нет. Зато кнопка прямо у двери.
+S Делікатно поясни панові Новаку, що твоя посилка, певно, в нього|Деликатно объясни мистеру Новаку, что твоя посылка, видимо, у него
+~ package, box, delivery + mistake, accident, might, may, think, wrong, ended, is, have, got, came, here, get, my
+= Hi, I think my package ended up here by mistake.|Добрий день, моя посилка, здається, випадково потрапила до вас.|Добрый день, моя посылка, кажется, случайно попала к вам.
+= Sorry to bother you. You might have my box.|Вибачте за клопіт. Моя коробка, можливо, у вас.|Извините за беспокойство. Моя коробка, возможно, у вас.
+> B|staunen|kratz|Oh dear. I opened it. I thought my daughter sent me yoga pants.|Ой лишенько. Я її відкрив. Думав, донька прислала легінси для йоги.|Ой-ой. Я её открыл. Думал, дочка прислала легинсы для йоги.
+% end up — зрештою опинитися десь, не за планом|end up — в итоге оказаться где-то, не по плану
+x police, thief, stole*|Give it back or I'll call the police!|Віддайте, бо викличу поліцію!|Отдайте, а то вызову полицию!
+> B|angst|nervoes|The police? For yoga pants? I'm eighty-one!|Поліцію? Через легінси? Мені вісімдесят один!|Полицию? Из-за легинсов? Мне восемьдесят один!
+S Йому дуже ніяково. Заспокой, що нічого страшного|Ему очень неловко. Успокой, что ничего страшного
+~ worr*, happens, problem, fine, okay, big deal, sweat
+= No worries, it happens to everybody.|Нічого страшного, з усіма буває.|Ничего страшного, со всеми бывает.
+= Don't sweat it, it's no big deal.|Не переймайтеся, це дрібниця.|Не переживайте, это мелочь.
+> B|freude|geben|You're a good egg. Here, and take some plum cake.|Золота ви людина. Ось, і візьміть сливового пирога.|Золотой вы человек. Вот, и возьмите сливового пирога.
+% don't sweat it — «не парся», по-сусідськи; у листах не пишуть|don't sweat it — «не парься», по-соседски; в письмах не пишут
+
+M cancelgym|B2|geld|gym|Canceling the gym|Скасовуємо спортзал|Отменяем спортзал|I want to cancel my membership,cancel my subscription,quit the gym,cancel gym membership,stop paying,close my account
+P A|male-adult-02|Tanner
+G You've been to the gym twice in eight months, and one of those times was to use the bathroom. Time to cancel.|За вісім місяців ви були в залі двічі, і раз лише заради туалету. Час скасувати абонемент.|За восемь месяцев вы были в зале дважды, и раз только ради туалета. Пора отменять абонемент.
+R A|freude|Hey, champ! Long time no see! Ready to crush it?|Привіт, чемпіоне! Скільки літ, скільки зим! Готові викластися на повну?|Привет, чемпион! Сколько лет, сколько зим! Готовы выложиться на полную?
+S Не дай себе збити: одразу кажи, що хочеш припинити членство|Не дай себя сбить: сразу говори, что хочешь прекратить членство
+~ cancel*, quit, end + membership, account, it, today, gym, my, please, i, contract
+= Actually, I'm here to cancel my membership.|Взагалі-то я скасувати абонемент.|Вообще-то я отменить абонемент.
+= I'd like to cancel, and I'd like to do it today.|Хочу скасувати, і саме сьогодні.|Хочу отменить, и именно сегодня.
+> A|trauer|traurig|Aw, man. Breaking my heart. Can I ask why?|Ох. Ви краєте мені серце. А чому, якщо не секрет?|Ох. Вы разбиваете мне сердце. А почему, если не секрет?
+% membership — членство, абонемент; subscription — підписка на сервіс чи журнал|membership — членство, абонемент; subscription — подписка на сервис или журнал
+x crush, ready, workout, work out|Sure, let me squeeze in a quick workout.|Так, ну хоч трохи потренуюся.|Да, ну хоть немного потренируюсь.
+> -|||Four minutes on the treadmill. You're still a member, and now you're sweaty.|Чотири хвилини на доріжці. Абонемент досі діє, а ви ще й спітніли.|Четыре минуты на дорожке. Абонемент всё ещё действует, а вы ещё и вспотели.
+S Дай коротку чесну причину: ти сюди просто не доходиш|Дай короткую честную причину: ты сюда просто не доходишь
+~ use, using, get around, time, never, come, hardly, barely, moving
+= Honestly, I never get around to coming.|Чесно, ніяк не доходять руки, точніше ноги.|Честно, никак не доходят руки, точнее ноги.
+= I just don't use it enough to justify the price.|Користуюся так рідко, що воно того не варте.|Пользуюсь так редко, что оно того не стоит.
+> A|freude|zeig|I hear you! So how about this: one month free, on me.|Розумію! Тоді так: місяць безкоштовно, від мене.|Понимаю! Тогда так: месяц бесплатно, от меня.
+% get around to — нарешті знайти час на відкладене|get around to — наконец найти время на отложенное
+S Безкоштовний місяць — це гачок. Подякуй і стій на своєму|Бесплатный месяц — это крючок. Поблагодари и стой на своём
+~ mind, appreciate, thanks, thank, no, decided, but
+= I appreciate it, but my mind's made up.|Дякую, але рішення вже прийнято.|Спасибо, но решение уже принято.
+= Thanks, but no thanks. I've already decided.|Дякую, але ні. Усе вирішено.|Спасибо, но нет. Всё решено.
+> A|muehe|denk|Respect. Then let's just freeze it. Ten bucks a month, zero stress.|Поважаю. Тоді просто заморозьмо. Десять баксів на місяць, жодного стресу.|Уважаю. Тогда просто заморозим. Десять баксов в месяц, никакого стресса.
+% my mind's made up — рішення остаточне; change my mind — передумати|my mind's made up — решение окончательное; change my mind — передумать
+x free, sure, great, deal|A free month? Deal!|Місяць безкоштовно? Згода!|Месяц бесплатно? Идёт!
+> -|||A year later you're still paying. Let's rewind to that moment.|Минув рік, а ви й досі платите. Відмотаймо до тієї миті.|Прошёл год, а вы всё ещё платите. Отмотаем к тому моменту.
+S Тепер пропонують «заморозити». Поясни: не пауза, а кінець|Теперь предлагают «заморозить». Объясни: не пауза, а конец
+~ freeze, hold, pause, frozen + not, dont, no, rather, closed, good, want, cancel, just, completely
+= I don't want to put it on hold. I want it closed for good.|Мені не на паузу. Мені закрити назавжди.|Мне не на паузу. Мне закрыть навсегда.
+= No freeze, please. I'm done, period.|Без заморозки. Кінець, крапка.|Без заморозки. Конец, точка.
+> A||umseh|Okay, here's the thing. Only the manager can cancel, and he's in Hawaii.|Тут така справа. Скасовує лише менеджер, а він на Гаваях.|Тут такое дело. Отменяет только менеджер, а он на Гавайях.
+% for good — назавжди, хоч good тут ні до чого|for good — навсегда, хотя good тут ни при чём
+S Менеджер на Гаваях? Попроси показати, де таке в договорі|Менеджер на Гавайях? Попроси показать, где такое в договоре
+~ contract, agreement, policy + show, where, say*, see, read, written, does, look*
+= Can you show me where it says that in the contract?|Покажете, де це написано в договорі?|Покажете, где это написано в договоре?
+= I'd like to see that policy in my agreement.|Хочу побачити цей пункт у своєму договорі.|Хочу увидеть этот пункт в своём договоре.
+> A|muehe|kratz|Uh, let me see. Oh. It says you can cancel in writing. Right here.|Е, зараз. О. Тут сказано: скасувати можна письмово. Просто тут.|Э, сейчас. О. Тут сказано: отменить можно письменно. Прямо здесь.
+t papier
+% policy — правила закладу; politics — політика; police — поліція|policy — правила заведения; politics — политика; police — полиция
+x hawaii, wait + back|Okay, I'll wait till he gets back from Hawaii.|Гаразд, зачекаю, доки він повернеться з Гаваїв.|Хорошо, подожду, пока он вернётся с Гавайев.
+> A|schmunzeln|wink|Cool! He's, um, thinking of staying there.|Супер! Він, е, думає там залишитися.|Супер! Он, э, думает там остаться.
+R A||So, there's a thirty-day notice.|Отже, попереджати треба за тридцять днів.|Итак, предупреждать надо за тридцать дней.
+S Уточни, що це означає для гаманця: спишуть востаннє — і все?|Уточни, что это значит для кошелька: спишут последний раз — и всё?
+~ charge*, bill*, pay*, payment, cost + more, last, once, after, final, thats, month, much, again, any, how
+= So I'll be charged one more time, and that's it?|Тобто гроші спишуть ще раз — і все?|То есть деньги спишут ещё раз — и всё?
+= Is this the last payment, or is there anything after that?|Це останній платіж чи потім буде ще щось?|Это последний платёж или потом будет что-то ещё?
+> A||ja|One more, on the first. After that you're a free bird.|Ще раз, першого числа. А тоді ви вільна пташка.|Ещё раз, первого числа. А потом вы вольная птица.
+% notice — попередження наперед; give two weeks' notice — подати на звільнення|notice — предупреждение заранее; give two weeks' notice — подать на увольнение
+S Словам не вір. Нехай надішле підтвердження, поки ти ще тут|Словам не верь. Пусть пришлёт подтверждение, пока ты ещё здесь
+~ confirmation, writing, proof, email* + send, email, could, can, get, need, now, please, me, have, give, want
+= Could you email me a confirmation while I'm standing here?|Надішлете підтвердження на пошту, поки я тут стою?|Пришлёте подтверждение на почту, пока я тут стою?
+= I'll need that in writing before I leave.|Мені це потрібно письмово, ще до того, як піду.|Мне это нужно письменно, ещё до того, как уйду.
+> A|muehe|notiz|You've done this before, huh? Okay. Sent.|У вас, бачу, є досвід? Гаразд. Надіслано.|У вас, вижу, есть опыт? Ладно. Отправлено.
+t piep
+% in writing — письмово; on paper — на папері, часто «в теорії»|in writing — письменно; on paper — на бумаге, часто «в теории»
+S Залишилося звільнити шафку. Скажи, що зараз це зробиш|Осталось освободить шкафчик. Скажи, что сейчас это сделаешь
+~ locker, stuff, things, lock + clear*, clean*, empty, get, grab, take, need, my, pick, first, out, remove
+= Let me clear out my locker real quick.|Швиденько звільню шафку.|Быстренько освобожу шкафчик.
+= I'll just grab my stuff from the locker.|Лише заберу речі з шафки.|Только заберу вещи из шкафчика.
+i a locker
+> -|||Inside: one sock, one banana from last spring, and your lost dignity.|Усередині: одна шкарпетка, банан із минулої весни і ваша загублена гідність.|Внутри: один носок, банан с прошлой весны и ваше потерянное достоинство.
+t tuer
+% clear out — повністю звільнити; clean out ще й прибрати всередині|clear out — полностью освободить; clean out — ещё и прибрать внутри
+
+M wfour|B1|arbeit|buero|Day one: the W-4|Перший день: форма W-4|Первый день: форма W-4|It's my first day at work,fill out a W-4,tax form,HR paperwork,when do I get paid,new job paperwork
+P A|female-adult-12|Denise
+G First day at your new job. Denise from HR is waiting with a stack of paper and a cinnamon roll.|Перший день на новій роботі. Деніз із відділу кадрів чекає зі стосом паперів і булочкою з корицею.|Первый день на новой работе. Дениз из отдела кадров ждёт со стопкой бумаг и булочкой с корицей.
+S Тебе тут ніхто не знає. Представся: новенькі прийшли|Тебя тут никто не знает. Представься: новенькие пришли
+~ new, first, start*, today + hire, day, job, today, here, person, work*, i, my, first
+= Hi, I'm the new hire. Today's my first day.|Вітаю, я з новеньких. Сьогодні мій перший день.|Здравствуйте, я из новеньких. Сегодня мой первый день.
+= Good morning! I'm starting today.|Доброго ранку! Я сьогодні починаю.|Доброе утро! Я сегодня начинаю.
+i a name tag
+> A|freude|geben|Yay, a new face! Here's your badge. We only misspelled it a little.|Ура, нове обличчя! Ось бейдж. Помилка в імені зовсім маленька.|Ура, новое лицо! Вот бейдж. Ошибка в имени совсем маленькая.
+% new hire — новий працівник; hire — узяти на роботу, rent — орендувати|new hire — новый сотрудник; hire — нанять, rent — арендовать
+x interview|I'm here for the interview.|Я на співбесіду.|Я на собеседование.
+> A|lachen|nein|You already passed that one! Now comes the hard part: paperwork.|Її вже позаду! Тепер найважче: папери.|Оно уже позади! Теперь самое трудное: бумаги.
+R A||First up, your W-four. Everybody's favorite.|Спершу ваша W-4. Усі її обожнюють.|Сначала ваша W-4. Все её обожают.
+S Форма з дивною назвою. Дізнайся, навіщо вона потрібна|Форма со странным названием. Узнай, зачем она нужна
+~ what, whats, why + form, for, this, do, need, is, paper, that, document
+= What exactly is this form for?|А для чого саме ця форма?|А для чего именно эта форма?
+= Why do I need to fill this out?|А навіщо це заповнювати?|А зачем это заполнять?
+> A||zeig|It tells us how much tax to take out of your paycheck.|Вона каже нам, скільки податку утримувати з вашої зарплати.|Она говорит нам, сколько налога удерживать из вашей зарплаты.
+% fill out — заповнити весь бланк; fill in — вписати одне поле|fill out — заполнить весь бланк; fill in — вписать одно поле
+S Перший крок: сімейний стан. Ти платиш податки лише за себе. Перепитай, чи туди галочка|Первый шаг: семейное положение. Ты платишь налоги только за себя. Переспроси, туда ли галочка
+~ check*, mark*, box, tick + single, box, first, this, one, which, not, here
+= I file on my own, so I check the box for single, right?|Декларацію подаю окремо, тож галочка біля «single», так?|Декларацию подаю отдельно, значит, галочка у «single», да?
+= Do I mark the first box here?|Ставити позначку в першому квадратику?|Ставить отметку в первом квадратике?
+> A|freude|ja|That's the one. An X is fine, a heart is not.|Саме туди. Хрестик можна, сердечко — ні.|Именно туда. Крестик можно, сердечко — нет.
+t papier
+% check a box — поставити галочку; check a bag — здати валізу|check a box — поставить галочку; check a bag — сдать чемодан
+x married|I'll check married, it sounds nicer.|Поставлю «у шлюбі», звучить приємніше.|Поставлю «в браке», звучит приятнее.
+> A|staunen|denk|Congratulations! Who's the lucky one? The IRS will want a name.|Вітаю! І хто ж щасливчик? Податкова захоче знати ім'я.|Поздравляю! И кто же счастливчик? Налоговая захочет знать имя.
+S А раптом знайдеш підробіток? З'ясуй, чи доведеться переробляти форму|А вдруг найдёшь подработку? Выясни, придётся ли переделывать форму
+~ second, another, side, two + job, jobs, gig, have, get, work, find, start
+= What if I pick up a second job later on?|А якщо згодом з'явиться друга робота?|А если потом появится вторая работа?
+= Do I have to redo this if I get a side gig?|Треба переробляти, якщо знайдеться підробіток?|Нужно переделывать, если найдётся подработка?
+> A|gruebeln|denk|Then you hand in a new one. You can change it anytime.|Тоді здасте нову. Змінювати можна будь-коли.|Тогда сдадите новую. Менять можно в любое время.
+% pick up a job — знайти підробіток; pick up дуже багатозначне|pick up a job — найти подработку; pick up очень многозначно
+S Далі рядок, де нічого не ясно. Попроси поради, скільки вписати|Дальше строка, где ничего не ясно. Попроси совета, сколько вписать
+~ put, write, line, enter, leave + what, should, how, help, would, blank
+= What would you put on this line?|А що б ви вписали в цей рядок?|А что бы вы вписали в эту строку?
+= Should I leave this part blank?|Цю частину лишити порожньою?|Эту часть оставить пустой?
+> A|muehe|aufg|I can't give tax advice, they'd fire me. There's a calculator on the IRS website.|Податкових порад не даю, звільнять. На сайті податкової є калькулятор.|Налоговых советов не даю, уволят. На сайте налоговой есть калькулятор.
+% leave blank — залишити порожнім; blank — порожній бланк чи рядок|leave blank — оставить пустым; blank — пустой, о бланке или строке
+x guess, random, whatever, hundred|I'll just write some random number.|Впишу якесь число навмання.|Впишу какое-нибудь число наугад.
+> A|angst|aufg|Last guy did that. His first paycheck was nine dollars.|Був тут один такий. Його перша зарплата була дев'ять доларів.|Был тут один такой. Его первая зарплата была девять долларов.
+S Ой! Дату написано по-європейськи: спершу день. Попроси чистий бланк|Ой! Дата написана по-европейски: сначала день. Попроси чистый бланк
+~ date, mess*, mistake, wrong, backwards + fresh, new, another, form, copy, cross
+= I wrote the date backwards. Can I get a fresh form?|Дата написана навпаки. Можна чистий бланк?|Дата написана наоборот. Можно чистый бланк?
+= Oops, I messed up the date. Do you have another copy?|Ой, з датою помилка. Є ще один бланк?|Ой, с датой ошибка. Есть ещё один бланк?
+i a filing cabinet
+> A|lachen|geben|Month first, I know, it makes no sense. That's why I print five.|Спершу місяць, знаю, дивина. Тому я й друкую по п'ять.|Сначала месяц, знаю, странно. Поэтому я и печатаю по пять.
+t drucker
+% mess up — напартачити; make a mess — насмітити|mess up — напортачить; make a mess — устроить беспорядок
+R A||And for direct deposit, I'll need a voided check.|А для зарплати на рахунок потрібен погашений чек.|А для зарплаты на счёт нужен погашенный чек.
+S Чеків у тебе зроду не було. Запропонуй щось інше|Чеков у тебя отродясь не было. Предложи что-нибудь другое
+~ check*, checkbook, bank, account + dont, no, letter, instead, else, app, never, have, paper, use, what, other, can
+= I don't have any checks. Would a letter from my bank work instead?|Чеків у мене немає. А лист із банку підійде?|Чеков у меня нет. А письмо из банка подойдёт?
+= I've never owned a checkbook. What else can I bring?|У мене ніколи не було чекової книжки. Що ще можна принести?|У меня никогда не было чековой книжки. Что ещё можно принести?
+> A|schmunzeln|ja|You and everyone under fifty. The bank letter is perfect.|Як і в усіх, кому до п'ятдесяти. Лист із банку — чудово.|Как и у всех, кому до пятидесяти. Письмо из банка — отлично.
+% voided check — чек із написом VOID, лише щоб узяти з нього реквізити|voided check — чек с надписью VOID, только чтобы взять с него реквизиты
+x cash|Just pay me in cash.|Платіть мені просто готівкою.|Платите мне просто наличными.
+> A|staunen|nein|This is an accounting firm, not a poker game.|У нас бухгалтерська фірма, а не гра в покер.|У нас бухгалтерская фирма, а не игра в покер.
+S Головне питання дня: коли перша зарплата?|Главный вопрос дня: когда первая зарплата?
+~ when, often, what day, how, day + pay*, paid, paycheck, money, salary, get, first
+= When does my first paycheck come?|Коли прийде перша зарплата?|Когда придёт первая зарплата?
+= How often do we get paid?|Як часто тут платять?|Как часто тут платят?
+> A|lachen|wink|Every other Friday. Yours is in two weeks. Now eat your cinnamon roll.|Щодругої п'ятниці. Ваша за два тижні. А тепер їжте булочку.|Каждую вторую пятницу. Ваша через две недели. А теперь ешьте булочку.
+% every other Friday — через п'ятницю, раз на два тижні|every other Friday — через пятницу, раз в две недели
+
+M dispute|B2|geld|homeoffice|Disputing a charge|Оскаржуємо списання|Оспариваем списание|There's a charge I don't recognize,dispute a charge,call the bank,fraud on my card,somebody used my card,block my card
+P A|male-adult-09|Jerome
+G Sunday evening, bank app, cup of tea. And then: eighty-nine dollars to something called Glitter Barn.|Недільний вечір, банківський застосунок, чай. І раптом: вісімдесят дев'ять доларів якійсь Glitter Barn.|Воскресный вечер, приложение банка, чай. И вдруг: восемьдесят девять долларов какой-то Glitter Barn.
+S Перша реакція: здивуйся вголос, бо ти цього не купуєш|Первая реакция: удивись вслух, ведь ты такого не покупаешь
+~ what, never, didnt, who + earth, bought, buy, heck, is, spent, heard, this, that, know, store, order*
+= What on earth is this? I never bought that.|Це ще що таке? Я такого не купую.|Это ещё что такое? Я такого не покупаю.
+= Glitter Barn? I've never even heard of it.|Glitter Barn? Уперше чую.|Glitter Barn? Впервые слышу.
+i a laptop
+> -|||You google it. They sell sequins. By the pound.|Гуглите. Там продають блискітки. На вагу.|Гуглите. Там продают блёстки. На вес.
+% what on earth — «що за…»; ніякої планети, лише подив|what on earth — «что за…»; никакой планеты, только удивление
+x wow, nice, pretty|Ooh, nice, glitter!|О, гарно, блискітки!|О, красиво, блёстки!
+> -|||Nice, sure. But your account is eighty-nine dollars lighter.|Гарно, звісно. Але рахунок полегшав на вісімдесят дев'ять доларів.|Красиво, конечно. Но счёт полегчал на восемьдесят девять долларов.
+S Дзвониш у банк, а там робот: «Скажіть, чого бажаєте». Вимагай живу людину|Звонишь в банк, а там робот: «Скажите, что вам нужно». Требуй живого человека
+~ representative, agent, human, person, somebody, someone, operator
+= Representative! I want to talk to a real person.|Оператор! Хочу поговорити з живою людиною.|Оператор! Хочу поговорить с живым человеком.
+= Can I speak to a human, please?|Можна поговорити з людиною?|Можно поговорить с человеком?
+> -|||The robot says: I think you said, resident of Dayton. Then, finally, it rings.|Робот каже: «Здається, ви сказали: мешканець Дейтона». Нарешті пішов гудок.|Робот говорит: «Кажется, вы сказали: житель Дейтона». Наконец пошёл гудок.
+t telefon
+% representative — оператор підтримки; це слово рятує від робота|representative — оператор поддержки; это слово спасает от робота
+R A|freude|Thanks for holding, this is Jerome. How can I help you tonight?|Дякую за очікування, це Джером. Чим допомогти?|Спасибо за ожидание, это Джером. Чем помочь?
+S Коротко: на картці списання, про яке ти нічого не знаєш|Коротко: на карте списание, о котором ты ничего не знаешь
+~ charge*, transaction, payment + recognize, make, mine, dispute, know, unauthorized, fraud*, didnt, not, wrong, strange, dont
+= There's a charge on my card that I don't recognize.|На моїй картці списання, якого я не впізнаю.|На моей карте списание, которого я не узнаю.
+= I'd like to dispute a charge.|Хочу оскаржити одне списання.|Хочу оспорить одно списание.
+> A||notiz|Sorry to hear that. Can you verify the last four digits of the card?|Прикро це чути. Назвете останні чотири цифри картки?|Жаль это слышать. Назовёте последние четыре цифры карты?
+% dispute a charge — офіційно оскаржити списання; argue — просто сперечатися|dispute a charge — официально оспорить списание; argue — просто спорить
+x return*, refund + glitter, store, barn|I want to return some glitter.|Хочу повернути блискітки.|Хочу вернуть блёстки.
+> A|gruebeln|kratz|This is a bank. But tell me more about the glitter.|Це банк. Але про блискітки розкажіть детальніше.|Это банк. Но про блёстки расскажите подробнее.
+R A|muehe|And the amount was... krrr... on what... krrr?|А сума була... кррр... якого... кррр?|А сумма была... кррр... какого... кррр?
+S Зв'язок хрипить, половини не чути. Скажи про це|Связь хрипит, половины не слышно. Скажи об этом
+~ breaking up, cutting out, hear, catch, repeat, connection, again
+= Sorry, you're breaking up. Could you say that again?|Вибачте, вас переривчасто чути. Повторите?|Извините, вы пропадаете. Повторите?
+= I didn't catch that. The connection is awful.|Нічого не розібрати. Жахливий зв'язок.|Ничего не разобрать. Ужасная связь.
+> A|schmunzeln|telefon|Better now? I was asking how much, and what day.|Тепер краще? Я питав, яка сума і якого дня.|Теперь лучше? Я спрашивал, какая сумма и какого дня.
+% you're breaking up — зв'язок рветься; we're breaking up — ми розлучаємося|you're breaking up — связь рвётся; we're breaking up — мы расстаёмся
+S Назви суму й день: вісімдесят дев'ять доларів, минулий вівторок|Назови сумму и день: восемьдесят девять долларов, прошлый вторник
+~ eighty, nine + tuesday, last, week, on, dollars, bucks, it
+= Eighty-nine dollars even, last Tuesday.|Рівно вісімдесят дев'ять доларів, минулого вівторка.|Ровно восемьдесят девять долларов, в прошлый вторник.
+= It was for eighty-nine bucks, and it went through on Tuesday.|Вісімдесят дев'ять баксів, пройшло у вівторок.|Восемьдесят девять баксов, прошло во вторник.
+> A|gruebeln|notiz|I see it. Could a family member have used the card?|Бачу. Може, карткою скористався хтось із рідних?|Вижу. Может, картой воспользовался кто-то из родных?
+% even після суми — «рівно»: twenty dollars even|even после суммы — «ровно»: twenty dollars even
+S Поясни: картка весь час при тобі, більше ніхто її не має|Объясни: карта всё время при тебе, больше ни у кого её нет
+~ nobody, no one, only, else, wallet, me, never + card, it, access, has, use, uses, i, me, mine
+= Nobody else has access to it. It's been in my wallet the whole time.|Більше ні в кого немає доступу. Вона весь час у гаманці.|Больше ни у кого нет доступа. Она всё время в кошельке.
+= No, I'm the only one who uses this card.|Ні, цією карткою користуюся лише я.|Нет, этой картой пользуюсь только я.
+> A||zeig|Then somebody got hold of the number. I'd recommend we block it.|Значить, хтось роздобув номер. Раджу її заблокувати.|Значит, кто-то раздобыл номер. Советую её заблокировать.
+% have access to — мати доступ до; прийменник to, а не for|have access to — иметь доступ к; предлог to, а не for
+x cat, dog, roommate, brother, sister|Maybe it was my cat.|Може, це мій кіт.|Может, это мой кот.
+> A|lachen|denk|Cats usually go for tuna, not sequins. Anybody else?|Коти зазвичай беруть тунець, а не блискітки. А ще хтось?|Коты обычно берут тунца, а не блёстки. А ещё кто-нибудь?
+S Погодься: хай блокують і надсилають нову|Согласись: пусть блокируют и присылают новую
+~ block*, cancel*, freeze, shut, stop, clos*, lock* + new, card, it, one, please, my, send, yes
+= Yes, go ahead and block it. And please send me a new one.|Так, блокуйте. І надішліть нову, будь ласка.|Да, блокируйте. И пришлите новую, пожалуйста.
+= Okay, cancel the card and mail me a replacement.|Добре, анулюйте картку й надішліть заміну.|Хорошо, аннулируйте карту и пришлите замену.
+> A|freude|notiz|Done. You'll get a temporary credit while we investigate.|Готово. Поки розслідуємо, гроші тимчасово повернемо.|Готово. Пока расследуем, деньги временно вернём.
+t fertig
+% go ahead and — «сміливо, давайте»; звучить природніше за голий наказ|go ahead and — «смело, давайте»; звучит естественнее голого приказа
+S Попроси номер справи й запиши його, поки не вилетів із голови|Попроси номер дела и запиши его, пока не вылетел из головы
+~ case, reference, claim, number + write, jot, get, have, give, down, what, need, can, please, is, number, save
+= Let me jot down the case number.|Зараз занотую номер справи.|Сейчас запишу номер дела.
+= Could you give me a reference number?|Дасте номер звернення?|Дадите номер обращения?
+i a notebook
+> A|lachen|wink|Seven, seven, zero, four. And hey, stay away from the glitter.|Сім, сім, нуль, чотири. І тримайтеся подалі від блискіток.|Семь, семь, ноль, четыре. И держитесь подальше от блёсток.
+% jot down — швидко занотувати кілька слів, не цілий текст|jot down — быстро записать пару слов, не целый текст
+
+M librarycard|A2|freizeit|bibliothek|Getting a library card|Квиток до бібліотеки|Читательский билет|I want a library card,borrow books,sign up at the library,check out a book,library,return a book
+P A|female-alt-01|Ms. Abernathy
+G Free books, free Wi-Fi, free heating. All you need is a library card.|Безкоштовні книжки, інтернет і тепло. Потрібен лише читацький квиток.|Бесплатные книги, интернет и тепло. Нужен только читательский билет.
+S Підійди до бібліотекарки й скажи, навіщо ти тут. Пошепки|Подойди к библиотекарю и скажи, зачем ты здесь. Шёпотом
+~ library card, card + get, sign up, apply, need, like, want, have, new, would, how
+= Hi, I'd like to sign up for a library card.|Вітаю, хочу оформити читацький квиток.|Здравствуйте, хочу оформить читательский билет.
+= What do I need to get a library card?|Що потрібно, щоб отримати читацький квиток?|Что нужно, чтобы получить читательский билет?
+i a desk
+> A|freude|zeig|Wonderful! An ID and something that shows your address.|Чудово! Посвідчення і щось, де видно вашу адресу.|Чудесно! Удостоверение и что-нибудь, где виден ваш адрес.
+% sign up for — записатися на щось; sign in — увійти, відмітитися|sign up for — записаться на что-то; sign in — войти, отметиться
+x buy + book*|I want to buy a book.|Хочу купити книжку.|Хочу купить книгу.
+> A|schmunzeln|nein|Oh, we don't sell them. We lend them out, for free. Magic, isn't it?|А ми не продаємо. Ми даємо почитати, безкоштовно. Дива, правда?|А мы не продаём. Мы даём почитать, бесплатно. Чудеса, правда?
+S У рюкзаку є рахунок за світло. Спитай, чи таке годиться|В рюкзаке есть счёт за свет. Спроси, годится ли такое
+~ bill, mail, letter, electric* + work, okay, enough, count, good, do, fine, can, use, have, is, address, here
+= Would my electric bill work?|А рахунок за електрику підійде?|А счёт за электричество подойдёт?
+= I have a piece of mail with my address. Is that good enough?|Є лист із моєю адресою. Цього досить?|Есть письмо с моим адресом. Этого достаточно?
+> A|freude|geben|Perfect. Sign here, and pick a color. The owl is popular.|Чудово. Підпишіть тут і оберіть малюнок. Сову всі люблять.|Отлично. Подпишите тут и выберите рисунок. Сову все любят.
+t papier
+% Would it work? — «підійде?»; work не лише «працювати»|Would it work? — «подойдёт?»; work не только «работать»
+S Квиток є! Дізнайся, скільки книжок можна взяти за раз|Билет есть! Узнай, сколько книг можно взять за раз
+~ how many, limit, maximum, most, many + book*, time, once, check out, there, take, borrow, can, one time, home, keep
+= How many books can I check out at once?|Скільки книжок можна взяти за раз?|Сколько книг можно взять за раз?
+= Is there a limit on what I can borrow?|А є обмеження, скільки брати?|А есть ограничение, сколько брать?
+> A|schmunzeln|schulter|Fifty. One gentleman brings a wheelbarrow.|П'ятдесят. Один пан приїжджає з тачкою.|Пятьдесят. Один господин приезжает с тачкой.
+% check out — узяти книжку; виїхати з готелю; глянути|check out — взять книгу; выехать из отеля; взглянуть
+S Хочеш щось нескладне англійською. Запитай, де таке стоїть|Хочешь что-нибудь несложное на английском. Спроси, где такое стоит
+~ easy, simple, hard, beginner*, short, learn* + where, book*, something, have, any, english
+= Do you have something not too hard, for English learners?|Є щось не надто складне, для тих, хто вчить англійську?|Есть что-нибудь не слишком сложное, для изучающих английский?
+= Where do you keep the easy reads?|Де у вас стоять легкі книжки?|Где у вас стоят лёгкие книги?
+i a shelf
+> A|freude|zeig|Second aisle, bottom shelf. The one about the grumpy lighthouse is lovely.|Другий ряд, нижня полиця. Та, про буркотливий маяк, — чарівна.|Второй ряд, нижняя полка. Та, про ворчливый маяк, — прелесть.
+% an easy read — книжка, що легко читається; read тут іменник|an easy read — книга, которая легко читается; read тут существительное
+R A|staunen|Excuse me. Is that your phone singing?|Перепрошую. Це ваш телефон співає?|Простите. Это ваш телефон поёт?
+S Твій телефон горлає на всю залу! Вибачся і виправ ситуацію|Твой телефон орёт на весь зал! Извинись и исправь ситуацию
+~ silent, mute, turn, outside, off, vibrate, silence + it, phone, this, me, let
+= I'm so sorry! Let me put it on silent.|Ой, вибачте! Зараз вимкну звук.|Ой, простите! Сейчас выключу звук.
+= Oops, I'll take this outside.|Ой, поговорю надворі.|Ой, поговорю на улице.
+> A|schmunzeln|ja|Thank you. Although the lighthouse book does go well with disco.|Дякую. Хоча до книжки про маяк диско пасує.|Спасибо. Хотя к книге про маяк диско подходит.
+t telefon
+% put on silent — на беззвучний; take a call outside — вийти поговорити|put on silent — на беззвучный; take a call outside — выйти поговорить
+x hello, hi, mom|Hello? Hi, Mom! No, I can talk!|Алло? Привіт, мамо! Ні, можу говорити!|Алло? Привет, мам! Нет, могу говорить!
+> A|aerger|staub|Now thirty people know your mother. Please, dear.|Тепер тридцять людей знають вашу маму. Прошу вас.|Теперь тридцать человек знают вашу маму. Прошу вас.
+S Другу частину хтось уже взяв. Попроси притримати для тебе, коли повернуть|Вторую часть кто-то уже взял. Попроси придержать для тебя, когда вернут
+~ hold, reserve, save, set aside, waitlist + it, me, book, one, for
+= Could you put it on hold for me when it comes back?|Притримаєте її для мене, коли повернуть?|Придержите её для меня, когда вернут?
+= Can I reserve the next one in the series?|Можна забронювати наступну частину?|Можно забронировать следующую часть?
+> A|freude|notiz|Of course. You'll get a text. There's one person ahead of you, a slow reader.|Звісно. Прийде повідомлення. Перед вами одна людина, читає повільно.|Конечно. Придёт сообщение. Перед вами один человек, читает медленно.
+% put on hold: книжку — відкласти; людину по телефону — змусити чекати|put on hold: книгу — отложить; человека по телефону — заставить ждать
+S Автомат самообслуговування не читає штрихкод. Скажи, що сталося|Автомат самообслуживания не читает штрихкод. Скажи, что случилось
+~ scan*, barcode, read*, machine + wont, not, doesnt, isnt, cant, keeps, wrong, work*, read, problem, help
+= The barcode won't scan. Am I doing something wrong?|Штрихкод не зчитується. Може, я щось не так роблю?|Штрихкод не считывается. Может, я что-то не так делаю?
+= It's not reading the barcode.|Воно не бере штрихкод.|Оно не берёт штрихкод.
+i a computer
+> A|lachen|zeig|Flip it over, dear. You're scanning the author's face.|Переверніть, люба людино. Ви скануєте обличчя автора.|Переверните, дорогой человек. Вы сканируете лицо автора.
+t fehler
+% won't scan — «не хоче скануватися»; flip over — перевернути іншим боком|won't scan — «не хочет сканироваться»; flip over — перевернуть другой стороной
+x take, pocket, leave + home, without, just|I'll just take it home without scanning.|Просто заберу додому, без сканування.|Просто заберу домой, без сканирования.
+> -|||The gate beeps like a truck in reverse. Everyone looks up from their books.|Рамка пищить, як вантажівка заднім ходом. Усі відриваються від книжок.|Рамка пищит, как грузовик задним ходом. Все отрываются от книг.
+S На прощання: що буде, якщо не встигнеш повернути вчасно?|На прощание: что будет, если не успеешь вернуть вовремя?
+~ late, overdue, renew, due, fine, fines, longer
+= What happens if I bring them back late?|А що буде, якщо принести із запізненням?|А что будет, если принести с опозданием?
+= Can I renew them if I need longer?|Можна продовжити, якщо не встигаю?|Можно продлить, если не успеваю?
+> A|schmunzeln|wink|We stopped charging late fees. Now we just look at you sadly.|Штрафів ми вже не беремо. Тепер просто сумно на вас дивимося.|Штрафов мы уже не берём. Теперь просто грустно на вас смотрим.
+% overdue — прострочений: книжка, рахунок; late — просто пізно|overdue — просроченный: книга, счёт; late — просто поздно

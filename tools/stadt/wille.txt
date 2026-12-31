@@ -1,0 +1,2318 @@
+# Намерения на улице → stadt/t/{de,en}/wille.json (bau_wille.py). Механика — stadt/wille.js
+# A id|область|действия по порядку|к чему рядом (bank laden person brunnen …; пусто — везде)     — общее для обоих языков
+#   действия: vor:м[:скорость] zurueck:м seite:l|r zu:вещь blick:вещь dreh:градусы kopf:наклон um nick schuettel tief:м auf sitz huepf steh fx:имя fund:вещь handy:экран karte wurf:вещь taler zahl tram fern geh:место ort:место heim rede
+# O место|узнать de|узнать en|куда de|куда en|куди uk|куда ru
+# TL de|en, дальше тексты этого языка:
+# W id|ключевое выражение (в память слов)   ~ группы узнавания (tools/stadt/ablauf/FORMAT.md)   = фраза|uk|ru   (вторая = можно только tl)
+# > кто(- голос, P прохожий, M Mia по телефону)|чувство|движение|tl|uk|ru     % тонкость uk|ru
+# S ключ|tl|uk|ru — общие ответы
+A weiter|weg|vor:9|
+A lauf|weg|vor:14:5.2|
+A schlendern|weg|vor:8:1.3|
+A steh|weg|steh|
+A umdreh|weg|dreh:180|
+A links|weg|dreh:90 vor:6|
+A rechts|weg|dreh:-90 vor:6|
+A zurueck|weg|zurueck:3|
+A beeil|weg|vor:16:4.4|
+A langsam|weg|vor:5:1|
+A platzmach|weg|seite:r|person
+A naeher|weg|vor:2.4:1.4|
+A heim|weg|heim|
+A ufer|weg|zu:fluss|fluss
+A leise|weg|vor:4:.8|
+A ausrutsch|weg|fx:ruettel tief:.5 auf|
+A huepf|weg|huepf:3|
+A verlauf|weg|um karte|
+A kreis|weg|dreh:180 dreh:180|
+A hinterher|weg|zu:person|person
+A umweg|weg|dreh:60 vor:9:2|
+A strasse|weg|dreh:-50 dreh:100 dreh:-50 vor:8:2.2|
+A sitz|koerper|sitz|bank
+A aufsteh|koerper|auf|
+A hock|koerper|tief:.85 kopf:-.35|
+A streck|koerper|kopf:.35|
+A haende|koerper|kopf:-.45 fx:atem:3000|
+A jacke|koerper|kopf:-.4 fx:warm|
+A schal|koerper|kopf:-.3 fx:warm|
+A handschuh|koerper|kopf:-.45|
+A muetze|koerper|kopf:.15 fx:warm|
+A nase|koerper|kopf:-.3|
+A nies|koerper|fx:ruettel|
+A gaehn|koerper|kopf:.2 fx:augen|
+A atme|koerper|kopf:.12 fx:atem:3200|
+A schuettel|koerper|schuettel|
+A nick|koerper|nick|
+A schuhe|koerper|tief:.8 kopf:-.6|
+A tanz|koerper|dreh:120 dreh:-240 dreh:120 huepf:2|
+A lehn|koerper|zu:laterne|laterne
+A augenzu|koerper|fx:augen:3600|
+A taschen|koerper|kopf:-.2|
+A bein|koerper|fx:ruettel|
+A umseh|blick|um|
+A hoch|blick|kopf:.7|
+A runter|blick|kopf:-.7|
+A genau|blick|vor:1.6:1 kopf:-.1|
+A fenster|blick|zu:laden|laden
+A plakat|blick|zu:plakat|plakat
+A baum|blick|zu:tanne|tanne
+A leutegucken|blick|blick:person|person
+A schiffe|blick|zu:fluss blick:schiff|schiff
+A sterne|blick|kopf:.8|
+A lichter|blick|blick:laterne|laterne
+A spiegeln|blick|zu:laden|
+A spuren|blick|kopf:-.65|
+A schneemann|blick|zu:mann|mann
+A schwaene|blick|blick:schwan|schwan
+A nachschauen|blick|blick:person|
+A gruss|leute|fern|person
+A wink|leute|fern|person
+A laechel|leute|fern|person
+A ansprech|leute|rede|person
+A vorstell|leute||person
+A komplment|leute||person
+A entschuld|leute||person
+A danke|leute||person
+A uhrfrag|leute||person
+A hilf|leute||person
+A fotobitte|leute|fx:blitz|person
+A tschuess|leute|fern|person
+A feiertag|leute||person
+A wetterplausch|leute||person
+A lerne|leute||person
+A langsamer|leute||person
+A wiebitte|leute||person
+A tipp|leute||person
+A wartensie|leute||person
+A woher|leute||person
+A keinezeit|leute||person
+A stadtlob|leute||person
+A witz|leute||person
+A taschetragen|leute||person
+A kennenwir|leute||person
+A hunger|will|geh:imbiss|
+A durst|will|geh:cafe|
+A muede|will|sitz|
+A frier|will|fx:frost|
+A klo|will|geh:cafe|
+A krank|will|geh:apotheke|
+A kopfweh|will|fx:dunkel geh:apotheke|
+A pause|will|sitz|
+A langweil|will|um|
+A warmtrink|will|fx:frost geh:cafe|
+A suess|will|geh:backstube|
+A ruhe|will|geh:park|
+A nass|will|kopf:-.6 geh:schuhladen|
+A schwindel|will|fx:dreh sitz|
+A geldab|tun|ort:bankautomat|
+A einkauf|tun|ort:supermarkt|
+A paket|tun|ort:paketshop|
+A brief|tun|ort:post|briefkasten
+A medizin|tun|ort:apotheke|
+A frisur|tun|ort:friseur|
+A anmelden|tun|ort:buergeramt|
+A termin|tun|ort:praxis|
+A zahn|tun|ort:zahnarzt|
+A schuhkauf|tun|ort:schuhladen|
+A mantel|tun|ort:mode|
+A buch|tun|ort:bibliothek|
+A fahrkarte|tun|ort:bahnhof|
+A brot|tun|ort:backstube|
+A kaputt|tun|ort:handyladen|
+A radrep|tun|ort:radwerkstatt|rad
+A verloren|tun|ort:fundbuero|
+A arbeit|tun|ort:jobcenter|
+A mieten|tun|ort:maklerbuero|
+A film|tun|ort:kino|
+A tisch|tun|ort:restaurant|
+A waesche|tun|ort:waschkeller|
+A konto|tun|ort:bank|
+A tanken|tun|ort:tankstelle|
+A sport|tun|ort:gym|
+A brille|tun|ort:optiker|
+A schwimm|tun|ort:hallenbad|
+A eis|tun|ort:eisbahn|
+A tram|tun|geh:haltestelle tram|halt
+A taxi|tun|zu:taxi|taxi
+A troedel|tun|ort:flohmarkt|
+A anruf|handy|handy:mia|
+A uhr|handy|handy:uhr|
+A foto|handy|handy:foto fx:blitz|
+A nachricht|handy|handy:text|
+A wetterapp|handy|handy:wetter|
+A stadtplan|handy|karte|
+A musik|handy|handy:musik|
+A akku|handy|handy:akku|
+A lautlos|handy|handy:stumm|
+A zuspaetmia|handy|handy:mia|
+A zaehl|geld|kopf:-.45 taler|
+A wunsch|geld|zu:brunnen zahl:1|brunnen
+A spar|geld|taler|
+A teuer|geld|zu:laden|
+A muenze|geld|fund:muenze taler|
+A schneeball|winter|tief:.6 kopf:-.5 auf wurf:tanne|tanne
+A flocke|winter|kopf:.6|
+A bauen|winter|zu:mann tief:.6|
+A glatt|winter|vor:4:.8|
+A abklopf|winter|kopf:-.5|
+A engel|winter|kopf:.85 tief:1|
+A schirm|winter|kopf:.4 fx:dunkel|
+A abwisch|winter|zu:bank kopf:-.3|bank
+A kalt|winter|fx:frost|
+A aufheb|ding|fund:handschuh|
+A muell|ding|zu:eimer|eimer
+A klopf|ding|zu:laden|
+A tueroeffn|ding|zu:laden|
+A stand|ding|zu:stand|stand
+A tasche|ding|kopf:-.5|
+A schluessel|ding|kopf:-.5|
+A schoen|kopf|um|
+A frage|kopf|kopf:.15|
+A vergess|kopf|kopf:.25|
+A entscheid|kopf|dreh:40 dreh:-80 dreh:40|
+A freu|kopf|huepf:1|
+A heimweh|kopf|fx:dunkel|
+A aerger|kopf|schuettel|
+A vorhaben|kopf|nick|
+A spaet|kopf|handy:uhr|
+A ratlos|kopf|schuettel|
+A stolz|kopf|fx:warm|
+A hoff|kopf|kopf:.4|
+A erinner|kopf|fx:augen|
+A egal|kopf|schuettel|
+A ueberleg|kopf|steh kopf:.2|
+A gluck|kopf|fx:warm|
+A mut|kopf|fx:atem nick|
+
+O bahnhof|bahnhof*,hauptbahnhof*,zug*|station,train*|zum Bahnhof|to the train station|на вокзал|на вокзал
+O supermarkt|supermarkt*,lebensmittel*|supermarket*,grocery store*|zum Supermarkt|to the supermarket|до супермаркету|в супермаркет
+O cafe|cafe*,kaffeehaus*|cafe*,coffee shop,coffeeshop*|ins Café|to the café|до кав'ярні|в кафе
+O backstube|backer*,backstube*|baker*|zur Bäckerei|to the bakery|до пекарні|в пекарню
+O bank|sparkasse*,zur bank,in bank|bank|zur Bank|to the bank|до банку|в банк
+O bankautomat|geldautomat*|atm|zum Geldautomaten|to the ATM|до банкомата|к банкомату
+O post|post,postamt|post office|zur Post|to the post office|на пошту|на почту
+O paketshop|paketshop*,paketstation*|parcel*,ups|zum Paketshop|to the parcel shop|до пункту посилок|в пункт посылок
+O apotheke|apothek*|pharmac*|zur Apotheke|to the pharmacy|до аптеки|в аптеку
+O praxis|arzt*,doktor*,praxis*|doctor*|zum Arzt|to the doctor|до лікаря|к врачу
+O zahnarzt|zahnarzt*|dentist*|zum Zahnarzt|to the dentist|до стоматолога|к стоматологу
+O klinik|krankenhaus*,klinik*|hospital*,er|ins Krankenhaus|to the hospital|до лікарні|в больницу
+O buergeramt|burgeramt*,rathaus*,amt|city hall,city office,dmv|zum Bürgeramt|to the city office|до міської служби|в городскую службу
+O friseur|friseur*|hair salon,barber*,salon*|zum Friseur|to the hair salon|до перукарні|в парикмахерскую
+O bibliothek|bibliothek*,bucherei*|library*|in die Bibliothek|to the library|до бібліотеки|в библиотеку
+O kino|kino*|movie theater,movies,cinema|ins Kino|to the movie theater|в кіно|в кино
+O theater|theater*|theater|ins Theater|to the theater|у театр|в театр
+O museum|museum*|museum*|ins Museum|to the museum|у музей|в музей
+O restaurant|restaurant*|restaurant*|ins Restaurant|to the restaurant|до ресторану|в ресторан
+O imbiss|imbiss*,doner*,wurstbude*|snack bar*,food stand*|zum Imbiss|to the snack bar|до кіоску з їжею|в закусочную
+O markt|markt,marktstand*,wochenmarkt*|market,farmers market|zum Markt|to the market|на ринок|на рынок
+O platz|marktplatz*,rathausplatz*,platz|square,plaza|zum Marktplatz|to the town square|на головну площу|на главную площадь
+O weihnacht|weihnachtsstube*,weihnachtsladen*|christmas room,christmas store|zur Weihnachtsstube|to the Christmas room|до різдвяної кімнати|в рождественскую комнату
+O flohmarkt|flohmarkt*,trodelmarkt*|flea market*|zum Flohmarkt|to the flea market|на блошиний ринок|на блошиный рынок
+O park|park,stadtpark*|park|in den Park|to the park|у парк|в парк
+O hafen|hafen*|harbor*,port|zum Hafen|to the harbor|до порту|в порт
+O see|bootssteg*,steg|dock*,pier*|zum Bootssteg|to the boat dock|до причалу|к причалу
+O haltestelle|haltestelle*,strassenbahn*,tram*|tram*,streetcar*,stop|zur Haltestelle|to the tram stop|на зупинку|на остановку
+O kreuzung|kreuzung*,ampel*|intersection*,crosswalk*|zur Kreuzung|to the intersection|до перехрестя|к перекрёстку
+O eisbahn|eisbahn*|ice rink*,rink*|zur Eisbahn|to the ice rink|на ковзанку|на каток
+O mode|modehaus*,kleiderladen*,kleidergeschaft*|clothing store*,clothes store*,mall|ins Modehaus|to the clothing store|до магазину одягу|в магазин одежды
+O schuhladen|schuhladen*,schuhgeschaft*|shoe store*|zum Schuhladen|to the shoe store|до взуттєвого|в обувной
+O drogerie|drogerie*|drugstore*|zur Drogerie|to the drugstore|до дрогері|в магазин бытовой химии
+O handyladen|handyladen*|phone store*|zum Handyladen|to the phone store|до салону зв'язку|в салон связи
+O optiker|optiker*|optician*,eye doctor|zum Optiker|to the optician|до оптики|в оптику
+O gym|fitnessstudio*,gym*|gym*,fitness*|ins Fitnessstudio|to the gym|у фітнес-клуб|в фитнес-клуб
+O hallenbad|hallenbad*,schwimmbad*|pool*|ins Hallenbad|to the pool|у басейн|в бассейн
+O tankstelle|tankstelle*|gas station*|zur Tankstelle|to the gas station|на заправку|на заправку
+O werkstatt|werkstatt*|repair shop*,mechanic*|in die Werkstatt|to the repair shop|у майстерню|в мастерскую
+O polizeiwache|polizei*|police*|zur Polizei|to the police station|до поліції|в полицию
+O fundbuero|fundburo*|lost and found|zum Fundbüro|to the lost and found|до бюро знахідок|в бюро находок
+O jobcenter|jobcenter*,arbeitsamt*|job center*|zum Jobcenter|to the job center|до центру зайнятості|в центр занятости
+O schule|schule*|school*|zur Schule|to the school|до школи|в школу
+O kita|kita*,kindergarten*|preschool*,daycare*|zur Kita|to the preschool|до дитсадка|в детский сад
+O kirchenraum|kirche*|church*|zur Kirche|to the church|до церкви|к церкви
+O hotel|hotel*|hotel*|zum Hotel|to the hotel|до готелю|к гостинице
+O zoo|zoo*,tierpark*|zoo*|in den Zoo|to the zoo|у зоопарк|в зоопарк
+O tierarzt|tierarzt*|vet|zum Tierarzt|to the vet|до ветеринара|к ветеринару
+O biergarten|biergarten*|beer garden*|in den Biergarten|to the beer garden|у пивний сад|в пивной сад
+O moebelhaus|mobelhaus*|furniture store*|ins Möbelhaus|to the furniture store|у меблевий|в мебельный
+O radladen|radladen*,fahrradladen*|bike shop*|zum Radladen|to the bike shop|до веломагазину|в веломагазин
+O bioladen|bioladen*|organic store*|in den Bioladen|to the organic store|до крамниці органічних продуктів|в магазин органических продуктов
+O secondhand|secondhand*|thrift*|in den Secondhandladen|to the thrift shop|у секонд-хенд|в секонд-хенд
+O wald|wald*|forest*,woods|in den Wald|to the forest|до лісу|в лес
+O stadion|stadion*|stadium*|ins Stadion|to the stadium|на стадіон|на стадион
+O flughafen|flughafen*|airport*|zum Flughafen|to the airport|в аеропорт|в аэропорт
+O oma|oma,grossmutter|grandma*|zu Oma|to Grandma's|до бабусі|к бабушке
+
+TL de
+S niemand|Hier ist gerade niemand. Warte kurz, gleich kommt jemand vorbei.|Поки що тут нікого. Зачекай трохи, зараз хтось пройде.|Пока здесь никого. Подожди немного, сейчас кто-нибудь пройдёт.
+S fehlt|So etwas gibt es hier in der Nähe nicht. Versuch es woanders noch einmal.|Тут поблизу такого немає. Спробуй ще раз деінде.|Здесь поблизости такого нет. Попробуй ещё раз в другом месте.
+S lass|Na gut, dann eben nicht. Auch Neinsagen will gelernt sein.|Ну гаразд, ні то й ні. Це теж треба вміти сказати.|Ну ладно, нет так нет. Это тоже надо уметь сказать.
+S gut|Der Satz sitzt! Nur weiß die Stadt noch nicht, was sie damit machen soll.|Фраза влучна! Тільки місто поки не знає, що з нею робити.|Фраза отличная! Только город пока не знает, что с ней делать.
+S gut|Schön gesagt. Hier draußen passiert davon leider nichts.|Гарно сказано. На жаль, тут надворі від цього нічого не станеться.|Хорошо сказано. Жаль, здесь на улице от этого ничего не случится.
+S gut|Verstanden, und richtig formuliert! Das lernt die Stadt erst noch.|Зрозуміло, і сказано правильно! Місто цього ще вчиться.|Понятно, и сказано правильно! Город этому ещё учится.
+S fremd|Fast verstanden. Sag es ruhig einfacher.|Майже зрозуміло. Скажи простіше.|Почти понятно. Скажи проще.
+S fremd|Da war ein Wort, das hier keiner kennt. Noch ein Versuch?|Там було слово, якого тут ніхто не знає. Ще спроба?|Там было слово, которого здесь никто не знает. Ещё попытка?
+S fragn|wie komme ich zu … — як дістатися до …|wie komme ich zu … — как добраться до …
+S n_zum|zum — zu + dem: рух до місця (der, das)|zum — zu + dem: движение к месту (der, das)
+S n_zur|zur — zu + der: рух до місця (die)|zur — zu + der: движение к месту (die)
+S n_ins|ins — in + das: ти будеш усередині|ins — in + das: ты окажешься внутри
+S n_in|in den, in die — куди? Akkusativ: усередину|in den, in die — куда? Akkusativ: внутрь
+S n_an|an — до краю: до води, до вікна|an — к краю: к воде, к окну
+S n_auf|auf — на поверхню або площу|auf — на поверхность или площадь
+W weiter|geradeaus gehen
+~ geradeaus, weiter* + geh*, lauf*, weitergeh*, weiterlauf*
+= Ich gehe geradeaus weiter.|Іду далі прямо.|Иду дальше прямо.
+= Ich laufe einfach weiter.
+> -|||Unter deinen Schuhen knirscht der Schnee.|Під твоїми черевиками рипить сніг.|Под твоими ботинками скрипит снег.
+% weitergehen — іти далі; weiter gehen — іти далі, ніж хтось|weitergehen — идти дальше; weiter gehen — идти дальше кого-то
+W lauf|losrennen
+~ laufe, renn*, losrenn*, sprint*, jogg*, losjogg*
+= Ich renne los.|Зриваюся й біжу.|Срываюсь с места и бегу.
+= Ich jogge ein Stück.
+> -|||Der kalte Wind pfeift dir um die Ohren.|Холодний вітер свистить у вухах.|Холодный ветер свистит в ушах.
+% los- — початок дії: losrennen, losfahren, losgehen|los- — начало действия: losrennen, losfahren, losgehen
+W schlendern|schlendern
+~ schlender*, bummel*, bumml*, spazier*, flanier*
+= Ich schlendere gemütlich durch die Straße.|Неквапом прогулююся вулицею.|Неспешно прогуливаюсь по улице.
+= Ich bummle ein bisschen.
+> -|||Kein Ziel, kein Stress. So sieht man am meisten.|Ні мети, ні поспіху. Так помічаєш найбільше.|Ни цели, ни спешки. Так замечаешь больше всего.
+% schlendern — іти без мети; bummeln — ще й по крамницях|schlendern — идти без цели; bummeln — ещё и по магазинам
+W steh|stehen bleiben
+~ stehen, stehn, bleib*, halt*, stopp* + bleib*, an, kurz, anhalt*, stopp*
+= Ich bleibe stehen.|Зупиняюся.|Останавливаюсь.
+= Ich halte kurz an.
+> -|||Du bleibst stehen. Ringsum fällt leise der Schnee.|Ти стоїш. Навколо тихо падає сніг.|Ты стоишь. Вокруг тихо падает снег.
+% stehen bleiben — зупинитися (людина); anhalten — і про авто|stehen bleiben — остановиться (человек); anhalten — и о машине
+W umdreh|sich umdrehen
+~ dreh*, umdreh*, wend* + um, umdreh*
+= Ich drehe mich um.|Обертаюся.|Оборачиваюсь.
+> -|||Aha, von hier sieht die Straße ganz anders aus.|Ага, звідси вулиця зовсім інша.|Ага, отсюда улица совсем другая.
+% sich umdrehen — обернутися; sich umsehen — роззирнутися|sich umdrehen — обернуться; sich umsehen — осмотреться
+W links|links abbiegen
+~ links, linke*
+= Ich biege links ab.|Повертаю ліворуч.|Поворачиваю налево.
+= Ich gehe nach links.
+> -|||Links herum. Hier warst du noch nicht, oder?|Ліворуч. Нові місця, правда?|Налево. Новые места, правда?
+% abbiegen — повернути з дороги; umkehren — назад|abbiegen — свернуть с дороги; umkehren — назад
+W rechts|rechts abbiegen
+~ rechts, rechte*
+= Ich biege rechts ab.|Повертаю праворуч.|Поворачиваю направо.
+= Ich gehe nach rechts.
+> -|||Rechts herum, immer der Nase nach.|Праворуч, куди очі дивляться.|Направо, куда глаза глядят.
+% immer der Nase nach — просто прямо, жартома|immer der Nase nach — просто прямо, в шутку
+W zurueck|einen Schritt zurück machen
+~ zuruck*, ruckwarts*, zurucktret*
+= Ich mache einen Schritt zurück.|Відступаю на крок.|Делаю шаг назад.
+= Ich gehe ein paar Schritte rückwärts.
+> -|||Vorsicht nach hinten! Niemand da, zum Glück.|Обережно, позаду! На щастя, нікого.|Осторожно, сзади! К счастью, никого.
+% zurücktreten — відступити; ще й «піти у відставку»|zurücktreten — отступить; ещё и «уйти в отставку»
+W beeil|sich beeilen
+~ beeil*, eil*, spute*, schnell, schneller
+= Ich beeile mich.|Поспішаю.|Тороплюсь.
+= Ich muss schnell weiter.
+> -|||Zack, zack! Die Leute machen dir Platz.|Хутчій! Люди дають тобі дорогу.|Живо! Люди уступают тебе дорогу.
+% sich beeilen — поспішати; es eilt — справа термінова|sich beeilen — торопиться; es eilt — дело срочное
+W langsam|langsamer gehen
+~ langsam* + geh*, lauf*, mach*
+= Ich gehe etwas langsamer.|Іду трохи повільніше.|Иду чуть медленнее.
+= Ich mache langsam.
+> -|||Immer mit der Ruhe. Die Stadt läuft nicht weg.|Спокійно. Місто нікуди не втече.|Спокойно. Город никуда не убежит.
+% Immer mit der Ruhe — без поспіху, спокійно|Immer mit der Ruhe — без спешки, спокойно
+W platzmach|Platz machen
+~ platz, seite, weiche*, ausweich*, vorbeilass* + mach*, aus, zur, vorbeilass*, trete*
+= Ich mache Platz.|Даю дорогу.|Уступаю дорогу.
+= Ich trete zur Seite.
+> P|schmunzeln|ja|Oh, danke! Sehr aufmerksam.|О, дякую! Дуже люб'язно.|О, спасибо! Очень любезно.
+% Platz machen — дати пройти; Platz nehmen — сісти|Platz machen — дать пройти; Platz nehmen — сесть
+W naeher|näher herangehen
+~ naher*, heran*, ran, rangeh* + geh*, komm*, tret*, rangeh*
+= Ich gehe näher heran.|Підходжу ближче.|Подхожу ближе.
+= Ich gehe mal näher ran.
+> -|||So ist es besser. Jetzt erkennt man die Einzelheiten.|Так краще. Тепер видно деталі.|Так лучше. Теперь видны детали.
+% heran — рух до мене чи до речі; розмовно ran|heran — движение ко мне или к вещи; разговорно ran
+W heim|nach Hause gehen
+~ hause, heim, heimgeh*, mein zimmer + geh*, will, muss, mocht*, lauf*, mach*, heimgeh*
+= Ich gehe nach Hause.|Іду додому.|Иду домой.
+= Ich will heim.
+> -|||Feierabend für heute. Zu Hause ist es warm.|На сьогодні досить. Удома тепло.|На сегодня хватит. Дома тепло.
+% nach Hause — додому; zu Hause — вдома|nach Hause — домой; zu Hause — дома
+W ufer|ans Wasser gehen
+~ fluss*, ans wasser, zum wasser, das wasser, ufer*, brucke*, teich* + geh*, will, lauf*, mocht*, seh*
+= Ich gehe ans Wasser.|Іду до води.|Иду к воде.
+= Ich will zum Fluss.
+> -|||Das Wasser ist dunkel, still und eiskalt.|Вода темна, тиха й крижана.|Вода тёмная, тихая и ледяная.
+% ans Wasser — до води; ins Wasser — у воду, інша історія!|ans Wasser — к воде; ins Wasser — в воду, другая история!
+W leise|sich anschleichen
+~ schleich*, anschleich*, leise, zehenspitz* + ich
+= Ich schleiche mich leise an.|Тихенько підкрадаюся.|Тихонько подкрадываюсь.
+= Ich gehe auf Zehenspitzen.
+> -|||Pst! Nur der Schnee verrät dich.|Тсс! Тебе видає лише сніг.|Тсс! Тебя выдаёт только снег.
+% auf Zehenspitzen — навшпиньки|auf Zehenspitzen — на цыпочках
+W ausrutsch|ausrutschen
+~ hilfe rutsche aus, ich rutsche aus, ausrutsch*, stolper*, hinfall*, fall* hin, ich falle, bin gefallen, hingefallen
+= Hilfe, ich rutsche aus!|Ой, посковзнуся!|Ой, поскальзываюсь!
+= Ich stolpere.
+> -|||Hoppla! Nichts passiert, nur der Stolz tut weh.|Опа! Нічого страшного, болить лише гордість.|Опа! Ничего страшного, болит только гордость.
+% Hoppla! — вигук, коли спіткнувся хтось або щось упало|Hoppla! — возглас, когда кто-то споткнулся или что-то упало
+W huepf|hüpfen
+~ hupf*, spring*, sprung*
+= Ich hüpfe ein bisschen, damit mir warm wird.|Трохи підстрибую, щоб зігрітися.|Немного прыгаю, чтобы согреться.
+= Ich springe hoch.
+> -|||Hopp, hopp! Der Schnee springt gleich mit.|Гоп, гоп! Сніг підстрибує разом із тобою.|Хоп, хоп! Снег прыгает вместе с тобой.
+% hüpfen — підстрибувати; springen — стрибати, плигати далеко|hüpfen — подпрыгивать; springen — прыгать, в том числе далеко
+W verlauf|sich verlaufen
+~ verlauf*, verirr*, wo bin ich, orientierung*, wo ich bin, nicht wo ich bin
+= Ich glaube, ich habe mich verlaufen.|Ой, здається, я не там, де треба.|Ой, кажется, я не там, где надо.
+= Wo bin ich hier eigentlich?
+> -|||Keine Panik. Hier ist der Stadtplan, der Pfeil bist du.|Без паніки. Ось карта, стрілка — це ти.|Без паники. Вот карта, стрелка — это ты.
+% sich verlaufen — заблукати пішки; sich verfahren — на авто|sich verlaufen — заблудиться пешком; sich verfahren — на машине
+W kreis|sich im Kreis drehen
+~ kreis* + dreh*, lauf*, geh*
+= Ich drehe mich im Kreis.|Кручуся по колу.|Кручусь по кругу.
+> -|||Alles dreht sich. Und jetzt wieder stillstehen!|Усе крутиться. А тепер стій рівно!|Всё кружится. А теперь стой ровно!
+% sich im Kreis drehen — ще й «товктися на місці»|sich im Kreis drehen — ещё и «топтаться на месте»
+W hinterher|jemandem folgen
+~ hinterher*, folg*, nachgeh*, verfolg*
+= Ich gehe der Frau da hinterher.|Іду за тією жінкою.|Иду за той женщиной.
+= Ich folge dem Mann unauffällig.
+> P|staunen|umseh|Folgen Sie mir etwa?|Ви що, йдете за мною?|Вы что, идёте за мной?
+% folgen + Dativ: ich folge dem Mann, der Frau|folgen + Dativ: ich folge dem Mann, der Frau
+W umweg|einen Umweg machen
+~ umweg*, andere* weg, abkurz*, seitenstrass*
+= Ich mache einen kleinen Umweg.|Зроблю невеликий гак.|Сделаю небольшой крюк.
+= Ich nehme eine Abkürzung.
+> -|||Umweg oder Abkürzung? Das weiß man hier immer erst am Ende.|Гак чи коротша дорога? Тут це стає ясно лише наприкінці.|Крюк или короткий путь? Здесь это становится ясно только в конце.
+% der Umweg — гак, довший шлях; die Abkürzung — коротший|der Umweg — крюк, путь длиннее; die Abkürzung — короче
+W strasse|die Straße überqueren
+~ uberquer*, uber strass*, rubergeh*, ruber*, andere strassenseite, andere seite + strass*, seite*, geh*, druben
+= Ich überquere die Straße.|Переходжу вулицю.|Перехожу улицу.
+= Ich gehe auf die andere Seite rüber.
+> -|||Links schauen, rechts schauen, frei. Los!|Глянь ліворуч, праворуч — вільно. Уперед!|Посмотри налево, направо — свободно. Вперёд!
+% überqueren — без über: ich überquere die Straße|überqueren — без über: ich überquere die Straße
+W sitz|sich hinsetzen
+~ setz*, hinsetz*, sitz* + bank*, hin, hinsetz*, sitzen
+= Ich setze mich auf die Bank.|Сідаю на лавку.|Сажусь на скамейку.
+= Ich setze mich kurz hin.
+> -|||Die Bank ist kalt, aber der Ausblick ist umsonst.|Лавка холодна, зате краєвид безкоштовний.|Скамейка холодная, зато вид бесплатный.
+% auf die Bank — куди сісти; auf der Bank — де сидіти|auf die Bank — куда сесть; auf der Bank — где сидеть
+W aufsteh|aufstehen
+~ steh* wieder auf, ich steh* auf, aufsteh*, wieder hoch, erheb* mich
+= Ich stehe wieder auf.|Знову встаю.|Снова встаю.
+> -|||Und hoch! Der Mantel hat ein bisschen Schnee abbekommen.|Оп — і встали! На пальто трохи снігу.|Оп — и встали! На пальто немного снега.
+% aufstehen — встати; aufwachen — прокинутися|aufstehen — встать; aufwachen — проснуться
+W hock|sich hinhocken
+~ hock*, hinhock*, duck*, buck*, knie*, hinknie*
+= Ich hocke mich hin.|Присідаю навпочіпки.|Сажусь на корточки.
+= Ich bücke mich.
+> -|||Von hier unten ist jeder Stein ein Berg.|Звідси знизу кожен камінь — гора.|Отсюда снизу каждый камень — гора.
+% sich bücken — нахилитися; sich hinhocken — сісти навпочіпки|sich bücken — наклониться; sich hinhocken — сесть на корточки
+W streck|sich strecken
+~ streck*, dehn*, reck*
+= Ich strecke mich erst mal.|Спершу потягнуся.|Сначала потянусь.
+> -|||Ah, das tut gut! Irgendwo hat es geknackt.|Ах, як добре! Десь щось хруснуло.|Ах, как хорошо! Где-то что-то хрустнуло.
+% das tut gut — приємно, на користь|das tut gut — приятно, на пользу
+W haende|sich die Hände warm reiben
+~ hand*, finger* + kalt*, reib*, warm*, aufwarm*, puste*, hauch*
+= Ich reibe mir die Hände warm.|Розтираю руки, щоб зігріти.|Растираю руки, чтобы согреть.
+= Ich puste in die Hände.
+> -|||Dein Atem steigt als kleine Wolke auf. Schon besser.|Подих здіймається хмаркою. Уже краще.|Дыхание поднимается облачком. Уже лучше.
+% ich reibe mir die Hände — не meine: mir + die|ich reibe mir die Hände — не meine: mir + die
+W jacke|die Jacke zumachen
+~ jacke*, mantel*, reissverschluss* + zumach*, zu, schliess*, knopf*, zuzieh*, hoch
+= Ich mache die Jacke zu.|Застібаю куртку.|Застёгиваю куртку.
+= Ich ziehe den Reißverschluss hoch.
+> -|||Ratsch, bis unters Kinn. Der Wind bleibt draußen.|Вжик — аж до підборіддя. Тепер не продує.|Вжик — до подбородка. Теперь не продует.
+% zumachen — розмовно; schließen — офіційніше|zumachen — разговорно; schließen — официальнее
+W schal|sich den Schal umbinden
+~ schal*
+= Ich binde mir den Schal um.|Замотуюся шарфом.|Заматываю шарф.
+= Ich wickle mich in den Schal.
+> -|||Zweimal herum, und nur noch die Nase schaut raus.|Два рази навколо — і видно лише ніс.|Два раза вокруг — и виден только нос.
+% umbinden — пов'язати; anziehen — вдягти|umbinden — повязать; anziehen — надеть
+W handschuh|Handschuhe anziehen
+~ handschuh* + zieh*, anzieh*
+= Ich ziehe mir die Handschuhe an.|Одягаю рукавиці.|Надеваю перчатки.
+> -|||Zehn Finger sagen danke. Das Handy sagt: Wer bist du?|Десять пальців дякують. А телефон питає: ти хто?|Десять пальцев говорят спасибо. А телефон: ты кто?
+% der Handschuh — буквально «взуття для руки»|der Handschuh — буквально «обувь для руки»
+W muetze|die Mütze aufsetzen
+~ mutze*, kapuze*, hut
+= Ich setze meine Mütze auf.|Надягаю шапку.|Надеваю шапку.
+= Ich ziehe die Kapuze über.
+> -|||Die Ohren sind gerettet, die Frisur leider nicht.|Вуха врятовано, зачіску — на жаль, ні.|Уши спасены, причёска — увы, нет.
+% aufsetzen — шапку, окуляри; anziehen — одяг|aufsetzen — шапку, очки; anziehen — одежду
+W nase|sich die Nase putzen
+~ nase* + putz*, lauf*, schnaub*, wisch*
+= Ich putze mir die Nase.|Сякаюся.|Сморкаюсь.
+= Mir läuft die Nase.
+> -|||Trööt! Zwei Tauben fliegen erschrocken auf.|Тру-ту! Двоє голубів злякано злітають.|Тру-ту! Два голубя испуганно взлетают.
+% Mir läuft die Nase — у мене нежить, «ніс біжить»|Mir läuft die Nase — у меня насморк, «нос бежит»
+W nies|niesen
+~ nies*, hatschi*
+= Hatschi! Ich muss niesen.|Апчхи! Зараз чхну.|Апчхи! Сейчас чихну.
+> P|schmunzeln||Gesundheit!|Будьте здорові!|Будьте здоровы!
+% Gesundheit! — кажуть, коли хтось чхнув; відповідь: Danke!|Gesundheit! — говорят, когда кто-то чихнул; ответ: Danke!
+W gaehn|gähnen
+~ gahn*
+= Ich muss gähnen.|Позіхаю.|Зеваю.
+> P|gaehnen||Oh nein, das steckt an!|О ні, це заразно!|О нет, это заразно!
+% anstecken — заразити; ich muss gähnen — не стримати позіх|anstecken — заразить; ich muss gähnen — не удержать зевок
+W atme|tief durchatmen
+~ atme*, einatme*, durchatme*, luft + ich, tief, durch, frisch*, durchatme*, einatme*
+= Ich atme tief durch.|Глибоко вдихаю.|Глубоко вдыхаю.
+= Ich schnappe frische Luft.
+> -|||Kalte, klare Luft. Der Kopf wird gleich leichter.|Холодне чисте повітря. Голові одразу легше.|Холодный чистый воздух. Голове сразу легче.
+% tief durchatmen — ще й «спокійно, візьми себе в руки»|tief durchatmen — ещё и «спокойно, возьми себя в руки»
+W schuettel|den Kopf schütteln
+~ schuttel*, schuttl*, sage nein + kopf*, nein
+= Ich schüttle den Kopf.|Хитаю головою.|Качаю головой.
+> -|||Nein, also wirklich nicht. Das war deutlich.|Ні, справді ні. Куди вже ясніше.|Нет, правда нет. Яснее некуда.
+% den Kopf schütteln — ні; nicken — так|den Kopf schütteln — нет; nicken — да
+W nick|nicken
+~ nick*, sage ja
+= Ich nicke zustimmend.|Схвально киваю.|Одобрительно киваю.
+= Ich nicke.
+> -|||Ein klares Ja, ganz ohne Worte.|Чітке «так» без жодного слова.|Чёткое «да» без единого слова.
+% ein Nickerchen — це вже «подрімати»|ein Nickerchen — это уже «вздремнуть»
+W schuhe|sich die Schuhe zubinden
+~ schuh*, schnursenk* + bind*, zubind*, offen, auf
+= Ich binde mir die Schuhe zu.|Зав'язую шнурки.|Завязываю шнурки.
+= Mein Schnürsenkel ist auf.
+> -|||Doppelter Knoten, der hält bis zum Frühling.|Подвійний вузол — до весни витримає.|Двойной узел — до весны продержится.
+% auf — тут «розв'язаний, відчинений»: die Tür ist auf|auf — здесь «развязан, открыт»: die Tür ist auf
+W tanz|tanzen
+~ tanz*
+= Ich tanze einfach los!|Просто починаю танцювати!|Просто начинаю танцевать!
+= Ich habe Lust zu tanzen.
+> P|lachen|klatsch|Bravo! Weiter so!|Браво! Так тримати!|Браво! Так держать!
+% Lust haben zu … — мати бажання: Ich habe Lust zu tanzen|Lust haben zu … — хотеться: Ich habe Lust zu tanzen
+W lehn|sich anlehnen
+~ lehn*, anlehn*
+= Ich lehne mich an die Laterne.|Притуляюся до ліхтаря.|Прислоняюсь к фонарю.
+> -|||Lässig wie im Film. Die Laterne ist nur etwas kalt.|Невимушено, як у кіно. Лише ліхтар холоднуватий.|Непринуждённо, как в кино. Только фонарь холодноват.
+% sich anlehnen an + Akk — притулитися; ablehnen — відмовити|sich anlehnen an + Akk — прислониться; ablehnen — отказать
+W augenzu|die Augen schließen
+~ auge* + zu, schliess*, zumach*
+= Ich mache kurz die Augen zu.|На мить заплющую очі.|На миг закрываю глаза.
+= Ich schließe die Augen und höre zu.
+> -|||Glocken, Schritte, eine Straßenbahn. Die Stadt hat eine Stimme.|Дзвони, кроки, трамвай. У міста є голос.|Колокола, шаги, трамвай. У города есть голос.
+% ein Auge zudrücken — пробачити, «заплющити очі»|ein Auge zudrücken — простить, «закрыть глаза»
+W taschen|die Hände in die Taschen stecken
+~ hand*, faust* + tasche*, jackentasche* + steck*, tu*, pack*, vergrab*
+= Ich stecke die Hände in die Taschen.|Ховаю руки в кишені.|Прячу руки в карманы.
+> -|||Warm! Und in der linken Tasche liegt noch ein Bonbon.|Тепло! А в лівій кишені ще й цукерка.|Тепло! А в левом кармане ещё и конфета.
+% stecken in + Akk — куди? in die Tasche|stecken in + Akk — куда? in die Tasche
+W bein|auf einem Bein stehen
+~ einem bein, einem fuss, gleichgewicht*, balancier*
+= Ich balanciere auf einem Bein.|Балансую на одній нозі.|Балансирую на одной ноге.
+> -|||Drei Sekunden! Der Flamingo ist trotzdem besser.|Три секунди! Фламінго все одно кращий.|Три секунды! Фламинго всё равно лучше.
+% das Bein — нога цілком; der Fuß — стопа|das Bein — нога целиком; der Fuß — ступня
+W umseh|sich umsehen
+~ umseh*, umschau*, seh* mich, schau* mich, guck* mich + um, umseh*, umschau*
+= Ich sehe mich um.|Роззираюся навколо.|Осматриваюсь.
+= Ich schaue mich ein bisschen um.
+> -|||Häuser, Lichter, Leute. Was davon ist neu für dich?|Будинки, вогні, люди. Що з цього для тебе нове?|Дома, огни, люди. Что из этого для тебя новое?
+% Ich sehe mich nur um — так кажуть і продавцеві в крамниці|Ich sehe mich nur um — так говорят и продавцу в магазине
+W hoch|nach oben schauen
+~ hochschau*, hochseh*, hochguck*, oben, himmel*, dach*, hinauf*, schau* hoch, seh* hoch, guck* hoch, blick* auf + schau*, seh*, guck*, blick*, hochschau*, hochseh*
+= Ich schaue nach oben.|Дивлюся вгору.|Смотрю вверх.
+= Ich gucke in den Himmel.
+> -|||Graue Wolken. Eine Schneeflocke landet auf deiner Nase.|Сірі хмари. Сніжинка сідає тобі на ніс.|Серые тучи. Снежинка садится тебе на нос.
+% nach oben — куди; oben — де|nach oben — куда; oben — где
+W runter|nach unten schauen
+~ runter*, unten, boden + schau*, seh*, guck*, blick*
+= Ich schaue auf den Boden.|Дивлюся під ноги.|Смотрю под ноги.
+= Ich gucke nach unten.
+> -|||Pflastersteine, Schnee und ein einsamer Knopf.|Бруківка, сніг і самотній ґудзик.|Брусчатка, снег и одинокая пуговица.
+% der Boden — підлога і земля; auf dem Boden — на землі|der Boden — и пол, и земля; auf dem Boden — на земле
+W genau|genauer hinsehen
+~ genau*, einzelheit*, detail* + hinseh*, hinschau*, hin, schau*, seh*, anseh*, guck*
+= Ich sehe genauer hin.|Придивляюся уважніше.|Присматриваюсь внимательнее.
+> -|||Wer genau hinsieht, entdeckt immer etwas.|Хто придивляється, завжди щось знаходить.|Кто присматривается, всегда что-то находит.
+% hinsehen — глянути туди; zusehen — спостерігати|hinsehen — посмотреть туда; zusehen — наблюдать
+W fenster|sich das Schaufenster ansehen
+~ schaufenster*, auslage* + schau*, seh*, guck*, anseh*, anschau*, was
+= Ich schaue mir das Schaufenster an.|Розглядаю вітрину.|Рассматриваю витрину.
+> -|||Lichter, Preisschilder, und du stehst mittendrin als Spiegelbild.|Вогники, цінники — і ти посередині у відображенні.|Огоньки, ценники — и ты посередине в отражении.
+% sich etwas ansehen — роздивитися: ich sehe mir das an|sich etwas ansehen — рассмотреть: ich sehe mir das an
+W plakat|das Plakat lesen
+~ plakat*, aushang*, werbung*
+= Ich lese das Plakat.|Читаю плакат.|Читаю плакат.
+= Was steht auf dem Plakat?
+> -|||Kino, Konzert, Wohnungssuche. Die halbe Stadt auf Papier.|Кіно, концерт, пошук житла. Пів міста на папері.|Кино, концерт, поиск жилья. Полгорода на бумаге.
+% Was steht da? — що там написано? (не schreibt!)|Was steht da? — что там написано? (не schreibt!)
+W baum|den Baum bewundern
+~ baum*, tanne*, weihnachtsbaum* + bewunder*, schau*, seh*, anseh*, schon*, geschmuck*
+= Ich bewundere den Weihnachtsbaum.|Милуюся ялинкою.|Любуюсь ёлкой.
+= Der Baum ist aber schön geschmückt!
+> -|||Riesig! Da hat jemand sehr lange auf der Leiter gestanden.|Величезна! Хтось дуже довго стояв на драбині.|Огромная! Кто-то очень долго стоял на лестнице.
+% schmücken — прикрашати ялинку; der Schmuck — ще й коштовності|schmücken — украшать ёлку; der Schmuck — ещё и драгоценности
+W leutegucken|Leute beobachten
+~ leute*, passant*, mensch* + beobacht*, zuschau*, zuseh*, guck*, schau*
+= Ich beobachte die Leute.|Спостерігаю за людьми.|Наблюдаю за людьми.
+> -|||Alle haben es eilig. Wohin nur?|Усі кудись поспішають. Куди ж це?|Все куда-то торопятся. Куда же?
+% beobachten + Akk — без прийменника|beobachten + Akk — без предлога
+W schiffe|den Schiffen zusehen
+~ schiff*, boot* + schau*, seh*, zuschau*, zuseh*, anseh*, guck*, beobacht*
+= Ich sehe den Schiffen zu.|Дивлюся на кораблі.|Смотрю на корабли.
+= Ich schaue mir die Boote an.
+> -|||Sie schaukeln leise. Im Winter haben auch Schiffe frei.|Вони тихо гойдаються. Узимку й кораблі відпочивають.|Они тихо покачиваются. Зимой и корабли отдыхают.
+% zusehen + Dativ: ich sehe den Schiffen zu|zusehen + Dativ: ich sehe den Schiffen zu
+W sterne|nach den Sternen suchen
+~ stern*, mond*
+= Ich suche den Mond.|Шукаю місяць на небі.|Ищу луну на небе.
+= Ich schaue mir die Sterne an.
+> -|||Zu viele Wolken heute. Aber da oben ist noch alles da, versprochen.|Сьогодні забагато хмар. Але там, нагорі, усе на місці, слово честі.|Сегодня слишком много туч. Но там, наверху, всё на месте, честное слово.
+% der Mond — чоловічого роду, die Sonne — жіночого|der Mond — мужского рода, die Sonne — женского
+W lichter|die Lichter anschauen
+~ licht*, lampe*, laterne*, lichterkette* + schau*, seh*, anseh*, schon*, leucht*, bewunder*
+= Ich schaue mir die Lichter an.|Розглядаю вогні.|Рассматриваю огни.
+> -|||Das Licht ist warm, auch wenn die Luft es nicht ist.|Світло тепле, хоч повітря й ні.|Свет тёплый, хоть воздух и нет.
+% die Laterne — ліхтар на вулиці; die Taschenlampe — кишеньковий|die Laterne — уличный фонарь; die Taschenlampe — карманный
+W spiegeln|sich im Fenster spiegeln
+~ spieg*, frisur sitzt, seh* ich aus, haare + ich, mich, meine
+= Ich betrachte mein Spiegelbild im Fenster.|Дивлюся на своє відображення у вікні.|Смотрю на своё отражение в окне.
+= Wie sehe ich aus?
+> -|||Gut siehst du aus. Die roten Wangen stehen dir.|Гарний вигляд! Рум'янець тобі личить.|Отличный вид! Румянец тебе к лицу.
+% etwas steht mir — щось мені личить|etwas steht mir — что-то мне идёт
+W spuren|Spuren im Schnee entdecken
+~ spur*, fussabdruck*
+= Ich entdecke Spuren im Schnee.|Помічаю сліди на снігу.|Замечаю следы на снегу.
+> -|||Ein Hund, eine Taube und jemand mit sehr großen Stiefeln.|Собака, голуб і хтось у дуже великих чоботях.|Собака, голубь и кто-то в очень больших сапогах.
+% die Spur — слід; ще й смуга на дорозі|die Spur — след; ещё и полоса на дороге
+W schneemann|zum Schneemann gehen
+~ schneemann* + geh*, schau*, seh*, anseh*, begruss*, hallo, sag*, guck*
+= Ich schaue mir den Schneemann an.|Роздивляюся сніговика.|Рассматриваю снеговика.
+= Ich sage dem Schneemann Hallo.
+> -|||Er schweigt. Kohle im Gesicht, aber sehr würdevoll.|Він мовчить. Вугілля на обличчі, але дуже гідно.|Он молчит. Уголь на лице, но с большим достоинством.
+% schweigen — мовчати; still sein — бути тихо|schweigen — молчать; still sein — вести себя тихо
+W schwaene|die Schwäne füttern
+~ schwan*, ente*, vogel*, taube*
+= Ich beobachte die Schwäne.|Спостерігаю за лебедями.|Наблюдаю за лебедями.
+= Ich füttere die Enten.
+> -|||Sie kommen sofort näher. Brot ist aber schlecht für sie.|Вони одразу підпливають. Та хліб їм шкодить.|Они сразу подплывают. Но хлеб им вреден.
+% füttern — годувати тварин або малюка|füttern — кормить животных или малыша
+W nachschauen|jemandem nachsehen
+~ nachschau*, nachseh*, nachblick*, seh* nach, blick* nach + ihm, ihr, frau, mann, hinterher, dem, der
+= Ich sehe dem Mann kurz nach.|Дивлюся вслід тому чоловікові.|Смотрю вслед тому мужчине.
+= Ich will ihr kurz nachsehen.
+> -|||Und schon um die Ecke. Wieder eine Geschichte, die du nie erfahren wirst.|І вже за рогом. Ще одна історія, якої не дізнаєшся.|И уже за углом. Ещё одна история, которую не узнаешь.
+% jemandem nachsehen — дивитися вслід; nachsehen — ще й перевірити|jemandem nachsehen — смотреть вслед; nachsehen — ещё и проверить
+W gruss|jemanden grüßen
+~ gruss*, begruss*, guten tag, guten morgen, guten abend, hallo, moin, servus, gruss gott
+= Ich grüße freundlich: Guten Tag!|Привітно вітаюся: добрий день!|Приветливо здороваюсь: добрый день!
+= Hallo!
+> P|freude|wink|Guten Tag! Schön, dass noch jemand grüßt.|Добрий день! Приємно, що хтось іще вітається.|Добрый день! Приятно, что кто-то ещё здоровается.
+% grüßen + Akk: ich grüße den Nachbarn|grüßen + Akk: ich grüße den Nachbarn
+W wink|jemandem zuwinken
+~ wink*, zuwink*
+= Ich winke der Frau da.|Махаю тій жінці.|Машу той женщине.
+= Ich winke dem Mann zu.
+> P|freude|wink|Huhu! Kennen wir uns?|Агов! Ми знайомі?|Эй! Мы знакомы?
+% winken + Dativ: ich winke dem Mann, der Frau|winken + Dativ: ich winke dem Mann, der Frau
+W laechel|jemanden anlächeln
+~ lachel*, lachl*, anlachel*, zulachel*
+= Ich lächle den Mann an.|Усміхаюся тому чоловікові.|Улыбаюсь тому мужчине.
+= Ich lächle einfach mal.
+> P|schmunzeln||Na, Sie haben ja gute Laune!|О, у вас гарний настрій!|О, у вас хорошее настроение!
+% anlächeln + Akk — усміхнутися комусь; auslachen — висміяти|anlächeln + Akk — улыбнуться кому-то; auslachen — высмеять
+W ansprech|jemanden ansprechen
+~ ansprech*, sprech*, unterhalt*, red*, plauder*, frag* + an, mit, ansprech*, jemand*, frau, mann, unterhalt*, reden, sprechen
+= Ich spreche den Mann da an.|Заговорюю до того чоловіка.|Заговариваю с тем мужчиной.
+= Ich möchte mich mit jemandem unterhalten.
+> -|||Nur Mut. Die meisten Leute reden gern.|Сміливо. Більшість людей охоче говорить.|Смелее. Большинство людей охотно говорит.
+% jemanden ansprechen — заговорити першим|jemanden ansprechen — заговорить первым
+W vorstell|sich vorstellen
+~ vorstell*, stell*, ich heisse, name ist + mich, ich heisse, mein
+= Darf ich mich vorstellen?|Дозвольте представитися?|Разрешите представиться?
+= Ich stelle mich kurz vor.
+> P|freude|geben|Freut mich! Ich wohne gleich um die Ecke.|Дуже приємно! Я живу тут за рогом.|Очень приятно! Я живу здесь за углом.
+% ich stelle mich vor — представляюся; ich stelle mir vor — уявляю|ich stelle mich vor — представляюсь; ich stelle mir vor — представляю себе
+W komplment|ein Kompliment machen
+~ kompliment*, steht ihnen, steht dir, schone* mantel, schone* schal, schone* mutze, schone* jacke, toll* mantel, gefallt mir ihr*
+= Ihr Mantel steht Ihnen super!|Вам дуже личить це пальто!|Вам очень идёт это пальто!
+= Ich mache der Frau ein Kompliment.
+> P|freude|lach1|Ach, wie nett! Alles vom Flohmarkt.|Ой, як мило! Усе з блошиного ринку.|Ой, как мило! Всё с блошиного рынка.
+% etwas steht jemandem — личить; passt — підходить за розміром|etwas steht jemandem — идёт; passt — подходит по размеру
+W entschuld|sich entschuldigen
+~ entschuldig*, tut mir leid, verzeih*, sorry, versehen, keine absicht
+= Entschuldigung, das war keine Absicht!|Перепрошую, це ненавмисно!|Извините, это нечаянно!
+= Ich entschuldige mich bei dem Mann.
+> P|schmunzeln|schulter|Schon gut, nichts passiert.|Та нічого, все гаразд.|Да ничего, всё в порядке.
+% Absicht — намір: mit Absicht — навмисно|Absicht — намерение: mit Absicht — нарочно
+W danke|sich bedanken
+~ dank*, bedank*
+= Vielen Dank, das ist sehr nett von Ihnen!|Щиро дякую, дуже мило з вашого боку!|Большое спасибо, очень мило с вашей стороны!
+= Ich bedanke mich.
+> P|freude|ja|Gern geschehen! Wofür eigentlich?|Прошу! А за що, власне?|Пожалуйста! А за что, собственно?
+% sich bedanken bei + Dativ, für + Akk|sich bedanken bei + Dativ, für + Akk
+W uhrfrag|nach der Uhrzeit fragen
+~ spat, uhrzeit*, uhr + wie, frag*, sagen, wissen, ist es
+= Entschuldigung, wie spät ist es?|Перепрошую, котра година?|Извините, который час?
+= Können Sie mir sagen, wie viel Uhr es ist?
+> P|gruebeln|kratz|Moment … kurz vor fünf, glaube ich.|Хвилинку… майже п'ята, здається.|Минутку… почти пять, кажется.
+% kurz vor fünf — от-от п'ята; halb fünf — пів на п'яту|kurz vor fünf — вот-вот пять; halb fünf — половина пятого
+W hilf|Hilfe anbieten
+~ helf*, hilfe, behilflich + ich, ihnen, dir, kann, brauch*
+= Kann ich Ihnen helfen?|Вам допомогти?|Вам помочь?
+= Brauchen Sie Hilfe?
+> P|freude|nein|Das ist lieb, danke. Ich komme schon klar.|Дякую, це мило. Якось упораюся.|Спасибо, это мило. Как-нибудь справлюсь.
+% klarkommen — давати собі раду|klarkommen — справляться
+W fotobitte|um ein Foto bitten
+~ foto*, bild + konn*, wurd*, mach* sie, bitte* + sie, mir, uns, von
+= Können Sie bitte ein Foto von mir machen?|Можете мене сфотографувати?|Можете меня сфотографировать?
+> P|lachen|ja|Klar! Und jetzt bitte lächeln!|Звісно! А тепер усмішка!|Конечно! А теперь улыбочку!
+% ein Foto machen — не nehmen|ein Foto machen — не nehmen
+W tschuess|sich verabschieden
+~ tschus*, wiedersehen, verabschied*, bis bald, bis dann, mach* gut, ciao, schonen tag noch
+= Tschüss, machen Sie's gut!|Бувайте, усього доброго!|До свидания, всего хорошего!
+= Ich verabschiede mich.
+> P|freude|wink|Schönen Tag noch! Bis bald!|Гарного дня! До зустрічі!|Хорошего дня! До встречи!
+% sich verabschieden von + Dativ|sich verabschieden von + Dativ
+W feiertag|schöne Feiertage wünschen
+~ frohe*, neues jahr, guten rutsch, schone feiertag*, wunsch* ihnen, wunsch* ihnen rutsch
+= Ich wünsche Ihnen einen guten Rutsch!|Щасливо вам зустріти Новий рік!|Хорошо вам встретить Новый год!
+= Frohes neues Jahr!
+> P|freude|wink|Danke, Ihnen auch! Alles Gute!|Дякую, і вам! Усього найкращого!|Спасибо, и вам! Всего самого лучшего!
+% guten Rutsch — до півночі тридцять першого; потім: Frohes neues Jahr|guten Rutsch — до полуночи тридцать первого; потом: Frohes neues Jahr
+W wetterplausch|über das Wetter plaudern
+~ kalt, schnee, wetter, eisig + heute, ganz schon, aber, oder, nicht wahr
+= Ganz schön kalt heute, oder?|Добряче холодно сьогодні, правда?|Довольно холодно сегодня, да?
+= So ein Wetter heute!
+> P|schmunzeln|ja|Und wie! Aber der Schnee ist wunderschön.|Ще й як! Зате сніг чудовий.|Ещё как! Зато снег чудесный.
+% ganz schön kalt — доволі холодно; schön тут не «гарно»|ganz schön kalt — довольно холодно; schön здесь не «красиво»
+W lerne|sagen, dass man Deutsch lernt
+~ lern*, ube*, bisschen, wenig, nicht gut + deutsch*, sprache
+= Ich lerne gerade Deutsch.|Я вивчаю німецьку.|Я учу немецкий.
+= Ich übe mein Deutsch.
+> P|freude|klatsch|Das hört man kaum! Sie sprechen richtig gut.|І не скажеш! Ви справді гарно говорите.|И не скажешь! Вы правда хорошо говорите.
+% gerade — саме зараз; ich lerne gerade …|gerade — как раз сейчас; ich lerne gerade …
+W langsamer|um langsameres Sprechen bitten
+~ langsam*, langsam* sprech* + sprech*, sag*, red*, bitte, konn*
+= Könnten Sie bitte etwas langsamer sprechen?|Можете говорити трохи повільніше?|Можете говорить чуть медленнее?
+> P|schmunzeln|ja|Aber natürlich. So ist es besser, ja?|Авжеж. Так краще, правда?|Конечно. Так лучше, да?
+% könnten — ввічливіше за können|könnten — вежливее, чем können
+W wiebitte|nachfragen
+~ wie bitte, nicht verstanden, wiederhol*, noch mal, nochmal, noch einmal, akustisch*, nicht verstehe sie
+= Wie bitte? Das habe ich nicht verstanden.|Перепрошую? Не розумію, повторіть.|Простите? Не понимаю, повторите.
+= Können Sie das noch mal sagen?
+> P|lachen|schulter|Ich habe doch gar nichts gesagt!|Та я ж нічого й не кажу!|Да я же ничего и не говорю!
+% Wie bitte? — ввічливо; Was? — різко|Wie bitte? — вежливо; Was? — резко
+W tipp|nach einem Tipp fragen
+~ empfehl*, empfiehl*, tipp, geheimtipp*, gutes cafe, gutes restaurant
+= Können Sie mir ein gutes Café empfehlen?|Можете порадити гарну кав'ярню?|Можете посоветовать хорошее кафе?
+= Haben Sie einen Tipp für mich?
+> P|freude|zeig|Da vorne! Der Kuchen dort ist ein Gedicht.|Он там! Пиріг у них — просто казка.|Вон там! Пирог у них — просто сказка.
+% ein Gedicht — вірш; про їжу: «смакота»|ein Gedicht — стих; о еде: «объедение»
+W wartensie|fragen, auf wen jemand wartet
+~ wart* + sie, wen, jemand*
+= Auf wen warten Sie denn?|На кого ви чекаєте?|Кого вы ждёте?
+= Warten Sie auf jemanden?
+> P|schmunzeln|wart|Auf meine Schwester. Seit zwanzig Minuten.|На сестру. Уже двадцять хвилин.|Сестру. Уже двадцать минут.
+% warten auf + Akk: auf wen? auf den Bus|warten auf + Akk: auf wen? auf den Bus
+W woher|fragen, woher jemand kommt
+~ woher, von hier, aus der stadt, aus dieser stadt
+= Sind Sie von hier?|Ви тутешні?|Вы местные?
+= Woher kommen Sie?
+> P|stolz|ja|Von hier! Hier geboren und nie weggezogen.|Звідси! Живу тут від самого народження.|Отсюда! Живу здесь с самого рождения.
+% von hier sein — бути тутешнім|von hier sein — быть местным
+W keinezeit|sagen, dass man keine Zeit hat
+~ keine zeit, eilig, tut mir leid eilig, muss los, muss jetzt los
+= Tut mir leid, ich hab's eilig!|Вибачте, я поспішаю!|Извините, я тороплюсь!
+= Ich habe leider keine Zeit.
+> P||schulter|Kein Problem, dann ein andermal.|Нічого, іншим разом.|Ничего, в другой раз.
+% es eilig haben — поспішати; es eilt — терміново|es eilig haben — спешить; es eilt — срочно
+W stadtlob|die Stadt loben
+~ stadt*, hier, gegend* + gefall*, schon*, wunderschon*, hubsch*, toll*, liebe, mag
+= Mir gefällt es hier sehr.|Мені тут дуже подобається.|Мне здесь очень нравится.
+= Sie haben eine wunderschöne Stadt!
+> P|stolz|ja|Ja, nicht wahr? Im Winter besonders.|Правда ж? Особливо взимку.|Правда ведь? Особенно зимой.
+% es gefällt mir — мені подобається; es fällt mir ein — спадає мені на думку|es gefällt mir — мне нравится; es fällt mir ein — мне приходит в голову
+W witz|einen Witz erzählen
+~ witz*
+= Ich erzähle einen Witz.|Розповідаю жарт.|Рассказываю шутку.
+= Kennen Sie den Witz schon?
+> P|lachen|lach2|Haha! Der ist so schlecht, dass er gut ist.|Ха-ха! Такий кепський, що аж добрий.|Ха-ха! Настолько плохой, что даже хороший.
+% der Witz — анекдот; einen Witz machen — пожартувати|der Witz — анекдот; einen Witz machen — пошутить
+W taschetragen|beim Tragen helfen
+~ tasche* tragen, trag*, abnehm*, einkaufstasche* + ihnen helf*, soll ihnen, kann ihnen, darf ihnen
+= Soll ich Ihnen die Tasche tragen?|Понести вам сумку?|Понести вам сумку?
+= Ich kann Ihnen etwas abnehmen.
+> P|freude|geben|Oh, sehr gern! Mein Rücken dankt Ihnen.|Ой, залюбки! Моя спина вам дякує.|Ой, с радостью! Моя спина вас благодарит.
+% Soll ich …? — пропозиція: «Давайте я …»|Soll ich …? — предложение: «Давайте я …»
+W kennenwir|fragen, ob man sich kennt
+~ kenn*, nicht kenn* + uns, wir, ihnen bekannt, irgendwoher
+= Kennen wir uns nicht irgendwoher?|Ми з вами десь не зустрічалися?|Мы с вами нигде не встречались?
+> P|gruebeln|denk|Hm … vielleicht aus der Straßenbahn?|Гм… може, з трамвая?|Хм… может, из трамвая?
+% irgendwoher — звідкись; irgendwo — десь|irgendwoher — откуда-то; irgendwo — где-то
+W hunger|Hunger haben
+~ hunger*, hungrig*, magen knurrt, was essen, etwas essen, essen gehen, essen
+= Ich habe Hunger.|Хочу їсти.|Хочу есть.
+= Mir knurrt der Magen.
+> -|||Dein Magen knurrt lauter als die Straßenbahn. Auf zum Imbiss!|Живіт бурчить гучніше за трамвай. Гайда по їжу!|Живот урчит громче трамвая. Вперёд за едой!
+% Mir knurrt der Magen — бурчить у животі|Mir knurrt der Magen — урчит в животе
+W durst|Durst haben
+~ durst*, was trinken, etwas trinken, etwas kaltes, trinken, wasser, wasser trinken
+= Ich habe Durst.|Хочу пити.|Хочу пить.
+= Ich will etwas trinken.
+> -|||Schnee zählt nicht als Getränk. Komm, da gibt es ein Café.|Сніг — не напій. Ходімо, там є кав'ярня.|Снег — не напиток. Пойдём, там есть кафе.
+% Durst haben — іменник: ich habe Durst, не ich bin|Durst haben — существительное: ich habe Durst, не ich bin
+W muede|müde sein
+~ mude*, erschopf*, fertig, kaputt, schlapp* + ich bin, total, so, vollig, ganz
+= Ich bin total müde.|Геть немає сил.|Совсем нет сил.
+= Ich bin völlig fertig.
+> -|||Dann setz dich erst mal. Die Beine freuen sich.|Тоді спершу сядь. Ноги зрадіють.|Тогда сначала сядь. Ноги обрадуются.
+% ich bin fertig — і «готово», і «без сил»|ich bin fertig — и «готово», и «без сил»
+W frier|frieren
+~ frier*, eiskalt, zitter*, mir ist kalt, kalte fusse
+= Ich friere!|Мерзну!|Мёрзну!
+= Mir ist kalt.
+> -|||Kein Wunder. Beweg dich, oder trink etwas Warmes.|Не дивно. Рухайся або випий теплого.|Неудивительно. Двигайся или выпей тёплого.
+% mir ist kalt — мені холодно; ich bin kalt — я холодна людина|mir ist kalt — мне холодно; ich bin kalt — я холодный человек
+W klo|aufs Klo müssen
+~ klo, toilette*, wc, pinkeln
+= Ich muss mal aufs Klo.|Мені треба в туалет.|Мне надо в туалет.
+= Wo ist hier eine Toilette?
+> -|||Ganz ruhig. Im Café fragst du: Darf ich kurz auf die Toilette?|Спокійно. У кав'ярні спитай: Можна до вбиральні?|Спокойно. В кафе спроси: Можно в туалет?
+% aufs Klo — розмовно; auf die Toilette — чемно|aufs Klo — разговорно; auf die Toilette — вежливо
+W krank|sich schlecht fühlen
+~ krank*, erkalt*, schlecht, unwohl, fieber*, halsschmerz*, schnupfen*, hust*, nicht gut mir, nicht gut fuhl* + ich, mir, fuhl*
+= Ich fühle mich nicht gut, mir ist schlecht.|Мені зле, нудить.|Мне нехорошо, тошнит.
+= Ich bin erkältet.
+> -|||Du arme Seele. In der Apotheke hilft man dir weiter.|Бідолахо. В аптеці допоможуть.|Бедняжка. В аптеке помогут.
+% mir ist schlecht — мене нудить, не просто «погано»|mir ist schlecht — меня тошнит, не просто «плохо»
+W kopfweh|Kopfschmerzen haben
+~ kopfschmerz*, kopfweh, kopf tut, kopf brummt
+= Ich habe Kopfschmerzen.|У мене болить голова.|У меня болит голова.
+= Mir brummt der Kopf.
+> -|||Augen zu, tief atmen. Und dann eine Tablette.|Заплющ очі, глибоко дихай. А потім пігулка.|Закрой глаза, глубоко дыши. А потом таблетка.
+% Kopfschmerzen — лише множина|Kopfschmerzen — только множественное
+W pause|eine Pause machen
+~ pause*, ausruh*, verschnauf*, erhol*
+= Ich mache mal Pause.|Роблю перерву.|Делаю перерыв.
+= Ich muss mich ausruhen.
+> -|||Fünf Minuten nichts tun. Das kann nicht jeder.|П'ять хвилин нічого не робити. Не кожен уміє.|Пять минут ничего не делать. Не каждый умеет.
+% sich ausruhen — перепочити; sich erholen — набратися сил|sich ausruhen — передохнуть; sich erholen — восстановиться
+W langweil|sich langweilen
+~ langweil*
+= Mir ist langweilig.|Мені нудно.|Мне скучно.
+= Ich langweile mich.
+> -|||Dann schau dich um: Irgendwo wartet eine Geschichte.|Тоді роззирнися: десь чекає історія.|Тогда осмотрись: где-то ждёт история.
+% mir ist langweilig — мені нудно; ich bin langweilig — я нудна людина|mir ist langweilig — мне скучно; ich bin langweilig — я скучный человек
+W warmtrink|etwas Warmes trinken
+~ warmes, heiss*, kaffee*, tee, kakao*, gluhwein* + trink*, will, mocht*, brauch*, lust, hol*, kauf*
+= Ich friere, ich will etwas Warmes trinken.|Мерзну, хочу випити чогось теплого.|Мёрзну, хочу выпить чего-нибудь тёплого.
+= Ich brauche dringend einen Kaffee.
+> -|||Eine heiße Tasse in kalten Händen. Komm, ins Café!|Гаряча чашка в холодних руках. Гайда до кав'ярні!|Горячая чашка в холодных руках. Пошли в кафе!
+% etwas Warmes — з великої: прикметник став іменником|etwas Warmes — с большой: прилагательное стало существительным
+W suess|Lust auf etwas Süßes haben
+~ susses, kuchen*, schokolade*, keks*, torte*, eis essen
+= Ich habe Lust auf etwas Süßes.|Хочеться чогось солоденького.|Хочется чего-нибудь сладкого.
+= Ich brauche ein Stück Kuchen.
+> -|||Folge einfach deiner Nase: Es riecht nach Zimt.|Іди за носом: пахне корицею.|Иди за носом: пахнет корицей.
+% Lust auf + Akk — хочеться чогось|Lust auf + Akk — хочется чего-то
+W ruhe|Ruhe brauchen
+~ ruhe, stille, laut, zu laut, allein + brauch*, will, mocht*, ist
+= Ich brauche ein bisschen Ruhe.|Мені потрібно трохи тиші.|Мне нужно немного тишины.
+= Hier ist es mir zu laut.
+> -|||Dann ab in den Park. Dort redet nur der Schnee.|Тоді до парку. Там говорить лише сніг.|Тогда в парк. Там говорит только снег.
+% die Ruhe — тиша і спокій; Lass mich in Ruhe! — дай спокій!|die Ruhe — тишина и покой; Lass mich in Ruhe! — оставь меня!
+W nass|nasse Füße haben
+~ nass*, durchnasst*, feucht* + fuss*, schuh*, socke*, ich
+= Ich habe nasse Füße.|У мене промокли ноги.|У меня промокли ноги.
+> -|||Pitsch, patsch bei jedem Schritt. Neue Stiefel wären schön.|Чвак-чвак на кожному кроці. Нові чоботи не завадять.|Чвак-чвак на каждом шагу. Новые сапоги не помешали бы.
+% nasse Füße bekommen — промочити ноги|nasse Füße bekommen — промочить ноги
+W schwindel|schwindelig sein
+~ schwindel*, schwindlig*
+= Mir ist schwindelig, ich muss mich setzen.|Паморочиться в голові, треба сісти.|Кружится голова, надо сесть.
+> -|||Langsam. Einatmen, ausatmen. Gleich geht es wieder.|Повільно. Вдих, видих. Зараз мине.|Медленно. Вдох, выдох. Сейчас пройдёт.
+% mir ist schwindelig — паморочиться; der Schwindel — ще й обман|mir ist schwindelig — кружится голова; der Schwindel — ещё и обман
+W geldab|Geld abheben
+~ geld*, bargeld* + abheb*, heb*, hol*, brauch*
+= Ich möchte Geld abheben.|Хочу зняти гроші.|Хочу снять деньги.
+= Ich brauche Bargeld.
+> -|||Karte dabei? Dann los zum Geldautomaten.|Картка з собою? Тоді до банкомата.|Карта с собой? Тогда к банкомату.
+% abheben — зняти гроші; ще й «підняти слухавку»|abheben — снять деньги; ещё и «поднять трубку»
+W einkauf|einkaufen gehen
+~ einkauf*, lebensmittel*, einkaufszettel*, milch + geh*, muss, will, mocht*, brauch*, kauf*, noch
+= Ich muss noch einkaufen.|Мені ще треба за продуктами.|Мне ещё надо за продуктами.
+= Ich gehe schnell einkaufen.
+> -|||Milch, Brot, und wie immer drei Sachen zu viel.|Молоко, хліб і, як завжди, три зайві речі.|Молоко, хлеб и, как всегда, три лишние вещи.
+% einkaufen — робити покупки; kaufen — купити щось|einkaufen — делать покупки; kaufen — купить что-то
+W paket|ein Paket abholen
+~ paket*, packchen*, retoure*, sendung*, paket zuruckschick*
+= Ich hole ein Paket ab.|Забираю посилку.|Забираю посылку.
+= Ich muss ein Paket zurückschicken.
+> -|||Auf zum Paketshop! Hoffentlich ist die Schlange heute kurz.|Гайда до пункту посилок! Хоч би черга сьогодні була коротка.|Вперёд, в пункт посылок! Хоть бы очередь сегодня была короткая.
+% abholen — забрати; aufgeben — здати посилку|abholen — забрать; aufgeben — сдать посылку
+W brief|einen Brief einwerfen
+~ brief*, postkarte*, karte + einwerf*, werf*, schick*, verschick*, abschick*, aufgeb*
+= Ich will einen Brief verschicken.|Хочу надіслати листа.|Хочу отправить письмо.
+= Ich werfe die Postkarte ein.
+> -|||Ein echter Brief! Da freut sich jemand.|Справжній лист! Хтось зрадіє.|Настоящее письмо! Кто-то обрадуется.
+% einwerfen — кинути у скриньку|einwerfen — бросить в ящик
+W medizin|ein Medikament besorgen
+~ medikament*, gegen husten, tablette*, rezept*, hustensaft*, salbe*, pflaster*
+= Ich brauche etwas gegen Husten, am besten Hustensaft.|Мені щось від кашлю, найкраще сироп.|Мне что-нибудь от кашля, лучше сироп.
+= Ich muss ein Rezept einlösen.
+> -|||Zur Apotheke mit dem roten A. Gute Besserung!|До аптеки з червоною А. Одужуй!|В аптеку с красной А. Выздоравливай!
+% etwas gegen Husten — ліки «проти» кашлю|etwas gegen Husten — лекарство «против» кашля
+W frisur|zum Friseur gehen
+~ haar*, frisur*, spitzen, bart + schneid*, neue*, farb*, brauch*
+= Ich möchte mir die Haare schneiden lassen.|Хочу підстригтися.|Хочу постричься.
+= Ich brauche eine neue Frisur.
+> -|||Nur die Spitzen, sagt man. Und dann kommt alles anders.|Кажуть: лише кінчики. А виходить інакше.|Говорят: только кончики. А выходит иначе.
+% schneiden lassen — щоб постриг хтось, не я|schneiden lassen — чтобы постриг кто-то, а не я
+W anmelden|sich anmelden
+~ anmeld*, meld*, ummeld*, wohnsitz* + mich, wohnsitz*, muss, will, wohnung*
+= Ich muss mich beim Bürgeramt anmelden.|Мені треба зареєструвати місце проживання.|Мне надо зарегистрироваться по месту жительства.
+= Ich will meinen Wohnsitz ummelden.
+> -|||Ausweis, Formular, Geduld. Alles dabei?|Паспорт, анкета, терпіння. Все з собою?|Паспорт, анкета, терпение. Всё с собой?
+% sich anmelden — зареєструватися; anrufen — подзвонити|sich anmelden — зарегистрироваться; anrufen — позвонить
+W termin|einen Arzttermin haben
+~ arzttermin*, termin* + arzt*, hab*, brauch*, vereinbar*, ausmach*, arzttermin*
+= Ich habe gleich einen Arzttermin.|У мене зараз прийом у лікаря.|У меня сейчас приём у врача.
+= Ich möchte einen Termin vereinbaren.
+> -|||Versichertenkarte einstecken und pünktlich sein.|Візьми картку страхування і приходь вчасно.|Возьми карту страховки и приходи вовремя.
+% der Termin — запис, час; die Verabredung — зустріч з друзями|der Termin — запись, время; die Verabredung — встреча с друзьями
+W zahn|Zahnschmerzen haben
+~ zahnschmerz*, zahn*, plombe* + tut, weh, schmerz*, zahnschmerz*, wackel*, raus, brauch*
+= Ich habe schreckliche Zahnschmerzen.|Страшенно болить зуб.|Ужасно болит зуб.
+= Mein Zahn tut weh.
+> -|||Autsch. Da hilft kein Schnee, nur der Zahnarzt.|Ой. Тут сніг не допоможе, лише стоматолог.|Ой. Тут снег не поможет, только стоматолог.
+% wehtun: der Zahn tut weh, die Zähne tun weh|wehtun: der Zahn tut weh, die Zähne tun weh
+W schuhkauf|neue Schuhe brauchen
+~ schuh*, *stiefel* + brauch*, kauf*, neue*, anprobier*
+= Ich brauche neue Winterstiefel.|Мені потрібні нові зимові чоботи.|Мне нужны новые зимние сапоги.
+= Ich möchte Schuhe anprobieren.
+> -|||Warm, wasserdicht und bezahlbar. Träumen darf man.|Теплі, непромокальні й недорогі. Мріяти не заборонено.|Тёплые, непромокаемые и недорогие. Мечтать не запрещено.
+% anprobieren — одяг; ausprobieren — річ у дії; probieren — їжу|anprobieren — одежду; ausprobieren — вещь в деле; probieren — еду
+W mantel|etwas zum Anziehen kaufen
+~ mantel*, jacke*, pullover*, kleid*, hose*, klamotte*, anziehen + kauf*, brauch*, neue*, such*
+= Ich brauche einen neuen Mantel.|Мені потрібне нове пальто.|Мне нужно новое пальто.
+= Ich suche einen dicken Pullover.
+> -|||Winterschlussverkauf! Halber Preis, doppelte Auswahl.|Зимовий розпродаж! Пів ціни, вдвічі більший вибір.|Зимняя распродажа! Полцены, вдвое больше выбор.
+% der Mantel — і пальто, і плащ|der Mantel — и пальто, и плащ
+W buch|ein Buch ausleihen
+~ buch, bucher, roman*, lesen + ausleih*, leih*, will, mocht*, zuruckgeb*, abgeb*
+= Ich möchte mir ein Buch ausleihen.|Хочу взяти книжку в бібліотеці.|Хочу взять книгу в библиотеке.
+= Ich muss die Bücher zurückgeben.
+> -|||Vier Wochen Zeit. Das reicht genau für das erste Kapitel.|Чотири тижні. Якраз на перший розділ.|Четыре недели. Как раз на первую главу.
+% sich etwas ausleihen — взяти; verleihen — позичити комусь|sich etwas ausleihen — взять; verleihen — дать кому-то
+W fahrkarte|eine Fahrkarte kaufen
+~ fahrkarte*, ticket*, fahrschein* + kauf*, brauch*, los*, hol*, will, zug*
+= Ich muss eine Fahrkarte kaufen.|Мені треба купити квиток.|Мне надо купить билет.
+= Ich brauche ein Ticket.
+> -|||Erst lösen, dann einsteigen. Der Kontrolleur schläft nie.|Спершу квиток, потім посадка. Контролер не спить.|Сначала билет, потом посадка. Контролёр не дремлет.
+% eine Fahrkarte lösen — купити квиток; lösen — розв'язати|eine Fahrkarte lösen — купить билет; lösen — решить
+W brot|Brötchen holen
+~ brot, brotchen*, brezel*, semmel*, croissant* + hol*, kauf*, will, brauch*, mocht*, geh*
+= Ich hole schnell Brötchen.|Збігаю по булочки.|Сбегаю за булочками.
+= Ich möchte eine Brezel kaufen.
+> -|||Noch warm aus dem Ofen. Beeil dich!|Ще теплі, просто з печі. Поквапся!|Ещё тёплые, из печи. Поторопись!
+% holen — піти й принести; bringen — принести сюди|holen — сходить и принести; bringen — принести сюда
+W kaputt|das Handy reparieren lassen
+~ handy*, display*, bildschirm*, ladekabel* + kaputt, reparier*, gesprung*, neues, brauch*
+= Mein Handy ist kaputt.|У мене зламався телефон.|У меня сломался телефон.
+= Ich muss mein Display reparieren lassen.
+> -|||Ein Sprung quer übers Display. Der Laden weiß Rat.|Тріщина на весь екран. У крамниці порадять.|Трещина на весь экран. В магазине помогут.
+% der Sprung — стрибок, а на склі — тріщина|der Sprung — прыжок, а на стекле — трещина
+W radrep|das Fahrrad reparieren lassen
+~ rad, fahrrad*, reifen*, bremse*, kette + platt*, reparier*, kaputt, quietsch*, werkstatt*, brauch*
+= Mein Fahrrad hat einen Platten.|Спустило колесо на велосипеді.|Спустило колесо на велосипеде.
+= Ich muss mein Rad reparieren lassen.
+> -|||Pfff … Die Werkstatt flickt das im Handumdrehen.|Пш-ш… У майстерні залатають умить.|Пш-ш… В мастерской залатают мигом.
+% einen Platten haben — пробите колесо|einen Platten haben — пробитое колесо
+W verloren|etwas verloren haben
+~ verlor*, verlier*, nicht finde*, vermiss*, weg, wo handy, wo tasche, wo portemonnaie, wo geldbeutel + hab*, ist, mein*, finde*
+= Ich habe meinen Schlüssel verloren.|У мене загубився ключ.|У меня потерялся ключ.
+= Mein Portemonnaie ist weg!
+> -|||Ruhig bleiben. Ehrliche Finder geben es im Fundbüro ab.|Спокійно. Чесні люди здають знахідки до бюро.|Спокойно. Честные люди сдают находки в бюро.
+% weg — тут «зник»: Mein Geld ist weg|weg — здесь «пропал»: Mein Geld ist weg
+W arbeit|Arbeit suchen
+~ arbeit*, job*, stelle*, bewerb* + such*, brauch*, find*, bewerb*
+= Ich suche Arbeit.|Шукаю роботу.|Ищу работу.
+= Ich möchte mich um eine Stelle bewerben.
+> -|||Lebenslauf dabei? Im Jobcenter gibt es Beratung.|Резюме з собою? У центрі зайнятості тобі щось порадять.|Резюме с собой? В центре занятости тебе что-нибудь посоветуют.
+% sich bewerben um + Akk, bei + Dativ|sich bewerben um + Akk, bei + Dativ
+W mieten|eine Wohnung suchen
+~ wohnung*, zimmer*, wg + such*, mieten, miete, besichtig*, umzieh*
+= Ich suche eine Wohnung.|Шукаю квартиру.|Ищу квартиру.
+= Ich möchte ein Zimmer mieten.
+> -|||Zwei Zimmer, Küche, Bad, vierzig Bewerber. Viel Glück!|Дві кімнати, кухня, ванна, сорок охочих. Успіхів!|Две комнаты, кухня, ванная, сорок желающих. Удачи!
+% mieten — винаймати; vermieten — здавати|mieten — снимать; vermieten — сдавать
+W film|ins Kino gehen
+~ film* + seh*, anseh*, schau*, anschau*, will, mocht*, lauf*
+= Ich möchte mir einen Film ansehen.|Хочу подивитися фільм.|Хочу посмотреть фильм.
+= Welcher Film läuft heute?
+> -|||Popcorn süß oder salzig? Das ist hier die große Frage.|Попкорн солодкий чи солоний? Оце серйозне питання.|Попкорн сладкий или солёный? Вот серьёзный вопрос.
+% der Film läuft — іде фільм|der Film läuft — идёт фильм
+W tisch|einen Tisch reservieren
+~ tisch*, essen gehen, schick essen + reservier*, bestell*, will, mocht*, geh*
+= Ich möchte einen Tisch reservieren.|Хочу забронювати столик.|Хочу забронировать столик.
+> -|||Für wie viele Personen? Sag es gleich im Restaurant.|На скількох? Скажеш у ресторані.|На сколько человек? Скажешь в ресторане.
+% einen Tisch bestellen — забронювати столик, не купити стіл!|einen Tisch bestellen — забронировать столик, не купить стол!
+W waesche|Wäsche waschen
+~ wasche*, wasch*
+= Ich muss noch Wäsche waschen.|Мені ще треба прати.|Мне ещё надо стирать.
+> -|||Weiß zu weiß, bunt zu bunt. Und eine Socke verschwindet immer.|Біле до білого, кольорове до кольорового. А шкарпетка завжди зникає.|Белое к белому, цветное к цветному. А носок всегда пропадает.
+% die Wäsche — білизна і прання; waschen — і мити, і прати|die Wäsche — бельё и стирка; waschen — и мыть, и стирать
+W konto|ein Konto eröffnen
+~ konto*, uberweis*
+= Ich möchte ein Konto eröffnen.|Хочу відкрити рахунок.|Хочу открыть счёт.
+= Ich muss Geld überweisen.
+> -|||In der Bank brauchst du nur den Ausweis und etwas Geduld.|У банку потрібні лише паспорт і трохи терпіння.|В банке нужны только паспорт и немного терпения.
+% ein Konto eröffnen — не öffnen|ein Konto eröffnen — не öffnen
+W tanken|tanken
+~ tank*, benzin*, volltank*
+= Ich muss noch tanken.|Мені ще треба заправитися.|Мне ещё надо заправиться.
+> -|||Einmal volltanken, bitte. Der Preis steigt beim Hinsehen.|Повний бак, будь ласка. Ціна росте на очах.|Полный бак, пожалуйста. Цена растёт на глазах.
+% volltanken — залити повний бак|volltanken — залить полный бак
+W sport|Sport machen
+~ sport*, trainier*, training*, muskel*, fit
+= Ich möchte Sport machen.|Хочу зайнятися спортом.|Хочу заняться спортом.
+= Ich will trainieren.
+> -|||Der schwerste Schritt ist der zur Tür. Komm!|Найважчий крок — до дверей. Гайда!|Самый трудный шаг — до двери. Пошли!
+% Sport machen, treiben — не spielen|Sport machen, treiben — не spielen
+W brille|eine Brille brauchen
+~ brille*, sehtest*, verschwommen, kontaktlinse*
+= Ich sehe alles verschwommen, ich brauche eine Brille.|Усе розпливається, мені потрібні окуляри.|Всё расплывается, мне нужны очки.
+> -|||Die unterste Zeile kann übrigens niemand lesen.|Найнижчий рядок, до речі, ніхто не прочитає.|Нижнюю строчку, кстати, никто не прочтёт.
+% die Brille — однина: eine Brille|die Brille — единственное число: eine Brille
+W schwimm|schwimmen gehen
+~ schwimm*, bad*, baden
+= Ich gehe schwimmen.|Іду плавати.|Иду плавать.
+> -|||Draußen minus zwei, im Becken achtundzwanzig Grad. Herrlich!|Надворі мінус два, у басейні двадцять вісім. Чудово!|На улице минус два, в бассейне двадцать восемь. Чудесно!
+% schwimmen gehen — два інфінітиви, без zu|schwimmen gehen — два инфинитива, без zu
+W eis|Schlittschuh laufen
+~ schlittschuh*, eislauf*
+= Ich möchte Schlittschuh laufen.|Хочу покататися на ковзанах.|Хочу покататься на коньках.
+> -|||Die ersten fünf Minuten hält man sich an der Bande fest.|Перші п'ять хвилин усі тримаються за бортик.|Первые пять минут все держатся за бортик.
+% Schlittschuh laufen — «бігати», не fahren|Schlittschuh laufen — «бегать», не fahren
+W tram|auf die Straßenbahn warten
+~ strassenbahn*, tram*, bus + wart*, nehm*, komm*, wann
+= Ich warte auf die Straßenbahn.|Чекаю на трамвай.|Жду трамвай.
+= Ich nehme die Straßenbahn.
+> -|||Man hört sie schon klingeln. Zurücktreten, bitte!|Уже чути дзвінок. Відійдіть від краю!|Уже слышен звонок. Отойдите от края!
+% warten auf + Akk: auf die Straßenbahn|warten auf + Akk: auf die Straßenbahn
+W taxi|ein Taxi nehmen
+~ taxi*
+= Ich nehme ein Taxi.|Візьму таксі.|Возьму такси.
+= Taxi!
+> -|||Der Fahrer schaut kurz hoch. Er wartet auf ein Ziel.|Водій піднімає очі. Чекає на адресу.|Водитель поднимает глаза. Ждёт адрес.
+% ein Taxi nehmen — взяти; rufen — викликати|ein Taxi nehmen — взять; rufen — вызвать
+W troedel|stöbern
+~ stober*, trodel*, antiquitat*, alte sachen, schnappchen* + ich, such*, will, flohmarkt*
+= Ich will auf dem Flohmarkt stöbern.|Хочу поритися на блошиному ринку.|Хочу порыться на блошином рынке.
+= Ich suche ein Schnäppchen.
+> -|||Zwischen alten Lampen liegt manchmal ein Schatz.|Серед старих ламп часом лежить скарб.|Среди старых ламп иногда лежит клад.
+% stöbern — неквапом ритися; das Schnäppchen — вигідна купівля|stöbern — не спеша рыться; das Schnäppchen — выгодная покупка
+W anruf|jemanden anrufen
+~ ruf*, anruf*, telefonier* + mia, an, anruf*, telefonier*, freund*
+= Ich rufe Mia an.|Дзвоню Мії.|Звоню Мие.
+= Ich will mit Mia telefonieren.
+> M|||Hey, na? Ich sitze gerade im Warmen. Kommst du später vorbei?|Агов, як ти? Я саме в теплі. Зайдеш пізніше?|Эй, как ты? Я как раз в тепле. Зайдёшь попозже?
+% anrufen + Akk: ich rufe dich an, не dir|anrufen + Akk: ich rufe dich an, не dir
+W uhr|auf die Uhr schauen
+~ uhr, uhrzeit*, wie spat + schau*, seh*, guck*, blick*, wohl, handy*
+= Ich schaue auf die Uhr.|Дивлюся на годинник.|Смотрю на часы.
+= Wie spät ist es wohl?
+> -|||Schon so spät? Die Zeit vergeht hier im Flug.|Уже так пізно? Час тут летить.|Уже так поздно? Время здесь летит.
+% die Uhr — годинник; die Stunde — година тривалістю|die Uhr — часы; die Stunde — час как длительность
+W foto|ein Foto machen
+~ foto*, fotografier*, selfie*, knips*
+= Ich mache ein Foto.|Роблю фото.|Делаю фото.
+= Ich fotografiere die Straße.
+> -|||Klick! Schau mal, das ist richtig schön geworden.|Клац! Глянь, вийшло справді гарно.|Щёлк! Смотри, вышло правда красиво.
+% knipsen — клацнути фото, розмовно|knipsen — щёлкнуть фото, разговорно
+W nachricht|eine Nachricht schreiben
+~ nachricht*, schreib*, sms, text* + mia, ich, nachricht*, antwort*
+= Ich schreibe Mia eine Nachricht.|Пишу Мії повідомлення.|Пишу Мие сообщение.
+> -|||Mit dicken Handschuhen tippt es sich lustig.|У грубих рукавицях друкувати весело.|В толстых перчатках печатать весело.
+% jemandem schreiben — кому? Dativ: ich schreibe ihr|jemandem schreiben — кому? Dativ: ich schreibe ihr
+W wetterapp|nach dem Wetter schauen
+~ wetter*, wie wetter*, wettervorhersage*, wie kalt, temperatur* + wie, schau*, seh*, app*, pruf*, wird, guck*, ist es, vorhersage*, wettervorhersage*
+= Ich schaue nach, wie das Wetter wird.|Дивлюся, якою буде погода.|Смотрю, какая будет погода.
+= Wie kalt ist es eigentlich?
+> -|||Es bleibt kalt, und nachts kommt noch mehr Schnee.|Буде холодно, а вночі ще більше снігу.|Будет холодно, а ночью ещё больше снега.
+% nachschauen — перевірити; das Wetter wird schön — буде гарна погода|nachschauen — проверить; das Wetter wird schön — погода будет хорошей
+W stadtplan|auf den Stadtplan schauen
+~ stadtplan*, landkarte*, navi*, karte + schau*, seh*, guck*, offn*, brauch*, aufmach*, auf
+= Ich schaue auf den Stadtplan.|Дивлюся на карту міста.|Смотрю на карту города.
+= Ich öffne die Karte.
+> -|||Der blaue Pfeil bist du. Der Rest wartet auf dich.|Синя стрілка — це ти. Решта чекає на тебе.|Синяя стрелка — это ты. Остальное ждёт тебя.
+% der Stadtplan — карта міста; die Speisekarte — меню|der Stadtplan — карта города; die Speisekarte — меню
+W musik|Musik hören
+~ musik*, kopfhorer*, lied*, podcast*, song*
+= Ich höre ein bisschen Musik.|Слухаю музику.|Слушаю музыку.
+= Ich setze die Kopfhörer auf.
+> -|||Auf einmal laufen alle Leute im Takt.|Раптом усі люди йдуть у такт.|Вдруг все люди идут в такт.
+% Musik hören — слухати; zuhören + Dativ — слухати людину|Musik hören — слушать; zuhören + Dativ — слушать человека
+W akku|der Akku ist leer
+~ akku*, aufladen, ladekabel*, steckdose*
+= Mein Akku ist fast leer.|У мене майже сіла батарея.|У меня почти села батарея.
+= Ich muss mein Handy aufladen.
+> -|||Sieben Prozent. Jetzt bitte keine Katzenvideos.|Сім відсотків. Тільки без відео з котиками.|Семь процентов. Только без видео с котиками.
+% der Akku ist leer — «порожній»; aufladen — зарядити|der Akku ist leer — «пустой»; aufladen — зарядить
+W lautlos|das Handy stumm schalten
+~ lautlos*, stumm*, leise stell*, ausschalt*, schalt* aus + handy*, stell*, schalt*, telefon*
+= Ich stelle mein Handy auf lautlos.|Вимикаю звук на телефоні.|Отключаю звук на телефоне.
+> -|||Himmlische Ruhe. Nur die Glocken kann man nicht stumm schalten.|Райський спокій. Тільки дзвонам звук не вимкнеш.|Райский покой. Только колоколам звук не отключишь.
+% ausschalten — вимкнути; stumm schalten — лише звук|ausschalten — выключить; stumm schalten — только звук
+W zuspaetmia|sagen, dass man sich verspätet
+~ verspat*, spater + sag*, komm*, bescheid*, mia, ich
+= Ich sage Mia Bescheid, dass ich mich verspäte.|Попереджаю Мію, що запізнюся.|Предупреждаю Мию, что опоздаю.
+= Ich komme etwas später.
+> M|||Kein Ding! Ich bestelle dir schon mal einen Kakao.|Нічого! Замовлю тобі поки какао.|Ничего! Закажу тебе пока какао.
+% Bescheid sagen — попередити, дати знати|Bescheid sagen — предупредить, дать знать
+W zaehl|Geld zählen
+~ zahl*, wie viel, kleingeld*, portemonnaie*, geldbeutel* + geld*, kleingeld*, schau*, hab*, noch
+= Ich zähle mein Geld.|Рахую гроші.|Считаю деньги.
+= Wie viel Geld habe ich noch?
+> -|||Oben neben der Karte steht, wie viele Taler du hast.|Вгорі біля карти видно, скільки в тебе талерів.|Вверху возле карты видно, сколько у тебя талеров.
+% zählen — рахувати; zahlen — платити. Один умлаут!|zählen — считать; zahlen — платить. Один умлаут!
+W wunsch|sich etwas wünschen
+~ brunnen*, wunsch* mir + munze*, werf*, wunsch*, was
+= Ich werfe eine Münze in den Brunnen und wünsche mir was.|Кидаю монету у фонтан і загадую бажання.|Бросаю монету в фонтан и загадываю желание.
+> -|||Plitsch! Nicht verraten, sonst geht es nicht in Erfüllung.|Хлюп! Не кажи, бо не здійсниться.|Плюх! Не говори, а то не сбудется.
+% in Erfüllung gehen — здійснитися|in Erfüllung gehen — сбыться
+W spar|sparen
+~ spar*, weniger ausgeb*, geiz*
+= Ich muss sparen.|Мені треба заощаджувати.|Мне надо экономить.
+> -|||Gute Idee. Schnee anschauen kostet nichts.|Гарна думка. Дивитися на сніг — безкоштовно.|Хорошая мысль. Смотреть на снег бесплатно.
+% sparen — заощаджувати; ausgeben — витрачати|sparen — экономить; ausgeben — тратить
+W teuer|etwas zu teuer finden
+~ teuer*, preis*, kostet, kosten, leisten, nicht leisten
+= Das ist mir zu teuer.|Для мене це задорого.|Для меня это слишком дорого.
+= Was kostet das wohl?
+> -|||Das Preisschild schaut unschuldig zurück.|Цінник невинно дивиться у відповідь.|Ценник невинно смотрит в ответ.
+% sich etwas leisten können — могти собі дозволити|sich etwas leisten können — мочь себе позволить
+W muenze|eine Münze aufheben
+~ munze*, cent*, geldstuck* + heb*, aufheb*, find*, lieg*, nehm*
+= Ich hebe die Münze auf.|Піднімаю монету.|Поднимаю монету.
+= Da liegt eine Münze!
+> -|||Ein Glückspfennig! Gut aufpassen, der bringt Glück.|Щаслива монетка! Бережи, вона на щастя.|Счастливая монетка! Береги, она к удаче.
+% aufheben — підняти, але й «зберегти на потім»|aufheben — поднять, но и «сохранить на потом»
+W schneeball|einen Schneeball werfen
+~ schneeball*, schneebal*, schneeballschlacht*
+= Ich werfe einen Schneeball.|Кидаю сніжку.|Бросаю снежок.
+= Ich mache einen Schneeball.
+> -|||Volltreffer! Der Baum hat nicht einmal gezuckt.|Просто в ціль! Дерево навіть не здригнулося.|Прямо в цель! Дерево даже не вздрогнуло.
+% werfen: ich werfe, du wirfst, er wirft|werfen: ich werfe, du wirfst, er wirft
+W flocke|Schneeflocken fangen
+~ flocke*, schneeflocke*, zunge
+= Ich fange Schneeflocken mit der Zunge.|Ловлю сніжинки язиком.|Ловлю снежинки языком.
+> -|||Schmeckt nach nichts und trotzdem nach Kindheit.|Без смаку — і все ж смак дитинства.|Без вкуса — и всё же вкус детства.
+% schmecken nach + Dativ — мати смак чогось|schmecken nach + Dativ — иметь вкус чего-то
+W bauen|einen Schneemann bauen
+~ schneemann* + bau*, mach*, helf*
+= Ich baue einen Schneemann.|Ліплю сніговика.|Леплю снеговика.
+> -|||Eine Kugel, noch eine Kugel. Fehlt nur die Karotte.|Куля, ще одна куля. Бракує лише моркви.|Шар, ещё один шар. Не хватает только морковки.
+% einen Schneemann bauen — «будувати», не machen|einen Schneemann bauen — «строить», не machen
+W glatt|vorsichtig gehen
+~ glatt, glatteis*, vorsicht*, aufpass*, pass* auf
+= Vorsicht, hier ist es glatt!|Обережно, тут слизько!|Осторожно, здесь скользко!
+= Ich gehe vorsichtig.
+> -|||Kleine Schritte, wie ein Pinguin. Genau so.|Дрібні кроки, як у пінгвіна. Саме так.|Мелкие шаги, как у пингвина. Именно так.
+% glatt — слизько і гладко; das Glatteis — ожеледь|glatt — скользко и гладко; das Glatteis — гололёд
+W abklopf|sich den Schnee abklopfen
+~ schnee + klopf*, abklopf*, schuttel*, abschuttel*, burst*
+= Ich klopfe mir den Schnee von der Jacke.|Обтрушую сніг із куртки.|Отряхиваю снег с куртки.
+> -|||Und schon fällt der nächste. Der Winter hat Geduld.|А вже падає новий. Зима терпляча.|А уже падает новый. Зима терпелива.
+% von + Dativ — з поверхні: von der Jacke|von + Dativ — с поверхности: von der Jacke
+W engel|einen Schneeengel machen
+~ schneeengel*, engel*, leg* in schnee, leg* mich
+= Ich mache einen Schneeengel.|Роблю сніжного ангела.|Делаю снежного ангела.
+= Ich lege mich in den Schnee.
+> -|||Arme auf, Arme zu. Von oben sieht das himmlisch aus.|Руки в сторони, руки до тіла. Згори — просто небесно.|Руки в стороны, руки к телу. Сверху — просто небесно.
+% legen — класти, куди? liegen — лежати, де?|legen — класть, куда? liegen — лежать, где?
+W schirm|den Schirm aufspannen
+~ schirm*, regenschirm*
+= Ich spanne den Schirm auf.|Розкриваю парасолю.|Раскрываю зонт.
+> -|||Der Schnee rieselt leise auf den Stoff.|Сніг тихо шурхотить по тканині.|Снег тихо шуршит по ткани.
+% aufspannen — розкрити парасолю; öffnen теж можна|aufspannen — раскрыть зонт; öffnen тоже можно
+W abwisch|den Schnee wegwischen
+~ wisch*, abwisch*, wegwisch*, feg* + bank*, schnee
+= Ich wische den Schnee von der Bank.|Змітаю сніг із лавки.|Смахиваю снег со скамейки.
+> -|||Jetzt kann man sich setzen, ohne festzufrieren.|Тепер можна сісти й не примерзнути.|Теперь можно сесть и не примёрзнуть.
+% wischen — витирати; fegen — мести|wischen — вытирать; fegen — мести
+W kalt|über die Kälte schimpfen
+~ es ist kalt, so kalt, sehr kalt, schweinekalt, saukalt, arschkalt, kalte, frost, bibber*, brr*
+= Brr, was für eine Kälte!|Бр-р, ну й холоднеча!|Бр-р, ну и холодина!
+= Es ist saukalt!
+> P|lachen|lach1|Das ist doch noch gar nichts! Warten Sie bis Februar.|Та це ще нічого! Почекайте до лютого.|Да это ещё ничего! Подождите до февраля.
+% saukalt — дуже холодно, розмовно (die Sau — свиня)|saukalt — очень холодно, разговорно (die Sau — свинья)
+W aufheb|etwas aufheben
+~ heb*, aufheb*, aufles* + handschuh*, das, auf, etwas, vom boden
+= Ich hebe den Handschuh auf.|Піднімаю рукавичку.|Поднимаю перчатку.
+= Ich hebe das auf.
+> P|freude|ja|Oh, das ist meiner! Vielen, vielen Dank!|Ой, це моя! Дуже-дуже дякую!|Ой, это моя! Большое-пребольшое спасибо!
+% aufheben — підняти з землі; hochheben — підняти вгору|aufheben — поднять с земли; hochheben — поднять вверх
+W muell|etwas wegwerfen
+~ wegwerf*, werf* weg, mull*, abfall*, eimer*, taschentuch weg
+= Ich werfe das Taschentuch weg.|Викидаю серветку.|Выбрасываю салфетку.
+= Wo ist hier ein Mülleimer?
+> -|||Da vorne ist ein Eimer. Taschentücher kommen übrigens in den Restmüll.|Он там смітник. Серветки, до речі, кидають у загальне сміття.|Вон там урна. Салфетки, кстати, бросают в общий мусор.
+% der Müll — сміття; wegwerfen: ich werfe weg|der Müll — мусор; wegwerfen: ich werfe weg
+W klopf|anklopfen
+~ klopf*, anklopf*, klingel*, klingl* + tur*, an, anklopf*, klingel*, klingl*, fenster*
+= Ich klopfe an die Tür.|Стукаю у двері.|Стучу в дверь.
+= Ich klingle mal.
+> -|||Klopf, klopf. Drinnen bellt ein kleiner, sehr mutiger Hund.|Стук-стук. Усередині гавкає маленький, дуже хоробрий пес.|Тук-тук. Внутри лает маленький, очень храбрый пёс.
+% anklopfen — постукати; klingeln — подзвонити у дзвінок|anklopfen — постучать; klingeln — позвонить в звонок
+W tueroeffn|hineingehen
+~ tur*, laden*, geschaft*, hinein*, rein, reingeh* + offn*, aufmach*, geh*, reingeh*, hineingeh*, auf
+= Ich mache die Tür auf.|Відчиняю двері.|Открываю дверь.
+= Ich gehe mal rein.
+> -|||Stell dich direkt davor, dann erscheint der Knopf zum Eintreten.|Стань просто перед дверима — з'явиться кнопка входу.|Встань прямо перед дверью — появится кнопка входа.
+% reingehen — розмовно; hineingehen — книжніше|reingehen — разговорно; hineingehen — книжнее
+W stand|am Stand etwas probieren
+~ stand*, bude*, kiosk*, mandel*, wurst*, bratwurst*, waffel*, lebkuchen* + geh*, kauf*, will, mocht*, probier*, schau*, hol*
+= Ich hole mir gebrannte Mandeln.|Куплю собі смаженого мигдалю.|Куплю себе жареного миндаля.
+= Ich schaue mir den Stand an.
+> -|||Es duftet nach Zucker und Zimt. Wer kann da Nein sagen?|Пахне цукром і корицею. Хто тут відмовиться?|Пахнет сахаром и корицей. Кто тут откажется?
+% duften — приємно пахнути; stinken — смердіти; riechen — нейтрально|duften — приятно пахнуть; stinken — вонять; riechen — нейтрально
+W tasche|in der Tasche kramen
+~ kram*, wuhl*, such*, schau* + tasche, rucksack*
+= Ich krame in meiner Tasche.|Порпаюся в сумці.|Роюсь в сумке.
+> -|||Kassenbon, Kaugummi, noch ein Kassenbon. Und da: der Stift!|Чек, жуйка, ще один чек. А ось і ручка!|Чек, жвачка, ещё один чек. А вот и ручка!
+% kramen — ритися в пошуках|kramen — рыться в поисках
+W schluessel|den Schlüssel einstecken
+~ schlussel* + such*, steck*, einsteck*, wo
+= Wo ist denn mein Schlüssel?|Де ж мої ключі?|Где же мои ключи?
+= Ich stecke den Schlüssel ein.
+> -|||In der anderen Tasche. Es ist immer die andere Tasche.|В іншій кишені. Завжди в іншій кишені.|В другом кармане. Всегда в другом кармане.
+% einstecken — покласти до кишені, взяти з собою|einstecken — положить в карман, взять с собой
+W schoen|etwas schön finden
+~ wie schon, so schon, sehr schon, das ist schon, wie schon hier ist, traumhaft*, herrlich*, was fur ein schon*
+= Wie schön es hier ist!|Як тут гарно!|Как здесь красиво!
+= Was für ein herrlicher Tag!
+> -|||Manchmal muss man es einfach laut sagen.|Іноді треба просто сказати це вголос.|Иногда надо просто сказать это вслух.
+% wie schön es ist — дієслово в кінці|wie schön es ist — глагол в конце
+W frage|sich fragen
+~ frage mich, wundere mich, neugierig + ob, was, wer, warum, wo, neugierig, wie
+= Ich frage mich, wer da wohnt.|Цікаво, хто там живе.|Интересно, кто там живёт.
+= Ich bin neugierig.
+> -|||Oben bewegt sich ein Vorhang. Jemand fragt sich dasselbe.|Угорі ворухнулася фіранка. Хтось думає те саме.|Наверху шевельнулась занавеска. Кто-то думает то же самое.
+% ich frage mich, ob … — цікаво, чи …|ich frage mich, ob … — интересно, … ли
+W vergess|etwas vergessen haben
+~ vergess*, was wollte ich, entfall*, nicht mehr was
+= Was wollte ich noch mal?|Що ж я хочу зробити? Вилетіло з голови.|Что же мне было надо? Вылетело из головы.
+= Ich habe etwas vergessen.
+> -|||Geh zurück an die Stelle, wo du es noch wusstest.|Повернися туди, де ще була думка.|Вернись туда, где ещё была мысль.
+% Was wollte ich noch mal? — «що там я хочу?» — згадуємо вголос|Was wollte ich noch mal? — «чего же я хочу?» — вспоминаем вслух
+W entscheid|sich nicht entscheiden können
+~ entscheid*, nicht entscheid*, unentschlossen, qual wahl
+= Ich kann mich nicht entscheiden.|Не можу вирішити.|Не могу решить.
+> -|||Links oder rechts? Wirf doch eine Münze.|Ліворуч чи праворуч? Кинь монетку.|Налево или направо? Брось монетку.
+% sich entscheiden für + Akk — обрати щось|sich entscheiden für + Akk — выбрать что-то
+W freu|sich freuen
+~ freu*, glucklich*, gute laune
+= Ich freue mich auf heute Abend.|Чекаю не дочекаюся вечора.|Жду не дождусь вечера.
+= Ich habe richtig gute Laune.
+> -|||Das sieht man dir an. Sogar die Laterne leuchtet heller.|Це помітно. Навіть ліхтар світить яскравіше.|Это заметно. Даже фонарь светит ярче.
+% sich freuen auf — на майбутнє; über — на те, що вже є|sich freuen auf — о будущем; über — о том, что уже есть
+W heimweh|Heimweh haben
+~ heimweh*, familie*, vermiss*, einsam*, traurig* + fehl*, vermiss*, hab*, bin, heimweh*
+= Ich habe Heimweh.|Сумую за домом.|Тоскую по дому.
+= Ich vermisse meine Familie.
+> -|||Das ist das Schwerste. Ruf heute noch jemanden an, ja?|Це найважче. Подзвони комусь сьогодні, добре?|Это самое трудное. Позвони кому-нибудь сегодня, ладно?
+% das Heimweh — туга за домом; das Fernweh — за далечінню|das Heimweh — тоска по дому; das Fernweh — по дальним краям
+W aerger|sich ärgern
+~ arger*, mist, verdammt, nerv*, so ein pech, wutend, sauer, bose
+= So ein Mist, das ärgert mich!|От халепа, як це дратує!|Вот досада, как это злит!
+= Das nervt!
+> -|||Einmal mit dem Fuß aufstampfen hilft. Der Schnee verzeiht.|Тупни ногою — допомагає. Сніг пробачить.|Топни ногой — помогает. Снег простит.
+% sich ärgern über + Akk; So ein Mist! — м'яка лайка|sich ärgern über + Akk; So ein Mist! — мягкое ругательство
+W vorhaben|viel vorhaben
+~ vorhab*, viel vor, viel arbeit, viel zu tun, viel zu erledigen, etwas vor
+= Ich habe heute noch viel vor.|У мене на сьогодні багато планів.|У меня на сегодня много планов.
+= Ich habe viel zu erledigen.
+> -|||Dann eins nach dem anderen. Was kommt zuerst?|Тоді все по черзі. Що перше?|Тогда всё по порядку. Что первое?
+% etwas vorhaben — мати плани: Hast du heute was vor?|etwas vorhaben — иметь планы: Hast du heute was vor?
+W spaet|spät dran sein
+~ spat dran, zu spat, bin spat, verpass*
+= Mist, ich bin spät dran.|Ой, запізнююся.|Ой, опаздываю.
+= Ich komme noch zu spät!
+> -|||Dann nichts wie los! Die Straßenbahn wartet nicht.|Тоді бігом! Трамвай не чекає.|Тогда бегом! Трамвай не ждёт.
+% spät dran sein — не встигати, запізнюватися; zu spät kommen — запізнитися|spät dran sein — не успевать, опаздывать; zu spät kommen — опоздать
+W ratlos|nichts verstehen
+~ bahnhof verstehen, keine ahnung, verstehe nichts, verstehe gar nichts, nur bahnhof, verwirrt, weiss nicht weiter, nicht weiss, nicht verstehe, keine ahnung habe
+= Ich verstehe nur Bahnhof.|Нічого не розумію.|Ничего не понимаю.
+= Keine Ahnung.
+> -|||Macht nichts. So hat hier jeder einmal angefangen.|Дарма. Так тут кожен починав.|Не беда. Так здесь начинал каждый.
+% ich verstehe nur Bahnhof — «чую лише „вокзал"»: нічого не ясно|ich verstehe nur Bahnhof — «слышу только „вокзал"»: ничего не ясно
+W stolz|stolz auf sich sein
+~ stolz, geschafft, gelungen
+= Ich bin stolz auf mich.|Пишаюся собою.|Горжусь собой.
+= Ich habe es geschafft!
+> -|||Mit Recht! Alles auf Deutsch, mitten im Winter.|І недарма! Усе німецькою, посеред зими.|И не зря! Всё по-немецки, посреди зимы.
+% stolz auf + Akk; es schaffen — впоратися|stolz auf + Akk; es schaffen — справиться
+W hoff|hoffen
+~ hoff*, hoffentlich, daumen
+= Hoffentlich schneit es morgen auch.|Сподіваюся, завтра теж сніжитиме.|Надеюсь, завтра тоже будет снег.
+= Ich hoffe, alles klappt.
+> -|||Daumen drücken! Der Himmel sieht vielversprechend aus.|Тримаймо кулаки! Небо обіцяє.|Держим кулаки! Небо обещает.
+% die Daumen drücken — тримати кулаки за когось|die Daumen drücken — держать кулаки за кого-то
+W erinner|sich erinnern
+~ erinner*, fruher, damals, als ich klein war, kindheit*
+= Das erinnert mich an meine Kindheit.|Це нагадує мені дитинство.|Это напоминает мне детство.
+= Ich erinnere mich an früher.
+> -|||Schlitten, rote Nasen, heißer Tee. Manches bleibt.|Санчата, червоні носи, гарячий чай. Дещо лишається.|Санки, красные носы, горячий чай. Что-то остаётся.
+% sich erinnern an + Akk — пам'ятати; jemanden erinnern — нагадати|sich erinnern an + Akk — помнить; jemanden erinnern — напомнить
+W egal|etwas ist egal
+~ egal, wurst, schnuppe, von mir aus
+= Das ist mir egal.|Мені байдуже.|Мне всё равно.
+= Das ist mir wurst.
+> -|||Auch gut. Wer nichts muss, hat mehr Zeit.|Теж добре. Хто нічого не мусить, має більше часу.|Тоже хорошо. Кто никому не должен, у того больше времени.
+% das ist mir wurst — буквально «це мені ковбаса»|das ist mir wurst — буквально «это мне колбаса»
+W ueberleg|überlegen
+~ uberleg*, nachdenk*, denk* nach, mal sehen, moment mal
+= Moment, ich muss kurz überlegen.|Хвилинку, треба подумати.|Минутку, надо подумать.
+= Ich denke mal nach.
+> -|||Nimm dir Zeit. Kluge Leute stehen oft mitten im Weg.|Не поспішай. Розумні люди часто стоять посеред дороги.|Не спеши. Умные люди часто стоят посреди дороги.
+% überlegen — обміркувати; nachdenken über + Akk|überlegen — обдумать; nachdenken über + Akk
+W gluck|Glück haben
+~ gluck, gluckspilz*, schwein gehabt, zum gluck
+= Was für ein Glück!|Яке щастя, пощастило!|Какое счастье, повезло!
+= Da habe ich Schwein gehabt.
+> -|||Heute ist dein Tag. Vielleicht Lotto?|Сьогодні твій день. Може, лотерея?|Сегодня твой день. Может, лотерея?
+% Schwein haben — «мати свиню»: пощастило|Schwein haben — «иметь свинью»: повезло
+W mut|sich trauen
+~ traue, trau, mut, mutig*, angst*, reiss* mich zusammen, schaffe das, nervos, aufgeregt
+= Ich traue mich jetzt einfach.|Наважуся — і все.|Решусь — и всё.
+= Ich schaffe das!
+> -|||Schultern zurück, Kopf hoch. Du schaffst das!|Плечі назад, голову вище. Усе вийде!|Плечи назад, голову выше. Всё получится!
+% sich trauen — наважитися; trauen + Dativ — довіряти|sich trauen — решиться; trauen + Dativ — доверять
+
+TL en
+S niemand|There's nobody around right now. Hang on, someone will walk by soon.|Поки що тут нікого. Зачекай трохи, зараз хтось пройде.|Пока здесь никого. Подожди немного, сейчас кто-нибудь пройдёт.
+S fehlt|There's nothing like that around here. Try it somewhere else.|Тут поблизу такого немає. Спробуй ще раз деінде.|Здесь поблизости такого нет. Попробуй ещё раз в другом месте.
+S lass|All right, never mind then. Saying no counts too.|Ну гаразд, ні то й ні. Це теж треба вміти сказати.|Ну ладно, нет так нет. Это тоже надо уметь сказать.
+S gut|Great sentence! The city just doesn't know what to do with it yet.|Фраза влучна! Тільки місто поки не знає, що з нею робити.|Фраза отличная! Только город пока не знает, что с ней делать.
+S gut|Nicely put. Nothing out here reacts to it, though.|Гарно сказано. Та тут надворі нічого на це не реагує.|Хорошо сказано. Но здесь на улице на это ничего не реагирует.
+S gut|Got it, and you said it right! The city is still learning that one.|Зрозуміло, і сказано правильно! Місто цього ще вчиться.|Понятно, и сказано правильно! Город этому ещё учится.
+S fremd|Almost got that. Try a simpler way to say it.|Майже зрозуміло. Скажи простіше.|Почти понятно. Скажи проще.
+S fremd|One of those words is new around here. Want to try again?|Одного слова тут ніхто не знає. Ще спроба?|Одного слова здесь никто не знает. Ещё попытка?
+S fragn|how do I get to … — як дістатися до …|how do I get to … — как добраться до …
+S n_to|to the — рух до місця; але go home, go downtown без to|to the — движение к месту; но go home, go downtown без to
+W weiter|keep going straight
+~ straight, keep, on + go*, walk*, keep walking, keep going
+= I'll keep going straight.|Іду далі прямо.|Иду дальше прямо.
+= I'm just going to keep walking.
+> -|||The snow crunches under your shoes.|Під черевиками рипить сніг.|Под ботинками скрипит снег.
+% keep + -ing — продовжувати: keep walking|keep + -ing — продолжать: keep walking
+W lauf|break into a run
+~ run, running, break into run, jog*, sprint*, dash
+= I'm going to run for a bit.|Трохи пробіжуся.|Немного пробегусь.
+= I break into a run.
+> -|||The cold wind whistles past your ears.|Холодний вітер свистить у вухах.|Холодный ветер свистит в ушах.
+% break into a run — раптом побігти|break into a run — вдруг побежать
+W schlendern|take a stroll
+~ stroll*, wander*, walk around, take a walk, going for walk, go for walk
+= I'm taking a little stroll.|Неквапом прогулююся.|Неспешно прогуливаюсь.
+= I'll just wander around.
+> -|||No plan, no rush. That's when you notice things.|Ні плану, ні поспіху. Саме тоді все й помічаєш.|Ни плана, ни спешки. Тогда всё и замечаешь.
+% stroll — неквапна прогулянка; hike — похід|stroll — неспешная прогулка; hike — поход
+W steh|stop for a second
+~ stop, wait, stand still, pause here, freeze, hold on + i, me, here, still, second
+= I'll stop here for a second.|Зупинюся тут на мить.|Остановлюсь здесь на секунду.
+= I'm going to stand still.
+> -|||You stop. The snow keeps falling, quietly.|Ти стоїш. Сніг тихо падає далі.|Ты стоишь. Снег тихо падает дальше.
+% stop walking — перестати йти; stop to walk — інший зміст|stop walking — перестать идти; stop to walk — другой смысл
+W umdreh|turn around
+~ turn* around
+= I turn around.|Обертаюся.|Оборачиваюсь.
+> -|||Huh, the street looks totally different from here.|Ого, звідси вулиця зовсім інша.|Ого, отсюда улица совсем другая.
+% turn around — обернутися; turn over — перевернутися|turn around — обернуться; turn over — перевернуться
+W links|turn left
+~ left + turn*, go*, take, make, hang
+= I'm going to take a left.|Повертаю ліворуч.|Поворачиваю налево.
+= I turn left.
+> -|||Left it is. This part is new, right?|Ліворуч так ліворуч. Тут щось нове, правда?|Налево так налево. Здесь что-то новое, правда?
+% take a left, make a left, hang a left — усе «ліворуч»|take a left, make a left, hang a left — всё «налево»
+W rechts|turn right
+~ right + turn*, go right, take, make, hang
+= I'll take a right.|Повертаю праворуч.|Поворачиваю направо.
+= I turn right.
+> -|||Right it is. Follow your nose.|Праворуч. Куди очі дивляться.|Направо. Куда глаза глядят.
+% follow your nose — іди навмання, за чуттям|follow your nose — иди наугад, по чутью
+W zurueck|take a step back
+~ step* back, back up, backward*, go back
+= I take a step back.|Відступаю на крок.|Делаю шаг назад.
+= Let me back up a little.
+> -|||Watch out behind you! Nobody there, luckily.|Обережно, позаду! На щастя, нікого.|Осторожно, сзади! К счастью, никого.
+% back up — ще й робити резервну копію та здавати назад (авто)|back up — ещё и делать резервную копию и сдавать назад (на машине)
+W beeil|hurry up
+~ hurry*, rush*, quick*, fast*
+= I need to hurry up.|Треба поспішати.|Надо спешить.
+= I'd better hurry.
+> -|||Chop-chop! People step out of your way.|Хутчій! Люди дають тобі дорогу.|Живо! Люди уступают тебе дорогу.
+% I'd better … — краще мені …, бо інакше погано|I'd better … — мне лучше …, а то будет плохо
+W langsam|slow down
+~ slow*, take my time, take it easy, taking it easy + i, ill, slower, me, im
+= I'll slow down a little.|Іду трохи повільніше.|Иду чуть медленнее.
+= I'm going to take it easy.
+> -|||No rush. The city isn't going anywhere.|Без поспіху. Місто нікуди не дінеться.|Без спешки. Город никуда не денется.
+% take it easy — не напружуйся; ще й «бувай»|take it easy — не напрягайся; ещё и «пока»
+W platzmach|step aside
+~ step* aside, make room, get out of way, move over, out of way
+= I step aside.|Поступаюся дорогою.|Уступаю дорогу.
+= Let me get out of your way.
+> P|schmunzeln|ja|Oh, thanks! That's very kind.|О, дякую! Дуже люб'язно.|О, спасибо! Очень любезно.
+% make room — звільнити місце, без артикля|make room — освободить место, без артикля
+W naeher|get closer
+~ closer, nearer, step up + get*, go*, come, move, step
+= I'm going to get closer.|Підходжу ближче.|Подхожу ближе.
+= I step up a little closer.
+> -|||That's better. Now you can see the details.|Так краще. Тепер видно деталі.|Так лучше. Теперь видны детали.
+% close — близько; closed — зачинено|close — близко; closed — закрыто
+W heim|head home
+~ home, my room, my place + go*, head*, want, get
+= I'm heading home.|Іду додому.|Иду домой.
+= I want to go home.
+> -|||That's it for today. It's warm at home.|На сьогодні досить. Удома тепло.|На сегодня хватит. Дома тепло.
+% go home — без to: не go to home|go home — без to: не go to home
+W ufer|go to the water
+~ river*, the water, lake, bridge*, waterfront + go*, walk*, head*, want, see
+= I'm walking down to the river.|Іду до річки.|Иду к реке.
+= I want to see the water.
+> -|||The water is dark, still, and freezing.|Вода темна, нерухома й крижана.|Вода тёмная, неподвижная и ледяная.
+% walk down to — спуститися до; down часто й без спуску|walk down to — спуститься к; down часто и без спуска
+W leise|sneak up
+~ sneak*, tiptoe*, quiet*
+= I sneak up quietly.|Тихенько підкрадаюся.|Тихонько подкрадываюсь.
+= I'm tiptoeing.
+> -|||Shh! Only the snow gives you away.|Тсс! Тебе видає лише сніг.|Тсс! Тебя выдаёт только снег.
+% give someone away — видати, викрити|give someone away — выдать, разоблачить
+W ausrutsch|slip
+~ slip*, trip, tripped, tripping, stumbl*, falling, i fall, i fell
+= Whoa, I'm slipping!|Ой, слизько, падаю!|Ой, скользко, падаю!
+= I almost tripped.
+> -|||Whoops! Nothing broken, just a little pride.|Опа! Нічого не зламано, хіба що гордість.|Опа! Ничего не сломано, разве что гордость.
+% slip — посковзнутися; trip — спіткнутися|slip — поскользнуться; trip — споткнуться
+W huepf|jump up and down
+~ jump*, hop, hopping, bounce*
+= I'm jumping up and down to stay warm.|Стрибаю, щоб не змерзнути.|Прыгаю, чтобы не замёрзнуть.
+= I'll hop a little.
+> -|||Hop, hop! The snow bounces along with you.|Гоп, гоп! Сніг стрибає з тобою.|Хоп, хоп! Снег прыгает вместе с тобой.
+% up and down — вгору-вниз; ups and downs — злети й падіння|up and down — вверх-вниз; ups and downs — взлёты и падения
+W verlauf|get lost
+~ lost, where am i, no idea where i am, dont know where i am
+= I think I'm lost.|Ой, здається, я не там, де треба.|Ой, кажется, я не там, где надо.
+= Where am I?
+> -|||Don't panic. Here's the map, the arrow is you.|Без паніки. Ось карта, стрілка — це ти.|Без паники. Вот карта, стрелка — это ты.
+% I'm lost — ще й «нічого не розумію»|I'm lost — ещё и «ничего не понимаю»
+W kreis|spin around
+~ spin*, in circles, in a circle
+= I spin around in a circle.|Кручуся по колу.|Кручусь по кругу.
+> -|||Everything is spinning. Okay, stand still now!|Усе крутиться. А тепер стій рівно!|Всё кружится. А теперь стой ровно!
+% go around in circles — товктися на місці|go around in circles — топтаться на месте
+W hinterher|follow someone
+~ follow*, go after
+= I'm going to follow that woman.|Іду за тією жінкою.|Иду за той женщиной.
+= I'll follow him.
+> P|staunen|umseh|Excuse me, are you following me?|Перепрошую, ви йдете за мною?|Простите, вы идёте за мной?
+% follow someone — без after: follow me|follow someone — без after: follow me
+W umweg|take a detour
+~ detour*, shortcut*, long way, side street*, different way
+= I'll take a little detour.|Зроблю невеликий гак.|Сделаю небольшой крюк.
+= I'm taking a shortcut.
+> -|||Detour or shortcut? Around here, you only find out at the end.|Гак чи коротша дорога? Тут це стає ясно лише наприкінці.|Крюк или короткий путь? Здесь это становится ясно только в конце.
+% shortcut — коротша дорога; ще й сполучення клавіш|shortcut — короткий путь; ещё и сочетание клавиш
+W strasse|cross the street
+~ cross*, other side
+= I'm going to cross the street.|Переходжу вулицю.|Перехожу улицу.
+= I'll go to the other side.
+> -|||Look left, look right, all clear. Go!|Глянь ліворуч, праворуч — вільно. Уперед!|Посмотри налево, направо — свободно. Вперёд!
+% cross the street — без over|cross the street — без over
+W sitz|sit down
+~ sit down, sit*, take a seat, have a seat + down, seat, sit*
+= I'm going to sit down on the bench.|Сідаю на лавку.|Сажусь на скамейку.
+= I'll take a seat.
+> -|||The bench is cold, but the view is free.|Лавка холодна, зате краєвид безкоштовний.|Скамейка холодная, зато вид бесплатный.
+% bench — лавка; bank — банк або берег річки|bench — скамейка; bank — банк или берег реки
+W aufsteh|get up
+~ get up, get back up, stand up, getting up, back on my feet
+= I get back up.|Знову встаю.|Снова встаю.
+= I'm getting up.
+> -|||And up! Your coat caught a little snow.|Оп — і встали! На пальто трохи снігу.|Оп — и встали! На пальто немного снега.
+% get up — підвестися; wake up — прокинутися|get up — встать; wake up — проснуться
+W hock|crouch down
+~ crouch*, squat*, kneel*, bend down, duck
+= I crouch down.|Присідаю навпочіпки.|Сажусь на корточки.
+= I bend down.
+> -|||From down here every stone is a mountain.|Звідси знизу кожен камінь — гора.|Отсюда снизу каждый камень — гора.
+% bend down — нахилитися; crouch — присісти|bend down — наклониться; crouch — присесть
+W streck|stretch
+~ stretch*
+= I need to stretch.|Треба потягнутися.|Надо потянуться.
+> -|||Ah, that feels good! Something cracked somewhere.|Ах, як добре! Десь щось хруснуло.|Ах, как хорошо! Где-то что-то хрустнуло.
+% that feels good — приємно, добре тілу|that feels good — приятно, хорошо телу
+W haende|rub your hands together
+~ hands, fingers + cold, rub*, warm*, blow*
+= I rub my hands together to warm them up.|Розтираю руки, щоб зігріти.|Растираю руки, чтобы согреть.
+= I blow on my hands.
+> -|||Your breath rises like a tiny cloud. Better already.|Подих здіймається хмаркою. Уже краще.|Дыхание поднимается облачком. Уже лучше.
+% warm up — зігрітися; ще й розминка перед спортом|warm up — согреться; ещё и разминка перед спортом
+W jacke|zip up your jacket
+~ jacket*, coat*, zipper* + zip*, button*, close, pull
+= I zip up my jacket.|Застібаю куртку.|Застёгиваю куртку.
+= I button up my coat.
+> -|||Zip, all the way to your chin. The wind stays out.|Вжик — аж до підборіддя. Тепер не продує.|Вжик — до подбородка. Теперь не продует.
+% zip up — на блискавку; button up — на ґудзики|zip up — на молнию; button up — на пуговицы
+W schal|wrap a scarf around your neck
+~ scarf*
+= I wrap my scarf around my neck.|Замотуюся шарфом.|Заматываю шарф.
+= I put on my scarf.
+> -|||Twice around, and only your nose is showing.|Два рази навколо — і видно лише ніс.|Два раза вокруг — и виден только нос.
+% wrap — замотати; ще й загорнути подарунок|wrap — замотать; ещё и завернуть подарок
+W handschuh|put on your gloves
+~ glove*, mittens + put*, on
+= I put my gloves on.|Одягаю рукавиці.|Надеваю перчатки.
+> -|||Ten fingers say thank you. Your phone says: who are you?|Десять пальців дякують. А телефон питає: ти хто?|Десять пальцев говорят спасибо. А телефон: ты кто?
+% gloves — з пальцями; mittens — без|gloves — с пальцами; mittens — без
+W muetze|put on your hat
+~ hat, beanie*, hood*
+= I pull my hat down over my ears.|Натягую шапку на вуха.|Натягиваю шапку на уши.
+= I put my hood up.
+> -|||The ears are saved, the hair unfortunately isn't.|Вуха врятовано, зачіску — на жаль, ні.|Уши спасены, причёска — увы, нет.
+% hood — каптур; розмовно ще й «район»|hood — капюшон; разговорно ещё и «район»
+W nase|blow your nose
+~ nose* + blow*, running, runny, wipe*
+= I need to blow my nose.|Треба висякатися.|Надо высморкаться.
+= My nose is running.
+> -|||Honk! Two pigeons take off in shock.|Тру-ту! Двоє голубів злякано злітають.|Тру-ту! Два голубя испуганно взлетают.
+% my nose is running — ніс «біжить», нежить|my nose is running — нос «бежит», насморк
+W nies|sneeze
+~ sneez*, achoo*
+= Achoo! I'm going to sneeze.|Апчхи! Зараз чхну.|Апчхи! Сейчас чихну.
+> P|schmunzeln||Bless you!|Будьте здорові!|Будьте здоровы!
+% Bless you! — коли хтось чхнув; відповідь: Thank you!|Bless you! — когда кто-то чихнул; ответ: Thank you!
+W gaehn|yawn
+~ yawn*, cant stop yawning
+= I can't stop yawning.|Позіхаю й не можу спинитися.|Зеваю и не могу остановиться.
+> P|gaehnen||Oh no, that's contagious!|О ні, це заразно!|О нет, это заразно!
+% can't stop + -ing — не можу перестати|can't stop + -ing — не могу перестать
+W atme|take a deep breath
+~ deep breath*, breath*, fresh air
+= I take a deep breath.|Глибоко вдихаю.|Глубоко вдыхаю.
+= I need some fresh air.
+> -|||Cold, clear air. Your head feels lighter already.|Холодне чисте повітря. Голові вже легше.|Холодный чистый воздух. Голове уже легче.
+% breath — подих; breathe — дихати, з дзвінким th|breath — вдох; breathe — дышать, со звонким th
+W schuettel|shake your head
+~ shak*, i say no + head, no
+= I shake my head.|Хитаю головою.|Качаю головой.
+> -|||No, seriously, no. That was clear.|Ні, справді ні. Куди вже ясніше.|Нет, правда нет. Яснее некуда.
+% shake your head — ні; nod — так|shake your head — нет; nod — да
+W nick|nod
+~ nod*, i say yes
+= I nod.|Киваю.|Киваю.
+> -|||A clear yes, without a single word.|Чітке «так» без жодного слова.|Чёткое «да» без единого слова.
+% nod off — задрімати: зовсім інша річ|nod off — задремать: совсем другое
+W schuhe|tie your shoes
+~ shoe*, shoelace*, laces + tie*, tie my shoes, tying, untied
+= I need to tie my shoes.|Треба зав'язати шнурки.|Надо завязать шнурки.
+= My shoelace is untied.
+> -|||Double knot. That'll hold until spring.|Подвійний вузол — до весни витримає.|Двойной узел — до весны продержится.
+% untied — розв'язаний; tie the knot — одружитися|untied — развязанный; tie the knot — пожениться
+W tanz|dance
+~ danc*
+= I feel like dancing!|Хочеться танцювати!|Хочется танцевать!
+= I start dancing.
+> P|lachen|klatsch|Woo! Go for it!|Ого! Давайте!|Ого! Давайте!
+% feel like + -ing — хочеться щось робити|feel like + -ing — хочется что-то делать
+W lehn|lean against something
+~ lean*
+= I lean against the lamppost.|Притуляюся до ліхтаря.|Прислоняюсь к фонарю.
+> -|||Cool, like in a movie. The lamppost is a bit chilly.|Невимушено, як у кіно. Лише ліхтар холоднуватий.|Непринуждённо, как в кино. Только фонарь холодноват.
+% lean against — спертися об; lean on — ще й покластися на|lean against — опереться о; lean on — ещё и положиться на
+W augenzu|close your eyes
+~ eyes + clos*, shut
+= I close my eyes for a second.|На мить заплющую очі.|На миг закрываю глаза.
+> -|||Bells, footsteps, a tram. The city has a voice.|Дзвони, кроки, трамвай. У міста є голос.|Колокола, шаги, трамвай. У города есть голос.
+% close — дієслово із «з», close «близько» — зі «с»|close — глагол со звуком «з», close «близко» — с «с»
+W taschen|put your hands in your pockets
+~ pocket* + hand*
+= I put my hands in my pockets.|Ховаю руки в кишені.|Прячу руки в карманы.
+> -|||Warm! And there's a piece of candy in the left one.|Тепло! А в лівій ще й цукерка.|Тепло! А в левом ещё и конфета.
+% pocket — кишеня; bag — сумка; purse — жіноча сумочка|pocket — карман; bag — сумка; purse — женская сумочка
+W bein|stand on one leg
+~ one leg, one foot, balanc*
+= I'm standing on one leg.|Стою на одній нозі.|Стою на одной ноге.
+> -|||Three seconds! The flamingo still wins.|Три секунди! Фламінго все одно перемагає.|Три секунды! Фламинго всё равно побеждает.
+% leg — нога; foot — стопа; feet — множина|leg — нога; foot — ступня; feet — множественное
+W umseh|look around
+~ look* around, checking place out, check out this place
+= I'm just looking around.|Просто роззираюся.|Просто осматриваюсь.
+= I look around.
+> -|||Houses, lights, people. What's new to you here?|Будинки, вогні, люди. Що тут для тебе нове?|Дома, огни, люди. Что здесь для тебя новое?
+% I'm just looking — так відповідають і продавцеві|I'm just looking — так отвечают и продавцу
+W hoch|look up
+~ look* up, up at, sky
+= I look up at the sky.|Дивлюся на небо.|Смотрю на небо.
+> -|||Gray clouds. A snowflake lands on your nose.|Сірі хмари. Сніжинка сідає тобі на ніс.|Серые тучи. Снежинка садится тебе на нос.
+% look up — ще й «знайти у словнику»|look up — ещё и «найти в словаре»
+W runter|look down
+~ look* down, at my feet, at ground, at the ground
+= I look down at my feet.|Дивлюся під ноги.|Смотрю под ноги.
+> -|||Cobblestones, snow, and one lonely button.|Бруківка, сніг і самотній ґудзик.|Брусчатка, снег и одинокая пуговица.
+% ground — земля надворі; floor — підлога|ground — земля на улице; floor — пол
+W genau|take a closer look
+~ closer look, look closely, look closer, detail*
+= I want to take a closer look.|Хочу придивитися уважніше.|Хочу присмотреться внимательнее.
+> -|||Look closely and there's always something to find.|Хто придивляється, завжди щось знаходить.|Кто присматривается, всегда что-то находит.
+% take a look — глянути; have a look — британці частіше|take a look — взглянуть; have a look — чаще британцы
+W fenster|look in the store window
+~ window* + look*, store, shop*, display, check*
+= I'm looking in the store window.|Розглядаю вітрину.|Рассматриваю витрину.
+= I'm just window-shopping.
+> -|||Lights, price tags, and you in the middle, reflected.|Вогники, цінники — і ти посередині у відображенні.|Огоньки, ценники — и ты посередине в отражении.
+% window-shopping — розглядати вітрини, не купуючи|window-shopping — разглядывать витрины, не покупая
+W plakat|read the poster
+~ poster*, sign says, flyer*, read the sign
+= I'm reading the poster.|Читаю плакат.|Читаю плакат.
+= What does the poster say?
+> -|||Movies, concerts, apartments. Half the city on paper.|Кіно, концерти, квартири. Пів міста на папері.|Кино, концерты, квартиры. Полгорода на бумаге.
+% What does it say? — що там написано?|What does it say? — что там написано?
+W baum|admire the tree
+~ tree* + admir*, look*, beautiful, gorgeous, love, see
+= I'm admiring the Christmas tree.|Милуюся ялинкою.|Любуюсь ёлкой.
+= What a beautiful tree!
+> -|||It's huge! Somebody spent a long time on a ladder.|Величезна! Хтось дуже довго стояв на драбині.|Огромная! Кто-то очень долго стоял на лестнице.
+% What a … ! — який гарний …!: What a day!|What a … ! — какой …!: What a day!
+W leutegucken|people-watch
+~ people + watch*, look*
+= I'm just people-watching.|Просто спостерігаю за людьми.|Просто наблюдаю за людьми.
+= I like to watch people.
+> -|||Everybody's in a hurry. Where are they all going?|Усі поспішають. Куди ж вони?|Все спешат. Куда же они?
+% people-watching — ціле заняття в одному слові|people-watching — целое занятие в одном слове
+W schiffe|watch the boats
+~ boat*, ship* + watch*, look*, see
+= I'm watching the boats.|Дивлюся на човни.|Смотрю на лодки.
+> -|||They rock gently. Even boats get the winter off.|Вони тихо гойдаються. Узимку й човни відпочивають.|Они тихо качаются. Зимой и лодки отдыхают.
+% watch — стежити за рухом; look at — глянути на щось|watch — следить за движением; look at — посмотреть на что-то
+W sterne|look at the stars
+~ star, stars, moon
+= I'm looking for the moon.|Шукаю місяць на небі.|Ищу луну на небе.
+= I want to see the stars.
+> -|||Too many clouds tonight. But it's all still up there, I promise.|Сьогодні забагато хмар. Але там, нагорі, усе на місці, слово честі.|Сегодня слишком много туч. Но там, наверху, всё на месте, честное слово.
+% once in a blue moon — раз на сто років|once in a blue moon — раз в сто лет
+W lichter|look at the lights
+~ lights, streetlight*, lamppost* + look*, love, pretty, beautiful, see
+= I'm looking at the lights.|Розглядаю вогні.|Рассматриваю огни.
+= I love these lights.
+> -|||The light is warm, even if the air isn't.|Світло тепле, хоч повітря й ні.|Свет тёплый, хоть воздух и нет.
+% light — світло і «легкий»: a light bag|light — свет и «лёгкий»: a light bag
+W spiegeln|check your reflection
+~ reflection*, check my reflection window, how do look, my hair look
+= I check my reflection in the window.|Дивлюся на своє відображення у вікні.|Смотрю на своё отражение в окне.
+= How do I look?
+> -|||You look great. Rosy cheeks suit you.|Чудовий вигляд! Рум'янець тобі личить.|Отличный вид! Румянец тебе к лицу.
+% it suits you — тобі личить; it fits — за розміром|it suits you — тебе идёт; it fits — по размеру
+W spuren|spot footprints in the snow
+~ footprint*, tracks
+= I see footprints in the snow.|Бачу сліди на снігу.|Вижу следы на снегу.
+> -|||A dog, a pigeon, and someone with very big boots.|Собака, голуб і хтось у дуже великих чоботях.|Собака, голубь и кто-то в очень больших сапогах.
+% footprint — слід ноги; carbon footprint — вуглецевий слід|footprint — след ноги; carbon footprint — углеродный след
+W schneemann|say hi to the snowman
+~ snowman* + look*, see, say, hi, hello, go
+= I say hi to the snowman.|Вітаюся зі сніговиком.|Здороваюсь со снеговиком.
+> -|||He says nothing. Very dignified, for someone with a carrot nose.|Він мовчить. Дуже гідно як на того, в кого ніс — морквина.|Он молчит. Очень достойно для того, у кого нос — морковка.
+% say hi to … — передай вітання; привітайся з …|say hi to … — передай привет; поздоровайся с …
+W schwaene|watch the swans
+~ swan*, duck*, pigeon*, birds
+= I'm watching the swans.|Спостерігаю за лебедями.|Наблюдаю за лебедями.
+= I want to feed the ducks.
+> -|||They come right over. Bread is bad for them, though.|Вони одразу підпливають. Та хліб їм шкодить.|Они сразу подплывают. Но хлеб им вреден.
+% feed — годувати; I'm fed up — мені набридло|feed — кормить; I'm fed up — мне надоело
+W nachschauen|watch someone walk away
+~ walk away, watch him go, watch her go, gaze after
+= I watch her walk away.|Дивлюся їй услід.|Смотрю ей вслед.
+> -|||And around the corner. One more story you'll never know.|І за рогом. Ще одна історія, якої не дізнаєшся.|И за углом. Ещё одна история, которую не узнаешь.
+% watch someone do — без to: watch her walk|watch someone do — без to: watch her walk
+W gruss|say hello
+~ hello, hi there, hey there, good morning, good evening, good afternoon, greet*, say hi, hi
+= Hi there! How's it going?|Вітаю! Як справи?|Здравствуйте! Как дела?
+= Good morning!
+> P|freude|wink|Hey there! Can't complain. How are you?|Вітаю! Не скаржуся. А ви як?|Здравствуйте! Не жалуюсь. А вы как?
+% How's it going? — вітання, не допит: Good, you?|How's it going? — приветствие, не допрос: Good, you?
+W wink|wave at someone
+~ wave, waving
+= I wave at the woman over there.|Махаю тій жінці.|Машу той женщине.
+> P|freude|wink|Hey! Do we know each other?|Агов! Ми знайомі?|Эй! Мы знакомы?
+% wave at — махати комусь; wave — ще й хвиля|wave at — махать кому-то; wave — ещё и волна
+W laechel|smile at someone
+~ smil*, grin*
+= I smile at him.|Усміхаюся йому.|Улыбаюсь ему.
+> P|schmunzeln||Well, someone's in a good mood!|О, у когось гарний настрій!|О, у кого-то хорошее настроение!
+% smile at — усміхнутися комусь; laugh at — насміхатися|smile at — улыбнуться кому-то; laugh at — смеяться над
+W ansprech|strike up a conversation
+~ talk*, chat*, conversation*, speak*, approach* + to, with, conversation*, someone, approach*
+= I want to talk to that man.|Хочу поговорити з тим чоловіком.|Хочу поговорить с тем мужчиной.
+= I'd like to strike up a conversation.
+> -|||Go for it. Most people like to talk.|Сміливо. Більшість людей любить поговорити.|Смелее. Большинство людей любит поговорить.
+% strike up a conversation — зав'язати розмову|strike up a conversation — завязать разговор
+W vorstell|introduce yourself
+~ introduc*, my name is, nice to meet
+= Hi, let me introduce myself.|Вітаю, дозвольте представитися.|Здравствуйте, разрешите представиться.
+= Nice to meet you!
+> P|freude|geben|Nice to meet you! I live right around the corner.|Дуже приємно! Я живу тут за рогом.|Очень приятно! Я живу здесь за углом.
+% Nice to meet you — перша зустріч; потім: Nice to see you|Nice to meet you — первая встреча; потом: Nice to see you
+W komplment|give a compliment
+~ compliment*, love your, like your, nice coat, nice hat, nice scarf, nice jacket, beautiful coat, beautiful scarf, looks great on
+= I love your coat!|Яке у вас гарне пальто!|Какое у вас красивое пальто!
+= That scarf looks great on you!
+> P|freude|lach1|Aw, thank you! I got it at the flea market.|Ой, дякую! Це з блошиного ринку.|Ой, спасибо! Это с блошиного рынка.
+% looks great on you — чудово на вас сидить|looks great on you — отлично на вас сидит
+W entschuld|apologize
+~ sorry, apolog*, my bad, my fault, excuse me
+= I'm so sorry, that was an accident!|Перепрошую, це випадково!|Извините, это случайно!
+= My bad!
+> P|schmunzeln|schulter|No worries, it's all good.|Нічого страшного, усе гаразд.|Ничего страшного, всё в порядке.
+% my bad — «мій косяк», розмовно; серйозно: I'm sorry|my bad — «мой косяк», разговорно; серьёзно: I'm sorry
+W danke|say thank you
+~ thank*, appreciate*
+= Thank you so much, I really appreciate it!|Дуже дякую, це для мене важливо!|Большое спасибо, для меня это важно!
+= Thanks a lot!
+> P|freude|ja|Sure! What for, though?|Прошу! А за що, власне?|Пожалуйста! А за что, собственно?
+% I appreciate it — тепліше за просте thanks|I appreciate it — теплее, чем просто thanks
+W uhrfrag|ask for the time
+~ what time, have the time, know time
+= Excuse me, do you have the time?|Перепрошую, не підкажете, котра година?|Извините, не подскажете, который час?
+= What time is it?
+> P|gruebeln|kratz|Let me see … almost five, I think.|Зараз гляну… майже п'ята, здається.|Сейчас гляну… почти пять, кажется.
+% Do you have the time? — котра година; Do you have time? — чи є час|Do you have the time? — который час; Do you have time? — есть ли время
+W hilf|offer help
+~ help*, give a hand, need hand + you, someone, can, hand
+= Do you need any help?|Вам допомогти?|Вам помочь?
+= Can I give you a hand?
+> P|freude|nein|That's sweet, thanks. I've got it.|Дякую, це мило. Якось упораюся.|Спасибо, это мило. Как-нибудь справлюсь.
+% I've got it — впораюся; Got it — зрозуміло|I've got it — справлюсь; Got it — понятно
+W fotobitte|ask for a picture
+~ picture*, photo* + of me, of us, could you, would you, can you
+= Could you take a picture of me?|Можете мене сфотографувати?|Можете меня сфотографировать?
+> P|lachen|ja|Sure! Say cheese!|Звісно! Усмішка!|Конечно! Улыбочка!
+% take a picture — не make|take a picture — не make
+W tschuess|say goodbye
+~ bye*, goodbye*, see you, take care, have a good one, have a nice day, have a good day
+= Bye, have a good one!|Бувайте, усього доброго!|До свидания, всего хорошего!
+= See you later!
+> P|freude|wink|You too! Take care!|І вам! Бережіть себе!|И вам! Берегите себя!
+% Have a good one! — гарного дня, вечора, чого завгодно|Have a good one! — хорошего дня, вечера, чего угодно
+W feiertag|wish happy holidays
+~ happy new, happy holidays, merry christmas
+= Happy New Year!|З Новим роком!|С Новым годом!
+= Happy holidays!
+> P|freude|wink|Same to you! Here's to a good one!|І вас так само! Хай буде добрим!|И вас также! Пусть будет хорошим!
+% Same to you! — «і вам того ж»|Same to you! — «и вам того же»
+W wetterplausch|make small talk about the weather
+~ cold, snow*, weather, chilly + isnt it, huh, today, some
+= Pretty cold today, huh?|Добряче холодно сьогодні, правда?|Довольно холодно сегодня, да?
+= Some weather we're having!
+> P|schmunzeln|ja|Tell me about it! The snow is pretty, though.|Ще й як! Зате сніг гарний.|И не говорите! Зато снег красивый.
+% Tell me about it! — «не те слово!», а не прохання|Tell me about it! — «не то слово!», а не просьба
+W lerne|say you're learning English
+~ english + learn*, practic*, improv*, a little, not good, dont speak
+= I'm learning English.|Я вивчаю англійську.|Я учу английский.
+= I'm practicing my English.
+> P|freude|klatsch|No way, you sound great!|Та невже, чудово звучить!|Да ну, отлично звучит!
+% No way! — «та не може бути!»|No way! — «да не может быть!»
+W langsamer|ask someone to slow down
+~ slow* + speak*, talk*, say, could you, can you, please
+= Could you speak a little more slowly, please?|Можете говорити трохи повільніше?|Можете говорить чуть медленнее?
+> P|schmunzeln|ja|Of course. Is this better?|Звісно. Так краще?|Конечно. Так лучше?
+% could you — ввічливіше за can you|could you — вежливее, чем can you
+W wiebitte|ask someone to repeat
+~ didnt catch, dont understand you, say that again, repeat*, didnt get that, pardon, come again
+= Sorry, I didn't catch that.|Перепрошую, нерозбірливо. Повторіть?|Простите, неразборчиво. Повторите?
+= Could you say that again?
+> P|lachen|schulter|I didn't say anything!|Та я ж нічого й не кажу!|Да я же ничего и не говорю!
+% I didn't catch that — не «ловлю» слів: не чути|I didn't catch that — не «ловлю» слова: не слышно
+W tipp|ask for a recommendation
+~ recommend*, good cafe*, good coffee*, good place*, good restaurant*, suggest*, tip
+= Can you recommend a good café?|Можете порадити гарну кав'ярню?|Можете посоветовать хорошее кафе?
+= Do you know a good place to eat?
+> P|freude|zeig|Over there! Their pie is to die for.|Он там! Пиріг у них — просто казка.|Вон там! Пирог у них — просто сказка.
+% to die for — «померти можна, як смачно»|to die for — «умереть можно, как вкусно»
+W wartensie|ask who someone is waiting for
+~ waiting for + who, you
+= Who are you waiting for?|На кого ви чекаєте?|Кого вы ждёте?
+= Are you waiting for someone?
+> P|schmunzeln|wart|My sister. She's twenty minutes late.|На сестру. Запізнюється вже на двадцять хвилин.|Сестру. Опаздывает уже на двадцать минут.
+% wait for — чекати на; for лишається в кінці питання|wait for — ждать; for остаётся в конце вопроса
+W woher|ask if someone is local
+~ from here, from around here, where are you from, you live here, local
+= Are you from around here?|Ви тутешні?|Вы местные?
+= Where are you from?
+> P|stolz|ja|Right here, born and raised!|Звідси, живу тут від самого народження!|Отсюда, живу здесь с самого рождения!
+% born and raised — «тут і корені, і дитинство»|born and raised — «здесь и корни, и детство»
+W keinezeit|say you're in a rush
+~ in a rush, in a hurry, gotta go, have to go, no time, dont have time, have to run
+= Sorry, I'm in a rush, gotta go!|Вибачте, поспішаю, мушу йти!|Извините, спешу, надо идти!
+= I don't have time right now.
+> P||schulter|No problem, some other time.|Нічого, іншим разом.|Ничего, в другой раз.
+% gotta = have got to: розмовне «мушу»|gotta = have got to: разговорное «надо»
+W stadtlob|say you like the city
+~ city, town, place, it here + love, like, beautiful, gorgeous, nice
+= I love it here!|Мені тут дуже подобається!|Мне здесь очень нравится!
+= You have a beautiful city!
+> P|stolz|ja|Right? Especially in the winter.|Правда ж? Особливо взимку.|Правда ведь? Особенно зимой.
+% I love it here — it обов'язкове|I love it here — it обязательно
+W witz|tell a joke
+~ joke*, kidding
+= I'll tell you a joke.|Розкажу вам жарт.|Расскажу вам шутку.
+= Want to hear a joke?
+> P|lachen|lach2|Ha! That's so bad it's good.|Ха! Такий кепський, що аж добрий.|Ха! Настолько плохой, что даже хороший.
+% just kidding — просто жартую|just kidding — просто шучу
+W taschetragen|offer to carry something
+~ carry*, help with your bags, with your bag
+= Can I carry that bag for you?|Понести вам сумку?|Понести вам сумку?
+= Let me help you with your bags.
+> P|freude|geben|Oh, yes, please! My back thanks you.|Ой, так, будь ласка! Моя спина вам дякує.|Ой, да, пожалуйста! Моя спина вас благодарит.
+% Let me … — «давайте я …»|Let me … — «давайте я …»
+W kennenwir|ask if you've met before
+~ we met, know from somewhere, you look familiar, know each other
+= Have we met before?|Ми з вами десь не зустрічалися?|Мы с вами нигде не встречались?
+= You look familiar.
+> P|gruebeln|denk|Hmm … from the tram, maybe?|Гм… може, з трамвая?|Хм… может, из трамвая?
+% look familiar — здаватися знайомим|look familiar — казаться знакомым
+W hunger|be hungry
+~ hungry, starving, something to eat, grab a bite, get food, eat, food
+= I'm starving.|Страшенно хочу їсти.|Ужасно хочу есть.
+= I want to grab a bite.
+> -|||Your stomach is louder than the tram. Let's get food!|Живіт бурчить гучніше за трамвай. Гайда по їжу!|Живот урчит громче трамвая. Вперёд за едой!
+% grab a bite — перекусити нашвидку|grab a bite — перекусить на бегу
+W durst|be thirsty
+~ thirsty, something to drink, a drink, drink, water
+= I'm thirsty.|Хочу пити.|Хочу пить.
+= I need something to drink.
+> -|||Snow doesn't count as a drink. There's a café nearby.|Сніг — не напій. Поруч є кав'ярня.|Снег — не напиток. Рядом есть кафе.
+% I'm thirsty — прикметник, не I have thirst|I'm thirsty — прилагательное, не I have thirst
+W muede|be tired
+~ tired, exhausted, worn out, beat, sleepy
+= I'm exhausted.|Геть немає сил.|Совсем нет сил.
+= I'm so tired.
+> -|||Then sit down first. Your legs will love it.|Тоді спершу сядь. Ноги зрадіють.|Тогда сначала сядь. Ноги обрадуются.
+% I'm beat — без сил; tired of — набридло|I'm beat — без сил; tired of — надоело
+W frier|be freezing
+~ freezing, im cold, shiver*, so cold
+= I'm freezing!|Мерзну!|Мёрзну!
+= I'm so cold.
+> -|||No wonder. Move around, or get something warm to drink.|Не дивно. Рухайся або випий теплого.|Неудивительно. Двигайся или выпей тёплого.
+% I'm cold — мені холодно; I have a cold — застуда|I'm cold — мне холодно; I have a cold — простуда
+W klo|need the restroom
+~ restroom*, bathroom*, toilet*, pee
+= I need to use the restroom.|Мені треба в туалет.|Мне надо в туалет.
+= Where's the bathroom?
+> -|||Relax. In the café, ask: May I use your restroom?|Спокійно. У кав'ярні спитай: Можна до вбиральні?|Спокойно. В кафе спроси: Можно в туалет?
+% restroom — у громадському місці; toilet — сам унітаз|restroom — в общественном месте; toilet — сам унитаз
+W krank|feel sick
+~ sick, dont feel well, dont feel good, not feeling well, feel bad, fever*, sore throat, cold, cough*, nauseous + i cough, feel*, i have, think, dont, im sick
+= I don't feel well.|Мені недобре.|Мне нехорошо.
+= I think I have a cold.
+> -|||Poor thing. They'll help you at the pharmacy.|Бідолахо. В аптеці допоможуть.|Бедняжка. В аптеке помогут.
+% come down with something — захворювати|come down with something — заболевать
+W kopfweh|have a headache
+~ headache*, head hurts
+= I have a headache.|У мене болить голова.|У меня болит голова.
+= My head hurts.
+> -|||Eyes closed, slow breaths. Then an aspirin.|Заплющ очі, дихай повільно. А потім аспірин.|Закрой глаза, дыши медленно. А потом аспирин.
+% a headache — з артиклем: I have a headache|a headache — с артиклем: I have a headache
+W pause|take a break
+~ break, rest, relax
+= I'm going to take a break.|Роблю перерву.|Делаю перерыв.
+= I need to rest.
+> -|||Five minutes of nothing. Not everyone can do it.|П'ять хвилин нічого не робити. Не кожен уміє.|Пять минут ничего не делать. Не каждый умеет.
+% take a break — перерва; Give me a break! — та годі!|take a break — перерыв; Give me a break! — да брось!
+W langweil|be bored
+~ bored, boring
+= I'm bored.|Мені нудно.|Мне скучно.
+> -|||Look around: somewhere there's a story waiting.|Роззирнися: десь чекає історія.|Осмотрись: где-то ждёт история.
+% I'm bored — мені нудно; I'm boring — я нудна людина|I'm bored — мне скучно; I'm boring — я скучный человек
+W warmtrink|get something warm to drink
+~ warm, something warm to drink, hot, coffee, tea, cocoa + drink*, want, get, need, could use, grab, like
+= I'm freezing, I want something warm to drink.|Мерзну, хочу випити чогось теплого.|Мёрзну, хочу выпить чего-нибудь тёплого.
+= I could really use a coffee.
+> -|||A hot cup in cold hands. To the café!|Гаряча чашка в холодних руках. До кав'ярні!|Горячая чашка в холодных руках. В кафе!
+% I could use … — не завадило б …|I could use … — не помешало бы …
+W suess|crave something sweet
+~ sweet, cake, chocolate*, cookie*, dessert*, donut*, pie
+= I'm craving something sweet.|Хочеться чогось солоденького.|Хочется чего-нибудь сладкого.
+= I want a piece of cake.
+> -|||Just follow your nose: it smells like cinnamon.|Іди за носом: пахне корицею.|Иди за носом: пахнет корицей.
+% crave — дуже хотіти; have a sweet tooth — любити солодке|crave — очень хотеть; have a sweet tooth — любить сладкое
+W ruhe|need some peace and quiet
+~ peace, peace and quiet, too loud, too noisy, be alone
+= I need some peace and quiet.|Мені потрібно трохи тиші.|Мне нужно немного тишины.
+= It's too loud here.
+> -|||Off to the park, then. Only the snow talks there.|Тоді до парку. Там говорить лише сніг.|Тогда в парк. Там говорит только снег.
+% peace and quiet — стала пара: спокій|peace and quiet — устойчивая пара: покой
+W nass|get wet feet
+~ wet, soaked, soaking
+= My feet are soaking wet.|У мене зовсім промокли ноги.|У меня совсем промокли ноги.
+> -|||Squish, squish with every step. New boots would be nice.|Чвак-чвак на кожному кроці. Нові чоботи не завадять.|Чвак-чвак на каждом шагу. Новые сапоги не помешали бы.
+% soaking wet — мокрий наскрізь|soaking wet — мокрый насквозь
+W schwindel|feel dizzy
+~ dizzy, feel dizzy sit down, faint
+= I feel dizzy, I need to sit down.|Паморочиться в голові, треба сісти.|Кружится голова, надо сесть.
+> -|||Easy. Breathe in, breathe out. It'll pass.|Повільно. Вдих, видих. Мине.|Медленно. Вдох, выдох. Пройдёт.
+% dizzy — паморочиться; drowsy — сонно|dizzy — кружится голова; drowsy — сонно
+W geldab|withdraw cash
+~ cash, money + get, withdraw*, take out, need, atm
+= I need to get some cash.|Мені треба зняти готівку.|Мне надо снять наличные.
+= I want to withdraw money.
+> -|||Got your card? Then off to the ATM.|Картка з собою? Тоді до банкомата.|Карта с собой? Тогда к банкомату.
+% get cash — розмовно; withdraw — офіційно, як на екрані|get cash — разговорно; withdraw — официально, как на экране
+W einkauf|get groceries
+~ grocer*, grocery shopping, food shopping, buy food, milk, some milk, go shopping
+= I need to get groceries.|Мені треба за продуктами.|Мне надо за продуктами.
+= I'm going grocery shopping.
+> -|||Milk, bread, and as always three things too many.|Молоко, хліб і, як завжди, три зайві речі.|Молоко, хлеб и, как всегда, три лишние вещи.
+% groceries — продукти; go shopping — частіше по одяг|groceries — продукты; go shopping — чаще за одеждой
+W paket|pick up a package
+~ package*, pick up package, parcel*, return*
+= I need to pick up a package.|Мені треба забрати посилку.|Мне надо забрать посылку.
+= I have to return something.
+> -|||Off you go! Let's hope the line is short today.|Гайда! Хоч би черга сьогодні була коротка.|Вперёд! Хоть бы очередь сегодня была короткая.
+% pick up — забрати; ще й підвезти: pick me up|pick up — забрать; ещё и подвезти: pick me up
+W brief|mail a letter
+~ letter*, postcard*, envelope*, stamp* + mail*, send*, write, need, buy
+= I want to mail a letter.|Хочу надіслати листа.|Хочу отправить письмо.
+= I need to buy stamps.
+> -|||A real letter! Somebody's going to be thrilled.|Справжній лист! Хтось дуже зрадіє.|Настоящее письмо! Кто-то очень обрадуется.
+% mail a letter — в США; post a letter — британці|mail a letter — в США; post a letter — британцы
+W medizin|get some medicine
+~ medicine*, prescription*, pills, cough syrup, need cough syrup, want cough syrup, painkiller*, band aid*
+= I need to pick up my prescription.|Мені треба забрати ліки за рецептом.|Мне надо забрать лекарство по рецепту.
+= I need some medicine.
+> -|||To the pharmacy. Feel better soon!|До аптеки. Одужуй!|В аптеку. Выздоравливай!
+% prescription — рецепт на ліки; recipe — кулінарний|prescription — рецепт на лекарство; recipe — кулинарный
+W frisur|get a haircut
+~ haircut*, hair cut, hair done, trim
+= I want to get a haircut.|Хочу підстригтися.|Хочу постричься.
+= I need to get my hair done.
+> -|||Just a trim, you say. And then it goes differently.|Кажуть: лише кінчики. А виходить інакше.|Говорят: только кончики. А выходит иначе.
+% get my hair cut — щоб постриг хтось інший|get my hair cut — чтобы постриг кто-то другой
+W anmelden|update your address
+~ register*, my address, id card, drivers license, paperwork
+= I need to update my address.|Мені треба змінити адресу в документах.|Мне надо поменять адрес в документах.
+= I have to do some paperwork.
+> -|||ID, form, patience. Got everything?|Документ, анкета, терпіння. Усе з собою?|Документ, анкета, терпение. Всё с собой?
+% fill out a form — заповнити анкету|fill out a form — заполнить анкету
+W termin|have a doctor's appointment
+~ appointment*, checkup*
+= I have a doctor's appointment.|У мене прийом у лікаря.|У меня приём у врача.
+= I'd like to make an appointment.
+> -|||Bring your insurance card and show up on time.|Візьми картку страхування і приходь вчасно.|Возьми карту страховки и приходи вовремя.
+% appointment — запис; date — побачення|appointment — запись; date — свидание
+W zahn|have a toothache
+~ toothache*, tooth*, filling, teeth + hurt*, toothache*, loose, lost, fell, killing
+= I have a terrible toothache.|Страшенно болить зуб.|Ужасно болит зуб.
+= My tooth hurts.
+> -|||Ouch. Snow won't fix that, only the dentist will.|Ой. Тут сніг не допоможе, лише стоматолог.|Ой. Тут снег не поможет, только стоматолог.
+% tooth — teeth: один зуб, багато зубів|tooth — teeth: один зуб, много зубов
+W schuhkauf|need new shoes
+~ shoes, boots, sneakers + need, buy, new, try
+= I need new winter boots.|Мені потрібні нові зимові чоботи.|Мне нужны новые зимние сапоги.
+= I want to try on some shoes.
+> -|||Warm, waterproof, and affordable. You can always dream.|Теплі, непромокальні й недорогі. Мріяти не заборонено.|Тёплые, непромокаемые и недорогие. Мечтать не запрещено.
+% try on — приміряти; try out — випробувати|try on — примерить; try out — испытать
+W mantel|shop for clothes
+~ coat, jacket, sweater*, clothes, pants, dress, shirt + need, buy, new, look* for, shop*
+= I need a new coat.|Мені потрібне нове пальто.|Мне нужно новое пальто.
+= I'm looking for a warm sweater.
+> -|||Winter sale! Half the price, twice the choice.|Зимовий розпродаж! Пів ціни, вдвічі більший вибір.|Зимняя распродажа! Полцены, вдвое больше выбор.
+% on sale — зі знижкою; for sale — продається|on sale — со скидкой; for sale — продаётся
+W buch|check out a book
+~ book, books, novel* + check out, borrow*, return*, read
+= I want to check out a book.|Хочу взяти книжку в бібліотеці.|Хочу взять книгу в библиотеке.
+= I need to return these library books.
+> -|||Three weeks. Just enough for chapter one.|Три тижні. Якраз на перший розділ.|Три недели. Как раз на первую главу.
+% check out — взяти книжку; виїхати з готелю; глянь!|check out — взять книгу; выехать из отеля; глянь!
+W fahrkarte|buy a ticket
+~ ticket* + buy, need, get, train
+= I need to buy a train ticket.|Мені треба купити квиток на потяг.|Мне надо купить билет на поезд.
+> -|||Ticket first, then board. The conductor never sleeps.|Спершу квиток, потім посадка. Контролер не спить.|Сначала билет, потом посадка. Контролёр не дремлет.
+% one-way — в один бік; round-trip — туди й назад|one-way — в одну сторону; round-trip — туда и обратно
+W brot|grab some fresh bread
+~ bread, bagel*, roll*, croissant*, pretzel*, muffin*
+= I'm going to grab some fresh bread.|Збігаю по свіжий хліб.|Сбегаю за свежим хлебом.
+= I'd like a bagel.
+> -|||Still warm from the oven. Hurry!|Ще теплий, з печі. Поквапся!|Ещё тёплый, из печи. Поторопись!
+% some bread, a loaf of bread — не a bread|some bread, a loaf of bread — не a bread
+W kaputt|get your phone fixed
+~ phone*, screen*, charger* + broke*, fix*, crack*, repair*, new
+= My phone is broken.|У мене зламався телефон.|У меня сломался телефон.
+= I need to get my screen fixed.
+> -|||A crack right across the screen. The store can help.|Тріщина на весь екран. У крамниці допоможуть.|Трещина на весь экран. В магазине помогут.
+% get something fixed — віддати в ремонт|get something fixed — отдать в ремонт
+W radrep|get your bike fixed
+~ bike*, tire*, brakes + flat, fix*, broke*, squeak*, repair*
+= My bike has a flat tire.|Спустило колесо на велосипеді.|Спустило колесо на велосипеде.
+= I need to get my bike fixed.
+> -|||Pfff … The shop will patch that up in no time.|Пш-ш… У майстерні залатають умить.|Пш-ш… В мастерской залатают мигом.
+% in no time — умить; on time — вчасно|in no time — мигом; on time — вовремя
+W verloren|lose something
+~ lost my, lost, cant find, missing, left my, where phone, where wallet, where bag, where umbrella + wallet*, key*, my, phone*, umbrella*
+= I lost my keys.|У мене загубилися ключі.|У меня потерялись ключи.
+= I can't find my wallet!
+> -|||Stay calm. Honest people turn things in at the lost and found.|Спокійно. Чесні люди здають знахідки до бюро.|Спокойно. Честные люди сдают находки в бюро.
+% turn in — здати знахідку або роботу; ще й лягти спати|turn in — сдать находку или работу; ещё и лечь спать
+W arbeit|look for a job
+~ job*, work + look*, need, find, apply*
+= I'm looking for a job.|Шукаю роботу.|Ищу работу.
+= I want to apply for a job.
+> -|||Got your resume? They can help you at the job center.|Резюме з собою? У центрі допоможуть.|Резюме с собой? В центре помогут.
+% a job — конкретна робота; work — робота взагалі|a job — конкретная работа; work — работа вообще
+W mieten|look for an apartment
+~ apartment*, rent, rental*, roommate* + look*, need, find, rent
+= I'm looking for an apartment.|Шукаю квартиру.|Ищу квартиру.
+= I want to rent a room.
+> -|||Two bedrooms, one bath, forty applicants. Good luck!|Дві спальні, ванна, сорок охочих. Успіхів!|Две спальни, ванная, сорок желающих. Удачи!
+% apartment — США; flat — Британія|apartment — США; flat — Британия
+W film|see a movie
+~ movie*, film + see, watch*, want, catch, playing
+= I want to see a movie.|Хочу подивитися фільм.|Хочу посмотреть фильм.
+= What movie is playing tonight?
+> -|||Popcorn, sweet or salty? That's the real question.|Попкорн солодкий чи солоний? Оце серйозне питання.|Попкорн сладкий или солёный? Вот серьёзный вопрос.
+% see a movie — у кінотеатрі; watch a movie — вдома|see a movie — в кинотеатре; watch a movie — дома
+W tisch|make a reservation
+~ reservation*, table for, book a table, eat out, dinner
+= I'd like to make a reservation.|Хочу забронювати столик.|Хочу забронировать столик.
+= I'm going out for dinner.
+> -|||For how many? Tell them at the restaurant.|На скількох? Скажеш у ресторані.|На сколько человек? Скажешь в ресторане.
+% a party of four — компанія з чотирьох, не вечірка|a party of four — компания из четырёх, не вечеринка
+W waesche|do laundry
+~ laundry, wash my clothes, dirty clothes
+= I have to do laundry.|Мені треба прати.|Мне надо стирать.
+> -|||Whites with whites, colors with colors. One sock always vanishes.|Біле до білого, кольорове до кольорового. А шкарпетка завжди зникає.|Белое к белому, цветное к цветному. А носок всегда пропадает.
+% do laundry — прати; do the dishes — мити посуд|do laundry — стирать; do the dishes — мыть посуду
+W konto|open an account
+~ account*, transfer*, transfer money, wire money, deposit*
+= I want to open a checking account.|Хочу відкрити рахунок.|Хочу открыть счёт.
+= I need to transfer some money.
+> -|||At the bank, all you need is an ID and a little patience.|У банку потрібні лише документ і трохи терпіння.|В банке нужны только документ и немного терпения.
+% checking account — для щоденних витрат; savings — для заощаджень|checking account — для ежедневных трат; savings — для накоплений
+W tanken|get gas
+~ gas, fill up, fuel
+= I need to get gas.|Мені треба заправитися.|Мне надо заправиться.
+= I need to fill up the tank.
+> -|||Fill it up. The price climbs while you watch.|Повний бак. Ціна росте на очах.|Полный бак. Цена растёт на глазах.
+% gas — бензин у США; petrol — у Британії|gas — бензин в США; petrol — в Британии
+W sport|work out
+~ work out, workout*, sport, sports, exercis*, lift weights, get in shape
+= I want to work out.|Хочу потренуватися.|Хочу потренироваться.
+= I need to get in shape.
+> -|||The hardest step is the one out the door. Come on!|Найважчий крок — за поріг. Гайда!|Самый трудный шаг — за порог. Пошли!
+% work out — тренуватися; it worked out — усе вийшло|work out — тренироваться; it worked out — всё получилось
+W brille|need glasses
+~ glasses, eye exam, blurry, contacts
+= Everything is blurry, I need glasses.|Усе розпливається, мені потрібні окуляри.|Всё расплывается, мне нужны очки.
+> -|||Nobody can read the bottom line, by the way.|Нижній рядок, до речі, ніхто не прочитає.|Нижнюю строчку, кстати, никто не прочтёт.
+% glasses — окуляри, завжди множина; glass — скло, склянка|glasses — очки, всегда множественное; glass — стекло, стакан
+W schwimm|go swimming
+~ swim*
+= I want to go swimming.|Хочу поплавати.|Хочу поплавать.
+> -|||Freezing outside, eighty-two degrees in the pool. Heaven!|Надворі мороз, у басейні тепло. Рай!|На улице мороз, в бассейне тепло. Рай!
+% go + -ing: go swimming, go skating, go shopping|go + -ing: go swimming, go skating, go shopping
+W eis|go ice-skating
+~ skat*
+= I want to go ice-skating.|Хочу покататися на ковзанах.|Хочу покататься на коньках.
+> -|||For the first five minutes everybody hugs the wall.|Перші п'ять хвилин усі тримаються за бортик.|Первые пять минут все держатся за бортик.
+% hug the wall — триматися бортика, «обіймати» його|hug the wall — держаться бортика, «обнимать» его
+W tram|wait for the streetcar
+~ tram, streetcar*, bus + wait*, take, catch, when
+= I'm waiting for the streetcar.|Чекаю на трамвай.|Жду трамвай.
+= I want to catch the tram.
+> -|||You can hear the bell already. Stand back, please!|Уже чути дзвінок. Відійдіть від краю!|Уже слышен звонок. Отойдите от края!
+% catch the bus — встигнути; miss the bus — спізнитися|catch the bus — успеть; miss the bus — опоздать
+W taxi|take a cab
+~ taxi*, cab
+= I'm going to take a cab.|Візьму таксі.|Возьму такси.
+= Taxi!
+> -|||The driver looks up. He's waiting for an address.|Водій піднімає очі. Чекає на адресу.|Водитель поднимает глаза. Ждёт адрес.
+% cab і taxi — те саме; hail a cab — спинити рукою|cab и taxi — одно и то же; hail a cab — остановить рукой
+W troedel|look for a bargain
+~ bargain*, antique*, vintage, old stuff, browse*
+= I want to hunt for bargains.|Хочу пошукати вигідні речі.|Хочу поискать выгодные вещи.
+= I'd like to browse through some old stuff.
+> -|||Sometimes there's a treasure between the old lamps.|Серед старих ламп часом лежить скарб.|Среди старых ламп иногда лежит клад.
+% browse — неквапом переглядати, і в мережі теж|browse — не спеша просматривать, и в сети тоже
+W anruf|call someone
+~ call*, phone mia, give mia a call, facetime
+= I'm calling Mia.|Дзвоню Мії.|Звоню Мие.
+= I want to give Mia a call.
+> M|||Hey, what's up? I'm inside where it's warm. Coming over later?|Агов, як ти? Я саме в теплі. Зайдеш пізніше?|Эй, как ты? Я как раз в тепле. Зайдёшь попозже?
+% call someone — без to: call Mia|call someone — без to: call Mia
+W uhr|check the time
+~ check time, check what time, check my watch, look at my watch, look at the clock
+= Let me check the time.|Дивлюся, котра година.|Смотрю, который час.
+= I look at my watch.
+> -|||That late already? Time flies around here.|Уже так пізно? Час тут летить.|Уже так поздно? Время здесь летит.
+% watch — на руці; clock — на стіні; o'clock — «година»|watch — на руке; clock — на стене; o'clock — «час»
+W foto|take a picture
+~ picture*, photo*, selfie*, snap*
+= I'm taking a picture.|Роблю фото.|Делаю фото.
+= I want to take a selfie.
+> -|||Click! Look, that came out really nice.|Клац! Глянь, вийшло справді гарно.|Щёлк! Смотри, вышло правда красиво.
+% come out nice — добре вийти на фото|come out nice — хорошо получиться на фото
+W nachricht|text someone
+~ text*, message*, write mia, write to
+= I'm texting Mia.|Пишу Мії повідомлення.|Пишу Мие сообщение.
+= I'll send Mia a message.
+> -|||Typing with thick gloves on is an adventure.|У грубих рукавицях друкувати — ціла пригода.|В толстых перчатках печатать — целое приключение.
+% text — дієслово: text me, без to|text — глагол: text me, без to
+W wetterapp|check the weather
+~ weather, how* weather, what* weather, forecast*, how cold, temperature* + how*, what*, check*, look*, going, is it, forecast*
+= I'm checking the weather.|Дивлюся, яка буде погода.|Смотрю, какая будет погода.
+= How cold is it, anyway?
+> -|||It'll stay cold, with more snow overnight.|Буде холодно, а вночі ще більше снігу.|Будет холодно, а ночью ещё больше снега.
+% US: градуси за Фаренгейтом; тридцять два — точка замерзання|US: градусы по Фаренгейту; тридцать два — точка замерзания
+W stadtplan|look at the map
+~ map*, directions
+= I'm looking at the map.|Дивлюся на карту.|Смотрю на карту.
+= Let me pull up the map.
+> -|||The blue arrow is you. The rest is waiting.|Синя стрілка — це ти. Решта чекає.|Синяя стрелка — это ты. Остальное ждёт.
+% pull up — відкрити на екрані; ще й під'їхати|pull up — открыть на экране; ещё и подъехать
+W musik|listen to music
+~ music, headphones, earbuds, song*, podcast*
+= I'm going to listen to some music.|Слухаю музику.|Слушаю музыку.
+= I put my earbuds in.
+> -|||Suddenly everybody is walking to the beat.|Раптом усі люди йдуть у такт.|Вдруг все люди идут в такт.
+% listen to — слухати; hear — чути|listen to — слушать; hear — слышать
+W akku|be low on battery
+~ battery, charge*, charging, phone dying
+= My battery is almost dead.|У мене майже сіла батарея.|У меня почти села батарея.
+= I need to charge my phone.
+> -|||Seven percent. No cat videos now, please.|Сім відсотків. Тільки без відео з котиками.|Семь процентов. Только без видео с котиками.
+% dead battery — «мертва»: розряджена|dead battery — «мёртвая»: разряженная
+W lautlos|put your phone on silent
+~ silent, mute*, vibrate, turn off my phone
+= I'm putting my phone on silent.|Вимикаю звук на телефоні.|Отключаю звук на телефоне.
+> -|||Blissful silence. Too bad you can't mute the church bells.|Райський спокій. Тільки дзвонам звук не вимкнеш.|Райский покой. Только колоколам звук не отключишь.
+% on silent — без звуку; on vibrate — на вібрації|on silent — без звука; on vibrate — на вибрации
+W zuspaetmia|let someone know you're late
+~ let mia know, tell mia, running late, be late
+= I'll let Mia know I'm running late.|Попереджаю Мію, що запізнюся.|Предупреждаю Мию, что опоздаю.
+= I'm going to tell Mia I'll be late.
+> M|||No worries! I'll order you a hot chocolate.|Нічого! Замовлю тобі гарячий шоколад.|Ничего! Закажу тебе горячий шоколад.
+% running late — запізнююся, ще в дорозі|running late — опаздываю, ещё в пути
+W zaehl|count your money
+~ count*, how much money, my wallet, change
+= I'm counting my money.|Рахую гроші.|Считаю деньги.
+= How much money do I have left?
+> -|||Up by the map you can see how many coins you have.|Вгорі біля карти видно, скільки в тебе монет.|Вверху возле карты видно, сколько у тебя монет.
+% change — решта, дрібні гроші й «зміна»|change — сдача, мелочь и «перемена»
+W wunsch|make a wish
+~ wish*, coin in fountain, coin into fountain
+= I toss a coin in the fountain and make a wish.|Кидаю монету у фонтан і загадую бажання.|Бросаю монету в фонтан и загадываю желание.
+> -|||Plop! Don't tell anyone, or it won't come true.|Хлюп! Не кажи нікому, бо не здійсниться.|Плюх! Не говори никому, а то не сбудется.
+% come true — здійснитися|come true — сбыться
+W spar|save money
+~ save, saving, on a budget, spend less
+= I'm trying to save money.|Намагаюся заощаджувати.|Стараюсь экономить.
+= I'm on a budget.
+> -|||Good idea. Looking at snow is free.|Гарна думка. Дивитися на сніг — безкоштовно.|Хорошая мысль. Смотреть на снег бесплатно.
+% on a budget — рахую кожну копійку|on a budget — считаю каждую копейку
+W teuer|find something too expensive
+~ expensive, pricey, afford, cant afford, how much is, how much does, rip off
+= That's way too expensive.|Це аж надто дорого.|Это уж слишком дорого.
+= I can't afford that.
+> -|||The price tag looks back innocently.|Цінник невинно дивиться у відповідь.|Ценник невинно смотрит в ответ.
+% can't afford — не по кишені; way too — аж надто|can't afford — не по карману; way too — уж слишком
+W muenze|pick up a coin
+~ coin, penny, quarter + pick*, find, found, theres, look
+= I pick up the coin.|Піднімаю монету.|Поднимаю монету.
+= Look, there's a penny!
+> -|||A lucky penny! Hold on to it.|Щаслива монетка! Бережи її.|Счастливая монетка! Береги её.
+% penny — цент; quarter — двадцять п'ять центів|penny — цент; quarter — двадцать пять центов
+W schneeball|throw a snowball
+~ snowball*
+= I throw a snowball.|Кидаю сніжку.|Бросаю снежок.
+= I'm making a snowball.
+> -|||Bull's-eye! The tree didn't even flinch.|Просто в ціль! Дерево навіть не здригнулося.|Прямо в цель! Дерево даже не вздрогнуло.
+% bull's-eye — «око бика»: влучно в центр|bull's-eye — «глаз быка»: точно в центр
+W flocke|catch snowflakes
+~ snowflake*, tongue
+= I'm catching snowflakes on my tongue.|Ловлю сніжинки язиком.|Ловлю снежинки языком.
+> -|||Tastes like nothing, and like childhood.|Без смаку — і все ж смак дитинства.|Без вкуса — и всё же вкус детства.
+% taste like — мати смак чогось|taste like — иметь вкус чего-то
+W bauen|build a snowman
+~ snowman + build*, make, making
+= I'm building a snowman.|Ліплю сніговика.|Леплю снеговика.
+> -|||One ball, two balls. All it needs is a carrot.|Одна куля, друга. Бракує лише моркви.|Один шар, второй. Не хватает только морковки.
+% build — built: I built a snowman yesterday|build — built: I built a snowman yesterday
+W glatt|watch your step
+~ slippery, icy, careful*, watch my step, watch your step, watch out
+= Careful, it's icy here!|Обережно, тут слизько!|Осторожно, здесь скользко!
+= I need to watch my step.
+> -|||Tiny steps, like a penguin. Just like that.|Дрібні кроки, як у пінгвіна. Саме так.|Мелкие шаги, как у пингвина. Именно так.
+% watch your step — обережно, дивись під ноги|watch your step — осторожно, смотри под ноги
+W abklopf|brush off the snow
+~ snow + brush*, dust*, shake*, knock*
+= I brush the snow off my jacket.|Обтрушую сніг із куртки.|Отряхиваю снег с куртки.
+> -|||And here comes more. Winter is patient.|А вже падає новий. Зима терпляча.|А уже падает новый. Зима терпелива.
+% brush off — обтрусити; ще й відмахнутися від когось|brush off — отряхнуть; ещё и отмахнуться от кого-то
+W engel|make a snow angel
+~ angel*, lie down, lying down
+= I'm making a snow angel.|Роблю сніжного ангела.|Делаю снежного ангела.
+> -|||Arms up, arms down. From above it looks heavenly.|Руки вгору, руки вниз. Згори — просто небесно.|Руки вверх, руки вниз. Сверху — просто небесно.
+% lie — lay — lain: лежати, лягти; lie — ще й брехати|lie — lay — lain: лежать, лечь; lie — ещё и лгать
+W schirm|open your umbrella
+~ umbrella* + open*, put up, my
+= I open my umbrella.|Розкриваю парасолю.|Раскрываю зонт.
+> -|||The snow lands softly on the fabric.|Сніг тихо шурхотить по тканині.|Снег тихо шуршит по ткани.
+% take a rain check — відкласти на інший раз|take a rain check — отложить на другой раз
+W abwisch|wipe off the bench
+~ bench*, snow off bench + wipe*, brush*, clear*, sweep*
+= I wipe the snow off the bench.|Змітаю сніг із лавки.|Смахиваю снег со скамейки.
+> -|||Now you can sit without freezing to it.|Тепер можна сісти й не примерзнути.|Теперь можно сесть и не примёрзнуть.
+% wipe — витерти; wipe out — розм. гепнутися|wipe — вытереть; wipe out — разг. грохнуться
+W kalt|complain about the cold
+~ brr*, its cold, it is cold, very cold, really cold, freezing cold out, bone chilling, hate cold, hate the cold
+= Brr, it's freezing cold out here!|Бр-р, ну й холоднеча!|Бр-р, ну и холодина!
+= I hate the cold.
+> P|lachen|lach1|This is nothing! Wait till February.|Та це ще нічого! Почекайте до лютого.|Да это ещё ничего! Подождите до февраля.
+% freezing cold — підсилення: ще boiling hot|freezing cold — усиление: ещё boiling hot
+W aufheb|pick something up
+~ pick* + up, glove*, it
+= I pick up the glove.|Піднімаю рукавичку.|Поднимаю перчатку.
+= Let me pick that up.
+> P|freude|ja|Oh, that's mine! Thank you so, so much!|Ой, це моя! Дуже-дуже дякую!|Ой, это моя! Большое-пребольшое спасибо!
+% pick it up — займенник усередині, не pick up it|pick it up — местоимение внутри, не pick up it
+W muell|throw something away
+~ throw* away, throw* out, trash*, garbage*, litter
+= I'm throwing this tissue away.|Викидаю серветку.|Выбрасываю салфетку.
+= Where's a trash can?
+> -|||There's a can right over there. Used tissues go in the regular trash, by the way.|Он там смітник. Серветки, до речі, кидають у загальне сміття.|Вон там урна. Салфетки, кстати, бросают в общий мусор.
+% trash, garbage — США; rubbish — Британія|trash, garbage — США; rubbish — Британия
+W klopf|knock on the door
+~ knock*, ring bell, ring the bell, doorbell*
+= I knock on the door.|Стукаю у двері.|Стучу в дверь.
+= I ring the doorbell.
+> -|||Knock, knock. Inside, a small and very brave dog barks.|Стук-стук. Усередині гавкає маленький, дуже хоробрий пес.|Тук-тук. Внутри лает маленький, очень храбрый пёс.
+% Knock, knock! — так починаються американські жарти|Knock, knock! — так начинаются американские шутки
+W tueroeffn|go inside
+~ door*, inside, in there + open*, go*, step*
+= I open the door.|Відчиняю двері.|Открываю дверь.
+= I want to go inside.
+> -|||Stand right in front of it and the enter button shows up.|Стань просто перед дверима — з'явиться кнопка входу.|Встань прямо перед дверью — появится кнопка входа.
+% inside — усередину і всередині; into the store — у крамницю|inside — внутрь и внутри; into the store — в магазин
+W stand|try something at a stand
+~ stand, booth*, kiosk*, almonds, hot dog*, waffle*, gingerbread + get, buy, try, check*, want, look*
+= I want to try the roasted almonds.|Хочу скуштувати смажений мигдаль.|Хочу попробовать жареный миндаль.
+= I'll check out that food booth.
+> -|||It smells like sugar and cinnamon. Who could say no?|Пахне цукром і корицею. Хто тут відмовиться?|Пахнет сахаром и корицей. Кто тут откажется?
+% smell like — пахнути чимось; smells — ще й «тхне»|smell like — пахнуть чем-то; smells — ещё и «воняет»
+W tasche|dig through your bag
+~ bag, backpack*, purse + dig*, rummag*, look* in, look* through, search*
+= I'm digging through my bag.|Порпаюся в сумці.|Роюсь в сумке.
+> -|||Receipt, gum, another receipt. And there: the pen!|Чек, жуйка, ще один чек. А ось і ручка!|Чек, жвачка, ещё один чек. А вот и ручка!
+% dig — копати; dig through — ритися|dig — копать; dig through — рыться
+W schluessel|check for your keys
+~ key* + where, check*, look* for, got, put
+= Where are my keys?|Де ж мої ключі?|Где же мои ключи?
+= Let me check for my keys.
+> -|||In the other pocket. It's always the other pocket.|В іншій кишені. Завжди в іншій кишені.|В другом кармане. Всегда в другом кармане.
+% keys — часто множина, навіть коли ключ один|keys — часто множественное, даже если ключ один
+W schoen|find something beautiful
+~ so pretty, so beautiful, its beautiful, gorgeous, what a day, what a beautiful day, what a view
+= It's so beautiful here!|Як тут гарно!|Как здесь красиво!
+= What a beautiful day!
+> -|||Sometimes you just have to say it out loud.|Іноді треба просто сказати це вголос.|Иногда надо просто сказать это вслух.
+% out loud — вголос; aloud — книжніше|out loud — вслух; aloud — книжнее
+W frage|wonder
+~ wonder*, curious
+= I wonder who lives there.|Цікаво, хто там живе.|Интересно, кто там живёт.
+= I'm curious.
+> -|||Upstairs a curtain moves. Somebody is wondering too.|Угорі ворухнулася фіранка. Комусь теж цікаво.|Наверху шевельнулась занавеска. Кому-то тоже интересно.
+% I wonder if … — цікаво, чи …|I wonder if … — интересно, … ли
+W vergess|forget what you wanted
+~ forgot*, forget*, what was i, slipped my mind
+= What was I going to do?|Що ж я хочу зробити? Вилетіло з голови.|Что же мне было надо? Вылетело из головы.
+= I forgot something.
+> -|||Go back to the spot where you still knew.|Повернися туди, де ще була думка.|Вернись туда, где ещё была мысль.
+% it slipped my mind — вилетіло з голови|it slipped my mind — вылетело из головы
+W entscheid|be unable to decide
+~ decid*, cant decide, make up my mind, cant make up my mind, torn
+= I can't decide.|Не можу вирішити.|Не могу решить.
+= I can't make up my mind.
+> -|||Left or right? Flip a coin.|Ліворуч чи праворуч? Кинь монетку.|Налево или направо? Брось монетку.
+% make up my mind — вирішити; flip a coin — кинути монетку|make up my mind — решить; flip a coin — бросить монетку
+W freu|look forward to something
+~ happy, excited, looking forward, cant wait, good mood
+= I'm looking forward to tonight.|Чекаю не дочекаюся вечора.|Жду не дождусь вечера.
+= I'm in such a good mood.
+> -|||It shows. Even the streetlight is shining brighter.|Це помітно. Навіть ліхтар світить яскравіше.|Это заметно. Даже фонарь светит ярче.
+% look forward to + -ing: to seeing you, не to see|look forward to + -ing: to seeing you, не to see
+W heimweh|be homesick
+~ homesick*, miss my, miss home, lonely, sad
+= I'm homesick.|Сумую за домом.|Тоскую по дому.
+= I miss my family.
+> -|||That's the hardest part. Call someone today, okay?|Це найважче. Подзвони комусь сьогодні, добре?|Это самое трудное. Позвони кому-нибудь сегодня, ладно?
+% miss — сумувати; miss the bus — спізнитися на автобус|miss — скучать; miss the bus — опоздать на автобус
+W aerger|be annoyed
+~ annoy*, angry, mad, damn, darn, ugh, frustrat*
+= Ugh, this is so annoying!|От халепа, як це дратує!|Вот досада, как это злит!
+= I'm so mad right now.
+> -|||Stomp your foot once, it helps. The snow forgives.|Тупни ногою — допомагає. Сніг пробачить.|Топни ногой — помогает. Снег простит.
+% mad — у США «злий»; crazy — «божевільний»|mad — в США «злой»; crazy — «сумасшедший»
+W vorhaben|have a lot to do
+~ lot to do, lot of work, busy, lot going on, have plans, errands, have run errands
+= I have a lot to do today.|У мене на сьогодні багато справ.|У меня на сегодня много дел.
+= I have to run some errands.
+> -|||One thing at a time, then. What's first?|Тоді все по черзі. Що перше?|Тогда всё по порядку. Что первое?
+% run errands — бігати у справах|run errands — бегать по делам
+W spaet|be late
+~ im late, too late, going to miss, late
+= Oh no, I'm late.|Ой, запізнююся.|Ой, опаздываю.
+= I'm going to miss it!
+> -|||Then get going! The streetcar won't wait.|Тоді бігом! Трамвай не чекає.|Тогда бегом! Трамвай не ждёт.
+% late — пізно; lately — останнім часом|late — поздно; lately — в последнее время
+W ratlos|have no idea
+~ no idea, no idea whats going on, no clue, dont understand, dont know, dont get it, confus*
+= I have no idea what's going on.|Не розумію, що відбувається.|Не понимаю, что происходит.
+= I don't get it.
+> -|||That's okay. Everybody here started like that.|Дарма. Так тут кожен починав.|Не беда. Так здесь начинал каждый.
+% get it — збагнути: Got it! — ясно!|get it — понять: Got it! — ясно!
+W stolz|be proud of yourself
+~ proud, i did it, made it, nailed
+= I'm proud of myself.|Пишаюся собою.|Горжусь собой.
+= I did it!
+> -|||And you should be! All in English, in the dead of winter.|І недарма! Усе англійською, посеред зими.|И не зря! Всё по-английски, посреди зимы.
+% in the dead of winter — у розпал зими|in the dead of winter — в разгар зимы
+W hoff|hope
+~ hope*, fingers crossed
+= I hope it snows tomorrow, too.|Сподіваюся, завтра теж сніжитиме.|Надеюсь, завтра тоже будет снег.
+= Fingers crossed!
+> -|||Fingers crossed! The sky looks promising.|Тримаймо кулаки! Небо обіцяє.|Держим кулаки! Небо обещает.
+% fingers crossed — тримаю кулаки: схрещені пальці|fingers crossed — держу кулаки: скрещённые пальцы
+W erinner|be reminded of something
+~ remind*, remember*, back in day, when i was little, childhood
+= This reminds me of my childhood.|Це нагадує мені дитинство.|Это напоминает мне детство.
+= I remember this.
+> -|||Sleds, red noses, hot tea. Some things stay.|Санчата, червоні носи, гарячий чай. Дещо лишається.|Санки, красные носы, горячий чай. Что-то остаётся.
+% remind — нагадати; remember — пам'ятати|remind — напомнить; remember — помнить
+W egal|not care
+~ dont care, whatever, doesnt matter, dont mind, either way
+= I don't really care.|Мені байдуже.|Мне всё равно.
+= It doesn't matter.
+> -|||Fair enough. One less thing to worry about.|Теж добре. На один клопіт менше.|Тоже хорошо. Одной заботой меньше.
+% I don't mind — я не проти; I don't care — байдуже, різкіше|I don't mind — я не против; I don't care — всё равно, резче
+W ueberleg|think about it
+~ think about, let me think, think it over, let me see
+= Let me think about it for a second.|Хвилинку, треба подумати.|Минутку, надо подумать.
+= I need to think it over.
+> -|||Take your time. Smart people often block the sidewalk.|Не поспішай. Розумні люди часто стоять посеред дороги.|Не спеши. Умные люди часто стоят посреди дороги.
+% think it over — обміркувати; overthink — думати забагато|think it over — обдумать; overthink — думать слишком много
+W gluck|get lucky
+~ lucky, luck
+= Wow, I got lucky!|Ого, пощастило!|Ого, повезло!
+= What luck!
+> -|||It's your day. Lottery ticket, maybe?|Сьогодні твій день. Може, лотерея?|Сегодня твой день. Может, лотерея?
+% lucky — щасливий на удачу; happy — радісний|lucky — удачливый; happy — радостный
+W mut|go for it
+~ i can do this, i can do it, scared, afraid, i got this, go for it, brave, courage, nervous, give it a try
+= Okay, I can do this!|Так, усе вийде!|Так, всё получится!
+= I'm just going to go for it.
+> -|||Shoulders back, chin up. You've got this!|Плечі назад, голову вище. Усе вийде!|Плечи назад, голову выше. Всё получится!
+% You've got this! — «ти зможеш!»|You've got this! — «у тебя получится!»

@@ -1,6 +1,6 @@
 // Время суток на улице: утро, день, вечер (так нарисованы фасады) и ночь. Ночью всё синеет и темнеет, а окна, фонари и витрины остаются тёплыми; днём светлее и холоднее.
 // tag: −1 ночь · 0 вечер · 1 день. По часам ученика; для проверки ?uhr=0…23.
-import{T}from'../buehne.js?v=33';
+import{T}from'../buehne.js?v=34';
 const U={uT:{value:0}},COD=`
 {vec3 c=gl_FragColor.rgb;if(uT<0.){float w=smoothstep(.1,.32,c.r-c.b*1.2)*smoothstep(.2,.48,c.r);vec3 n=c*vec3(.2,.25,.43)+vec3(.002,.004,.01)+c*w*1.15;gl_FragColor.rgb=mix(c,n,-uT);}else{HIM}}`,
  TAGH='float l=dot(c,vec3(.3,.6,.1));gl_FragColor.rgb=mix(c,mix(vec3(.42,.6,.86),vec3(.8,.87,.95),smoothstep(.2,.75,l)),uT*.9);',TAGW='gl_FragColor.rgb=mix(c,pow(c,vec3(.86))*vec3(1.2,1.25,1.33),uT);';
@@ -21,6 +21,6 @@ export function stelle(VI,B){const t=U.uT.value=wert(stunde()),n=Math.max(0,-t),
 
 // комнаты: насколько темно за окном (0 — день, 1 — ночь); зимой в пять уже сумерки
 export const dunkel=()=>Math.max(0,Math.min(1,(.35-wert(stunde()))/.5));
-let AT=null;const atlas=b=>AT??=Promise.all([fetch(b+'v/nacht.json?v=33').then(r=>r.json()),new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=b+'v/nacht.webp?v=33'})]).catch(()=>null);
+let AT=null;const atlas=b=>AT??=Promise.all([fetch(b+'v/nacht.json?v=34').then(r=>r.json()),new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=b+'v/nacht.webp?v=34'})]).catch(()=>null);
 // маска окон места → текстура; [маска, 1 — под открытым небом]
 export async function maske(b,id){const A=await atlas(b);if(!A||!(id in A[0].o))return null;const[J,im]=A,[n,a]=J.o[id],c=document.createElement('canvas');c.width=J.w;c.height=J.h;c.getContext('2d').drawImage(im,(n%J.k)*J.w,Math.floor(n/J.k)*J.h,J.w,J.h,0,0,J.w,J.h);const t=new T.CanvasTexture(c);t.generateMipmaps=false;t.minFilter=t.magFilter=T.LinearFilter;return[t,a]}

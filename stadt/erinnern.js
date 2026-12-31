@@ -1,11 +1,11 @@
 // «Жители помнят»: то, что ученик сказал своими словами (st_frei), через 2, 7 и 21 день возвращается в разговоре — «это до сих пор так?». Можно подтвердить, поправить и рассказать, что нового.
-import{lies,schreib}from'./phrasen.js?v=33';
+import{lies,schreib}from'./phrasen.js?v=34';
 const TAG=864e5,WANN=[2,7,21];let heute=0;
 const gut=e=>{const t=String(e.t||'').trim(),n=t.split(/\s+/).length;return n>=4&&n<=22&&!/[?а-яіїєґё]/i.test(t)&&!/^(ich weiß (es )?nicht|i don.t know)/i.test(t)};
 export const wovon=(X,wer)=>{const j=Date.now(),L=(lies(X)[X.TL]||[]).filter(e=>gut(e)&&(e.m||0)<WANN.length&&j-(e.mz||e.z0)>=WANN[e.m||0]*TAG);return L.filter(e=>e.w===wer)[0]||L[0]||null};
 export function erinnern(X,BE){const{el,esc,tr,ui,St,G,misch,pause,redet,leer}=X,L1=a=>a[ui==='ru'?2:1]||'';let D=null;
   /* p уже стоит рядом. → true: поговорили; null: ушли; false: вспоминать нечего */
-  return async(p,me)=>{if(heute>1)return false;const e=wovon(X,p.name);if(!e)return false;D??={};const d=D[X.TL]??=(await fetch(`stadt/t/${X.TL}/fall.json?v=33`).then(r=>r.json()).catch(()=>({}))).G;if(me!==X.lauf)return null;if(!d)return false;heute++;
+  return async(p,me)=>{if(heute>1)return false;const e=wovon(X,p.name);if(!e)return false;D??={};const d=D[X.TL]??=(await fetch(`stadt/t/${X.TL}/fall.json?v=34`).then(r=>r.json()).catch(()=>({}))).G;if(me!==X.lauf)return null;if(!d)return false;heute++;
     const selbst=!e.w||e.w===p.name||/^Mia/.test(p.name);await redet(p,misch(selbst?d.V:d.M)[0]);if(me!==X.lauf)return null;await pause(300);leer();const z=X.satz([e.t,'',''],tr('Ти','Ты'),{stumm:1});z.classList.add('ich','frk','zitat');z.querySelector('.ue')?.remove();await pause(1100+e.t.length*30);if(me!==X.lauf)return null;const f=misch(d.F)[0];{const a=St.sprich(X.TL,f[0]);const b=X.satz(f,p.name),i=document.createElement('i');i.className='zt';i.textContent=(X.TL==='de'?'„':'“')+e.t.replace(/[.!]+$/,'')+(X.TL==='de'?'“':'”');b.append(i);p.sag(f[0],a.audio,{dauer:a.dauer});await a.fertig;p.still();p.ruhe()}if(me!==X.lauf)return null;
     // «изменилось?» и «ещё так?» — ответы подходят к обоим вопросам по смыслу
     const o=lies(X),x=(o[X.TL]||[]).find(a=>a.z0===e.z0&&a.r===e.r);if(x){x.m=(x.m||0)+1;x.mz=Date.now();schreib(X,o)}

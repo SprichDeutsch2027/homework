@@ -1,0 +1,957 @@
+# de_4: Handarbeit — действия рук и точные глаголы
+M brezelbacken|B1|arbeit|backstube|Brezeln backen um vier Uhr früh|Брецелі о четвертій ранку|Брецели в четыре утра|Ich will Brezeln backen,Teig kneten,in der Backstube helfen,Brot backen,Probearbeiten in der Bäckerei
+P A|male-alt-01|Herr Bachmeier
+G Probearbeiten in der Backstube, vier Uhr morgens. Der Bäckermeister ist hellwach, Sie eher nicht.|Пробна зміна в пекарні, четверта ранку. Майстер бадьорий, ви — не дуже.|Пробная смена в пекарне, четыре утра. Мастер бодр, вы — не очень.
+R A|freude|Ah, frische Hände! Der Teig liegt da, die Knetmaschine streikt.|О, свіжі руки! Тісто ось там, тістомісилка страйкує.|О, свежие руки! Тесто вон там, тестомесилка бастует.
+S Машина не працює, тож тісто доведеться вимішувати самотужки. Скажи, що робиш|Машина не работает, так что тесто придётся вымешивать самостоятельно. Скажи, что делаешь
+~ knet*, durchknet*, walk*, durchwalk*, mach* hand, mach* haende, arbeit* hand + hand, haende*, teig, kraeftig, ihn, ich, selbst
+= Dann knete ich den Teig eben mit der Hand.|Тоді замішу тісто руками.|Тогда замешу тесто руками.
+= Na gut, ich knete ihn kräftig durch.|Ну добре, вимішу його як слід.|Ну ладно, вымешу его как следует.
+i die Knetmaschine
+> A|freude|ja|Mit dem Handballen! Wegdrücken, umklappen, wieder drücken.|Основою долоні! Відтиснути, загнути, знову натиснути.|Основанием ладони! Отжать, загнуть, снова нажать.
+% kneten — місити руками; rühren — мішати ложкою|kneten — месить руками; rühren — мешать ложкой
+x ruehr*, loeffel*|Ich rühre den Teig mit dem Löffel um.|Помішаю тісто ложкою.|Помешаю тесто ложкой.
+> A|lachen|lach1|Viel Glück! Da brauchen Sie einen Löffel aus Stahl und Arme wie ein Bär.|Щасти! Тут треба сталеву ложку й ведмежі руки.|Удачи! Тут нужна стальная ложка и медвежьи руки.
+S Тісто липне до пальців. Поскаржся й придумай, чим це виправити|Тесто липнет к пальцам. Пожалуйся и придумай, чем это исправить
+~ kleb*, mehl, bemehl*, bestaeub*
+= Der klebt ja überall! Ich brauche mehr Mehl.|Та воно до всього липне! Потрібно ще борошна.|Да оно ко всему липнет! Нужно ещё муки.
+= Ich bestäube die Arbeitsfläche mit etwas Mehl.|Трохи присиплю стіл борошном.|Немного присыплю стол мукой.
+i der Mehlsack
+> A|schmunzeln|nein|Aber nur einen Hauch, sonst wird er trocken wie meine Witze.|Тільки ледь-ледь, бо стане сухе, як мої жарти.|Только чуть-чуть, а то станет сухим, как мои шутки.
+% bestäuben — ледь присипати; bestreuen — посипати щедріше|bestäuben — слегка припылить; bestreuen — посыпать щедрее
+x wasser|Ich kippe noch Wasser dazu.|Доллю ще води.|Долью ещё воды.
+> A|staunen|nein|Dann können wir ihn gleich als Suppe verkaufen!|Тоді можемо одразу продавати його як суп!|Тогда можем сразу продавать его как суп!
+S Тісто гладеньке. Йому треба полежати під рушником. Скажи про це|Тесто гладкое. Ему надо полежать под полотенцем. Скажи об этом
+~ ruh*, zudeck*, deck* zu, deck* ab, abdeck*, gehen lass*, lass* gehen, teig gehen, tuch, pause, schlaf*, wart*, lieg*, handtuch
+= Ich decke ihn mit einem Tuch zu und lasse ihn ruhen.|Накрию рушником, хай відпочине.|Накрою полотенцем, пусть отдохнёт.
+= Der Teig muss jetzt erst mal gehen, oder?|Тісто тепер має підійти, так?|Тесто теперь должно подойти, да?
+> A|gaehnen|ja|Genau. Der Teig darf schlafen, wir leider nicht.|Саме так. Тісту спати можна, нам, на жаль, ні.|Именно. Тесту спать можно, нам, увы, нет.
+% der Teig geht — тісто підходить, росте|der Teig geht — тесто подходит, растёт
+R A||So, jetzt je ein Stück abstechen und einen langen Strang draus machen.|Так, тепер відрізаємо по шматку й робимо з нього довгу ковбаску.|Так, теперь отрезаем по куску и делаем из него длинную колбаску.
+S Шматок має стати довгим і з тонкими кінцями. Озвуч рух долонь|Кусок должен стать длинным, с тонкими концами. Озвучь движение ладоней
+~ roll*, ausroll*, form*, zieh*, mach* lang, mach* duenn + lang*, strang, wurst, schlange, enden, duenn*, stueck, teig, ihn
+= Ich rolle das Stück zu einem langen Strang.|Розкачую шматок у довгу ковбаску.|Раскатываю кусок в длинную колбаску.
+= In der Mitte dick, die Enden rolle ich dünn aus.|Посередині товсто, а кінці розкачую тонко.|Посередине толсто, а концы раскатываю тонко.
+> A|stolz|klatsch|Schön! Der Bauch bleibt dick, die Ärmchen werden dünn. Wie bei mir.|Гарно! Пузце товсте, ручки тоненькі. Як у мене.|Красиво! Пузико толстое, ручки тоненькие. Как у меня.
+% rollen — качати долонями; ausrollen — ще й розкачувати качалкою|rollen — катать ладонями; ausrollen — ещё и раскатывать скалкой
+x nudelholz, platt|Ich mache ihn mit dem Nudelholz platt.|Розплющу його качалкою.|Расплющу его скалкой.
+> A|gruebeln|kratz|Das wird dann Pizza. Der Laden dafür ist gegenüber.|Тоді вийде піца. Це в заклад навпроти.|Тогда выйдет пицца. Это в заведение напротив.
+S Тепер петля й вузол, а кінчики треба прикріпити. Коментуй руки|Теперь петля и узел, а кончики надо закрепить. Комментируй руки
+~ ueberkreuz*, kreuz*, verschling*, schling*, dreh*, knoten, drueck*, leg*, bind*, falt*, mach* brezel + enden, arme, aermchen, an, strang, brezel, schleife, sie
+= Ich überkreuze die Enden und drücke sie oben an.|Перехрещую кінці й притискаю їх угорі.|Перекрещиваю концы и прижимаю их сверху.
+= Einmal verschlingen, umklappen, Enden andrücken.|Раз переплести, перегорнути, кінці притиснути.|Раз переплести, перевернуть, концы прижать.
+i die Brezel
+> A|lachen|lach1|Das ist eher eine Büroklammer. Aber eine sympathische!|Це радше канцелярська скріпка. Але симпатична!|Это скорее канцелярская скрепка. Но симпатичная!
+% andrücken — притиснути, щоб трималося; ausdrücken — вичавити|andrücken — прижать, чтобы держалось; ausdrücken — выдавить
+S Попереду ванночка з лугом, він роз'їдає шкіру. Поясни, що спершу вдягнеш|Впереди ванночка со щёлочью, она разъедает кожу. Скажи, что сначала наденешь
+~ handschuh*, schutzbrille, brille, gummihand*, schuerze
+= Vor der Lauge ziehe ich lieber Handschuhe an.|Перед лугом краще вдягну рукавички.|Перед щёлочью лучше надену перчатки.
+= Moment, wo sind Schutzbrille und Handschuhe?|Хвилинку, де захисні окуляри й рукавички?|Минутку, где защитные очки и перчатки?
+> A|stolz|geben|Sehr gut! Mit Lauge spaßt man nicht. Hier, bitte.|Дуже добре! З лугом не жартують. Ось, прошу.|Очень хорошо! Со щёлочью не шутят. Вот, пожалуйста.
+% die Lauge — луг; від неї й назва Laugenbrezel|die Lauge — щёлочь; отсюда и название Laugenbrezel
+x finger, probier*|Ich stecke mal kurz den Finger rein.|Суну туди палець на секунду.|Суну палец на секундочку.
+> A|angst|nein|Halt! Finger weg, das ätzt!|Стійте! Приберіть пальці, це роз'їдає шкіру!|Стойте! Уберите пальцы, это разъедает кожу!
+S Занур брецель, витягни, а зверху — великі білі кристалики. Скажи|Окуни брецель, вытащи, а сверху — крупные белые кристаллики. Скажи
+~ tauch*, eintauch*, tunk*, salz*, bestreu*, streu*, lauge, bad
+= Kurz eintauchen, abtropfen lassen, grobes Salz drauf.|Швидко занурити, дати стекти, зверху крупна сіль.|Быстро окунуть, дать стечь, сверху крупная соль.
+= Ich tauche sie in die Lauge und bestreue sie mit Salz.|Занурюю їх у луг і посипаю сіллю.|Окунаю их в щёлочь и посыпаю солью.
+i die Brezel
+> A||zeig|Und den Bauch einschneiden, damit er schön aufreißt.|І надрізати пузце, щоб гарно тріснуло.|И надрезать пузико, чтобы красиво треснуло.
+t wasser
+% abtropfen lassen — дати стекти|abtropfen lassen — дать стечь
+S Деко повне. Лишилося відправити його в жар|Противень полон. Осталось отправить его в жар
+~ schieb*, reinschieb*, ab, rein, backofen, ofen, tu, tut, leg*, stell*, kommt, back*, muss + blech, ofen, backofen, brezel*, back*, in
+= Vorsicht, heiß! Ich schiebe das Blech in den Ofen.|Обережно, гаряче! Засуваю деко в піч.|Осторожно, горячо! Задвигаю противень в печь.
+= Ab in den Ofen damit!|Гайда їх у піч!|Марш в печь!
+i der Backofen
+> A|freude|klatsch|Riechen Sie das? Die Büroklammer essen Sie nachher selbst.|Чуєте запах? Скріпку потім самі й з'їсте.|Чувствуете запах? Скрепку потом сами и съедите.
+t fertig
+% schieben — сунути по поверхні; stecken — встромити всередину|schieben — двигать по поверхности; stecken — воткнуть внутрь
+
+M schrankaufbau|B1|wohnen|umzug|Der Schrank und die Anleitung|Шафа та інструкція|Шкаф и инструкция|Ich will den Schrank aufbauen,Möbel zusammenbauen,Regal aufbauen,Aufbauanleitung,Schrauben fehlen
+P A|male-adult-03|Malte
+G Vierzig Bretter, drei Tüten Schrauben und Malte, der angeblich nie eine Anleitung braucht.|Сорок дощок, три пакетики шурупів і Мальте, якому інструкція нібито ніколи не потрібна.|Сорок досок, три пакетика шурупов и Мальте, которому инструкция якобы никогда не нужна.
+R A|stolz|Anleitung? Pah. Das sieht man doch!|Інструкція? Пхе. Воно ж і так видно!|Инструкция? Пф. И так же видно!
+S Запропонуй усе-таки спершу глянути в інструкцію|Предложи всё-таки сначала глянуть в инструкцию
+~ anleitung, plan, beschreibung, schritt, lies, lesen, lese, les, nachles*, nachschau*
+= Lass uns lieber erst in die Anleitung schauen.|Давай краще спершу глянемо в інструкцію.|Давай лучше сначала глянем в инструкцию.
+= Ich blättere wenigstens kurz die Anleitung durch.|Я хоч швидко прогорну інструкцію.|Я хотя бы быстро пролистаю инструкцию.
+> A|aerger|schulter|Na schön. Aber da sind eh nur Strichmännchen drin.|Ну добре. Але там однаково самі чоловічки з паличок.|Ну ладно. Но там всё равно одни человечки из палочек.
+t papier
+% durchblättern — перегорнути побіжно; durchlesen — прочитати до кінця|durchblättern — пролистать бегло; durchlesen — прочитать до конца
+S Деталей купа. Розклади шурупи за видами й скажи про це|Деталей куча. Разложи шурупы по видам и скажи об этом
+~ sortier*, leg* hin, leg* aus, ausbreit*, breit* aus, ordn*, leg*, trenn*, such*, zaehl* + schraub*, teile, duebel*, alles, sie, stuecke, groesse
+= Ich sortiere erst mal die Schrauben nach Größe.|Спершу розсортую шурупи за розміром.|Сначала рассортирую шурупы по размеру.
+= Komm, wir breiten alle Teile auf dem Teppich aus.|Давай розкладемо всі деталі на килимі.|Давай разложим все детали на ковре.
+i der Teppich
+> A|gruebeln|kratz|Eine Schraube fehlt. Oder sitze ich drauf? Ja, ich sitze drauf.|Одного шурупа бракує. Чи я на ньому сиджу? Так, сиджу.|Одного шурупа не хватает. Или я на нём сижу? Да, сижу.
+% die Schraube — шуруп; der Dübel — дюбель або дерев'яний шкант|die Schraube — шуруп; der Dübel — дюбель или деревянный шкант
+x schuett*, kipp*|Ich kippe alles auf einen Haufen.|Висиплю все на одну купу.|Высыплю всё в одну кучу.
+> A|muehe|nein|Super. Jetzt suchen wir bis Ostern.|Супер. Тепер шукатимемо до Великодня.|Супер. Теперь будем искать до Пасхи.
+S Дерев'яні шканти не лізуть в отвори. Допоможи їм молотком, але ніжно|Деревянные шканты не лезут в отверстия. Помоги им молотком, но нежно
+~ klopf*, hammer*, haemmer*, schlag* + duebel*, vorsichtig, leicht, sanft*, sachte, hammer*, sie, rein, loch, holz*
+= Ich klopfe die Dübel vorsichtig mit dem Hammer rein.|Обережно забиваю шканти молотком.|Осторожно забиваю шканты молотком.
+= Ganz sachte schlage ich sie ins Loch.|Легесенько вбиваю їх в отвір.|Легонько вбиваю их в отверстие.
+i der Werkzeugkasten
+> -|||Tock, tock, tock. Unten klopft der Nachbar im Takt zurück.|Тук, тук, тук. Знизу сусід стукає у відповідь у такт.|Тук, тук, тук. Снизу сосед стучит в ответ в такт.
+t knopf
+% klopfen — постукувати; schlagen — бити|klopfen — постукивать; schlagen — бить
+R A||Halt mal die Seitenwand, die kippt gleich.|Потримай бокову стінку, вона зараз упаде.|Подержи боковую стенку, она сейчас упадёт.
+S Тримаєш стінку. Скажи, хай він тим часом закручує|Держишь стенку. Скажи, пусть он пока закручивает
+~ halt*, festhalt*, stuetz*, ich hab*, nehm* + schraub*, festschraub*, dreh*, bohr*, befestig*, montier*, du
+= Ich halte die Wand fest, und du schraubst.|Я тримаю стінку, а ти закручуй.|Я держу стенку, а ты закручивай.
+= Schraub du, ich stütze das Ding von hinten ab.|Закручуй ти, а я підіпру цю штуку ззаду.|Закручивай ты, а я подопру эту штуку сзади.
+> A|muehe|ja|Gut festhalten! Noch drei Umdrehungen. Zwei. Au, mein Daumen!|Тримай міцно! Ще три оберти. Два. Ай, мій палець!|Держи крепко! Ещё три оборота. Два. Ай, мой палец!
+% festhalten — міцно тримати; behalten — залишити собі|festhalten — крепко держать; behalten — оставить себе
+x lass* los, loslass*|Ich lasse mal kurz los, meine Nase juckt.|Відпущу на секунду, ніс свербить.|Отпущу на секунду, нос чешется.
+> A|angst|nein|Nein, nicht loslassen! Ich kratze dir die Nase!|Ні, не відпускай! Я сам почухаю тобі носа!|Нет, не отпускай! Я сам почешу тебе нос!
+S Сюрприз: дверцята прикручено догори дриґом. Повідом Мальте|Сюрприз: дверца прикручена вверх ногами. Сообщи Мальте
+~ falsch*, verkehrt*, kopf, umgekehrt, rum, herum, unten, stimmt nicht, nicht richtig
+= Du, die Tür hängt falsch herum.|Слухай, дверцята висять догори дриґом.|Слушай, дверца висит вверх ногами.
+= Der Griff ist unten, die steht auf dem Kopf!|Ручка внизу, вони перевернуті!|Ручка внизу, она перевёрнута!
+> A|staunen|umseh|Das ist Design! Nein. Du hast recht. Mist.|Це такий дизайн! Ні. Маєш рацію. От халепа.|Это такой дизайн! Нет. И то верно. Вот блин.
+% auf dem Kopf stehen — бути перевернутим|auf dem Kopf stehen — быть перевёрнутым
+S Доведеться викрутити шурупи й зробити заново. Оголоси це|Придётся выкрутить шурупы и сделать заново. Объяви это
+~ abschraub*, schraub* ab, rausdreh*, dreh* raus, loes*, herausdreh*, noch mal, auseinander*, von vorn*, neu*, abmach*, mach* ab, abbau*, bau* ab, raus, nochmal
+= Dann schrauben wir sie wieder ab und drehen sie um.|Тоді відкручуємо їх і перевертаємо.|Тогда откручиваем её и переворачиваем.
+= Hilft nichts, die Schrauben müssen wieder raus, also noch mal.|Нічого не вдієш, шурупи викручуємо, і ще раз.|Ничего не поделаешь, шурупы выкручиваем, и ещё раз.
+> A|muehe|traurig|Erzähl das bitte niemandem. Ich bin gelernter Tischler.|Тільки нікому не кажи. Я ж за фахом столяр.|Только никому не говори. Я же по профессии столяр.
+t schloss
+% abschrauben — відкрутити; anschrauben — прикрутити|abschrauben — открутить; anschrauben — прикрутить
+x saeg*|Ich säge die Tür einfach durch.|Просто розпиляю дверцята.|Просто распилю дверцу.
+> A|lachen|lach1|Dann haben wir zwei Türen. Und beide hängen falsch.|Тоді матимемо двоє дверцят. І обоє неправильні.|Тогда у нас будет две дверцы. И обе неправильные.
+S Шафа хитається. Скажи, що ще раз міцно докрутиш усі шурупи|Шкаф шатается. Скажи, что ещё раз крепко докрутишь все шурупы
+~ wackel*, nachzieh*, zieh* nach, zieh* fest, festzieh*, anzieh*, zieh* an, dreh* fest, festdreh*, festschraub*, schraub* fest, fest, fester
+= Der wackelt noch. Ich ziehe alle Schrauben nach.|Ще хитається. Підтягну всі шурупи.|Ещё шатается. Подтяну все шурупы.
+= Moment, ich ziehe die hier noch richtig fest.|Секунду, ось цей затягну як слід.|Секунду, вот этот затяну как следует.
+i der Werkzeugkasten
+> A|freude|zeig|Jetzt steht er wie eine Eins!|Тепер стоїть як укопана!|Теперь стоит как вкопанный!
+% nachziehen — підтягнути ще раз; festziehen — затягнути міцно|nachziehen — подтянуть ещё раз; festziehen — затянуть крепко
+S Шафа важка, а стояти має біля стіни. Запропонуй посунути її вдвох|Шкаф тяжёлый, а стоять должен у стены. Предложи подвинуть его вдвоём
+~ schieb*, rueck*, rueber*, stell*, trag*, beweg*, helf*, hilf*, pack* + wand, zusammen, drei, ecke, du, uns, wir
+= Auf drei schieben wir ihn an die Wand.|На рахунок три сунемо її до стіни.|На счёт три двигаем его к стене.
+= Hilfst du mir, ihn zusammen in die Ecke zu rücken?|Допоможеш мені разом пересунути її в куток?|Поможешь мне вместе передвинуть его в угол?
+> A|stolz|klatsch|Eins, zwei, uff! Und warum liegen da noch vier Schrauben?|Раз, два, ух! А чому там ще чотири шурупи лежать?|Раз, два, ух! А почему там ещё четыре шурупа лежат?
+t schritte
+% rücken — посунути трохи; schieben — штовхати, сунути|rücken — подвинуть чуть-чуть; schieben — толкать, двигать
+x allein*, trag*|Den trage ich allein, kein Problem.|Понесу без помічників, без проблем.|Понесу в одиночку, без проблем.
+> A|angst|nein|Sag das meinem Rücken. Der hat auch mal so geredet.|Скажи це моїй спині. Вона теж колись так казала.|Скажи это моей спине. Она тоже когда-то так говорила.
+
+M wandstreichen|B1|haushalt|baustelle|Eine Wand streichen|Фарбуємо стіну|Красим стену|Ich will die Wand streichen,Wand malern,renovieren,Farbe und Rolle,Schönheitsreparaturen
+P A|female-adult-13|Frau Jansen
+G Die Nachbarin hat gestern noch „ganz einfach“ gesagt. Heute stehen Sie beide vor einer riesigen Wand.|Учора сусідка казала «та це ж просто». Сьогодні ви вдвох стоїте перед величезною стіною.|Вчера соседка говорила «да это же просто». Сегодня вы вдвоём стоите перед огромной стеной.
+R A|freude|Zuerst muss der Boden geschützt werden. Meine Katze läuft gern durch Farbe.|Спершу треба захистити підлогу. Моя кішка любить ходити по фарбі.|Сначала надо защитить пол. Моя кошка любит ходить по краске.
+S Захисти підлогу плівкою й скажи, що робиш|Защити пол плёнкой и скажи, что делаешь
+~ folie, abdeck*, deck* ab, zeitung*, malervlies, auslege*, leg* aus, schuetz*, plane, plastik*, leg* boden
+= Ich lege den Boden mit Folie aus.|Застеляю підлогу плівкою.|Застилаю пол плёнкой.
+= Dann decke ich mal alles gut ab.|Тоді я все добре накрию.|Тогда я всё хорошенько накрою.
+> A|schmunzeln|ja|Prima. Und die Katze bleibt im Bad, unter Protest.|Чудово. А кішка посидить у ванній, на знак протесту.|Отлично. А кошка посидит в ванной, в знак протеста.
+t papier
+% abdecken — накрити для захисту; den Tisch abdecken — прибрати зі столу|abdecken — накрыть для защиты; den Tisch abdecken — убрать со стола
+x katze|Ich streiche die Katze gleich mit.|Пофарбую заодно й кішку.|Покрашу заодно и кошку.
+> A|staunen|nein|Unterstehen Sie sich! Streicheln ja, streichen nein.|Тільки спробуйте! Погладити — так, пофарбувати — ні.|Только попробуйте! Погладить — да, покрасить — нет.
+S Рамку вікна й плінтус треба обклеїти малярною стрічкою|Раму окна и плинтус надо обклеить малярной лентой
+~ kleb*, abkleb*, kreppband, malerkrepp, klebeband, band, tape, klebestreifen
+= Den Fensterrahmen klebe ich mit Kreppband ab.|Віконну раму обклею малярною стрічкою.|Оконную раму обклею малярной лентой.
+= Die Kanten muss ich noch sauber abkleben.|Треба ще акуратно обклеїти краї.|Надо ещё аккуратно обклеить края.
+i das Fenster
+> A||ja|Schön gerade! Ich klebe immer Wellen.|Як рівненько! У мене завжди хвилі.|Как ровненько! У меня всегда волны.
+% abkleben — заклеїти для захисту; aufkleben — наклеїти зверху|abkleben — заклеить для защиты; aufkleben — наклеить сверху
+S У стіні дірка від цвяха. Замаж її шпаклівкою, а потім зроби гладенькою|В стене дырка от гвоздя. Замажь её шпаклёвкой, а потом сделай гладкой
+~ spachtel*, verspachtel*, zuspachtel*, zumach*, fuell*, schleif*, zuschmier*, mach* zu, repar*, stopf* + loch, loecher, stelle, glatt, wand
+= Das Loch spachtele ich zu, dann schleife ich es glatt.|Дірку зашпаклюю, потім зашліфую.|Дырку зашпаклюю, потом зашлифую.
+= Erst das Loch füllen, dann mit Schleifpapier drüber.|Спершу заповнити дірку, потім пройтися наждачкою.|Сначала заполнить дырку, потом пройтись наждачкой.
+i das Loch
+> A|gruebeln|kratz|Da hing mein Ex-Mann. Also, sein Porträt.|Там висів мій колишній. Тобто його портрет.|Там висел мой бывший. То есть его портрет.
+% schleifen — шліфувати; schleifen теж «тягти по землі»|schleifen — шлифовать; schleifen ещё «тащить по земле»
+x bild, poster, haeng*|Ich hänge einfach ein Bild davor.|Просто повішу туди картину.|Просто повешу туда картину.
+> A|lachen|lach1|So hat es mein Ex auch immer gemacht.|Мій колишній теж завжди так робив.|Мой бывший тоже всегда так делал.
+S Фарба в відрі розшарувалась. Доведи її до однорідної|Краска в ведре расслоилась. Доведи её до однородной
+~ umruehr*, ruehr*, aufruehr*, misch*, durchmisch*, mix*, schuettel* + farbe, eimer, stab, stock, gut, sie, ich
+= Die Farbe muss ich erst gut umrühren.|Фарбу спершу треба добре розмішати.|Краску сначала надо хорошо размешать.
+= Ich rühre im Eimer, bis alles gleichmäßig ist.|Мішаю у відрі, поки не стане однорідною.|Мешаю в ведре, пока не станет однородной.
+i die Farbe
+> A|staunen|zeig|Huch, das ist ja Rosa! Ich hatte doch Elfenbein bestellt.|Ой, та вона ж рожева! Я ж замовляла слонову кістку.|Ой, да она же розовая! Я же заказывала слоновую кость.
+% umrühren — перемішати ложкою чи паличкою; mischen — змішати різне|umrühren — перемешать ложкой или палочкой; mischen — смешать разное
+S Колір не той! Запропонуй: лишаємо рожевий чи міняємо в магазині?|Цвет не тот! Предложи: оставляем розовый или меняем в магазине?
+~ umtausch*, tausch* um, zurueck*, rosa, trotzdem, behalt*, gefaellt, andere*, falsch*, laden, nehmen, lassen, bleib*
+= Wollen Sie die Farbe umtauschen, oder nehmen wir Rosa?|Хочете обміняти фарбу чи беремо рожеву?|Хотите обменять краску или берём розовую?
+= Ehrlich gesagt, mir gefällt das Rosa richtig gut.|Чесно кажучи, мені рожевий дуже подобається.|Честно говоря, мне розовый очень нравится.
+> A|schmunzeln|denk|Ach, was soll's. Das Leben ist grau genug!|А, хай буде. Життя й так доволі сіре!|А, была не была. Жизнь и так довольно серая!
+% umtauschen — обміняти товар; austauschen — замінити деталь|umtauschen — обменять товар; austauschen — заменить деталь
+S Кути спочатку пензлем, далі валиком. Назви свій порядок|Углы сначала кистью, дальше валиком. Назови свой порядок
+~ pinsel, ecken, kanten, rolle
+= Die Ecken mache ich mit dem Pinsel, den Rest mit der Rolle.|Кути зроблю пензлем, решту валиком.|Углы сделаю кистью, остальное валиком.
+= Erst die Kanten vorstreichen, danach kommt die Rolle.|Спершу промалюю краї, потім візьму валик.|Сначала прокрашу края, потом возьму валик.
+i die Farbe
+> A|stolz|klatsch|Sie machen das nicht zum ersten Mal, was?|Ви ж не вперше це робите, га?|Вы же не в первый раз это делаете, а?
+% streichen — фарбувати стіну; malen — малювати картину|streichen — красить стену; malen — рисовать картину
+x mal* + blume*, herz*|Ich male erst mal ein großes Herz an die Wand.|Спершу намалюю на стіні велике серце.|Сначала нарисую на стене большое сердце.
+> A|lachen|lach1|Wie süß! Das scheint dann aber drei Jahre lang durch.|Як мило! Але ж воно три роки просвічуватиме.|Как мило! Но оно же три года будет просвечивать.
+S З валика капає просто на підлогу. Зреагуй і зніми зайву фарбу|С валика капает прямо на пол. Среагируй и сними лишнюю краску
+~ tropf*, abstreif*, streif* ab, abroll*, abtropf*, zu viel, ausdruck*, wisch*, abwisch*, weniger farbe, kleckse*
+= Oje, es tropft! Ich streife die Rolle am Gitter ab.|Ой, капає! Обітру валик об решітку.|Ой, капает! Отожму валик о решётку.
+= Zu viel Farbe dran, ich lasse sie kurz abtropfen.|Забагато фарби, хай трохи стече.|Слишком много краски, пусть немного стечёт.
+i die Farbe
+> A|muehe|staub|Macht nichts. Ich habe schon Rosa im Haar.|Дарма. У мене вже волосся рожеве.|Ничего. У меня уже волосы розовые.
+% abstreifen — зняти зайве об край|abstreifen — снять лишнее о край
+x schuettel*, schuettl*|Ich schüttle die Rolle mal kräftig aus.|Добряче струшу валик.|Хорошенько стряхну валик.
+> A|ekel|staub|Danke. Jetzt habe ich Sommersprossen in Rosa.|Дякую. Тепер у мене рожеве ластовиння.|Спасибо. Теперь у меня розовые веснушки.
+S Перший шар ліг, але просвічує. Скажи, що буде далі|Первый слой лёг, но просвечивает. Скажи, что будет дальше
+~ zweit*, noch mal, nochmal, trockn*, schicht, trocken*, wart*, noch einmal, wieder, morgen
+= Das muss trocknen, dann streiche ich ein zweites Mal.|Хай висохне, потім пофарбую вдруге.|Пусть высохнет, потом покрашу второй раз.
+= Es scheint noch durch. Da muss eine zweite Schicht drauf.|Ще просвічує. Потрібен другий шар.|Ещё просвечивает. Нужен второй слой.
+> A|freude|geben|Dann ist jetzt Kaffeepause. Und wer lässt die Katze raus?|Тоді перерва на каву. А хто випустить кішку?|Тогда перерыв на кофе. А кто выпустит кошку?
+t fertig
+% die Schicht — шар фарби, а ще робоча зміна|die Schicht — слой краски, а ещё рабочая смена
+
+M schlauchwechseln|B1|technik|radwerkstatt|Ein Platter am Hinterrad|Прокол заднього колеса|Прокол заднего колеса|Ich habe einen Platten,Fahrrad reparieren,Schlauch wechseln,Reifen flicken,Hinterrad ausbauen
+P A|female-adult-14|Ronja
+G Offene Selbsthilfewerkstatt. Ronja repariert nichts für Sie, aber sie sagt Ihnen, wie es geht.|Відкрита майстерня самодопомоги. Роня нічого за вас не ремонтує, але підкаже як.|Открытая мастерская самопомощи. Роня ничего за вас не чинит, но подскажет как.
+R A|freude|Hi! Was hat dein Rad denn für ein Wehwehchen?|Привіт! І що ж у твого велосипеда болить?|Привет! И что же у твоего велосипеда болит?
+S Заднє колесо спустило. Скажи, що з ним|Заднее колесо спустило. Скажи, что с ним
+~ platt*, luft, loch, kaputt* + hint*, hinterrad, hinterreifen, reifen, rad, hinten, einen, fahrrad*
+= Ich habe hinten einen Platten.|У мене ззаду прокол.|У меня сзади прокол.
+= Der Hinterreifen verliert ständig Luft.|Задня шина постійно спускає.|Задняя шина постоянно спускает.
+i der Reifen
+> A||zeig|Klassiker. Dann stell es auf den Kopf, Sattel nach unten.|Класика. Тоді перевертай його, сідлом донизу.|Классика. Тогда переворачивай его, седлом вниз.
+% der Platten — прокол, розмовне від platt «плаский»|der Platten — прокол, разговорное от platt «плоский»
+x motor|Ich glaube, der Motor ist kaputt.|Здається, двигун зламався.|Кажется, двигатель сломался.
+> A|lachen|lach1|Der Motor bist du! Schlecht geschlafen?|Двигун — це ти! Погано спалося?|Двигатель — это ты! Плохо спалось?
+S Гайка на осі не піддається. Скажи, що сидить намертво|Гайка на оси не поддаётся. Скажи, что сидит намертво
+~ mutter*, schraube*, ding, sitzt, es, das, sie, rad + fest*, bomben*, eingerostet, verrostet, loese*, nicht, geht nicht, klemm*, beweg* nicht, dreh* nicht
+= Die Mutter sitzt bombenfest.|Гайка сидить намертво.|Гайка сидит намертво.
+= Diese Schraube löst sich nicht, die ist total eingerostet.|Цей болт не відкручується, геть заіржавів.|Этот болт не откручивается, совсем заржавел.
+i der Schraubenschlüssel
+> A|gruebeln|denk|Falsche Richtung vielleicht? Links auf, rechts zu.|Може, не в той бік? Вліво відкручуємо, вправо закручуємо.|Может, не в ту сторону? Влево откручиваем, вправо закручиваем.
+% die Mutter — мати й гайка; гайки — die Muttern|die Mutter — мать и гайка; гайки — die Muttern
+S Напрямок правильний, а все одно ніяк. Попроси щось, що розмочить іржу|Направление правильное, а всё равно никак. Попроси что-нибудь от ржавчины
+~ oel*, rostloes*, spray, spruehe*, schmier*, fett*, mittel
+= Hast du ein bisschen Öl zum Draufsprühen?|Маєш трохи мастила, щоб бризнути?|Есть немного масла, чтобы брызнуть?
+= Ich träufle etwas Öl aufs Gewinde und warte kurz.|Капну трохи мастила на різьбу й трохи почекаю.|Капну немного масла на резьбу и чуть подожду.
+i das Öl
+> A||geben|Hier. Kurz einwirken lassen, dann mit Gefühl drehen.|Тримай. Хай трохи подіє, потім крути з відчуттям.|Держи. Пусть немного подействует, потом крути с чувством.
+t knopf
+% einwirken lassen — дати подіяти|einwirken lassen — дать подействовать
+x hammer*, hau*|Ich haue mit dem Hammer drauf.|Гепну по ній молотком.|Стукну по ней молотком.
+> A|angst|nein|Finger weg vom Hammer! Der ist nur für Politikgespräche.|Руки геть від молотка! Він лише для розмов про політику.|Руки прочь от молотка! Он только для разговоров о политике.
+S Колесо знято. Стягни шину з обода монтувалками|Колесо снято. Стяни шину с обода монтажками
+~ reifenheber, hebel*, abzieh*, zieh* ab, runter*, felge, mantel, reifen ab, nehm* ab, mach* ab, reifen von, reifen raus
+= Mit dem Reifenheber hebele ich den Mantel von der Felge.|Монтувалкою знімаю покришку з обода.|Монтажкой снимаю покрышку с обода.
+= Ich ziehe den Reifen Stück für Stück runter.|Стягую шину потроху.|Стягиваю шину понемногу.
+i der Reifen
+> A|staunen|ja|Plopp! Das Geräusch liebe ich.|Плоп! Обожнюю цей звук.|Плоп! Обожаю этот звук.
+% der Mantel — пальто, а у велосипеда — покришка|der Mantel — пальто, а у велосипеда — покрышка
+S Дірки не видно. Опусти накачану камеру у відро й шукай бульбашки|Дырки не видно. Опусти накачанную камеру в ведро и ищи пузырьки
+~ wasser, blasen, blaeschen, blubber*, loch, luftblase*, such*
+= Ich halte den Schlauch ins Wasser. Da, Bläschen!|Опускаю камеру у воду. Он, бульбашки!|Опускаю камеру в воду. Вон, пузырьки!
+= Unter Wasser sieht man, wo es blubbert.|Під водою видно, де булькає.|Под водой видно, где булькает.
+i der Schlauch
+> A|staunen|zeig|Drei Löcher! Bist du über einen Igel gefahren?|Три дірки! Ти що, по їжаках їздиш?|Три дырки! Ты что, по ежам ездишь?
+t wasser
+% das Bläschen — маленька бульбашка; die Blase — ще й мозоля|das Bläschen — маленький пузырёк; die Blase — ещё и волдырь
+S Три дірки латати марно. Спитай про нову камеру|Три дырки латать бесполезно. Спроси про новую камеру
+~ neu*, ersatz*, anderen, kauf*, noch ein*, brauch* + schlauch, ersatzschlauch, einen
+= Flicken lohnt nicht. Habt ihr einen neuen Schlauch?|Латати марно. У вас є нова камера?|Латать нет смысла. У вас есть новая камера?
+= Kann ich hier einen Ersatzschlauch kaufen?|Можна тут купити запасну камеру?|Можно здесь купить запасную камеру?
+i der Schlauch
+> A|freude|geben|Klar, im Regal. Das Geld kommt ins Sparschwein.|Звісно, на полиці. Гроші — у скарбничку.|Конечно, на полке. Деньги — в копилку.
+% flicken — латати дірку; ersetzen — замінити цілком|flicken — латать дырку; ersetzen — заменить целиком
+x kaugummi|Ich klebe Kaugummi drauf.|Заліплю жуйкою.|Залеплю жвачкой.
+> A|ekel|nein|Igitt. Das hält bis zur nächsten Ampel.|Фу. Це протримається до найближчого світлофора.|Фу. Это продержится до ближайшего светофора.
+S Нова камера на місці. Вправ шину назад, але так, щоб не защемити камеру|Новая камера на месте. Вправь шину назад, но так, чтобы не зажать камеру
+~ einklemm*, eingeklemmt, klemm*, drueck*, aufpass*, pass* auf, vorsicht*, leg*, zieh*, steck*, mach* drauf + schlauch, felge, reifen, mantel, ihn, rad
+= Vorsicht, dass ich den Schlauch nicht einklemme.|Обережно, тільки б не защемити камеру.|Осторожно, только бы не зажать камеру.
+= Ich drücke den Mantel mit den Daumen über die Felge.|Великими пальцями натискаю покришку на обід.|Большими пальцами надавливаю покрышку на обод.
+i das Rad
+> A|muehe|ja|Das letzte Stück ist immer das gemeinste. Drück!|Останній шматок завжди найпідліший. Тисни!|Последний кусок всегда самый подлый. Дави!
+% einklemmen — защемити; anklemmen — під'єднати клемою|einklemmen — зажать; anklemmen — подсоединить клеммой
+S Накачай і перевір пальцем, чи вже тверде|Накачай и проверь пальцем, уже твёрдое ли
+~ pump*, aufpump*, luft + hart, prall, drauf, fest, genug, reifen, ihn, auf, rein, rad, voll
+= So, pumpen, bis der Reifen schön prall ist.|Так, качаємо, поки шина не стане пружною.|Так, качаем, пока шина не станет упругой.
+= Ist da jetzt genug Luft drin? Fühl mal!|Там уже досить повітря? Помацай!|Там уже достаточно воздуха? Пощупай!
+i die Luftpumpe
+> A|stolz|klatsch|Hart wie Stein! Hände waschen, und dann eine Proberunde.|Твердо, як камінь! Мий руки — і пробне коло.|Твёрдо, как камень! Мой руки — и пробный круг.
+t fertig
+% prall — туго наповнений, тугий|prall — туго наполненный, тугой
+x mund, pust*|Ich puste den Reifen mit dem Mund auf.|Надму шину ротом.|Надую шину ртом.
+> A|lachen|lach2|Dann ruf ich schon mal den Notarzt. Für dich, nicht fürs Rad.|Тоді я вже дзвоню в швидку. Тобі, не велосипеду.|Тогда я уже звоню в скорую. Тебе, не велосипеду.
+
+M tomatenpflanzen|A2|freizeit|schrebergarten|Tomaten im Schrebergarten|Помідори на дачній ділянці|Помидоры на садовом участке|Ich will Tomaten pflanzen,im Garten arbeiten,Schrebergarten,Beet umgraben,Unkraut jäten
+P A|male-alt-03|Herr Kruse
+G Mitte Mai, die Eisheiligen sind vorbei. Herr Kruse teilt mit Ihnen sein Beet und seine Weisheiten.|Середина травня, останні заморозки позаду. Пан Крузе ділиться з вами грядкою і мудрістю.|Середина мая, последние заморозки позади. Господин Крузе делится с вами грядкой и мудростью.
+R A|stolz|So, junge Tomaten wollen in lockere Erde. Der Spaten steht da.|Так, молоді помідори люблять пухку землю. Лопата он там.|Так, молодые помидоры любят рыхлую землю. Лопата вон там.
+S Візьми лопату й перекопай грядку. Скажи, що робиш|Возьми лопату и перекопай грядку. Скажи, что делаешь
+~ umgrab*, grab*, auflocker*, locker* auf, spaten, hack*, erde
+= Ich grabe das Beet um.|Перекопую грядку.|Перекапываю грядку.
+= Dann lockere ich die Erde mit dem Spaten auf.|Тоді розпушу землю лопатою.|Тогда разрыхлю землю лопатой.
+> A|schmunzeln|ja|Nicht so tief! Sie suchen doch keinen Schatz.|Не так глибоко! Ви ж не скарб шукаєте.|Не так глубоко! Вы же не клад ищете.
+% umgraben — перекопати; vergraben — закопати й сховати|umgraben — перекопать; vergraben — закопать и спрятать
+x giess*|Ich gieße erst mal die Sonnenblume.|Спершу поллю соняшник.|Сначала полью подсолнух.
+> A|muehe|nein|Die Sonnenblume ist aus Plastik. Seit neun Jahren.|Соняшник пластиковий. Уже дев'ять років.|Подсолнух пластиковый. Уже девять лет.
+S Усюди бур'ян. Скажи, що вириваєш його з корінням|Кругом сорняки. Скажи, что вырываешь их с корнем
+~ unkraut, jaet*, wurzel*, zieh*, rupf*, zupf*, reiss*
+= Ich ziehe das Unkraut mit der Wurzel raus.|Вириваю бур'ян із корінням.|Вырываю сорняки с корнем.
+= Hier muss man erst mal Unkraut jäten.|Тут спершу треба прополоти.|Здесь сначала надо прополоть.
+> A|angst|nein|Halt! Das da ist kein Unkraut, das sind meine Radieschen!|Стійте! Оце не бур'ян, це моя редиска!|Стойте! Вот это не сорняк, это моя редиска!
+% das Unkraut — бур'ян, буквально «не-трава»|das Unkraut — сорняк, буквально «не-трава»
+S Ой. Вибач і посади редиску назад|Ой. Извинись и посади редиску обратно
+~ entschuldig*, tut mir leid, sorry, verzeih*, oh, oje, leid, pardon, wusste nicht, zurueck*, wieder rein
+= Oh, Entschuldigung! Ich stecke sie schnell wieder rein.|Ой, вибачте! Швидко встромлю її назад.|Ой, извините! Быстро воткну её обратно.
+= Das tut mir leid. Die sehen aber auch so ähnlich aus!|Мені дуже шкода. Але ж вони такі схожі!|Мне очень жаль. Но они же так похожи!
+> A|lachen|lach1|Schon gut. Dann gibt es heute Abend eben Radieschen.|Та нічого. Значить, на вечерю буде редиска.|Да ничего. Значит, на ужин будет редиска.
+% ähnlich aussehen — бути схожим на вигляд|ähnlich aussehen — быть похожим на вид
+S Зроби ямку для першого куща. Спитай, якої глибини|Сделай ямку для первого куста. Спроси, какой глубины
+~ tief, loch, abstand, gross, weit, graben
+= Wie tief soll das Loch sein?|Якої глибини має бути ямка?|Какой глубины должна быть ямка?
+= Reicht das Loch so, oder muss es tiefer?|Такої ямки досить чи треба глибше?|Такой ямки хватит или надо глубже?
+> A||zeig|Eine Hand tief. Und sechzig Zentimeter Abstand, die werden dick.|На долоню завглибшки. І шістдесят сантиметрів між ними, вони розростуться.|На ладонь глубиной. И шестьдесят сантиметров между ними, они разрастутся.
+% tief — глибокий; Wie tief? — на яку глибину|tief — глубокий; Wie tief? — на какую глубину
+S Обережно звільни розсаду від горщика й посади в ямку|Осторожно освободи рассаду от горшка и посади в ямку
+~ aus topf, setz*, einsetz*, pflanz*, einpflanz*, steck*, hol* raus, nehm* raus, nehm* topf, rausnehm*
+= Ich nehme die Pflanze vorsichtig aus dem Topf.|Обережно виймаю рослину з горщика.|Осторожно вынимаю растение из горшка.
+= So, die Kleine setze ich jetzt ins Loch.|Так, малечу саджаю в ямку.|Так, малышку сажаю в ямку.
+i die Tomate
+> A|freude|ja|Schön! Jetzt Erde drumherum und leicht andrücken.|Гарно! Тепер землі довкола й злегка притиснути.|Красиво! Теперь земли вокруг и слегка прижать.
+% einpflanzen — посадити рослину; säen — сіяти насіння|einpflanzen — посадить растение; säen — сеять семена
+x wegwerf*, werf*|Ich werfe sie mit dem Topf ins Loch.|Кину в ямку просто з горщиком.|Брошу в ямку прямо с горшком.
+> A|staunen|kratz|Dann bleibt sie klein. Wie mein Gartenzwerg.|Тоді вона не виросте. Як мій садовий гном.|Тогда она не вырастет. Как мой садовый гном.
+S Кущик хилиться. Прив'яжи його до кілочка|Кустик клонится. Привяжи его к колышку
+~ bind*, anbind*, festbind*, stab, stange, stock, schnur, mach* fest, festmach*, befestig*, seil, stuetz*
+= Die binde ich an einem Stab fest.|Прив'яжу його до кілочка.|Привяжу его к колышку.
+= Haben Sie eine Schnur? Die Pflanze kippt um.|Маєте мотузку? Рослина падає.|У вас есть верёвка? Растение падает.
+> A||geben|Hier. Aber locker, sie muss noch atmen.|Ось. Тільки нетуго, їй треба дихати.|Вот. Только не туго, ей надо дышать.
+% festbinden — прив'язати; verbinden — з'єднати або перев'язати рану|festbinden — привязать; verbinden — соединить или перевязать рану
+S Час дати їм води. Під корінь, не на листя|Пора дать им воды. Под корень, не на листья
+~ giess*, angiess*, wasser, giesskanne, bewaesser*
+= Ich gieße nur unten, die Blätter bleiben trocken.|Поливаю лише знизу, листя лишається сухим.|Поливаю только снизу, листья остаются сухими.
+= Jede bekommt eine halbe Gießkanne Wasser.|Кожному по пів лійки води.|Каждому по пол-лейки воды.
+i die Gießkanne
+> A|stolz|ja|Sie haben es begriffen! Nasse Blätter machen die Tomaten krank.|Ви все зрозуміли! Від мокрого листя помідори хворіють.|Вы всё поняли! От мокрых листьев помидоры болеют.
+t wasser
+% gießen — поливати рослини або лити; es gießt — ллє як з відра|gießen — поливать растения или лить; es gießt — льёт как из ведра
+x schlauch, dusch*|Ich dusche sie von oben mit dem Schlauch ab.|Поллю їх згори зі шланга, як під душем.|Полью их сверху из шланга, как под душем.
+> A|aerger|nein|Dann bekommen sie die Braunfäule, und ich bekomme schlechte Laune.|Тоді в них буде фітофтора, а в мене — поганий настрій.|Тогда у них будет фитофтора, а у меня — плохое настроение.
+S Сусідка ввімкнула косарку, а зараз обідня тиша. Спитай, чи так можна|Соседка включила косилку, а сейчас обеденная тишина. Спроси, можно ли так
+~ mittagsruhe, ruhezeit, darf*, erlaubt, maeh*, laut, ruhe, ruhig, leise, verboten, rasen*, stoer*
+= Ist jetzt nicht eigentlich Mittagsruhe?|Хіба зараз не обідня тиша?|Разве сейчас не обеденная тишина?
+= Darf man um diese Zeit überhaupt mähen?|А в цей час узагалі можна косити?|А в это время вообще можно косить?
+i der Zaun
+> A|wut|wut|Natürlich nicht! Frau Möller! Mittagsruhe! Sie hört mich nicht. Zu laut.|Звісно, ні! Пані Меллер! Тиша! Вона мене не чує. Надто гучно.|Конечно, нет! Госпожа Мёллер! Тишина! Она меня не слышит. Слишком громко.
+t motor
+% mähen — косити траву; Ruhezeit прописана в статуті садівництва|mähen — косить траву; Ruhezeit прописана в уставе садоводства
+x grill*|Dann mache ich jetzt Musik an, noch lauter, und grille.|Тоді ввімкну музику ще гучніше й смажитиму м'ясо.|Тогда включу музыку ещё громче и буду жарить мясо.
+> A|schmunzeln|lach1|Dann haben wir morgen den ganzen Vorstand am Zaun.|Тоді завтра під парканом стоятиме все правління.|Тогда завтра у забора будет стоять всё правление.
+
+M hosekuerzen|B1|haushalt|schneiderei|Hose kürzen, Knopf annähen|Підкоротити штани й пришити ґудзик|Укоротить брюки и пришить пуговицу|Ich will eine Hose kürzen,Knopf annähen,Nähkurs,zur Änderungsschneiderei,Die Hose ist zu lang
+P A|female-adult-08|Frau Celik
+G Bei Frau Celik darf man unter Aufsicht selbst nähen. Ihre Hose ist zu lang, am Hemd fehlt ein Knopf.|У пані Челік можна шити власноруч під наглядом. Ваші штани задовгі, на сорочці бракує ґудзика.|У госпожи Челик можно шить своими руками под присмотром. Ваши брюки длинноваты, на рубашке нет пуговицы.
+S Ти в нових штанах, вони волочаться по підлозі. Скажи, що треба зробити|Ты в новых брюках, они волочатся по полу. Скажи, что надо сделать
+~ kuerz*, zu lang, kuerzer, umnaeh*, lang, kurz*, aender*, boden
+= Die Hose ist zu lang, die müsste gekürzt werden.|Штани задовгі, треба їх підкоротити.|Брюки длинноваты, надо бы их укоротить.
+= Ich möchte die Beine ein Stück kürzer machen.|Хочу трохи підкоротити штанини.|Хочу немного укоротить штанины.
+> A||ja|Machen wir. Ziehen Sie Ihre Schuhe dazu an, sonst wird das eine Hochwasserhose.|Зробимо. Взуйте до них свої туфлі, бо вийдуть «штани на повінь».|Сделаем. Обуйте к ним свои туфли, а то выйдут «штаны на случай потопа».
+% kürzen — підкоротити; Hochwasserhose — жартома: закороткі штани|kürzen — укоротить; Hochwasserhose — шутливо: слишком короткие брюки
+x abschneid*, schneid*|Ich schneide unten einfach was ab.|Просто відріжу знизу шматок.|Просто отрежу снизу кусок.
+> A|angst|nein|Um Himmels willen! Erst stecken, dann messen, dann schneiden.|Заради бога! Спершу приколоти, тоді виміряти, а вже тоді різати.|Ради бога! Сначала приколоть, потом измерить, а уж потом резать.
+S Загорни штанину й закріпи її шпильками|Подверни штанину и закрепи её булавками
+~ nadel*, stecknadel*, absteck*, steck* ab, umschlag*, schlag* um, hochkrempel*, umklapp*, klapp* um, befestig*, festmach*, steck* fest
+= Ich schlage den Stoff um und stecke ihn mit Nadeln fest.|Підгинаю тканину й закріплюю шпильками.|Подгибаю ткань и закрепляю булавками.
+= Kann ich das hier mit Stecknadeln abstecken?|Можна тут сколоти шпильками?|Можно здесь сколоть булавками?
+i der Stoff
+> A|schmunzeln|zeig|Gut. Aber lassen Sie Ihr Bein dabei draußen.|Добре. Тільки ногу туди не приколіть.|Хорошо. Только ногу туда не приколите.
+% umschlagen — підгорнути; der Umschlag — конверт або манжет штанів|umschlagen — подвернуть; der Umschlag — конверт или манжета брюк
+S Обидві штанини мають бути однакові. Переконайся сантиметром|Обе штанины должны быть одинаковые. Убедись сантиметром
+~ mess*, nachmess*, massband, miss*, gleich lang, vergleich*, gleich, pruef*, zentimeter
+= Ich messe lieber nach, ob beide gleich lang sind.|Краще переміряю, чи обидві однакові.|Лучше перемерю, одинаковые ли обе.
+= Geben Sie mir mal das Maßband?|Подасте мені сантиметр?|Подадите мне сантиметр?
+i das Maßband
+> A|gruebeln|denk|Links ist zwei Zentimeter länger. Oder Sie stehen schief.|Ліва на два сантиметри довша. Або ви криво стоїте.|Левая на два сантиметра длиннее. Или вы криво стоите.
+% nachmessen — перевірити мірку; abmessen — відміряти потрібне|nachmessen — проверить мерку; abmessen — отмерить нужное
+S Швейна машина чекає, а нитка не лізе у вушко. Скажи про це|Швейная машина ждёт, а нитка не лезет в ушко. Скажи об этом
+~ einfaedel*, faedel*, faden, garn, nadeloehr, oehr, nadel, geht nicht durch
+= Ich kriege den Faden nicht durchs Öhr.|Ніяк не просуну нитку у вушко.|Никак не продену нитку в ушко.
+= Beim Einfädeln brauche ich wohl eine Lupe.|Щоб засилити нитку, мені, мабуть, треба лупа.|Чтобы вдеть нитку, мне, видимо, нужна лупа.
+i die Nähmaschine
+> A|lachen|geben|Anlecken, schräg abschneiden, Zunge raus. Die Zunge hilft immer!|Послинити, зрізати навскоси, висолопити язик. Язик завжди помагає!|Послюнявить, срезать наискосок, высунуть язык. Язык всегда помогает!
+% einfädeln — засилити нитку; а в авто sich einfädeln — вклинитися в потік|einfädeln — вдеть нитку; а за рулём sich einfädeln — встроиться в поток
+x dicker*, wolle|Ich nehme einfach dicke Wolle.|Візьму просто товсту вовну.|Возьму просто толстую шерсть.
+> A|staunen|nein|Durch das Loch? Eher geht ein Kamel durch!|У це вушко? Швидше верблюд пролізе!|В это ушко? Скорее верблюд пролезет!
+R A||Füßchen runter, langsam Gas geben. Nicht Autobahn, eher Wohngebiet.|Лапку вниз, педаль повільно. Не автобан, а житловий квартал.|Лапку вниз, педаль медленно. Не автобан, а жилой квартал.
+S Скажи, що шиєш помалу вздовж краю|Скажи, что шьёшь потихоньку вдоль края
+~ naeh*, naht, stepp* + langsam, rand, kante, saum, gerade, vorsichtig*, entlang, ich
+= Ich nähe ganz langsam am Rand entlang.|Шию потихеньку вздовж краю.|Шью потихоньку вдоль края.
+= Hoffentlich wird die Naht am Saum gerade.|Сподіваюся, шов на підгині буде рівний.|Надеюсь, шов на подгибке будет ровный.
+i die Nähmaschine
+> -|||Rattattatta. Die Naht macht eine Kurve, wo keine Straße ist.|Тра-та-та-та. Шов повертає там, де дороги немає.|Тра-та-та-та. Шов поворачивает там, где дороги нет.
+t motor
+% die Naht — шов; der Saum — підігнутий край|die Naht — шов; der Saum — подогнутый край
+S Крива вийшла. Доведеться розпороти. Скажи й попроси інструмент|Криво вышло. Придётся распороть. Скажи и попроси инструмент
+~ auftrenn*, trenn* auf, schief, krumm, trenner, wieder auf, nicht gerade, falsch, nochmal, noch mal
+= Das ist krumm geworden. Ich trenne es wieder auf.|Вийшло криво. Розпорю назад.|Вышло криво. Распорю обратно.
+= Haben Sie einen Nahttrenner? Die Naht ist schief.|У вас є розпорювач? Шов кривий.|У вас есть распарыватель? Шов кривой.
+> A|stolz|geben|Wer nicht auftrennt, lernt nicht nähen. Zweiter Versuch!|Хто не поров, той шити не навчиться. Друга спроба!|Кто не порол, тот шить не научится. Вторая попытка!
+% auftrennen — розпороти шов; trennen — розділяти|auftrennen — распороть шов; trennen — разделять
+x sieht keiner, egal|Egal, das sieht doch keiner.|Байдуже, ніхто не помітить.|Неважно, никто не заметит.
+> A|aerger|nein|Ich sehe das! Und ich träume dann davon.|Я бачу! І воно мені потім снитиметься.|Я вижу! И оно мне потом сниться будет.
+S Тепер ґудзик. Назви, що робиш голкою, і не забудь вузлик|Теперь пуговица. Назови, что делаешь иголкой, и не забудь узелок
+~ knopf, annaeh*, verknot*, knoten, naeh*, faden + naeh*, stech*, annaeh*, verknot*, knoten, nadel*, mach* dran
+= Den Knopf nähe ich von Hand an.|Ґудзик пришию вручну.|Пуговицу пришью вручную.
+= Viermal durchstechen, dann hinten verknoten.|Чотири рази прошити, тоді ззаду вузлик.|Четыре раза прошить, потом сзади узелок.
+i die Garnrolle
+> A||zeig|Und den Faden um den Stiel wickeln, dann hält er ewig.|І обмотати нитку навколо ніжки, тоді триматиметься вічно.|И обмотать нитку вокруг ножки, тогда продержится вечно.
+% annähen — пришити; zunähen — зашити дірку наглухо|annähen — пришить; zunähen — зашить дырку наглухо
+x kleber, sekundenkleber|Den klebe ich mit Sekundenkleber fest.|Приклею його суперклеєм.|Приклею её суперклеем.
+> A|muehe|kratz|Und wie öffnen Sie dann das Hemd? Mit dem Hammer?|А як ви потім розстебнете сорочку? Молотком?|А как вы потом расстегнёте рубашку? Молотком?
+S Ой, голка у пальці! Зреагуй|Ой, иголка в палец! Среагируй
+~ gestoch*, pik*, aua, autsch, weh, blut*, finger, au
+= Autsch! Ich habe mich in den Finger gestochen.|Ай! Голка просто в палець.|Ай! Иголка прямо в палец.
+= Aua, das hat gepikst!|Ой, вкололо!|Ой, кольнуло!
+> A|lachen|geben|Willkommen im Handwerk! Hier, ein Fingerhut. Hätte ich früher sagen sollen.|Вітаю в ремеслі! Ось наперсток. Треба було сказати раніше.|Добро пожаловать в ремесло! Вот напёрсток. Надо было сказать раньше.
+% der Fingerhut — наперсток, а ще квітка наперстянка|der Fingerhut — напёрсток, а ещё цветок наперстянка
+
+M zeltaufbau|B1|freizeit|camping|Zelt und Lagerfeuer|Намет і багаття|Палатка и костёр|Ich will das Zelt aufbauen,Lagerfeuer machen,campen,Feuer anzünden,auf dem Campingplatz übernachten
+P A|male-adult-07|Olli
+P B|female-alt-01|Frau Reimers
+G Campingplatz, noch eine Stunde Tageslicht. Olli hat das Zelt dabei, aber noch nie eins aufgebaut.|Кемпінг, до темряви година. Оллі привіз намет, але ще жодного разу його не ставив.|Кемпинг, до темноты час. Олли привёз палатку, но ещё ни разу её не ставил.
+R A|freude|Hier ist es doch schön. Direkt in der Kuhle!|Тут же гарно. Просто в ямці!|Здесь же хорошо. Прямо в ямке!
+S У ямці при дощі буде озеро. Запропонуй рівне й вище місце|В ямке при дожде будет озеро. Предложи место ровнее и повыше
+~ regen*, regn*, nass, see, eben*, hoeher*, oben, flach*, da drueben, wasser, hoch, woanders, andere*, nicht hier, besser*
+= Wenn es regnet, liegen wir hier im See.|Як піде дощ, ми тут плаватимемо.|Если пойдёт дождь, мы тут поплывём.
+= Lass uns weiter oben suchen, wo es flach ist.|Пошукаймо вище, де рівно.|Поищем повыше, где ровно.
+i das Zelt
+> A|gruebeln|ja|Stimmt. Eine Luftmatratze ist kein Boot.|Слушно. Надувний матрац — не човен.|Верно. Надувной матрас — не лодка.
+% eben — рівний; а як частка eben — «просто, щойно»|eben — ровный; а как частица eben — «просто, только что»
+x wohnmobil, hotel|Ich schlafe lieber im Hotel.|Я краще переночую в готелі.|Я лучше переночую в отеле.
+> A|trauer|traurig|Jetzt schon? Ich habe extra Marshmallows gekauft!|Уже? Я ж спеціально купив маршмелоу!|Уже? Я же специально купил маршмеллоу!
+S Повитягай камінці й гілки, а тоді розстели намет|Убери камешки и ветки, а потом расстели палатку
+~ steine, stein, zweige, aeste, ausbreit*, breit* aus, ausroll*, roll* aus, aufraeum*, wegraeum*, raeum* weg, hinleg*, leg* boden, sammel*
+= Erst sammle ich die Steine und Äste weg.|Спершу приберу каміння й гілки.|Сначала уберу камни и ветки.
+= Dann breiten wir das Zelt flach auf dem Boden aus.|Тоді розстелимо намет на землі.|Потом расстелем палатку на земле.
+> A||staub|Sonst merkt man nachts jeden Kiesel. Ich bin da empfindlich.|Бо вночі чути кожен камінець. Я в цьому чутливий.|А то ночью чувствуешь каждый камешек. Я в этом чувствительный.
+% der Ast — товста гілка; der Zweig — тоненька|der Ast — толстая ветка; der Zweig — тоненькая
+S Склади дуги й просунь їх у тунелі. Скажи, що робиш|Собери дуги и продень их в туннели. Скажи, что делаешь
+~ stange*, gestaenge, zusammensteck*, steck* zusammen, durchschieb*, schieb* durch, kanal, steck*, stab, staebe, durch
+= Ich stecke die Stangen zusammen und schiebe sie durch.|Складаю дуги й просуваю їх крізь тунелі.|Собираю дуги и продеваю их в туннели.
+= Zieh du drüben, ich schiebe die Stange von hier.|Тягни з того боку, а я просуну дугу звідси.|Тяни с той стороны, а я протолкну дугу отсюда.
+i das Zelt
+> -|||Es knackt, es wölbt sich, und plötzlich steht da eine Schildkröte.|Хрусь, вигнулося, і раптом перед вами черепаха.|Хрусть, выгнулось, и вдруг перед вами черепаха.
+% die Stange — жердина, дуга; Stange Geld — купа грошей|die Stange — жердь, дуга; Stange Geld — куча денег
+S Кілочок гнеться, земля тверда. Спитай сусідку по кемпінгу про молоток|Колышек гнётся, земля твёрдая. Спроси соседку по кемпингу про молоток
+~ hammer, gummihammer, was zum + hab*, haett*, leih*, borg*, ausleih*, kann*, koenn*, geben, gib*, brauch*
+= Entschuldigung, hätten Sie zufällig einen Gummihammer für uns?|Перепрошую, у вас часом не знайдеться гумовий молоток?|Извините, у вас случайно не найдётся резиновый молоток?
+= Könnten Sie uns kurz einen Hammer leihen? Die Heringe verbiegen sich.|Не позичите нам на хвилинку молоток? Кілки гнуться.|Не одолжите нам на минутку молоток? Колышки гнутся.
+> B|schmunzeln|geben|Natürlich. Ich schaue Ihnen schon seit einer halben Stunde zu. Herrlich!|Звісно. Я вже пів години за вами спостерігаю. Чудово!|Конечно. Я уже полчаса за вами наблюдаю. Чудесно!
+% der Hering — оселедець і кілочок для намету|der Hering — селёдка и колышек для палатки
+x fisch|Haben Sie Heringe? Fisch wäre toll.|Маєте оселедці? Рибка була б чудова.|У вас есть селёдка? Рыбка была бы кстати.
+> B|lachen|lach1|Zum Essen oder fürs Zelt? Ich habe beides!|Їсти чи для намету? Маю і те, й те!|Есть или для палатки? У меня есть и то и другое!
+S Кілочки сидять. Напни мотузки|Колышки сидят. Натяни верёвки
+~ spann*, abspann*, straff*, leine*, schnur*, schnuer*, seil*, zieh* fest, zieh* an, festzieh*, band, baender, fest
+= Jetzt spannen wir die Leinen schön straff.|Тепер туго напнемо мотузки.|Теперь туго натянем верёвки.
+= Die Schnüre hängen durch, ich ziehe sie an.|Мотузки провисають, підтягну їх.|Верёвки провисают, подтяну их.
+> A|muehe|umseh|Ich bin schon zweimal drübergestolpert. Häng da bitte was Weißes dran.|Я вже двічі через них перечепився. Повісь туди щось біле.|Я уже дважды о них споткнулся. Повесь туда что-нибудь белое.
+% straff — тугий, натягнутий; streng — суворий|straff — тугой, натянутый; streng — строгий
+x waesche, socken|Super, da hänge ich gleich meine Socken auf.|Супер, одразу розвішу тут шкарпетки.|Супер, сразу развешу тут носки.
+> A|lachen|lach1|Perfekt, dann stolpert wenigstens keiner mehr. Die riecht man vorher.|Ідеально, тепер ніхто не перечепиться. Їх чути здалеку.|Идеально, теперь никто не споткнётся. Их чуешь издалека.
+S Час розпалювати багаття. Спершу уточни в сусідки, чи тут дозволено|Пора разводить костёр. Сначала уточни у соседки, можно ли здесь
+~ feuer*, lagerfeuer + darf*, erlaubt, kann*, duerf*, verboten, moeglich, geht, okay, duerfen
+= Darf man hier überhaupt Feuer machen?|А тут узагалі можна розводити вогонь?|А здесь вообще можно разводить огонь?
+= Ist Lagerfeuer auf dem Platz erlaubt?|Багаття на майданчику дозволене?|Костёр на площадке разрешён?
+i das Lagerfeuer
+> B||zeig|Nur in der Feuerstelle da. Und nicht bei Waldbrandgefahr. Heute geht's.|Лише он там, у місці для вогню. І не коли пожежна небезпека. Сьогодні можна.|Только вон там, в месте для костра. И не при пожарной опасности. Сегодня можно.
+% die Feuerstelle — обладнане місце для вогню|die Feuerstelle — оборудованное место для костра
+S Поклади тоненькі гілочки знизу, товсті зверху, й підпали|Положи тонкие веточки снизу, толстые сверху и подожги
+~ anzuend*, zuend* an, stapel*, schicht*, streichholz, feuerzeug, duenn* unten, reisig, zuend*, feuer mach*, mach* an, anmach*, duenn*, holz unten
+= Dünne Zweige unten, dicke drauf, dann anzünden.|Тонкі гілочки вниз, товсті зверху, і підпалюємо.|Тонкие веточки вниз, толстые сверху, и поджигаем.
+= Ich schichte das Holz auf. Hast du ein Feuerzeug?|Складаю дрова. Маєш запальничку?|Складываю дрова. Есть зажигалка?
+i das Holz
+> -|||Es qualmt. Es qualmt sehr. Olli ist kaum noch zu sehen.|Димить. Дуже димить. Оллі вже майже не видно.|Дымит. Очень дымит. Олли уже почти не видно.
+% anzünden — підпалити; das Licht anmachen — увімкнути світло|anzünden — поджечь; das Licht anmachen — включить свет
+x benzin, spiritus|Ich kippe ein bisschen Benzin drauf.|Хлюпну трохи бензину.|Плесну немного бензина.
+> B|angst|nein|Auf gar keinen Fall! Meine Augenbrauen sind bis heute schief.|Нізащо! У мене брови досі криві.|Ни в коем случае! У меня брови до сих пор кривые.
+S Дрова сирі. Роздмухай вогонь і попроси сухих трісок|Дрова сырые. Раздуй огонь и попроси сухих щепок
+~ feucht*, nass*, pust*, trocken*, blas*, reinblas*, papier, zeitung
+= Das Holz ist feucht. Ich puste mal vorsichtig rein.|Дрова сирі. Обережно подмухаю.|Дрова сырые. Осторожно подую.
+= Bring mal was Trockenes, sonst geht es aus!|Принеси щось сухе, бо згасне!|Принеси что-нибудь сухое, а то погаснет!
+i das Lagerfeuer
+> A|freude|klatsch|Es brennt! Ich habe Tränen in den Augen. Vom Rauch, natürlich.|Горить! У мене сльози на очах. Від диму, звісно.|Горит! У меня слёзы на глазах. От дыма, конечно.
+t fertig
+% ausgehen — згаснути, а ще вийти кудись увечері|ausgehen — погаснуть, а ещё выйти куда-то вечером
+
+M toepfern|B2|freizeit|toepferei|An der Töpferscheibe|За гончарним кругом|За гончарным кругом|Ich will töpfern,Töpferkurs,eine Schale aus Ton machen,Töpferscheibe,Ton kneten
+P A|female-adult-17|Frau Sander
+G Schnupperkurs in der Töpferei. Frau Sander spricht sehr leise, der Ton macht trotzdem, was er will.|Пробне заняття в гончарні. Пані Зандер говорить дуже тихо, а глина все одно робить що хоче.|Пробное занятие в гончарной. Госпожа Зандер говорит очень тихо, а глина всё равно делает что хочет.
+R A||Atmen Sie. Spüren Sie den Ton. Und dann schlagen Sie ihn.|Дихайте. Відчуйте глину. А потім бийте її.|Дышите. Почувствуйте глину. А потом бейте её.
+S У глині повітря. Вибий його об стіл і скажи навіщо|В глине воздух. Выбей его о стол и скажи зачем
+~ schlag*, klopf*, knall*, hau*, luftblas*, luft, werf*, raus, wirf
+= Ich schlage den Ton auf den Tisch, damit die Luft rausgeht.|Б'ю глину об стіл, щоб вийшло повітря.|Бью глину о стол, чтобы вышел воздух.
+= Da sind noch Luftblasen drin, die klopfe ich raus.|Там ще бульбашки повітря, виб'ю їх.|Там ещё пузырьки воздуха, выбью их.
+i der Ton
+> A|staunen|ja|Oh. Da war aber jemand wütend. Sehr befreiend, nicht wahr?|Ого. Хтось явно був сердитий. Одразу легшає, правда?|Ого. Кто-то явно сердился. Сразу легчает, правда?
+% der Ton — глина, а ще звук і тон|der Ton — глина, а ещё звук и тон
+x streichel*, streichl*|Ich streichle den Ton ganz sanft.|Ніжно гладжу глину.|Нежно глажу глину.
+> A|schmunzeln|lach1|Er mag Sie. Die Luftblasen mögen Sie auch und bleiben drin.|Вона вас любить. Бульбашки теж, тому лишаються.|Она вас любит. Пузырьки тоже, поэтому остаются.
+S Кинь грудку на середину круга й міцно притисни|Брось комок на середину круга и крепко прижми
+~ mitte, mittig, zentrier*, scheibe + drueck*, werf*, setz*, zentrier*, klatsch*, kleb*, leg*, stell*, tu, mach*, press*
+= Ich werfe die Kugel mitten auf die Scheibe.|Кидаю грудку просто на середину круга.|Бросаю комок прямо на середину круга.
+= Genau in die Mitte setzen und gut andrücken, ja?|Поставити точно посередині й добре притиснути, так?|Поставить точно посередине и хорошо прижать, да?
+i die Töpferscheibe
+> A||zeig|Fast. Der Ton merkt sofort, wenn er nicht im Mittelpunkt steht.|Майже. Глина одразу відчуває, що вона не в центрі уваги.|Почти. Глина сразу чувствует, что она не в центре внимания.
+% im Mittelpunkt stehen — бути в центрі уваги|im Mittelpunkt stehen — быть в центре внимания
+S Руки сухі, глина шарпає. Скажи, що треба змочити руки|Руки сухие, глина дёргается. Скажи, что надо смочить руки
+~ nass, feucht*, wasser, anfeucht*, eintauch*, befeucht*, trocken
+= Meine Hände sind zu trocken, ich mache sie nass.|Руки надто сухі, зараз змочу.|Руки слишком сухие, сейчас смочу.
+= Ich feuchte mir schnell die Finger an.|Швидко змочу пальці.|Быстро смочу пальцы.
+i der Eimer
+> A||wart|Aber sparsam. Sonst baden Sie, statt zu töpfern.|Але ощадливо. Бо це буде купання, а не гончарство.|Но экономно. А то это будет купание, а не гончарное дело.
+t wasser
+% anfeuchten — трохи зволожити; einweichen — замочити надовго|anfeuchten — слегка увлажнить; einweichen — замочить надолго
+S Круг летить надто швидко, все хитається. Попроси пригальмувати|Круг летит слишком быстро, всё шатается. Попроси притормозить
+~ langsam*, schnell, brems*, tempo, pedal, stopp*, anhalt*, halt*
+= Das dreht sich viel zu schnell! Wie bremse ich?|Воно крутиться зашвидко! Як гальмувати?|Она крутится слишком быстро! Как тормозить?
+= Können wir das Tempo etwas drosseln? Es geht mir zu schnell.|Можемо трохи збавити темп? Для мене зашвидко.|Можем немного сбавить темп? Для меня слишком быстро.
+i die Töpferscheibe
+> A|muehe|zeig|Fuß vom Pedal. Vom rechten! Vom anderen rechten!|Ногу з педалі. З правої! З іншої правої!|Ногу с педали. С правой! С другой правой!
+t motor
+% drosseln — зменшити темп чи потужність; die Drossel — дрізд|drosseln — сбавить темп или мощность; die Drossel — дрозд
+x spring*, lauf* weg|Hilfe, ich springe lieber zur Seite!|Рятуйте, я краще відскочу!|Спасите, я лучше отскочу!
+> A|lachen|lach1|Der Ton fliegt hinterher. Der ist treu.|Глина полетить слідом. Вона вірна.|Глина полетит следом. Она верная.
+S Зроби пальцями заглибину посередині|Сделай пальцами углубление посередине
+~ daumen, vertief*, mulde, oeffn*, hinein, rein, loch, finger, mitte, in + drueck*, bohr*, form*, oeffn*, mach*, steck*, press*
+= Mit beiden Daumen drücke ich eine Mulde hinein.|Обома великими пальцями втискаю заглибину.|Обоими большими пальцами вдавливаю углубление.
+= Ich öffne die Kugel und forme eine Vertiefung.|Розкриваю грудку й формую заглибину.|Раскрываю комок и формирую углубление.
+i der Ton
+> A|freude|klatsch|Sehen Sie? Eben Klumpen, jetzt fast schon Schale.|Бачите? Щойно грудка, а тепер майже миска.|Видите? Только что комок, а теперь почти миска.
+% die Mulde — неглибока заглибина|die Mulde — неглубокое углубление
+S Витягуй стінку вгору між пальцями, рівномірно|Вытягивай стенку вверх между пальцами, равномерно
+~ hochzieh*, zieh*, ziehe, mach* hoch, drueck* hoch, form* + wand, rand, hoch, oben, nach oben, duenn*, hoeher
+= Langsam ziehe ich die Wand nach oben.|Повільно тягну стінку вгору.|Медленно тяну стенку вверх.
+= Zwischen den Fingern ziehe ich den Rand gleichmäßig hoch.|Між пальцями рівномірно витягую край угору.|Между пальцами равномерно вытягиваю край вверх.
+> -|||Der Rand wackelt, zögert und klappt mit einem Seufzer zusammen.|Край захитався, повагався й зі зітханням склався.|Край закачался, помедлил и со вздохом сложился.
+% hochziehen — тягнути вгору; aufziehen — ще й «заводити годинник»|hochziehen — тянуть вверх; aufziehen — ещё и «заводить часы»
+S Усе завалилося. Сприйми філософськи й попроси почати наново|Всё рухнуло. Отнесись философски и попроси начать заново
+~ neu*, von vorn*, noch mal, nochmal, noch einmal, zusammengefallen, abstrakt*, wieder, anfang*, kaputt, schade
+= Tja, zusammengefallen. Dann fange ich noch mal von vorne an.|Що ж, завалилося. Почну все спочатку.|Что ж, рухнуло. Начну всё сначала.
+= Darf ich einen neuen Klumpen haben?|Можна мені нову грудку?|Можно мне новый комок?
+> A|schmunzeln|geben|Selbstverständlich. Meine ersten hundert Schalen waren alle Aschenbecher.|Звичайно. Мої перші сто мисок усі вийшли попільничками.|Конечно. Мои первые сто мисок все вышли пепельницами.
+% von vorne — спочатку, наново; vorne — спереду|von vorne — сначала, заново; vorne — впереди
+x kunst, verkauf*|Das ist moderne Kunst, das verkaufe ich.|Це сучасне мистецтво, я його продам.|Это современное искусство, я его продам.
+> A|gruebeln|denk|Reden Sie mit der Galerie nebenan. Die nehmen so etwas.|Поговоріть із галереєю поруч. Там таке беруть.|Поговорите с галереей по соседству. Там такое берут.
+S Друга миска стоїть! Обережно відділи її від круга дротиком|Вторая миска стоит! Осторожно отдели её от круга проволокой
+~ draht, abschneid*, schneid* ab, schneid*, loes*, abloes*, nehm* runter, nehm* ab, trenn*, abtrenn*
+= Mit dem Draht schneide ich sie von der Scheibe ab.|Дротиком зрізаю її з круга.|Проволокой срезаю её с круга.
+= Ich löse die Schale jetzt behutsam ab.|Тепер бережно відділяю миску.|Теперь бережно отделяю миску.
+i die Schale
+> A|freude|ja|Wunderschön schief! Sie trocknet jetzt, dann wird sie gebrannt und glasiert.|Чудово крива! Тепер сохне, потім випал і глазур.|Чудесно кривая! Теперь сохнет, потом обжиг и глазурь.
+t fertig
+% brennen — горіти, а ще випалювати кераміку|brennen — гореть, а ещё обжигать керамику
+x reiss*, ruck*|Ich reiße sie einfach mit einem Ruck runter.|Просто зірву її одним ривком.|Просто сорву её одним рывком.
+> A|angst|nein|Dann bleibt der Boden hier, und Sie haben einen Ring.|Тоді дно лишиться тут, а у вас буде кільце.|Тогда дно останется здесь, а у вас будет кольцо.
+
+M suppekochen|A2|essen|wg|Gemüsesuppe für die WG|Овочевий суп для сусідів по квартирі|Овощной суп для соседей по квартире|Ich will Suppe kochen,Gemüse schneiden,kochen für die WG,Zwiebeln schneiden,Die Suppe ist versalzen
+P A|male-adult-03|Emre
+G Sonntagabend in der WG. Im Kühlschrank liegt müdes Gemüse, auf dem Sofa liegt der müde Emre.|Недільний вечір, спільна квартира. У холодильнику лежить втомлена городина, на дивані — втомлений Емре.|Воскресный вечер, общая квартира. В холодильнике лежат усталые овощи, на диване — усталый Эмре.
+R A|gaehnen|Ich habe so Hunger. Kochst du was? Ich helfe auch. Mental.|Я такий голодний. Звариш щось? Я допоможу. Подумки.|Я такой голодный. Сваришь что-нибудь? Я помогу. Мысленно.
+S Дай йому справжню роботу: картопля в шкірці|Дай ему настоящую работу: картошка в кожуре
+~ schael* + kartoffel*, du, moehre*, gemuese
+= Dann schäl du bitte die Kartoffeln.|Тоді почисть, будь ласка, картоплю.|Тогда почисти, пожалуйста, картошку.
+= Hier, du kannst die Kartoffeln schälen.|Ось, можеш почистити картоплю.|Вот, можешь почистить картошку.
+> A|muehe|schulter|Alle? Das sind ja drei! Na gut.|Усі? Та їх аж три! Ну добре.|Все? Да их целых три! Ну ладно.
+% schälen — чистити від шкірки; putzen — мити, прибирати|schälen — чистить от кожуры; putzen — мыть, убирать
+x schlaf*|Dann schlaf ruhig weiter.|Тоді спи далі.|Тогда спи дальше.
+> A|freude|ja|Du bist der beste Mensch in dieser WG!|Ти найкраща людина в цій квартирі!|Ты лучший человек в этой квартире!
+S Поріж моркву й цибулю дрібними кубиками|Порежь морковь и лук мелкими кубиками
+~ schneid*, hack*, wuerfel*, schnippel*, klein*
+= Ich schneide die Möhren in kleine Würfel.|Ріжу моркву дрібними кубиками.|Режу морковь мелкими кубиками.
+= Die Zwiebel hacke ich ganz fein.|Цибулю посічу дуже дрібно.|Лук порублю очень мелко.
+> A|staunen|umseh|Du kannst das ja richtig! Wie im Fernsehen.|А ти справді вмієш! Як у телевізорі.|А ты правда умеешь! Как в телевизоре.
+% der Würfel — кубик, і гральний теж|der Würfel — кубик, и игральный тоже
+S Від цибулі сльози рікою. Поясни, що все гаразд|От лука слёзы рекой. Объясни, что всё в порядке
+~ wein*, zwiebel*, traen*, augen, heul*, alles gut, alles okay, alles in ordnung, nicht schlimm
+= Ich weine nicht, das sind nur die Zwiebeln!|Я не плачу, це просто цибуля!|Я не плачу, это просто лук!
+= Meine Augen brennen total. Mach mal das Fenster auf!|Очі страшенно печуть. Відчини вікно!|Глаза ужасно щиплет. Открой окно!
+> A|trauer|geben|Ich weine auch. Vor Hunger. Hier, ein Taschentuch.|Я теж плачу. Від голоду. Ось серветка.|Я тоже плачу. От голода. Вот платочек.
+% die Augen brennen — очі печуть|die Augen brennen — глаза щиплет
+S Обсмаж цибулю в каструлі на олії|Обжарь лук в кастрюле на масле
+~ anbrat*, brat* an, anduenst*, duenst*, anschwitz*, schwitz* an, oel, brat*, pfanne, fett
+= Ich brate die Zwiebeln kurz in Öl an.|Швидко обсмажу цибулю на олії.|Быстро обжарю лук на масле.
+= Erst mal die Zwiebeln glasig dünsten.|Спершу припустити цибулю до прозорості.|Сначала припустить лук до прозрачности.
+i der Herd
+> -|||Es zischt und duftet. Emre steht plötzlich senkrecht.|Шкварчить і пахне. Емре раптом стоїть на ногах.|Шкворчит и пахнет. Эмре вдруг уже на ногах.
+% anbraten — обсмажити швидко; braten — смажити до готовності|anbraten — обжарить быстро; braten — жарить до готовности
+x mikrowelle|Ich stelle die Zwiebeln in die Mikrowelle.|Поставлю цибулю в мікрохвильовку.|Поставлю лук в микроволновку.
+> A|ekel|nein|Bitte nicht. Der Geruch zieht hier nie wieder aus.|Благаю, ні. Цей запах звідси ніколи не виїде.|Умоляю, нет. Этот запах отсюда никогда не съедет.
+S Залий усе водою і додай кубик бульйону|Залей всё водой и добавь бульонный кубик
+~ wasser, bruehe, bruehwuerfel, auffuell*, aufgiess*, giess* auf, topf, giess*, salz
+= Jetzt gieße ich Wasser auf und gebe Brühe dazu.|Тепер заллю водою й додам бульйон.|Теперь залью водой и добавлю бульон.
+= Alles in den Topf, Wasser drüber, Brühwürfel rein.|Усе в каструлю, зверху води й бульйонний кубик.|Всё в кастрюлю, сверху воды и бульонный кубик.
+> A||wart|Und jetzt? Wie lange noch? Fünf Minuten? Drei?|А тепер? Скільки ще? П'ять хвилин? Три?|А теперь? Сколько ещё? Пять минут? Три?
+t wasser
+% die Brühe — бульйон; der Brühwürfel — бульйонний кубик|die Brühe — бульон; der Brühwürfel — бульонный кубик
+x cola, bier|Ich kippe das restliche Bier rein.|Вилию туди решту пива.|Вылью туда остатки пива.
+> A|staunen|nein|Das ist Mord! Das war das letzte!|Це вбивство! Воно ж було останнє!|Это убийство! Оно же было последнее!
+S Кипить і біжить через край! Дій швидко|Кипит и бежит через край! Действуй быстро
+~ koch* ueber, ueberkoch*, runterdreh*, dreh* runter, deckel, herd runter, flamme, ueberlauf*, lauf* ueber, ausmach*, mach* aus, herd aus, topf weg, weniger, runterschalt*, kleiner
+= Hilfe, es kocht über! Deckel runter!|Рятуйте, збігає! Знімай кришку!|Спасите, убегает! Снимай крышку!
+= Schnell, ich drehe den Herd runter.|Швидше, прикручую плиту.|Быстрее, убавляю плиту.
+i der Herd
+> A|angst|nervoes|Zu spät. Jetzt hat auch der Herd gegessen.|Запізно. Тепер і плита поїла.|Поздно. Теперь и плита поела.
+% überkochen — збігти через край; runterdrehen — прикрутити|überkochen — убежать через край; runterdrehen — убавить
+S Хай поволі булькає під кришкою. Скажи, скільки ще чекати|Пусть потихоньку булькает под крышкой. Скажи, сколько ещё ждать
+~ koechel*, zieh*, garen, minute*, weich*, wart*, bald, dauer*, stunde, koch*
+= Das muss noch zwanzig Minuten köcheln.|Має ще двадцять хвилин потихеньку варитися.|Должно ещё двадцать минут потихоньку вариться.
+= Wenn die Kartoffeln weich sind, ist die Suppe fertig.|Коли картопля зм'якне, суп готовий.|Когда картошка станет мягкой, суп готов.
+> A|trauer|schulter|Zwanzig! So lange lebe ich nicht mehr. Ich salze schon mal nach.|Двадцять! Я стільки не проживу. Поки що підсолю.|Двадцать! Я столько не проживу. Пока подсолю.
+% köcheln — ледь кипіти; kochen — кипіти або готувати|köcheln — едва кипеть; kochen — кипеть или готовить
+S Скуштуй. Емре пересолив! Скажи йому й врятуй суп|Попробуй. Эмре пересолил! Скажи ему и спаси суп
+~ versalz*, salzig, salz
+= Die ist ja total versalzen! Ich gieße Wasser nach.|Та він геть пересолений! Доллю води.|Да он совсем пересолен! Долью воды.
+= Viel zu salzig. Da muss noch Sahne rein.|Занадто солоно. Треба додати вершків.|Слишком солоно. Надо добавить сливок.
+> A|schmunzeln|kratz|Bei uns sagt man: Der Koch ist verliebt. Guten Appetit!|У нас кажуть: кухар закоханий. Смачного!|У нас говорят: повар влюблён. Приятного аппетита!
+% nachgießen — долити; versalzen — пересолити|nachgießen — долить; versalzen — пересолить
+x pfeffer*, mehr salz|Da fehlt noch ordentlich Pfeffer.|Бракує ще добряче перцю.|Не хватает ещё как следует перца.
+> A|angst|nervoes|Jetzt brennt es und ist salzig. Wie das Meer, nur wütend.|Тепер і пече, і солоне. Як море, тільки люте.|Теперь и жжёт, и солёное. Как море, только злое.
+
+M fensterputzen|B1|haushalt|leerewohnung|Fenster putzen ohne Streifen|Вікна без розводів|Окна без разводов|Ich will die Fenster putzen,Fenster ohne Streifen,Frühjahrsputz,Putzen vor dem Auszug,Scheiben wischen
+P A|female-alt-02|Frau Gerlach
+G Morgen ist Wohnungsübergabe, und die Fenster sind blind vor Dreck. Nachbarin Gerlach kennt alle Hausmittel.|Завтра здавати квартиру, а вікна сліпі від бруду. Сусідка Герлах знає всі домашні засоби.|Завтра сдавать квартиру, а окна слепые от грязи. Соседка Герлах знает все домашние средства.
+R A|staunen|Ach du meine Güte. Ist das Milchglas?|Матінко моя. Це матове скло?|Батюшки. Это матовое стекло?
+S Ні, це просто бруд. Поясни зі сміхом|Нет, это просто грязь. Объясни со смехом
+~ dreck*, staub*, schmutz*, geputzt, dreckig
+= Nein, das ist leider nur Dreck.|Ні, на жаль, це просто бруд.|Нет, увы, это просто грязь.
+= Die wurden ewig nicht geputzt.|Їх цілу вічність не мили.|Их целую вечность не мыли.
+i das Fenster
+> A|lachen|lach1|Dann hatten Sie es hier immer schön gemütlich dunkel.|Значить, у вас тут завжди було затишно й темно.|Значит, у вас тут всегда было уютно и темно.
+% das Milchglas — матове скло; ein Glas Milch — склянка молока|das Milchglas — матовое стекло; ein Glas Milch — стакан молока
+S Сонце пече просто в шибку. Вона каже зачекати. Спитай чому|Солнце печёт прямо в стекло. Она говорит подождать. Спроси почему
+~ warum, wieso, weshalb, sonne schlimm, sonne stoer*, problem
+= Wieso soll man nicht in der Sonne putzen?|Чому не можна мити на сонці?|Почему нельзя мыть на солнце?
+= Ist die Sonne beim Putzen so schlimm?|Хіба сонце так заважає мити?|Разве солнце так мешает мыть?
+> A||zeig|Das Wasser trocknet zu schnell, und Sie haben überall Streifen.|Вода висихає зашвидко, і всюди будуть розводи.|Вода высыхает слишком быстро, и везде будут разводы.
+% der Streifen — смуга, розвід; streifen — злегка торкнутися|der Streifen — полоса, развод; streifen — слегка задеть
+x sonnenbrille, sonnencreme|Dann setze ich eben die Sonnenbrille auf.|Тоді просто вдягну сонячні окуляри.|Тогда просто надену солнечные очки.
+> A|schmunzeln|nein|Schick! Aber das Fenster braucht Schatten, nicht Sie.|Шикарно! Але тінь потрібна вікну, а не вам.|Шикарно! Но тень нужна окну, а не вам.
+S Приготуй воду: тепла, крапля засобу для посуду|Приготовь воду: тёплая, капля средства для посуды
+~ spueli, spuelmittel, tropfen, fuell*, lauwarm*, eimer, wasser, seife, mittel, warm*
+= Lauwarmes Wasser und ein Spritzer Spüli, reicht das?|Літня вода й крапля засобу для посуду, цього досить?|Тёплая вода и капля средства для посуды, этого хватит?
+= Ich fülle den Eimer und gebe Spülmittel dazu.|Наберу відро й додам засобу для посуду.|Наберу ведро и добавлю средства для посуды.
+i der Eimer
+> A|stolz|ja|Und einen Schuss Essig. Meine Oma schwor darauf.|І трішки оцту. Моя бабуся присягалася, що це діє.|И чуть-чуть уксуса. Моя бабушка клялась, что это работает.
+t wasser
+% ein Schuss Essig — трішки оцту; der Schuss — ще й постріл|ein Schuss Essig — чуть-чуть уксуса; der Schuss — ещё и выстрел
+x schaum, badeschaum|Ich nehme die halbe Flasche, viel Schaum hilft viel!|Наллю пів пляшки: більше піни — більше чистоти!|Налью полбутылки: больше пены — больше чистоты!
+> A|muehe|nein|Dann spülen Sie bis Mitternacht nach.|Тоді споліскуватимете до півночі.|Тогда будете споласкивать до полуночи.
+S Спершу намиль і відмочи бруд губкою, згори вниз|Сначала намыль и размочи грязь губкой, сверху вниз
+~ schwamm, einseif*, seif* ein, einweich*, weich* ein, lappen, putz*, wisch*, wasch*, nass + oben, scheibe, dreck, erst, rahmen, fenster*, unten, glas, sie
+= Erst seife ich die Scheibe mit dem Schwamm ein.|Спершу намилю шибку губкою.|Сначала намылю стекло губкой.
+= Mit dem Schwamm von oben nach unten, damit der Dreck weicht.|Губкою згори вниз, щоб бруд відмок.|Губкой сверху вниз, чтобы грязь отмокла.
+i das Fenster
+> A|staunen|umseh|Sieh an, da ist ja eine Straße draußen!|Диви, а надворі, виявляється, вулиця!|Смотри-ка, а на улице, оказывается, улица!
+% einseifen — намилити; einweichen — відмочити|einseifen — намылить; einweichen — отмочить
+S Верх вікна зависоко. Попроси потримати драбинку|Верх окна слишком высоко. Попроси подержать стремянку
+~ leiter, hocker, hoch, oben + halt*, festhalt*, sicher*, helf*, hilf*
+= Ich komme oben nicht ran. Halten Sie mir die Leiter?|Не дістаю догори. Потримаєте драбину?|Не достаю доверху. Подержите лестницу?
+= Könnten Sie bitte die Leiter sichern? Die wackelt.|Можете притримати драбину? Хитається.|Можете придержать лестницу? Шатается.
+> A|angst|ja|Ich halte! Aber wehe, Sie lehnen sich raus!|Тримаю! Але тільки спробуйте висунутися назовні!|Держу! Но только попробуйте высунуться наружу!
+t schritte
+% herankommen — дістати, дотягнутися: Ich komme nicht ran|herankommen — достать, дотянуться: Ich komme nicht ran
+x fensterbrett, rauslehn*, lehne*|Ich steige einfach außen aufs Fensterbrett.|Просто стану зовні на підвіконня.|Просто встану снаружи на подоконник.
+> A|wut|nein|Runter da! Sauber ist gut, lebendig ist besser.|Злазьте звідти! Чисте вікно — добре, життя — краще.|Слезайте оттуда! Чистое окно — хорошо, жизнь — лучше.
+S Зніми воду гумовим скребком, одним рухом|Сними воду резиновым скребком, одним движением
+~ abzieher, abzieh*, zieh* ab, wasserabzieher, gummi*, wasser weg, wasser ab, wisch*
+= Jetzt ziehe ich das Wasser in einem Zug ab.|Тепер знімаю воду одним рухом.|Теперь снимаю воду одним движением.
+= Mit dem Abzieher von links nach rechts, ohne abzusetzen.|Скребком зліва направо, не відриваючи.|Скребком слева направо, не отрывая.
+i das Fenster
+> -|||Quieeetsch! Irgendwo im Haus heult ein Hund mit.|Скр-р-рип! Десь у будинку підвиває собака.|Скр-р-рип! Где-то в доме подвывает собака.
+% in einem Zug — одним рухом; ще й «у поїзді»|in einem Zug — одним движением; ещё и «в поезде»
+S Лишилися розводи в куточках. Витри їх насухо газетою чи ганчіркою|Остались разводы в уголках. Вытри их насухо газетой или тряпкой
+~ streifen, polier*, nachpolier*, trockenreib*, reib*, nachwisch*, zeitung*, ledertuch, trocken*, abtrockn*, lappen, tuch, wisch*
+= In den Ecken sind noch Streifen, die poliere ich weg.|У кутках ще розводи, заполірую.|В углах ещё разводы, заполирую.
+= Ich reibe mit Zeitungspapier trocken nach.|Витру насухо газетою.|Вытру насухо газетой.
+> A|freude|klatsch|Zeitung, jawohl! Endlich ist die Sportseite mal nützlich.|Газетою, атож! Нарешті зі спортивної сторінки якась користь.|Газетой, точно! Наконец-то от спортивной страницы польза.
+t papier
+% polieren — натирати до блиску; reiben — терти|polieren — натирать до блеска; reiben — тереть
+x gardine*, vorhang*|Ich ziehe einfach die Gardine zu.|Просто засуну фіранку.|Просто задёрну занавеску.
+> A|schmunzeln|lach1|Welche Gardine? Sie ziehen doch aus!|Яку фіранку? Ви ж виїжджаєте!|Какую занавеску? Вы же съезжаете!
+S Скло тепер невидиме, і птах мало не врізався! Зреагуй|Стекло теперь невидимое, и птица чуть не врезалась! Среагируй
+~ vogel, taube, fast, beinahe, geflogen, aufkleber, flieg*, fliegt, knapp
+= Huch, der Vogel wäre fast dagegengeflogen!|Ой, птах мало не врізався!|Ой, птица чуть не врезалась!
+= Vielleicht kleben wir lieber einen Aufkleber für die Vögel dran.|Може, наклеїмо наліпку для птахів.|Может, наклеим наклейку для птиц.
+i das Fenster
+> A|lachen|lach1|Das größte Kompliment für jeden Fensterputzer! Und jetzt meine?|Найкраща похвала для мийника вікон! А тепер мої?|Лучшая похвала для мойщика окон! А теперь мои?
+t fertig
+% beinahe та fast + Konjunktiv II — «мало не»|beinahe и fast + Konjunktiv II — «чуть не»
+
+M geschenkverpacken|A2|freizeit|weihnacht|Ein Geschenk einpacken|Запакувати подарунок|Упаковать подарок|Ich will ein Geschenk einpacken,Geschenkpapier,Schleife binden,Weihnachtsgeschenke,Wichteln
+P A|female-adult-06|Lina
+G Heute ist Wichteln, in einer Stunde kommen alle. Ihr Geschenk ist ein Regenschirm – sehr gut zu verpacken, haha.|Сьогодні «таємний Миколай», за годину всі прийдуть. Ваш подарунок — парасолька. Легко запакувати, ага.|Сегодня «тайный Санта», через час все придут. Ваш подарок — зонт. Легко упаковать, ага.
+R A|staunen|Was ist das denn? Ein Schwert?|А це що таке? Меч?|А это что такое? Меч?
+S Це таємниця. Попроси нікому не казати|Это секрет. Попроси никому не говорить
+~ geheim*, verrat*, weitersag*, pst, psst, ueberraschung, erzaehl*, sag* nicht*, sag* niemand*, niemand*, nichts sagen
+= Pst, nicht verraten! Das ist geheim.|Тс-с, не видавай! Це таємниця.|Тс-с, не выдавай! Это секрет.
+= Sag es keinem weiter, das wird eine Überraschung.|Нікому не кажи, це буде сюрприз.|Никому не говори, это будет сюрприз.
+i das Geschenk
+> A|schmunzeln|ja|Ich schweige wie ein Grab. Also ungefähr bis acht.|Мовчу як могила. Ну десь до восьмої.|Молчу как могила. Ну где-то до восьми.
+% verraten — виказати, проговоритися; raten — вгадувати|verraten — выдать, проговориться; raten — угадывать
+S Розгорни рулон і відріж потрібний шматок паперу|Разверни рулон и отрежь нужный кусок бумаги
+~ papier, geschenkpapier, stueck, rolle + schneid*, abschneid*, zuschneid*, ausroll*, roll*, nehm*, brauch*, abroll*
+= Ich rolle das Papier aus und schneide ein Stück ab.|Розгортаю папір і відрізаю шматок.|Разворачиваю бумагу и отрезаю кусок.
+= Von der Rolle schneide ich lieber etwas mehr ab.|Краще відріжу від рулону трохи більше.|Лучше отрежу от рулона немного больше.
+> A||zeig|Hinten sind Linien auf dem Papier. Das habe ich erst mit dreißig entdeckt.|Ззаду на папері є лінії. Я відкрила це аж у тридцять.|Сзади на бумаге есть линии. Я открыла это только в тридцать.
+t papier
+% abschneiden — відрізати; ausschneiden — вирізати по контуру|abschneiden — отрезать; ausschneiden — вырезать по контуру
+x zeitung, *tuete|Ich stecke ihn in eine alte Plastiktüte.|Засуну в старий пакет.|Засуну в старый пакет.
+> A|muehe|nein|Es ist Weihnachten, nicht Einkaufen!|Це Різдво, а не похід по ковбасу!|Это Рождество, а не поход за колбасой!
+S Папір закороткий, ручка стирчить. Скажи, що робитимеш|Бумаги не хватает, ручка торчит. Скажи, что будешь делать
+~ reicht nicht, zu kurz, zu klein, guck* raus, schau* raus, zweit*, noch ein, mehr papier, nicht genug, zu wenig, brauch*, papier
+= Mist, das reicht nicht, der Griff guckt raus.|Халепа, не вистачає, ручка визирає.|Вот блин, не хватает, ручка торчит.
+= Zu kurz! Ich klebe noch ein zweites Stück dran.|Закоротко! Доклею ще один шматок.|Коротко! Доклею ещё один кусок.
+i das Geschenk
+> A|lachen|lach1|Lass den Griff draußen und häng eine Kugel dran!|Хай ручка стирчить, повісь на неї кульку!|Пусть ручка торчит, повесь на неё шарик!
+% das reicht nicht — не вистачає; Es reicht! — годі!|das reicht nicht — не хватает; Es reicht! — хватит!
+x saeg*, abbrech*|Dann säge ich den Griff eben ab.|Тоді просто відпиляю ручку.|Тогда просто отпилю ручку.
+> A|staunen|nein|Schön. Ein Regenschirm für Leute ohne Hände.|Гарно. Парасолька для людей без рук.|Прекрасно. Зонт для людей без рук.
+S Загорни краї папером досередини й придави згин|Заверни края бумаги внутрь и пригладь сгиб
+~ falt*, umklapp*, klapp*, knick*, einschlag*, schlag* ein, bieg*, kante*, rand, raender
+= Ich falte die Kanten nach innen.|Загинаю краї досередини.|Загибаю края внутрь.
+= Umklappen und mit dem Finger über den Knick streichen.|Загорнути й провести пальцем по згину.|Загнуть и провести пальцем по сгибу.
+> A|staunen|denk|Du bist ja richtig ordentlich. Meine sehen immer aus wie Unfälle.|Як акуратно в тебе виходить. Мої завжди як після аварії.|Как у тебя аккуратно выходит. Мои всегда как после аварии.
+t papier
+% falten — складати рівно; knicken — згинати, заламувати|falten — складывать ровно; knicken — сгибать, заламывать
+S Обидві руки зайняті. Попроси Ліну відірвати клейкої стрічки|Обе руки заняты. Попроси Лину оторвать скотча
+~ tesa*, klebestreifen, klebeband, streifen, kleber, tape, band, helf*, hilf*
+= Reißt du mir bitte einen Streifen Klebeband ab?|Відірви мені, будь ласка, шматочок скотчу.|Оторви мне, пожалуйста, кусочек скотча.
+= Ich habe keine Hand frei. Einen Klebestreifen, bitte!|У мене руки зайняті. Дай клейку стрічку!|У меня руки заняты. Дай клейкую ленту!
+> A|muehe|geben|Hier. Oh, jetzt klebt er an mir. Der nächste! Nein, auch.|Ось. Ой, прилипла до мене. Наступна! Ні, теж.|Вот. Ой, прилипла ко мне. Следующая! Нет, тоже.
+% abreißen — відірвати; zerreißen — порвати на шматки|abreißen — оторвать; zerreißen — порвать на куски
+x zaehne*, zahn|Ich halte alles mit den Zähnen fest.|Триматиму все зубами.|Буду держать всё зубами.
+> A|ekel|lach2|Dann schreib bitte deinen Namen drauf, wegen der Spucke.|Тоді підпиши своє ім'я, бо воно в слині.|Тогда подпиши своё имя, а то оно в слюнях.
+S Попроси її притиснути пальцем вузол, поки в'яжеш бантик|Попроси её прижать пальцем узел, пока завязываешь бантик
+~ finger, schleife, knoten, band, festhalt*, halt* mal, halt* fest, drueck*
+= Leg mal den Finger drauf, ich binde die Schleife.|Притисни пальцем, а я зав'яжу бантик.|Прижми пальцем, а я завяжу бантик.
+= Halt bitte kurz das Band fest, sonst geht der Knoten auf.|Притримай стрічку, бо вузол розв'яжеться.|Придержи ленту, а то узел развяжется.
+> A|angst|nervoes|Au! Jetzt bin ich mit eingepackt.|Ай! Тепер і я запакована.|Ай! Теперь и я упакована.
+% die Schleife — бант; der Knoten — вузол|die Schleife — бант; der Knoten — узел
+S Останнє: підпиши листівочку, але без свого імені|Последнее: подпиши открыточку, но без своего имени
+~ schreib*, karte, kaertchen, schild*, anhaenger, zettel, name*
+= Auf das Kärtchen schreibe ich nur: Rate mal!|На картці напишу лише: «Вгадай!»|На карточке напишу только: «Угадай!»
+= Ich hänge ein Schildchen dran, aber ohne Absender.|Почеплю бирочку, але без відправника.|Прицеплю бирочку, но без отправителя.
+i das Geschenk
+> A|freude|klatsch|Perfekt! Leg es unter den Baum. Da kommt schon jemand!|Чудово! Клади під ялинку. Хтось уже йде!|Отлично! Клади под ёлку. Кто-то уже идёт!
+t klingel
+% dranhängen — причепити до чогось; aufhängen — повісити|dranhängen — прицепить к чему-то; aufhängen — повесить
+x preis*|Ich lasse das Preisschild dran.|Цінник залишу.|Ценник оставлю.
+> A|muehe|nein|Drei neunundneunzig? Das würde ich lieber geheim halten.|Три дев'яносто дев'ять? Це краще тримати в таємниці.|Три девяносто девять? Это лучше держать в тайне.
+
+M hemdbuegeln|B1|haushalt|waschkeller|Das Hemd vor dem großen Termin|Сорочка перед важливою зустріччю|Рубашка перед важной встречей|Ich will ein Hemd bügeln,Bügeleisen,Wäsche bügeln,Das Hemd ist zerknittert,Bügeln lernen
+P A|male-adult-11|Herr Franke
+G In einer Stunde müssen Sie los, und das Hemd sieht aus wie eine Landkarte. Herr Franke wartet auf seinen Trockner.|За годину виходити, а сорочка зім'ята, як карта. Пан Франке чекає на свою сушарку.|Через час выходить, а рубашка мятая, как карта. Господин Франке ждёт свою сушилку.
+R A|staunen|Wollen Sie das so anziehen?|Ви це так і вдягнете?|Вы это так и наденете?
+S Ні, звісно! Воно ж усе пожмакане|Нет, конечно! Она же вся мятая
+~ knitter*, zerknittert, buegel*, falten, verknittert, falte*, faltig, glatt, natuerlich nicht
+= Nein, das ist ja völlig zerknittert.|Ні, вона ж геть пожмакана.|Нет, она же совсем мятая.
+= So voller Falten? Das muss ich erst bügeln.|Така зім'ята? Спершу треба випрасувати.|Такая мятая? Сначала надо погладить.
+> A|schmunzeln|ja|Gott sei Dank. Ich dachte schon, das ist jetzt Mode.|Хвала Богу. Я вже думав, тепер така мода.|Слава богу. Я уж думал, теперь такая мода.
+% die Falte — складка, зморшка; falten — складати|die Falte — складка, морщина; falten — складывать
+S Прасувальна дошка не розкладається. Поскаржся|Гладильная доска не раскладывается. Пожалуйся
+~ buegelbrett, brett, ding, aufklapp*, klapp*, klemm*, das, es + nicht, klemmt, auf, hakt, kaputt, oeffne*
+= Das Bügelbrett lässt sich nicht aufklappen.|Прасувальна дошка не розкладається.|Гладильная доска не раскладывается.
+= Irgendwas klemmt an dem Brett. Wie geht das auf?|Щось у цій дошці заїдає. Як її розкласти?|Что-то в этой доске заедает. Как её разложить?
+i das Bügelbrett
+> A|muehe|zeig|Da unten ist ein Hebel. Treten, ziehen, beten.|Там знизу важіль. Натиснути, потягнути, помолитися.|Там внизу рычаг. Нажать, потянуть, помолиться.
+t knopf
+% sich lassen + Infinitiv — «можна»: es lässt sich öffnen|sich lassen + Infinitiv — «можно»: es lässt sich öffnen
+x boden, tisch|Dann bügle ich eben auf dem Boden.|Тоді прасуватиму на підлозі.|Тогда буду гладить на полу.
+> A|ekel|nein|Auf diesem Boden? Hier wohnt Schimmel mit Mietvertrag.|На цій підлозі? Тут пліснява живе за договором оренди.|На этом полу? Тут плесень живёт по договору аренды.
+S Глянь на бірку й постав температуру для бавовни|Глянь на бирку и поставь температуру для хлопка
+~ baumwolle, stufe, punkte, temperatur, etikett, grad, heiss, warm, drei, stell*
+= Laut Etikett ist das Baumwolle, also Stufe drei.|На бірці бавовна, отже третій режим.|На бирке хлопок, значит третий режим.
+= Drei Punkte heißt heiß, ich stelle die Temperatur hoch.|Три крапки — гаряче, підніму температуру.|Три точки — горячо, подниму температуру.
+i das Bügeleisen
+> A||ja|Richtig. Bei Seide wäre das ein kurzes Vergnügen.|Правильно. Із шовком це була б недовга втіха.|Правильно. С шёлком это было бы недолгое удовольствие.
+t piep
+% das Etikett — бірка; die Etikette — етикет|das Etikett — бирка; die Etikette — этикет
+x maximum, voll*|Ich drehe voll auf, dann geht es schneller.|Викручу на максимум, буде швидше.|Выкручу на максимум, будет быстрее.
+> A|angst|nein|So hat mein Bruder seine Vorhänge verloren.|Так мій брат лишився без штор.|Так мой брат остался без штор.
+S Для пари треба води. Долий, але не через край|Для пара нужна вода. Долей, но не через край
+~ wasser, dampf*, wassertank, tank, auffuell*, nachfuell*, giess*, fuell*, dampft
+= Der Dampf kommt nicht, da muss Wasser rein.|Пари немає, треба залити води.|Пара нет, надо залить воды.
+= Ich fülle den Wassertank bis zum Strich auf.|Налию воду в бачок до позначки.|Налью воду в бачок до отметки.
+i das Bügeleisen
+> A|gruebeln|kratz|Nehmen Sie destilliertes, unser Wasser ist halb Kalk.|Беріть дистильовану, у нашій воді половина вапна.|Берите дистиллированную, в нашей воде половина известь.
+t wasser
+% der Dampf — пара; der Kalk — вапно, накип|der Dampf — пар; der Kalk — известь, накипь
+S Прасуй за порядком: спершу комір, тоді манжети|Гладь по порядку: сначала воротник, потом манжеты
+~ kragen, manschette*, aermel
+= Zuerst den Kragen, dann die Manschetten, zum Schluss den Rücken.|Спершу комір, потім манжети, наприкінці спинка.|Сначала воротник, потом манжеты, в конце спинка.
+= Ich fange beim Kragen an, von außen nach innen.|Почну з коміра, від країв до середини.|Начну с воротника, от краёв к середине.
+i das Bügeleisen
+> A|staunen|denk|Woher wissen Sie das? Ich bügle immer nur, was man sieht.|Звідки ви це знаєте? Я прасую лише те, що видно.|Откуда вы это знаете? Я глажу только то, что видно.
+t wasser
+% der Kragen — комір; Mir platzt der Kragen — мені вривається терпець|der Kragen — воротник; Mir platzt der Kragen — моё терпение лопнуло
+x anziehen, sakko, pulli|Ich ziehe einfach einen Pulli drüber.|Просто вдягну зверху светр.|Просто надену сверху свитер.
+> A|lachen|lach1|Im Juli? Dann schmelzen Sie vor den Falten.|У липні? Ви розтанете раніше за складки.|В июле? Вы растаете раньше складок.
+R A||Übrigens, neulich hat mich meine Schwester angerufen, die mit dem Papagei.|До речі, недавно дзвонила моя сестра, та, що з папугою.|Кстати, недавно звонила моя сестра, та, что с попугаем.
+S Ти заслухався, а праска стоїть на місці й пахне горілим! Зреагуй|Заслушаться опасно: утюг стоит на месте и пахнет горелым! Среагируй
+~ brenn*, verbrann*, angebrannt, riech*, buegeleisen, versengt, brandfleck, heiss, kaputt, feuer, rauch*, qualm*, stinkt
+= Oh nein, das riecht verbrannt! Weg mit dem Eisen!|О ні, пахне горілим! Приберіть праску!|О нет, пахнет горелым! Уберите утюг!
+= Mist, ich habe das Hemd versengt!|Халепа, на сорочці підпалина!|Блин, на рубашке подпалина!
+i das Bügeleisen
+> A|angst|nervoes|Oje! Aber nur unten, am Zipfel. Das steckt man in die Hose.|Ой! Але ж лише знизу, на краєчку. Це заправляють у штани.|Ой! Но только снизу, на краешке. Это заправляют в брюки.
+t fehler
+% versengen — підпалити поверхню; anbrennen — пригоріти, про їжу|versengen — подпалить поверхность; anbrennen — пригореть, про еду
+S Попроси ради: як сховати цю пляму|Попроси совета: как спрятать это пятно
+~ fleck, loch, versteck*, seh*, sieht, reinsteck*, verdeck*, weg, verschwind*, tipp*, rat
+= Kann man den Fleck irgendwie verstecken?|Можна якось сховати цю пляму?|Можно как-то спрятать это пятно?
+= Wenn ich es reinstecke, sieht man es dann noch?|Якщо заправити, ще буде видно?|Если заправить, ещё будет видно?
+> A|gruebeln|zeig|Gar nicht. Nur nicht die Arme hochreißen, wenn Sie die Stelle kriegen!|Анітрохи. Тільки не здіймайте рук, коли вас візьмуть на роботу!|Нисколько. Только не вскидывайте руки, когда вас возьмут на работу!
+% das Hemd reinstecken — заправити сорочку|das Hemd reinstecken — заправить рубашку
+S Повісь сорочку на плічка й вимкни праску з розетки. Скажи вголос, щоб не забути|Повесь рубашку на плечики и выдерни утюг из розетки. Скажи вслух, чтобы не забыть
+~ stecker, ausschalt*, ausmach*, mach* aus, schalt* aus, ausgesteckt, kleiderbuegel, aus, zieh* raus, bügel
+= Hemd auf den Bügel, Stecker raus, Stecker ist wirklich raus!|Сорочку на плічка, вилку з розетки, вилка справді витягнута!|Рубашку на плечики, вилку из розетки, вилка правда вынута!
+= So, ausschalten und den Stecker ziehen, sonst grüble ich den ganzen Tag.|Так, вимкнути й витягти вилку, бо думатиму весь день.|Так, выключить и вынуть вилку, а то буду думать весь день.
+i das Bügeleisen
+> A|freude|wink|Ich bin Ihr Zeuge. Toi, toi, toi!|Я ваш свідок. Ні пуху ні пера!|Я ваш свидетель. Ни пуха ни пера!
+t fertig
+% der Bügel — плічка для одягу; bügeln — прасувати|der Bügel — плечики для одежды; bügeln — гладить утюгом
+x spaeter, lass* an|Ich lasse es lieber an, falls noch jemand bügeln will.|Лишу ввімкненою, раптом ще хтось прасуватиме.|Оставлю включённым, вдруг ещё кто-то будет гладить.
+> A|angst|nein|Bloß nicht! Dann bügelt morgen die Feuerwehr.|Боронь боже! Тоді завтра прасуватимуть пожежники.|Боже упаси! Тогда завтра гладить будут пожарные.
+
+M schmieden|C1|freizeit|schmiede|Ein Haken aus glühendem Eisen|Гачок із розжареного заліза|Крючок из раскалённого железа|Ich will schmieden lernen,Schmiedekurs,Eisen schmieden,einen Haken schmieden,Workshop beim Schmied
+P A|female-adult-12|Frau Eisele
+G Tageskurs in der Schmiede. Frau Eisele hat Unterarme wie Brückenpfeiler und null Geduld mit weiten Ärmeln.|Денний курс у кузні. У пані Айзеле передпліччя, як опори моста, і жодного терпіння до широких рукавів.|Дневной курс в кузнице. У госпожи Айзеле предплечья, как опоры моста, и никакого терпения к широким рукавам.
+R A||Alles, was flattert, brennt. Also?|Усе, що метляється, горить. Отже?|Всё, что болтается, горит. Итак?
+S Закоти рукави, сховай шарф, надінь фартух. Скажи, що робиш|Закатай рукава, убери шарф, надень фартук. Скажи, что делаешь
+~ schuerze, aermel, hochkrempel*, krempel*, kremple*, umbind*, ableg*, schal
+= Ich binde mir die Lederschürze um und lege den Schal ab.|Пов'яжу шкіряний фартух і зніму шарф.|Повяжу кожаный фартук и сниму шарф.
+= Ich kremple die Ärmel hoch, dann kann nichts flattern.|Закочу рукави, тоді нічого не метлятиметься.|Закатаю рукава, тогда ничего не будет болтаться.
+i die Schürze
+> A|schmunzeln|ja|Schutzbrille noch. Augen wachsen nicht nach.|Ще захисні окуляри. Очі заново не виростають.|Ещё защитные очки. Глаза заново не вырастают.
+% die Ärmel hochkrempeln — закотити рукави, і переносно теж|die Ärmel hochkrempeln — закатать рукава, и переносно тоже
+S Поклади прут у жар. Спитай, як зрозуміти, що він достатньо розжарений|Положи прут в жар. Спроси, как понять, что он достаточно раскалён
+~ gluehe*, glueht, heiss, farbe, erhitz*, temperatur + wann, woran, wie, welche*, genug, ob
+= Woran erkenne ich, dass das Eisen heiß genug ist?|Як розпізнати, що залізо достатньо гаряче?|Как распознать, что железо достаточно горячее?
+= Welche Farbe muss es haben, wenn es richtig glüht?|Якого кольору воно має бути, коли як слід розжариться?|Какого цвета оно должно быть, когда как следует раскалится?
+i das Feuer
+> A||zeig|Orange bis gelb. Sprüht es Funken, haben Sie es verbrannt.|Від оранжевого до жовтого. Якщо сипле іскрами, ви його перепалили.|От оранжевого до жёлтого. Если сыплет искрами, вы его пережгли.
+% etwas an etwas erkennen — розпізнати за ознакою|etwas an etwas erkennen — распознать по признаку
+x anfass*, fass* an|Ich fasse mal kurz an, ob es warm ist.|Торкнуся, чи воно тепле.|Потрогаю, тёплое ли оно.
+> A|wut|wut|Nie! In der Schmiede gilt: Alles ist heiß, auch das Schwarze.|Ніколи! У кузні правило: гаряче все, навіть чорне.|Никогда! В кузнице правило: горячее всё, даже чёрное.
+S Прут світиться. Візьми його щипцями й перенеси на ковадло|Прут светится. Возьми его щипцами и перенеси на наковальню
+~ zange, greif*, pack*, halt*, nehm* raus + amboss, raus, glut, eisen, nehm*, nimm*, heb*, hol*
+= Ich packe das Eisen mit der Zange und lege es auf den Amboss.|Хапаю залізо щипцями й кладу на ковадло.|Хватаю железо щипцами и кладу на наковальню.
+= Mit der Zange raus aus der Glut, Vorsicht hinter mir!|Щипцями з жару, обережно позаду!|Щипцами из жара, осторожно сзади!
+i die Zange
+> A|stolz|ja|Gut angesagt! Wer hier schweigt, brennt anderen Löcher in die Hose.|Добре, що попередили! Хто тут мовчить, пропалює іншим штани.|Хорошо, что предупредили! Кто тут молчит, прожигает другим штаны.
+t schritte
+% die Glut — жар, розжарене вугілля|die Glut — жар, раскалённые угли
+x topflappen, handschuh*|Ich nehme es schnell mit dem Topflappen.|Швиденько візьму прихваткою.|Быстренько возьму прихваткой.
+> A|staunen|nein|Das ist Eisen mit tausend Grad, kein Apfelkuchen!|Це залізо, тисяча градусів, а не яблучний пиріг!|Это железо, тысяча градусов, а не яблочный пирог!
+S Куй, доки не охололо. Скажи, що витягуєш вістря, повертаючи прут|Куй, пока не остыло. Скажи, что вытягиваешь остриё, поворачивая прут
+~ spitz*, ausschmied*, schmied*, haemmer*, hammer*, schlag*, schlaeg* + dreh*, wend*, spitz*, eisen, drauf, es
+= Ich hämmere die Spitze aus und drehe nach jedem Schlag.|Виковую вістря й повертаю після кожного удару.|Выковываю остриё и поворачиваю после каждого удара.
+= Schlagen, drehen, schlagen, so wird es langsam spitz.|Удар, поворот, удар — так потроху загострюється.|Удар, поворот, удар — так понемногу заостряется.
+i der Hammer
+> A||wart|Lassen Sie den Hammer arbeiten, nicht die Schulter. Er ist nicht Ihr Feind.|Хай працює молот, а не плече. Він вам не ворог.|Пусть работает молот, а не плечо. Он вам не враг.
+t glas
+% hämmern — бити молотом; hammermäßig — розмовне «класно»|hämmern — бить молотом; hammermäßig — разговорное «классно»
+S Залізо потемніло й уже не гнеться. Скажи, що треба знову нагріти|Железо потемнело и уже не гнётся. Скажи, что надо снова нагреть
+~ kalt, abgekuehlt, erkaltet, dunkel, warm mach*, erhitz*, aufwaerm*, feuer + wieder, noch mal, nochmal, zurueck, nach*, feuer, heiss, warm
+= Es ist schon zu kalt, das muss noch mal ins Feuer.|Уже захололо, треба знову у вогонь.|Уже остыло, надо снова в огонь.
+= Abgekühlt. Ich lege es zurück, bevor es Risse gibt.|Охололо. Покладу назад, поки не потріскалось.|Остыло. Положу обратно, пока не потрескалось.
+i das Feuer
+> A|stolz|ja|Sehen Sie, daher das Sprichwort. Die Schmiede haben es bezahlt.|Бачите, звідси й приказка. Ковалі за неї заплатили.|Видите, отсюда и поговорка. Кузнецы за неё заплатили.
+% man muss das Eisen schmieden, solange es heiß ist — куй залізо, доки гаряче|man muss das Eisen schmieden, solange es heiß ist — куй железо, пока горячо
+x fester, doller, staerker|Dann schlage ich eben fester zu!|Тоді просто битиму сильніше!|Тогда просто буду бить сильнее!
+> A|muehe|nein|Dann bricht erst das Eisen und danach Ihr Handgelenk.|Тоді спершу трісне залізо, а потім ваше зап'ястя.|Тогда сначала треснет железо, а потом ваше запястье.
+S Загни кінець навколо рога ковадла, щоб вийшов гачок|Загни конец вокруг рога наковальни, чтобы вышел крючок
+~ bieg*, umbieg*, rund* + horn, haken, ende, amboss, es, eisen, um
+= Ich biege das Ende über das Horn, bis ein Haken entsteht.|Загинаю кінець на розі ковадла, поки не вийде гачок.|Загибаю конец на роге наковальни, пока не выйдет крючок.
+= Jetzt biege ich den Haken schön rund.|Тепер загинаю гачок красиво й кругло.|Теперь загибаю крючок красиво и кругло.
+i der Amboss
+> A|gruebeln|denk|Eigenwillig. Daran hängt sich höchstens ein betrunkener Hut auf.|Своєрідно. На такий повіситься хіба що п'яний капелюх.|Своеобразно. На такой повесится разве что пьяная шляпа.
+% biegen — гнути; abbiegen — повернути на дорозі|biegen — гнуть; abbiegen — повернуть на дороге
+x gerade, fertig|Ich lasse es gerade, das ist dann ein Nagel.|Лишу прямим, буде цвях.|Оставлю прямым, будет гвоздь.
+> A|lachen|lach1|Der teuerste Nagel Ihres Lebens. Los, biegen!|Найдорожчий цвях у вашому житті. Ану, гніть!|Самый дорогой гвоздь в вашей жизни. Давайте, гните!
+S Він справді перекошений. Попроси показати, як вирівняти|Он и правда перекошен. Попроси показать, как выровнять
+~ gerade*, richt*, ausricht*, schief, verbog*, krumm, korrigier*, falsch, besser + zeig*, wie, kann, koennt*, laesst, hilf*, helf*, mach*
+= Er ist etwas schief geraten. Wie richtet man das?|Він трохи скособочився. Як це вирівняти?|Он немного скособочился. Как это выправить?
+= Könnten Sie mir zeigen, wie ich das wieder geradebekomme?|Чи не покажете, як це знову випрямити?|Не покажете, как это снова выпрямить?
+i der Schraubstock
+> A|freude|zeig|In den Schraubstock spannen, noch warm, und mit Gefühl drücken. So.|Затиснути в лещата, ще теплим, і натиснути з відчуттям. Отак.|Зажать в тиски, ещё тёплым, и нажать с чувством. Вот так.
+t schloss
+% schief geraten — вийти криво; etwas geht schief — щось піде не так|schief geraten — выйти криво; etwas geht schief — что-то пойдёт не так
+S Фінал: опусти гачок у воду, а люди хай відступлять від пари|Финал: опусти крючок в воду, а люди пусть отойдут от пара
+~ abschreck*, loesch*, wasser, eintauch*, tauch* + zurueck, dampf*, vorsicht, achtung, abstand, zischt, weg, heiss, ins
+= Achtung, es dampft gleich! Ich schrecke ihn im Wasser ab.|Увага, зараз піде пара! Охолоджую його у воді.|Внимание, сейчас пойдёт пар! Охлаждаю его в воде.
+= Bitte einen Schritt zurück, ich tauche ihn ins Wasser.|Крок назад, будь ласка, занурюю його у воду.|Шаг назад, пожалуйста, опускаю его в воду.
+> A|stolz|klatsch|Zisch! Das ist der schönste Ton der Welt. Jetzt noch wachsen, fertig.|П-ш-ш! Найгарніший звук у світі. Ще навощити, і готово.|П-ш-ш! Самый красивый звук в мире. Ещё навощить, и готово.
+t wasser
+% abschrecken — різко охолодити метал чи яйця; а ще відлякати|abschrecken — резко охладить металл или яйца; а ещё отпугнуть
+
+M schnittwunde|B1|notfall|tischlerei|Erste Hilfe: ein Schnitt im Finger|Перша допомога: поріз пальця|Первая помощь: порез пальца|Ich brauche Erste Hilfe,Pflaster,Verband anlegen,Jemand hat sich geschnitten,Verbandskasten
+P A|male-alt-01|Herr Thoma
+P B|female-adult-04|Aylin
+G In der Tischlerei. Herr Thoma arbeitet seit vierzig Jahren mit dem Stemmeisen – und heute ist er kurz abgerutscht.|У столярні. Пан Тома сорок років працює стамескою — а сьогодні вона раз зісковзнула.|В столярной мастерской. Господин Тома сорок лет работает стамеской — а сегодня она разок соскользнула.
+R A|muehe|Verflixt! Ach, das ist nichts. Nur ein Kratzer.|От чорт! Та нічого. Просто подряпина.|Вот чёрт! Да ничего. Просто царапина.
+S Він применшує. Попроси показати руку|Он преуменьшает. Попроси показать руку
+~ zeig*, sehen, anseh*, lass* + hand, finger, mal, her, darf, kann, bitte, das
+= Zeigen Sie mal her, bitte.|Ану покажіть, будь ласка.|А ну покажите, пожалуйста.
+= Lassen Sie mich Ihre Hand ansehen.|Дайте гляну на вашу руку.|Дайте взгляну на вашу руку.
+i das Stemmeisen
+> A|muehe|zeig|Na gut. Aber nicht in Ohnmacht fallen. Ich meine mich.|Ну добре. Тільки без непритомності. Це я про себе.|Ну ладно. Только без обмороков. Это я про себя.
+% in Ohnmacht fallen — знепритомніти|in Ohnmacht fallen — упасть в обморок
+x weiterarbeit*, weiter|Na dann, weiterarbeiten!|Ну то працюймо далі!|Ну тогда работаем дальше!
+> A|staunen|schulter|So spricht sonst nur mein Chef. Und der bin ich.|Так каже лише мій начальник. А це я.|Так говорит только мой начальник. А это я.
+S Посади його, щоб не впав|Усади его, чтобы не упал
+~ setz*, hinsetz*, sitz*, stuhl, platz
+= Setzen Sie sich erst mal hin.|Спершу сядьте.|Сначала присядьте.
+= Kommen Sie, hier ist ein Stuhl. Ganz ruhig.|Ходіть сюди, ось стілець. Спокійно.|Идите сюда, вот стул. Спокойно.
+i der Stuhl
+> A|schmunzeln|ja|Den habe ich selbst gebaut. Der hält sogar meinen Schwager.|Цей я зробив сам. Він витримує навіть мого шурина.|Этот я сделал сам. Он выдерживает даже моего шурина.
+% sich hinsetzen — сісти, дія; sitzen — сидіти, стан|sich hinsetzen — сесть, действие; sitzen — сидеть, состояние
+S Пошли Айлін по аптечку|Отправь Айлин за аптечкой
+~ verbandskasten, verbandkasten, erste-hilfe*, pflaster, kasten, hilfe koffer, verband*, erste hilfe, koffer, kiste
+= Aylin, hol bitte schnell den Verbandskasten!|Айлін, принеси швидко аптечку!|Айлин, принеси быстро аптечку!
+= Weißt du, wo hier der Verbandskasten hängt?|Знаєш, де тут висить аптечка?|Знаешь, где тут висит аптечка?
+> B|angst|umseh|Bin schon unterwegs! Der hängt hinter dem Kalender von neunzehnhundertachtundneunzig.|Уже біжу! Вона за календарем дев'яносто восьмого року.|Уже бегу! Она за календарём девяносто восьмого года.
+t schritte
+% der Verbandskasten — аптечка; die Apotheke — аптека|der Verbandskasten — аптечка; die Apotheke — аптека
+S Перед тим як торкатися рани, захисти себе й його. Скажи як|Прежде чем трогать рану, защити себя и его. Скажи как
+~ handschuh*, einmalhandschuh*
+= Ich ziehe mir vorher Einmalhandschuhe über.|Спершу натягну одноразові рукавички.|Сначала натяну одноразовые перчатки.
+= Sind da Handschuhe drin? Die brauche ich zuerst.|Там є рукавички? Вони потрібні мені насамперед.|Там есть перчатки? Они нужны мне прежде всего.
+> B||geben|Hier, Größe M. Die sind so alt wie der Kalender.|Ось, розмір «М». Вони ровесники календаря.|Вот, размер «М». Они ровесники календаря.
+t papier
+% der Einmalhandschuh — одноразова рукавичка|der Einmalhandschuh — одноразовая перчатка
+x puste*|Ich puste einfach drauf, dann heilt es.|Просто подмухаю, і загоїться.|Просто подую, и заживёт.
+> A|lachen|lach1|Das hat meine Oma auch gemacht. Bei Holz hat es nie gewirkt.|Моя бабуся теж так робила. Із деревом не діяло.|Моя бабушка тоже так делала. С деревом не действовало.
+S Приклади стерильну пов'язку й притисни|Приложи стерильную повязку и прижми
+~ kompresse, wundauflage, tuch, pflaster, verband, tupfer, mull* + drueck*, press*, leg*, halt*, mach*, kleb*, tu
+= Ich lege eine sterile Kompresse auf und drücke leicht drauf.|Накладаю стерильну серветку й злегка притискаю.|Накладываю стерильную салфетку и слегка прижимаю.
+= Drücken Sie die Kompresse bitte selbst fest auf den Finger.|Притисніть серветку до пальця самі, будь ласка.|Прижмите салфетку к пальцу сами, пожалуйста.
+> A|muehe|ja|Jawohl. Und den Arm hoch, wie in der Schule?|Слухаюсь. І руку вгору, як у школі?|Слушаюсь. И руку вверх, как в школе?
+% steril — стерильний; die Kompresse — стерильна серветка, не «компрес»|steril — стерильный; die Kompresse — стерильная салфетка, не «компресс»
+S Так, вище серця. Тепер обмотай бинтом, але не затуго|Да, выше сердца. Теперь обмотай бинтом, но не туго
+~ binde, verband, wickel*, mullbinde, verbind*, bind*, arm hoch, hoch halt*
+= Hoch damit! Ich wickle jetzt die Mullbinde herum.|Угору! Тепер обмотаю марлевим бинтом.|Вверх! Теперь обмотаю марлевым бинтом.
+= Sitzt der Verband zu stramm, oder geht es?|Не затуго? Чи нормально?|Не туго? Или нормально?
+> A|schmunzeln|lach1|Es geht. Der Finger ist jetzt so dick wie meine Zigarre früher.|Нормально. Палець тепер завтовшки, як колись моя сигара.|Нормально. Палец теперь толщиной с мою прежнюю сигару.
+% stramm — туго; der Verband — пов'язка, а ще спілка|stramm — туго; der Verband — повязка, а ещё союз
+x klebeband, holzleim, leim|Holzleim drauf, fertig!|Столярного клею, та й годі!|Столярного клея, и готово!
+> A|gruebeln|nein|Habe ich versucht. Danach klebte ich am Radio.|Пробував. Потім прилип до радіо.|Пробовал. Потом прилип к радио.
+S Спитай, чи палець німіє і чи він його згинає|Спроси, немеет ли палец и сгибает ли он его
+~ taub, kribbel*, beweg*, beug*, spuer*, gefuehl, fuehl*, weh, schmerz*
+= Können Sie den Finger bewegen? Fühlt er sich taub an?|Можете ворушити пальцем? Він не німіє?|Можете шевелить пальцем? Он не немеет?
+= Kribbelt es, oder spüren Sie alles?|Поколює чи все відчуваєте?|Покалывает или всё чувствуете?
+> A|gruebeln|denk|Hm. Vorne ist er ein bisschen taub. Und tief ist es auch.|Гм. На кінчику трохи німіє. Та й глибоко.|Гм. На кончике немного немеет. Да и глубоко.
+% taub — глухий, а ще онімілий|taub — глухой, а ещё онемевший
+x wie viele, seh*|Wie viele Finger sehen Sie hier?|Скільки пальців ви тут бачите?|Сколько пальцев вы тут видите?
+> A|lachen|lach2|Zehn! Ich habe extra nachgezählt.|Десять! Я навмисне перерахував.|Десять! Я специально пересчитал.
+S Це вже не жарти: хай гляне лікар. І спитай про щеплення від правця|Это уже не шутки: пусть посмотрит врач. И спроси про прививку от столбняка
+~ arzt, aerztin, notaufnahme, durchgangsarzt, praxis, naehen, tetanus*, geimpft, impfung, krankenhaus*, doktor*, spritze, impf*
+= Das muss sich ein Arzt ansehen. Sind Sie gegen Tetanus geimpft?|Це має глянути лікар. Ви щеплені від правця?|Это должен посмотреть врач. Вы привиты от столбняка?
+= Damit gehen wir in die Notaufnahme, keine Widerrede!|Їдемо з цим у травмпункт, без заперечень!|Едем с этим в травмпункт, без возражений!
+> A|muehe|schulter|Arbeitsunfall, also zum Durchgangsarzt. Aylin fährt. Und das kommt ins Verbandbuch.|Травма на роботі, отже до лікаря-травматолога. Айлін за кермом. І запишіть у журнал травм.|Травма на работе, значит к врачу-травматологу. Айлин за рулём. И запишите в журнал травм.
+t motor
+% der Durchgangsarzt — лікар для травм на роботі|der Durchgangsarzt — врач по производственным травмам

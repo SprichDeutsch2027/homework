@@ -1,0 +1,237 @@
+# «Город помнит»: после дела (stadt/ablauf.js) его участник или сосед встречает на улице и говорит одну-две фразы. → bau_nachher.py → stadt/t/{de,en}/nachher.json
+# @ язык|дело|кто|когда|монеты — кто: A или B из самого дела либо модель:имя; когда: h — в тот же день, m — со следующего дня
+# > фраза|uk|ru — 1–2 строки. Пол ученика не выдавать.
+# K язык|дело|uk|ru — короткое название для кнопки у двери (1–3 слова)
+@ de|wohnsitz|female-alt-02:Tante Karin|h
+> Du wohnst jetzt offiziell hier? Herzlichen Glückwunsch!|Ти тепер живеш тут офіційно? Вітаю!|Ты теперь живёшь здесь официально? Поздравляю!
+> Dann darfst du jetzt auch offiziell über das Wetter meckern.|Тоді тепер можна й офіційно бурчати на погоду.|Тогда теперь можно и официально ворчать на погоду.
+@ de|pfand|A|h|3
+> Hallo! Ihre Flaschen haben noch was gebracht. Hier, Ihre Münzen!|Вітаю! Ваші пляшки ще дещо принесли. Ось ваші монети!|Здравствуйте! Ваши бутылки ещё кое-что принесли. Вот ваши монеты!
+@ de|nachtlaerm|A|m
+> Morgen! Und, war es gestern leise genug?|Доброго ранку! Ну що, вчора було досить тихо?|Доброе утро! Ну что, вчера было достаточно тихо?
+> Ich hab jetzt Kopfhörer. Meine Nachbarn lieben mich wieder.|У мене тепер навушники. Сусіди знову мене люблять.|У меня теперь наушники. Соседи снова меня любят.
+@ de|nachbarpaket|A|h
+> Ah, gut, dass ich Sie sehe! Mein Lautsprecher ist da. Der ganz große.|О, добре, що я вас бачу! Моя колонка приїхала. Та, величезна.|О, хорошо, что я вас вижу! Моя колонка приехала. Та, огромная.
+> Keine Angst. Ich höre nur Oper.|Не бійтеся. Я слухаю тільки оперу.|Не бойтесь. Я слушаю только оперу.
+@ de|geldabheben|B|m
+> Guten Tag! Ist Ihre neue Karte schon gekommen?|Добрий день! Ваша нова картка вже прийшла?|Добрый день! Ваша новая карта уже пришла?
+> Und denken Sie dran: Die PIN gehört in den Kopf, nicht ins Portemonnaie.|І пам’ятайте: PIN має бути в голові, а не в гаманці.|И помните: PIN должен быть в голове, а не в кошельке.
+@ de|kontoeroeffnen|A|m
+> Guten Tag! Schauen Sie heute mal in den Briefkasten, die Karte müsste da sein.|Добрий день! Загляньте сьогодні до поштової скриньки, картка вже мала прийти.|Добрый день! Загляните сегодня в почтовый ящик, карта уже должна прийти.
+@ de|aufenthalt|B|m
+> Na, haben Sie sich erholt? Der Antrag liegt schon auf meinem Tisch.|Ну як, уже відпочили? Ваша заява вже в мене на столі.|Ну как, уже отдохнули? Ваше заявление уже у меня на столе.
+@ de|heizungkalt|B|m
+> Und, ist es schön warm bei Ihnen? Mein Kaffee war übrigens ausgezeichnet.|Ну що, у вас тепло? До речі, кава була чудова.|Ну что, у вас тепло? Кстати, кофе был отличный.
+@ de|uebergabe|A|m
+> Und, schon gelüftet heute? Zweimal am Tag, nicht vergessen!|Ну що, сьогодні вже провітрювали? Двічі на день, не забудьте!|Ну что, сегодня уже проветривали? Дважды в день, не забудьте!
+@ de|besichtigung|A|m
+> Schön, dass ich Sie treffe! Der Eigentümer fand Ihre Mappe sehr ordentlich.|Добре, що я вас зустріла! Власникові сподобалася ваша охайна тека.|Хорошо, что я вас встретила! Владельцу понравилась ваша аккуратная папка.
+@ de|baecker|A|h
+> Ach, hallo! Haben die Brötchen geschmeckt?|О, вітаю! Булочки смакували?|О, здравствуйте! Булочки понравились?
+> Morgen lege ich Ihnen welche zurück. Aber kommen Sie vor neun!|Завтра я вам відкладу. Тільки приходьте до дев’ятої!|Завтра я вам отложу. Только приходите до девяти!
+@ de|muelltrennung|A|h
+> Joghurtbecher?|Стаканчик від йогурту?|Стаканчик от йогурта?
+> Gelbe Tonne! Ich wollte nur sehen, ob Sie es noch wissen.|Жовтий бак! Я просто перевіряю, чи ви ще пам’ятаєте.|Жёлтый бак! Я просто проверяю, помните ли вы.
+@ de|waschkeller|A|h
+> Meine Wäscheklammern! Ich habe sie gezählt. Es sind zwanzig.|Мої прищіпки! Я їх порахувала. Їх двадцять.|Мои прищепки! Я их посчитала. Их двадцать.
+@ de|wasserhahn|A|m
+> Guten Morgen! Bei Ihnen tropft nichts mehr? Bei mir klemmt immer noch der Rollladen.|Доброго ранку! У вас уже не капає? А в мене досі заїдає ролета.|Доброе утро! У вас уже не капает? А у меня до сих пор заедает рольставня.
+@ de|schluesselweg|B|m
+> Na, heute mit Schlüssel unterwegs? Der zweite liegt bei mir, ganz sicher.|Ну що, сьогодні з ключем? Другий у мене, у надійному місці.|Ну что, сегодня с ключом? Второй у меня, в надёжном месте.
+@ de|notruf112|B|m
+> Sie haben neulich den Notruf gewählt! Zum Glück ist nichts gebrochen.|Це ж ви тоді викликали швидку! На щастя, нічого не зламано.|Это же вы тогда вызвали скорую! К счастью, ничего не сломано.
+> Danke. Das vergesse ich Ihnen nicht.|Дякую. Я вам цього не забуду.|Спасибо. Я вам этого не забуду.
+@ de|geburtstagsparty|A|m
+> Hey! Dein Geschenk steht schon auf meinem Schreibtisch.|Привіт! Твій подарунок уже стоїть на моєму столі.|Привет! Твой подарок уже стоит у меня на столе.
+> Und die Nachbarn reden wieder mit mir. Fast alle.|І сусіди знову зі мною розмовляють. Майже всі.|И соседи снова со мной разговаривают. Почти все.
+@ de|arztbesuch|A|m
+> Guten Tag! Sie sehen schon viel besser aus. Trinken Sie genug?|Добрий день! Вигляд у вас уже набагато кращий. П’єте достатньо?|Добрый день! Вид у вас уже намного лучше. Пьёте достаточно?
+@ de|krankmelden|A|m
+> Guten Morgen! Lena hat Ihren Vortrag gehalten. Alle haben nach Ihnen gefragt.|Доброго ранку! Лена виступила з вашою доповіддю. Усі питали про вас.|Доброе утро! Лена выступила с вашим докладом. Все спрашивали о вас.
+> Und, hat die Hühnersuppe geholfen?|Ну що, курячий бульйон допоміг?|Ну что, куриный бульон помог?
+@ de|ersttag|B|h
+> Na, erster Tag geschafft? Morgen zeige ich dir den guten Drucker.|Ну що, перший день позаду? Завтра покажу тобі нормальний принтер.|Ну что, первый день позади? Завтра покажу тебе нормальный принтер.
+@ de|vorstellung|A|m
+> Guten Tag! Im Büro reden alle noch von Ihrem Gespräch.|Добрий день! У нас в офісі досі згадують вашу співбесіду.|Добрый день! У нас в офисе до сих пор вспоминают ваше собеседование.
+> Mehr darf ich nicht sagen. Aber ich lächle, sehen Sie?|Більше сказати не можу. Але я усміхаюся, бачите?|Больше сказать не могу. Но я улыбаюсь, видите?
+@ de|gehaltmehr|A|m
+> Guten Morgen! Die Personalabteilung hat unterschrieben. Aber psst, nicht in der Küche erzählen!|Доброго ранку! Відділ кадрів підписав. Але тсс, не розповідайте на кухні!|Доброе утро! Отдел кадров подписал. Но тсс, не рассказывайте на кухне!
+@ de|platten|A|m
+> Hallo, rollt das Rad noch? Sonst wissen Sie ja jetzt, wie es geht.|Вітаю, велосипед ще їде? Якщо що, ви вже знаєте, як це робиться.|Здравствуйте, велосипед ещё едет? Если что, вы уже знаете, как это делается.
+@ de|versoehnung|A|m
+> Hey du! Mein Geburtstag steht jetzt in deinem Kalender, oder?|Гей! Мій день народження вже у твоєму календарі, так?|Эй! Мой день рождения уже в твоём календаре, да?
+> Ich bin froh, dass wir geredet haben.|Я радий, що ми поговорили.|Я рад, что мы поговорили.
+@ de|erstesdate|A|h
+> Hallo! Ich wollte nur sagen: Der Abend war wirklich schön.|Привіт! Хочу просто сказати: вечір був справді чудовий.|Привет! Хочу просто сказать: вечер был правда чудесный.
+> Und ich habe schon nach der Seilbahn geschaut.|І про канатну дорогу я вже все дізнався.|И про канатную дорогу я уже всё узнал.
+@ de|beileid|A|m
+> Ach, Sie sind das. Danke noch mal für Ihre Worte.|А, це ви. Ще раз дякую за ваші слова.|А, это вы. Ещё раз спасибо за ваши слова.
+> Kommen Sie doch am Sonntag auf eine Tasse Tee.|Приходьте в неділю на чашку чаю.|Приходите в воскресенье на чашку чая.
+@ de|geldbeutel|A|m
+> Na, ist das Portemonnaie noch da? Greifen Sie mal in die Tasche.|Ну що, гаманець на місці? Перевірте кишеню.|Ну что, кошелёк на месте? Проверьте карман.
+@ de|markt|B|m
+> Hallo! Herr Brömmel erzählt immer noch allen, wie hart Sie verhandeln.|Вітаю! Пан Бремель досі всім розповідає, як ви торгуєтеся.|Здравствуйте! Господин Брёммель до сих пор всем рассказывает, как вы торгуетесь.
+> Kommen Sie kurz vor Schluss, da wird alles billiger.|Приходьте перед закриттям, тоді все дешевше.|Приходите перед закрытием, тогда всё дешевле.
+@ de|feilschen|A|m
+> Hallo! Na, leuchtet die Lampe von meiner Tante noch?|Вітаю! Ну що, лампа моєї тітки ще світить?|Здравствуйте! Ну что, лампа моей тёти ещё светит?
+> Die Teekanne ist inzwischen auch weg. Leider mit der Kasse drin.|Чайника вже теж немає. На жаль, разом із касою.|Чайника уже тоже нет. К сожалению, вместе с кассой.
+@ de|elternabend|B|m
+> Hallo! Denken Sie an den Kuchen? Ohne Nüsse, wie besprochen.|Вітаю! Пам’ятаєте про пиріг? Без горіхів, як домовлялися.|Здравствуйте! Помните про пирог? Без орехов, как договаривались.
+@ de|kitaabholen|A|m
+> Guten Morgen! Ben erzählt allen von gestern. Er will nur noch mit Ihnen nach Hause.|Доброго ранку! Бен усім розповідає про вчора. Тепер хоче додому тільки з вами.|Доброе утро! Бен всем рассказывает про вчера. Теперь хочет домой только с вами.
+@ de|blechschaden|A|m
+> Guten Tag! Meine Stoßstange ist repariert. Ich halte jetzt immer viel Abstand.|Добрий день! Мій бампер полагодили. Тепер я завжди тримаю дистанцію.|Добрый день! Мой бампер починили. Теперь я всегда держу дистанцию.
+@ de|tomatenpflanzen|A|m
+> Ihre Tomaten sind schon gewachsen! Na gut, einen Zentimeter.|Ваші помідори вже підросли! Ну гаразд, на сантиметр.|Ваши помидоры уже подросли! Ну ладно, на сантиметр.
+@ de|suppekochen|A|h
+> Von der Suppe ist nichts mehr da. Der Topf war in zehn Minuten leer!|Супу вже немає. Каструля спорожніла за десять хвилин!|Супа уже нет. Кастрюля опустела за десять минут!
+
+@ en|dmv|B|m
+> Hey, it's the paperwork champion! Did the plastic one show up yet?|О, зірка паперової роботи! Пластикова вже прийшла?|О, звезда бумажных дел! Пластиковая уже пришла?
+@ en|walkthrough|A|m
+> Morning, neighbor! How's the new place? Mailbox key still working?|Доброго ранку, ми ж тепер сусіди! Як нова квартира? Ключ від скриньки працює?|Доброе утро, мы же теперь соседи! Как новая квартира? Ключ от ящика работает?
+@ en|loudneigh|A|m
+> Morning! Was it quiet enough last night?|Доброго ранку! Уночі було досить тихо?|Доброе утро! Ночью было достаточно тихо?
+> I bought headphones. The whole building thanks you.|Я купив навушники. Весь будинок тобі дякує.|Я купил наушники. Весь дом тебе благодарен.
+@ en|porchpirate|A|h
+> Hey! No pirates today. I'm keeping an eye on your door.|Привіт! Сьогодні жодних піратів. Я наглядаю за твоїми дверима.|Привет! Сегодня никаких пиратов. Я присматриваю за твоей дверью.
+> And save me a slice of that plum cake.|І залиш мені шматочок сливового пирога.|И оставь мне кусочек сливового пирога.
+@ en|noheat|B|m
+> Hey! Still toasty up there? Tell the cat I said hi.|Вітаю! У вас ще тепло? Передайте котові привіт.|Здравствуйте! У вас ещё тепло? Передайте коту привет.
+@ en|checking|A|m
+> Hi there! Check your mail today. It's the most boring envelope in the pile.|Вітаю! Перевірте сьогодні пошту. Це найнудніший конверт у стосі.|Здравствуйте! Проверьте сегодня почту. Это самый скучный конверт в стопке.
+@ en|atm|A|h|2
+> Hey! You dropped these back at the ATM. Here you go.|Агов! Це випало біля банкомата. Тримай.|Эй! Это выпало у банкомата. Держи.
+> And the taco was great, by the way.|А тако, до речі, було чудове.|А тако, кстати, было отличное.
+@ en|coffeeshop|B|h
+> Hey! How was the coffee? Tyler spelled my name wrong again.|Привіт! Як кава? Тайлер знову написав моє ім’я з помилкою.|Привет! Как кофе? Тайлер опять написал моё имя с ошибкой.
+@ en|selfcheckout|A|m
+> Morning! The machine asked about you. No unexpected items today.|Доброго ранку! Автомат про вас питав. Сьогодні без зайвих предметів.|Доброе утро! Автомат про вас спрашивал. Сегодня без лишних предметов.
+@ en|deli|A|m
+> There you are! I set aside some of the good stuff. You hungry?|А ось і ви! Я відклав дещо смачненьке. Голодні?|А вот и вы! Я отложил кое-что вкусное. Голодны?
+@ en|hoabins|A|m
+> Good morning. Your bins look perfect. I measured.|Доброго ранку. Ваші баки стоять ідеально. Я виміряв.|Доброе утро. Ваши баки стоят идеально. Я измерил.
+@ en|laundromat|A|h
+> Found another sock. Is this one yours too?|Знайшлася ще одна шкарпетка. Теж ваша?|Нашёлся ещё один носок. Тоже ваш?
+> No? Then nobody knows. Nobody ever knows.|Ні? Тоді ніхто не знає. Ніхто ніколи не знає.|Нет? Тогда никто не знает. Никто никогда не знает.
+@ en|leakyfaucet|A|m
+> Hey, no more dripping? My job offer still stands.|Ну що, більше не капає? Моя пропозиція щодо роботи ще в силі.|Ну что, больше не капает? Моё предложение о работе ещё в силе.
+@ en|lockedout|B|m
+> Good morning, sweetheart. Shoes and keys today? I'm so proud.|Доброго ранку, сонечко. Сьогодні і взуття, і ключі? Я в захваті.|Доброе утро, солнышко. Сегодня и обувь, и ключи? Я в восторге.
+@ en|call911|B|m
+> Hey, I remember you. You stayed calm on that call.|О, я вас пам’ятаю. Ви тоді спокійно все пояснили по телефону.|О, я вас помню. Вы тогда спокойно всё объяснили по телефону.
+> The patient's doing fine. Thought you'd want to know.|З пацієнтом усе добре. Подумав, вам буде приємно це знати.|С пациентом всё хорошо. Подумал, вам будет приятно это знать.
+@ en|potluck|A|m
+> Hey! We're still eating that pasta salad. Please come over. Bring a fork.|Привіт! Ми досі їмо той салат із пастою. Приходь. І виделку захопи.|Привет! Мы всё ещё едим тот салат с пастой. Приходи. И вилку захвати.
+@ en|urgentcare|B|m
+> Hey, how's that ankle? No dancing yet, I hope.|Вітаю, як щиколотка? Сподіваюся, поки без танців.|Здравствуйте, как лодыжка? Надеюсь, пока без танцев.
+@ en|sickcall|A|m
+> You're back! Your inbox missed you. All ninety emails of it.|Знову з нами! Пошта за тобою скучила. Усі дев’яносто листів.|Снова с нами! Почта по тебе скучала. Все девяносто писем.
+@ en|firstday|B|h
+> You made it through day one! Tomorrow I'll show you the good coffee machine.|Перший день позаду! Завтра покажу тобі нормальну кавоварку.|Первый день позади! Завтра покажу тебе нормальную кофеварку.
+@ en|jobtalk|A|m
+> Oh, hello! We're all still laughing about your answer. In a good way.|О, вітаю! Ми досі сміємося з вашої відповіді. По-доброму.|О, здравствуйте! Мы до сих пор смеёмся над вашим ответом. По-доброму.
+@ en|askraise|A|m
+> Good morning! HR signed off on it. Just don't tell the whole kitchen.|Доброго ранку! Відділ кадрів погодив. Тільки не розповідайте всій кухні.|Доброе утро! Отдел кадров одобрил. Только не рассказывайте всей кухне.
+@ en|saynowork|B|m
+> Kyle did his own report today. The whole thing! What did you say to him?|Кайл сьогодні сам зробив свій звіт. Повністю! Що ти йому сказав таке?|Кайл сегодня сам сделал свой отчёт. Целиком! Что такого он от тебя услышал?
+@ en|flattire|B|m
+> Hey there! Did you get a real tire on yet? Fifty miles an hour, remember?|Вітаю! Нормальне колесо вже стоїть? Не більше п’ятдесяти миль, пам’ятаєте?|Здравствуйте! Нормальное колесо уже стоит? Не больше пятидесяти миль, помните?
+@ en|jumpstart|A|m
+> Hey! Did she start this morning? Good. You owe me nothing but a wave.|Вітаю! Машина зранку завелася? Чудово. З вас тільки помахати рукою.|Здравствуйте! Машина утром завелась? Отлично. С вас только помахать рукой.
+@ en|makeup|A|m
+> Hey, you wet sock. I'm really glad we talked.|Привіт, мокра шкарпетко. Я дуже рада, що ми поговорили.|Привет, мокрый носок. Я очень рада, что мы поговорили.
+@ en|firstdate|A|h
+> Hi again! I told my sister about the third wheel. She wants a photo.|І знову привіт! Я розповіла сестрі про нашого третього зайвого. Вона хоче фото.|И снова привет! Я рассказала сестре про нашего третьего лишнего. Она хочет фото.
+@ en|condolence|A|m
+> Hello there. The casserole dish is clean. I'd rather you came and got it.|Вітаю. Форма від запіканки вже чиста. Краще зайдіть по неї самі.|Здравствуйте. Форма от запеканки уже чистая. Лучше зайдите за ней лично.
+> I make too much coffee for one, anyway.|Кави я однаково варю забагато для одного.|Кофе я всё равно варю слишком много для одного.
+@ en|lostfound|A|m
+> Still got that wallet? Pat your pocket. There you go.|Гаманець на місці? Перевірте кишеню. Отак.|Кошелёк на месте? Проверьте карман. Вот так.
+@ en|garagesale|A|m
+> Hi, hon! My husband is looking for his lamp. You never saw me.|Вітаю, золотце! Чоловік шукає свою лампу. Ви мене не бачили.|Здравствуйте, золотце! Муж ищет свою лампу. Вы меня не видели.
+@ en|tomatoes|A|m
+> Your tomatoes grew! Well, an inch. But a proud inch.|Ваші помідори підросли! Ну, на дюйм. Але на гордий дюйм.|Ваши помидоры подросли! Ну, на дюйм. Но на гордый дюйм.
+@ en|fenderbend|A|m
+> Hey! My bumper's all fixed. I leave way more room now.|Вітаю! Мій бампер уже полагодили. Тепер я тримаю більшу дистанцію.|Здравствуйте! Мой бампер уже починили. Теперь я держу дистанцию побольше.
+@ en|ptconf|A|m
+> Good morning! Mia raised her hand three times today. Whatever you said, it worked.|Доброго ранку! Міа сьогодні тричі піднімала руку. Ваша розмова допомогла.|Доброе утро! Миа сегодня трижды поднимала руку. Ваш разговор помог.
+
+K de|geldabheben|Зняти гроші|Снять деньги
+K de|kontoeroeffnen|Відкрити рахунок|Открыть счёт
+K de|aufenthalt|Продовжити посвідку|Продлить ВНЖ
+K de|besichtigung|Огляд квартири|Осмотр квартиры
+K de|paketschicken|Надіслати посилку|Отправить посылку
+K de|nachbarpaket|Посилка в сусіда|Посылка у соседа
+K de|vertragkuendigen|Розірвати договір|Расторгнуть договор
+K de|steuerid|Податковий номер|Налоговый номер
+K de|sbkasse|Каса самообслуговування|Касса самообслуживания
+K de|markt|Поторгуватися|Поторговаться
+K de|fahrkarte|Квиток і контроль|Билет и контроль
+K de|tanken|Заправити авто|Заправить авто
+K de|arztbesuch|Прийом у лікаря|Приём у врача
+K de|rezept|Ліки за рецептом|Лекарство по рецепту
+K de|kitaabholen|Забрати дитину|Забрать ребёнка
+K de|muelltrennung|Сортувати сміття|Сортировать мусор
+K de|geburtstagsparty|День народження|День рождения
+K de|brezelbacken|Пекти брецелі|Печь брецели
+K de|tomatenpflanzen|Посадити помідори|Посадить помидоры
+K de|hosekuerzen|Підкоротити штани|Укоротить брюки
+K de|suppekochen|Зварити суп|Сварить суп
+K de|hemdbuegeln|Попрасувати сорочку|Погладить рубашку
+K de|schmieden|Викувати гачок|Выковать крючок
+K de|schnittwunde|Перша допомога|Первая помощь
+K de|schluesselweg|Ключ усередині|Ключ внутри
+K de|gehaltmehr|Підвищення зарплати|Прибавка к зарплате
+K de|neinkollege|Відмовити колезі|Отказать коллеге
+K de|schlechtenachricht|Погана новина|Плохая новость
+K de|feilschen|Поторгуватися|Поторговаться
+K de|nebenkosten|Комунальний рахунок|Счёт за коммуналку
+K de|kleinanzeige|Продати річ|Продать вещь
+K en|checking|Відкрити рахунок|Открыть счёт
+K en|ssa|Лист від SSA|Письмо от SSA
+K en|walkthrough|Прийняти квартиру|Принять квартиру
+K en|wfour|Форма W-4|Форма W-4
+K en|selfcheckout|Каса самообслуговування|Касса самообслуживания
+K en|deli|Купити нарізку|Купить нарезку
+K en|airport|Контроль і пересадка|Досмотр и пересадка
+K en|firstday|Перший день|Первый день
+K en|sickcall|Дзвінок: хворію|Звонок: болею
+K en|jobtalk|Співбесіда|Собеседование
+K en|shoekid|Взути малого|Обуть малыша
+K en|ptconf|Розмова з учителькою|Разговор с учителем
+K en|laundromat|У пральні|В прачечной
+K en|hoabins|Винести сміття|Вынести мусор
+K en|potluck|Вечірка в складчину|Вечеринка в складчину
+K en|burgers|Смажити бургери|Жарить бургеры
+K en|pottery|Перший горщик|Первый горшок
+K en|applepie|Яблучний пиріг|Яблочный пирог
+K en|clogged|Мама їде!|Мама едет!
+K en|ironing|Вивести пляму|Вывести пятно
+K en|lockedout|Без ключів|Без ключей
+K en|elevator|Застрягли в ліфті|Застряли в лифте
+K en|askraise|Підвищення зарплати|Прибавка к зарплате
+K en|condolence|Поспівчувати сусідові|Посочувствовать соседу
+K en|badnews|Погана новина|Плохая новость
+K en|garagesale|Поторгуватися|Поторговаться
+K en|lowballer|Продати велосипед|Продать велосипед
+# рабочие смены
+K de|kellner|Зміна: офіціант|Смена: официант
+K de|fruehdienst|Зміна: будинок літніх|Смена: дом пожилых
+K de|kassenschicht|Зміна: каса|Смена: касса
+K de|linienbus|Зміна: автобус|Смена: автобус
+K de|elektriker|Зміна: електрик|Смена: электрик
+K de|kitamorgen|Зміна: дитсадок|Смена: детский сад
+K de|friseurschicht|Зміна: салон|Смена: салон
+K de|kurier|Зміна: кур’єр|Смена: курьер
+K de|vertretung|Зміна: школа|Смена: школа
+K de|rezeption|Зміна: рецепція|Смена: ресепшен
+K de|kuechenrush|Зміна: кухня|Смена: кухня
+K en|nurseaide|Зміна: догляд|Смена: уход
+K en|returnsdesk|Зміна: повернення|Смена: возвраты
+K en|busdriver|Зміна: автобус|Смена: автобус
+K en|electrician|Зміна: електрик|Смена: электрик
+K en|daycare|Зміна: дитсадок|Смена: детский сад
+K en|hairstylist|Зміна: салон|Смена: салон
+K en|frontdesk|Зміна: рецепція|Смена: ресепшен
+K en|linecook|Зміна: кухня|Смена: кухня
