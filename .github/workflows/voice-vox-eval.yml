@@ -1,6 +1,6 @@
 name: Голос — оценка проб VoxCPM2
 # 30.12 (запуск 19:20): Hugging Face в среде Claude отвечает 429 — оценка g3_vox_eval.py + выбор «сыгранного» дубля g3_act.py здесь.
-# Задания — tools/voice/vox_eval_jobs.json: [{name, ref (папка образца в g3_ref), sets: "метка=RUN:шаблон артефакта …", act: "СПИСОК.json МЕТКА НЕЙТР_МЕТКА" (необязательно)}]
+# Задания — tools/voice/vox_eval_jobs.json: [{name, ref (папка образца в g3_ref), sets: "метка=RUN:шаблон артефакта …", act: "СПИСОК.json МЕТКА НЕЙТР_МЕТКА" (необязательно), teach: "1" — выбор по выводам из начитки (необязательно)}]
 # Запуск — изменение tools/voice/vox_eval_run.txt в ветке voice-check. Итог — артефакт voxeval-<name>: eval.json, act.json.
 on:
   push:
@@ -46,7 +46,7 @@ jobs:
           done
           echo "ARGS=$A" >> "$GITHUB_ENV"
       - name: Оценка
-        env: {REF: "${{ github.workspace }}/tools/voice/g3_ref/${{ matrix.ref }}", OMP_NUM_THREADS: "4"}
+        env: {REF: "${{ github.workspace }}/tools/voice/g3_ref/${{ matrix.ref }}", OMP_NUM_THREADS: "4", TEACH: "${{ matrix.teach }}"}
         run: |
           mkdir -p /tmp/out
           python3 tools/voice/g3_vox_eval.py /tmp/out/eval.json $ARGS

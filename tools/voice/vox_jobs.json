@@ -1,54 +1,70 @@
 [
 {
-"name": "r24_line_de_rosa_0",
+"name": "r25_alt_f_0",
 "steps": "25",
 "cfg": "3.0",
 "take0": "0",
-"cmd": "say tools/voice/g3_lists/de_t1_rosa.json /tmp/out tools/voice/g3_ref/vxcalm line 4"
+"cmd": "say tools/voice/g3_lists/de_nach_f_alt.json /tmp/out tools/voice/g3_ref/vxcalm line 4"
 },
 {
-"name": "r24_line_de_rosa_4",
+"name": "r25_alt_f_4",
 "steps": "25",
 "cfg": "3.0",
 "take0": "4",
-"cmd": "say tools/voice/g3_lists/de_t1_rosa.json /tmp/out tools/voice/g3_ref/vxcalm line 8"
+"cmd": "say tools/voice/g3_lists/de_nach_f_alt.json /tmp/out tools/voice/g3_ref/vxcalm line 8"
 },
 {
-"name": "r24_none_de_rosa",
-"steps": "25",
-"cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/de_t1_rosa.json /tmp/out tools/voice/g3_ref/vxcalm none 4"
-},
-{
-"name": "r24_line_de_amir_0",
+"name": "r25_neu_f_0",
 "steps": "25",
 "cfg": "3.0",
 "take0": "0",
-"cmd": "say tools/voice/g3_lists/de_t1_amir.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+"cmd": "say tools/voice/g3_lists/de_nach_f_neu.json /tmp/out tools/voice/g3_ref/vxcalm line 4"
 },
 {
-"name": "r24_line_de_amir_4",
+"name": "r25_neu_f_4",
 "steps": "25",
 "cfg": "3.0",
 "take0": "4",
-"cmd": "say tools/voice/g3_lists/de_t1_amir.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
+"cmd": "say tools/voice/g3_lists/de_nach_f_neu.json /tmp/out tools/voice/g3_ref/vxcalm line 8"
 },
 {
-"name": "r24_none_de_amir",
+"name": "r25_none_f",
 "steps": "25",
 "cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/de_t1_amir.json /tmp/out tools/voice/g3_ref/vxslow3 none 4"
+"cmd": "say tools/voice/g3_lists/de_nach_f_alt.json /tmp/out tools/voice/g3_ref/vxcalm none 4"
 },
 {
-"name": "r24_line_de_brandl",
+"name": "r25_alt_m_0",
 "steps": "25",
 "cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/de_t1_brandl.json /tmp/out tools/voice/g3_ref/vxr_go1_1 line 8"
+"take0": "0",
+"cmd": "say tools/voice/g3_lists/de_nach_m_alt.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
 },
 {
-"name": "r24_none_de_brandl",
+"name": "r25_alt_m_4",
 "steps": "25",
 "cfg": "3.0",
-"cmd": "say tools/voice/g3_lists/de_t1_brandl.json /tmp/out tools/voice/g3_ref/vxr_go1_1 none 4"
+"take0": "4",
+"cmd": "say tools/voice/g3_lists/de_nach_m_alt.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
+},
+{
+"name": "r25_neu_m_0",
+"steps": "25",
+"cfg": "3.0",
+"take0": "0",
+"cmd": "say tools/voice/g3_lists/de_nach_m_neu.json /tmp/out tools/voice/g3_ref/vxslow3 line 4"
+},
+{
+"name": "r25_neu_m_4",
+"steps": "25",
+"cfg": "3.0",
+"take0": "4",
+"cmd": "say tools/voice/g3_lists/de_nach_m_neu.json /tmp/out tools/voice/g3_ref/vxslow3 line 8"
+},
+{
+"name": "r25_none_m",
+"steps": "25",
+"cfg": "3.0",
+"cmd": "say tools/voice/g3_lists/de_nach_m_alt.json /tmp/out tools/voice/g3_ref/vxslow3 none 4"
 }
 ]
