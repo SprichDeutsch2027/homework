@@ -1,5 +1,5 @@
 // Кошелёк города: талеры зарабатываются словами (wort.js → lohn) и тратятся на дорогу, вещи для дома и велосипед. localStorage sd_taler {g: сейчас, s: заработано всего, d: купленное}
-import{rechne}from'./konto.js?v=30';
+import{rechne}from'./konto.js?v=31';
 // у каждого устройства — своя строка [заработано, потрачено] в a.v; остаток и «всего» считаются из них
 const ICH=(()=>{try{let i=localStorage.getItem('sd_geraet');if(!i){i=Math.random().toString(36).slice(2,8);localStorage.setItem('sd_geraet',i)}return i}catch(e){return'x'}})();
 const J=()=>{try{return JSON.parse(localStorage.getItem('sd_taler')||'')||null}catch(e){return null}};
