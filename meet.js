@@ -1731,6 +1731,7 @@
      в «чёрный ящик» урока (box.js → «слух» на Mac) — ev "net" раз в 30 с и при смене диагноза, ev "drop" при обрыве (что было перед ним),
      ev "drop_s" — что было у ученика перед обрывом (он присылает после перезвона: был ли офлайн, сменилась ли сеть).
      ev "rx_gap" {ms} (19.12; с 28.12 — до 6 с) — у ученика 2–6 с не было пакетов, но связь вернулась без перезвона.
+     ev "net_off" / "net_on" {ms} (30.12) — браузер преподавателя потерял / вернул интернет (ms — сколько был офлайн).
      Ученику — только своя подсказка на его языке (слабый интернет на отправку, устройство перегружено). Само снижение качества — как раньше (adaptOne). */
   const NT = {
     uk: { qS: "Учень", qMe: "Ви", up: "↑", dn: "↓", relay: "через посередника", bg: "вкладку згорнуто",
@@ -2273,6 +2274,10 @@
       if (S.call === c && (n1 <= n0 || !pc || /^(failed|closed|disconnected)$/.test(pc.connectionState || pc.iceConnectionState || ""))) lost(true, "net_chg_rx") }, 600) });
   }
   addEventListener("online", netChanged);
+  // 2026-12-30 (контроль связи 30.12: 3 долгих обрыва 276 + 418 + 90 с у Kate Livar и cmbjqxdn, в drop on:false — ваш браузер офлайн; 24.12 — то же, 76 с;
+  // когда интернет вернулся и сколько после этого шёл перезвон — не видно): только запись — преподаватель пишет в журнал net_off / net_on {ms}
+  addEventListener("offline", () => { NM.offAt = Date.now(); if (S.local && !S.ended) boxEv({ ev: "net_off" }) });
+  addEventListener("online", () => { if (NM.offAt && S.local && !S.ended) boxEv({ ev: "net_on", ms: Date.now() - NM.offAt }); NM.offAt = 0 });
   try { if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener("change", netChanged) } catch (e) { }
 
   /* язык сайта сменили в рамке (кнопка УКР/РУС) — подписи окна звонка тоже */

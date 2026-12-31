@@ -592,7 +592,7 @@
     const key = (btn.title || "") + "|" + btn.textContent;            // кнопки ободка перестраиваются — узнаём «ту же» кнопку по подписи
     if (!popEl.hidden && (popEl._b === btn || popEl._key === key)) return popHide();
     popEl._key = key; popEl.innerHTML = `<button type="button" class="sd-gm-popx" aria-label="${esc(RTX.close)}">✕</button><div class="sd-gm-popb">${html}</div>`; popEl.hidden = false; popEl._b = btn;
-    if (!popEl.parentNode) document.body.appendChild(popEl); popEl._w = wide || 340; popPlace(btn);
+    if (!popEl.parentNode) document.body.appendChild(popEl); popEl._w = wide || 360; popEl._dr = 0; if (RG.flat && window.sdDrawer) window.sdDrawer.skin(popEl, "r"); popPlace(btn); if (RG.flat && window.sdDrawer) window.sdDrawer.open(popEl, "r", popHide);
   }
   /* 22.12: варианты продолжения в вопросах к картинке (под 💡) — нажимают настоящую кнопку упражнения, поэтому выбор хранится и виден собеседнику */
   function picPick(g) {
@@ -605,29 +605,35 @@
     paint();
   }
   function popPlace(btn) {
-    if (RG.flat) { const w = Math.min(popEl._w || 340, Math.round((RG.xr - RG.xl) * .42)), y = RG.y0 + 10; Object.assign(popEl.style, { width: w + "px", maxHeight: Math.max(160, innerHeight - y - 10) + "px" }); popEl.style.left = RG.xr - w - 12 + "px"; popEl.style.top = Math.max(10, Math.min(y, innerHeight - popEl.offsetHeight - 10)) + "px"; popEl.querySelector(".sd-gm-popx").onclick = popHide; return dockLater() }
+    if (RG.flat) { popEl.style.width = Math.max(Math.min(300, RG.xr - RG.xl - 24), Math.min(popEl._w || 360, Math.round((RG.xr - RG.xl) * .48))) + "px"; return popDock(btn) }
     const r = btn.getBoundingClientRect(), w = Math.min(popEl._w || 340, innerWidth - 24); popEl.style.width = w + "px";
     let x = r.right + 12, y = r.top - 10; if (x + w > innerWidth - 10) x = r.left - w - 12; popEl.style.left = Math.max(10, x) + "px";
     popEl.style.top = Math.max(10, Math.min(innerHeight - popEl.offsetHeight - 10, y)) + "px";
     popEl.querySelector(".sd-gm-popx").onclick = popHide;
+  }
+  /* 30.12: панель — у правой полосы напротив своего значка, под гирляндой; лежит поверх упражнения. Перетащили — остаётся, куда поставили */
+  function popDock(btn) {
+    const r = btn && btn.isConnected ? btn.getBoundingClientRect() : null, y0 = RG.yc + 6; if (r && r.height) popEl._y = r.top + r.height / 2;
+    popEl.style.maxHeight = Math.max(160, innerHeight - y0 - 10) + "px"; popEl.querySelector(".sd-gm-popx").onclick = popHide; if (popEl._dr) return;
+    popEl.style.left = RG.xr - popEl.offsetWidth - 8 + "px"; popEl.style.top = Math.round(Math.max(Math.min(y0, innerHeight - popEl.offsetHeight - 10), Math.min(innerHeight - popEl.offsetHeight - 10, (popEl._y || 0) - 26))) + "px";
   }
   /* картинка под 💡 — в самое просторное свободное место (над заданием, под ним или сбоку от круга), чтобы вопросы оставались видны; окно можно перетащить */
   /* картинка под 💡 (13.12): только внутри круга — не заходит на ободок; место — над заданием или под ним (с учётом бусин и слов сцены),
      ширина по хорде круга на дальнем крае картинки; не хватает места — по центру круга поверх задания (вписанный прямоугольник) */
   function picPlace(g, rb) {
     const im = popEl.querySelector(".sd-gm-pic img,.sd-gm-pic svg"); if (!im) return popPlace(rb);
-    { const w = Math.min(560, Math.round((RG.xr - RG.xl) * .46)), y = RG.y0 + 10; popEl.style.width = w + "px"; im.style.maxHeight = Math.max(120, RG.y1 - y - 120) + "px"; popEl.style.maxHeight = Math.max(160, RG.y1 - y - 10) + "px"; popEl.style.left = RG.xr - popEl.offsetWidth - 12 + "px"; popEl.style.top = Math.max(10, Math.min(y, innerHeight - popEl.offsetHeight - 10)) + "px"; popEl.querySelector(".sd-gm-popx").onclick = popHide }
+    popEl.style.width = Math.min(560, Math.round((RG.xr - RG.xl) * .5)) + "px"; im.style.maxHeight = Math.max(120, RG.y1 - RG.yc - 126) + "px"; popDock(rb);
   }
   popEl.addEventListener("pointerdown", e => {
     if (e.button || e.target.closest("button,a,input,textarea,.ia-chip,[contenteditable]")) return; e.preventDefault();
-    const x0 = e.clientX - popEl.offsetLeft, y0 = e.clientY - popEl.offsetTop; popEl.classList.add("drag");
+    const x0 = e.clientX - popEl.offsetLeft, y0 = e.clientY - popEl.offsetTop; popEl.classList.add("drag"); popEl._dr = 1;
     const mv = ev => { popEl.style.left = Math.max(-popEl.offsetWidth + 60, Math.min(innerWidth - 60, ev.clientX - x0)) + "px"; popEl.style.top = Math.max(0, Math.min(innerHeight - 40, ev.clientY - y0)) + "px" };
     const up = () => { popEl.classList.remove("drag"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up) };
     addEventListener("pointermove", mv); addEventListener("pointerup", up);
   });
-  function popHide() { if (!popEl.hidden) dockLater(); popEl.hidden = true; popEl._b = null; popEl._key = ""; popEl._keep = false; bankOut() }
+  function popHide() { if (!popEl.hidden && window.sdDrawer) window.sdDrawer.ghost(popEl); popEl.hidden = true; popEl._b = null; popEl._key = ""; popEl._keep = false; bankOut() }
   document.addEventListener("pointerdown", e => { const g = G[cur];          // 💡 (popEl._keep) остаётся, пока не нажмут 💡 ещё раз или ✕
-    if (!popEl.hidden && !popEl._keep && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sds-t,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
+    if (!popEl.hidden && !popEl._keep && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sds-t,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck,.sd-gm-cmp") && !(g && g.el.contains(e.target))) popHide() }, true);
   /* 💡 рамка слов (12.12, просьба преподавателя): во всплывашке — настоящие слова рамки (слой interact.py: нажать слово, потом пропуск, или перетащить);
      вставленное слово само становится нужной формой из ключа (check.json), если это то же слово (Mathematikerin → Mathematikerinnen, einbringen → eingebracht). */
   let bankPh = null, bankEl = null;
@@ -1491,11 +1497,8 @@
   const rlN = document.createElement("div"); rlN.className = "sd-rl-nav"; const rlT = document.createElement("div"); rlT.className = "sd-rl-tools";
   const FLZ = g => !g || !g.fx ? [[1.5, 1.42, 1.34, 1.26, 1.18], 1.18] : [[1.8, 1.68, 1.56, 1.44, 1.34, 1.26], 1.26];
   function flatGeo() { const W = innerWidth, H = innerHeight, w = (window.sdRailGeo || {}).w || 0, top = IN_MEET ? ringTop() : +window.sdRingTopT || 0;      /* sdRingTopT — только для проверки (tools/test/rail_audit.py) */ const F = { W, H, x0: w, x1: W - w, xl: w, xr: W - w, y0: Math.min(top, Math.round(H * .7)), y1: H };
-    /* открытая подсказка (💡, ℹ️, таблица) не ложится на упражнение: оно сдвигается и встаёт рядом; места меньше 380 px — тогда поверх, как раньше */
-    [popEl.hidden || !popEl.isConnected ? null : popEl, document.querySelector(".sd-tp-pop")].forEach(e => { if (!e || !e.offsetWidth) return; const l = e.offsetLeft, r = l + e.offsetWidth, right = (l + r) / 2 > W / 2; if (right ? l - 14 - F.x0 >= 380 : F.x1 - r - 14 >= 380) { if (right) F.x1 = Math.min(F.x1, l - 8); else F.x0 = Math.max(F.x0, r + 8) } });
+    /* 30.12: открытые панели (💡, ℹ️, таблица) лежат поверх и упражнение не сдвигают (site.js sdDrawer) */
     return F }
-  const dockLater = () => { if (RG.on && RG.flat) ringLater(10, true, true) };
-  document.addEventListener("tp:pop", dockLater);
   /* разложить показанный кусок при масштабе z; вернуть высоту содержимого в px экрана */
   function flatLay(g, F, z) {
     const S_ = document.documentElement.style, w = F.x1 - F.x0, row = F.row, top = F.y0 + row;
@@ -1541,7 +1544,7 @@
       RG = { on: true, flat: 1, cx, cy, R: Math.round((F.y1 - top) / 2), Rx: Math.round((F.x1 - F.x0) / 2), x0: F.x0, x1: F.x1, xl: F.xl, xr: F.xr, y0: F.y0, yc: top, y1: F.y1, top: F.y0, z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: false, vk: 0 }; RG.Ro = RG.R; RG.Rox = RG.Rx; window.sdRing = RG;
       if (g) spotSet(cur, g.ck); navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
       { const s = `${cur}|${g && g.ck || 0}`; if (page._at !== s) { page._at = s; page.scrollTop = 0 } } dnEl.style.left = cx + "px"; dnEl.style.top = F.y1 - 26 + "px"; dnPaint();
-      if (g && !popEl.hidden && popEl._b && +popEl.style.maxHeight.replace("px", "") !== Math.max(160, F.y1 - F.y0 - 20)) popEl.querySelector(".sd-gm-pic") ? picPlace(g, popEl._b) : popPlace(popEl._b);      // окна видео потянули — подсказка остаётся под ними
+      if (g && !popEl.hidden && popEl._b) popEl.querySelector(".sd-gm-pic") ? picPlace(g, popEl._b) : popPlace(popEl._b);      // окна видео потянули — подсказка остаётся под ними
       if (first || !was.card || was.card !== RG.card || was.Rx !== RG.Rx || was.R !== RG.R || was.fx !== RG.fx || was.yc !== RG.yc) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } if (IN_MEET) try { window.parent.sdMeetSize && window.parent.sdMeetSize() } catch (e) { } }
     } finally { rgBusy = false }
   }
@@ -1630,6 +1633,11 @@
   let MENU = null;
   function menuOpen() {
     if (MENU) return menuClose();
+    if (RG.on && RG.flat && window.sdDrawer) {      // 30.12: между полосами — список в панели из-под значка, а не круг
+      const b = bar.querySelector(".sd-gm-cmp"), nd = Object.keys(S.done).filter(k => S.done[k] && +k < N).length;
+      popShow(b, `<b class="sd-gm-pt">${esc(partName || partNo)} · ${esc(T.of(nd, N))}</b><div class="sd-exl">${G.map((g, i) => `<button type="button" data-i="${i}"${i === cur ? ' class="cur" aria-current="true"' : ""}><span>${esc(g.emo)}</span><b>${esc(g.kind === "memo" || g.num === g.emo ? "" : g.num)}</b><span>${esc(g.name)}</span><i>${S.done[i] ? "✓" : ""}</i></button>`).join("")}</div>
+        <div class="sd-exa">${navNext ? `<a href="${esc(navNext.getAttribute("href"))}">${esc(txt(navNext))}</a>` : ""}<button type="button" class="sd-exs">${esc(T.sheet)}</button><a href="index.html">${esc(RTX.page)}</a><a href="../../index.html#mylessons">${esc(RTX.mine)}</a></div>`, 380);
+      if (popEl.hidden) return; popEl.querySelectorAll(".sd-exl button").forEach(x => x.onclick = () => { const i = +x.dataset.i; popHide(); if (i !== cur) go(i) }); popEl.querySelector(".sd-exs").onclick = () => { popHide(); setMode(false) }; return }
     const d = Object.keys(S.done).filter(k => S.done[k] && +k < N).length;
     const m = document.createElement("div"); m.className = "sd-gm-menu"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", T.menu);
     const vw = window.innerWidth, vh = window.innerHeight, small = vw < 640;
@@ -3061,7 +3069,7 @@
   document.addEventListener("sd:pace", () => { rimSync() });
   if (IN_MEET && /\/lessons\/[^/]+\/part\d\.html$/.test(location.pathname)) { let n = 0; const it = setInterval(() => {
     if (!(window.__gm.std && meetRole())) { if (++n > 60) clearInterval(it); return } clearInterval(it);
-    if (meetRole() !== "t") return; const s = document.createElement("script"); s.src = PBASE + "pace.js?v=3"; document.body.appendChild(s) }, 1000) }
+    if (meetRole() !== "t") return; const s = document.createElement("script"); s.src = PBASE + "pace.js?v=4"; document.body.appendChild(s) }, 1000) }
   /* 25.12: 📐 контролёр раскладки (lay.js) — на каждом экране; здесь — чем он управляет */
   window.__gm.lay = { on: () => ON && !busy && !rgBusy, busy: () => busy || rgBusy, card: () => G[cur] && G[cur].el, num: () => G[cur] ? String(G[cur].num || "") : "", page: () => (G[cur] && G[cur].ck) || 0,
     vid: () => { if (!RG.on || !vidIn() || vidK() < 0) return null; const [b, w] = vidC()[vidK()]; return { l: RG.cx - w / 2, r: RG.cx + w / 2, t: RG.cy - RG.R, b: b - 8 } },

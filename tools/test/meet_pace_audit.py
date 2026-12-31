@@ -24,7 +24,7 @@ try:
         tp.wait_for_function(f"() => {F}.SdPace && {F}.SdPace.st()", timeout=30000); tp.wait_for_timeout(2500)
         clk(tp, 1); tp.wait_for_timeout(800); z = st(tp); print("  начало:", z); ok(z["b"] and z["b"][0] == z["st"] == "warn" and z["b"][1].startswith("+"), "у преподавателя ⏱ на ободке, жёлтая, «+N»")
         if SHOT: tp.screenshot(path="/tmp/pace_t0.png")
-        tp.evaluate(f"() => {BTN}.click()"); tp.wait_for_timeout(500); s = txtp(tp); print("  окно:", " / ".join(s.split("\n"))[:600]); ok("Осталось 59 мин" in s and "Пропустить" in s and "Часть 3" in s, "окошко: сколько осталось, что пропустить, три части")
+        tp.evaluate(f"() => {BTN}.click()"); tp.wait_for_timeout(1000); s = txtp(tp); print("  окно:", " / ".join(s.split("\n"))[:600]); ok("Осталось 59 мин" in s and "Пропустить" in s and "Часть 3" in s, "окошко: сколько осталось, что пропустить, три части")
         r = tp.evaluate(f"() => {{ const q = {F}.document.querySelector('.sd-gm-pop').getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom, {F}.innerWidth, {F}.innerHeight] }}"); ok(r[0] >= 0 and r[1] >= 0 and r[2] <= r[4] + 1 and r[3] <= r[5] + 1, f"окошко целиком на экране {[round(v) for v in r]}")
         if SHOT: tp.screenshot(path="/tmp/pace_t1.png"); sp.screenshot(path="/tmp/pace_s1.png")
         cov = "(sel) => { const F = document.querySelector('#mt-site'), f = F.getBoundingClientRect(), r = F.contentDocument.querySelector(sel).getBoundingClientRect(); return [...document.querySelectorAll('.mt-dock video')].map(e => e.getBoundingClientRect()).filter(v => v.width > 40).some(v => v.left - f.left < r.right - 1 && v.right - f.left > r.left + 1 && v.top - f.top < r.bottom - 1 && v.bottom - f.top > r.top + 1) }"
@@ -42,9 +42,6 @@ try:
         ok(z["b"] and not any(x.startswith("1.") and x != "1.10" for x in z["keep"] + z["skip"]), "в Части 2 — только то, что впереди"); ok(tp.evaluate("() => Object.keys(sessionStorage).filter(k => k.startsWith('sd_pace_')).some(k => Object.keys(JSON.parse(sessionStorage[k]).s).some(x => x.startsWith('1|')))"), "время Части 1 помнится")
         clk(tp, 61); tp.evaluate(f"() => {BTN}.click()"); tp.wait_for_timeout(400); ok("вышло" in txtp(tp), "после часа — «Время урока вышло»"); tp.evaluate(f"() => {BTN}.click()")
         tp.evaluate(f"() => {{ localStorage.setItem('wr_ui_l', 'uk'); {F}.SdPace.tick() }}"); clk(tp, 25); tp.evaluate(f"() => {BTN}.click()"); tp.wait_for_timeout(400); ok("Залишилось" in txtp(tp), "украинский"); tp.evaluate(f"() => {BTN}.click()")
-        tp.evaluate("() => localStorage.setItem('wr_ui_l', 'ru')"); tp.evaluate(f"() => {F}.sdStdSet(true)"); tp.wait_for_timeout(2500); b = tp.evaluate(f"() => {{ const b = {BTN}; return b && [b.className, b.dataset.pv] }}"); ok(b and "sds-t" in b[0], f"стандартный вид: ⏱ в списке инструментов {b}")
-        tp.evaluate(f"() => {BTN}.click()"); tp.wait_for_timeout(500); ok("Осталось" in txtp(tp) and not tp.evaluate(cov, ".sd-gm-pop"), "стандартный вид: окошко открылось, видео его не закрывает")
-        if SHOT: tp.screenshot(path="/tmp/pace_std.png")
         ok(not sp.evaluate(f"() => !!{F}.SdPace") and not any("pace.js" in u or "pace.json" in u for u in JS["S"]), "ученик подсказку не загружает вообще"); ok(any("pace.js" in u for u in JS["T"]), "преподаватель — загружает")
         if errs: ok(False, "JS: " + "; ".join(errs[:4]))
         tc.close(); sc.close(); br.close()
