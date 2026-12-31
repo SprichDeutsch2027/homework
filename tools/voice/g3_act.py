@@ -8,10 +8,11 @@
 import json, os, sys, re, numpy as np, soundfile as sf, parselmouth
 E, lab, neu, lp, outp = sys.argv[1:6]; mins = float(sys.argv[6]) if len(sys.argv) > 6 else .70
 E = json.load(open(E)); L = {x[0]: x for x in json.load(open(lp))}
+# 31.12: \binterested — раньше «uninterested» засчитывалось как любопытство
 # направление по словам ремарки: (высота, размах, темп, громкость, подъём в конце)
 DIR = [(r"joy|thrill|bursting|delight|excited|cheerful|happy|proud|laugh|prais", (1, 1, .5, 1, 0)),
        (r"astonish|disbeliev|surprise", (1, 1.5, 0, .5, .5)),
-       (r"curious|impatient|eager|interested|question|asking", (.5, .5, .3, .3, 1)),
+       (r"curious|impatient|eager|\binterested|question|asking", (.5, .5, .3, .3, 1)),
        (r"sad|dejected|disappoint|insecure|worried|doubt|hesitant|quiet|tired|sleepy", (-1, -1, -1, -1, 0)),
        (r"frustrat|bitter|annoy", (0, 1, 0, 1, -.5)),
        (r"sympath|caring|concern|gentle|soft|reassur|encourag|warm|touched|relieved|grateful|nostalg|affection", (-.3, 0, -.7, -.5, 0))]
@@ -19,7 +20,7 @@ TEACH = os.environ.get("TEACH") == "1"
 if TEACH:
     DIR = [(r"angry", (.7, .5, 0, 1.5, 0)), (r"bored|flat|uninterested|unimpressed|frustrat|bitter|annoy", (0, -1.5, 0, 0, 0)),
            (r"joy|thrill|bursting|delight|excited|cheerful|happy|proud|laugh|prais", (.3, .3, .3, 1.5, 0)),
-           (r"astonish|disbeliev|surprise", (.7, 1, 0, .5, 1.5))] + [x for x in DIR if not re.search("joy|astonish|frustrat", x[0])]
+           (r"astonish|disbelie|surprise|jumps up", (.7, 1, 0, .5, 1.5))] + [x for x in DIR if not re.search("joy|astonish|frustrat", x[0])]
 _W = []
 def focus(f, text, word):      # насколько выделено главное слово: (пик над серединой фразы, пт) + (насколько голос после него ниже, пт, и тише, дБ / 2); None — слово не найдено
     from g3_focus import feats as wf, n
@@ -58,7 +59,7 @@ for k, x in L.items():
         z = feats(v["f"]) | {"tempo": v["tempo"]}; dv = np.array([z["f0"] - base["f0"], z["rng"] - base["rng"], (z["tempo"] - base["tempo"]) * 2, (z["loud"] - base["loud"]) / 2, z["rise"] - base["rise"]])
         sc = float(dv @ d); fo = focus(v["f"], v["text"], foc) if foc else None
         if foc: sc = .5 * sc + (fo - np.mean(fn) if fo is not None and fn else fo if fo is not None else -5)
-        h = re.sub(r"\bna ?ja\b", "naja", v["heard"].lower()); okw = v["wer"] == 0 or (re.sub(r"\bna ?ja\b", "naja", v["text"].lower()).replace("…", "").split() and v["wer"] <= .26 and "naja" in h)
+        h = re.sub(r"\bna ?ja\b", "naja", v["heard"].lower()); okw = v["wer"] == 0 or re.sub(r"\W", "", v["heard"].lower()) == re.sub(r"\W", "", v["text"].lower()) or (re.sub(r"\bna ?ja\b", "naja", v["text"].lower()).replace("…", "").split() and v["wer"] <= .26 and "naja" in h)
         ok = okw and v["spk"] >= (mins - .15 if v["dur"] < 1.5 else mins); R[kk] = dict(score=round(sc, 2), ok=ok, spk=round(v["spk"], 3), wer=v["wer"], d=[round(float(q), 2) for q in dv], **({"focus": fo, "focus0": round(float(np.mean(fn)), 2) if fn else None} if foc else {}))
         act.append((desc, sc))
         if ok and (best is None or sc > best[1]): best = (kk, sc)
