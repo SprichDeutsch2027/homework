@@ -1,7 +1,7 @@
 # Жители говорят между собой → bau_unter.py → stadt/t/{de,en}/unter.json (движок stadt/unter.js)
 # G id|кто A и B (m f -)  · a / b чувство|движение|реплика · ? слова, по которым узнаём вмешательство · = что говорит ученик · дальше a / b — ответ · ! слух, который ходит по городу потом · 0 — если ученик промолчал (a / b)
 @@ de
-G bohr|--
+G bohr|fm
 a |aufg|Sag mal, wo ist eigentlich meine Bohrmaschine?|Слухай, а де взагалі мій дриль?|Слушай, а где вообще моя дрель?
 b angst|kratz|Deine Bohrmaschine? Die hab ich dir doch längst zurückgebracht.|Твій дриль? Та його ж давно повернуто.|Твоя дрель? Так её же давно вернули.
 a aerger|nein|Hast du nicht. Seit Oktober liegt sie bei dir im Keller.|Ні. З жовтня він лежить у тебе в підвалі.|Нет. С октября она лежит у тебя в подвале.
@@ -23,7 +23,7 @@ a staunen|umseh|Kleber? Und nachts fallen mir die Klassiker auf den Kopf!|Кле
 b lachen|lach2|Goethe hat noch keinen erschlagen. Fast keinen.|Ґете ще нікого не вбив. Майже нікого.|Гёте ещё никого не убил. Почти никого.
 ! Ein Nachbar hat sein Regal geklebt. Drei Tage hat es gehalten.|Сусід приклеїв полицю. Три дні протрималася.|Сосед приклеил полку. Три дня продержалась.
 0 b |schulter|Na gut, ich schaue heute Abend mal nach. Versprochen.|Гаразд, увечері гляну. Обіцяю.|Ладно, вечером посмотрю. Обещаю.
-G rohr|--
+G rohr|mf
 a angst|zeig|Haben Sie gesehen? Da vorne steht die ganze Straße unter Wasser!|Ви бачили? Он там уся вулиця під водою!|Вы видели? Вон там вся улица под водой!
 b |denk|Rohrbruch. Bei dem Frost platzt jeden Winter eins.|Прорвало трубу. За такого морозу щозими якась лопає.|Трубу прорвало. В такой мороз каждую зиму какая-нибудь лопается.
 a aerger|wut|Und bei mir kommt nur noch braune Brühe aus dem Hahn.|А в мене з крана тече сама бура жижа.|А у меня из крана течёт одна бурая жижа.
@@ -45,7 +45,7 @@ b staunen|zeig|Ja, die tragen gerade Sandsäcke vor die Bäckerei. Jede Hand zä
 a freude|klatsch|Dann los, ich komme mit! Meine Schuhe sind eh schon nass.|Тоді ходімо, я з вами! Черевики все одно вже мокрі.|Тогда пошли, я с вами! Ботинки всё равно уже мокрые.
 ! Beim Rohrbruch haben Leute von der Straße die Bäckerei gerettet.|Коли прорвало трубу, перехожі врятували пекарню.|Когда прорвало трубу, прохожие спасли пекарню.
 0 b |umseh|Bis heute Abend bestimmt. Gehen Sie lieber hintenrum.|Певно, до вечора. Ідіть краще в обхід.|Наверное, до вечера. Идите лучше в обход.
-G streu|--
+G streu|fm
 a aerger|wut|Hier ist ja überhaupt nicht gestreut! Ich wäre fast hingefallen.|Тут же зовсім не посипано! Мало не впасти.|Здесь же совсем не посыпано! Чуть не упасть.
 b |schulter|Das ist nicht meine Seite. Mein Gehweg hört an der Laterne auf.|Це не моя ділянка. Мій тротуар закінчується біля ліхтаря.|Это не мой участок. Мой тротуар заканчивается у фонаря.
 a |zeig|Und wer streut dann das Stück dazwischen? Der Weihnachtsmann?|А хто тоді посипає шматок посередині? Дід Мороз?|А кто тогда посыпает кусок посередине? Дед Мороз?
@@ -66,7 +66,7 @@ a freude|bitte|Das ist aber lieb! Langsam, hier ist es wie auf der Eisbahn.|Як
 b |schulter|Na ja. Dann hole ich eben doch den Eimer.|Ну гаразд. Піду таки по відро.|Ну ладно. Схожу всё-таки за ведром.
 ! Neulich hat mir ein wildfremder Mensch über das Eis geholfen.|Нещодавно зовсім чужа людина перевела мене через лід.|Недавно совсем чужой человек перевёл меня через лёд.
 0 a |nein|Typisch. Alle schauen zu, und am Ende rutscht wieder einer aus.|Як завжди. Усі дивляться, а потім знов хтось послизнеться.|Как всегда. Все смотрят, а потом опять кто-нибудь поскользнётся.
-G eisbahn|--
+G eisbahn|mf
 a freude|aufg|Am Donnerstag stimmt der Stadtrat ab. Eisbahn oder neuer Spielplatz!|У четвер міськрада голосує. Каток чи новий майданчик!|В четверг городской совет голосует. Каток или новая площадка!
 b |denk|Spielplatz, ganz klar. Eine Eisbahn hat man drei Monate, dann ist sie Matsch.|Майданчик, звісно. Каток на три місяці, а потім каша.|Площадка, конечно. Каток на три месяца, а потом каша.
 a |nein|Aber eine Eisbahn bringt Leute in die Stadt. Und Umsatz!|Зате каток приводить людей у місто. І гроші!|Зато каток приводит людей в город. И деньги!
@@ -88,7 +88,7 @@ a staunen|aufg|Moment. Das ist so einfach, dass im Rat keiner darauf kommt.|Ст
 b |ja|Kommen Sie am Donnerstag mit! Jeder darf zwei Minuten reden.|Приходьте в четвер! Кожному дають дві хвилини.|Приходите в четверг! Каждому дают две минуты.
 ! Irgendjemand hatte die Idee mit Eisbahn und Spielplatz in einem. Genial!|Хтось придумав каток і майданчик в одному. Геніально!|Кто-то придумал каток и площадку в одном. Гениально!
 0 a |schulter|Egal. Am Ende bauen sie sowieso einen Parkplatz.|Байдуже. Зрештою все одно зроблять парковку.|Неважно. В итоге всё равно сделают парковку.
-G klempner|--
+G klempner|fm
 a wut|wut|Zwischen acht und zwölf, hat der Klempner gesagt. Jetzt ist es halb vier!|Між восьмою і дванадцятою, сказав сантехнік. А вже пів на четверту!|Между восемью и двенадцатью, сказал сантехник. А уже половина четвёртого!
 b |lach3|Welches Jahr hat er denn gesagt?|А який рік він назвав?|А какой год он назвал?
 a |nein|Nicht lustig. Unter der Spüle steht ein Eimer, und der ist gleich voll.|Не смішно. Під мийкою стоїть відро, і воно от-от повне.|Не смешно. Под раковиной стоит ведро, и оно вот-вот полное.
@@ -110,7 +110,7 @@ a freude|telefon|Einen Klempner, der kommt? Den heirate ich!|Сантехнік,
 b lachen|lach1|Schreib dir die Nummer gleich zweimal auf.|Запиши номер одразу двічі.|Запиши номер сразу дважды.
 ! Es gibt einen Klempner, der pünktlich kommt. Die Nummer wird gehandelt wie Gold.|Є сантехнік, який приходить вчасно. Його номер цінують, мов золото.|Есть сантехник, который приходит вовремя. Его номер ценят как золото.
 0 b |schulter|Komm, wir trinken einen Kaffee. Genau dann klingelt er.|Ходімо на каву. Саме тоді він і подзвонить.|Пойдём выпьем кофе. Именно тогда он и позвонит.
-G musik|--
+G musik|mf
 a aerger|wut|Gestern um Mitternacht: Schlagzeug! Sie wissen schon, wer.|Учора опівночі: барабани! Ви ж знаєте хто.|Вчера в полночь: барабаны! Вы же знаете кто.
 b angst|kratz|Ach, das war so laut? Das war … also, das war mein Sohn.|Ой, так гучно було? Це… ну, це був мій син.|Ой, так громко было? Это был… ну, это был мой сын.
 a staunen|umseh|Ihr Sohn! Und der übt immer, wenn ich gerade einschlafe.|Ваш син! І займається саме тоді, коли я засинаю.|Ваш сын! И занимается именно тогда, когда я засыпаю.
@@ -131,7 +131,7 @@ a gruebeln|denk|Wenn ich ehrlich bin: Der Rhythmus war gar nicht schlecht.|Як�
 b freude|klatsch|Dann kommen Sie zur Generalprobe! Es gibt Kuchen.|Тоді приходьте на генеральну репетицію! Буде пиріг.|Тогда приходите на генеральную репетицию! Будет пирог.
 ! Der Trommler von oben gibt ein kleines Konzert. Mit Kuchen!|Барабанщик згори дає маленький концерт. З пирогом!|Барабанщик сверху даёт маленький концерт. С пирогом!
 0 a |nein|Prüfung hin oder her: Nach zehn ist Nachtruhe!|Іспит чи ні, а після десятої тиша!|Экзамен или нет, а после десяти тишина!
-G farbe|--
+G farbe|fm
 a freude|zeig|Schau, ich hab die Farbe fürs Wohnzimmer! Petrol!|Дивись, у мене фарба для вітальні! Петроль!|Смотри, у меня краска для гостиной! Петроль!
 b staunen|kratz|Alle vier Wände? Das wird wie in einem U-Boot.|Усі чотири стіни? Буде як у підводному човні.|Все четыре стены? Будет как в подводной лодке.
 a aerger|nein|Das ist modern! Der Verkäufer war begeistert.|Це сучасно! Продавець був у захваті.|Это современно! Продавец был в восторге.
@@ -152,7 +152,7 @@ a freude|jubel|Samstag um zehn! Es gibt Pizza und alte T-Shirts für alle.|Су�
 b lachen|lach2|Wer Hilfe anbietet, ist sofort im Team. So läuft das hier.|Хто пропонує допомогу, той одразу в команді. Тут так.|Кто предлагает помощь, тот сразу в команде. Здесь так.
 ! Am Samstag streichen wir zu viert ein Wohnzimmer. Einer kam einfach von der Straße dazu!|У суботу вчотирьох фарбуємо вітальню. Хтось просто з вулиці приєднався!|В субботу вчетвером красим гостиную. Кто-то просто с улицы присоединился!
 0 b |schulter|Na gut, deine Wände, dein U-Boot.|Гаразд, твої стіни, твій підводний човен.|Ладно, твои стены, твоя подводная лодка.
-G paket|--
+G paket|mf
 a |umseh|Haben Sie zufällig ein Paket für mich angenommen? So groß ungefähr.|Ви часом не приймали для мене посилки? Десь отакої.|Вы случайно не принимали для меня посылку? Примерно такую.
 b |denk|Eins? Bei mir im Flur stehen elf. Ich komme kaum noch zur Tür.|Одну? У мене в коридорі одинадцять. Ледь дістаюся до дверей.|Одну? У меня в коридоре одиннадцать. Еле добираюсь до двери.
 a staunen|staub|Elf? Sind Sie jetzt die Post?|Одинадцять? Ви тепер пошта?|Одиннадцать? Вы теперь почта?
@@ -173,7 +173,7 @@ b freude|klatsch|Sie sind ein Engel! Der vierte Stock hat leider keinen Aufzug.|
 a |ja|Ich nehme die schweren. Gut, die mittelschweren.|Я візьму важкі. Ну, середньої ваги.|Я возьму тяжёлые. Ну, средней тяжести.
 ! Bei uns hat ein Unbekannter elf Pakete durchs ganze Haus getragen.|У нас хтось незнайомий розніс одинадцять посилок по всьому будинку.|У нас кто-то незнакомый разнёс одиннадцать посылок по всему дому.
 0 a |bitte|Ich komme gleich vorbei. Und danke fürs Annehmen!|Зараз зайду. І дякую, що прийняли!|Сейчас зайду. И спасибо, что приняли!
-G spaet|--
+G spaet|fm
 a aerger|wart|Da bist du ja! Eine halbe Stunde stehe ich hier in der Kälte.|Нарешті ти тут! Пів години стою на морозі.|Наконец-то ты здесь! Полчаса стою на морозе.
 b angst|bitte|Es tut mir so leid! Die Bahn kam nicht, und dann war der Akku leer.|Мені так прикро! Трамвай не їхав, а потім сіла батарея.|Мне так жаль! Трамвай не шёл, а потом села батарея.
 a |nein|Beim letzten Mal war es der Hund, davor der Wecker.|Минулого разу був собака, перед тим будильник.|В прошлый раз была собака, до этого будильник.
@@ -194,7 +194,7 @@ a |zeig|Danke! Genau das sage ich seit Jahren.|Дякую! Саме це я й �
 b trauer|bitte|Ihr habt ja recht. Nächstes Mal stelle ich drei Wecker.|Ви маєте рацію. Наступного разу поставлю три будильники.|Вы правы. В следующий раз поставлю три будильника.
 ! Seit ihm mal jemand die Meinung gesagt hat, kommt er immer zu früh.|Відколи йому сказали правду, він завжди приходить зарано.|С тех пор как ему сказали правду, он всегда приходит слишком рано.
 0 a |schulter|Komm jetzt, der Film fängt gleich an. Wir streiten später.|Ходімо, фільм от-от почнеться. Посваримося потім.|Пойдём, фильм вот-вот начнётся. Поссоримся потом.
-G azubi|-m
+G azubi|fm
 a muehe|kratz|Chef, ich hab die Schrauben geholt. Alle, die sie hatten.|Шефе, шурупи тут. Усі, які були.|Шеф, шурупы на месте. Все, какие были.
 b staunen|umseh|Ich hatte gesagt: zehn Stück. Das sind zehn Kilo!|Було ж сказано: десять штук. А тут десять кіло!|Было же сказано: десять штук. А тут десять кило!
 a angst|nervoes|Am Telefon hat es so geknackt. Und unser Transporter ist jetzt zu tief.|У телефоні так тріщало. А наш фургон тепер осів.|В телефоне так трещало. А наш фургон теперь просел.
@@ -216,7 +216,7 @@ a freude|jubel|Verstanden! Eine Plane, nicht zehn.|Зрозуміло! Один 
 ! Kurz vor dem Schnee haben sie das Dach noch mit einer Plane gerettet.|Перед самим снігом дах таки врятували брезентом.|Перед самым снегом крышу всё-таки спасли брезентом.
 0 b muehe|schulter|Einsteigen. Zehn Schrauben kommen aufs Dach, der Rest in deinen Spind.|Сідай. Десять шурупів на дах, решту — у твою шафку.|Садись. Десять шурупов на крышу, остальное — в твой шкафчик.
 @@ en
-G bohr|--
+G bohr|fm
 a |aufg|Hey, whatever happened to my drill?|Слухай, а куди подівся мій дриль?|Слушай, а куда делась моя дрель?
 b angst|kratz|Your drill? I gave that back ages ago.|Твій дриль? Та його ж давно повернуто.|Твоя дрель? Так её же давно вернули.
 a aerger|nein|No, you didn't. It's been in your garage since October.|Ні. З жовтня він у твоєму гаражі.|Нет. С октября она в твоём гараже.
@@ -238,7 +238,7 @@ a staunen|umseh|Strips? And have Shakespeare land on my head at night?|Смуж�
 b lachen|lach2|Shakespeare never hurt anybody. Well, almost nobody.|Шекспір ще нікому не нашкодив. Ну, майже нікому.|Шекспир ещё никому не навредил. Ну, почти никому.
 ! My neighbor stuck his shelf up with tape. It lasted three days.|Сусід приклеїв полицю стрічкою. Три дні протрималася.|Сосед приклеил полку лентой. Три дня продержалась.
 0 b |schulter|All right, all right. I'll take a look tonight. Promise.|Гаразд, гаразд. Увечері гляну. Обіцяю.|Ладно, ладно. Вечером посмотрю. Обещаю.
-G rohr|--
+G rohr|mf
 a angst|zeig|Did you see that? The whole street's under water!|Ви бачили? Уся вулиця під водою!|Вы видели? Вся улица под водой!
 b |denk|Water main break. Happens every time it gets this cold.|Прорвало водогін. Щоразу, коли так холодно.|Прорвало водопровод. Каждый раз, когда так холодно.
 a aerger|wut|And all I get from the faucet is brown gunk.|А в мене з крана тече сама бура жижа.|А у меня из крана течёт одна бурая жижа.
@@ -260,7 +260,7 @@ b staunen|zeig|Yeah, they're stacking sandbags outside the bakery. They need eve
 a freude|klatsch|Let's go, I'm coming, too! My shoes are soaked already.|Ходімо, я з вами! Черевики все одно мокрі.|Пошли, я с вами! Ботинки всё равно мокрые.
 ! People just walked in off the street and saved the bakery from the flood.|Люди просто з вулиці врятували пекарню від потопу.|Люди просто с улицы спасли пекарню от потопа.
 0 b |umseh|Till tonight, I bet. You'd better go around the block.|Певно, до вечора. Краще обійдіть квартал.|Наверное, до вечера. Лучше обойдите квартал.
-G streu|--
+G streu|fm
 a aerger|wut|Nobody salted this sidewalk! I almost broke my neck.|Ніхто не посипав тротуар! Так і шию зламати можна.|Никто не посыпал тротуар! Так и шею сломать можно.
 b |schulter|That's not my side. My sidewalk ends at the lamppost.|Це не моя ділянка. Мій тротуар до ліхтаря.|Это не мой участок. Мой тротуар до фонаря.
 a |zeig|So who does the part in between? Santa?|А хто тоді робить шматок посередині? Санта?|А кто тогда делает кусок посередине? Санта?
@@ -281,7 +281,7 @@ a freude|bitte|Aren't you sweet! Slowly, it's a skating rink out here.|Яка л
 b |schulter|Fine. I'll go get the bucket.|Гаразд. Піду по відро.|Ладно. Схожу за ведром.
 ! A complete stranger helped me across the ice the other day.|Нещодавно зовсім чужа людина перевела мене через лід.|Недавно совсем чужой человек перевёл меня через лёд.
 0 a |nein|Typical. Everybody watches, and then somebody slips again.|Як завжди. Усі дивляться, а потім знов хтось послизнеться.|Как всегда. Все смотрят, а потом опять кто-нибудь поскользнётся.
-G eisbahn|--
+G eisbahn|mf
 a freude|aufg|City council votes on Thursday. Ice rink or a new playground!|Міськрада голосує в четвер. Каток чи новий майданчик!|Городской совет голосует в четверг. Каток или новая площадка!
 b |denk|Playground, hands down. A rink's good for three months, then it's slush.|Майданчик, без питань. Каток на три місяці, а потім каша.|Площадка, без вопросов. Каток на три месяца, а потом каша.
 a |nein|But a rink brings people downtown. That's money!|Зате каток приводить людей у центр. А це гроші!|Зато каток приводит людей в центр. А это деньги!
@@ -303,7 +303,7 @@ a staunen|aufg|Hold on. That's so simple, nobody on the council will think of it
 b |ja|Come on Thursday! Everybody gets two minutes at the mic.|Приходьте в четвер! Кожному дають дві хвилини біля мікрофона.|Приходите в четверг! Каждому дают две минуты у микрофона.
 ! Somebody came up with a rink and a playground in one. Genius!|Хтось придумав каток і майданчик в одному. Геніально!|Кто-то придумал каток и площадку в одном. Гениально!
 0 a |schulter|Whatever. They'll end up building a parking lot.|Байдуже. Зрештою збудують парковку.|Неважно. В итоге построят парковку.
-G klempner|--
+G klempner|fm
 a wut|wut|Between eight and noon, the plumber said. It's three thirty!|Між восьмою і полуднем, сказав сантехнік. А вже пів на четверту!|Между восемью и полуднем, сказал сантехник. А уже половина четвёртого!
 b |lach3|Did he say which year?|А рік він назвав?|А год он назвал?
 a |nein|Not funny. There's a bucket under my sink, and it's almost full.|Не смішно. Під мийкою відро, і воно майже повне.|Не смешно. Под раковиной ведро, и оно почти полное.
@@ -325,7 +325,7 @@ a freude|telefon|A plumber who shows up? I'll marry him!|Сантехнік, я�
 b lachen|lach1|Better write that number down twice.|Краще запиши цей номер двічі.|Лучше запиши этот номер дважды.
 ! There's a plumber in town who's on time. People trade his number like gold.|У місті є сантехнік, який приходить вчасно. Його номер цінують, мов золото.|В городе есть сантехник, который приходит вовремя. Его номер ценят как золото.
 0 b |schulter|Come on, let's grab a coffee. That's when he'll call.|Ходімо на каву. Саме тоді він і подзвонить.|Пойдём за кофе. Именно тогда он и позвонит.
-G musik|--
+G musik|mf
 a aerger|wut|Midnight last night: drums! And you know who.|Учора опівночі: барабани! Самі знаєте хто.|Вчера в полночь: барабаны! Сами знаете кто.
 b angst|kratz|Oh, was it that loud? That was, uh … that was my son.|Ой, так гучно було? Це був… е-е… мій син.|Ой, так громко было? Это был… э-э… мой сын.
 a staunen|umseh|Your son! He always starts right when I'm falling asleep.|Ваш син! Він завжди починає, коли я засинаю.|Ваш сын! Он всегда начинает, когда я засыпаю.
@@ -346,7 +346,7 @@ a gruebeln|denk|To be honest, the beat wasn't half bad.|Якщо чесно, р�
 b freude|klatsch|Then come to the dress rehearsal! There'll be pie.|Тоді приходьте на генеральну репетицію! Буде пиріг.|Тогда приходите на генеральную репетицию! Будет пирог.
 ! The drummer upstairs is giving a little concert. With pie!|Барабанщик згори дає маленький концерт. З пирогом!|Барабанщик сверху даёт маленький концерт. С пирогом!
 0 a |nein|Audition or not, after ten it's quiet time!|Прослуховування чи ні, а після десятої тиша!|Прослушивание или нет, а после десяти тишина!
-G farbe|--
+G farbe|fm
 a freude|zeig|Look, I got the paint for the living room! It's teal!|Дивись, купую фарбу для вітальні! Бірюза з зеленню!|Смотри, вот краска для гостиной! Сине-зелёная!
 b staunen|kratz|All four walls? It'll look like a submarine.|Усі чотири стіни? Буде як у підводному човні.|Все четыре стены? Будет как в подводной лодке.
 a aerger|nein|It's modern! The guy at the store loved it.|Це сучасно! Продавець був у захваті.|Это современно! Продавец был в восторге.
@@ -367,7 +367,7 @@ a freude|jubel|Saturday at ten! There's pizza and old T-shirts for everybody.|С
 b lachen|lach2|Offer to help and you're on the team. That's how it works here.|Хто пропонує допомогу, той уже в команді. Тут так.|Кто предлагает помощь, тот уже в команде. Здесь так.
 ! Four of us are painting a living room on Saturday. One just walked up off the street!|У суботу вчотирьох фарбуємо вітальню. Хтось просто з вулиці приєднався!|В субботу вчетвером красим гостиную. Кто-то просто с улицы присоединился!
 0 b |schulter|All right. Your walls, your submarine.|Гаразд. Твої стіни, твій підводний човен.|Ладно. Твои стены, твоя подводная лодка.
-G paket|--
+G paket|mf
 a |umseh|You didn't happen to grab a package for me, did you? About this big.|Ви часом не забирали моєї посилки? Десь отакої.|Вы случайно не забирали мою посылку? Примерно такую.
 b |denk|One? I've got eleven in my hallway. I can barely get to the door.|Одну? У мене в коридорі одинадцять. Ледь дістаюся до дверей.|Одну? У меня в коридоре одиннадцать. Еле добираюсь до двери.
 a staunen|staub|Eleven? What are you, the post office?|Одинадцять? Ви що, пошта?|Одиннадцать? Вы что, почта?
@@ -388,7 +388,7 @@ b freude|klatsch|You're an angel! The fourth floor has no elevator, though.|Ви
 a |ja|I'll take the heavy ones. Okay, the medium ones.|Я візьму важкі. Ну добре, середні.|Я возьму тяжёлые. Ну ладно, средние.
 ! Some stranger carried eleven packages all over our building.|Хтось незнайомий розніс одинадцять посилок по всьому нашому будинку.|Кто-то незнакомый разнёс одиннадцать посылок по всему нашему дому.
 0 a |bitte|I'll be right over. And thanks for taking it in!|Зараз зайду. І дякую, що прийняли!|Сейчас зайду. И спасибо, что приняли!
-G spaet|--
+G spaet|fm
 a aerger|wart|There you are! I've been freezing here for half an hour.|Нарешті! Пів години мерзну тут.|Наконец-то! Полчаса мёрзну тут.
 b angst|bitte|I'm so sorry! The streetcar never came, and then my phone died.|Мені так прикро! Трамвай не приїхав, а потім сів телефон.|Мне так жаль! Трамвай не пришёл, а потом сел телефон.
 a |nein|Last time it was the dog. Before that, the alarm clock.|Минулого разу був собака. Перед тим будильник.|В прошлый раз была собака. До этого будильник.
@@ -409,7 +409,7 @@ a |zeig|Thank you! That's what I've been saying for years.|Дякую! Саме 
 b trauer|bitte|You're both right. Next time I'm setting three alarms.|Ви обоє маєте рацію. Наступного разу поставлю три будильники.|Вы оба правы. В следующий раз поставлю три будильника.
 ! Ever since somebody told him off, he shows up early every time.|Відколи йому сказали правду, він завжди приходить раніше.|С тех пор как ему сказали правду, он всегда приходит раньше.
 0 a |schulter|Come on, the movie's about to start. We'll fight later.|Ходімо, фільм от-от почнеться. Посваримося потім.|Пойдём, фильм вот-вот начнётся. Поссоримся потом.
-G azubi|-m
+G azubi|fm
 a muehe|kratz|Boss, I got the screws. All the ones they had.|Шефе, шурупи тут. Усі, які були.|Шеф, шурупы здесь. Все, какие были.
 b staunen|umseh|I said ten screws. That's twenty pounds!|Було сказано: десять шурупів. А тут десять кіло!|Было сказано: десять шурупов. А тут десять кило!
 a angst|nervoes|The line was really bad. And now the van's kind of sagging.|Зв’язок був поганий. А фургон тепер трохи осів.|Связь была плохая. А фургон теперь немного просел.
