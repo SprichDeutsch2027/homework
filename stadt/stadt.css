@@ -262,3 +262,10 @@ body.kartob #unten{top:max(66px,calc(54px + env(safe-area-inset-top)));bottom:au
 @media(max-width:760px){.fz textarea{font-size:17px}.fk{gap:6px}.fk button{font-size:15px;padding:7px 10px}.fk .um{min-width:34px;padding:7px 0}}
 @media(max-height:480px){.fk .um~*,.fh li+li+li{display:none}.fm{margin-top:7px;padding-top:7px}}
 .satzw:has(.frk) .rei{display:none}
+/* дело недели */
+#heftk{position:fixed;z-index:12;right:14px;top:72px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .3s}#heftk svg,.tippk svg,.erg h2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#heftk.neu{animation:heft .8s;color:var(--g)}@keyframes heft{30%{transform:scale(1.35) rotate(-8deg)}60%{transform:scale(.95) rotate(5deg)}}
+.tippk:has(svg){display:flex;align-items:center;gap:8px}.erg h2 svg{vertical-align:-3px;margin-right:9px;color:var(--g)}
+.heft .hl{overflow:auto;display:grid;gap:12px;padding-right:4px}.heft .hl div{padding:12px 15px;border-radius:16px;background:rgba(255,255,255,.08)}.heft .hl b{color:var(--g);font-size:16px}.heft .hl p{margin:5px 0 1px;font-size:17px;font-weight:600;line-height:1.35}.heft .hl small{font-size:14.500px;opacity:.75}.heft .zg{border-left:3px solid var(--g)}.heft .lr{opacity:.7}
+.ant.spur button{display:grid;gap:2px;text-align:left;justify-items:start}.ant.spur button b{font-size:14.500px;color:#8A5A0B}.ant.spur button span{font-size:17px;line-height:1.3}.ant.spur button.ja b,.ant.spur button.nein b{color:inherit}
+.zitat{font-style:normal}.satz .zt{display:block;font-style:normal;margin-top:8px;padding-left:10px;border-left:2px solid var(--g);font-size:15px;line-height:1.4;opacity:.85}.zitat:before{content:"„";position:absolute;left:10px;top:-6px;font-size:44px;line-height:1;color:var(--g);opacity:.6}
+.tun a{position:relative}.tun em.neu{position:absolute;right:9px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(255,200,90,.3)}

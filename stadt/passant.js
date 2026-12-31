@@ -1,10 +1,10 @@
 // Поговорить с любым прохожим: коснулся человека — он останавливается. Познакомиться (4 вопроса ученик собирает сам), спросить дорогу (путь потом светится на земле), поболтать на тему.
 // Кого знаешь — тот узнаёт тебя. Память: localStorage st_bek {de|en:{модель:[встреч,'BLHT']}}. Тексты: tools/stadt/passanten.txt → bau_passant.py.
-import{besuch}from'./besuch.js?v=31';
+import{besuch}from'./besuch.js?v=32';
 const K='st_bek',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}};
 export function passant(X){
   const{el,esc,tr,ui,St,G,misch,ping,pause,redet,leer,unten}=X,ueW=a=>a[ui==='ru'?2:1]||'',DAT={};let BE=null,ziel=null;const zug=(k,L)=>{const o=les(),n=(o['_'+k]||0)%L.length;o['_'+k]=n+1;localStorage.setItem(K,JSON.stringify(o));return L[n]};
-  const daten=async()=>DAT[X.TL]??=await fetch(`stadt/t/${X.TL}/passant.json?v=31`).then(r=>r.json()),kennt=()=>Object.values(les()[X.TL]||{}).filter(a=>[...'BLHT'].every(k=>a[1]?.includes(k))).length;
+  const daten=async()=>DAT[X.TL]??=await fetch(`stadt/t/${X.TL}/passant.json?v=32`).then(r=>r.json()),kennt=()=>Object.values(les()[X.TL]||{}).filter(a=>[...'BLHT'].every(k=>a[1]?.includes(k))).length;
   const IK={E:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',B:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',L:'M3.500 11.500 12 4l8.500 7.500M6 10v10h12V10',H:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',T:'M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z',O:'M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',R:'M4 5h16v11H10l-4 4v-4H4z',W:'M9 5H5v14h4M14 8l4 4-4 4M18 12H9'},ic=k=>`<svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg>`;
   const NM=()=>({B:tr('Про роботу','О работе'),L:tr('Чи давно тут','Давно ли здесь'),H:tr('Плани на сьогодні','Планы на сегодня'),T:tr('Улюблене місце','Любимое место')});
   // куда идти, если смотреть глазами ученика
@@ -12,7 +12,7 @@ export function passant(X){
   /* разговор: p — человек, VI — улица; вернёт 1, если всё закончено как надо */
   async function rede(p,me,VI,treffen){const D=await daten(),P=D.P[p.wer];if(!P||me!==X.lauf)return 0;BE??=besuch(X);const RD=await BE.daten();if(me!==X.lauf)return 0;p.name=P.n;if(!await treffen(p,me))return 0;const o0=les(),alt=o0[X.TL]?.[p.wer]||[0,''],voll=s=>[...'BLHT'].every(k=>(s||'').includes(k));let du=P.du||alt[1].includes('D')?'du':'sie';const merk=(n,q)=>{const o=les(),a=(o[X.TL]??={})[p.wer]||[0,''];o[X.TL][p.wer]=[a[0]+n,a[1]+(q&&!a[1].includes(q)?q:''),a[2]||0];localStorage.setItem(K,JSON.stringify(o));return o[X.TL][p.wer]};
     merk(1);p.laune=.8;p.spiel('wink',{mal:1});await redet(p,alt[1].includes('D')?zug('n',D.D.n):alt[0]?P.N:P.G);if(me!==X.lauf)return 0;await pause(350);
-    const v=/female/.test(p.wer)?'f':'m',da=new Set;let news=alt[0]?P.E?.[alt[2]||0]:null;let n=0,wegDa=0;const thema=()=>{const A=X.ALLE.filter(x=>RD.t[x[0]]?.v===v&&!da.has(x[0])),f=A.filter(x=>X.W.fertig(x[0]));return misch(f.length?f:A.slice(0,30))[0]};
+    if(alt[0]&&await BE.erinnere(p,me)===null)return 0;const v=/female/.test(p.wer)?'f':'m',da=new Set;let news=alt[0]?P.E?.[alt[2]||0]:null;let n=0,wegDa=0;const thema=()=>{const A=X.ALLE.filter(x=>RD.t[x[0]]?.v===v&&!da.has(x[0])),f=A.filter(x=>X.W.fertig(x[0]));return misch(f.length?f:A.slice(0,30))[0]};
     for(;;){const q=[...'BLHT'].filter(k=>!(les()[X.TL]?.[p.wer]?.[1]||'').includes(k)&&!da.has(k)),t=du==='du'||!D.D||voll(les()[X.TL]?.[p.wer]?.[1])?thema():null,L=[];for(const k of q.slice(0,2))L.push([k,NM()[k]]);if(news)L.unshift(['E',tr('Що нового?','Что нового?')]);if(!wegDa)L.push(['O',tr('Спитати дорогу','Спросить дорогу')]);if(t)L.push(['R',`${tr('Поговорити','Поболтать')}: <span lang="${X.TL}">${esc(t[1].split(':')[0])}</span>`]);
       let w;if(n>4)w='W';else{leer();w=await new Promise(ok=>{const b=X.wahl([...L,['W',tr('Попрощатися','Попрощаться')]].map(([k,h])=>({ok:k!=='W',h:`${ic(k)}<span>${h}</span>`,f:e=>{if(b.classList.contains('fest'))return;b.classList.add('fest');e.className='ja';ping();setTimeout(()=>ok(k),260)}})),'tunw')})}
       if(me!==X.lauf)return 0;leer();n++;
