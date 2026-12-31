@@ -1,0 +1,382 @@
+{
+ "r23_de_lilli": {
+  "line": {
+   "n": 40,
+   "ok": 38,
+   "spk": 0.727,
+   "f0": 282,
+   "rng": 9.7,
+   "tempo": 4.38,
+   "front": 10.7
+  },
+  "none": {
+   "n": 20,
+   "ok": 19,
+   "spk": 0.798,
+   "f0": 252,
+   "rng": 8.9,
+   "tempo": 4.62,
+   "front": 13.0
+  },
+  "sel": {
+   "de_t6_00": {
+    "take": "de_t6_00__7",
+    "score": 9.05,
+    "heard": "Oma, wer ist das Baby hier?",
+    "spk": 0.736
+   },
+   "de_t6_02": {
+    "take": "de_t6_02__0",
+    "score": 12.63,
+    "heard": "Und wer ist das?",
+    "spk": 0.73
+   },
+   "de_t6_04": {
+    "take": "de_t6_04__2",
+    "score": -3.29,
+    "heard": "Tante Lisa, hat sie Kinder?",
+    "spk": 0.73
+   },
+   "de_t6_06": {
+    "take": "de_t6_06__1",
+    "score": 2.89,
+    "heard": "Und du, Oma, hast du Geschwister?",
+    "spk": 0.841
+   },
+   "de_t6_08": {
+    "take": "de_t6_08__6",
+    "score": 16.85,
+    "heard": "Toll! Meine Familie ist groß.",
+    "spk": 0.733
+   }
+  },
+  "sel_ok": 5,
+  "acted": 4,
+  "mean_shift": 2.575
+ },
+ "r23_en_gisela": {
+  "line": {
+   "n": 40,
+   "ok": 34,
+   "spk": 0.731,
+   "f0": 177,
+   "rng": 15.6,
+   "tempo": 4.64,
+   "front": 13.4
+  },
+  "none": {
+   "n": 20,
+   "ok": 18,
+   "spk": 0.751,
+   "f0": 182,
+   "rng": 15.3,
+   "tempo": 5.02,
+   "front": 14.3
+  },
+  "sel": {
+   "en_t6_01": {
+    "take": "en_t6_01__4",
+    "score": 1.14,
+    "heard": "That's your mother, Jana, as a baby.",
+    "spk": 0.797
+   },
+   "en_t6_03": {
+    "take": "en_t6_03__0",
+    "score": -1.05,
+    "heard": "That's Lisa, her sister.",
+    "spk": 0.784
+   },
+   "en_t6_05": {
+    "take": "en_t6_05__1",
+    "score": 3.4,
+    "heard": "No, she doesn't have children. She's single.",
+    "spk": 0.788
+   },
+   "en_t6_07": {
+    "take": "en_t6_07__6",
+    "score": 0.22,
+    "heard": "Yes, two brothers, they live in Hamburg.",
+    "spk": 0.829
+   },
+   "en_t6_09": {
+    "take": "en_t6_09__1",
+    "score": 0.39,
+    "heard": "Yes, and your poster is great.",
+    "spk": 0.717
+   }
+  },
+  "sel_ok": 5,
+  "acted": 4,
+  "mean_shift": 0.293
+ },
+ "r23_en_lilli": {
+  "line": {
+   "n": 40,
+   "ok": 39,
+   "spk": 0.638,
+   "f0": 290,
+   "rng": 10.3,
+   "tempo": 4.35,
+   "front": 8.6
+  },
+  "none": {
+   "n": 20,
+   "ok": 20,
+   "spk": 0.72,
+   "f0": 276,
+   "rng": 11.5,
+   "tempo": 4.52,
+   "front": 9.5
+  },
+  "sel": {
+   "en_t6_00": {
+    "take": "en_t6_00__5",
+    "score": 1.41,
+    "heard": "Grandma, who is the baby here?",
+    "spk": 0.743
+   },
+   "en_t6_02": {
+    "take": "en_t6_02__7",
+    "score": null,
+    "heard": "And who is that?",
+    "spk": 0.628
+   },
+   "en_t6_04": {
+    "take": "en_t6_04__2",
+    "score": 3.88,
+    "heard": "Aunt Lisa, does she have children?",
+    "spk": 0.782
+   },
+   "en_t6_06": {
+    "take": "en_t6_06__0",
+    "score": 0.36,
+    "heard": "And you, Grandma? Do you have any brothers or sisters?",
+    "spk": 0.79
+   },
+   "en_t6_08": {
+    "take": "en_t6_08__4",
+    "score": 1.26,
+    "heard": "Cool. My family is big.",
+    "spk": 0.715
+   }
+  },
+  "sel_ok": 5,
+  "acted": 4,
+  "mean_shift": 1.747
+ },
+ "r24_de_rosa": {
+  "line": {
+   "n": 40,
+   "ok": 36,
+   "spk": 0.678,
+   "f0": 238,
+   "rng": 8.5,
+   "tempo": 5.7,
+   "front": 14.3
+  },
+  "none": {
+   "n": 20,
+   "ok": 17,
+   "spk": 0.745,
+   "f0": 224,
+   "rng": 8.0,
+   "tempo": 6.27,
+   "front": 16.4
+  },
+  "sel": {
+   "de_t1_00": {
+    "take": "de_t1_00__2",
+    "score": -1.12,
+    "heard": "Hallo Amir, guten Morgen.",
+    "spk": 0.695
+   },
+   "de_t1_02": {
+    "take": "de_t1_02__2",
+    "score": 3.92,
+    "heard": "Mir geht's gut, danke. Und dir?",
+    "spk": 0.761
+   },
+   "de_t1_04": {
+    "take": "de_t1_04__0",
+    "score": 2.07,
+    "heard": "Oh, hier ist Kaffee. Und da kommt Frau Brandl.",
+    "spk": 0.716
+   },
+   "de_t1_08": {
+    "take": "de_t1_08__1",
+    "score": 0.6,
+    "heard": "Zu Frau Brandl sagen wir, sie, zu mir sagst du du.",
+    "spk": 0.816
+   },
+   "de_t1_12": {
+    "take": "de_t1_12__5",
+    "score": 10.54,
+    "heard": "Tschüss Amir, bis morgen.",
+    "spk": 0.554
+   }
+  },
+  "sel_ok": 5,
+  "acted": 4,
+  "mean_shift": 3.296
+ },
+ "r23_de_gisela": {
+  "line": {
+   "n": 40,
+   "ok": 39,
+   "spk": 0.744,
+   "f0": 184,
+   "rng": 12.6,
+   "tempo": 5.01,
+   "front": 19.3
+  },
+  "none": {
+   "n": 20,
+   "ok": 20,
+   "spk": 0.783,
+   "f0": 190,
+   "rng": 11.7,
+   "tempo": 5.6,
+   "front": 20.6
+  },
+  "sel": {
+   "de_t6_01": {
+    "take": "de_t6_01__3",
+    "score": 1.26,
+    "heard": "Das ist deine Mutter, Jana als Baby.",
+    "spk": 0.787
+   },
+   "de_t6_03": {
+    "take": "de_t6_03__6",
+    "score": 3.25,
+    "heard": "Das ist Lisa, ihre Schwester.",
+    "spk": 0.719
+   },
+   "de_t6_05": {
+    "take": "de_t6_05__5",
+    "score": 3.76,
+    "heard": "Nein, sie hat keine Kinder. Sie ist ledig.",
+    "spk": 0.804
+   },
+   "de_t6_07": {
+    "take": "de_t6_07__4",
+    "score": 1.64,
+    "heard": "Ja, zwei Brüder. Sie wohnen in Hamburg.",
+    "spk": 0.846
+   },
+   "de_t6_09": {
+    "take": "de_t6_09__7",
+    "score": 2.56,
+    "heard": "Ja, und dein Plakat ist super.",
+    "spk": 0.743
+   }
+  },
+  "sel_ok": 5,
+  "acted": 5,
+  "mean_shift": 0.747
+ },
+ "r24_de_amir": {
+  "line": {
+   "n": 56,
+   "ok": 56,
+   "spk": 0.685,
+   "f0": 143,
+   "rng": 11.8,
+   "tempo": 5.71,
+   "front": 15.0
+  },
+  "none": {
+   "n": 28,
+   "ok": 28,
+   "spk": 0.726,
+   "f0": 141,
+   "rng": 10.8,
+   "tempo": 6.21,
+   "front": 17.2
+  },
+  "sel": {
+   "de_t1_01": {
+    "take": "de_t1_01__7",
+    "score": 1.84,
+    "heard": "Guten Morgen, Rosa. Wie geht's?",
+    "spk": 0.765
+   },
+   "de_t1_03": {
+    "take": "de_t1_03__0",
+    "score": 13.66,
+    "heard": "Es geht so. Ich bin müde.",
+    "spk": 0.795
+   },
+   "de_t1_05": {
+    "take": "de_t1_05__0",
+    "score": 2.16,
+    "heard": "Guten Tag, Frau Brandl. Wie geht es Ihnen?",
+    "spk": 0.715
+   },
+   "de_t1_07": {
+    "take": "de_t1_07__0",
+    "score": 0.0,
+    "heard": "Auch gut. Danke.",
+    "spk": 0.715
+   },
+   "de_t1_09": {
+    "take": "de_t1_09__5",
+    "score": 20.62,
+    "heard": "Alles klar!",
+    "spk": 0.561
+   },
+   "de_t1_11": {
+    "take": "de_t1_11__1",
+    "score": 4.72,
+    "heard": "Auf Wiedersehen, schönes Wochenende.",
+    "spk": 0.796
+   },
+   "de_t1_13": {
+    "take": "de_t1_13__1",
+    "score": 7.1,
+    "heard": "Bis morgen, Rosa.",
+    "spk": 0.649
+   }
+  },
+  "sel_ok": 7,
+  "acted": 6,
+  "mean_shift": 1.901
+ },
+ "r24_de_brandl": {
+  "line": {
+   "n": 16,
+   "ok": 16,
+   "spk": 0.716,
+   "f0": 183,
+   "rng": 15.1,
+   "tempo": 5.36,
+   "front": 27.5
+  },
+  "none": {
+   "n": 8,
+   "ok": 8,
+   "spk": 0.752,
+   "f0": 181,
+   "rng": 12.6,
+   "tempo": 5.87,
+   "front": 29.0
+  },
+  "sel": {
+   "de_t1_06": {
+    "take": "de_t1_06__1",
+    "score": 0.0,
+    "heard": "Guten Tag. Danke gut. Und Ihnen?",
+    "spk": 0.74
+   },
+   "de_t1_10": {
+    "take": "de_t1_10__0",
+    "score": 0.0,
+    "heard": "Auf Wiedersehen, Amir.",
+    "spk": 0.665
+   }
+  },
+  "sel_ok": 2,
+  "acted": 0,
+  "mean_shift": 0.0
+ },
+ "_note": "30.12 (запуск 19:20): круги 23 (тема 6 DE/EN, герои с кастинга) и 24 (тема 1 DE). Оценка — voice-vox-eval.yml, runs 52816045280, 52819179791, 52821353970; дубли — vox runs 52801806330, 52801962941"
+}
