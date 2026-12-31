@@ -74,3 +74,13 @@ jazzclub|Jazzclub|Jazz club|Джаз-клуб|Джаз-клуб
 archiv|Zeitungsarchiv|News archive|Газетний архів|Газетный архив
 forsthaus|Forsthaus|Forest lodge|Дім лісника|Дом лесника
 kreuzgang|Klosterhof|Cloister|Монастирський двір|Монастырский двор
+raumhafen|Raumhafen|Spaceport|Космопорт|Космопорт
+sternbruecke|Kommandobrücke|Ship's bridge|Капітанський місток|Капитанский мостик
+kilabor|KI-Labor|AI lab|Лабораторія ШІ|Лаборатория ИИ
+robowerk|Roboterwerkstatt|Robot repair shop|Майстерня роботів|Мастерская роботов
+zukunftsplatz|Platz von morgen|Tomorrow Square|Площа майбутнього|Площадь будущего
+kabine|Kabine an Bord|Cabin on board|Каюта на борту|Каюта на борту
+exoplanet|Planet mit zwei Sonnen|Planet with two suns|Планета з двома сонцями|Планета с двумя солнцами
+traumlabor|Traumlabor|Dream lab|Лабораторія снів|Лаборатория снов
+maschinenraum|Maschinenraum|Engine room|Машинне відділення|Машинное отделение
+ringstadt|Ringstadt|Ring City|Місто-кільце|Город-кольцо

@@ -85,3 +85,13 @@ jazzclub|male-adult-10|Ben|Ben|186 410 435 610 735
 archiv|male-adult-17|Karim|Karim|182 232 308 581 656 681
 forsthaus|gardener-male-01|Herr Pohl|Mr. Pohl|408 498 523 624 673
 kreuzgang|female-alt-01|Schwester Agnes|Sister Agnes|415 440 490 565 590 615
+raumhafen|pilot-female-01|Pilotin Ayla|Pilot Ayla|
+sternbruecke|female-adult-13|Kommandantin Ekström|Commander Ekström|
+kilabor|male-adult-01|Dr. Brandt|Dr. Brandt|
+robowerk|construction-male-02|Kemal|Kemal|
+zukunftsplatz|female-adult-12|Mira|Mira|
+kabine|male-adult-04|Samuel|Samuel|
+exoplanet|female-adult-06|Dr. Nasser|Dr. Nasser|
+traumlabor|female-adult-14|Dr. Sander|Dr. Sander|
+maschinenraum|male-adult-12|Okello|Okello|
+ringstadt|female-alt-02|Professorin Seefeld|Professor Seefeld|

@@ -1,7 +1,7 @@
 // Погулять по улице самому: курьер (куда поставить → где стоит), прилавок (угадать, что нужно покупателю), фонтан желаний (выражения), двери с секретом за талеры, жители зовут к себе. Тексты — tools/stadt/freizeit.txt
-import{passant}from'./passant.js?v=32';import{T,V,cl}from'./buehne.js?v=32';import{spiele}from'./spiele.js?v=32';
+import{passant}from'./passant.js?v=33';import{T,V,cl}from'./buehne.js?v=33';import{spiele}from'./spiele.js?v=33';
 export function freizeit(X,GA_){const GA=()=>GA_;
-  const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,TEST,redet,leer,unten,fl}=X,FD={},ue=a=>a[ui==='ru'?2:1]||'',daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/freizeit.json?v=32`).then(r=>r.json());
+  const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,TEST,redet,leer,unten,fl}=X,FD={},ue=a=>a[ui==='ru'?2:1]||'',daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/freizeit.json?v=33`).then(r=>r.json());
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
   let PA_=null;const PAs=()=>PA_??=passant(X);let mitMia=0,box=null,wo_=[0,1,0],SP_=null;const SP=()=>SP_??=spiele(X,GA);
   // голос из телефона: говорит, но рядом его нет

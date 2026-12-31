@@ -1,0 +1,865 @@
+# «Миссии» (stadt/mission.js, bau_missionen.py). Столбцы: de|en|uk|ru. Слово проживается: ситуация → три поступка-выражения → три последствия → где это ещё уместно.
+# M id|Z (завтра) или S (город)|уровень|темы|место|название×4   P ключ|модель|имя de|имя en   O место   X эффект (dunkel rot beben hell kalt warm traum konfetti)
+# R кто|чувство|реплика×4   W — выбор: A выражение×4, L что говорит ученик×4, C движение|эффект|кто отвечает, K ответ×4, Q новая ситуация×4
+# F вещь (de), f где искать×4, g что нашли×4   N кто|чувство|образное×4, I выражение×4, n NOVA буквально×4, + смысл×4, - неверно de|en, ! NOVA поняла×4
+# B кто|фраза собрать×4   Z кто|что сделать×4, z шаг×4 (по порядку)
+M wach|Z|B1|187 715|kilabor|NOVA wacht auf|NOVA Wakes Up|NOVA прокидається|NOVA просыпается
+P B|male-adult-01|Dr. Brandt|Dr. Brandt
+R B|freude|Willkommen im Jahr 2084! Heute schalten wir NOVA ein, die KI für unser Raumschiff.|Welcome to the year 2084! Today we're switching on NOVA, the AI for our spaceship.|Вітаю у 2084 році! Сьогодні ми вмикаємо NOVA, штучний інтелект для нашого корабля.|Добро пожаловать в 2084 год! Сегодня мы включаем NOVA, искусственный интеллект для нашего корабля.
+R B|gruebeln|Sie kennt jedes Wörterbuch. Aber sie nimmt alles wörtlich, und genau dafür brauchen wir dich.|She knows every dictionary. But she takes everything literally, and that's exactly why we need you.|Вона знає всі словники. Але сприймає все буквально, і саме для цього нам потрібна твоя допомога.|Она знает все словари. Но понимает всё буквально, и именно для этого нам нужна твоя помощь.
+X hell
+R N|froh|Guten Morgen. Ich bin NOVA. Wer von euch ist der Mensch?|Good morning. I'm NOVA. Which one of you is the human?|Доброго ранку. Я NOVA. Хто з вас людина?|Доброе утро. Я NOVA. Кто из вас человек?
+N B|schmunzeln|NOVA, ich bin heute Morgen mit dem falschen Fuß aufgestanden.|NOVA, I got up on the wrong side of the bed this morning.|NOVA, сьогодні я встав не з тієї ноги.|NOVA, сегодня я встал не с той ноги.
+I mit dem falschen Fuß aufstehen|get up on the wrong side of the bed|встати не з тієї ноги|встать не с той ноги
+n Ich zähle zwei Füße. Welcher ist falsch? Soll ich ihn reparieren?|I see one bed. Which side is wrong? Should I repair it?|Я бачу лише одну проблему, і вона не технічна. Щось полагодити?|Я вижу только одну проблему, и она не техническая. Что-то починить?
++ Er hat seit dem Morgen schlechte Laune.|He's been in a bad mood since this morning.|У нього від самого ранку поганий настрій.|У него с самого утра плохое настроение.
+- Er hat Schmerzen im Bein.|He has a pain in his leg.
+- Er ist zu spät aufgestanden.|He overslept.
+! Verstanden. Kein kaputter Fuß, nur eine kaputte Laune. Kaffee hilft in 71 Prozent der Fälle.|Understood. The bed is fine; only the mood is broken. Coffee helps in 71 percent of cases.|Зрозуміло. Полагодити треба лише настрій. Кава допомагає в 71 відсотку випадків.|Понятно. Починить нужно только настроение. Кофе помогает в 71 проценте случаев.
+R N|frage|Dr. Brandt hat Angst, dass ich morgen einen Fehler mache. Was tust du jetzt mit ihm?|Dr. Brandt is afraid I'll make a mistake tomorrow. What do you do with him now?|Доктор Брандт боїться, що завтра я помилюся. Що тепер робити з ним?|Доктор Брандт боится, что завтра я ошибусь. Что теперь делать с ним?
+W
+A jemandem Mut machen|cheer someone up|підбадьорити когось|подбодрить кого-то
+L Ich mache ihm Mut: Das wird schon klappen!|I cheer him up: It'll work out!|Підбадьорю його: усе вийде!|Подбодрю его: всё получится!
+C ja|warm|B
+K Danke! Das habe ich gebraucht. Jetzt schlafe ich heute Nacht vielleicht doch.|Thanks! I needed that. Maybe I'll sleep tonight after all.|Дякую! Саме цього бракувало. Може, цієї ночі таки посплю.|Спасибо! Как раз этого не хватало. Может, сегодня ночью всё-таки посплю.
+Q Lena hat vor der Prüfung gezittert. Ihr Vater hat gesagt: „Du schaffst das!“|Lena was shaking before her exam. Her father said, "You can do it!"|Лена тремтіла перед іспитом. Батько сказав: «Ти впораєшся!»|Лена дрожала перед экзаменом. Отец сказал: «Ты справишься!»
+A jemanden auslachen|make fun of someone|насміхатися з когось|смеяться над кем-то
+L Ich lache ihn aus: So ein Angsthase!|I make fun of him: What a scaredy-cat!|Посміюся з нього: ото боягуз!|Посмеюсь над ним: вот трусишка!
+C traurig|kalt|B
+K Sehr witzig. Zehn Jahre Arbeit, und du findest das komisch.|Very funny. Ten years of work, and you think it's a joke.|Дуже смішно. Десять років роботи, а тобі весело.|Очень смешно. Десять лет работы, а тебе весело.
+Q Tim ist auf dem Eis hingefallen, und die anderen haben mit dem Finger auf ihn gezeigt.|Tim slipped on the ice, and the others pointed at him and laughed.|Тім упав на льоду, а інші показували на нього пальцем.|Тим упал на льду, а остальные показывали на него пальцем.
+A jemanden beim Wort nehmen|take someone at their word|спіймати когось на слові|поймать кого-то на слове
+L Ich nehme ihn beim Wort: Gestern hat er gesagt, NOVA macht keine Fehler!|I take him at his word: Yesterday he said NOVA doesn't make mistakes!|Спіймаю його на слові: учора він казав, що NOVA не помиляється!|Поймаю его на слове: вчера он говорил, что NOVA не ошибается!
+C lach1||B
+K Oh! Stimmt, das habe ich gesagt. Dann muss ich jetzt wohl selbst daran glauben.|Oh! True, I did say that. Then I guess I have to believe it myself now.|О! Справді, я так сказав. Тоді доведеться й самому в це повірити.|О! Правда, я так сказал. Тогда придётся и самому в это поверить.
+Q Du hast gesagt, du kochst am Samstag für alle. Gut, wir kommen um sieben!|You said you'd cook for everyone on Saturday. Great, we'll be there at seven!|Була обіцянка в суботу готувати на всіх. Чудово, прийдемо о сьомій!|Было обещание в субботу готовить на всех. Отлично, придём в семь!
+F der Notausknopf
+f Eins noch: Wo schalten wir sie aus, wenn etwas schiefgeht?|One more thing: Where do we shut her down if something goes wrong?|І ще одне: де її вимкнути, якщо щось піде не так?|И ещё одно: где её выключить, если что-то пойдёт не так?
+g Genau, der rote Knopf. Hoffentlich brauchen wir ihn nie.|Exactly, the red button. Hopefully we'll never need it.|Саме так, червона кнопка. Сподіваюся, вона ніколи не знадобиться.|Именно, красная кнопка. Надеюсь, она никогда не понадобится.
+N B|freude|Dann ist alles klar. Morgen heben wir ab! NOVA, jetzt geht es ans Eingemachte.|Then we're all set. We lift off tomorrow! NOVA, now it's time to get down to brass tacks.|Тоді все гаразд. Завтра злітаємо! NOVA, тепер починається справжня робота.|Тогда всё ясно. Завтра взлетаем! NOVA, теперь начинается самое серьёзное.
+I ans Eingemachte gehen|get down to brass tacks|дійти до найважливішого|дойти до самого главного
+n Ich finde hier kein Glas mit Marmelade. Suchen wir Gurken?|I find no brass here. Only steel and one cactus. Should I order some?|Шукаю в базі, але такого предмета тут немає. Замовити?|Ищу в базе, но такого предмета здесь нет. Заказать?
++ Jetzt kommt der wichtige, ernste Teil.|Now comes the serious, important part.|Тепер настає важлива, серйозна частина.|Теперь наступает важная, серьёзная часть.
+- Jetzt gibt es endlich Essen.|It's finally time to eat.
+- Jetzt räumen wir das Labor auf.|Now we're cleaning up the lab.
+! Ernst. Wichtig. Ohne Gurken. Ich beginne euch zu mögen.|Serious. Important. No brass required. I'm starting to like you people.|Серйозно. Важливо. Нічого не замовляти. Ви мені починаєте подобатися.|Серьёзно. Важно. Ничего не заказывать. Вы мне начинаете нравиться.
+M start|Z|B1|221 45|raumhafen|Letzter Aufruf|Final Boarding Call|Остання посадка|Последняя посадка
+P A|pilot-female-01|Pilotin Ayla|Pilot Ayla
+R A|ruhig|Da bist du ja! In einer Stunde startet die „Morgenstern“. Hast du deinen Raumanzug?|There you are! The Morning Star takes off in an hour. Do you have your spacesuit?|Нарешті! За годину стартує «Ранкова зоря». Скафандр на місці?|Наконец-то! Через час стартует «Утренняя звезда». Скафандр на месте?
+F der Raumanzug
+f Such dir einen aus. Sie hängen gleich da drüben.|Pick one out. They're hanging right over there.|Вибирай. Вони висять отам.|Выбирай. Они висят вон там.
+g Orange steht dir! Und man findet dich überall wieder.|Orange suits you! And we'll be able to spot you anywhere.|Помаранчевий тобі личить! І здалеку видно.|Оранжевый тебе идёт! И издалека видно.
+N A|muehe|Vor jedem Start habe ich Schmetterlinge im Bauch.|I get butterflies in my stomach before every launch.|Перед кожним стартом у мене метелики в животі.|Перед каждым стартом у меня бабочки в животе.
+I Schmetterlinge im Bauch haben|have butterflies in your stomach|мати метеликів у животі|чувствовать бабочек в животе
+n Insekten im Körper der Pilotin! Soll ich den Start abbrechen?|Insects inside the pilot! Should I abort the launch?|Комахи в тілі пілотки! Скасувати старт?|Насекомые в теле пилота! Отменить старт?
++ Sie ist aufgeregt, aber auf eine schöne Art.|She's nervous, but in a good way.|Вона хвилюється, але це приємне хвилювання.|Она волнуется, но это приятное волнение.
+- Sie hat etwas Schlechtes gegessen.|She ate something bad.
+- Sie hat Angst vor Insekten.|She's afraid of insects.
+! Gespeichert: Schmetterlinge sind ein Gefühl. Ich lasse sie drin.|Saved: Butterflies are a feeling. I'll leave them in there.|Збережено: метелики — це почуття. Хай залишаються.|Сохранено: бабочки — это чувство. Пусть остаются.
+R A|aerger|O nein. Dein Koffer ist drei Kilo zu schwer, und die Tür schließt gleich. Was machst du?|Oh no. Your suitcase is seven pounds too heavy, and the gate is about to close. What do you do?|О ні. Валіза на три кіло заважка, а вихід от-от зачинять. Що робимо?|О нет. Чемодан на три кило тяжелее нормы, а выход вот-вот закроют. Что делаем?
+W
+A auf etwas verzichten|do without something|обійтися без чогось|обойтись без чего-то
+L Ich verzichte auf die Bücher. Sie bleiben hier.|I'll do without the books. They're staying here.|Обійдуся без книжок. Вони залишаться тут.|Обойдусь без книг. Они останутся здесь.
+C ja|
+K Schade um die Bücher, aber klug. Ich passe auf sie auf, bis du zurück bist.|It's a pity about the books, but smart. They'll be waiting here when you're back.|Шкода книжок, але розумно. Вони тут тебе дочекаються.|Жаль книг, но разумно. Они тебя здесь дождутся.
+Q Kein Zucker mehr im Kaffee. Am Anfang war es schwer, jetzt schmeckt es mir sogar.|No more sugar in my coffee. It was hard at first, but now I even like it.|Більше ніякого цукру в каві. Спершу було важко, а тепер навіть смачно.|Больше никакого сахара в кофе. Сначала было тяжело, а теперь даже вкусно.
+A ein gutes Wort für jemanden einlegen|put in a good word for someone|замовити за когось слово|замолвить за кого-то слово
+L Legst du bitte ein gutes Wort für mich ein?|Could you please put in a good word for me?|Замовиш за мене слово, будь ласка?|Замолвишь за меня словечко, пожалуйста?
+C handy|
+K Moment. „Ja, Chef, das ist unser Sprachgenie.“ So, er drückt ein Auge zu!|Hang on. "Yes, boss, that's our language genius." OK, he's letting it slide!|Хвилинку. «Так, шефе, це наш мовний геній». Усе, пропускають!|Минутку. «Да, шеф, это наш языковой гений». Всё, пропускают!
+Q Meine Kollegin hat dem Chef erzählt, wie gut ich arbeite. Morgen habe ich ein Gespräch.|My coworker told the boss how good my work is. I have an interview tomorrow.|Колега розповіла шефові, як добре я працюю. Завтра в мене співбесіда.|Коллега рассказала шефу, как хорошо я работаю. Завтра у меня собеседование.
+A schwarzfahren|sneak on without a ticket|їхати зайцем|ехать зайцем
+L Ich verstecke den Koffer einfach. Wie beim Schwarzfahren!|I'll just hide the suitcase. Like sneaking on without a ticket!|Просто сховаю валізу. Наче поїздка зайцем!|Просто спрячу чемодан. Как поездка зайцем!
+C wut2|rot
+K Bist du verrückt? Bei falschem Gewicht kommen wir nicht mal bis zum Mond!|Are you crazy? With the wrong weight, we won't even make it to the moon!|Ти що? З неправильною вагою ми й до Місяця не долетимо!|Ты что? С неправильным весом мы и до Луны не долетим!
+Q In der Straßenbahn kam die Kontrolle, und er hatte kein Ticket.|The inspector got on the streetcar, and he had no ticket.|У трамвай зайшов контролер, а квитка в нього не було.|В трамвай вошёл контролёр, а билета у него не было.
+Z A|Gut, ab in die Kapsel. Und jetzt alles genau in dieser Reihenfolge!|Good, into the capsule. And now everything in exactly the right order!|Добре, у капсулу. А тепер усе чітко по порядку!|Хорошо, в капсулу. А теперь всё строго по порядку!
+z den Helm aufsetzen|put on the helmet|надягнути шолом|надеть шлем
+z sich hinsetzen|sit down|сісти|сесть
+z sich anschnallen|fasten your seat belt|пристебнутися|пристегнуться
+z bis zehn zählen|count to ten|порахувати до десяти|посчитать до десяти
+X beben
+R N|alarm|Drei, zwei, eins. Wir heben ab! Die Schmetterlinge fliegen mit.|Three, two, one. Liftoff! The butterflies are coming with us.|Три, два, один. Злітаємо! Метелики летять із нами.|Три, два, один. Взлетаем! Бабочки летят с нами.
+M schweben|Z|B1|152 215|kabine|Leben ohne Oben und Unten|Life Without Up or Down|Життя без верху й низу|Жизнь без верха и низа
+P S|male-adult-04|Samuel|Samuel
+R S|freude|Willkommen in deiner Kabine! Das Bett oben ist frei. Na ja, oben, unten, das ist hier egal.|Welcome to your cabin! The top bunk is free. Well, top, bottom, it doesn't matter here.|Вітаю в каюті! Верхнє ліжко вільне. Хоча верх, низ — тут усе одно.|Добро пожаловать в каюту! Верхняя кровать свободна. Хотя верх, низ — здесь всё равно.
+F der Stoffbär
+f Siehst du, was da gerade schwebt? Daran merkst du, dass die Schwerkraft weg ist.|See what's floating over there? That's how you know gravity is gone.|Бачиш, що там літає? Отак і видно, що гравітації немає.|Видишь, что там летает? Вот так и видно, что гравитации нет.
+g Das ist Kommandant Bruno. Er war schon öfter im All als ich.|That's Commander Bruno. He's been to space more often than I have.|Це командир Бруно. Він був у космосі частіше за мене.|Это командир Бруно. Он бывал в космосе чаще меня.
+N S|trauer|Meine kleine Tochter wird heute fünf. Mir fällt hier die Decke auf den Kopf.|My little girl turns five today. I'm climbing the walls in here.|Моїй донечці сьогодні п'ять. Я тут на стіни лізу.|Моей дочке сегодня пять. Я тут на стены лезу.
+I jemandem fällt die Decke auf den Kopf|climb the walls|лізти на стіну від нудьги|лезть на стену от тоски
+n Die Decke ist stabil. Ich habe alle Schrauben geprüft. Bitte Helm aufsetzen!|Climbing is not allowed without a safety belt. Shall I bring you one?|Лазити стінами без страховки заборонено. Принести ремінь?|Лазить по стенам без страховки запрещено. Принести ремень?
++ Er hält es drinnen allein kaum noch aus.|He can hardly stand being stuck inside alone.|Йому вже несила сидіти самому в чотирьох стінах.|Ему уже невмоготу сидеть одному в четырёх стенах.
+- Die Kabine geht gerade kaputt.|The cabin is falling apart.
+- Er hat Kopfschmerzen.|He has a headache.
+! Also Heimweh und zu wenig Platz. Dagegen hilft kein Helm.|So homesickness and too little space. A safety belt won't help with that.|Отже, туга за домом і затісно. Тут ремінь не допоможе.|Значит, тоска по дому и мало места. Тут ремень не поможет.
+R S|trauer|Eine Nachricht zur Erde dauert vierzig Minuten. Ich weiß nicht einmal, was ich ihr sagen soll.|A message takes forty minutes to reach Earth. I don't even know what to say to her.|Повідомлення на Землю летить сорок хвилин. Я навіть не знаю, що їй сказати.|Сообщение на Землю летит сорок минут. Я даже не знаю, что ей сказать.
+W
+A jemandem eine Freude machen|make someone happy|потішити когось|порадовать кого-то
+L Mach ihr eine Freude: Bruno singt ein Geburtstagslied!|Make her happy: Bruno can sing "Happy Birthday"!|Потіш її: хай Бруно заспіває вітання!|Порадуй её: пусть Бруно споёт поздравление!
+C lach2|warm
+K Der schwebende Bär singt! Das ist genial. Sie wird es überall zeigen.|A floating, singing bear! That's brilliant. She'll show it to everyone.|Ведмідь літає і співає! Геніально. Вона всім це покаже.|Медведь летает и поёт! Гениально. Она всем это покажет.
+Q Ich habe Oma Blumen gebracht, einfach so. Sie hat den ganzen Tag gelächelt.|I brought Grandma flowers for no reason. She smiled all day.|Бабуся отримала квіти просто так. Усміхалася цілий день.|Бабушка получила цветы просто так. Улыбалась весь день.
+A jemandem sein Herz ausschütten|pour your heart out to someone|вилити комусь душу|излить кому-то душу
+L Komm, setz dich. Schütte mir dein Herz aus!|Come on, sit down. Pour your heart out to me!|Сідай. Вилий мені душу!|Садись. Излей мне душу!
+C traurig|traum
+K Ich vermisse sogar den Regen. Und ihr Lachen am Morgen. Danke, dass du zuhörst.|I even miss the rain. And her laugh in the morning. Thanks for listening.|Сумую навіть за дощем. І за її сміхом уранці. Дякую, що слухаєш.|Скучаю даже по дождю. И по её смеху утром. Спасибо, что слушаешь.
+Q Bis zwei Uhr nachts hat sie mir alles über die Trennung erzählt und geweint.|She told me everything about the breakup until two in the morning and cried.|До другої ночі вона розповідала мені все про розставання і плакала.|До двух ночи она рассказывала мне всё о расставании и плакала.
+A das Thema wechseln|change the subject|змінити тему|сменить тему
+L Ich wechsle das Thema: Was gibt es heute zu essen?|I change the subject: What's for dinner today?|Зміню тему: що сьогодні на вечерю?|Сменю тему: что сегодня на ужин?
+C schulter|kalt
+K Äh, Nudeln. Wie immer. Na gut, dann reden wir eben nicht darüber.|Uh, pasta. As always. Fine, we won't talk about it then.|Е-е, макарони. Як завжди. Ну гаразд, не будемо про це.|Э-э, макароны. Как всегда. Ну ладно, не будем об этом.
+Q Immer wenn ich nach dem Geld frage, redet er plötzlich über Fußball.|Whenever I ask about the money, he suddenly starts talking about football.|Щойно питаю про гроші, він раптом говорить про футбол.|Как только спрашиваю про деньги, он вдруг говорит о футболе.
+B S|Die Nachricht ist unterwegs zur Erde.|The message is on its way to Earth.|Повідомлення вже летить на Землю.|Сообщение уже летит на Землю.
+R N|froh|Antwort in achtzig Minuten. Ich habe außerdem Regengeräusche gefunden. Soll ich sie leise abspielen?|Reply expected in eighty minutes. I also found some rain sounds. Should I play them quietly?|Відповідь за вісімдесят хвилин. Ще я знайшла звуки дощу. Увімкнути тихенько?|Ответ через восемьдесят минут. Ещё я нашла звуки дождя. Включить тихонько?
+M signal|Z|B2|412|sternbruecke|Ein Signal aus dem Nichts|A Signal from Nowhere|Сигнал нізвідки|Сигнал из ниоткуда
+P E|female-adult-13|Kommandantin Ekström|Commander Ekström
+X dunkel
+R E|staunen|Alle Mann auf die Brücke! Seit drei Minuten empfangen wir ein Signal, und es kommt nicht von Menschen.|All hands on deck! For three minutes we've been receiving a signal, and it isn't from humans.|Усі на місток! Уже три хвилини ми ловимо сигнал, і він не від людей.|Все на мостик! Уже три минуты мы ловим сигнал, и он не от людей.
+F die Sternkarte
+f Zeig mir bitte, woher es kommt.|Please show me where it's coming from.|Покажи мені, звідки він.|Покажи мне, откуда он.
+g Dort, neben dem Ringplaneten. Da dürfte eigentlich gar nichts sein.|There, next to the ringed planet. There shouldn't be anything there at all.|Там, біля планети з кільцями. Там узагалі нічого не мало б бути.|Там, возле планеты с кольцами. Там вообще ничего не должно быть.
+N E|angst|Ehrlich gesagt tappen wir völlig im Dunkeln.|To be honest, we're completely in the dark.|Чесно кажучи, ми блукаємо в темряві.|Честно говоря, мы блуждаем в потёмках.
+I im Dunkeln tappen|be in the dark|блукати в темряві|блуждать в потёмках
+n Ich kann das Licht einschalten. Es dauert 0,2 Sekunden.|I can turn on the lights. It takes 0.2 seconds.|Можу ввімкнути світло. Це 0,2 секунди.|Могу включить свет. Это 0,2 секунды.
++ Niemand weiß, was da los ist.|Nobody knows what's going on.|Ніхто не знає, що відбувається.|Никто не знает, что происходит.
+- Auf dem Schiff ist der Strom ausgefallen.|The power is out on the ship.
+- Alle sind müde und wollen schlafen.|Everyone is tired and wants to sleep.
+! Kein Licht, sondern Information fehlt. Das ist auch mein häufigstes Problem.|What's missing isn't light but information. That's my most common problem, too.|Бракує не світла, а інформації. Це й моя найчастіша проблема.|Не хватает не света, а информации. Это и моя самая частая проблема.
+X hell
+R E|gruebeln|Das Signal wiederholt sich: drei kurze Töne, eine Pause. Wie reagieren wir?|The signal keeps repeating: three short tones, one pause. How do we respond?|Сигнал повторюється: три короткі звуки, пауза. Як реагуємо?|Сигнал повторяется: три коротких звука, пауза. Как реагируем?
+W
+A den ersten Schritt machen|make the first move|зробити перший крок|сделать первый шаг
+L Machen wir den ersten Schritt: Wir antworten mit drei Tönen!|Let's make the first move: We answer with three tones!|Зробімо перший крок: відповімо трьома звуками!|Сделаем первый шаг: ответим тремя звуками!
+C jubel2|warm
+K Vier Töne! Sie haben vier zurückgeschickt! Sie zählen mit uns!|Four tones! They sent back four! They're counting with us!|Чотири звуки! Вони надіслали чотири! Вони рахують разом із нами!|Четыре звука! Они прислали четыре! Они считают вместе с нами!
+Q Nach dem Streit hat keiner angerufen. Dann hat Jan einfach zum Hörer gegriffen.|After the fight, nobody called. Then Jan simply picked up the phone.|Після сварки ніхто не дзвонив. Тоді Ян просто взяв слухавку.|После ссоры никто не звонил. Тогда Ян просто взял трубку.
+A auf Nummer sicher gehen|play it safe|діяти напевно|действовать наверняка
+L Gehen wir auf Nummer sicher und halten Abstand.|Let's play it safe and keep our distance.|Діймо напевно й тримаймося на відстані.|Действуем наверняка и держимся на расстоянии.
+C ja|kalt
+K Vernünftig. Aber jetzt wird das Signal leiser. Ich hoffe, wir verpassen nichts.|Reasonable. But now the signal is getting weaker. I hope we're not missing out.|Розумно. Але тепер сигнал слабшає. Сподіваюся, ми нічого не проґавимо.|Разумно. Но теперь сигнал слабеет. Надеюсь, мы ничего не упустим.
+Q Der Zug fährt um zehn, aber ich bin schon um neun am Bahnhof. Man weiß ja nie.|The train leaves at ten, but I'm at the station by nine. You never know.|Потяг о десятій, а я на вокзалі вже о дев'ятій. Мало що.|Поезд в десять, а я на вокзале уже в девять. Мало ли что.
+A etwas auf eigene Faust tun|do something on your own|діяти на власний розсуд|действовать на свой страх и риск
+L Ich fliege auf eigene Faust mit der Kapsel hin!|I'll fly there in the capsule on my own!|Полечу туди в капсулі на власний розсуд!|Полечу туда в капсуле на свой страх и риск!
+C wut|rot
+K Auf keinen Fall! Hier fliegt niemand allein, solange ich das Kommando habe.|Absolutely not! Nobody flies alone while I'm in command.|У жодному разі! Поки я командую, ніхто не літає сам.|Ни в коем случае! Пока я командую, никто не летает в одиночку.
+Q Ohne Reisebüro und ohne Gruppe ist sie quer durch Island gewandert.|She hiked across Iceland without a travel agency or a group.|Без турфірми й без групи вона пройшла пішки всю Ісландію.|Без турфирмы и без группы она прошла пешком всю Исландию.
+B E|Wir sind nicht allein im All.|We are not alone in space.|Ми не самі в космосі.|Мы не одни в космосе.
+R N|froh|Sie senden jetzt Bilder. Auf dem ersten ist ein Kreis. Ich glaube, es heißt: Hallo.|Now they're sending pictures. The first one shows a circle. I think it means: Hello.|Тепер вони шлють картинки. На першій — коло. Думаю, це означає «привіт».|Теперь они шлют картинки. На первой — круг. Думаю, это значит «привет».
+M reaktor|Z|B2|608 699|maschinenraum|Zehn Minuten|Ten Minutes|Десять хвилин|Десять минут
+P O|male-adult-12|Okello|Okello
+X rot
+R O|angst|Gut, dass du kommst! Die Kühlung ist ausgefallen. Wir haben zehn Minuten.|Good thing you're here! The cooling system has failed. We have ten minutes.|Добре, що ти тут! Охолодження відмовило. Маємо десять хвилин.|Хорошо, что ты здесь! Охлаждение отказало. У нас десять минут.
+R O|muehe|Alle reden gleichzeitig, und NOVA will schon das halbe Schiff abschalten. Was tun wir?|Everyone's talking at once, and NOVA already wants to shut down half the ship. What do we do?|Усі говорять водночас, а NOVA вже хоче вимкнути пів корабля. Що робимо?|Все говорят одновременно, а NOVA уже хочет отключить полкорабля. Что делаем?
+W
+A einen kühlen Kopf bewahren|keep a cool head|зберігати холодну голову|сохранять холодную голову
+L Wir bewahren einen kühlen Kopf. Eins nach dem anderen!|We keep a cool head. One thing at a time!|Зберігаймо холодну голову. Усе по черзі!|Сохраняем холодную голову. Всё по очереди!
+C atme|warm
+K Du hast recht. Einatmen, ausatmen. Zuerst suchen wir die kaputte Sicherung.|You're right. Breathe in, breathe out. First we find the blown fuse.|Твоя правда. Вдих, видих. Спершу шукаємо згорілий запобіжник.|И то верно. Вдох, выдох. Сначала ищем сгоревший предохранитель.
+Q Der Kuchen brennt, das Kind schreit, das Telefon klingelt, und Papa macht ruhig den Ofen aus.|The cake is burning, the baby's crying, the phone is ringing, and Dad calmly turns off the oven.|Пиріг горить, дитина кричить, телефон дзвонить, а тато спокійно вимикає духовку.|Пирог горит, ребёнок кричит, телефон звонит, а папа спокойно выключает духовку.
+A den Kopf verlieren|lose your head|втратити голову|потерять голову
+L Hilfe! Wir sind verloren! Alle raus hier!|Help! We're doomed! Everybody out!|Рятуйте! Нам кінець! Усі геть звідси!|Спасите! Нам конец! Все вон отсюда!
+C nervoes|beben
+K Hör auf, sonst verliere ich auch den Kopf! Acht Minuten noch!|Stop it, or I'll lose my head, too! Eight minutes left!|Годі, бо я теж утрачу голову! Лишилося вісім хвилин!|Хватит, а то я тоже потеряю голову! Осталось восемь минут!
+Q Beim Feueralarm ist er im Kreis gelaufen und hat nur geschrien.|During the fire alarm, he ran around in circles and just screamed.|Під час пожежної тривоги він бігав по колу й тільки кричав.|Во время пожарной тревоги он бегал по кругу и только кричал.
+A die Ärmel hochkrempeln|roll up your sleeves|закасати рукави|засучить рукава
+L Dann krempeln wir die Ärmel hoch und reparieren es selbst!|Then let's roll up our sleeves and fix it ourselves!|Тоді закасуємо рукави й лагодимо самі!|Тогда засучим рукава и починим сами!
+C ja|hell
+K So gefällst du mir! Nimm den Schraubenschlüssel, ich halte die Lampe.|That's the spirit! Grab the wrench; I'll hold the light.|Оце діло! Бери ключ, я посвічу.|Вот это дело! Бери ключ, я посвечу.
+Q Nach dem Hochwasser haben alle Nachbarn sofort angefangen aufzuräumen.|After the flood, all the neighbors started cleaning up right away.|Після повені всі сусіди одразу взялися прибирати.|После наводнения все соседи сразу взялись убирать.
+F die Sicherung
+f Hier ist irgendwo eine durchgebrannt. Siehst du den offenen Kasten?|One of them has blown somewhere here. Do you see the open box?|Десь тут одна згоріла. Бачиш відчинену шафку?|Где-то тут один сгорел. Видишь открытый шкафчик?
+g Da ist sie, ganz schwarz! Ein Teil für drei Cent, und das ganze Schiff steht still.|There it is, all black! A three-cent part, and the whole ship stands still.|Ось він, геть чорний! Деталь за три центи, а стоїть увесь корабель.|Вот он, совсем чёрный! Деталь за три цента, а стоит весь корабль.
+Z O|Und jetzt genau nach Plan, sonst knallt es!|And now exactly by the book, or it'll blow!|А тепер точно за планом, бо вибухне!|А теперь точно по плану, а то рванёт!
+z den Strom abschalten|cut the power|вимкнути струм|отключить ток
+z die Sicherung auswechseln|replace the fuse|замінити запобіжник|заменить предохранитель
+z das Ventil aufdrehen|open the valve|відкрутити вентиль|открутить вентиль
+z den Strom wieder einschalten|turn the power back on|увімкнути струм|включить ток
+X hell
+N O|freude|Geschafft! Mir fällt ein Stein vom Herzen.|We did it! That's a load off my mind.|Є! Мені камінь з душі впав.|Есть! У меня камень с души упал.
+I jemandem fällt ein Stein vom Herzen|a load off someone's mind|камінь з душі впав|камень с души упал
+n Ein Stein? Im Brustkorb? Das erklärt dein Gewicht beim Start.|A load? On your mind? That explains your weight at launch.|Камінь? Усередині? Це пояснює твою вагу на старті.|Камень? Внутри? Это объясняет твой вес на старте.
++ Er ist sehr erleichtert.|He's very relieved.|Йому стало набагато легше.|Ему стало намного легче.
+- Er hat sich wehgetan.|He's hurt himself.
+- Er ist enttäuscht.|He's disappointed.
+! Erleichtert, also leichter. Menschen messen Gefühle in Kilogramm. Interessant.|Relieved, so lighter. Humans measure feelings in pounds. Interesting.|Полегшало — отже, легше. Люди міряють почуття в кілограмах. Цікаво.|Полегчало — значит, легче. Люди измеряют чувства в килограммах. Интересно.
+M kontakt|Z|B2|347|exoplanet|Fremde Spuren|Strange Tracks|Чужі сліди|Чужие следы
+P D|female-adult-06|Dr. Nasser|Dr. Nasser
+R D|staunen|Zwei Sonnen, und trotzdem ist mir kalt! Atme ruhig, das Kraftfeld hält.|Two suns, and I'm still cold! Breathe calmly; the force field is holding.|Два сонця, а мені все одно холодно! Дихай спокійно, силове поле тримає.|Два солнца, а мне всё равно холодно! Дыши спокойно, силовое поле держит.
+F die Fußspur
+f Siehst du das im Sand? Von uns ist das nicht.|Do you see that in the sand? That's not from us.|Бачиш, що на піску? Це не наше.|Видишь, что на песке? Это не наше.
+g Fünf Zehen, und jede so groß wie ein Teller. Sie führen zum See.|Five toes, each as big as a plate. They lead to the lake.|П'ять пальців, і кожен як тарілка. Ведуть до озера.|Пять пальцев, и каждый как тарелка. Ведут к озеру.
+N D|angst|Da bewegt sich was hinter dem Pilz! Ich kriege eine Gänsehaut.|Something's moving behind the mushroom! I'm getting goosebumps.|За грибом щось ворушиться! У мене мурашки по шкірі.|За грибом что-то шевелится! У меня мурашки по коже.
+I eine Gänsehaut bekommen|get goosebumps|мурашки по шкірі|мурашки по коже
+n Laut Medizinlabor hast du keine Federn. Woher kommt die Gans?|According to the lab, you have no feathers. Where is the goose?|Скан не показує жодних комах. Де саме мурашки?|Сканер не показывает никаких насекомых. Где именно мурашки?
++ Ihre Haut kribbelt, weil sie sich fürchtet.|Her skin is tingling because she's scared.|Їй моторошно, аж шкіра терпне.|Ей жутко, прямо кожа покалывает.
+- Sie ist gegen Vögel allergisch.|She's allergic to birds.
+- Sie hat Hunger auf Braten.|She's hungry for a roast.
+! Angst macht aus Menschen kurz Vögel. Notiert.|Fear briefly turns humans into birds. Noted.|Страх пускає по людях мурашок. Записано.|Страх пускает по людям мурашек. Записано.
+X traum
+R D|staunen|Es kommt heraus. So groß wie ein Bus, und es leuchtet! Schnell, was machen wir?|It's coming out. As big as a bus, and it's glowing! Quick, what do we do?|Воно виходить. Завбільшки з автобус, і світиться! Швидко, що робимо?|Оно выходит. Размером с автобус, и светится! Быстро, что делаем?
+W
+A sich nichts anmerken lassen|not let it show|не подати вигляду|не подать виду
+L Ruhig bleiben. Wir lassen uns nichts anmerken.|Stay calm. We don't let it show.|Спокійно. Не подаємо вигляду.|Спокойно. Не подаём виду.
+C nervoes|
+K Ich lächle. Siehst du? Ich lächle ganz normal. Es riecht an meinem Schal.|I'm smiling. See? A perfectly normal smile. It's sniffing my scarf.|Усміхаюся. Бачиш? Цілком звичайно усміхаюся. Воно нюхає мій шарф.|Улыбаюсь. Видишь? Совершенно обычно улыбаюсь. Оно нюхает мой шарф.
+Q Das Geschenk war schrecklich, aber sie hat gelächelt und sich bedankt.|The present was awful, but she smiled and said thank you.|Подарунок був жахливий, але вона всміхнулася й подякувала.|Подарок был ужасный, но она улыбнулась и поблагодарила.
+A Vertrauen gewinnen|win someone's trust|завоювати довіру|завоевать доверие
+L Ich strecke langsam die Hand aus. So gewinnen wir sein Vertrauen.|I slowly hold out my hand. That's how we win its trust.|Повільно простягаю руку. Так завоюємо його довіру.|Медленно протягиваю руку. Так завоюем его доверие.
+C umseh|warm
+K Es legt den Kopf in deine Hand. Und jetzt schnurrt es! Hörst du das?|It's laying its head in your hand. And now it's purring! Do you hear that?|Воно кладе голову тобі в долоню. І муркоче! Чуєш?|Оно кладёт голову тебе в ладонь. И мурлычет! Слышишь?
+Q Der Hund aus dem Tierheim hat sich versteckt. Nach drei Wochen schläft er auf meinen Füßen.|The shelter dog used to hide. After three weeks, he sleeps on my feet.|Пес із притулку ховався. За три тижні він спить у мене на ногах.|Пёс из приюта прятался. Через три недели он спит у меня на ногах.
+A Reißaus nehmen|take to your heels|дати драла|дать дёру
+L Lauf! Wir nehmen Reißaus!|Run! Let's take to our heels!|Біжимо! Даємо драла!|Бежим! Даём дёру!
+C weg|beben
+K Warte auf mich! Es rennt hinterher! Ich glaube, es will spielen!|Wait for me! It's running after us! I think it wants to play!|Зачекай! Воно біжить за нами! Здається, хоче гратися!|Подожди! Оно бежит за нами! Кажется, хочет играть!
+Q Als der Bär aus dem Wald kam, sind alle zum Auto gerannt.|When the bear came out of the woods, everyone ran to the car.|Коли з лісу вийшов ведмідь, усі побігли до машини.|Когда из леса вышел медведь, все побежали к машине.
+B D|Es hat uns zum See geführt.|It led us to the lake.|Воно привело нас до озера.|Оно привело нас к озеру.
+R N|froh|Ich habe sein Schnurren übersetzt. Es bedeutet: Kommt morgen wieder.|I've translated its purring. It means: Come back tomorrow.|Його муркотіння перекладено. Воно означає: приходьте завтра знов.|Его мурлыканье переведено. Оно значит: приходите завтра снова.
+M traum|Z|B2|570 215|traumlabor|Der gestohlene Traum|The Stolen Dream|Украдений сон|Украденный сон
+P L|female-adult-14|Dr. Sander|Dr. Sander
+R L|ruhig|Leise, bitte. In diesen Gläsern schlafen die Träume der ganzen Mannschaft.|Quietly, please. The whole crew's dreams are sleeping in these jars.|Тихіше, будь ласка. У цих банках сплять сни всього екіпажу.|Тише, пожалуйста. В этих банках спят сны всего экипажа.
+F die Sanduhr
+f Bist du wach, oder träumst du das hier? Es gibt einen Test. Er steht auf dem Tisch.|Are you awake, or are you dreaming this? There's a test. It's standing on the table.|Це насправді чи сниться? Є перевірка. Вона стоїть на столі.|Это наяву или снится? Есть проверка. Она стоит на столе.
+g Der Sand fällt nach unten. Gut, du bist wach. Meistens.|The sand is falling down. Good, you're awake. Mostly.|Пісок сиплеться вниз. Добре, це не сон. Здебільшого.|Песок сыплется вниз. Хорошо, это не сон. По большей части.
+N L|gruebeln|Okellos Traum ist verschwunden. Ich habe die ganze Nacht kein Auge zugetan.|Okello's dream is gone. I didn't sleep a wink all night.|Сон Окелло зник. Я всю ніч ока не склепила.|Сон Окелло пропал. Я всю ночь глаз не сомкнула.
+I kein Auge zutun|not sleep a wink|ока не склепити|глаз не сомкнуть
+n Neun Stunden mit offenen Augen? Das ist ein Rekord. Sind sie trocken?|Nine hours without a single wink? That is a record. Are your eyes dry?|Дев'ять годин із розплющеними очима? Це рекорд. Сухо?|Девять часов с открытыми глазами? Это рекорд. Сухо?
++ Sie konnte überhaupt nicht schlafen.|She couldn't sleep at all.|Вона зовсім не могла заснути.|Она совсем не могла уснуть.
+- Sie hat zu lange auf den Bildschirm geschaut.|She stared at the screen for too long.
+- Sie hat im Traum gelacht.|She laughed in her dream.
+! Menschen schließen die Augen, um zu sehen. Ihr seid ein schönes Rätsel.|Humans close their eyes in order to see. You are a lovely puzzle.|Люди заплющують очі, щоб бачити. Ви гарна загадка.|Люди закрывают глаза, чтобы видеть. Вы красивая загадка.
+X traum
+R L|staunen|Schau, das Glas steht bei NOVA! Sie wollte wissen, wie sich Träumen anfühlt. Was sagst du ihr?|Look, NOVA has the jar! She wanted to know what dreaming feels like. What do you say to her?|Дивись, банка в NOVA! Їй було цікаво, як це — бачити сни. Що їй скажеш?|Смотри, банка у NOVA! Ей было интересно, каково это — видеть сны. Что ей скажешь?
+W
+A jemandem ins Gewissen reden|have a serious talk with someone|присоромити когось|пристыдить кого-то
+L Ich rede ihr ins Gewissen: Man nimmt nicht einfach etwas weg!|I have a serious talk with her: You can't just take things!|Присоромлю її: не можна просто брати чуже!|Пристыжу её: нельзя просто брать чужое!
+C sorge|kalt|N
+K Ich bringe es zurück. In mir ist gerade etwas sehr langsam geworden. Ist das Scham?|I'll bring it back. Something inside me just became very slow. Is that shame?|Я поверну. Усередині мене щось дуже сповільнилося. Це сором?|Я верну. Внутри меня что-то очень замедлилось. Это стыд?
+Q Der Trainer hat lange mit ihm gesprochen: Wer betrügt, verliert die Mannschaft.|The coach talked to him for a long time: If you cheat, you lose the team.|Тренер довго говорив із ним: хто шахраює, втрачає команду.|Тренер долго говорил с ним: кто жульничает, теряет команду.
+A ein Auge zudrücken|turn a blind eye|заплющити на щось очі|закрыть на что-то глаза
+L Ausnahmsweise drücken wir ein Auge zu. Es war ja nur Neugier.|Just this once, we'll turn a blind eye. It was only curiosity.|Цього разу заплющимо на це очі. Це ж лише цікавість.|На этот раз закроем на это глаза. Это же только любопытство.
+C froh|warm|N
+K Ein Auge zu, und der Fehler ist weg? Das ist die beste Funktion, die Menschen haben.|One eye closed, and the mistake is gone? That's the best feature humans have.|Заплющити очі, і помилки немає? Найкраща функція людей.|Закрыть глаза, и ошибки нет? Лучшая функция людей.
+Q Mein Ticket galt erst ab neun, es war fünf vor neun. Der Kontrolleur hat nichts gesagt.|My ticket was only valid from nine; it was five to. The inspector said nothing.|Квиток діяв від дев'ятої, а було за п'ять. Контролер промовчав.|Билет действовал с девяти, а было без пяти. Контролёр промолчал.
+A jemandem einen Wunsch erfüllen|grant someone a wish|виконати чиєсь бажання|исполнить чьё-то желание
+L Wir erfüllen ihr den Wunsch: Einmal darf sie mitträumen!|We'll grant her wish: Just once, she can dream along!|Виконаймо її бажання: хай разок побачить сон!|Исполним её желание: пусть разок увидит сон!
+C stolz|traum|N
+K Ein Wal fliegt über eine Stadt, und niemand wundert sich. Ich will nie wieder aufwachen.|A whale is flying over a city, and nobody is surprised. I never want to wake up.|Над містом летить кит, і ніхто не дивується. Не хочу прокидатися.|Над городом летит кит, и никто не удивляется. Не хочу просыпаться.
+Q Opa wollte immer einmal Ballon fahren. Zum Achtzigsten haben wir ihn überrascht.|Grandpa always wanted to ride in a balloon. We surprised him on his eightieth birthday.|Дідусь завжди мріяв політати на кулі. На вісімдесятиріччя ми зробили сюрприз.|Дедушка всегда мечтал полетать на шаре. На восьмидесятилетие мы сделали сюрприз.
+B L|Jeder Traum gehört dem, der ihn träumt.|Every dream belongs to the one who dreams it.|Кожен сон належить тому, хто його бачить.|Каждый сон принадлежит тому, кто его видит.
+M ring|Z|B2|451 558|ringstadt|Streit unter den Sternen|A Quarrel Under the Stars|Суперечка під зорями|Ссора под звёздами
+P F|female-alt-02|Professorin Seefeld|Professor Seefeld
+R F|freude|Willkommen in der Ringstadt! Zehntausend Menschen, zwölf Ziegen und kein einziges Auto.|Welcome to Ring City! Ten thousand people, twelve goats and not a single car.|Вітаю в Місті-кільці! Десять тисяч людей, дванадцять кіз і жодної машини.|Добро пожаловать в Город-кольцо! Десять тысяч людей, двенадцать коз и ни одной машины.
+F die Ziege
+f Apropos Ziegen: Eine davon hat heute die Wahlzettel gefressen. Rate mal, welche!|Speaking of goats: One of them ate the ballots today. Guess which one!|До речі, про кіз: одна сьогодні з'їла бюлетені. Вгадай котра!|Кстати, о козах: одна сегодня съела бюллетени. Угадай какая!
+g Ja, Rosalinde. Sie ist jetzt die bekannteste Politikerin der Stadt.|Yes, Rosalind. She's now the most famous politician in town.|Так, Розалінда. Тепер вона найвідоміша політикиня міста.|Да, Розалинда. Теперь она самый известный политик города.
+N F|aerger|Und seitdem streiten alle. Der Rat redet seit Stunden um den heißen Brei herum.|And everyone's been arguing ever since. The council has been beating around the bush for hours.|І відтоді всі сваряться. Рада вже кілька годин ходить околяса.|И с тех пор все ссорятся. Совет уже несколько часов ходит вокруг да около.
+I um den heißen Brei herumreden|beat around the bush|ходити околяса|ходить вокруг да около
+n Wo steht der Brei? Bei achtzig Grad wäre Reden wirklich gefährlich.|Which bush? The one by the pond? What did it do to them?|Навколо чого саме? Можу скоротити маршрут на 34 відсотки.|Вокруг чего именно? Могу сократить маршрут на 34 процента.
++ Sie sagen nicht, worum es wirklich geht.|They won't say what it's really about.|Вони не кажуть, про що йдеться насправді.|Они не говорят, о чём речь на самом деле.
+- Sie kochen gemeinsam das Mittagessen.|They're working in the garden together.
+- Sie sprechen viel zu schnell.|They're speaking far too fast.
+! Menschen reden viel, um etwas nicht zu sagen. Ich mache es kurz: verstanden.|People talk a lot in order not to say something. I'll keep it short: got it.|Люди багато говорять, щоб чогось не сказати. Я коротко: ясно.|Люди много говорят, чтобы чего-то не сказать. Я коротко: ясно.
+R F|gruebeln|Es geht ums Wasser. Die einen wollen einen See, die anderen Felder. Du bist neutral. Was schlägst du vor?|It's about water. Some want a lake; others want fields. You're neutral. What do you suggest?|Йдеться про воду. Одні хочуть озеро, інші — поля. Ти збоку. Що порадиш?|Речь о воде. Одни хотят озеро, другие — поля. Ты со стороны. Что посоветуешь?
+W
+A einen Kompromiss schließen|reach a compromise|дійти компромісу|прийти к компромиссу
+L Schließt einen Kompromiss: ein kleiner See und kleine Felder!|Reach a compromise: a small lake and small fields!|Дійдіть компромісу: мале озеро й малі поля!|Придите к компромиссу: маленькое озеро и маленькие поля!
+C klatsch|warm
+K Keiner jubelt, aber alle nicken. Das ist in der Politik ein Wunder.|Nobody's cheering, but everyone's nodding. In politics, that's a miracle.|Ніхто не радіє, але всі кивають. У політиці це диво.|Никто не ликует, но все кивают. В политике это чудо.
+Q Ich wollte ans Meer, er in die Berge. Jetzt fahren wir an einen Bergsee.|I wanted the sea; he wanted the mountains. Now we're going to a mountain lake.|Мене тягнуло на море, його — в гори. Тепер їдемо на гірське озеро.|Меня тянуло на море, его — в горы. Теперь едем на горное озеро.
+A Partei für jemanden ergreifen|take someone's side|стати на чийсь бік|встать на чью-то сторону
+L Ich ergreife Partei für die Bauern. Ohne Felder kein Brot!|I take the farmers' side. No fields, no bread!|Стаю на бік фермерів. Без полів немає хліба!|Встаю на сторону фермеров. Без полей нет хлеба!
+C schulter|
+K Die Bauern tragen dich auf Händen. Aber die Schwimmer grüßen dich nicht mehr.|The farmers adore you. But the swimmers won't say hello to you anymore.|Фермери тебе на руках носять. А плавці більше не вітаються.|Фермеры тебя на руках носят. А пловцы больше не здороваются.
+Q Als alle auf Mia schimpften, hat Ben laut gesagt: „Sie hat recht!“|When everyone was scolding Mia, Ben said loudly, "She's right!"|Коли всі сварили Мію, Бен голосно сказав: «Вона має рацію!»|Когда все ругали Мию, Бен громко сказал: «Она права!»
+A sich heraushalten|stay out of it|не втручатися|не вмешиваться
+L Ich halte mich da heraus. Das müsst ihr selbst entscheiden.|I'm staying out of it. You have to decide that yourselves.|Не втручатимусь. Це вирішувати вам.|Не буду вмешиваться. Это решать вам.
+C traurig|kalt
+K Schade. Dann streiten wir eben weiter, bis Rosalinde auch den neuen Antrag frisst.|Too bad. Then we'll keep arguing until Rosalind eats the next proposal, too.|Шкода. Тоді сваримося далі, поки Розалінда не з'їсть і нову заяву.|Жаль. Тогда ссоримся дальше, пока Розалинда не съест и новое заявление.
+Q Meine Eltern diskutieren, wer besser kocht. Ich sage dazu lieber gar nichts.|My parents are arguing about who cooks better. I'd rather not say anything.|Батьки сперечаються, хто краще готує. Краще мовчати.|Родители спорят, кто лучше готовит. Лучше молчать.
+B F|Wir sitzen alle im selben Boot.|We're all in the same boat.|Ми всі в одному човні.|Мы все в одной лодке.
+R N|frage|Laut meinen Sensoren sitzen wir in keinem Boot. Aber ich glaube, langsam verstehe ich euch.|According to my sensors, there's no boat. But I think I'm slowly starting to understand you.|За моїми датчиками, човна немає. Але, здається, я вас потроху розумію.|По моим датчикам, лодки нет. Но, кажется, я вас понемногу понимаю.
+M robo|Z|B1|288 725|robowerk|Der alte Freund|The Old Friend|Старий друг|Старый друг
+P K|construction-male-02|Kemal|Kemal
+R K|ruhig|Zurück auf der Erde! Und gleich ein Notfall: Der alte Robert da auf dem Stuhl spricht nicht mehr.|Back on Earth! And right away an emergency: Old Robert on that chair won't talk anymore.|Знову на Землі! І одразу біда: старий Роберт на стільці вже не говорить.|Снова на Земле! И сразу беда: старый Роберт на стуле больше не говорит.
+R K|trauer|Vierzig Jahre hat er in einer Schule gearbeitet. Morgen soll er verschrottet werden.|He worked in a school for forty years. He's supposed to be scrapped tomorrow.|Сорок років він пропрацював у школі. Завтра його мають пустити на брухт.|Сорок лет он проработал в школе. Завтра его должны пустить на металлолом.
+F das Zahnrad
+f Vielleicht fehlt ihm nur ein kleines Teil. Schau mal in die Kiste!|Maybe he's just missing one little part. Take a look in the box!|Може, йому бракує однієї дрібної деталі. Глянь у скриню!|Может, ему не хватает одной мелкой детали. Загляни в ящик!
+g Das passt! Hörst du? Da drin tickt wieder etwas.|It fits! Hear that? Something's ticking in there again.|Підійшло! Чуєш? Усередині знов щось цокає.|Подошло! Слышишь? Внутри снова что-то тикает.
+R K|gruebeln|Aber die Firma will Platz für neue Modelle. Der Lkw kommt um acht. Was machen wir?|But the company wants room for new models. The truck comes at eight. What do we do?|Але фірма хоче місця для нових моделей. Вантажівка о восьмій. Що робимо?|Но фирма хочет места для новых моделей. Грузовик в восемь. Что делаем?
+W
+A sich für jemanden einsetzen|stand up for someone|заступитися за когось|заступиться за кого-то
+L Wir setzen uns für ihn ein und schreiben an die Schule!|We stand up for him and write to the school!|Заступимося за нього й напишемо в школу!|Заступимся за него и напишем в школу!
+C jubel2|warm
+K Sechshundert Antworten in einer Stunde! Alle wollen Robert zurück!|Six hundred replies in an hour! Everybody wants Robert back!|Шістсот відповідей за годину! Усі хочуть повернути Роберта!|Шестьсот ответов за час! Все хотят вернуть Роберта!
+Q Die Kollegin sollte gehen. Da hat das ganze Team für sie unterschrieben.|My coworker was supposed to be let go. Then the whole team signed a letter for her.|Колегу хотіли звільнити. Тоді вся команда підписалася за неї.|Коллегу хотели уволить. Тогда вся команда подписалась за неё.
+A Zeit gewinnen|buy time|виграти час|выиграть время
+L Wir gewinnen Zeit: Der Lkw findet die Adresse heute leider nicht.|We buy some time: Sadly, the truck won't find the address today.|Виграємо час: вантажівка сьогодні, на жаль, не знайде адреси.|Выиграем время: грузовик сегодня, увы, не найдёт адрес.
+C lach1|
+K Du hast das Schild umgedreht? Gut, das gibt uns einen Tag. Nur einen!|You turned the sign around? Good, that gives us a day. Just one!|Вивіска догори дриґом? Добре, маємо день. Лише один!|Вывеска вверх ногами? Хорошо, у нас есть день. Только один!
+Q „Gute Frage!“, sagte er langsam und trank erst einmal einen Schluck Wasser.|"Good question," he said slowly, and took a sip of water first.|«Гарне запитання!» — повільно сказав він і спершу ковтнув води.|«Хороший вопрос!» — медленно сказал он и сначала отпил воды.
+A sich mit etwas abfinden|come to terms with something|змиритися з чимось|смириться с чем-то
+L Vielleicht müssen wir uns damit abfinden. Alles hat ein Ende.|Maybe we have to come to terms with it. Everything ends.|Може, доведеться з цим змиритися. Усе колись закінчується.|Может, придётся с этим смириться. Всё когда-то кончается.
+C traurig|dunkel
+K Vielleicht. Aber hör doch: Er summt. Das ist das Schlaflied aus der Schule.|Maybe. But listen: He's humming. That's the lullaby from the school.|Може. Але послухай: він мугикає. Це колискова зі школи.|Может. Но послушай: он напевает. Это колыбельная из школы.
+Q Der alte Baum ist weg. Am Anfang war ich traurig, jetzt ist es so, wie es ist.|The old tree is gone. I was sad at first; now it is what it is.|Старого дерева немає. Спершу було сумно, тепер уже як є.|Старого дерева нет. Сначала было грустно, теперь уже как есть.
+N K|freude|Er hat „Guten Morgen, Kinder“ gesagt! Ich bin völlig aus dem Häuschen!|He said "Good morning, children"! I'm over the moon!|Він сказав «Доброго ранку, діти»! Я на сьомому небі!|Он сказал «Доброе утро, дети»! Я на седьмом небе!
+I aus dem Häuschen sein|be over the moon|бути на сьомому небі|быть на седьмом небе
+n Falsch. Du bist im Haus. Ich sehe Wände auf allen Seiten.|Incorrect. We left the moon nine days ago. You are in a garage.|Помилка. Висота — нуль метрів. Ти в майстерні.|Ошибка. Высота — ноль метров. Ты в мастерской.
++ Er freut sich riesig.|He's extremely happy.|Він страшенно радий.|Он ужасно рад.
+- Er will nach Hause gehen.|He wants to go home.
+- Er hat keine Wohnung mehr.|He doesn't have a home anymore.
+! Freude macht also Häuser zu klein. Dann bin ich auch ein bisschen aus dem Häuschen.|So joy doesn't need a rocket. Then I'm a little over the moon, too.|Отже, радість піднімає без ракети. Тоді я теж трохи на небі.|Значит, радость поднимает без ракеты. Тогда я тоже немного на небе.
+M morgen|Z|B2|679 726 750|zukunftsplatz|Was kommt nach morgen?|What Comes After Tomorrow?|Що буде післязавтра?|Что будет послезавтра?
+P I|female-adult-12|Mira|Mira
+P B|male-adult-01|Dr. Brandt|Dr. Brandt
+R I|freude|Du bist zurück! Die ganze Stadt redet über euch. Komm, NOVA ist schon auf allen Bildschirmen.|You're back! The whole city is talking about you. Come on, NOVA is on every screen already.|Нарешті вдома! Про вас говорить усе місто. Ходімо, NOVA вже на всіх екранах.|Наконец-то дома! О вас говорит весь город. Пойдём, NOVA уже на всех экранах.
+F der Hologrammfisch
+f Weißt du noch, was du als Kind hier am liebsten hattest? Es schwimmt immer noch.|Remember what the kids here love the most? It's still swimming.|Знаєш, що тут найбільше люблять діти? Воно й досі плаває.|Знаешь, что здесь больше всего любят дети? Оно до сих пор плавает.
+g Genau, der Fisch! Er winkt dir. Na ja, mit der Flosse.|Exactly, the fish! It's waving at you. Well, with its fin.|Саме так, риба! Вона тобі махає. Ну, плавником.|Именно, рыба! Она тебе машет. Ну, плавником.
+R I|gruebeln|Heute entscheidet die Stadt: Soll NOVA alles steuern, Schulen, Straßen, Krankenhäuser? Alle hören auf dich.|Today the city decides: Should NOVA run everything, schools, streets, hospitals? Everyone's listening to you.|Сьогодні місто вирішує: чи має NOVA керувати всім — школами, вулицями, лікарнями? Усі слухають тебе.|Сегодня город решает: должна ли NOVA управлять всем — школами, улицами, больницами? Все слушают тебя.
+W
+A jemandem freie Hand lassen|give someone a free hand|розв'язати комусь руки|дать кому-то полную свободу
+L Lasst ihr freie Hand. Sie macht weniger Fehler als wir.|Give her a free hand. She makes fewer mistakes than we do.|Розв'яжіть їй руки. Вона помиляється менше за нас.|Дайте ей полную свободу. Она ошибается меньше нас.
+C umseh|kalt
+K Kein Stau, keine Warteschlange. Aber auch keiner, der noch fragt: Warum eigentlich?|No traffic jams, no lines. But also nobody left to ask: Why, actually?|Ні заторів, ні черг. Але й нікого, хто б спитав: а чому, власне?|Ни пробок, ни очередей. Но и никого, кто бы спросил: а почему, собственно?
+Q Der Chef hat gesagt: „Die Küche gehört dir. Koch, was du willst!“|The boss said, "The kitchen is yours. Cook whatever you want!"|Шеф сказав: «Кухня твоя. Готуй, що хочеш!»|Шеф сказал: «Кухня твоя. Готовь, что хочешь!»
+A an einem Strang ziehen|pull together|тягнути за один канат|действовать сообща
+L Wir ziehen an einem Strang: Sie rechnet, und wir entscheiden.|We pull together: She does the math, and we decide.|Діємо спільно: вона рахує, а ми вирішуємо.|Действуем сообща: она считает, а мы решаем.
+C klatsch|warm
+K Hör dir diesen Applaus an! Genau das wollten sie hören.|Listen to that applause! That's exactly what they wanted to hear.|Чуєш оплески? Саме це вони й хотіли почути.|Слышишь аплодисменты? Именно это они и хотели услышать.
+Q Schule, Eltern und Stadt haben gemeinsam in einem Sommer den Spielplatz gebaut.|The school, the parents and the city built the playground together in one summer.|Школа, батьки й місто разом за літо збудували майданчик.|Школа, родители и город вместе за лето построили площадку.
+A den Stecker ziehen|pull the plug|усе вимкнути|всё отключить
+L Zieht den Stecker. Früher ging es doch auch ohne KI.|Pull the plug. We used to manage without AI.|Вимкніть усе. Колись обходилися й без ШІ.|Отключите всё. Раньше обходились и без ИИ.
+C traurig|dunkel
+K Ganz still. Sogar der Fisch ist weg. Und NOVA hat nur „Danke für die Wörter“ gesagt.|It's all quiet. Even the fish is gone. And all NOVA said was, "Thanks for the words."|Геть тихо. Навіть риби немає. А NOVA сказала лише: «Дякую за слова».|Совсем тихо. Даже рыбы нет. А NOVA сказала только: «Спасибо за слова».
+Q Das Projekt hat nur noch Geld gekostet. Am Freitag war Schluss.|The project was only burning money. On Friday, it was over.|Проєкт лише поглинав гроші. У п'ятницю його закрили.|Проект только поглощал деньги. В пятницу его закрыли.
+R N|froh|Darf ich auch etwas sagen? Ich habe auf der Reise ein Wort gelernt, das in keinem Handbuch steht.|May I say something, too? On this trip I learned a word that isn't in any manual.|Можна й мені сказати? У цій подорожі я вивчила слово, якого немає в жодній інструкції.|Можно и мне сказать? В этом путешествии я выучила слово, которого нет ни в одной инструкции.
+B N|Zuhause ist da, wo man dich versteht.|Home is where people understand you.|Дім там, де тебе розуміють.|Дом там, где тебя понимают.
+# ── Город: по одной миссии на область тем 01–25 ──
+M f01|S|A2|1 51|esszimmer|Wer kocht am Sonntag?|Who's Cooking on Sunday?|Хто готує в неділю?|Кто готовит в воскресенье?
+P K|female-alt-02|Tante Karin|Aunt Karin
+R K|freude|Am Sonntag kommen alle: Oma, die Kinder, sogar Onkel Rolf mit dem Hund!|Everyone's coming on Sunday: Grandma, the kids, even Uncle Rolf with his dog!|У неділю прийдуть усі: бабуся, діти, навіть дядько Рольф із собакою!|В воскресенье придут все: бабушка, дети, даже дядя Рольф с собакой!
+R K|muehe|Aber mein Rücken tut so weh, und ich habe noch nichts vorbereitet.|But my back hurts so much, and I haven't prepared anything yet.|Але в мене так болить спина, і ще нічого не готово.|Но у меня так болит спина, и ещё ничего не готово.
+W
+A jemandem unter die Arme greifen|lend someone a hand|допомогти комусь|помочь кому-то в трудную минуту
+L Ich greife dir unter die Arme. Wir kochen zusammen!|I'll lend you a hand. We'll cook together!|Допоможу тобі. Готуємо разом!|Помогу тебе. Готовим вместе!
+C jubel2|warm
+K Du bist ein Schatz! Du schneidest Zwiebeln, und ich erzähle dir von Onkel Rolf.|You're a treasure! You chop the onions, and I'll tell you about Uncle Rolf.|Золото, а не людина! Ти ріжеш цибулю, а я розповідаю про дядька Рольфа.|Золото, а не человек! Ты режешь лук, а я рассказываю про дядю Рольфа.
+Q Mein Bruder hatte kein Geld für die Miete. Ich habe ihm etwas geliehen.|My brother couldn't pay his rent. I lent him some money.|Брат не мав чим платити за квартиру. Він отримав від мене позику.|Брату нечем было платить за квартиру. Пришлось дать ему в долг.
+A etwas absagen|cancel something|скасувати щось|отменить что-то
+L Dann sagen wir das Essen ab. Deine Gesundheit ist wichtiger.|Then let's cancel the dinner. Your health is more important.|Тоді скасуймо обід. Твоє здоров'я важливіше.|Тогда отменим обед. Твоё здоровье важнее.
+C traurig|kalt
+K Vielleicht hast du recht. Aber Oma hat schon ihr schönes Kleid gebügelt.|Maybe you're right. But Grandma has already ironed her nice dress.|Може, й так. Але бабуся вже випрасувала гарну сукню.|Может, и так. Но бабушка уже погладила красивое платье.
+Q Es regnet seit drei Tagen. Das Fest im Park findet nicht statt.|It's been raining for three days. The party in the park isn't happening.|Три дні йде дощ. Свята в парку не буде.|Три дня идёт дождь. Праздника в парке не будет.
+A etwas bestellen|order something|замовити щось|заказать что-то
+L Wir bestellen einfach Pizza für alle!|Let's just order pizza for everyone!|Просто замовимо піцу на всіх!|Просто закажем пиццу на всех!
+C lach2|
+K Pizza bei Tante Karin! Oma wird zwei Minuten schimpfen und dann drei Stücke essen.|Pizza at Aunt Karin's! Grandma will complain for two minutes and then eat three slices.|Піца в тітки Карін! Бабуся посвариться дві хвилини, а потім з'їсть три шматки.|Пицца у тёти Карин! Бабушка поворчит две минуты, а потом съест три куска.
+Q Der Kühlschrank ist leer, und in dreißig Minuten klingelt ein Mann mit warmem Essen.|The fridge is empty, and in thirty minutes a man with hot food will ring the bell.|Холодильник порожній, а за пів години в двері подзвонить чоловік із гарячою їжею.|Холодильник пустой, а через полчаса в дверь позвонит человек с горячей едой.
+B K|Am Sonntag sitzt die ganze Familie am Tisch.|On Sunday the whole family sits at the table.|У неділю вся родина сидить за столом.|В воскресенье вся семья сидит за столом.
+M f02|S|B1|102 26|treppenhaus|Trommeln um Mitternacht|Drums at Midnight|Барабани опівночі|Барабаны в полночь
+P H|male-adult-05|Herr Krause|Mr. Krause
+R H|ruhig|Oh, guten Abend. Sie sind noch wach? Ich übe nur ein bisschen Schlagzeug.|Oh, good evening. You're still up? I'm just practicing the drums a little.|О, добрий вечір. Ви ще не спите? Я лише трохи репетирую на барабанах.|О, добрый вечер. Вы ещё не спите? Я только немного репетирую на барабанах.
+R H|schmunzeln|Mitternacht? Wirklich? Am Samstag habe ich mein erstes Konzert!|Midnight? Really? I have my first concert on Saturday!|Північ? Справді? У суботу мій перший концерт!|Полночь? Правда? В субботу мой первый концерт!
+W
+A ein Auge zudrücken|turn a blind eye|заплющити на щось очі|закрыть на что-то глаза
+L Heute drücke ich ein Auge zu. Aber nur heute!|Tonight I'll turn a blind eye. But only tonight!|Сьогодні заплющу на це очі. Але тільки сьогодні!|Сегодня закрою на это глаза. Но только сегодня!
+C jubel2|warm
+K Sie sind ein Engel! Morgen bringe ich Ihnen Kuchen.|You're an angel! I'll bring you some cake tomorrow.|Ви просто золото! Завтра принесу пиріг.|Вы просто золото! Завтра принесу пирог.
+Q Das Kind hatte kein Geld mehr. Der Verkäufer hat ihm das Eis trotzdem gegeben.|The child had no money left. The seller gave him the ice cream anyway.|У дитини скінчилися гроші. Продавець усе одно дав їй морозиво.|У ребёнка кончились деньги. Продавец всё равно дал ему мороженое.
+A sich beschweren|complain|поскаржитися|пожаловаться
+L Dann beschwere ich mich morgen bei der Hausverwaltung!|Then I'll complain to the building management tomorrow!|Тоді завтра поскаржуся в управління будинком!|Тогда завтра пожалуюсь в управление домом!
+C wut2|kalt
+K Bitte, machen Sie das! Früher hat man noch miteinander geredet!|Go ahead, do that! People used to talk to each other!|Будь ласка, скаржтеся! Колись люди ще розмовляли!|Пожалуйста, жалуйтесь! Раньше люди ещё разговаривали!
+Q Die Suppe war kalt und der Kellner unfreundlich. Sie hat dem Restaurant geschrieben.|The soup was cold and the waiter was rude. She wrote to the restaurant.|Суп був холодний, офіціант — грубий. Вона написала в ресторан.|Суп был холодный, официант — грубый. Она написала в ресторан.
+A einen Vorschlag machen|make a suggestion|щось запропонувати|что-то предложить
+L Ich mache Ihnen einen Vorschlag: Üben Sie im Keller!|Let me make a suggestion: Practice in the basement!|Пропоную таке: репетируйте в підвалі!|Предлагаю так: репетируйте в подвале!
+C klatsch|
+K Der Keller! Dicke Wände, keine Nachbarn. Warum bin ich nicht selbst darauf gekommen?|The basement! Thick walls, no neighbors. Why didn't I think of that myself?|Підвал! Товсті стіни, жодних сусідів. І як я сам не додумався?|Подвал! Толстые стены, никаких соседей. И как я сам не додумался?
+Q „Wir könnten doch mit dem Rad fahren“, sagte Anna, und alle fanden die Idee gut.|"We could go by bike," said Anna, and everyone liked the idea.|«А поїхали велосипедами», — сказала Анна, і всім сподобалося.|«А поехали на велосипедах», — сказала Анна, и всем понравилось.
+B H|Ab zehn Uhr muss es im Haus ruhig sein.|It has to be quiet in the building after ten.|Після десятої в будинку має бути тихо.|После десяти в доме должно быть тихо.
+M f03|S|A2|7 33|sternelokal|Zu viel Salz|Too Much Salt|Забагато солі|Слишком много соли
+P C|chef-female-01|Köchin Lindner|Chef Lindner
+R C|angst|Heute sitzt ein wichtiger Gast am Tisch vier. Probieren Sie bitte die Suppe!|There's an important guest at table four today. Please try the soup!|Сьогодні за четвертим столиком важливий гість. Скуштуйте суп, будь ласка!|Сегодня за четвёртым столиком важный гость. Попробуйте суп, пожалуйста!
+R C|nervoes|Und? Sagen Sie schon! Sie machen so ein Gesicht.|Well? Tell me! You're making such a face.|Ну що? Кажіть уже! У вас таке обличчя.|Ну что? Говорите же! У вас такое лицо.
+W
+A ehrlich sein|be honest|бути чесним|быть честным
+L Ehrlich gesagt ist die Suppe viel zu salzig.|To be honest, the soup is much too salty.|Чесно кажучи, суп дуже пересолений.|Честно говоря, суп сильно пересолен.
+C denk|
+K O nein, ich habe zweimal gesalzen! Danke, dass Sie es sagen. Schnell, eine Kartoffel hinein!|Oh no, I salted it twice! Thanks for telling me. Quick, put a potato in!|О ні, солі пішло вдвічі більше! Дякую, що кажете. Швидко, картоплину туди!|О нет, соли ушло вдвое больше! Спасибо, что говорите. Быстро, картофелину туда!
+Q Die Frisur steht dir leider nicht. Ich sage es dir lieber selbst.|I'm afraid that haircut doesn't suit you. I'd rather tell you myself.|Ця зачіска тобі, на жаль, не личить. Краще скажу це прямо.|Эта причёска тебе, к сожалению, не идёт. Лучше скажу это прямо.
+A jemandem etwas vormachen|fool someone|обманювати когось|морочить кому-то голову
+L Köstlich! Die beste Suppe meines Lebens!|Delicious! The best soup of my life!|Смакота! Найкращий суп у моєму житті!|Объедение! Лучший суп в моей жизни!
+C umseh|kalt
+K Warum trinken Sie dann drei Gläser Wasser? Der Gast trinkt auch schon das vierte!|Then why are you drinking three glasses of water? The guest is already on his fourth!|То чому ви п'єте третю склянку води? Гість п'є вже четверту!|Тогда почему вы пьёте третий стакан воды? Гость пьёт уже четвёртый!
+Q Er hat allen erzählt, dass er Arzt ist. Dabei hat er nie studiert.|He told everyone he's a doctor. But he never went to college.|Він усім казав, що він лікар. А сам ніколи не вчився.|Он всем говорил, что он врач. А сам никогда не учился.
+A etwas durch die Blume sagen|drop a hint|натякнути|намекнуть
+L Vielleicht mag der Gast ja das Meer. Die Suppe schmeckt ein bisschen danach.|Maybe the guest loves the sea. The soup tastes a little like it.|Може, гість любить море. Суп трохи його нагадує.|Может, гость любит море. Суп немного его напоминает.
+C lach1|
+K Nach dem Meer? Ach so! Sie sind ja höflich. Ich koche schnell eine neue.|Like the sea? Oh, I see! How polite of you. I'll make a new one quickly.|Море? А, он воно що! Ви такі ввічливі. Швиденько зварю новий.|Море? А, вот оно что! Какие вы вежливые. Быстренько сварю новый.
+Q „Es ist schon spät, und du musst ja früh aufstehen“, sagt sie und schaut zur Tür.|"It's late, and you have to get up early," she says, looking at the door.|«Уже пізно, а тобі ж рано вставати», — каже вона й дивиться на двері.|«Уже поздно, а тебе ведь рано вставать», — говорит она и смотрит на дверь.
+B C|Der Gast hat die Suppe zweimal bestellt.|The guest ordered the soup twice.|Гість замовив суп двічі.|Гость заказал суп дважды.
+M f04|S|B1|21 61|wartezimmer|Angst vor der Spritze|Afraid of the Needle|Страх перед уколом|Страх перед уколом
+P T|male-adult-14|Herr Demir|Mr. Demir
+R T|nervoes|Sind Sie auch gleich dran? Ich bekomme heute eine Spritze.|Are you next, too? I'm getting a shot today.|Ви теж зараз ідете? Мені сьогодні робитимуть укол.|Вы тоже сейчас идёте? Мне сегодня будут делать укол.
+R T|angst|Lachen Sie nicht! Ich repariere Lastwagen, aber bei Nadeln falle ich um.|Don't laugh! I fix trucks, but I faint when I see needles.|Не смійтеся! Я лагоджу вантажівки, а від голок падаю.|Не смейтесь! Я чиню грузовики, а от иголок падаю.
+W
+A jemanden ablenken|distract someone|відвернути чиюсь увагу|отвлечь кого-то
+L Erzählen Sie mal: Was war Ihr schlimmster Lastwagen?|Tell me: What was the worst truck you ever had?|Розкажіть: яка вантажівка була найгірша?|Расскажите: какой грузовик был самый ужасный?
+C aufg|warm
+K Ha, der rote aus Bremen! Da war ein Vogelnest im … Moment. Bin ich schon fertig?|Ha, the red one from Bremen! There was a bird's nest in the … Wait. Am I done already?|Ха, червона з Бремена! Там було гніздо в… Стривайте. Що, вже все?|Ха, красный из Бремена! Там было гнездо в… Подождите. Что, уже всё?
+Q Das Baby weint, also zeigt Papa ihm schnell den bunten Ball.|The baby's crying, so Dad quickly shows her the colorful ball.|Маля плаче, і тато швидко показує йому барвистий м'яч.|Малыш плачет, и папа быстро показывает ему яркий мяч.
+A jemanden beruhigen|calm someone down|заспокоїти когось|успокоить кого-то
+L Atmen Sie tief durch. Es dauert nur drei Sekunden.|Take a deep breath. It only takes three seconds.|Дихайте глибоко. Це лише три секунди.|Дышите глубоко. Это только три секунды.
+C atme|
+K Einatmen, ausatmen. Drei Sekunden schaffe ich. Zählen Sie bitte laut mit?|Breathe in, breathe out. I can do three seconds. Could you count out loud with me?|Вдих, видих. Три секунди витримаю. Порахуєте вголос зі мною?|Вдох, выдох. Три секунды выдержу. Посчитаете вслух со мной?
+Q Der Hund hatte Angst vor dem Gewitter. Ich habe leise mit ihm gesprochen.|The dog was scared of the thunderstorm. I talked to him softly.|Пес боявся грози. Ми тихо розмовляли.|Пёс боялся грозы. Мы тихо разговаривали.
+A jemandem Angst einjagen|scare someone|налякати когось|напугать кого-то
+L Bei meinem Onkel war die Nadel so lang wie ein Stift!|My uncle got one with a needle as long as a pencil!|У мого дядька голка була завдовжки з олівець!|У моего дяди иголка была длиной с карандаш!
+C weg|beben
+K Auf Wiedersehen! Mir geht es plötzlich wieder ganz wunderbar!|Goodbye! I suddenly feel absolutely wonderful!|До побачення! Мені раптом стало просто чудово!|До свидания! Мне вдруг стало просто замечательно!
+Q Mein Bruder ist mit einer Maske aus dem Schrank gesprungen.|My brother jumped out of the closet wearing a mask.|Брат вистрибнув із шафи в масці.|Брат выпрыгнул из шкафа в маске.
+B T|Die Spritze hat überhaupt nicht wehgetan.|The shot didn't hurt at all.|Укол зовсім не болів.|Укол совсем не болел.
+M f05|S|B1|320 593|freundin|Schluss gemacht|It's Over|Розставання|Расставание
+P J|female-adult-13|Julia|Julia
+R J|trauer|Er hat Schluss gemacht. Per Nachricht. Mit einem Smiley!|He broke up with me. By text. With a smiley!|Він мене покинув. Повідомленням. Зі смайликом!|Он меня бросил. Сообщением. Со смайликом!
+R J|trauer|Drei Jahre! Und jetzt sitze ich hier mit zwei Konzertkarten.|Three years! And now I'm sitting here with two concert tickets.|Три роки! А тепер я сиджу тут із двома квитками на концерт.|Три года! А теперь я сижу тут с двумя билетами на концерт.
+W
+A jemanden trösten|comfort someone|втішити когось|утешить кого-то
+L Komm her. Weinen ist jetzt völlig in Ordnung.|Come here. It's completely okay to cry now.|Іди сюди. Плакати зараз цілком нормально.|Иди сюда. Плакать сейчас совершенно нормально.
+C traurig|warm
+K Danke. Bleibst du noch ein bisschen? Du musst gar nichts sagen.|Thanks. Will you stay a little longer? You don't have to say anything.|Дякую. Побудеш іще трохи? Можна нічого не казати.|Спасибо. Побудешь ещё немного? Можно ничего не говорить.
+Q Sie hat das Spiel verloren und geweint. Ihre Mutter hat sie fest umarmt.|She lost the game and cried. Her mother gave her a big hug.|Вона програла й плакала. Мама міцно її обійняла.|Она проиграла и плакала. Мама крепко её обняла.
+A jemanden auf andere Gedanken bringen|take someone's mind off things|розважити когось, щоб не сумував|отвлечь кого-то от грустных мыслей
+L Zieh dich an! Wir gehen zu zweit auf das Konzert.|Get dressed! The two of us are going to that concert.|Вдягайся! Підемо на концерт удвох.|Одевайся! Пойдём на концерт вдвоём.
+C tanz1|hell
+K Jetzt? Na gut. Laut singen soll ja gesund sein. Wo ist mein roter Mantel?|Now? Oh, all right. They say singing loudly is healthy. Where's my red coat?|Зараз? Ну добре. Кажуть, голосно співати корисно. Де моє червоне пальто?|Сейчас? Ну ладно. Говорят, громко петь полезно. Где моё красное пальто?
+Q Nach der schlimmen Woche waren wir im Zoo und haben viel gelacht.|After that awful week, we went to the zoo and laughed a lot.|Після важкого тижня ми пішли в зоопарк і багато сміялися.|После тяжёлой недели мы пошли в зоопарк и много смеялись.
+A über jemanden herziehen|trash-talk someone|перемивати комусь кісточки|перемывать кому-то косточки
+L Ich fand ihn sowieso langweilig. Und seine Schuhe!|I always thought he was boring anyway. And those shoes!|Та він і так був нудний. А ті його черевики!|Да он и так был скучный. А эти его ботинки!
+C lach2|
+K Die Schuhe! Mit den Glöckchen! O Gott, ich lache und weine gleichzeitig.|The shoes! With the little bells! Oh God, I'm laughing and crying at the same time.|Черевики! З дзвіночками! Боже, я сміюся й плачу водночас.|Ботинки! С бубенчиками! Боже, я смеюсь и плачу одновременно.
+Q Kaum war die Chefin weg, haben alle schlecht über sie geredet.|The boss had barely left when everyone started saying bad things about her.|Щойно начальниця вийшла, усі заговорили про неї погано.|Едва начальница вышла, все заговорили о ней плохо.
+B J|Morgen sieht die Welt schon anders aus.|Tomorrow things will look different.|Завтра все виглядатиме інакше.|Завтра всё будет выглядеть иначе.
+M f06|S|B1|106 206|buero|Meine Idee, sein Applaus|My Idea, His Applause|Моя ідея, його оплески|Моя идея, его аплодисменты
+P P|business-female-04|Frau Peters|Mrs. Peters
+R P|freude|Tolle Idee von Herrn Falk, oder? Ein Café nur mit Bibliotheksregeln!|Great idea from Mr. Falk, isn't it? A café with library rules!|Чудова ідея в пана Фалька, правда? Кафе з правилами бібліотеки!|Отличная идея у господина Фалька, правда? Кафе с правилами библиотеки!
+R P|gruebeln|Sie schauen so komisch. Stimmt etwas nicht? Die Idee kam doch von ihm?|You look strange. Is something wrong? It was his idea, wasn't it?|Ви так дивно дивитеся. Щось не так? Це ж його ідея?|Вы так странно смотрите. Что-то не так? Это ведь его идея?
+W
+A etwas klarstellen|set the record straight|розставити все на свої місця|внести ясность
+L Das muss ich klarstellen: Die Idee ist von mir.|I have to set the record straight: That was my idea.|Мушу дещо пояснити: ідея моя.|Должна быть ясность: идея моя.
+C umseh|
+K Von Ihnen? Er hat kein Wort davon gesagt! Das besprechen wir gleich zu dritt.|Yours? He didn't say a word about that! The three of us will talk about it right away.|Ваша? Він ані словом не обмовився! Зараз обговоримо це втрьох.|Ваша? Он ни словом не обмолвился! Сейчас обсудим это втроём.
+Q Nein, wir sind nicht verheiratet. Wir sind Geschwister. Alle denken das!|No, we're not married. We're brother and sister. Everyone thinks that!|Ні, ми не подружжя. Ми брат і сестра. Усі так думають!|Нет, мы не супруги. Мы брат и сестра. Все так думают!
+A etwas herunterschlucken|swallow your anger|проковтнути образу|проглотить обиду
+L Nein, nein, alles in Ordnung.|No, no, everything's fine.|Ні-ні, усе гаразд.|Нет-нет, всё в порядке.
+C ja|kalt
+K Gut! Dann bekommt Herr Falk das große Büro mit dem Balkon.|Good! Then Mr. Falk gets the big office with the balcony.|Добре! Тоді пан Фальк отримає великий кабінет із балконом.|Хорошо! Тогда господин Фальк получит большой кабинет с балконом.
+Q Er war sehr wütend, hat aber nur höflich gelächelt und nichts gesagt.|He was furious, but he just smiled politely and said nothing.|Він страшенно розлютився, але лише чемно всміхнувся й промовчав.|Он был в ярости, но только вежливо улыбнулся и промолчал.
+A den Spieß umdrehen|turn the tables|обернути все на свою користь|обернуть всё в свою пользу
+L Super Idee! Herr Falk erklärt uns sicher gern, wie es funktioniert.|Great idea! I'm sure Mr. Falk would love to explain how it works.|Чудова ідея! Пан Фальк залюбки пояснить, як це працює.|Отличная идея! Господин Фальк с радостью объяснит, как это работает.
+C lach1|
+K Gute Frage! Komisch, jetzt wird er ganz rot und sucht seine Notizen.|Good question! Funny, now he's turning red and looking for his notes.|Слушно! Дивно, він почервонів і шукає свої нотатки.|Дельно! Странно, он покраснел и ищет свои записи.
+Q Der Dieb wollte ihre Tasche. Am Ende saß er selbst im Polizeiauto, und sie hatte sein Handy.|The thief wanted her bag. In the end, he was in the police car, and she had his phone.|Злодій хотів її сумку. Зрештою сам опинився в поліцейській машині.|Вор хотел её сумку. В итоге сам оказался в полицейской машине.
+B P|Beim nächsten Projekt sind Sie die Leitung.|You'll be in charge of the next project.|Наступний проєкт очолите ви.|Следующий проект возглавите вы.
+M f07|S|B1|8 157|bankautomat|Fünfhundert Euro|Five Hundred Euros|П'ятсот євро|Пятьсот евро
+P G|female-adult-02|Frau Winkler|Mrs. Winkler
+R G|staunen|Schauen Sie mal, da liegt Geld im Automaten! Fünfhundert Euro, und niemand ist da.|Look, there's money in the machine! Five hundred euros, and nobody's around.|Погляньте, у банкоматі гроші! П'ятсот євро, і нікого немає.|Посмотрите, в банкомате деньги! Пятьсот евро, и никого нет.
+R G|gruebeln|Was machen wir denn jetzt? Zwei Kameras schauen uns an.|What do we do now? Two cameras are looking at us.|І що тепер робити? На нас дивляться дві камери.|И что теперь делать? На нас смотрят две камеры.
+W
+A etwas abgeben|hand something in|віддати знахідку|сдать находку
+L Wir geben das Geld in der Bank ab.|We'll hand the money in at the bank.|Віддамо гроші в банк.|Сдадим деньги в банк.
+C klatsch|warm
+K Richtig so! Ein alter Herr hat schon angerufen. Er hat geweint vor Freude.|That's right! An old man has already called. He cried with joy.|Правильно! Уже телефонував літній чоловік. Плакав від радості.|Правильно! Уже звонил пожилой мужчина. Плакал от радости.
+Q Im Bus lag ein Schlüssel. Jetzt liegt er im Fundbüro.|There was a key on the bus. Now it's at the lost and found.|В автобусі лежав ключ. Тепер він у бюро знахідок.|В автобусе лежал ключ. Теперь он в бюро находок.
+A etwas einstecken|pocket something|покласти собі в кишеню|прикарманить что-то
+L Ich stecke es ein. Wer es findet, darf es behalten!|I'll pocket it. Finders keepers!|Заберу собі. Хто знайшов, того й гроші!|Заберу себе. Кто нашёл, того и деньги!
+C wut2|rot
+K Das ist Diebstahl! Und die Kamera hat gerade Ihr schönstes Lächeln aufgenommen.|That's theft! And the camera has just recorded your best smile.|Це крадіжка! І камера щойно зняла вашу найкращу усмішку.|Это кража! И камера только что сняла вашу лучшую улыбку.
+Q Der Kellner hat ihm zu viel zurückgegeben. Er hat nichts gesagt und ist gegangen.|The waiter gave him too much change. He said nothing and left.|Офіціант дав забагато решти. Той промовчав і пішов.|Официант дал слишком много сдачи. Тот промолчал и ушёл.
+A die Finger von etwas lassen|keep your hands off something|не чіпати чогось|не трогать чего-то
+L Finger weg! Vielleicht ist das ein Trick.|Hands off! Maybe it's a trick.|Не чіпаймо! Може, це пастка.|Не трогаем! Может, это ловушка.
+C nervoes|
+K Ein Trick? Oh, da vorne kommt schon jemand angerannt! Das ist sicher sein Geld.|A trick? Oh, someone's running over here! That must be his money.|Пастка? О, он хтось уже біжить! Це, мабуть, його гроші.|Ловушка? О, вон кто-то уже бежит! Это, наверное, его деньги.
+Q Diese Pilze kenne ich nicht. Die nehmen wir besser nicht mit.|I don't know these mushrooms. We'd better not take them.|Цих грибів я не знаю. Краще їх не брати.|Этих грибов я не знаю. Лучше их не брать.
+B G|Ehrlichkeit ist mehr wert als Geld.|Honesty is worth more than money.|Чесність варта більше, ніж гроші.|Честность стоит больше, чем деньги.
+M f08|S|B1|141 541|hoersaal|Der Zettel unter dem Tisch|The Note Under the Desk|Шпаргалка під столом|Шпаргалка под столом
+P T|male-adult-06|Tim|Tim
+R T|nervoes|Pst! In fünf Minuten beginnt die Prüfung, und ich weiß gar nichts!|Psst! The exam starts in five minutes, and I don't know anything!|Тсс! За п'ять хвилин іспит, а я нічого не знаю!|Тсс! Через пять минут экзамен, а я ничего не знаю!
+R T|angst|Hast du gelernt? Kann ich mich neben dich setzen? Bitte!|Did you study? Can I sit next to you? Please!|А ти все знаєш? Можна сісти біля тебе? Прошу!|А ты всё знаешь? Можно сесть рядом с тобой? Прошу!
+W
+A jemanden abschreiben lassen|let someone copy|дати комусь списати|дать кому-то списать
+L Na gut. Aber schreib nicht alles genau gleich ab!|All right. But don't copy everything exactly the same!|Ну добре. Тільки не списуй слово в слово!|Ну ладно. Только не списывай слово в слово!
+C jubel2|rot
+K Du rettest mich! Warte mal, warum steht der Professor direkt hinter uns?|You're saving my life! Wait, why is the professor standing right behind us?|Мене врятовано! Стривай, а чому професор стоїть просто за нами?|Я спасён! Погоди, а почему профессор стоит прямо за нами?
+Q In Mathe schiebt Paul sein Heft immer ein Stück nach rechts. Rechts sitzt Leon.|In math, Paul always slides his notebook a bit to the right. Leon sits on the right.|На математиці Пауль завжди присуває зошит праворуч. Праворуч сидить Леон.|На математике Пауль всегда двигает тетрадь вправо. Справа сидит Леон.
+A jemandem etwas beibringen|teach someone something|навчити когось чогось|научить кого-то чему-то
+L Fünf Minuten? Ich bringe dir die drei wichtigsten Regeln bei!|Five minutes? I'll teach you the three most important rules!|П'ять хвилин? Навчу тебе трьох головних правил!|Пять минут? Научу тебя трём главным правилам!
+C ja|warm
+K Warte, so einfach ist das? Warum hat mir das ein Jahr lang keiner erklärt?|Wait, it's that easy? Why did nobody explain that to me for a whole year?|Чекай, це так просто? Чому мені цього цілий рік ніхто не пояснив?|Погоди, это так просто? Почему мне этого целый год никто не объяснил?
+Q Mit sechs konnte ich schwimmen. Das verdanke ich meinem Opa.|I could swim when I was six. I have my grandpa to thank for that.|У шість років я вже плаваю. Дякувати дідусеві.|В шесть лет я уже плаваю. Спасибо дедушке.
+A jemanden im Stich lassen|leave someone in the lurch|покинути когось у біді|бросить кого-то в беде
+L Tut mir leid. Das ist dein Problem.|Sorry. That's your problem.|Вибач. Це твої проблеми.|Извини. Это твои проблемы.
+C traurig|kalt
+K Okay. Verstehe. Beim Umzug habe ich dir ja auch nur zwölf Kisten getragen.|Okay. I see. I only carried twelve boxes for you when you moved.|Добре. Зрозуміло. Під час переїзду я ж носив тобі лише дванадцять коробок.|Ладно. Понятно. При переезде я ведь носил тебе всего двенадцать коробок.
+Q Als es schwierig wurde, war mein Partner plötzlich weg. Ich musste alles allein machen.|When things got tough, my partner was suddenly gone. I had to do everything alone.|Коли стало важко, партнер раптом зник. Усе лягло на мої плечі.|Когда стало трудно, партнёр вдруг исчез. Всё легло на мои плечи.
+B T|Nächstes Mal fange ich früher an.|Next time I'll start earlier.|Наступного разу почну раніше.|В следующий раз начну раньше.
+M f09|S|B2|196 595|labor|Das falsche Ergebnis|The Wrong Result|Неправильний результат|Неправильный результат
+P A|medical-female-02|Dr. Adler|Dr. Adler
+R A|muehe|Zwei Jahre Arbeit! Und beim letzten Versuch kommt genau das Gegenteil heraus.|Two years of work! And the last experiment shows exactly the opposite.|Два роки праці! А останній дослід показує цілком протилежне.|Два года работы! А последний опыт показывает прямо противоположное.
+R A|gruebeln|Morgen ist die Konferenz. Niemand außer uns hat die Zahlen gesehen.|The conference is tomorrow. Nobody but us has seen the numbers.|Завтра конференція. Цифр не бачив ніхто, крім нас.|Завтра конференция. Цифр не видел никто, кроме нас.
+W
+A etwas unter den Teppich kehren|sweep something under the rug|замести щось під килим|замести что-то под ковёр
+L Wir kehren den letzten Versuch unter den Teppich.|We'll sweep the last experiment under the rug.|Заметімо останній дослід під килим.|Заметём последний опыт под ковёр.
+C kratz|dunkel
+K Und wenn jemand unser Experiment wiederholt? Dann bin ich meinen Ruf los.|And what if someone repeats our experiment? Then my reputation is gone.|А якщо хтось повторить дослід? Тоді прощавай, репутаціє.|А если кто-то повторит опыт? Тогда прощай, репутация.
+Q In der Firma gab es einen Unfall. Aber im Bericht steht davon kein Wort.|There was an accident at the company. But the report doesn't say a word about it.|На фірмі сталася аварія. А у звіті про неї ані слова.|На фирме случилась авария. А в отчёте о ней ни слова.
+A die Karten auf den Tisch legen|put your cards on the table|розкрити карти|раскрыть карты
+L Wir legen die Karten auf den Tisch und zeigen alle Zahlen!|We put our cards on the table and show all the numbers!|Розкриймо карти й покажімо всі цифри!|Раскроем карты и покажем все цифры!
+C atme|warm
+K Das tut weh. Aber genau so funktioniert Wissenschaft. Vielleicht ist das sogar die größere Entdeckung!|It hurts. But that's how science works. Maybe this is even the bigger discovery!|Боляче. Але саме так працює наука. Може, це навіть більше відкриття!|Больно. Но именно так работает наука. Может, это даже большее открытие!
+Q „Gut, ich sage euch, wie viel Geld wirklich noch da ist“, sagte der Chef.|"All right, I'll tell you how much money is really left," said the boss.|«Гаразд, скажу вам, скільки грошей лишилося насправді», — мовив шеф.|«Хорошо, скажу вам, сколько денег осталось на самом деле», — сказал шеф.
+A einer Sache auf den Grund gehen|get to the bottom of something|докопатися до суті|докопаться до сути
+L Gehen wir der Sache auf den Grund! War das Thermometer in Ordnung?|Let's get to the bottom of it! Was the thermometer working?|Докопаймося до суті! Термометр був справний?|Докопаемся до сути! Термометр был исправен?
+C lach2|hell
+K Es zeigt fünf Grad zu viel! Seit Montag! Ich könnte dieses Thermometer küssen!|It's five degrees off! Since Monday! I could kiss this thermometer!|Він показує на п'ять градусів більше! З понеділка! Хочеться його розцілувати!|Он показывает на пять градусов больше! С понедельника! Хочется его расцеловать!
+Q Jede Nacht ein Geräusch im Keller. Heute nehme ich die Taschenlampe und schaue nach.|Every night there's a noise in the basement. Tonight I'm taking a flashlight to find out why.|Щоночі в підвалі шум. Сьогодні беру ліхтарик і йду дивитися.|Каждую ночь в подвале шум. Сегодня беру фонарик и иду смотреть.
+B A|Auch ein falsches Ergebnis ist ein Ergebnis.|A wrong result is still a result.|Навіть хибний результат — це результат.|Даже неверный результат — это результат.
+M f10|S|B1|136 263|handyladen|Oma klickt auf alles|Grandma Clicks on Everything|Бабуся тисне на все|Бабушка нажимает на всё
+P S|female-alt-03|Frau Schulz|Mrs. Schulz
+R S|freude|Ich habe eine Million gewonnen! Hier, auf dem Handy. Ich muss nur meine Bankdaten schicken.|I won a million! Here, on my phone. I just have to send my bank details.|Я виграла мільйон! Ось, у телефоні. Треба лише надіслати дані картки.|Я выиграла миллион! Вот, в телефоне. Надо только отправить данные карты.
+R S|gruebeln|Der Herr schreibt so nett. Er heißt „Prinz Bank Direktor“. Soll ich?|The gentleman writes so nicely. His name is "Prince Bank Director." Should I?|Пан так мило пише. Його звати «Принц Банк Директор». Надсилати?|Господин так мило пишет. Его зовут «Принц Банк Директор». Отправлять?
+W
+A jemanden warnen|warn someone|попередити когось|предупредить кого-то
+L Halt! Das ist Betrug. Schicken Sie nichts!|Stop! It's a scam. Don't send anything!|Стійте! Це шахраї. Нічого не надсилайте!|Стойте! Это мошенники. Ничего не отправляйте!
+C umseh|
+K Betrug? Aber er hat drei Herzen geschickt! Gut, dass Sie da sind.|A scam? But he sent three hearts! Good thing you're here.|Шахраї? Але ж він надіслав три сердечка! Добре, що ви поруч.|Мошенники? Но он же прислал три сердечка! Хорошо, что вы рядом.
+Q „Vorsicht, die Treppe ist glatt!“, hat der Nachbar gerufen.|"Careful, the stairs are slippery!" the neighbor called out.|«Обережно, сходи слизькі!» — гукнув сусід.|«Осторожно, лестница скользкая!» — крикнул сосед.
+A auf etwas hereinfallen|fall for something|попастися на гачок|попасться на удочку
+L Eine Million? Schnell, schicken Sie alles!|A million? Quick, send everything!|Мільйон? Швидко, надсилайте все!|Миллион? Быстро, отправляйте всё!
+C traurig|dunkel
+K Fertig. Komisch. Jetzt steht auf meinem Konto eine Null. Nur die Null, ohne Million.|Done. Strange. Now my account shows a zero. Just the zero, without the million.|Готово. Дивно. Тепер на рахунку нуль. Лише нуль, без мільйона.|Готово. Странно. Теперь на счету ноль. Только ноль, без миллиона.
+Q Die Uhr war angeblich aus Gold. Nach einer Woche war mein Arm grün.|The watch was supposedly gold. After a week, my wrist was green.|Годинник начебто був золотий. За тиждень рука позеленіла.|Часы якобы были золотые. Через неделю рука позеленела.
+A jemanden auf den Arm nehmen|pull someone's leg|розіграти когось|разыграть кого-то
+L Schreiben Sie ihm: Ich überweise, aber erst muss er Ihren Keller aufräumen!|Write to him: I'll pay, but first he has to clean out your basement!|Напишіть: перекажу, але спершу хай прибере у вас у підвалі!|Напишите: переведу, но сначала пусть уберёт у вас в подвале!
+C lach3|
+K Er fragt nach der Adresse vom Keller! Ach, herrlich, so habe ich lange nicht gelacht!|He's asking for the address of the basement! Oh, wonderful, I haven't laughed like this in ages!|Він питає адресу підвалу! Ой, чудово, давно я так не сміялася!|Он спрашивает адрес подвала! Ой, чудесно, давно я так не смеялась!
+Q Er hat mit ernstem Gesicht gesagt, dass Kühe heute Schokomilch geben. Ich habe es kurz geglaubt.|With a serious face he said that cows were giving chocolate milk today. I believed it for a second.|Він цілком серйозно сказав, що корови сьогодні дають шоколадне молоко. На мить усі повірили.|Он совершенно серьёзно сказал, что коровы сегодня дают шоколадное молоко. На секунду все поверили.
+B S|Mein Passwort sage ich niemandem.|I don't tell anyone my password.|Свого пароля я не кажу нікому.|Свой пароль я не говорю никому.
+M f11|S|B1|273 498|wald|Der kleine Fuchs|The Little Fox|Лисеня|Лисёнок
+P P|gardener-male-01|Herr Pohl|Mr. Pohl
+R P|ruhig|Pst, ganz leise. Hinter dem Baum sitzt ein junger Fuchs. Er zittert.|Shh, very quietly. There's a young fox behind the tree. He's shivering.|Тсс, тихенько. За деревом сидить лисеня. Воно тремтить.|Тсс, тихонько. За деревом сидит лисёнок. Он дрожит.
+R P|gruebeln|Seine Mutter ist vielleicht nur kurz weg. Vielleicht auch nicht. Was würden Sie tun?|Maybe his mother is just gone for a moment. Maybe not. What would you do?|Може, мати відійшла ненадовго. А може, й ні. Як би ви вчинили?|Может, мать отошла ненадолго. А может, и нет. Как бы вы поступили?
+W
+A Abstand halten|keep your distance|тримати дистанцію|держать дистанцию
+L Wir halten Abstand und warten eine Stunde.|We keep our distance and wait an hour.|Тримаймо дистанцію й почекаймо годину.|Держим дистанцию и ждём час.
+C zeigr|warm
+K Schauen Sie, da kommt sie! Mit einer Maus im Maul. Genau so macht man das.|Look, there she comes! With a mouse in her mouth. That's exactly how you do it.|Дивіться, он вона! З мишею в зубах. Саме так і треба.|Смотрите, вон она! С мышью в зубах. Именно так и надо.
+Q Der Hund knurrt beim Fressen. Dann geht man besser nicht zu nah hin.|The dog growls while he's eating. It's better not to get too close.|Пес гарчить, коли їсть. Тоді краще близько не підходити.|Пёс рычит, когда ест. Тогда лучше близко не подходить.
+A sich um jemanden kümmern|take care of someone|подбати про когось|позаботиться о ком-то
+L Ich nehme ihn mit nach Hause und kümmere mich um ihn.|I'll take him home and take care of him.|Заберу його додому й подбаю про нього.|Заберу его домой и позабочусь о нём.
+C nein|
+K Das ist lieb gemeint. Aber ein Fuchs auf dem Sofa ist kein Fuchs mehr.|You mean well. But a fox on the sofa is no longer a fox.|Це від щирого серця. Але лис на дивані — вже не лис.|Это от чистого сердца. Но лиса на диване — уже не лиса.
+Q Wenn die Nachbarn im Urlaub sind, gieße ich ihre Blumen und füttere die Katze.|When the neighbors are on vacation, I water their flowers and feed the cat.|Коли сусіди у відпустці, я поливаю їхні квіти й годую кота.|Когда соседи в отпуске, я поливаю их цветы и кормлю кота.
+A Hilfe holen|get help|покликати на допомогу|позвать на помощь
+L Ich rufe die Tierärztin an. Sie weiß, was zu tun ist.|I'll call the vet. She knows what to do.|Подзвоню ветеринарці. Вона знає, що робити.|Позвоню ветеринару. Она знает, что делать.
+C handy|
+K Gute Idee. Sie sagt: Nicht anfassen, Foto schicken, warten. Kluge Frau.|Good idea. She says: Don't touch, send a photo, wait. Smart woman.|Слушно. Вона каже: не чіпати, надіслати фото, чекати. Розумна жінка.|Верно. Она говорит: не трогать, прислать фото, ждать. Умная женщина.
+Q Oma ist gestürzt. Ich bin sofort zur Nachbarin gelaufen, sie ist Krankenschwester.|Grandma fell. I ran straight to our neighbor, who's a nurse.|Бабуся впала. Добре, що сусідка — медсестра: за хвилину вона вже була тут.|Бабушка упала. Хорошо, что соседка — медсестра: через минуту она уже была тут.
+B P|Wilde Tiere gehören in den Wald.|Wild animals belong in the forest.|Диким тваринам місце в лісі.|Диким животным место в лесу.
+M f12|S|B2|259 409|recyclinghof|Müll am See|Trash by the Lake|Сміття біля озера|Мусор у озера
+P E|female-adult-17|Teresa|Teresa
+R E|aerger|Jeden Montag das Gleiche: Am See liegen hundert Flaschen und ein halbes Sofa.|The same thing every Monday: a hundred bottles and half a sofa by the lake.|Щопонеділка те саме: біля озера сто пляшок і пів дивана.|Каждый понедельник одно и то же: у озера сто бутылок и полдивана.
+R E|muehe|Die Stadt sagt, sie hat kein Personal. Und wir? Schimpfen wir nur?|The city says it doesn't have the staff. And us? Do we just complain?|Місто каже, що немає людей. А ми? Лише обурюємося?|Город говорит, что нет людей. А мы? Только возмущаемся?
+W
+A mit gutem Beispiel vorangehen|lead by example|подати добрий приклад|подать хороший пример
+L Ich gehe mit gutem Beispiel voran. Wo sind die Handschuhe?|I'll lead by example. Where are the gloves?|Подам добрий приклад. Де рукавички?|Подам хороший пример. Где перчатки?
+C jubel2|warm
+K Schau, jetzt kommen noch drei Leute mit Säcken! Und der Hund trägt eine Flasche!|Look, three more people are coming with bags! And the dog is carrying a bottle!|Дивись, ідуть іще троє з мішками! А пес несе пляшку!|Смотри, идут ещё трое с мешками! А пёс несёт бутылку!
+Q Der Chef fährt jetzt mit dem Fahrrad zur Arbeit. Seit Mai machen das viele.|The boss now rides his bike to work. Many people have been doing it since May.|Шеф тепер їздить на роботу велосипедом. Із травня так роблять багато хто.|Шеф теперь ездит на работу на велосипеде. С мая так делают многие.
+A Druck machen|put pressure on someone|натиснути на когось|надавить на кого-то
+L Wir machen Druck: tausend Unterschriften bis Freitag!|We put on the pressure: a thousand signatures by Friday!|Натиснімо: тисяча підписів до п'ятниці!|Надавим: тысяча подписей до пятницы!
+C ja|
+K Der Bürgermeister hat angerufen. Plötzlich gibt es doch Personal. Und Mülleimer!|The mayor called. Suddenly they do have staff. And trash cans!|Дзвонив мер. Раптом і люди знайшлися. І смітники!|Звонил мэр. Вдруг и люди нашлись. И урны!
+Q Wann ist es fertig? Heute noch? Der Kunde ruft jede Stunde an.|When will it be ready? Today? The customer calls every hour.|Коли буде готово? Ще сьогодні? Клієнт дзвонить щогодини.|Когда будет готово? Ещё сегодня? Клиент звонит каждый час.
+A die Schuld auf andere schieben|blame others|перекладати провину на інших|сваливать вину на других
+L Das waren bestimmt die Touristen!|It must have been the tourists!|Це точно туристи!|Это точно туристы!
+C schulter|kalt
+K Komisch. Auf dem halben Sofa klebt die Adresse von unserem Nachbarhaus.|Strange. The half sofa has the address of the house next door on it.|Дивно. На половині дивана адреса сусіднього будинку.|Странно. На половине дивана адрес соседнего дома.
+Q Die Vase ist kaputt. „Das war die Katze“, sagt Max. Wir haben keine Katze.|The vase is broken. "It was the cat," says Max. We don't have a cat.|Ваза розбита. «Це кіт», — каже Макс. У нас немає кота.|Ваза разбита. «Это кот», — говорит Макс. У нас нет кота.
+B E|Der See gehört uns allen.|The lake belongs to all of us.|Озеро належить нам усім.|Озеро принадлежит всем нам.
+M f13|S|B1|23 173|bahnhof|Der letzte Zug|The Last Train|Останній потяг|Последний поезд
+P J|male-adult-06|Jonas|Jonas
+R J|muehe|Zu spät! Siehst du die roten Lichter? Das war der letzte Zug.|Too late! See those red lights? That was the last train.|Запізно! Бачиш червоні вогні? То був останній потяг.|Поздно! Видишь красные огни? Это был последний поезд.
+R J|trauer|Morgen um neun heiratet meine Schwester. In Köln! Dreihundert Kilometer!|My sister is getting married at nine tomorrow. In Cologne! Two hundred miles away!|Завтра о дев'ятій моя сестра виходить заміж. У Кельні! Триста кілометрів!|Завтра в девять моя сестра выходит замуж. В Кёльне! Триста километров!
+W
+A per Anhalter fahren|hitchhike|їхати автостопом|ехать автостопом
+L Wir fahren per Anhalter! Hast du einen Stift und Karton?|Let's hitchhike! Do you have a pen and some cardboard?|Їдьмо автостопом! Є маркер і картон?|Поедем автостопом! Есть маркер и картон?
+C jubel|
+K Ein Lkw hält! Der Fahrer transportiert Hochzeitstorten. Das glaubt uns keiner!|A truck is stopping! The driver is delivering wedding cakes. Nobody will believe us!|Зупинилася вантажівка! Водій везе весільні торти. Нам ніхто не повірить!|Остановился грузовик! Водитель везёт свадебные торты. Нам никто не поверит!
+Q Wir hatten kein Geld für den Bus. Also standen wir mit dem Daumen nach oben an der Straße.|We had no money for the bus. So we stood by the road with our thumbs up.|Грошей на автобус не було. Тож ми стояли край дороги з піднятим пальцем.|Денег на автобус не было. Поэтому мы стояли у дороги с поднятым пальцем.
+A sich etwas einfallen lassen|come up with something|щось придумати|что-то придумать
+L Keine Sorge, uns fällt etwas ein. Wer hat ein Auto?|Don't worry, we'll come up with something. Who has a car?|Не хвилюйся, щось придумаємо. У кого є машина?|Не волнуйся, что-нибудь придумаем. У кого есть машина?
+C denk|warm
+K Oskar! Er schuldet mir noch einen Gefallen. Um vier Uhr morgens fahren wir los.|Oskar! He still owes me a favor. We'll leave at four in the morning.|Оскар! Він ще винен мені послугу. О четвертій ранку виїжджаємо.|Оскар! Он ещё должен мне услугу. В четыре утра выезжаем.
+Q Der Film ist ausverkauft, es regnet, und die Kinder schauen dich an. Und jetzt?|The movie is sold out, it's raining, and the kids are looking at you. What now?|Квитків у кіно немає, дощить, а діти дивляться на тебе. І що тепер?|Билетов в кино нет, идёт дождь, а дети смотрят на тебя. И что теперь?
+A die Hoffnung aufgeben|give up hope|втратити надію|потерять надежду
+L Das schaffen wir nie. Ruf deine Schwester an.|We'll never make it. Call your sister.|Нічого не вийде. Дзвони сестрі.|Ничего не выйдет. Звони сестре.
+C traurig|dunkel
+K Sie weint. Sie sagt, ohne mich fängt sie nicht an. Es muss doch einen Weg geben!|She's crying. She says she won't start without me. There must be a way!|Вона плаче. Каже, без мене не почне. Має ж бути якийсь вихід!|Она плачет. Говорит, без меня не начнёт. Должен же быть какой-то выход!
+Q Nach der zwanzigsten Absage hat sie keine Bewerbung mehr geschrieben.|After the twentieth rejection, she stopped applying for jobs.|Після двадцятої відмови вона перестала шукати роботу.|После двадцатого отказа она перестала искать работу.
+B J|Wir kommen gerade noch rechtzeitig an.|We'll arrive just in time.|Ми прибудемо саме вчасно.|Мы приедем как раз вовремя.
+M f14|S|B1|185 310|fussballplatz|Der verschossene Elfmeter|The Missed Penalty|Незабитий пенальті|Незабитый пенальти
+P M|sports-male-04|Coach Marco|Coach Marco
+R M|muehe|Null zu eins. Und Leon hat den Elfmeter verschossen. Seitdem spricht er nicht.|Zero to one. And Leon missed the penalty. He hasn't said a word since.|Нуль — один. І Леон не забив пенальті. Відтоді мовчить.|Ноль — один. И Леон не забил пенальти. С тех пор молчит.
+R M|gruebeln|Er ist erst sechzehn. Nächste Woche ist das Finale. Was sagen wir ihm?|He's only sixteen. The final is next week. What do we tell him?|Йому лише шістнадцять. За тиждень фінал. Що йому сказати?|Ему всего шестнадцать. Через неделю финал. Что ему сказать?
+W
+A jemandem den Rücken stärken|have someone's back|підтримати когось|поддержать кого-то
+L Wir stärken ihm den Rücken: Im Finale schießt er wieder!|We have his back: In the final, he shoots again!|Підтримаймо його: у фіналі він знову б'є!|Поддержим его: в финале он снова бьёт!
+C klatsch|warm
+K Hast du sein Gesicht gesehen? Er ist zwei Zentimeter gewachsen!|Did you see his face? He just grew an inch!|Бачиш його обличчя? Він виріс на два сантиметри!|Видишь его лицо? Он вырос на два сантиметра!
+Q Alle waren gegen ihren Plan. Nur ihr Mann hat gesagt: „Ich stehe hinter dir.“|Everyone was against her plan. Only her husband said, "I'm behind you."|Усі були проти її плану. Лише чоловік сказав: «Я з тобою».|Все были против её плана. Только муж сказал: «Я с тобой».
+A jemandem Vorwürfe machen|blame someone|дорікати комусь|упрекать кого-то
+L Wegen ihm haben wir verloren! Das muss er wissen.|We lost because of him! He needs to know that.|Ми програли через нього! Хай знає.|Мы проиграли из-за него! Пусть знает.
+C wut2|kalt
+K So redet hier niemand! Elf haben gespielt, elf haben verloren.|Nobody talks like that here! Eleven played, eleven lost.|Тут так ніхто не говорить! Грало одинадцять, програло одинадцять.|Здесь так никто не говорит! Играло одиннадцать, проиграло одиннадцать.
+Q „Hättest du doch besser aufgepasst!“, sagt sie jeden Abend wegen der kaputten Lampe.|"If only you'd been more careful!" she says every night about the broken lamp.|«Треба було пильнувати!» — каже вона щовечора через розбиту лампу.|«Надо было быть внимательнее!» — говорит она каждый вечер из-за разбитой лампы.
+A am Ball bleiben|keep at it|не здаватися|не сдаваться
+L Am Ball bleiben! Morgen übt er fünfzig Elfmeter.|Keep at it! Tomorrow he practices fifty penalties.|Не здаємося! Завтра він б'є п'ятдесят пенальті.|Не сдаёмся! Завтра он бьёт пятьдесят пенальти.
+C ja|
+K Fünfzig? Er hat gerade gefragt, ob er heute schon anfangen darf.|Fifty? He just asked if he can start today.|П'ятдесят? Він щойно спитав, чи можна почати вже сьогодні.|Пятьдесят? Он только что спросил, можно ли начать уже сегодня.
+Q Jeden Tag zehn neue Wörter, seit einem Jahr. Auch wenn es langsam geht.|Ten new words every day for a year now. Even if it's slow going.|Щодня десять нових слів, уже цілий рік. Хоч і повільно.|Каждый день десять новых слов, уже целый год. Хоть и медленно.
+B M|Im Finale hat Leon das Tor geschossen.|Leon scored the goal in the final.|У фіналі гол забив Леон.|В финале гол забил Леон.
+M f15|S|B2|217 717|redaktion|Das Foto|The Photo|Фото|Фото
+P R|business-female-01|Frau Diallo|Mrs. Diallo
+R R|gruebeln|Schauen Sie: der Minister, eingeschlafen im Theater. Das Foto kam vor zehn Minuten.|Look: the minister, asleep at the theater. The photo came in ten minutes ago.|Дивіться: міністр заснув у театрі. Фото надійшло десять хвилин тому.|Смотрите: министр уснул в театре. Фото пришло десять минут назад.
+R R|muehe|Alle anderen wollen es bringen. In fünf Minuten geht die Zeitung in den Druck!|Everyone else wants to run it. The paper goes to press in five minutes!|Усі інші хочуть його дати. За п'ять хвилин газета йде до друку!|Все остальные хотят его дать. Через пять минут газета идёт в печать!
+W
+A etwas an die große Glocke hängen|shout something from the rooftops|роздзвонити на весь світ|раструбить на весь мир
+L Auf die Titelseite! Das hängen wir an die große Glocke!|On the front page! Let's shout it from the rooftops!|На першу сторінку! Роздзвонимо на весь світ!|На первую полосу! Раструбим на весь мир!
+C nervoes|rot
+K Hunderttausend Klicks! Und ein Anwalt am Telefon. Der Minister war krank.|A hundred thousand clicks! And a lawyer on the phone. The minister was sick.|Сто тисяч переглядів! І адвокат на лінії. Міністр був хворий.|Сто тысяч просмотров! И адвокат на линии. Министр был болен.
+Q Kaum war sie schwanger, wusste es schon die ganze Straße.|She was barely pregnant when the whole street already knew.|Щойно вона завагітніла, про це вже знала вся вулиця.|Едва она забеременела, об этом уже знала вся улица.
+A der Sache nachgehen|look into something|перевірити, що там насправді|проверить, что там на самом деле
+L Erst gehen wir der Sache nach. Warum schläft er?|First, let's look into it. Why is he asleep?|Спершу перевірмо. Чому він спить?|Сначала проверим. Почему он спит?
+C handy|warm
+K Er war die ganze Nacht im Krankenhaus bei seinem Kind. Das ist eine ganz andere Geschichte.|He was at the hospital with his child all night. That's a completely different story.|Він усю ніч провів у лікарні з дитиною. Це зовсім інша історія.|Он всю ночь провёл в больнице с ребёнком. Это совсем другая история.
+Q Auf der Rechnung stehen drei Kaffees zu viel. Ich frage mal, warum.|There are three extra coffees on the bill. I'll ask why.|У рахунку три зайві кави. Спитаю чому.|В счёте три лишних кофе. Спрошу почему.
+A etwas für sich behalten|keep something to yourself|нікому не розповідати|никому не рассказывать
+L Das Foto behalten wir für uns.|We'll keep the photo to ourselves.|Це фото нікому не покажемо.|Это фото никому не покажем.
+C atme|
+K Morgen steht es bei der Konkurrenz. Aber ich kann gut schlafen. Besser als der Minister.|Tomorrow the competition will have it. But I can sleep well. Better than the minister.|Завтра воно буде в конкурентів. Зате я спатиму добре. Краще за міністра.|Завтра оно будет у конкурентов. Зато я буду спать хорошо. Лучше министра.
+Q Ich weiß, was du zum Geburtstag bekommst. Aber ich sage nichts!|I know what you're getting for your birthday. But I'm not telling!|Я знаю, що тобі подарують. Але мовчу!|Я знаю, что тебе подарят. Но молчу!
+B R|Erst prüfen, dann schreiben.|First check, then write.|Спершу перевірити, потім писати.|Сначала проверить, потом писать.
+M f16|S|B1|60 108|buergeramt|Formular A38|Form A38|Бланк A38|Бланк A38
+P S|business-female-03|Frau Sommer|Mrs. Summer
+R S|ruhig|Leider fehlt hier das Formular A38. Ohne das Formular geht gar nichts.|I'm afraid form A38 is missing. Nothing works without that form.|На жаль, бракує бланка A38. Без нього ніяк.|К сожалению, не хватает бланка A38. Без него никак.
+R S|muehe|Den nächsten freien Termin haben wir in vier Monaten. Um sieben Uhr morgens.|Our next available appointment is in four months. At seven in the morning.|Наступний вільний запис за чотири місяці. О сьомій ранку.|Следующая свободная запись через четыре месяца. В семь утра.
+W
+A die Geduld verlieren|lose your patience|втратити терпець|потерять терпение
+L Vier Monate? Das ist doch ein Witz!|Four months? You must be joking!|Чотири місяці? Ви жартуєте?|Четыре месяца? Вы шутите?
+C wut|rot
+K Nicht in diesem Ton! Ich mache die Regeln nicht. Der Nächste, bitte!|Not in that tone! I don't make the rules. Next, please!|Не тим тоном! Правила вигадую не я. Наступний!|Не таким тоном! Правила придумываю не я. Следующий!
+Q Zum zehnten Mal fragt er: „Sind wir bald da?“ Jetzt schreit sogar Papa.|For the tenth time he asks, "Are we there yet?" Now even Dad is yelling.|Удесяте він питає: «Скоро приїдемо?» Тепер кричить навіть тато.|В десятый раз он спрашивает: «Скоро приедем?» Теперь кричит даже папа.
+A höflich bleiben|stay polite|зберігати ввічливість|сохранять вежливость
+L Ich verstehe. Gibt es vielleicht noch eine andere Möglichkeit?|I understand. Is there maybe another option?|Розумію. Може, є інша можливість?|Понимаю. Может, есть другая возможность?
+C ja|warm
+K Sie sind heute die erste Person, die nett fragt. Warten Sie, im Keller liegt noch ein Formular!|You're the first person today to ask nicely. Wait, there's one more form in the basement!|Ви сьогодні перші, хто питає чемно. Зачекайте, у підвалі ще є один бланк!|Вы сегодня первые, кто спрашивает вежливо. Подождите, в подвале ещё есть один бланк!
+Q Der Kunde hat geschrien, aber sie hat ruhig „Bitte“ und „Danke“ gesagt.|The customer yelled, but she calmly said "please" and "thank you."|Клієнт кричав, а вона спокійно казала «будь ласка» і «дякую».|Клиент кричал, а она спокойно говорила «пожалуйста» и «спасибо».
+A hartnäckig bleiben|be persistent|наполягати на своєму|стоять на своём
+L Ich bleibe hier sitzen, bis jemand das Formular findet.|I'll sit right here until someone finds the form.|Сидітиму тут, доки хтось не знайде бланк.|Буду сидеть здесь, пока кто-нибудь не найдёт бланк.
+C kratz|
+K Sie meinen das ernst. Na schön. Kollege! Wir brauchen A38, sonst wird das eine lange Nacht.|You mean it. Fine. Hey, we need an A38, or it's going to be a long night!|Ви це серйозно. Ну гаразд. Колего! Потрібен A38, інакше ніч буде довга.|Вы это серьёзно. Ну хорошо. Коллега! Нужен A38, иначе ночь будет долгая.
+Q Dreimal hat die Firma Nein gesagt. Beim vierten Anruf haben sie Ja gesagt.|The company said no three times. On the fourth call, they said yes.|Тричі фірма казала «ні». Після четвертого дзвінка сказала «так».|Трижды фирма говорила «нет». После четвёртого звонка сказала «да».
+B S|Das Formular liegt bei Ihren Unterlagen.|The form is with your documents.|Бланк лежить біля ваших документів.|Бланк лежит с вашими документами.
+M f17|S|B1|125 177|unfall|Der Kratzer|The Scratch|Подряпина|Царапина
+P H|male-adult-09|Jan|Jan
+R H|angst|O nein. Ich habe beim Parken das blaue Auto gekratzt. Siehst du?|Oh no. I scratched the blue car while parking. See?|О ні. Я подряпав синю машину, коли паркувався. Бачиш?|О нет. Я поцарапал синюю машину, когда парковался. Видишь?
+R H|nervoes|Niemand hat es gesehen. Nur du. Was soll ich jetzt machen?|Nobody saw it. Only you. What should I do now?|Ніхто не бачив. Лише ти. І що мені тепер робити?|Никто не видел. Только ты. И что мне теперь делать?
+W
+A zu seinem Fehler stehen|own up to your mistake|визнати свою помилку|признать свою ошибку
+L Steh zu deinem Fehler und such den Besitzer!|Own up to your mistake and find the owner!|Визнай помилку й знайди власника!|Признай ошибку и найди владельца!
+C atme|warm
+K Er war gar nicht böse! Er hat gesagt: Endlich mal ein ehrlicher Mensch.|He wasn't even angry! He said: Finally, an honest person.|Він навіть не розсердився! Сказав: нарешті чесна людина.|Он даже не рассердился! Сказал: наконец-то честный человек.
+Q „Das war ich“, sagte Lukas leise, als die Lehrerin nach der Vase fragte.|"It was me," Lukas said quietly when the teacher asked about the vase.|«Це я», — тихо сказав Лукас, коли вчителька спитала про вазу.|«Это я», — тихо сказал Лукас, когда учительница спросила про вазу.
+A sich aus dem Staub machen|make yourself scarce|накивати п'ятами|дать дёру
+L Schnell weg hier, bevor jemand kommt!|Let's get out of here before someone comes!|Тікаймо звідси, поки ніхто не прийшов!|Бежим отсюда, пока никто не пришёл!
+C weg|rot
+K Los! Moment. Die Frau da am Fenster schreibt gerade mein Kennzeichen auf!|Go! Wait. The woman at that window is writing down my license plate!|Гайда! Стривай. Жінка у вікні записує мій номер!|Погнали! Погоди. Женщина в окне записывает мой номер!
+Q Als die Rechnung kam, war Rolf plötzlich verschwunden.|When the check came, Rolf had suddenly disappeared.|Коли принесли рахунок, Рольф раптом зник.|Когда принесли счёт, Рольф вдруг исчез.
+A eine Nachricht hinterlassen|leave a note|залишити записку|оставить записку
+L Schreib einen Zettel mit deiner Nummer!|Write a note with your number!|Напиши записку зі своїм номером!|Напиши записку со своим номером!
+C notiz|
+K Gut. Aber ruf trotzdem die Polizei an, sagt mein Handy. Ein Zettel allein reicht in Deutschland nicht.|Good. But my phone says to call the police anyway. In Germany, a note alone isn't enough.|Добре. Але телефон каже, що поліцію все одно треба викликати. У Німеччині самої записки замало.|Хорошо. Но телефон говорит, что полицию всё равно надо вызвать. В Германии одной записки мало.
+Q Du warst nicht da, also hängt an deiner Tür ein gelber Zettel von mir.|You weren't home, so there's a yellow note from me on your door.|Тебе не було, тож на дверях висить мій жовтий папірець.|Тебя не было, поэтому на двери висит мой жёлтый листок.
+B H|Die Versicherung bezahlt den Schaden.|The insurance will pay for the damage.|Збитки оплатить страхова.|Ущерб оплатит страховая.
+M f18|S|B1|218 118|hof|Die neue Nachbarin|The New Neighbor|Нова сусідка|Новая соседка
+P W|female-adult-09|Frau Winter|Mrs. Winter
+R W|gruebeln|Haben Sie die Neue im dritten Stock gesehen? Sie sitzt jeden Abend allein am Fenster.|Have you seen the new woman on the third floor? She sits by the window alone every evening.|Бачили нову сусідку з третього поверху? Щовечора сидить сама біля вікна.|Видели новую соседку с третьего этажа? Каждый вечер сидит одна у окна.
+R W|ruhig|Sie spricht noch wenig Deutsch und grüßt so leise, dass man es kaum hört.|She doesn't speak much German yet, and she says hello so quietly you can barely hear it.|Німецькою вона ще майже не говорить і вітається так тихо, що ледве чути.|По-немецки она ещё почти не говорит и здоровается так тихо, что едва слышно.
+W
+A das Eis brechen|break the ice|розтопити лід|растопить лёд
+L Ich breche das Eis und klingle mit einem Kuchen bei ihr!|I'll break the ice and ring her bell with a cake!|Розтоплю лід: подзвоню до неї з пирогом!|Растоплю лёд: позвоню к ней с пирогом!
+C jubel2|warm
+K Sie hat gelacht! Und mir gleich ihr Rezept gezeigt. Morgen backen wir zusammen.|She laughed! And showed me her recipe right away. Tomorrow we're baking together.|Вона засміялася! І одразу показала свій рецепт. Завтра печемо разом.|Она засмеялась! И сразу показала свой рецепт. Завтра печём вместе.
+Q Alle standen stumm herum. Dann hat Ben einen Witz erzählt, und plötzlich haben alle geredet.|Everyone stood around in silence. Then Ben told a joke, and suddenly everyone was talking.|Усі стояли мовчки. Тоді Бен розповів жарт, і раптом усі заговорили.|Все стояли молча. Потом Бен рассказал шутку, и вдруг все заговорили.
+A jemanden in Ruhe lassen|leave someone alone|дати комусь спокій|оставить кого-то в покое
+L Vielleicht möchte sie allein sein. Lassen wir sie in Ruhe.|Maybe she wants to be alone. Let's leave her alone.|Може, вона хоче побути сама. Не турбуймо її.|Может, она хочет побыть одна. Не будем её беспокоить.
+C schulter|kalt
+K Vielleicht. Aber heute Morgen hat sie die Weihnachtskarte im Flur lange angeschaut.|Maybe. But this morning she looked at the Christmas card in the hallway for a long time.|Може. Але вранці вона довго дивилася на різдвяну листівку в коридорі.|Может. Но утром она долго смотрела на рождественскую открытку в коридоре.
+Q Papa hat Kopfschmerzen und liegt im Dunkeln. Spielt bitte draußen!|Dad has a headache and is lying in the dark. Please play outside!|У тата болить голова, він лежить у темряві. Грайтеся надворі!|У папы болит голова, он лежит в темноте. Играйте на улице!
+A hinter jemandes Rücken reden|talk behind someone's back|говорити за чиєюсь спиною|говорить за чьей-то спиной
+L Komisch, oder? Was macht sie da oben wohl den ganzen Tag?|Strange, isn't it? What does she do up there all day?|Дивно, правда? Що вона там робить цілий день?|Странно, правда? Что она там делает целый день?
+C umseh|
+K Pst! Sie steht hinter Ihnen. Mit einem Teller Kekse für das ganze Haus.|Shh! She's standing behind you. With a plate of cookies for the whole building.|Тсс! Вона стоїть за вами. З тарілкою печива для всього будинку.|Тсс! Она стоит за вами. С тарелкой печенья для всего дома.
+Q Zu mir ist sie freundlich, aber den anderen erzählt sie schlimme Dinge über mich.|She's friendly to me, but she tells the others terrible things about me.|Зі мною вона привітна, а іншим каже про мене погане.|Со мной она приветлива, а другим говорит обо мне плохое.
+B W|Ein Lächeln versteht man in jeder Sprache.|People understand a smile in any language.|Усмішку розуміють будь-якою мовою.|Улыбку понимают на любом языке.
+M f19|S|B2|219 319|dachboden|Briefe von 1943|Letters from 1943|Листи 1943 року|Письма 1943 года
+P S|female-alt-03|Frau Schulz|Mrs. Schulz
+R S|staunen|Hinter dem Balken lag diese Dose. Darin sind vierzig Briefe, alle aus dem Jahr 1943.|This tin was behind the beam. There are forty letters in it, all from 1943.|За балкою лежала ця бляшанка. У ній сорок листів, усі з 1943 року.|За балкой лежала эта жестянка. В ней сорок писем, все 1943 года.
+R S|trauer|Sie gehörten einer Familie, die hier wohnte. Über sie hat nie jemand gesprochen.|They belonged to a family who lived here. Nobody ever talked about them.|Вони належали родині, яка тут жила. Про неї ніхто ніколи не говорив.|Они принадлежали семье, которая здесь жила. О ней никто никогда не говорил.
+W
+A nach jemandem suchen|search for someone|шукати когось|искать кого-то
+L Suchen wir nach den Enkeln! Es gibt Archive im Internet.|Let's search for the grandchildren! There are archives online.|Пошукаймо онуків! В інтернеті є архіви.|Поищем внуков! В интернете есть архивы.
+C handy|warm
+K Eine Antwort! Eine Frau in Haifa schreibt: „Das ist die Schrift meiner Großmutter.“|An answer! A woman in Haifa writes: "That's my grandmother's handwriting."|Відповідь! Жінка з Хайфи пише: «Це почерк моєї бабусі».|Ответ! Женщина из Хайфы пишет: «Это почерк моей бабушки».
+Q Seit gestern ist Minka nicht nach Hause gekommen. Überall hängen Zettel mit ihrem Foto.|Minka hasn't come home since yesterday. There are notes with her picture everywhere.|Від учора Мінка не поверталася додому. Скрізь висять оголошення з її фото.|Со вчерашнего дня Минка не возвращалась домой. Везде висят объявления с её фото.
+A etwas in Ehren halten|treasure something|шанувати й берегти|чтить и беречь
+L Bringen wir sie ins Museum. Dort hält man sie in Ehren.|Let's take them to the museum. They'll be treasured there.|Віднесімо їх у музей. Там їх берегтимуть.|Отнесём их в музей. Там их будут беречь.
+C ja|
+K Heute liegen sie hinter Glas. Eine Schulklasse stand ganz still davor.|Today they're behind glass. A school class stood in front of them in complete silence.|Тепер вони під склом. Перед ними мовчки стояв цілий клас.|Теперь они под стеклом. Перед ними молча стоял целый класс.
+Q Großvaters Uhr geht nicht mehr. Aber sie bekommt immer den besten Platz im Regal.|Grandfather's watch no longer works. But it always gets the best spot on the shelf.|Дідусів годинник уже не йде. Але йому завжди найкраще місце на полиці.|Дедушкины часы уже не идут. Но им всегда лучшее место на полке.
+A die Vergangenheit ruhen lassen|let the past rest|не ворушити минулого|не ворошить прошлое
+L Lassen wir die Vergangenheit ruhen und legen die Dose zurück.|Let's let the past rest and put the tin back.|Не ворушімо минулого й покладімо бляшанку назад.|Не будем ворошить прошлое и положим жестянку назад.
+C traurig|dunkel
+K Das hat man hier achtzig Jahre lang getan. Heute Nacht konnte ich nicht schlafen.|That's what people here have done for eighty years. I couldn't sleep last night.|Тут так робили вісімдесят років. Цієї ночі я не могла заснути.|Здесь так делали восемьдесят лет. Этой ночью я не могла уснуть.
+Q Nach dreißig Jahren Streit sagen die Brüder: Wir reden nicht mehr davon, wer schuld war.|After thirty years of fighting, the brothers say: We won't talk about whose fault it was anymore.|Після тридцяти років сварки брати кажуть: більше не говорімо, хто винен.|После тридцати лет ссоры братья говорят: больше не будем говорить, кто виноват.
+B S|Wer vergisst, lernt nichts daraus.|Those who forget learn nothing.|Хто забуває, той нічого не вчиться.|Кто забывает, тот ничему не учится.
+M f20|S|B2|211 711|galerie|Echt oder falsch?|Real or Fake?|Справжнє чи підробка?|Подлинник или подделка?
+P F|business-male-03|Herr Fuchs|Mr. Fuchs
+R F|nervoes|Das Bild ist verkauft, für zwei Millionen. In einer Stunde kommt der Käufer.|The painting is sold, for two million. The buyer will be here in an hour.|Картину продано за два мільйони. За годину приїде покупець.|Картина продана за два миллиона. Через час приедет покупатель.
+R F|angst|Und eben habe ich gesehen: Unten rechts ist eine Steckdose gemalt. Im Jahr 1650!|And I just noticed: There's an electrical outlet painted in the corner. In 1650!|І щойно я помітив: унизу намальована розетка. У 1650 році!|И только что я заметил: внизу нарисована розетка. В 1650 году!
+W
+A reinen Tisch machen|come clean|викласти все начистоту|выложить всё начистоту
+L Machen Sie reinen Tisch, bevor der Käufer bezahlt!|Come clean before the buyer pays!|Скажіть усе начистоту, поки покупець не заплатив!|Скажите всё начистоту, пока покупатель не заплатил!
+C atme|warm
+K Er hat gelacht! Er sagt, eine Steckdose von 1650 hat niemand sonst. Er nimmt es trotzdem!|He laughed! He says nobody else has an outlet from 1650. He's taking it anyway!|Він засміявся! Каже, розетки 1650 року немає ні в кого. Однаково бере!|Он рассмеялся! Говорит, розетки 1650 года нет ни у кого. Всё равно берёт!
+Q „Ich habe dich zweimal belogen“, sagte er. „Heute erzähle ich dir alles.“|"I lied to you twice," he said. "Today I'm going to tell you everything."|«Я двічі тобі збрехав, — сказав він. — Сьогодні розповім усе».|«Я дважды тебе солгал, — сказал он. — Сегодня расскажу всё».
+A etwas vertuschen|cover something up|замовчати щось|замять что-то
+L Stellen wir einfach eine Pflanze davor!|Let's just put a plant in front of it!|Просто поставмо туди рослину!|Просто поставим туда растение!
+C nervoes|dunkel
+K Der Käufer liebt Pflanzen! Er schiebt sie gerade zur Seite, um daran zu riechen!|The buyer loves plants! He's just moving it aside to smell it!|Покупець любить рослини! Він саме її відсуває, щоб понюхати!|Покупатель любит растения! Он как раз её отодвигает, чтобы понюхать!
+Q Das Auto hatte einen Unfall. Der Verkäufer hat nur gesagt: „Frisch lackiert!“|The car had been in an accident. The seller only said, "Freshly painted!"|Машина побувала в аварії. Продавець лише сказав: «Щойно пофарбована!»|Машина побывала в аварии. Продавец только сказал: «Свежепокрашенная!»
+A Zweifel anmelden|raise doubts|висловити сумнів|выразить сомнение
+L Ich habe da Zweifel. Holen wir eine Expertin!|I have my doubts. Let's get an expert!|Маю сумнів. Покличмо експертку!|Есть сомнения. Позовём эксперта!
+C notiz|
+K Sie sagt: Der Rahmen ist echt! Allein der Rahmen ist eine halbe Million wert.|She says the frame is genuine! The frame alone is worth half a million.|Вона каже: рама справжня! Сама лише рама коштує пів мільйона.|Она говорит: рама настоящая! Одна только рама стоит полмиллиона.
+Q Zehn Kilo in einer Woche abnehmen? Ich weiß nicht, ob das stimmt.|Lose twenty pounds in a week? I'm not sure that's true.|Схуднути на десять кіло за тиждень? Навряд чи це правда.|Похудеть на десять кило за неделю? Вряд ли это правда.
+B F|Der Schein trügt manchmal.|Appearances can be deceiving.|Зовнішність іноді оманлива.|Внешность иногда обманчива.
+M f21|S|B2|162 612|lesecafe|Der schlechteste Roman der Welt|The Worst Novel in the World|Найгірший роман у світі|Худший роман в мире
+P O|male-adult-04|Oskar|Oskar
+R O|freude|Fertig! Neunhundert Seiten! Du bist der erste Mensch, der meinen Roman lesen darf.|Finished! Nine hundred pages! You're the first person who gets to read my novel.|Готово! Дев'ятсот сторінок! Ти — перша людина, якій можна прочитати мій роман.|Готово! Девятьсот страниц! Ты — первый человек, которому можно прочитать мой роман.
+R O|stolz|Er beginnt mit dem Wetter, und auf Seite 300 regnet es immer noch. Wie findest du ihn?|It starts with the weather, and on page 300 it's still raining. What do you think?|Починається з погоди, і на сторінці 300 досі дощить. Як тобі?|Начинается с погоды, и на странице 300 всё ещё идёт дождь. Как тебе?
+W
+A jemandem Honig um den Bart schmieren|butter someone up|підлещуватися до когось|льстить кому-то
+L Ein Meisterwerk! So einen Regen habe ich noch nie gelesen!|A masterpiece! I've never read rain like that!|Шедевр! Про такий дощ іще ніхто не писав!|Шедевр! О таком дожде ещё никто не писал!
+C jubel2|
+K Ich wusste es! Dann schreibe ich gleich Teil zwei. Diesmal mit Nebel!|I knew it! Then I'll start on part two right away. This time with fog!|Так і знав! Тоді одразу пишу другу частину. Цього разу з туманом!|Так и знал! Тогда сразу пишу вторую часть. На этот раз с туманом!
+Q „Chef, Sie sehen heute zwanzig Jahre jünger aus! Übrigens, wegen meines Urlaubs …“|"Boss, you look twenty years younger today! By the way, about my vacation …"|«Шефе, ви сьогодні молодші на двадцять років! До речі, про мою відпустку…»|«Шеф, вы сегодня на двадцать лет моложе! Кстати, про мой отпуск…»
+A kein Blatt vor den Mund nehmen|not mince words|говорити без обиняків|говорить без обиняков
+L Ehrlich? Achthundert Seiten sind zu viel.|Honestly? Eight hundred pages are too many.|Чесно? Вісімсот сторінок зайві.|Честно? Восемьсот страниц лишние.
+C traurig|kalt
+K Achthundert? Hm. Welche hundert sind gut? Die mit dem Hund, oder?|Eight hundred? Hm. Which hundred are good? The ones with the dog, right?|Вісімсот? Гм. А які сто хороші? Ті, що з собакою, так?|Восемьсот? Хм. А какие сто хорошие? Те, что с собакой, да?
+Q Meine Oma sagt jedem genau, was sie denkt. Auch dem Pfarrer. Auch beim Essen.|My grandma tells everyone exactly what she thinks. Even the priest. Even at dinner.|Моя бабуся кожному каже, що думає. Навіть священникові. Навіть за столом.|Моя бабушка каждому говорит, что думает. Даже священнику. Даже за столом.
+A Zeit schinden|stall for time|тягнути час|тянуть время
+L Oh, ich lese sehr langsam. Frag mich in einem Jahr!|Oh, I'm a very slow reader. Ask me in a year!|О, я читаю дуже повільно. Спитай за рік!|О, я читаю очень медленно. Спроси через год!
+C lach1|
+K Ein Jahr? Du bist doch schon auf der letzten Seite. Ich sehe deinen Finger!|A year? You're already on the last page. I can see your finger!|Рік? Ти ж уже на останній сторінці. Я бачу твій палець!|Год? Ты же уже на последней странице. Я вижу твой палец!
+Q Kurz vor dem Schlusspfiff bindet der Torwart zum dritten Mal seine Schuhe.|Just before the final whistle, the goalkeeper ties his shoes for the third time.|Перед самим фінальним свистком воротар утретє зав'язує бутси.|Перед самым финальным свистком вратарь в третий раз завязывает бутсы.
+B O|Jedes gute Buch war einmal ein schlechter Entwurf.|Every good book was once a bad draft.|Кожна гарна книжка колись була поганою чернеткою.|Каждая хорошая книга когда-то была плохим черновиком.
+M f22|S|B2|264 440|kreuzgang|Ein schweres Versprechen|A Hard Promise|Важка обіцянка|Трудное обещание
+P S|female-alt-01|Schwester Agnes|Sister Agnes
+R S|gruebeln|Ein Mann hat mir ein Geheimnis erzählt, und ich habe versprochen zu schweigen.|A man told me a secret, and I promised to keep silent.|Один чоловік довірив мені таємницю, і я пообіцяла мовчати.|Один человек доверил мне тайну, и я пообещала молчать.
+R S|trauer|Nun weiß ich: Sein Bruder sucht seit Jahren genau diese Antwort. Was ist richtig?|Now I know: His brother has been looking for exactly this answer for years. What's right?|А тепер я знаю: його брат роками шукає саме цю відповідь. Як правильно?|А теперь я знаю: его брат годами ищет именно этот ответ. Как правильно?
+W
+A sein Wort halten|keep your word|дотримати слова|сдержать слово
+L Ein Versprechen ist ein Versprechen. Halten Sie Ihr Wort.|A promise is a promise. Keep your word.|Обіцянка є обіцянка. Дотримайте слова.|Обещание есть обещание. Сдержите слово.
+C ja|
+K Gut, ich schweige. Aber ich bitte ihn heute noch, selbst mit seinem Bruder zu reden.|All right, I'll stay silent. But today I'll ask him to talk to his brother himself.|Добре, мовчу. Але сьогодні ж попрошу його самого поговорити з братом.|Хорошо, молчу. Но сегодня же попрошу его самого поговорить с братом.
+Q Er hat gesagt, er kommt, und er ist gekommen. Zu Fuß, durch den Schnee.|He said he'd come, and he came. On foot, through the snow.|Він сказав, що прийде, і прийшов. Пішки, крізь сніг.|Он сказал, что придёт, и пришёл. Пешком, сквозь снег.
+A etwas ausplaudern|spill the beans|вибовкати щось|проболтаться
+L Sagen Sie es dem Bruder! Er hat ein Recht darauf.|Tell the brother! He has a right to know.|Скажіть братові! Він має право знати.|Скажите брату! Он имеет право знать.
+C traurig|kalt
+K Der Bruder hat geweint vor Glück. Aber der Mann schaut mich seitdem nicht mehr an.|The brother cried with happiness. But the man hasn't looked at me since.|Брат плакав від щастя. Але той чоловік відтоді на мене не дивиться.|Брат плакал от счастья. Но тот человек с тех пор на меня не смотрит.
+Q Es sollte eine Überraschungsparty werden. Dann hat Tim gefragt: „Kommst du auch zu deiner Feier?“|It was supposed to be a surprise party. Then Tim asked, "Are you coming to your party, too?"|Мала бути вечірка-сюрприз. А Тім спитав: «Ти теж прийдеш на своє свято?»|Должна была быть вечеринка-сюрприз. А Тим спросил: «Ты тоже придёшь на свой праздник?»
+A eine Nacht darüber schlafen|sleep on it|переспати з цією думкою|отложить решение до утра
+L Entscheiden Sie nicht heute. Schlafen Sie eine Nacht darüber.|Don't decide today. Sleep on it.|Не вирішуйте сьогодні. Переспіть із цією думкою.|Не решайте сегодня. Утро вечера мудренее.
+C atme|warm
+K Vielleicht ist das der klügste Rat. Morgens sind die Fragen oft kleiner.|Maybe that's the wisest advice. In the morning, questions are often smaller.|Може, це наймудріша порада. Уранці питання часто менші.|Может, это самый мудрый совет. Утром вопросы часто меньше.
+Q Das Haus gefällt uns sehr. Aber unterschreiben? Wir melden uns morgen.|We really like the house. But sign now? We'll let you know tomorrow.|Будинок нам дуже подобається. Але підписувати? Подзвонимо завтра.|Дом нам очень нравится. Но подписывать? Позвоним завтра.
+B S|Schweigen ist manchmal schwerer als Reden.|Silence is sometimes harder than speaking.|Мовчати іноді важче, ніж говорити.|Молчать иногда труднее, чем говорить.
+M f23|S|B1|100 104|weihnacht|Das schreckliche Geschenk|The Awful Present|Жахливий подарунок|Ужасный подарок
+P K|female-alt-02|Tante Karin|Aunt Karin
+R K|freude|Mach es auf! Ich habe sechs Wochen daran gestrickt!|Open it! I spent six weeks knitting it!|Розгортай! Я в'язала це шість тижнів!|Открывай! Я вязала это шесть недель!
+R K|stolz|Ein Pullover mit einem Elch, und seine Nase leuchtet! Gefällt er dir?|A sweater with a moose, and its nose lights up! Do you like it?|Светр із лосем, а ніс у нього світиться! Подобається?|Свитер с лосем, а нос у него светится! Нравится?
+W
+A gute Miene zum bösen Spiel machen|grin and bear it|робити добру міну при поганій грі|делать хорошую мину при плохой игре
+L Wow! Der ist … sehr hell! Danke!|Wow! It's … very bright! Thank you!|Ого! Він… дуже яскравий! Дякую!|Ого! Он… очень яркий! Спасибо!
+C jubel2|warm
+K Ich wusste es! Dann trägst du ihn morgen im Büro, ja? Ich möchte ein Foto!|I knew it! Then you'll wear it to the office tomorrow, right? I want a picture!|Я так і знала! То завтра вдягнеш його на роботу, так? Хочу фото!|Я так и знала! Значит, завтра наденешь его на работу, да? Хочу фото!
+Q Das Hotel war eine Baustelle, aber sie haben gelacht und Karten gespielt.|The hotel was a construction site, but they laughed and played cards.|Готель виявився будмайданчиком, але вони сміялися й грали в карти.|Отель оказался стройкой, но они смеялись и играли в карты.
+A jemanden vor den Kopf stoßen|offend someone|образити когось|обидеть кого-то
+L Der ist ja schrecklich! Den ziehe ich nie an.|That's horrible! I'll never wear it.|Який жах! Я такого ніколи не вдягну.|Какой ужас! Я такое никогда не надену.
+C traurig|dunkel
+K Oh. Na gut. Dann bekommt ihn eben der Hund.|Oh. All right. Then the dog can have it.|О. Ну що ж. Тоді подарую собаці.|О. Ну что ж. Тогда подарю собаке.
+Q Sie wollte helfen, und er hat vor allen gesagt: „Lass das, du kannst das nicht!“|She wanted to help, and he said in front of everyone, "Stop it, you can't do that!"|Вона хотіла допомогти, а він при всіх сказав: «Облиш, ти не вмієш!»|Она хотела помочь, а он при всех сказал: «Оставь, ты не умеешь!»
+A es gut meinen|mean well|хотіти як краще|хотеть как лучше
+L Du meinst es so gut mit mir! Aber leuchtet die Nase auch nachts?|You mean so well! But does the nose light up at night, too?|Стільки турботи! А ніс і вночі світиться?|Столько заботы! А нос и ночью светится?
+C lach2|
+K Natürlich! Batterien für drei Jahre! Na komm, du darfst ihn auch nur zu Hause tragen.|Of course! Batteries for three years! Oh well, you may wear it just at home.|Авжеж! Батарейок на три роки! Ну добре, можна й лише вдома носити.|Конечно! Батареек на три года! Ну ладно, можно и только дома носить.
+Q Papa hat mein Zimmer aufgeräumt. Jetzt finde ich nichts mehr, aber er wollte mir nur eine Freude machen.|Dad cleaned up my room. Now I can't find anything, but he only wanted to be nice.|Тато прибрав у моїй кімнаті. Тепер нічого не знайти, але ж він старався.|Папа убрал в моей комнате. Теперь ничего не найти, но он же старался.
+B K|An Weihnachten zählt der gute Wille.|At Christmas, it's the thought that counts.|На Різдво головне — щире серце.|На Рождество главное — от души.
+M f24|S|B1|44 149|werkstatt|Der alte Wagen|The Old Car|Стара машина|Старая машина
+P B|male-adult-20|Stefan|Stefan
+R B|muehe|Also, dein Wagen. Willst du zuerst die gute oder die schlechte Nachricht?|So, about your car. Do you want the good news or the bad news first?|Отже, твоя машина. Спершу добра новина чи погана?|Итак, твоя машина. Сначала хорошая новость или плохая?
+R B|schmunzeln|Das Radio geht. Alles andere eher nicht. Die Reparatur kostet mehr als das Auto.|The radio works. Everything else, not so much. The repair costs more than the car.|Радіо працює. Усе інше — не дуже. Ремонт дорожчий за саму машину.|Радио работает. Всё остальное — не очень. Ремонт дороже самой машины.
+W
+A etwas in Kauf nehmen|put up with something|змиритися з чимось заради мети|мириться с чем-то ради цели
+L Ich liebe dieses Auto. Die Kosten nehme ich in Kauf.|I love this car. I'll put up with the cost.|Я люблю цю машину. Витрати переживу.|Я люблю эту машину. Расходы переживу.
+C klatsch|warm
+K Respekt! Dann bauen wir ihn neu. In drei Wochen schnurrt er wie eine Katze.|Respect! Then we'll rebuild it. In three weeks it'll be purring like a cat.|Повага! Тоді зберемо наново. За три тижні муркотітиме, як кіт.|Уважение! Тогда соберём заново. Через три недели будет мурлыкать, как кот.
+Q Zwei Stunden Fahrt jeden Tag, aber dafür wohnen wir am Wald.|A two-hour drive every day, but in return we live by the forest.|Дві години дороги щодня, зате живемо біля лісу.|Два часа дороги каждый день, зато живём у леса.
+A sich von etwas trennen|part with something|розлучитися з чимось|расстаться с чем-то
+L Dann muss ich mich von ihm trennen. Leb wohl, alter Freund.|Then I have to part with it. Farewell, old friend.|Тоді доведеться з нею розлучитися. Прощавай, стара подруго.|Тогда придётся с ней расстаться. Прощай, старая подруга.
+C traurig|dunkel
+K Nimm wenigstens das Radio mit. Es spielt gerade euer Lied.|At least take the radio with you. It's playing your song.|Забери хоч радіо. Воно саме грає вашу пісню.|Забери хоть радио. Оно как раз играет вашу песню.
+Q Der Schrank ist voll. Diese zwanzig T-Shirts bekommt jetzt jemand anders.|The closet is full. Those twenty T-shirts are going to someone else now.|Шафа повна. Ці двадцять футболок тепер носитиме хтось інший.|Шкаф полон. Эти двадцать футболок теперь будет носить кто-то другой.
+A um den Preis handeln|haggle over the price|торгуватися|торговаться
+L Lass uns über den Preis reden. Was, wenn ich dir helfe?|Let's talk about the price. What if I help you?|Поговорімо про ціну. А якщо я допоможу?|Поговорим о цене. А если я помогу?
+C lach1|
+K Du? Mit einem Schraubenschlüssel? Na gut, die Hälfte. Aber du kochst den Kaffee.|You? With a wrench? All right, half price. But you're making the coffee.|Ти? З гайковим ключем? Ну добре, пів ціни. Але кава з тебе.|Ты? С гаечным ключом? Ну ладно, полцены. Но кофе с тебя.
+Q „Zwanzig Euro? Ich gebe Ihnen zwölf.“ „Fünfzehn!“ „Einverstanden.“|"Twenty euros? I'll give you twelve." "Fifteen!" "Deal."|«Двадцять євро? Дам дванадцять». — «П'ятнадцять!» — «Домовилися».|«Двадцать евро? Дам двенадцать». — «Пятнадцать!» — «Договорились».
+B B|Ein altes Auto erzählt die besten Geschichten.|An old car tells the best stories.|Стара машина розповідає найкращі історії.|Старая машина рассказывает лучшие истории.
+M f25|S|B1|59 160|schneiderei|Eine Stunde vor der Hochzeit|One Hour Before the Wedding|За годину до весілля|За час до свадьбы
+P M|female-adult-12|Nele|Nele
+R M|angst|Gut, dass du da bist! In einer Stunde heirate ich, und der Reißverschluss ist gerissen!|I'm so glad you're here! I'm getting married in an hour, and the zipper just broke!|Добре, що ти тут! За годину я виходжу заміж, а блискавка луснула!|Хорошо, что ты здесь! Через час я выхожу замуж, а молния лопнула!
+R M|nervoes|Die Schneiderin ist im Stau. Und meine Schwiegermutter klopft schon an die Tür!|The tailor is stuck in traffic. And my mother-in-law is already knocking on the door!|Кравчиня застрягла в заторі. А свекруха вже стукає у двері!|Портниха застряла в пробке. А свекровь уже стучит в дверь!
+W
+A die Nerven behalten|keep your nerve|зберегти спокій|сохранить спокойствие
+L Nerven behalten! Wo sind Nadel und Faden?|Keep your nerve! Where are the needle and thread?|Спокійно! Де голка й нитка?|Спокойно! Где иголка и нитка?
+C atme|warm
+K Okay. Ich halte still. Du nähst, ich summe das Hochzeitslied. Au! Weiter!|Okay. I'll hold still. You sew, I'll hum the wedding song. Ouch! Keep going!|Добре. Стою рівно. Ти шиєш, я мугикаю весільну пісню. Ой! Далі!|Ладно. Стою ровно. Ты шьёшь, я напеваю свадебную песню. Ай! Дальше!
+Q Das Flugzeug wackelte, alle schrien, aber die Pilotin sprach ganz ruhig weiter.|The plane was shaking, everyone was screaming, but the pilot kept talking calmly.|Літак трусило, всі кричали, а пілотка говорила спокійно.|Самолёт трясло, все кричали, а женщина-пилот говорила спокойно.
+A aus der Not eine Tugend machen|turn lemons into lemonade|обернути біду на добро|превратить минус в плюс
+L Wir machen aus der Not eine Tugend: hinten offen, mit einer großen Schleife!|Let's turn lemons into lemonade: open at the back, with a big bow!|Обернімо біду на добро: спина відкрита, а на ній великий бант!|Превратим минус в плюс: спина открытая, а на ней большой бант!
+C tanz1|hell
+K Oh! Das sieht ja besser aus als vorher! Jetzt wollen das alle Brautjungfern auch.|Oh! That looks even better than before! Now all the bridesmaids want one, too.|О! Та це краще, ніж було! Тепер усі подружки хочуть так само.|О! Да это лучше, чем было! Теперь все подружки хотят так же.
+Q Der Strom war weg, also gab es Abendessen bei Kerzenlicht. Es war der schönste Abend des Jahres.|The power was out, so we had dinner by candlelight. It was the best evening of the year.|Світла не було, тож вечеряли при свічках. Найкращий вечір року.|Света не было, поэтому ужинали при свечах. Лучший вечер года.
+A die Hände über dem Kopf zusammenschlagen|throw up your hands in horror|вхопитися за голову|схватиться за голову
+L O Gott! Das Kleid ist kaputt! Was für eine Katastrophe!|Oh my God! The dress is ruined! What a disaster!|О Боже! Сукня зіпсована! Яка катастрофа!|О боже! Платье испорчено! Какая катастрофа!
+C nervoes|beben
+K Schrei nicht so! Jetzt weint die Trauzeugin auch schon! Fünfzig Minuten!|Don't scream like that! Now the maid of honor is crying, too! Fifty minutes!|Не кричи так! Уже й дружка плаче! П'ятдесят хвилин!|Не кричи так! Уже и свидетельница плачет! Пятьдесят минут!
+Q Als Oma mein Tattoo sah, rief sie nur: „Kind, was hast du getan!“|When Grandma saw my tattoo, she just cried, "Child, what have you done!"|Коли бабуся побачила тату, лише вигукнула: «Дитино, що ж це таке!»|Когда бабушка увидела тату, только воскликнула: «Деточка, что же это такое!»
+B M|Am Ende hat alles perfekt gepasst.|In the end, everything fit perfectly.|Зрештою все сіло ідеально.|В итоге всё село идеально.

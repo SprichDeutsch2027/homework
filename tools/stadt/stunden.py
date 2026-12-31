@@ -176,7 +176,7 @@ for tl in('de','en'):
     OUT[tl+'_o']={i:(q if isinstance(q,str) else ORTV[q]) for i,q in OUT[tl].items()}
 OUT['neu']={}   # район карты → новые места: [место, имя de, en, uk, ru]
 for o,t in {o:[i for i,q in EXT.items() if q==o] for o in EX}.items():
-    if o in NAM and EX[o]['d']['de']: OUT['neu'].setdefault(collections.Counter(INFO[i][2] for i in t).most_common(1)[0][0],[]).append([o,*NAM[o]])
+    if t and o in NAM and EX[o]['d']['de']: OUT['neu'].setdefault(collections.Counter(INFO[i][2] for i in t).most_common(1)[0][0],[]).append([o,*NAM[o]])
 for tl in('de','en'): OUT[tl]={i:dat(q) if isinstance(q,str) else q for i,q in OUT[tl].items()}
 json.dump(OUT,open(R+'stadt/t/stunde.json','w'),separators=(',',':'))
 n=[len(EN[i]) for i in EN if i>100];print('английских слов в темах 101–750:',sum(n),'на тему',min(n),'–',max(n))

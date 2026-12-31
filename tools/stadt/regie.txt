@@ -1,0 +1,90 @@
+# «Режиссёр» (stadt/regie.js, bau_regie.py). W движение|чувство|уровень|de слово|de приказ|de он/она: глагол …|en слово|en приказ|en he/she …|uk слово|ru слово|uk он/она|ru он/она
+# S ключ|de|en|uk|ru название шкалы; L параметр|de|en|uk|ru ступень (от слабого к сильному)   K ключ реплики режиссёра|de|en|uk|ru
+W gaehn||A2|gähnen|Gähn mal!|gähnt|yawn|Yawn!|is yawning|позіхати|зевать|позіхає|зевает
+W hust||A2|husten|Huste!|hustet|cough|Cough!|is coughing|кашляти|кашлять|кашляє|кашляет
+W wink||A1|winken|Wink ihnen zu!|winkt|wave|Wave to them!|is waving|махати рукою|махать рукой|махає рукою|машет рукой
+W ja||A1|nicken|Nick!|nickt|nod|Nod!|is nodding|кивати|кивать|киває|кивает
+W nein||A2|den Kopf schütteln|Schüttle den Kopf!|schüttelt den Kopf|shake your head|Shake your head!|is shaking his head|хитати головою|качать головой|хитає головою|качает головой
+W schulter||B1|mit den Schultern zucken|Zuck mit den Schultern!|zuckt mit den Schultern|shrug|Shrug!|is shrugging|знизувати плечима|пожимать плечами|знизує плечима|пожимает плечами
+W kratz||B1|sich am Kopf kratzen|Kratz dich am Kopf!|kratzt sich am Kopf|scratch your head|Scratch your head!|is scratching his head|чухати голову|чесать голову|чухає голову|чешет голову
+W streck||B1|sich strecken|Streck dich!|streckt sich|stretch|Stretch!|is stretching|потягуватися|потягиваться|потягується|потягивается
+W staub||B2|sich den Staub vom Ärmel klopfen|Klopf dir den Staub vom Ärmel!|klopft sich den Staub vom Ärmel|dust off your sleeve|Dust off your sleeve!|is dusting off his sleeve|струшувати пил із рукава|стряхивать пыль с рукава|струшує пил із рукава|стряхивает пыль с рукава
+W umseh||B1|sich umsehen|Sieh dich um!|sieht sich um|look around|Look around!|is looking around|озиратися|оглядываться|озирається|оглядывается
+W haar||B2|sich durchs Haar fahren|Fahr dir durchs Haar!|fährt sich durchs Haar|run your hand through your hair|Run your hand through your hair!|is running his hand through his hair|проводити рукою по волоссю|проводить рукой по волосам|проводить рукою по волоссю|проводит рукой по волосам
+W foto||A1|ein Foto machen|Mach ein Foto!|macht ein Foto|take a picture|Take a picture!|is taking a picture|фотографувати|фотографировать|фотографує|фотографирует
+W klopf||A2|an die Tür klopfen|Klopf an die Tür!|klopft an die Tür|knock on the door|Knock on the door!|is knocking on the door|стукати у двері|стучать в дверь|стукає у двері|стучит в дверь
+W lausch||B2|an der Tür lauschen|Lausch an der Tür!|lauscht an der Tür|listen at the door|Listen at the door!|is listening at the door|підслуховувати під дверима|подслушивать под дверью|підслуховує під дверима|подслушивает под дверью
+W tuer||B2|an der Klinke rütteln|Rüttle an der Klinke!|rüttelt an der Klinke|rattle the door handle|Rattle the door handle!|is rattling the door handle|смикати ручку дверей|дёргать дверную ручку|смикає ручку дверей|дёргает дверную ручку
+W notiz||A2|etwas aufschreiben|Schreib das auf!|schreibt etwas auf|write something down|Write it down!|is writing something down|щось записувати|что-то записывать|щось записує|что-то записывает
+W denk||A2|nachdenken|Denk nach!|denkt nach|think|Think!|is thinking|думати|думать|думає|думает
+W wut2|wut|B2|sich aufregen|Reg dich auf!|regt sich auf|get upset|Get upset!|is getting upset|обурюватися|возмущаться|обурюється|возмущается
+W wut|wut|B1|wütend sein|Sei wütend!|ist wütend|be angry|Be angry!|is angry|злитися|злиться|злиться|злится
+W traurig|trauer|B2|den Kopf hängen lassen|Lass den Kopf hängen!|lässt den Kopf hängen|hang your head|Hang your head!|is hanging his head|похнюпитися|повесить нос|похнюпився, сумує|повесил нос, грустит
+W nervoes|angst|B1|nervös sein|Sei nervös!|ist nervös|be nervous|Be nervous!|is nervous|нервувати|нервничать|нервує|нервничает
+W jubel2|freude|B1|jubeln|Juble!|jubelt|cheer|Cheer!|is cheering|тріумфувати|ликовать|тріумфує|ликует
+W klatsch|freude|A2|klatschen|Klatsch!|klatscht|clap|Clap!|is clapping|плескати в долоні|хлопать в ладоши|плескає в долоні|хлопает в ладоши
+W tanz1||A1|tanzen|Tanz!|tanzt|dance|Dance!|is dancing|танцювати|танцевать|танцює|танцует
+W tanz2|lachen|B1|herumalbern|Albere ein bisschen herum!|albert herum|fool around|Fool around a little!|is fooling around|дуріти, пустувати|дурачиться|пустує|дурачится
+W tanz3|freude|B1|wild tanzen|Tanz ganz wild!|tanzt ganz wild|dance wildly|Dance wildly!|is dancing wildly|шалено танцювати|лихо танцевать|шалено танцює|лихо танцует
+W hock||B1|in die Hocke gehen|Geh in die Hocke!|geht in die Hocke|squat down|Squat down!|is squatting down|присідати навпочіпки|садиться на корточки|присідає навпочіпки|садится на корточки
+W lach1||B2|schmunzeln|Schmunzle!|schmunzelt|chuckle|Chuckle!|is chuckling|усміхатися нишком|посмеиваться|нишком усміхається|посмеивается
+W lach2||A2|laut lachen|Lach laut!|lacht laut|laugh out loud|Laugh out loud!|is laughing out loud|голосно сміятися|громко смеяться|голосно сміється|громко смеётся
+W lach3||B2|sich kaputtlachen|Lach dich kaputt!|lacht sich kaputt|crack up|Crack up!|is cracking up|вмирати зі сміху|умирать со смеху|вмирає зі сміху|умирает со смеху
+W handy||A2|eine Nachricht tippen|Tipp eine Nachricht!|tippt eine Nachricht|type a message|Type a message!|is typing a message|набирати повідомлення|набирать сообщение|набирає повідомлення|набирает сообщение
+W trink||A2|einen Schluck trinken|Trink einen Schluck!|trinkt einen Schluck|take a sip|Take a sip!|is taking a sip|зробити ковток|сделать глоток|робить ковток|делает глоток
+W zeigr||A2|auf etwas zeigen|Zeig auf das Bild!|zeigt auf etwas|point at something|Point at the picture!|is pointing at something|на щось показувати|на что-то показывать|на щось показує|на что-то показывает
+W atme|ruhig|B1|tief durchatmen|Atme tief durch!|atmet tief durch|take a deep breath|Take a deep breath!|is taking a deep breath|глибоко дихати|глубоко дышать|глибоко дихає|глубоко дышит
+W aufg|staunen|B1|aufgeregt erzählen|Erzähl ganz aufgeregt!|erzählt ganz aufgeregt|talk excitedly|Talk excitedly!|is talking excitedly|схвильовано розповідати|взволнованно рассказывать|схвильовано розповідає|взволнованно рассказывает
+W ansage||B2|das Publikum begrüßen|Begrüß das Publikum!|begrüßt das Publikum|greet the audience|Greet the audience!|is greeting the audience|вітати публіку|приветствовать публику|вітає публіку|приветствует публику
+W wart||B1|ungeduldig warten|Warte ungeduldig!|wartet ungeduldig|wait impatiently|Wait impatiently!|is waiting impatiently|нетерпляче чекати|нетерпеливо ждать|нетерпляче чекає|нетерпеливо ждёт
+W bein||B2|das Bein ausschütteln|Schüttle das Bein aus!|schüttelt das Bein aus|shake out your leg|Shake out your leg!|is shaking out his leg|струшувати ногою|трясти ногой|струшує ногою|трясёт ногой
+W >walkleise|angst|B2|schleichen|Schleich über die Bühne!|schleicht über die Bühne|creep|Creep across the stage!|is creeping across the stage|скрадатися|красться|скрадається через сцену|крадётся через сцену
+W >run||A1|rennen|Renn über die Bühne!|rennt über die Bühne|run|Run across the stage!|is running across the stage|бігти|бежать|біжить через сцену|бежит через сцену
+W >walkhink||B2|humpeln|Humple über die Bühne!|humpelt über die Bühne|limp|Limp across the stage!|is limping across the stage|шкутильгати|хромать|шкутильгає через сцену|хромает через сцену
+W >walkwank||B2|schwanken|Schwanke wie auf einem Schiff!|schwankt wie auf einem Schiff|sway|Sway like on a ship!|is swaying like on a ship|хитатися|шататься|хитається, як на кораблі|шатается, как на корабле
+W >walkstolz||C1|stolzieren|Stolziere über die Bühne!|stolziert über die Bühne|strut|Strut across the stage!|is strutting across the stage|поважно виступати|важно вышагивать|поважно виступає сценою|важно вышагивает по сцене
+W >walkbummel||B1|schlendern|Schlendere über die Bühne!|schlendert über die Bühne|stroll|Stroll across the stage!|is strolling across the stage|прогулюватися|прогуливаться|прогулюється сценою|прогуливается по сцене
+W >walkeilig||B1|sich beeilen|Beeil dich!|beeilt sich|hurry|Hurry up!|is hurrying|поспішати|спешить|поспішає|спешит
+W >walklustig|lachen|B2|watscheln|Watschle wie eine Ente!|watschelt wie eine Ente|waddle|Waddle like a duck!|is waddling like a duck|іти перевальцем|идти вперевалку|іде перевальцем, як качка|идёт вперевалку, как утка
+S tempo|Wie schnell?|How fast?|Як швидко?|Как быстро?
+L idle|stehen bleiben|stand still|стояти на місці|стоять на месте
+L >walkleise|schleichen|creep|скрадатися|красться
+L >walkbummel|schlendern|stroll|прогулюватися|прогуливаться
+L >walkeilig|eilen|hurry|поспішати|спешить
+L >run|rennen|run|бігти|бежать
+S lachen|Wie lustig ist es?|How funny is it?|Наскільки смішно?|Насколько смешно?
+L idle|keine Miene verziehen|keep a straight face|і бровою не повести|и бровью не повести
+L lach1|schmunzeln|chuckle|усміхатися нишком|посмеиваться
+L lach2|laut lachen|laugh out loud|голосно сміятися|громко смеяться
+L lach3|sich kaputtlachen|crack up|вмирати зі сміху|умирать со смеху
+S wut|Wie wütend?|How angry?|Наскільки злий?|Насколько злой?
+L atme|ruhig bleiben|stay calm|зберігати спокій|сохранять спокойствие
+L wart|ungeduldig werden|get impatient|втрачати терпець|терять терпение
+L wut2|sich ärgern|be annoyed|сердитися|сердиться
+L wut|vor Wut kochen|be boiling with rage|кипіти від люті|кипеть от злости
+S freude|Wie groß ist die Freude?|How happy?|Наскільки велика радість?|Насколько велика радость?
+L idle:schmunzeln|zufrieden lächeln|smile contentedly|задоволено всміхатися|довольно улыбаться
+L klatsch|begeistert klatschen|clap enthusiastically|захоплено плескати|восторженно хлопать
+L jubel2|laut jubeln|cheer loudly|голосно тріумфувати|громко ликовать
+L tanz3|vor Freude tanzen|dance for joy|танцювати від радості|танцевать от радости
+S licht|Wie hell?|How bright?|Як світло?|Насколько светло?
+L *.14|stockdunkel|pitch-dark|темно, хоч в око стрель|темно, хоть глаз выколи
+L *.45|dämmrig|dim|напівтемно|полутёмно
+L *1|hell|bright|світло|светло
+L *1.55|grell|glaring|сліпучо яскраво|слепяще ярко
+S naehe|Wie nah?|How close?|Як близько?|Как близко?
+L @-6.6|weit weg|far away|далеко|далеко
+L @-4.6|ein Stück entfernt|a little way off|трохи віддалік|немного поодаль
+L @-2.9|ganz in der Nähe|close by|зовсім близько|совсем близко
+L @-1.7|direkt vor dir|right in front of you|просто перед тобою|прямо перед тобой
+K h|Endlich, die Regie ist da! Ich bin nur die Assistentin. Du sagst, was gespielt wird.|Finally, the director is here! I'm just the assistant. You say what they act out.|Нарешті режисура на місці! Я лише асистентка. Що грати, кажеш ти.|Наконец-то режиссура на месте! Я только ассистентка. Что играть, говоришь ты.
+K z|Schau erst mal zu. Das kann er alles schon.|First, just watch. This is what we've rehearsed.|Спершу подивися. Оце вже вивчено.|Сначала посмотри. Вот это уже выучено.
+K r|Jetzt du! Lies das Drehbuch und gib das Kommando.|Your turn! Read the script and give the command.|Тепер ти! Читай сценарій і командуй.|Теперь ты! Читай сценарий и командуй.
+K f1|Halt! Im Drehbuch steht etwas anderes.|Cut! The script says something else.|Стоп! У сценарії не так.|Стоп! В сценарии не так.
+K f2|Lustig, aber falsch. Noch einmal!|Funny, but wrong. One more time!|Смішно, але не те. Ще раз!|Смешно, но не то. Ещё раз!
+K g1|Genau so! Weiter!|Just like that! Next!|Саме так! Далі!|Именно так! Дальше!
+K g2|Perfekt gespielt!|Perfectly acted!|Зіграно чудово!|Сыграно отлично!
+K w|Und jetzt ohne Drehbuch: Was passiert da gerade?|And now without the script: What's happening right now?|А тепер без сценарію: що відбувається?|А теперь без сценария: что происходит?
+K s|Such die richtige Stufe!|Find the right level!|Знайди потрібну міру!|Найди нужную степень!
+K e|Zum Schluss die ganze Szene. Was passiert der Reihe nach?|Finally, the whole scene. What happens in order?|Наостанок уся сцена. Що за чим?|Напоследок вся сцена. Что за чем?
+K b|Bravo! Der Vorhang fällt, und das Publikum steht!|Bravo! The curtain falls, and the audience is on its feet!|Браво! Завіса, і зал стоїть!|Браво! Занавес, и зал стоит!
