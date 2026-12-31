@@ -1,6 +1,6 @@
 // Ученик говорит, что делает, — своими словами (голос или текст), из слов или выбором; узнаём действие по смыслу (группы слов), исправляем ошибки (pruef.js), и мир это делает.
 // Группы: [[варианты],…] — нужен хотя бы один вариант из каждой группы; «steck*» — любое окончание, «*automat» — любое начало, пробел — оба слова где угодно.
-import{frei}from'./frei.js?v=35';import{bild}from'./fehler.js?v=35';
+import{frei}from'./frei.js?v=36';import{bild}from'./fehler.js?v=36';
 export const norm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/['’]/g,'').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/é/g,'e').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u');
 const tok=s=>norm(s).match(/[a-z0-9*]+/g)||[];
 const eins=(p,T)=>tok(p).every(q=>{if(q==='*')return true;const a=q[0]==='*',b=q.endsWith('*'),k=q.replace(/\*/g,'');return T.some(t=>a&&b?t.includes(k):a?t.endsWith(k):b?t.startsWith(k):t===k)});

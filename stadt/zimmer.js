@@ -1,11 +1,11 @@
 /* Комната ученика (29.12.2026): Мия просит переставить вещи — «Stell die Lampe auf den Tisch!», потом спрашивает «Wo steht die Lampe jetzt?», потом командует ученик, а вещь летит сама.
    После просьб — свободная расстановка. Порядок хранится в sd_stadt_z {t, v:{de,en}, L:[[предмет, опора, x, z, на чём, свет]]}. Фразы — tools/stadt/zimmer.txt, движок предметов — ding.js. */
-import{Dinge,TRAG}from'./ding.js?v=35';
+import{Dinge,TRAG}from'./ding.js?v=36';
 const K='sd_stadt_z',lies=()=>{try{return JSON.parse(localStorage.getItem(K)||'')||{}}catch(e){return{}}};
 export const besuche=tl=>(lies().v||{})[tl]||0;
 export async function zimmer(X){
   const{B,TL,ui,tr,W,G,St,Ko,SIT,TEST,el,esc,satz,redet,wahl,leer,pause,warte,ping,mensch,kopf,fort,einst,schw,alleWeg,klang,ist,karte,IX,hoch}=X,ue=a=>a[ui==='ru'?2:1];
-  St.still();klang(0);leer();document.querySelector('#punkte').innerHTML='';await schw(1);alleWeg();const[o,Z]=await Promise.all([B.zeig('zimmer'),fetch(`stadt/t/${TL}/zimmer.json?v=35`).then(r=>r.json())]);if(!ist())return;
+  St.still();klang(0);leer();document.querySelector('#punkte').innerHTML='';await schw(1);alleWeg();const[o,Z]=await Promise.all([B.zeig('zimmer'),fetch(`stadt/t/${TL}/zimmer.json?v=36`).then(r=>r.json())]);if(!ist())return;
   einst(0);document.body.classList.add('zm');const S=lies();S.v=S.v||{};const nr=S.v[TL]||0,V_=Z.v[nr],D=new Dinge(B,o);window.DD=D;const N=V_?V_.b.length*1+1:0;kopf(tr('Моя кімната','Моя комната'),V_?`${nr+1}/${Z.v.length}`:'',N,0);
   const weg=()=>{document.body.classList.remove('zm');D.weg();document.querySelector('#nm')?.remove()},sag=k=>{const L=Z.m[k];return L[Math.random()*L.length|0]};
   const sichern=()=>{const s=lies();s.t=Date.now();s.v=S.v;s.L=D.stand();try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}Ko.melde()};

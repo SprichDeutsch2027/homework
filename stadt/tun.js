@@ -1,7 +1,7 @@
 // Что делает прохожий — подпись над ним: «Er gähnt.» Слово видно в живом человеке; первый раз — с переводом. Слова — из «Режиссёра» (regie.json).
-import{V}from'./buehne.js?v=35';
+import{V}from'./buehne.js?v=36';
 const DA={};
-export async function tun(X,LT,lebt,VI){const D=DA[X.TL]??=await fetch(`stadt/t/${X.TL}/regie.json?v=35`).then(r=>r.json()).catch(()=>null);if(!D||!lebt())return;
+export async function tun(X,LT,lebt,VI){const D=DA[X.TL]??=await fetch(`stadt/t/${X.TL}/regie.json?v=36`).then(r=>r.json()).catch(()=>null);if(!D||!lebt())return;
   const M={},ru=X.ui==='ru',de=X.TL==='de';for(const w of D.W)M[w.c.replace('>','')]=w;delete M.ja;delete M.nein;document.querySelector('#tunl')?.remove();const e=document.createElement('div');e.id='tunl';e.hidden=true;document.body.append(e);let p=null,wort=null,bis=0,pause=2,t=0;
   const satz=(p,w)=>{const f=p.sex==='f';return`${de?(f?'Sie':'Er'):(f?'She':'He')} ${(f&&!de?w.s.replace(/ his /g,' her '):w.s).replace(/ über die Bühne| across the stage/,'')}.`},frei=()=>{const V_=VI();return V_&&!V_.halt&&!document.querySelector('#unten .satz,#unten .ant,#unten .erg,#unten .kacheln')&&!document.querySelector('#beutel,#journal,#miss,#zeit,#plan')};
   const kopf=q=>{const s=X.B.proj(q.kopf.getWorldPosition(V()).add(V(0,.3,0)));return s},gut=q=>{if(!q.o.visible||!M[q.nm])return 0;const a=q.o.position,c=X.B.c.position,l=Math.hypot(a.x-c.x,a.z-c.z);if(l<2.2||l>12)return 0;const s=kopf(q);return s.v&&s.x>70&&s.x<innerWidth-90&&s.y>90&&s.y<innerHeight*.75?13-l:0};
