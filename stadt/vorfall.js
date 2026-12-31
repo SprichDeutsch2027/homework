@@ -37,7 +37,7 @@ export async function vorfall(X,LT,lebt,G){
   if(!naechstV||TEST)naechstV=B.t+(PR&&!test?1:TEST?1e9:zz(45,80));else naechstV=Math.max(naechstV,B.t+20);if(!naechstG||TEST)naechstG=B.t+(ged?1.5:TEST?1e9:zz(25,45));else naechstG=Math.max(naechstG,B.t+15);
   document.querySelectorAll('#gedanke,#vfz').forEach(e=>e.remove());document.body.classList.remove('vfan');
   // открыто меню, идёт разговор, звонок или намерение — не мешаем
-  const besetzt=()=>geht||G.ruhig()||document.hidden||document.querySelector('#beutel,#journal,#miss,#zeit,#plan,#rede,#kal,#held,#traumb,#alb4,#wlw,.erg,#blatt')||document.body.classList.contains('wlan')||document.querySelector('#gang .mini.gross');
+  const besetzt=()=>geht||G.ruhig()||document.hidden||document.querySelector('#beutel,#journal,#miss,#zeit,#plan,#rede,#kal,#held,#traumb,#alb4,#wlw,.erg,#blatt')||document.body.classList.contains('wlan')||window.SdUnter?.u?.offen||window.SdUnter?.u?.mein||document.querySelector('#gang .mini.gross');
   /* ── панель: сказать своими словами, собрать из слов, выбрать. L: [{z:[uk,ru],m,l,x}] → {i,e} | {i:-1,e} | 'weg' | null ── */
   async function sage(L,{kopf,weg=1,wort=''}){let art=TEST?q.get('art')||'wahl':localStorage.getItem('st_tue')||'kach',text='',i=L.length===1?0:-1;
     if(art==='wahl'&&L.length===1&&L[0].l.length<2)art='kach';// один ответ — не выбор, а сборка из слов
