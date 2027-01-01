@@ -1,7 +1,7 @@
 // Цепочки событий: одно тянет за собой другое, и это видно на улице — мороз → лопнула труба → перекрыто, трамвай стоит → лёд → починили; отключение света → не работают карты и лифт → суп на улице → снова светло.
 // Не сценка, а состояние города: оно держится, пока ученик гуляет, и сохраняется до завтра. Что ученик сделал, пишет вечером газета. Не помог — цепочка идёт дальше сама.
 // Тексты: tools/stadt/kette_{de,en}.txt → bau_kette.py → t/{de,en}/kette.json. Люди — vorfall.js (szene), разговоры жителей — unter.js (spiel). Память: st_kette {tl:{a:{id,s,v,w,t}, f:{id:раз}, d:день}}. Проверка: ?ab=bummel&kette=rohr&kst=2
-import{T,V}from'./buehne.js?v=36';import{WORT}from'./viertel.js?v=36';import{laut}from'./laut.js?v=36';import{strom}from'./v/zeit.js?v=36';
+import{T,V}from'./buehne.js?v=37';import{WORT}from'./viertel.js?v=37';import{laut}from'./laut.js?v=37';import{strom}from'./v/zeit.js?v=37';
 const K_='st_kette',hyp=Math.hypot,les=()=>{try{return JSON.parse(localStorage.getItem(K_)||'{}')||{}}catch(e){return{}}},sch=o=>{try{localStorage.setItem(K_,JSON.stringify(o))}catch(e){}},zz=(a,b)=>a+Math.random()*(b-a),DAT={};
 const S=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,IK={rohr:S('<path d="M12 3.500c3 4 5.500 6.800 5.500 10.200a5.500 5.500 0 0 1-11 0C6.500 10.300 9 7.500 12 3.500z"/>'),strom:S('<path d="M13 3 5.500 13.500H11L10 21l8-11h-5.500z"/>'),geh:S('<path d="M5 12h13M13 6l6 6-6 6"/>'),zeitung:S('<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4"/>')};
 // новые слова на улице: пока идёт цепочка
@@ -31,7 +31,7 @@ const eisBild=()=>cv(512,512,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,20
 /* ── цепочка на улице ── */
 export async function kette(X,LT,lebt,G){
   const{el,esc,tr,ui,St,TEST,B,unten}=X,me=G.me,VI=G.VI(),ru=ui==='ru',q=new URLSearchParams(location.search),wunsch=q.get('kette');X.kt?.aus?.();X.kt=null;if(TEST&&!wunsch)return;
-  const D=await(DAT[X.TL]??=fetch(`stadt/t/${X.TL}/kette.json?v=36`).then(r=>r.json()).catch(()=>null)),VF=await G.vf;if(!D||!lebt()||me!==X.lauf)return;
+  const D=await(DAT[X.TL]??=fetch(`stadt/t/${X.TL}/kette.json?v=37`).then(r=>r.json()).catch(()=>null)),VF=await G.vf;if(!D||!lebt()||me!==X.lauf)return;
   const da=()=>lebt()&&me===X.lauf,L1=a=>a[ru?2:1],heim=()=>{const o=les();return[o,o[X.TL]??={f:{}}]},GR=new T.Group,puls=[],W0=VI.worte.length;GR.name='kette';let A=null,an=null,hind=[],worte=[],leute=[],tram=null,eis=null,frei=0;
   VI.o.g.add(GR);document.querySelectorAll('#ktm').forEach(e=>e.remove());
   const speicher=()=>{const[o,h]=heim();if(A){A.t=Date.now();h.a={id:A.id,s:A.s,v:A.v,w:A.w,t:A.t}}else delete h.a;sch(o);X.Ko?.melde?.()};

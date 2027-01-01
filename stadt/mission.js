@@ -1,11 +1,11 @@
 // «Миссии»: слово проживается. Ситуация → ученик делает одно из трёх (каждое — выражение), мир отвечает по-разному; можно вернуться и сделать иначе. Потом — где это выражение уместно ещё.
 // Две дороги: «Город» — по одной миссии на каждую из 25 областей тем, «Завтра» — космос, ИИ, техника; рядом NOVA, которая понимает всё буквально. Тексты: tools/stadt/missionen.txt → bau_missionen.py.
-import{nova}from'./nova.js?v=36';
+import{nova}from'./nova.js?v=37';
 const K='sd_miss',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}};
 export const stern=tl=>les()[tl]||{};
 const RUECK='<svg viewBox="0 0 24 24"><path d="M5 11a7.500 7.500 0 1 1 1.500 6M5 5.500V11h5.500"/></svg>',STERN='<svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>';
 export function mission(X,BE){const{el,esc,tr,ui,St,SIT,G,misch,ping,pause,redet,leer,unten,stellen,PL,hoch,zN,nah,einst,schw,alleWeg,mensch,MUENZE,warte}=X,ru=ui==='ru',L1=a=>a[ru?2:1]||'',DA={},T_=t=>`<span lang="${X.TL}">${esc(t)}</span>`;
-  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/mission.json?v=36`).then(r=>r.json()),sich=(id,n)=>{const o=les(),t=o[X.TL]??={};t[id]=Math.max(t[id]||0,n);try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}X.Ko?.melde?.()};
+  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/mission.json?v=37`).then(r=>r.json()),sich=(id,n)=>{const o=les(),t=o[X.TL]??={};t[id]=Math.max(t[id]||0,n);try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}X.Ko?.melde?.()};
   const ORT_N=()=>hoch()?[.3,.345,3.7]:[.2,.27,2.75];
   const bild=o=>window.SDX?SDX(`stadt/o/${o}_k.webp`):`stadt/o/${o}_k.webp`;
   // мир отвечает: короткие состояния картинки

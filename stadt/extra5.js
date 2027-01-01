@@ -1,6 +1,6 @@
 // Два занятия про время и дорогу (extra5.txt). «Договорись» — свести двух занятых людей: каждый говорит, когда не может, ученик зачёркивает часы в маленьком календаре, предлагает время, передаёт его дальше; сказано не то время — человек и придёт не тогда, и договорённость чинят.
 // «Трамвай живёт» — поездка на слух: объявление звучит без текста, ученик решает, выйти, пересесть или ехать дальше; по дороге — пассажиры и контролёр. Вышел не там — соседняя остановка, спрашивает дорогу и едет дальше. geh('treffen'|'tram',{wo,uhr,weiter,nr}) → 'ok' | 'weg'
-import{T,V}from'./buehne.js?v=36';import{Dinge}from'./ding.js?v=36';
+import{T,V}from'./buehne.js?v=37';import{Dinge}from'./ding.js?v=37';
 const S5=d=>`<svg viewBox="0 0 24 24">${d}</svg>`,
   IW={aus:S5('<path d="M5 3.500h9v17H5zM14 12h7M18 9l3 3-3 3M10.500 12.500v.1"/>'),um:S5('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'),weiter:S5('<path d="M4 12h15M13 6l6 6-6 6"/>'),knopf:S5('<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/>'),tuer:S5('<path d="M7 20.500V4h10v16.500M4 20.500h16M13.500 12.500v.1"/>'),wie:S5('<path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .7-1.500 1.200-1.500 2.400M12 17.500v.1"/>')},
   WT={sonne:S5('<circle cx="12" cy="12" r="4.200" fill="#F5C35B" stroke="#F5C35B"/><path stroke="#F5C35B" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>'),wolke:S5('<path d="M7 18a4 4 0 0 1 .3-8A5.500 5.500 0 0 1 18 11.500 3.300 3.300 0 0 1 17.500 18z" fill="#dfe6f7"/>'),regen:S5('<path d="M7 14a3.600 3.600 0 0 1 .3-7.200A5 5 0 0 1 17 8a3 3 0 0 1 0 6z" fill="#b9c6e4"/><path stroke="#6FA8FF" d="M8 17l-1 3M12.500 17l-1 3M17 17l-1 3"/>'),schnee:S5('<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/>')},
@@ -11,7 +11,7 @@ const ZW={de:['zwölf','eins','zwei','drei','vier','fünf','sechs','sieben','ach
 const wort=(tl,h)=>{const i=Math.floor(h)%12,b=h%1;return tl==='de'?b?'halb '+ZW.de[(i+1)%12]:ZW.de[i]:ZW.en[i]+(b?' thirty':'')},ziff=h=>`${Math.floor(h)}:${h%1?'30':'00'}`;
 export function extra5(X,GA_){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,redet,leer,unten,schw,MUENZE,alleWeg,stellen,PL,zN,nah,einst}=X,FD={},r_=ui==='ru'?1:0,ue=a=>a[1+r_]||'',de=()=>X.TL==='de',NK='st_ex5',schmal=()=>innerWidth<760||X.hoch();
-  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra5.json?v=36`).then(r=>r.json());
+  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra5.json?v=37`).then(r=>r.json());
   const LZ=()=>{try{return JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(e){return{}}},zahl=k=>LZ()[X.TL+k]||0,zahlM=k=>{try{const o=LZ();o[X.TL+k]=(o[X.TL+k]||0)+1;localStorage.setItem(NK,JSON.stringify(o))}catch(e){}};
   const NAME={treffen:['Wann passt es?','Finding a time'],tram:['In der Straßenbahn','On the tram']},auftrag=async t=>{const k=el('div','gl aufg',`<i>★</i><span>${esc(t)}</span>`);unten().append(k);await pause(2300);k.remove()};
   const kurz=(n,v=.5)=>{try{if(X.TEST||localStorage.getItem('st_klang')==='0')return;const a=new Audio((window.SDX?SDX('stadt/k/'):'stadt/k/')+n+'.mp3?v=1');a.volume=v;a.play().catch(()=>{})}catch(e){}};

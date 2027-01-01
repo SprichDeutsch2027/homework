@@ -1,10 +1,10 @@
 // Свободный визит: зайти в любое место города и просто побыть там — подойти к вещи вплотную, поговорить с жителем на любую из 200 тем списка (rede*.txt), остаться сколько хочется.
 // Разговор честный: ученик выбирает, что хочет сказать (на своём языке), и сам собирает эту фразу из слов.
-import{V,cl}from'./buehne.js?v=36';import{frei,stift}from'./frei.js?v=36';import{erinnern}from'./erinnern.js?v=36';import{dingtun}from'./dingtun.js?v=36';
+import{V,cl}from'./buehne.js?v=37';import{frei,stift}from'./frei.js?v=37';import{erinnern}from'./erinnern.js?v=37';import{dingtun}from'./dingtun.js?v=37';
 const SP='<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg>',ST='<svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>',HA='<svg viewBox="0 0 24 24"><path d="M8 20v-5l-3-4 1.500-1.200L9 12V5.500a1.300 1.300 0 0 1 2.600 0V4.500a1.300 1.300 0 0 1 2.600 0v1a1.300 1.300 0 0 1 2.600 0V14l-1.800 6z"/></svg>',LU='<svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M8 10.500h5M10.500 8v5"/></svg>',LK='<svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M8 10.500h5"/></svg>';
 export function besuch(X){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,redet,leer,unten,thema,punkte,stellen,PL,art,dasIst,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch}=X,FD={},RK='st_rd';
-  let FR=null,ER=null,DT=null;const erinnere=(p,me)=>(ER??=erinnern(X,()=>({baue,frei:FR??=frei(X)})))(p,me);const daten=async()=>FD[X.TL]??=await Promise.all(['rede','rede2'].map(n=>fetch(`stadt/t/${X.TL}/${n}.json?v=36`).then(r=>r.json()))).then(([a,b])=>({s:a.s,t:{...a.t,...b}}));
+  let FR=null,ER=null,DT=null;const erinnere=(p,me)=>(ER??=erinnern(X,()=>({baue,frei:FR??=frei(X)})))(p,me);const daten=async()=>FD[X.TL]??=await Promise.all(['rede','rede2'].map(n=>fetch(`stadt/t/${X.TL}/${n}.json?v=37`).then(r=>r.json()))).then(([a,b])=>({s:a.s,t:{...a.t,...b}}));
   const rd=()=>{try{return JSON.parse(localStorage.getItem(RK)||'{}')||{}}catch(e){return{}}},rdM=id=>{const o=rd(),k=X.TL;(o[k]??={})[id]=(o[k][id]||0)+1;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}},ueW=a=>a[ui==='ru'?2:1]||'';
   const zufall=(L,k)=>{const n=(rd()['_'+k]||0)%L.length,o=rd();o['_'+k]=n+1;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}return L[n]};
   // темы: сначала — об этом месте, потом случайные и полный список с поиском

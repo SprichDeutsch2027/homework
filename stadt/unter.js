@@ -1,10 +1,10 @@
 // Жители говорят между собой: двое прохожих останавливаются и разговаривают вслух — ссорятся, просят, спорят о городе. Ученик слышит, если рядом; может вмешаться (кнопка, голос, текст) или пройти мимо — тогда всё решится без него.
 // Поступок потом ходит по городу слухом. Тексты: tools/stadt/unter.txt → bau_unter.py → t/<язык>/unter.json. Память: st_unter {de|en:{id:[раз, выбор, время]}}. Проверка: ?ab=bummel&unter=bohr
-import{V}from'./buehne.js?v=36';import{trifft}from'./erkenn.js?v=36';
+import{V}from'./buehne.js?v=37';import{trifft}from'./erkenn.js?v=37';
 const hyp=Math.hypot,K='st_unter',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}},zz=(a,b)=>a+Math.random()*(b-a),DAT={};
 const ECHT={de:[['Ach was! Erzähl!','Та ну! Розказуй!','Да ну! Рассказывай!'],['Nein, wirklich?','Та невже?','Да неужели?'],['Das hab ich auch gehört!','Я теж таке чую!','Я тоже такое слышу!']],en:[['No way! Tell me more!','Та ну! Розказуй!','Да ну! Рассказывай!'],['Wait, seriously?','Стривай, серйозно?','Погоди, серьёзно?'],['I heard that, too!','Я теж таке чую!','Я тоже такое слышу!']]};
 let ue_=0;
-export async function unter(X,LT,lebt,G){const{el,esc,ui,St,B,TEST}=X,VI=G.VI(),me=G.me,Q=new URLSearchParams(location.search),wunsch=Q.get('unter');if(TEST&&!wunsch&&!Q.get('kette'))return;const D=await(DAT[X.TL]??=fetch(`stadt/t/${X.TL}/unter.json?v=36`).then(r=>r.json()).catch(()=>null));if(!D||!lebt())return;
+export async function unter(X,LT,lebt,G){const{el,esc,ui,St,B,TEST}=X,VI=G.VI(),me=G.me,Q=new URLSearchParams(location.search),wunsch=Q.get('unter');if(TEST&&!wunsch&&!Q.get('kette'))return;const D=await(DAT[X.TL]??=fetch(`stadt/t/${X.TL}/unter.json?v=37`).then(r=>r.json()).catch(()=>null));if(!D||!lebt())return;
   const da=()=>lebt()&&me===X.lauf,ab=q=>hyp(q.x-VI.p.x,q.z-VI.p.z),L1=a=>a[ui==='ru'?2:1];let U=null,naechst=B.t+(wunsch?2:TEST?1e9:zz(18,36)),blase=null,n=0;document.querySelectorAll('#unb').forEach(e=>e.remove());X.plus=null;
   const besetzt=()=>G.ruhig?.()||document.hidden||VI.halt||X.unten().children.length||document.body.matches('.wlan,.vfan')||document.querySelector('#vfz,#beutel,#journal,#miss,#zeit,#plan,#rede,#wlw,.erg');
   const blick=(p,q)=>{p.schau(q);p.dreh(Math.atan2(q.o.position.x-p.o.position.x,q.o.position.z-p.o.position.z),420)},zumIch=p=>{p.schau('du');p.dreh(Math.atan2(VI.p.x-p.o.position.x,VI.p.z-p.o.position.z),420)};

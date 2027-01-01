@@ -1,7 +1,7 @@
 // «Тон»: одна мысль — четыре тона (официально · нейтрально · по-дружески · резко). Ползунок под живым человеком: он слышит фразу и отвечает лицом, движением и словами.
 // Потом ученик говорит сам (голос/текст, из слов, выбор): стрелка показывает, как это прозвучало, и что из этого вышло. Потом обратное: насколько грубо сказали тебе и как достойно ответить.
 // Тексты: tools/stadt/tonfall.txt → bau_tonfall.py. geh('ton',{wo,weiter,nr}) → 'ok' | 'nochmal' | 'weg'
-import{hoeren,gesagt,trifft,nahe,norm}from'./erkenn.js?v=36';
+import{hoeren,gesagt,trifft,nahe,norm}from'./erkenn.js?v=37';
 const K='st_ton',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}},lies=k=>{try{return localStorage.getItem(k)}catch(e){return null}},schr=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const S_=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,IK={frei:S_('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),kach:S_('<rect x="3" y="5" width="8" height="6" rx="2"/><rect x="13" y="5" width="8" height="6" rx="2"/><rect x="7" y="14" width="10" height="6" rx="2"/>'),wahl:S_('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),rueck:S_('<path d="M5 11a7.500 7.500 0 1 1 1.500 6M5 5.500V11h5.500"/>'),ja:S_('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),nein:S_('<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>')};
 // приметы тона в свободной речи (после norm): 4 — резко, 3 — по-дружески, 1 — официально; иначе — нейтрально
@@ -12,7 +12,7 @@ const ZEI={de:[,'wurde|wurden|konnte|konnten|durfte|ware|mochte|leider|bedauer|b
   'hey|yeah|yep|nope|nah|dude|man|buddy|pal|gonna|wanna|gotta|kinda|bucks|grand|broke|awesome|cool|bad|heck|totally|guys|whoa|phew|cmon|come on|lets|no way|nice try|chop',
   'damn|crap|screw|screwed|shut|hell|sucks|get lost|back off|knock it off|cut it out|beat it|get out|move it|jerk|joke|junk|forget it|rip off|mind your|quit|stupid|whatever|gimme|or else|so what|butt|get off']};
 export function tonfall(X){const{el,esc,tr,ui,St,SIT,G,misch,ping,pause,leer,unten,stellen,PL,hoch,zN,nah,einst,schw,alleWeg,mensch,MUENZE,warte}=X,ru=ui==='ru',L1=a=>a[ru?2:1]||'',L0=a=>a[ru?1:0]||'',DA={};let JETZT=0;const C=document.querySelector('#c'),T_=t=>`<span lang="${X.TL}">${esc(t)}</span>`;
-  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/tonfall.json?v=36`).then(r=>r.json()),TN=[tr('офіційно','официально'),tr('нейтрально','нейтрально'),tr('дружньо','дружески'),tr('різко','резко')],KN=[tr('м’яко','мягко'),tr('колюче','колко'),tr('грубо','грубо'),tr('дуже грубо','очень грубо')];
+  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/tonfall.json?v=37`).then(r=>r.json()),TN=[tr('офіційно','официально'),tr('нейтрально','нейтрально'),tr('дружньо','дружески'),tr('різко','резко')],KN=[tr('м’яко','мягко'),tr('колюче','колко'),tr('грубо','грубо'),tr('дуже грубо','очень грубо')];
   const kr=k=>`<i class="kraft k${k}" aria-label="${KN[k-1]}" title="${KN[k-1]}">${'<b></b>'.repeat(4)}</i>`;
   const fx=k=>{C.classList.remove('fx-beben','fx-kalt','fx-warm','fx-rueck');if(k){void C.offsetWidth;C.classList.add('fx-'+k)}};
   // какой тон у свободной фразы: сначала — близость к четырём образцам, потом — приметы

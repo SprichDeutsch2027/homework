@@ -1,9 +1,9 @@
 // Ещё два занятия (extra2.txt): «Поправь Бена» — Бен тоже учит язык: в его записке в каждом предложении одна типовая ошибка; найти слово, выбрать форму и причину — и Бен тут же пользуется запиской;
 // «Звонок» — житель говорит по телефону без текста на экране, четыре ответа на слух, в конце — записать главное. geh('ben'|'anruf',{wo,uhr,weiter,nr}) → 'ok' | 'weg'
-import{deuten}from'./fehler.js?v=36';
+import{deuten}from'./fehler.js?v=37';
 export function extra2(X){
   const{el,esc,tr,ui,St,SIT,G,misch,ping,warte,pause,redet,leer,unten,thema,stellen,PL,hoch,zN,nah,einst,kopf,schw,alleWeg,mensch,MUENZE}=X,FD={},r_=ui==='ru'?1:0,ue=a=>a[ui==='ru'?2:1]||'',de=()=>X.TL==='de',NK='st_ex2',J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}};
-  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra2.json?v=36`).then(r=>r.json()),TON=t=>`<span lang="${X.TL}">${esc(t)}</span>`;
+  const daten=async()=>FD[X.TL]??=await fetch(`stadt/t/${X.TL}/extra2.json?v=37`).then(r=>r.json()),TON=t=>`<span lang="${X.TL}">${esc(t)}</span>`;
   // сколько раз была каждая история: сначала те, которых ещё не было
   const mal=(k,i)=>J(NK,{})[X.TL+k+i]||0,malM=(k,i)=>{try{const o=J(NK,{});o[X.TL+k+i]=mal(k,i)+1;localStorage.setItem(NK,JSON.stringify(o))}catch(e){}};
   // среди них у Бена первой идёт та, где ошибки похожи на недавние ошибки ученика (st_fehl, вид — из fehler.js)

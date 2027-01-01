@@ -4,7 +4,7 @@ const HEFT='<svg viewBox="0 0 24 24"><path d="M6 3.500h12v17H6zM9.500 3.500v17M1
 export const woche=n=>{const d=new Date;return((Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-NULL_)/WOCHE)%n)+n)%n};
 export const offen=tl=>{const o=les()[tl]||{},w=woche(ZAHL);return!(o.ok||[]).includes(w)};
 export function fall(X,BE){const{el,esc,tr,ui,St,G,misch,ping,pause,redet,leer,unten,stellen,PL,hoch,zN,nah,einst,schw,alleWeg,mensch,MUENZE,warte}=X,L1=a=>a[ui==='ru'?2:1]||'',DA={};
-  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/fall.json?v=36`).then(r=>r.json()),stand=nr=>{const o=les(),t=o[X.TL]||{};return t.nr===nr?t:{nr,s:0,f:0,ok:t.ok||[]}},sicher=s=>{const o=les();o[X.TL]=s;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}X.Ko?.melde?.()};
+  const daten=async()=>DA[X.TL]??=await fetch(`stadt/t/${X.TL}/fall.json?v=37`).then(r=>r.json()),stand=nr=>{const o=les(),t=o[X.TL]||{};return t.nr===nr?t:{nr,s:0,f:0,ok:t.ok||[]}},sicher=s=>{const o=les();o[X.TL]=s;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}X.Ko?.melde?.()};
   async function geh(_,o={}){const me=X.neu(o.wo||'ab=fall'),da=()=>me===X.lauf,D=await daten(),n=D.F.length,nr=o.nr??woche(n),F=D.F[nr],S=stand(nr),t0=G.a.s;if(S.s>4){S.s=0;S.f=0}const kf=i=>X.kopf(L1(F.t),'',5,i);
     // блокнот всегда под рукой: улики и показания
     document.querySelector('#heftk')?.remove();const hk=el('button','gl',HEFT);hk.id='heftk';hk.setAttribute('aria-label',tr('Нотатник','Блокнот'));hk.onclick=()=>heft();document.body.append(hk);const weg=()=>{hk.remove();document.querySelector('#journal')?.remove()},iv=setInterval(()=>{if(!da()){clearInterval(iv);weg()}},400);let spuren=S.s>0?3:0;

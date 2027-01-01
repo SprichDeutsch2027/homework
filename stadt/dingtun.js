@@ -1,7 +1,7 @@
 // Что можно сделать с вещью, когда подошёл вплотную (свободный визит, besuch.js): 3–5 действий по виду вещи — сказать, увидеть, услышать ответ. Тексты и виды: tools/stadt/dingtun.txt → bau_dingtun.py → t/dingtun.json. Память: st_dt {de|en:{вид.действие:раз}}.
-import{laut}from'./laut.js?v=36';
+import{laut}from'./laut.js?v=37';
 let D=null;const K='st_dt',les=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}};
-export const daten=()=>D??=fetch('stadt/t/dingtun.json?v=36').then(r=>r.json()).catch(()=>[]);
+export const daten=()=>D??=fetch('stadt/t/dingtun.json?v=37').then(r=>r.json()).catch(()=>[]);
 const N={Elefant:'Elefanten',Löwe:'Löwen',Affe:'Affen',Bär:'Bären',Hase:'Hasen'};
 // вид вещи: самое длинное подходящее слово (так же в bau_dingtun.py)
 export function art(L,w,tl){w=w.trim().replace(/^(der|die|das|ein|eine|an?|the|some|two|three) /i,'').toLowerCase();const W=tl==='en'&&w.endsWith('s')?[w,w.slice(0,-1)]:[w];let b=0,k=L.find(x=>x.id==='sonst');for(const x of L)for(let s of x[tl]){const g=s[0]==='=';if(g)s=s.slice(1);if(s.length+(g?1:0)>b&&W.some(v=>v===s||v.endsWith(' '+s)||tl==='de'&&!g&&s.length>3&&v.endsWith(s))){b=s.length+(g?1:0);k=x}}return k}
